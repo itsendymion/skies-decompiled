@@ -1,0 +1,37 @@
+typedef unsigned char u8;
+typedef unsigned int u32;
+
+typedef struct Resource80142C78 {
+    u8 state_00[0x18];
+    u8 flags_18;
+    u8 state_19[0x0B];
+    u32 value_24;
+    u32 value_28;
+} Resource80142C78;
+
+typedef struct SharedState80142C78 {
+    u8 state_00[0x0C];
+    Resource80142C78 *resource_0C;
+} SharedState80142C78;
+
+extern SharedState80142C78 ship_battle_menu;
+extern void ship_rank_panel_set_byte0(u8 value);
+
+void ship_party_menu_drop_list_task(void) {
+    SharedState80142C78 *state;
+    Resource80142C78 *resource;
+
+    ship_rank_panel_set_byte0(1);
+    state = &ship_battle_menu;
+    if (state != 0) {
+        resource = state->resource_0C;
+        if (resource != 0) {
+            if (resource != 0) {
+                resource->value_24 = 0;
+                resource->value_28 = 0;
+                resource->flags_18 |= 0x40;
+            }
+            state->resource_0C = 0;
+        }
+    }
+}

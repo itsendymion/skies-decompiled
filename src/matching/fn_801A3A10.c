@@ -1,0 +1,101 @@
+typedef signed int s32;
+typedef unsigned char u8;
+typedef unsigned int u32;
+
+typedef struct Fn801A3A10Entry {
+    u8 pad_00[0x0C];
+    s32 offset_0C;
+    s32 flags_10;
+    u8 pad_14[0x3C];
+} Fn801A3A10Entry;
+
+typedef struct Fn801A3A10FileInfo {
+    s32 channel;
+    s32 file_number;
+    u8 pad_08[0x0C];
+} Fn801A3A10FileInfo;
+
+typedef struct Fn801A3A10Data {
+    u8 pad_00[0x01];
+    u8 mode_01;
+    u8 pad_02[0x264 - 0x02];
+    s32 base_264;
+} Fn801A3A10Data;
+
+typedef struct Fn801A3A10Object {
+    u8 pad_00[0x24];
+    Fn801A3A10Data *data_24;
+} Fn801A3A10Object;
+
+extern void *lbl_8034718C[2];
+
+extern s32 fn_802470A8(s32 channel);
+extern s32 fn_80245960(s32 channel);
+extern s32 fn_8024AE34(s32 channel, s32 file_number, void *stat);
+extern void fn_80249C90(Fn801A3A10FileInfo *file_info);
+extern void reset_button_track(void);
+extern s32 fn_80249008(s32 channel);
+extern void arena_free_list0_clone(void *payload);
+
+/* The memory-card module's private state: the directory-entry buffer
+ * (0x6C), the open file info, three further records of the unit and the two
+ * per-channel entries, addressed from one section base in retail
+ * (translation-unit-local objects). */
+static u8 lbl_803080F8[0x6C];
+static Fn801A3A10FileInfo lbl_80308164;
+static u8 lbl_80308178[0x20];
+static u8 lbl_80308198[0x0C];
+static u8 card_transfer_descriptor[0x28];
+static Fn801A3A10Entry lbl_803081CC[2];
+
+/* Matching-only emission-order aid: the unit's earlier functions touch these
+ * objects in address order before the entries this function uses first; the
+ * function selector drops this helper's text. */
+void *fn_801A3A10_state(s32 which)
+{
+    switch (which) {
+    case 0:
+        return lbl_803080F8;
+    case 1:
+        return &lbl_80308164;
+    case 2:
+        return lbl_80308178;
+    case 3:
+        return lbl_80308198;
+    case 4:
+        return card_transfer_descriptor;
+    default:
+        return lbl_803081CC;
+    }
+}
+
+s32 memory_card_private_state(s32 channel, Fn801A3A10Object *object)
+{
+    s32 result;
+    s32 status;
+    Fn801A3A10Entry *entry = &lbl_803081CC[channel];
+
+    entry->flags_10 = 0x6000;
+    if (object->data_24->mode_01 == 0) {
+        entry->flags_10 += 0x2000;
+    }
+    entry->offset_0C = fn_802470A8(channel) - object->data_24->base_264;
+    result = fn_80245960(channel);
+    if (result == 0) {
+        if (object->data_24->mode_01 == 0) {
+            do {
+                result = fn_8024AE34(channel, lbl_80308164.file_number, lbl_803080F8);
+            } while (result == -1);
+        }
+        fn_80249C90(&lbl_80308164);
+        if (lbl_8034718C[channel] != 0) {
+            reset_button_track();
+            status = fn_80249008(channel);
+            if (status == 0 || status == -3) {
+                arena_free_list0_clone(lbl_8034718C[channel]);
+                lbl_8034718C[channel] = 0;
+            }
+        }
+    }
+    return result;
+}

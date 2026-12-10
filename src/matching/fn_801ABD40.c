@@ -1,0 +1,94 @@
+typedef signed int s32;
+typedef unsigned char u8;
+typedef unsigned short u16;
+typedef float f32;
+
+typedef struct Fn801ABD40Payload24 {
+    u8 mode;
+} Fn801ABD40Payload24;
+
+typedef struct Fn801ABD40Payload28 {
+    f32 field_00;
+    f32 field_04;
+    f32 field_08;
+    char pad_0c[0x4a];
+    u16 field_56;
+} Fn801ABD40Payload28;
+
+typedef struct Fn801ABD40 {
+    char pad_00[0x18];
+    u8 flags18;
+    u8 state19;
+    char pad_1a[0xa];
+    Fn801ABD40Payload24 *payload24;
+    Fn801ABD40Payload28 *payload28;
+} Fn801ABD40;
+
+extern char lbl_803082D0[];
+extern char lbl_802B6B0C[];
+__declspec(section ".sdata") extern void *lbl_80346810[];
+extern s32 reset_in_progress;
+extern const f32 lbl_8034B878;
+extern const f32 lbl_8034B890;
+extern const f32 lbl_8034B894;
+extern const f32 lbl_8034B898;
+
+extern void panel_record_step(Fn801ABD40Payload28 *payload);
+extern void menu_sprites_draw_run(
+    void *arg0,
+    void *arg1,
+    void *arg2,
+    f32 arg3,
+    f32 arg4,
+    f32 arg5,
+    void *arg6);
+extern void panel_record_empty_stub(Fn801ABD40 *self);
+extern f32 text_style_get_depth(void);
+extern void text_style_set_depth(f32 arg0);
+extern void text_style_set_colour(s32 arg0);
+extern void text_colour_stack_pop(s32 arg0);
+extern void text_colour_stack_push(void);
+extern void text_queue_at_position(s32 x, s32 y, void *data);
+
+void shop_label_window_task(Fn801ABD40 *self) {
+    f32 saved;
+    s32 x;
+    s32 y;
+
+    if (reset_in_progress != 0) {
+        self->state19 = 0xff;
+    }
+
+    switch (self->state19) {
+    case 0:
+    case 0xfe:
+        if (self->payload24->mode == 1) {
+            break;
+        }
+
+        panel_record_step(self->payload28);
+        menu_sprites_draw_run(
+            lbl_803082D0 + 8,
+            lbl_802B6B0C,
+            (void *)4,
+            self->payload28->field_00,
+            lbl_8034B878,
+            lbl_8034B878,
+            &self->payload28->field_04);
+
+        saved = text_style_get_depth();
+        text_style_set_depth(lbl_8034B890);
+        text_colour_stack_push();
+        text_style_set_colour(0xff201008);
+        x = (s32)(lbl_8034B894 + self->payload28->field_04);
+        y = (s32)(lbl_8034B898 + self->payload28->field_08);
+        text_queue_at_position(x, y, lbl_80346810[self->payload28->field_56]);
+        text_colour_stack_pop(1);
+        text_style_set_depth(saved);
+        break;
+    case 0xff:
+        panel_record_empty_stub(self);
+        self->flags18 |= 0x40;
+        break;
+    }
+}

@@ -1,0 +1,59 @@
+typedef float f32;
+typedef int s32;
+typedef unsigned int u32;
+
+typedef struct Vec3f {
+    f32 x;
+    f32 y;
+    f32 z;
+} Vec3f;
+
+extern const f32 lbl_803488C0;
+extern const f32 lbl_803488CC;
+extern const f32 lbl_803488D0;
+
+extern f32 battle_distance_3d(f32 *arg0, f32 *arg1);
+extern void direction_angles_from_a_to_b(void *arg0, Vec3f *arg1, Vec3f *arg2);
+extern void render_matrix_push(void);
+extern void light_bank1_to_view_space(void);
+extern void light_bank2_to_view_space(void);
+extern void render_matrix_set_identity(s32 arg0);
+extern void render_matrix_rotate_y(s32 arg0, s32 arg1);
+extern void render_matrix_transform_point(s32 arg0, Vec3f *arg1, Vec3f *arg2);
+extern void render_matrix_pop(void);
+
+void battle_camera_project_distance_signed(Vec3f *output, Vec3f *arg1, Vec3f *arg2,
+                 f32 scale, f32 angle) {
+    Vec3f input;
+    Vec3f result;
+    Vec3f angles;
+    f32 distance;
+    f32 scaled_distance;
+    distance = battle_distance_3d((f32 *)arg1, (f32 *)arg2);
+    scaled_distance = distance * lbl_803488CC;
+    input.x = 0.0f;
+    input.y = 0.0f;
+    if (arg1->z > arg2->z) {
+        input.z = scaled_distance;
+        direction_angles_from_a_to_b(&angles, arg1, arg2);
+    } else {
+        input.z = -scaled_distance;
+        direction_angles_from_a_to_b(&angles, arg2, arg1);
+    }
+    render_matrix_push();
+    light_bank1_to_view_space();
+    light_bank2_to_view_space();
+    render_matrix_set_identity(0);
+    render_matrix_rotate_y(0, (s32)(lbl_803488C0 * angle));
+    render_matrix_transform_point(0, &input, &result);
+    render_matrix_pop();
+    result.x *= scale;
+    result.y = result.x;
+    result.x = 0.0f;
+    if (result.y < 0.0f) {
+        result.y *= lbl_803488D0;
+    }
+    output->x = result.x;
+    output->y = result.y;
+    output->z = result.z;
+}

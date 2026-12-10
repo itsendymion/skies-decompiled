@@ -1,0 +1,72 @@
+typedef unsigned char u8;
+typedef unsigned int u32;
+
+typedef struct Fn80173688Record {
+    u32 field_00;
+    u32 field_04;
+    u32 field_08;
+    u32 field_0C;
+} Fn80173688Record;
+
+typedef struct Fn80173688Owner {
+    u8 pad_00[0x24];
+    Fn80173688Record **slot_24;
+} Fn80173688Owner;
+
+typedef struct Fn80173688Payload {
+    u32 state_00;
+} Fn80173688Payload;
+
+typedef struct Fn80173688Task {
+    u8 pad_00[0x24];
+    Fn80173688Payload *payload_24;
+} Fn80173688Task;
+
+typedef struct Fn80173688Global {
+    u8 pad_000[0x1A8];
+    Fn80173688Task *task_1A8;
+} Fn80173688Global;
+
+extern Fn80173688Global menu_screen_table;
+extern Fn80173688Owner *field_menu_root;
+extern void *lbl_80347154;
+
+extern int menu_input_fires(void *manager, int slot);
+extern int menu_mask_next_enabled(u32 mask, int step, int value, int minimum, int maximum);
+extern void *field_menu_resolve_resource_slot(int slot);
+
+int confirm_screen_step_selection(void) {
+    Fn80173688Record *record = field_menu_root->slot_24[0];
+
+    menu_screen_table.task_1A8->payload_24->state_00 = 1;
+
+    if (menu_input_fires(lbl_80347154, 5) != 0) {
+        record->field_08 = record->field_04;
+        record->field_04 = menu_mask_next_enabled(record->field_0C, 1, record->field_04, 0, 0x18);
+        goto dispatch_zero;
+    }
+
+    if (menu_input_fires(lbl_80347154, 4) != 0) {
+        record->field_08 = record->field_04;
+        record->field_04 = menu_mask_next_enabled(record->field_0C, -1, record->field_04, 0, 0x18);
+        goto dispatch_zero;
+    }
+
+    if (menu_input_fires(lbl_80347154, 2) != 0) {
+        field_menu_resolve_resource_slot(2);
+        return 1;
+    }
+
+    if (menu_input_fires(lbl_80347154, 1) != 0) {
+        field_menu_resolve_resource_slot(5);
+        return -1;
+    }
+
+    goto done;
+
+dispatch_zero:
+    field_menu_resolve_resource_slot(0);
+
+done:
+    return 0;
+}

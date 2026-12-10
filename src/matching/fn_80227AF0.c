@@ -1,0 +1,131 @@
+typedef signed char s8;
+typedef signed int s32;
+typedef unsigned char u8;
+typedef unsigned int u32;
+
+typedef struct Fn80227AF0Owner {
+    u8 pad_00[0x0C];
+    struct Fn80227AF0Parent *parent_0C;
+    s32 count_10;
+} Fn80227AF0Owner;
+
+typedef struct Fn80227AF0Parent {
+    u8 pad_00[0x44];
+    s32 count_44;
+} Fn80227AF0Parent;
+
+/* 0x2C-byte table entry: name, registration record, stored size. */
+typedef struct Fn80227AF0Entry {
+    s8 name_00[0x20];
+    u8 registration_20[8];
+    s32 size_28;
+} Fn80227AF0Entry;
+
+/* Loaded-resource node: a copy of the entry plus a reference count and link. */
+typedef struct Fn80227AF0Node {
+    u8 pad_00[0x28];
+    Fn80227AF0Owner *owner_28;
+    s32 refs_2C;
+    struct Fn80227AF0Node *next_30;
+} Fn80227AF0Node;
+
+typedef struct Fn80227AF0Archive {
+    u8 pad_00[0x10];
+    u32 offset_10;
+} Fn80227AF0Archive;
+
+extern Fn80227AF0Node *loaded_texture_list;
+extern s32 loaded_texture_count;
+extern s32 texture_serial;
+extern void *text_heap;
+extern const s8 lbl_8034C5E8[5];
+extern const s8 lbl_8034C5F0[5];
+
+extern s32 string_compare_no_case(Fn80227AF0Node *node, s8 *name);
+extern s32 fn_8025EF48(const s8 *left, const s8 *right, u32 count);
+extern s32 texture_cache_register_gvr(void *registration, s32 index, void *data);
+extern Fn80227AF0Node *heap_allocate_zeroed(void *heap, u32 size);
+extern void words_copy_block(void *destination, const void *source, s32 size);
+extern void string_to_lower(Fn80227AF0Node *node);
+
+static inline Fn80227AF0Node *find_entry(Fn80227AF0Entry *entries, s32 index)
+{
+    Fn80227AF0Node *node;
+    s8 *name;
+
+    node = loaded_texture_list;
+    if (node == 0) {
+        return 0;
+    }
+    name = entries[index].name_00;
+    while (node != 0) {
+        if (string_compare_no_case(node, name) == 0) {
+            return node;
+        }
+        node = node->next_30;
+    }
+    return 0;
+}
+
+s32 texture_cache_register_archive_texture(s32 index, Fn80227AF0Archive *archive)
+{
+    s8 *data;
+    s32 size;
+    s32 *header;
+    Fn80227AF0Entry *entries;
+    Fn80227AF0Entry *entry;
+    Fn80227AF0Node *node;
+    Fn80227AF0Owner *owner;
+    s32 count;
+    s8 *name;
+    s32 offset;
+    s32 i;
+
+    header = (s32 *)(archive->offset_10 + (u32)archive);
+    count = *header++;
+    if (count <= index) {
+        return 0;
+    }
+    entries = (Fn80227AF0Entry *)header;
+    node = find_entry((Fn80227AF0Entry *)header, index);
+    if (node != 0) {
+        node->refs_2C++;
+        owner = node->owner_28;
+        owner->count_10++;
+        owner->parent_0C->count_44++;
+        return entries[index].size_28;
+    }
+
+    /* The entry data follows the table after zero padding, packed in entry order. */
+    name = (s8 *)header + count * 0x2C;
+    while (*name == 0) {
+        name++;
+    }
+    offset = 0;
+    for (i = 0; i < index; i++) {
+        offset += entries[i].size_28;
+    }
+    data = (s8 *)(offset + (u32)name);
+    size = entries[i].size_28;
+    if (fn_8025EF48(data, lbl_8034C5E8, 4) == 0) {
+        if (fn_8025EF48(data + 0x10, lbl_8034C5F0, 4) == 0) {
+            data += 0x10;
+        } else {
+            data += 0xC;
+        }
+    }
+    entry = &entries[i];
+    if (texture_cache_register_gvr(entry->registration_20, texture_serial, data) == -1) {
+        return 0;
+    }
+    texture_serial++;
+    node = heap_allocate_zeroed(text_heap, 0x34);
+    node->next_30 = loaded_texture_list;
+    loaded_texture_list = node;
+    words_copy_block(node, entry, 0x2C);
+    string_to_lower(loaded_texture_list);
+    loaded_texture_count++;
+    node->refs_2C++;
+    entries[i].size_28 = size;
+    return size;
+}

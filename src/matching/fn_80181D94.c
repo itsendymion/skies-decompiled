@@ -1,0 +1,118 @@
+typedef signed char s8;
+typedef unsigned char u8;
+typedef unsigned int u32;
+
+typedef struct Fn80181D94Node {
+    u8 pad_00[0x24];
+    u8 *payload_24;
+} Fn80181D94Node;
+
+typedef struct Fn80181D94State {
+    u32 flags_00;
+    u8 pad_04[0x10];
+    u32 selected_14;
+    u8 pad_18[4];
+    u32 mask_1C;
+    u8 pad_20[0x24];
+    u32 query_value_44;
+    u8 pad_48[4];
+    int query_result_4C;
+    u8 pad_50[0x1C];
+    u32 mode_6C;
+} Fn80181D94State;
+
+typedef struct Fn80181D94Query {
+    int field_00;
+    int result_04;
+    u8 field_08;
+    u8 field_09;
+    s8 result_0A;
+    u8 field_0B;
+    u8 mode0_output[0x80];
+} Fn80181D94Query;
+
+typedef struct Fn80181D94Record {
+    u8 pad_00[0x74];
+    float field_74;
+} Fn80181D94Record;
+
+typedef struct Fn80181D94Config {
+    u8 pad_000[0x7C];
+    u32 index_07C;
+    u8 pad_080[0x2C8];
+    Fn80181D94State state_348;
+} Fn80181D94Config;
+
+typedef struct Fn80181D94Global {
+    u8 pad_00[0x10];
+    Fn80181D94Node *entries[0x3A];
+} Fn80181D94Global;
+
+extern Fn80181D94Global menu_screen_table;
+extern s8 game_progress[];
+extern Fn80181D94Config menu_page_records;
+
+extern const float lbl_8034B1C8;
+extern const float lbl_8034B1CC;
+
+extern void inventory_query_run(Fn80181D94Query *entry, s8 selector, int value,
+                        int flags, int mode);
+extern void menu_record_set_five_flags(u32 *flags, s8 arg1, s8 arg2, s8 arg3, s8 arg4,
+                       s8 arg5);
+extern void field_menu_set_help_text(void *value);
+
+void item_use_screen_reset_selection(void)
+{
+    Fn80181D94Node **entries;
+    int i;
+    int selector;
+    Fn80181D94State *state;
+    Fn80181D94Query query;
+    int j;
+    int index;
+    u32 mask;
+
+    state = &menu_page_records.state_348;
+    state->selected_14 = 0;
+    state->mask_1C = 0;
+    state->query_value_44 = 0;
+
+    selector = game_progress[menu_page_records.index_07C + 0x328];
+
+    inventory_query_run(&query, selector, 0, 0, 0);
+
+    entries = menu_screen_table.entries;
+    ((Fn80181D94Record *)entries[0x34]->payload_24)->field_74 = lbl_8034B1C8;
+    ((Fn80181D94Record *)entries[0x35]->payload_24)->field_74 = lbl_8034B1C8;
+    ((Fn80181D94Record *)entries[0x36]->payload_24)->field_74 = lbl_8034B1C8;
+    ((Fn80181D94Record *)entries[0x37]->payload_24)->field_74 = lbl_8034B1C8;
+    ((Fn80181D94Record *)entries[0x38]->payload_24)->field_74 = lbl_8034B1C8;
+    ((Fn80181D94Record *)entries[0x39]->payload_24)->field_74 = lbl_8034B1C8;
+
+    for (i = 0; i < 6; i++) {
+        inventory_query_run(&query, selector, i, 0, 0);
+        if (query.result_04 != -1) {
+            state->selected_14 = i;
+            state->query_value_44 = 0;
+            break;
+        }
+    }
+
+    mask = 0;
+    index = state->selected_14 + 0x34;
+    ((Fn80181D94Record *)entries[index]->payload_24)->field_74 += lbl_8034B1CC;
+    ((Fn80181D94Record *)entries[index]->payload_24)->field_74 += lbl_8034B1CC;
+    state->query_result_4C = query.result_0A;
+
+    for (j = 0; j < 6; j++) {
+        inventory_query_run(&query, selector, j, 0, 0);
+        if (query.result_04 != -1) {
+            mask |= 1u << j;
+        }
+    }
+
+    state->mask_1C = mask;
+    state->mode_6C = 0;
+    menu_record_set_five_flags(&state->flags_00, 0, 1, 0, 0, 0);
+    field_menu_set_help_text(0);
+}

@@ -1,0 +1,125 @@
+typedef signed char s8;
+typedef signed short s16;
+typedef signed int s32;
+typedef unsigned char u8;
+typedef unsigned int u32;
+
+typedef struct Fn8005C188Resource {
+    u8 pad_00[0x10];
+    u32 flags_10;
+    s16 first_14;
+    s16 second_16;
+} Fn8005C188Resource;
+
+typedef struct Fn8005C188State {
+    u8 index_00;
+    u8 pad_01[0x05];
+    s16 mode_06;
+    u8 pad_08[0x48];
+    u32 flags_50;
+    u8 pad_54[0x9C];
+    u32 flags_F0;
+    u8 pad_F4[0x110];
+    s16 alternate_204;
+} Fn8005C188State;
+
+typedef struct Fn8005C188Middle {
+    u8 pad_00[0x4C];
+    Fn8005C188State *state_4C;
+} Fn8005C188Middle;
+
+typedef struct Fn8005C188Owner {
+    u8 pad_00[0x24];
+    Fn8005C188Middle *middle_24;
+} Fn8005C188Owner;
+
+typedef struct Fn8005C188Payload {
+    u8 pad_00[0x04];
+    Fn8005C188Owner *owner_04;
+    u8 pad_08[0x04];
+    Fn8005C188Resource *resource_0C;
+} Fn8005C188Payload;
+
+typedef struct Fn8005C188Task {
+    u8 pad_00[0x18];
+    u8 flags_18;
+    u8 state_19;
+    u8 pad_1A[0x0A];
+    Fn8005C188Payload *payload_24;
+} Fn8005C188Task;
+
+typedef struct Fn8005C188Globals {
+    u8 pad_00[0x1C4];
+    s32 pending_1C4;
+} Fn8005C188Globals;
+
+extern Fn8005C188Globals battle_state;
+extern s32 current_battle_phase;
+
+extern s32 battle_actor_find_record(Fn8005C188Middle *middle, s16 first, s16 second);
+extern s32 battle_slot_status_bits(u8 index, u32 mask);
+extern s32 battle_character_restart_looping_motion(Fn8005C188Owner *owner);
+
+void battle_command_tokushutaiki_task(Fn8005C188Task *task) {
+    Fn8005C188Payload *payload = task->payload_24;
+    Fn8005C188Middle *middle = payload->owner_04->middle_24;
+    Fn8005C188State *state = middle->state_4C;
+
+    switch (task->state_19) {
+    case 0: {
+        s32 index = battle_actor_find_record(middle, payload->resource_0C->first_14,
+                                payload->resource_0C->second_16);
+
+        if ((s16)index >= 0) {
+            if ((payload->resource_0C->flags_10 & 0x80000000) != 0) {
+                state->flags_F0 |= 4u << 16;
+            }
+            if ((payload->resource_0C->flags_10 & 0x40000000) != 0) {
+                state->flags_F0 |= 2u << 16;
+            }
+            state->alternate_204 = (s16)index;
+        } else {
+            task->state_19 = 0xFA;
+            break;
+        }
+        if (current_battle_phase == 5) {
+            task->state_19 = 1;
+        }
+        break;
+    }
+    case 1:
+        if ((state->flags_50 & 0x40000000) != 0) {
+            task->state_19 = 0xFA;
+            break;
+        }
+        if (battle_slot_status_bits(state->index_00, 2) != 0) {
+            break;
+        }
+        if ((state->flags_F0 & 0x00080000) != 0) {
+            break;
+        }
+        if ((state->flags_F0 & 0x04000000) != 0) {
+            task->state_19 = 0xFA;
+            break;
+        }
+        state->flags_F0 &= ~(4u << 16);
+        state->flags_F0 &= ~(2u << 16);
+        state->alternate_204 = 0;
+        switch (state->mode_06) {
+        case 0x20:
+        case 0x0B:
+            break;
+        default:
+            battle_character_restart_looping_motion(payload->owner_04);
+            break;
+        }
+        task->state_19 = 0xFA;
+        break;
+    case 0xFA:
+        task->flags_18 |= 0x40;
+        battle_state.pending_1C4--;
+        break;
+    default:
+        break;
+    }
+}

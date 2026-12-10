@@ -1,0 +1,137 @@
+typedef signed char s8;
+typedef unsigned char u8;
+typedef signed short s16;
+typedef signed int s32;
+
+typedef struct Fn8018D7F0Equipment {
+    u8 pad_00[0x10];
+    s16 weapon_10;
+    s16 armor_12;
+    s16 accessory_14;
+    u8 pad_16[0x5C - 0x16];
+} Fn8018D7F0Equipment;
+
+typedef struct Fn8018D7F0Stats {
+    u8 pad_00[0x4A];
+    s16 stat_4A;
+    u8 pad_4C[4];
+    s16 stat_50;
+    s16 stat_52;
+    s16 stat_54;
+    s16 stat_56;
+    s16 stat_58;
+    s16 stat_5A;
+    u8 pad_5C[0x78 - 0x5C];
+} Fn8018D7F0Stats;
+
+typedef struct Fn8018D7F0Compare {
+    s32 current;
+    s32 change;
+} Fn8018D7F0Compare;
+
+typedef struct Fn8018D7F0State {
+    u8 pad_00[3];
+    s8 member_03;
+    u8 pad_04[4];
+    Fn8018D7F0Compare stats_08[7];
+    s32 weapon_40;
+    s32 armor_44;
+    s32 accessory_48;
+} Fn8018D7F0State;
+
+extern Fn8018D7F0Equipment game_progress[];
+extern Fn8018D7F0Stats party_derived_stats[];
+extern u8 lbl_803072E8[];
+
+extern s32 item_category(s16 id);
+extern void party_member_derive_numbers(s32 member);
+
+static inline void compare_stat(Fn8018D7F0Compare *entry, s32 value)
+{
+    if (value == entry->current) {
+        entry->change = 1;
+    } else if (value < entry->current) {
+        entry->change = 3;
+    } else {
+        entry->change = 2;
+    }
+    entry->current = value;
+}
+
+static inline void compare_stat_block(Fn8018D7F0State *state, Fn8018D7F0Stats *stats)
+{
+    s32 value_50;
+    s32 value_5A;
+    s32 value_58;
+    s32 value_56;
+    s32 value_4A;
+    s32 value_54;
+    s32 value_52;
+
+    value_52 = stats->stat_52;
+    value_54 = stats->stat_54;
+    value_4A = stats->stat_4A;
+    value_56 = stats->stat_56;
+    value_58 = stats->stat_58;
+    value_5A = stats->stat_5A;
+    value_50 = stats->stat_50;
+    compare_stat(&state->stats_08[0], value_52);
+    compare_stat(&state->stats_08[1], value_54);
+    compare_stat(&state->stats_08[2], value_4A);
+    compare_stat(&state->stats_08[3], value_56);
+    compare_stat(&state->stats_08[4], value_58);
+    compare_stat(&state->stats_08[5], value_5A);
+    compare_stat(&state->stats_08[6], value_50);
+}
+
+void status_panel_preview_equipment(Fn8018D7F0State *state) {
+    s16 previous;
+    Fn8018D7F0Equipment *equipment = &game_progress[state->member_03];
+    s32 item;
+    s32 category;
+    Fn8018D7F0Stats *stats = &party_derived_stats[state->member_03];
+
+    state->weapon_40 = equipment->weapon_10;
+    state->armor_44 = equipment->armor_12;
+    state->accessory_48 = equipment->accessory_14;
+    item = *(s32 *)(lbl_803072E8 + 0xB4);
+    category = item_category((s16)item);
+    switch (category) {
+    case 0:
+        previous = equipment->weapon_10;
+        equipment->weapon_10 = item;
+        break;
+    case 1:
+        previous = equipment->armor_12;
+        if (item == equipment->armor_12) {
+            equipment->armor_12 = -1;
+        } else {
+            equipment->armor_12 = item;
+        }
+        break;
+    case 2:
+        previous = equipment->accessory_14;
+        if (item == equipment->accessory_14) {
+            equipment->accessory_14 = -1;
+        } else {
+            equipment->accessory_14 = item;
+        }
+        break;
+    }
+    party_member_derive_numbers(state->member_03);
+
+    compare_stat_block(state, stats);
+
+    switch (category) {
+    case 0:
+        equipment->weapon_10 = previous;
+        break;
+    case 1:
+        equipment->armor_12 = previous;
+        break;
+    case 2:
+        equipment->accessory_14 = previous;
+        break;
+    }
+    party_member_derive_numbers(state->member_03);
+}

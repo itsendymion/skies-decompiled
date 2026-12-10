@@ -1,0 +1,66 @@
+typedef unsigned char u8;
+typedef unsigned short u16;
+typedef unsigned int u32;
+typedef float f32;
+
+typedef struct Fn80128B34Temp {
+    u16 value_284;
+    u32 value_290;
+    u16 value_294;
+    u8 value_296;
+    u32 value_288;
+    u16 value_28C;
+    u8 value_28E;
+} Fn80128B34Temp;
+
+extern u16 lbl_8034A284;
+extern u32 lbl_8034A288;
+extern u16 lbl_8034A28C;
+extern u8 lbl_8034A28E;
+extern u32 lbl_8034A290;
+extern u16 lbl_8034A294;
+extern u8 lbl_8034A296;
+extern const f32 lbl_8034A35C;
+extern const f32 lbl_8034A360;
+extern const f32 lbl_8034A364;
+extern const f32 lbl_8034A36C;
+extern const f32 lbl_8034A370;
+
+int ship_selector_descriptor_init_type2(void *object)
+{
+    Fn80128B34Temp value;
+    f32 value_35C = lbl_8034A35C;
+    u8 *bytes = (u8 *)object;
+
+    value.value_284 = lbl_8034A284;
+    value.value_288 = lbl_8034A288;
+    value.value_28C = lbl_8034A28C;
+    value.value_28E = lbl_8034A28E;
+    value.value_290 = lbl_8034A290;
+    value.value_294 = lbl_8034A294;
+    value.value_296 = lbl_8034A296;
+
+    bytes[0x00] = ((u8 *)&value.value_284)[0];
+    bytes[0x0E] = ((u8 *)&value.value_284)[1];
+    bytes[0x02] = ((u8 *)&value.value_288)[0];
+    bytes[0x03] = ((u8 *)&value.value_288)[1];
+    bytes[0x04] = ((u8 *)&value.value_288)[2];
+    bytes[0x05] = ((u8 *)&value.value_288)[3];
+    bytes[0x06] = ((u8 *)&value.value_28C)[0];
+    bytes[0x07] = ((u8 *)&value.value_28C)[1];
+    bytes[0x08] = value.value_28E;
+    bytes[0x10] = ((u8 *)&value.value_290)[0];
+    bytes[0x11] = ((u8 *)&value.value_290)[1];
+    bytes[0x12] = ((u8 *)&value.value_290)[2];
+    bytes[0x13] = ((u8 *)&value.value_290)[3];
+    bytes[0x14] = ((u8 *)&value.value_294)[0];
+    bytes[0x15] = ((u8 *)&value.value_294)[1];
+    bytes[0x16] = value.value_296;
+
+    *(f32 *)(bytes + 0xB0) = value_35C;
+    *(f32 *)(bytes + 0xB4) = lbl_8034A360;
+    *(f32 *)(bytes + 0xBC) = lbl_8034A364;
+    *(f32 *)(bytes + 0xC0) = lbl_8034A36C;
+    *(f32 *)(bytes + 0xC4) = lbl_8034A370;
+    return 2;
+}

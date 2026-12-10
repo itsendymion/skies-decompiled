@@ -1,0 +1,308 @@
+typedef signed char s8;
+typedef unsigned char u8;
+typedef unsigned short u16;
+typedef unsigned int u32;
+
+/* Shared selection-screen record and query layouts. */
+
+typedef struct Fn80175EE8Record {
+    u32 field_00;
+    int field_04;
+    int field_08;
+    u32 field_0C;
+    u32 field_10;
+    int field_14;
+    int field_18;
+    int field_1C;
+    u32 field_20;
+    u32 field_24;
+    u32 field_28;
+    u32 field_2C;
+    u32 field_30;
+    u32 field_34;
+    u32 field_38;
+    u32 field_3C;
+    u32 field_40;
+    int field_44;
+    int field_48;
+    int field_4C;
+    u32 field_50;
+    u32 field_54;
+    u32 field_58;
+    u32 field_5C;
+    u32 field_60;
+    u32 field_64;
+    u32 field_68;
+    int field_6C;
+} Fn80175EE8Record;
+
+typedef struct Fn80175EE8Owner {
+    u32 field_00;
+    u32 field_04;
+    u32 field_08;
+    u32 field_0C;
+    u32 field_10;
+    u32 field_14;
+    u32 field_18;
+    u32 field_1C;
+    u32 field_20;
+    Fn80175EE8Record **slot_24;
+} Fn80175EE8Owner;
+
+typedef struct Fn80175EE8Config {
+    u32 fields_00_78[31];
+    int field_7C;
+    u32 fields_80_3C0[209];
+    int field_3C4;
+} Fn80175EE8Config;
+
+typedef struct Fn80175EE8UiNode {
+    u32 field_00;
+    u32 field_04;
+    u32 field_08;
+    u32 field_0C;
+    u32 field_10;
+    u32 field_14;
+    u32 field_18;
+    u32 field_1C;
+    u32 field_20;
+    int *payload_24;
+} Fn80175EE8UiNode;
+
+typedef struct Fn80175EE8UiGlobal {
+    u32 fields_000_198[103];
+    Fn80175EE8UiNode *node_19C;
+} Fn80175EE8UiGlobal;
+
+typedef struct Fn80175EE8QueryRow {
+    u8 field_00;
+    u8 field_01;
+    u8 field_02;
+    u8 field_03;
+    u8 field_04;
+    u8 field_05;
+    u16 field_06;
+    u8 field_08;
+    u8 field_09;
+    u8 field_0A;
+    u8 field_0B;
+    u32 field_0C;
+    void *value_10;
+} Fn80175EE8QueryRow;
+
+typedef struct Fn80175EE8Query {
+    int field_00;
+    int field_04;
+    u8 field_08;
+    u8 field_09;
+    u8 field_0A;
+    u8 field_0B;
+    u32 field_0C;
+    Fn80175EE8QueryRow rows[6];
+} Fn80175EE8Query;
+
+extern Fn80175EE8Config menu_page_records;
+extern s8 game_progress[];
+extern Fn80175EE8UiGlobal menu_screen_table;
+extern Fn80175EE8Owner *field_menu_root;
+extern void *lbl_80347154;
+extern int lbl_80347128;
+
+extern int inventory_query_row_count(s8 arg0, s8 arg1, int mode, s8 arg3);
+extern int inventory_query_page_count(s8 arg0, s8 arg1, int mode, s8 arg3);
+extern void inventory_query_run(Fn80175EE8Query *entry, s8 selector, int value,
+                        int flags, int mode);
+extern void menu_record_set_five_flags(void *record, int arg1, int arg2, int arg3, int arg4,
+                        int arg5);
+extern void field_menu_set_help_text(void *value);
+extern void field_menu_apply_query_row_to_stats(void);
+extern int menu_input_fires(void *manager, int slot);
+extern int menu_mask_next_enabled(u32 mask, int step, int value, int minimum,
+                       int maximum);
+extern void *field_menu_resolve_resource_slot(int slot);
+extern int field_menu_any_node_box_busy(void);
+extern void field_menu_release_node_boxes(void);
+extern void selection_screen_commit_row(void);
+
+int selection_screen_navigate(void)
+{
+    const s8 *selectors;
+    Fn80175EE8Config *config;
+    int selector;
+    Fn80175EE8Record *record;
+    int count;
+    int value_count;
+    Fn80175EE8Query entry;
+
+    config = &menu_page_records;
+    record = field_menu_root->slot_24[0];
+    selectors = game_progress + 0x328;
+    selector = selectors[config->field_7C];
+    count = inventory_query_row_count(selector, (s8)(config->field_3C4 + 1), 3,
+                        (s8)record->field_44);
+    value_count = inventory_query_page_count(selector, (s8)(config->field_3C4 + 1), 3,
+                              (s8)record->field_44);
+
+    if (count <= 0) {
+        menu_screen_table.node_19C->payload_24[0] = 0;
+        record->field_04 = 0;
+    } else {
+        menu_screen_table.node_19C->payload_24[0] = 1;
+    }
+
+    inventory_query_run(
+        &entry,
+        (s8)selectors[config->field_7C], config->field_3C4 + 1,
+        record->field_44, 3);
+    field_menu_set_help_text(entry.rows[record->field_04].value_10);
+
+    if (count <= 0) {
+        if (menu_input_fires(lbl_80347154, 1) != 0) {
+            field_menu_resolve_resource_slot(5);
+            return -1;
+        }
+        goto done;
+    }
+
+    switch (record->field_6C) {
+    case 1:
+        record->field_6C = 1;
+        menu_record_set_five_flags(record, 1, 0, 0, 0, 1);
+
+        if (menu_input_fires(lbl_80347154, 5) != 0) {
+            record->field_08 = record->field_04;
+            record->field_04 = record->field_04 + 1;
+            if (record->field_04 >= count) {
+                record->field_04 = 0;
+            }
+            if (record->field_08 != record->field_04) {
+                goto dispatch_index;
+            }
+            goto done;
+        }
+
+        if (menu_input_fires(lbl_80347154, 4) != 0) {
+            record->field_08 = record->field_04;
+            record->field_04 = record->field_04 - 1;
+            if (record->field_04 < 0) {
+                record->field_04 = count - 1;
+            }
+            if (record->field_08 != record->field_04) {
+                goto dispatch_index;
+            }
+            goto done;
+        }
+
+        if (menu_input_fires(lbl_80347154, 7) != 0) {
+            record->field_48 = record->field_44;
+            record->field_44 = record->field_44 + 1;
+            if (record->field_44 >= value_count) {
+                record->field_44 = 0;
+            }
+            if (record->field_48 != record->field_44) {
+                goto dispatch_secondary;
+            }
+            goto done;
+        }
+
+        if (menu_input_fires(lbl_80347154, 6) != 0) {
+            record->field_48 = record->field_44;
+            record->field_44 = record->field_44 - 1;
+            if (record->field_44 < 0) {
+                record->field_44 = value_count - 1;
+            }
+            if (record->field_48 != record->field_44) {
+                goto dispatch_secondary;
+            }
+            goto done;
+        }
+
+        if (menu_input_fires(lbl_80347154, 2) != 0) {
+            if (config->field_3C4 == 0) {
+                lbl_80347128 = 1;
+            } else {
+                lbl_80347128 = 0;
+            }
+            goto dispatch_state;
+        }
+
+        if (menu_input_fires(lbl_80347154, 1) != 0) {
+            field_menu_resolve_resource_slot(5);
+            return -1;
+        }
+        goto done;
+
+    case 0:
+        record->field_6C = 0;
+        menu_record_set_five_flags(record, 0, 1, 0, 0, 0);
+
+        if (menu_input_fires(lbl_80347154, 7) != 0) {
+            record->field_18 = record->field_14;
+            record->field_14 = menu_mask_next_enabled(record->field_1C, 1,
+                                           record->field_14, 0, 7);
+            if (record->field_18 != record->field_14) {
+                goto dispatch_index;
+            }
+            goto done;
+        }
+
+        if (menu_input_fires(lbl_80347154, 6) != 0) {
+            record->field_18 = record->field_14;
+            record->field_14 = menu_mask_next_enabled(record->field_1C, -1,
+                                           record->field_14, 0, 7);
+            if (record->field_18 != record->field_14) {
+                goto dispatch_index;
+            }
+            goto done;
+        }
+
+        if (menu_input_fires(lbl_80347154, 2) != 0) {
+            lbl_80347128 = 1;
+            goto dispatch_state;
+        }
+
+        if (menu_input_fires(lbl_80347154, 1) != 0) {
+            lbl_80347128 = 0;
+            goto dispatch_state;
+        }
+        goto done;
+
+    case 6:
+        if (field_menu_any_node_box_busy() == 0) {
+            if (lbl_80347128 == 1) {
+                record->field_6C = 0;
+            } else {
+                record->field_6C = 1;
+            }
+        } else if (menu_input_fires(lbl_80347154, 2) != 0 ||
+                   menu_input_fires(lbl_80347154, 1) != 0) {
+            field_menu_release_node_boxes();
+            if (lbl_80347128 == 1) {
+                record->field_6C = 0;
+            } else {
+                record->field_6C = 1;
+            }
+        }
+        goto done;
+    }
+
+    goto done;
+
+dispatch_index:
+    field_menu_apply_query_row_to_stats();
+    field_menu_resolve_resource_slot(0);
+    goto done;
+
+dispatch_secondary:
+    record->field_04 = 0;
+    field_menu_apply_query_row_to_stats();
+    field_menu_resolve_resource_slot(0);
+    goto done;
+
+dispatch_state:
+    selection_screen_commit_row();
+    goto done;
+
+done:
+    return 0;
+}

@@ -1,0 +1,9 @@
+extern void chunk_cpu_draw_model_plain(void);
+extern void shape_draw_tree_blended(void *object, void *input, void *resource,
+                        void (*callback)(void), float scale);
+
+/* Renderer command helper for render_command_draw_staged: runs the shape_draw_tree_blended setup with
+   chunk_cpu_draw_model_plain installed as the callback. */
+void command_setup_9b94_with_890a4(void *object, void *input, void *resource, float scale) {
+    shape_draw_tree_blended(object, input, resource, chunk_cpu_draw_model_plain, scale);
+}

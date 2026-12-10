@@ -1,0 +1,145 @@
+typedef unsigned char u8;
+typedef unsigned short u16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef float f32;
+
+typedef struct Fn801AC48CPayload24 {
+    u8 mode;
+} Fn801AC48CPayload24;
+
+typedef struct Fn801AC48CPayload28 {
+    f32 field_00;
+    f32 field_04;
+    f32 field_08;
+    f32 field_0c;
+    f32 field_10;
+    u8 pad_14[0x08];
+    f32 field_1c;
+    f32 field_20;
+    u8 pad_24[0x10];
+    f32 field_34;
+    f32 field_38;
+    u8 pad_3c[0x04];
+    u8 field_40;
+} Fn801AC48CPayload28;
+
+typedef struct Fn801AC48CPayload30 {
+    f32 field_00;
+    f32 field_04;
+    f32 field_08;
+    f32 field_0c;
+    f32 field_10;
+    u16 field_14;
+    u8 pad_16[0x02];
+    u16 field_18;
+    u16 field_1a;
+    u8 pad_1c[0x02];
+    u8 field_1e;
+    u8 field_1f;
+} Fn801AC48CPayload30;
+
+typedef struct Fn801AC48CTask {
+    u8 pad_00[0x18];
+    u8 flags_18;
+    u8 state_19;
+    u8 pad_1a[0x0a];
+    Fn801AC48CPayload24 *payload_24;
+    Fn801AC48CPayload28 *payload_28;
+    u32 field_2c;
+    Fn801AC48CPayload30 *payload_30;
+} Fn801AC48CTask;
+
+extern char lbl_803082D0[];
+extern char lbl_802B6EE8[];
+extern char lbl_802B6A64[];
+extern const f32 lbl_8034B878;
+extern const double lbl_8034B880;
+extern const f32 lbl_8034B8A4;
+extern const f32 lbl_8034B8B4;
+extern const f32 lbl_8034B8D0;
+extern u32 lbl_80347198;
+
+extern void panel_record_step(Fn801AC48CPayload28 *payload);
+extern void menu_sprites_draw_run(void *arg0, void *arg1, void *arg2,
+                        f32 arg3, f32 arg4, f32 arg5, void *arg6);
+extern void menu_sprites_draw_placed_list(void *arg0, void *arg1, s32 arg2,
+                        f32 arg3, f32 arg4, f32 arg5,
+                        void *arg6, u8 arg7);
+extern void panel_record_empty_stub(void);
+extern f32 text_style_get_depth(void);
+extern void text_style_set_depth(f32 value);
+extern void text_style_set_colour(s32 value);
+extern void text_colour_stack_pop(s32 amount);
+extern void text_colour_stack_push(void);
+extern f32 angle_cosine_16bit(s32 angle);
+extern void menu_draw_eight_entry_column(Fn801AC48CTask *self);
+
+#pragma fp_contract on
+void shop_wanted_list_window_task(Fn801AC48CTask *self) {
+    Fn801AC48CPayload30 *state;
+    Fn801AC48CPayload28 *payload;
+    void *renderer;
+    f32 saved;
+
+    switch (self->state_19) {
+    case 0:
+    case 0xfe:
+        if (self->payload_24->mode == 1) {
+            break;
+        }
+
+        panel_record_step(self->payload_28);
+        renderer = lbl_803082D0 + 8;
+        menu_sprites_draw_run(
+            renderer,
+            lbl_802B6EE8,
+            (void *)4,
+            self->payload_28->field_00,
+            lbl_8034B878,
+            lbl_8034B878,
+            &self->payload_28->field_04);
+
+        lbl_80347198 = self->payload_30->field_1a;
+        self->payload_30->field_0c = (f32)(self->payload_30->field_1a * 0x18);
+
+        payload = self->payload_28;
+        state = self->payload_30;
+        if ((state->field_1f & 1) != 0 && state->field_1e != 0xff) {
+            f32 sine = lbl_8034B8A4;
+
+                if ((state->field_1f & 2) != 0) {
+                    state->field_00 = payload->field_04 + state->field_08;
+                    state->field_04 = payload->field_08 + state->field_0c;
+                    state->field_10 = lbl_8034B8D0 *
+                                      angle_cosine_16bit(state->field_14) + lbl_8034B878;
+                    state->field_14 += 0x800;
+                    sine = state->field_10;
+                }
+
+                menu_sprites_draw_placed_list(
+                    renderer,
+                    lbl_802B6A64,
+                    1,
+                    payload->field_00,
+                    sine,
+                    lbl_8034B878,
+                    state,
+                    state->field_1e);
+        }
+
+        saved = text_style_get_depth();
+        text_colour_stack_push();
+        text_style_set_colour(0xff201008);
+        menu_draw_eight_entry_column(self);
+        text_style_set_depth(lbl_8034B8B4 + self->payload_28->field_00);
+        text_colour_stack_pop(1);
+        text_style_set_depth(saved);
+        break;
+    case 0xff:
+        panel_record_empty_stub();
+        self->flags_18 |= 0x40;
+        break;
+    }
+}
+#pragma fp_contract reset

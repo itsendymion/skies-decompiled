@@ -1,0 +1,117 @@
+typedef unsigned int u32;
+typedef signed int s32;
+typedef float f32;
+
+typedef struct Fn8009FDA0Vec3 {
+    f32 x;
+    f32 y;
+    f32 z;
+} Fn8009FDA0Vec3;
+
+typedef struct Fn8009FDA0Angles {
+    s32 x;
+    s32 y;
+    s32 z;
+} Fn8009FDA0Angles;
+
+typedef struct Fn8009FDA0State {
+    Fn8009FDA0Vec3 first_state;
+    Fn8009FDA0Angles second_state;
+} Fn8009FDA0State;
+
+typedef struct Fn8009FDA0Object {
+    unsigned char pad_000[0x104];
+    Fn8009FDA0State state;
+    unsigned char pad_11c[0xAC];
+    void *resource_1c8;
+} Fn8009FDA0Object;
+
+extern const char lbl_802B0E30[];
+extern const f32 lbl_80348D70;
+__declspec(section ".sdata2") extern const char lbl_80348D98[];
+__declspec(section ".sdata2") extern const char lbl_80348DA0[];
+__declspec(section ".sdata2") extern const char lbl_80348DA8[];
+extern u32 party_route[];
+extern int actor_model_class;
+
+extern s32 fn_8025EF88(const char *name, const char *resource);
+extern void *actor_node_pose_sample(Fn8009FDA0Object *object, u32 mode, f32 *first,
+                         int first_mode);
+
+void *actor_node_pose_sample_at(Fn8009FDA0Object *object, s32 mode, f32 *first,
+                  s32 first_mode, f32 *second, s32 *second_mode,
+                  u32 final_mode)
+{
+    const char *table = lbl_802B0E30;
+
+    if (fn_8025EF88(table + 0x100,
+                    (const char *)object->resource_1c8 + 0x24) == 0) {
+        actor_model_class = 3;
+    } else if (fn_8025EF88(table + 0x110,
+                           (const char *)object->resource_1c8 + 0x24) == 0) {
+        actor_model_class = 4;
+    } else {
+        s32 in_special_range = 0;
+
+        if ((s32)party_route[1] >= 500 &&
+            (s32)party_route[1] < 600) {
+            in_special_range = 1;
+        }
+
+        if ((in_special_range ? 1 : 0) == 0) {
+            if (fn_8025EF88(table + 0x120,
+                            (const char *)object->resource_1c8 + 0x24) == 0) {
+                actor_model_class = 2;
+            } else if (fn_8025EF88(lbl_80348D98,
+                                   (const char *)object->resource_1c8 + 0x24) == 0 ||
+                       fn_8025EF88(lbl_80348DA0,
+                                   (const char *)object->resource_1c8 + 0x24) == 0 ||
+                       fn_8025EF88(table + 0x130,
+                                   (const char *)object->resource_1c8 + 0x24) == 0) {
+                actor_model_class = 1;
+            } else if (fn_8025EF88(lbl_80348DA8,
+                                   (const char *)object->resource_1c8 + 0x24) == 0) {
+                actor_model_class = 5;
+            } else {
+                actor_model_class = 0;
+            }
+        } else {
+            actor_model_class = 0;
+        }
+    }
+
+    mode &= 0x3FFFFFFF;
+    if (final_mode != 0) {
+        mode |= 0x80000000;
+    }
+
+    if (second != 0 || second_mode != 0) {
+        Fn8009FDA0Vec3 saved_first = object->state.first_state;
+        Fn8009FDA0Angles saved_second = object->state.second_state;
+        void *result;
+
+        if (second != 0) {
+            object->state.first_state = *(Fn8009FDA0Vec3 *)second;
+        } else {
+            object->state.first_state.z = lbl_80348D70;
+            object->state.first_state.y = lbl_80348D70;
+            object->state.first_state.x = lbl_80348D70;
+        }
+
+        if (second_mode != 0) {
+            object->state.second_state = *(Fn8009FDA0Angles *)second_mode;
+        } else {
+            object->state.second_state.z = 0;
+            object->state.second_state.y = 0;
+            object->state.second_state.x = 0;
+        }
+
+        result = actor_node_pose_sample(object, mode | 0x40000000, first, first_mode);
+
+        object->state.first_state = saved_first;
+        object->state.second_state = saved_second;
+        return result;
+    } else {
+        return actor_node_pose_sample(object, mode, first, first_mode);
+    }
+}

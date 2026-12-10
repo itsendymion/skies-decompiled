@@ -1,0 +1,39 @@
+typedef signed char s8;
+typedef signed short s16;
+typedef signed int s32;
+typedef unsigned char u8;
+
+typedef struct Fn801BE608Row {
+    char pad_00[0x0E];
+    u8 upper_0E;
+    u8 lower_0F;
+    char pad_10[0x18];
+} Fn801BE608Row;
+
+extern u8 lbl_803473BE;
+extern Fn801BE608Row discovery_entries[];
+
+static inline s32 row_level_rank(s16 index)
+{
+    u8 level = lbl_803473BE;
+    s8 result;
+
+    if (index == -1) {
+        return -1;
+    }
+    if (level >= 0x18) {
+        return -1;
+    }
+    result = 0;
+    if (level >= discovery_entries[index].upper_0E) {
+        result = 2;
+    } else if (level >= discovery_entries[index].lower_0F) {
+        result = 1;
+    }
+    return result;
+}
+
+s32 discovery_rank_for_level(s16 index)
+{
+    return row_level_rank(index);
+}

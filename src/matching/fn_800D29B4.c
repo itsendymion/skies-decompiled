@@ -1,0 +1,87 @@
+typedef signed int s32;
+typedef unsigned short u16;
+
+typedef struct Fn800D29B4Object {
+    char pad_00[0x34];
+    void *target_34;
+} Fn800D29B4Object;
+
+typedef struct Fn800D29B4Node {
+    char pad_00[0x04];
+    Fn800D29B4Object *object_04;
+    char pad_08[0x28];
+    struct Fn800D29B4Node *next_30;
+} Fn800D29B4Node;
+
+extern s32 field_data_registry_count;
+extern Fn800D29B4Node *field_data_registry;
+extern char lbl_802B1578[];
+
+extern Fn800D29B4Object *field_record_find_id(Fn800D29B4Object *object, u16 index);
+extern Fn800D29B4Object *field_record_find_key(Fn800D29B4Object *object, u16 index);
+extern void debug_print_compiled_out(const char *format, ...);
+
+void light_area_mark_targets(void *target, Fn800D29B4Object *self, s32 *list)
+{
+    Fn800D29B4Node *node;
+    s32 count;
+    s32 index;
+    Fn800D29B4Object *candidate;
+    s32 *cursor;
+    Fn800D29B4Object *found = 0;
+    Fn800D29B4Object *object;
+
+    if (list == 0) {
+        return;
+    }
+    if ((count = *list) > 0) {
+        cursor = list + 1;
+        do {
+            index = *cursor;
+            if (index >= 0) {
+                object = field_record_find_id(self, (u16)index);
+                if (object != 0) {
+                    object->target_34 = target;
+                } else {
+                    debug_print_compiled_out(lbl_802B1578, index);
+                }
+            } else {
+                if (found != 0) {
+                    object = field_record_find_key(found, (u16)index);
+                } else {
+                    object = 0;
+                }
+                if (object == 0) {
+                    if (field_data_registry_count > 0) {
+                        if (found == 0) {
+                            node = field_data_registry;
+                            while (node != 0 && object == 0) {
+                                candidate = node->object_04;
+                                if (candidate != 0 && self != candidate) {
+                                    object = field_record_find_key(candidate, (u16)index);
+                                }
+                                node = node->next_30;
+                            }
+                        } else {
+                            node = field_data_registry;
+                            while (node != 0 && object == 0) {
+                                candidate = node->object_04;
+                                if (candidate != 0 && self != candidate && found != candidate) {
+                                    object = field_record_find_key(candidate, (u16)index);
+                                }
+                                node = node->next_30;
+                            }
+                        }
+                        if (object != 0) {
+                            object->target_34 = target;
+                            found = candidate;
+                        }
+                    }
+                } else {
+                    object->target_34 = target;
+                }
+            }
+            cursor++;
+        } while (--count > 0);
+    }
+}

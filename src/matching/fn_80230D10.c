@@ -1,0 +1,79 @@
+typedef signed short s16;
+typedef signed int s32;
+typedef unsigned char u8;
+typedef unsigned short u16;
+
+typedef struct Fn80230D10Records {
+    s16 *primary_00;
+    s16 *secondary_04;
+} Fn80230D10Records;
+
+typedef struct Fn80230D10Input {
+    u8 pad_00[4];
+    Fn80230D10Records *records_04;
+} Fn80230D10Input;
+
+s32 chunk_edit_find_chunk(u8 kind, Fn80230D10Input *input, s16 **out) {
+    Fn80230D10Records *records;
+    s16 *record;
+    s16 code;
+    s32 swapped;
+    u8 step;
+    u16 count;
+    u8 c;
+
+    records = input->records_04;
+    step = 1;
+    if (records == 0) {
+        *out = 0;
+        return 0;
+    }
+    if (kind >= 0x20 && kind < 0x38) {
+        record = records->primary_00;
+        step = 2;
+        swapped = 1;
+    } else {
+        record = records->secondary_04;
+        swapped = 0;
+    }
+    if (record == 0) {
+        return 0;
+    }
+    if (swapped) {
+        code = record[1];
+    } else {
+        code = record[0];
+    }
+    while ((code & 0xFF) != 0xFF) {
+        if (swapped) {
+            count = record[0];
+            code = record[1];
+            record += 2;
+        } else {
+            count = record[1];
+            code = record[0];
+            record += 2;
+        }
+        c = code;
+        if (c == kind) {
+            *out = record - 2;
+            return 1;
+        }
+        if (step > 1) {
+            return 0;
+        }
+        if ((u8)c < 1) {
+            record -= 1;
+        } else if ((u8)c < 8) {
+            record -= 1;
+        } else if ((u8)c >= 0x10) {
+            count = count * step;
+            while (count != 0) {
+                record += 1;
+                count--;
+            }
+        }
+    }
+    *out = 0;
+    return 0;
+}

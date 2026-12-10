@@ -1,0 +1,96 @@
+typedef unsigned char u8;
+typedef unsigned int u32;
+
+typedef struct Fn801852F8Record {
+    u32 field_00;
+    u32 field_04;
+    u32 field_08;
+    u32 field_0C;
+} Fn801852F8Record;
+
+typedef struct Fn801852F8Owner {
+    u8 pad_00[0x24];
+    Fn801852F8Record **slot_24;
+} Fn801852F8Owner;
+
+typedef struct Fn801852F8Entry {
+    u8 pad_00[0x24];
+    u8 *payload_24;
+} Fn801852F8Entry;
+
+typedef struct Fn801852F8Global {
+    u8 pad_00[0x10];
+    Fn801852F8Entry *entries[0x100];
+} Fn801852F8Global;
+
+extern Fn801852F8Global menu_screen_table;
+extern Fn801852F8Owner *field_menu_root;
+extern void *lbl_80347154;
+extern int lbl_803470C8;
+
+extern void formation_screen_follow_mode_change(void);
+extern int field_menu_any_node_box_busy(void);
+extern int menu_input_fires(void *manager, int input);
+extern int menu_mask_next_enabled(u32 mask, int step, int value, int minimum, int maximum);
+extern void field_menu_resolve_resource_slot(int slot);
+extern void panel_record_set_animation_state(void *record, int field_42, int field_48);
+
+int formation_screen_input(void)
+{
+    int index;
+    u8 *ui_record;
+    Fn801852F8Record *record = field_menu_root->slot_24[0];
+
+    formation_screen_follow_mode_change();
+    if (lbl_803470C8 == 1) {
+        if (field_menu_any_node_box_busy() == 0) {
+            lbl_803470C8 = 0;
+        }
+        goto done;
+    }
+
+    if (menu_input_fires(lbl_80347154, 5) != 0) {
+        record->field_08 = record->field_04;
+        record->field_04 = menu_mask_next_enabled(record->field_0C, 1,
+                                       record->field_04, 0, 7);
+        goto dispatch;
+    }
+
+    if (menu_input_fires(lbl_80347154, 4) != 0) {
+        record->field_08 = record->field_04;
+        record->field_04 = menu_mask_next_enabled(record->field_0C, -1,
+                                       record->field_04, 0, 7);
+        goto dispatch;
+    }
+
+    if (menu_input_fires(lbl_80347154, 2) != 0) {
+        field_menu_resolve_resource_slot(2);
+        return 1;
+    }
+
+    if (menu_input_fires(lbl_80347154, 1) != 0) {
+        return -1;
+    }
+
+    if (menu_input_fires(lbl_80347154, 0x11) == 0 &&
+        menu_input_fires(lbl_80347154, 0x10) == 0) {
+        goto done;
+    }
+
+    record->field_08 = record->field_04;
+    record->field_04 = 4;
+    field_menu_resolve_resource_slot(2);
+    return 1;
+
+dispatch:
+    index = record->field_04 + 0x1A;
+    ui_record = menu_screen_table.entries[index]->payload_24 + 8;
+    panel_record_set_animation_state(ui_record, 0x15, 0);
+    field_menu_resolve_resource_slot(4);
+    index = record->field_08 + 0x1A;
+    ui_record = menu_screen_table.entries[index]->payload_24 + 8;
+    panel_record_set_animation_state(ui_record, 0x14, 0);
+
+done:
+    return 0;
+}

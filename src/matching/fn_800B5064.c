@@ -1,0 +1,183 @@
+typedef unsigned char u8;
+typedef unsigned int u32;
+
+typedef struct Fn800B5064Task Fn800B5064Task;
+typedef struct Fn800B5064Owner Fn800B5064Owner;
+typedef struct Fn800B5064Container Fn800B5064Container;
+typedef struct Fn800B5064Settings Fn800B5064Settings;
+typedef struct Fn800B5064Record Fn800B5064Record;
+typedef struct Fn800B5064Resource Fn800B5064Resource;
+typedef struct Fn800B5064Node Fn800B5064Node;
+
+struct Fn800B5064Task {
+    u8 pad_00[0x18];
+    u8 flags_18;
+    u8 state_19;
+    u8 pad_1a[6];
+    float value_20;
+    Fn800B5064Owner *owner_24;
+};
+
+struct Fn800B5064Settings {
+    u32 frame_00;
+};
+
+struct Fn800B5064Container {
+    u8 pad_00[0x10];
+    Fn800B5064Settings *settings_10;
+};
+
+struct Fn800B5064Record {
+    u8 pad_000[0x1a0];
+    u32 callback_1a0;
+    u8 pad_1a4[0xbc];
+    u32 callback_260;
+    u8 pad_264[0xb8];
+    u32 callback_31c;
+};
+
+struct Fn800B5064Node {
+    u8 pad_00[0x7c];
+    Fn800B5064Node *next_7c;
+};
+
+struct Fn800B5064Resource {
+    u8 pad_000[0x108];
+    Fn800B5064Node *head_108;
+    Fn800B5064Node *field_10c;
+};
+
+struct Fn800B5064Owner {
+    u8 pad_000[0x8];
+    u32 field_008;
+    u8 pad_00c[0xc];
+    u32 flags_018;
+    u8 pad_01c[0x1ac];
+    Fn800B5064Container *container_1c8;
+    u8 pad_1cc[0xc];
+    Fn800B5064Record *record_1d8;
+    u8 pad_1dc[0x8c];
+    Fn800B5064Resource *resource_268;
+    u8 field_26c;
+};
+
+extern const float lbl_80348F38;
+extern void actor_script_state_create(Fn800B5064Task *task);
+extern void script_actor_step(Fn800B5064Owner *owner);
+extern void actor_script_state_free(Fn800B5064Owner *owner);
+extern void *arena_allocate_counted_list0(u32 heap, u32 size);
+extern void arena_free_list0(void *resource);
+extern void route_task_release(Fn800B5064Task *task);
+extern void effect_callback0_empty(void);
+extern void particle_emitter_callback13(void);
+extern void radial_ring_mesh_build(Fn800B5064Owner *owner, Fn800B5064Resource *resource);
+extern void radial_mesh_step(Fn800B5064Task *task, Fn800B5064Owner *owner);
+
+void radial_mesh_task_twin(Fn800B5064Task *task) {
+    Fn800B5064Owner *owner;
+    Fn800B5064Record *record;
+    Fn800B5064Node *node;
+    Fn800B5064Resource *resource;
+    int state;
+
+    owner = task->owner_24;
+    if ((task->flags_18 & 0x20) != 0) {
+        task->state_19 = 0xff;
+    }
+
+    state = task->state_19;
+    if (state == 4) {
+        goto state_4;
+    }
+    if (state < 4) {
+        if (state == 1) {
+            goto state_1;
+        }
+        if (state >= 1) {
+            goto state_2_dispatch;
+        }
+        if (state >= 0) {
+            goto state_0;
+        }
+        goto done;
+    state_2_dispatch:
+        if (state >= 3) {
+            goto state_cleanup;
+        }
+        goto state_2;
+    }
+    if (state == 0xff) {
+        goto state_cleanup;
+    }
+    if (state >= 0xff) {
+        return;
+    }
+    return;
+
+state_0:
+    task->pad_1a[1] = 0xfa;
+    owner->field_26c = 1;
+    actor_script_state_create(task);
+    record = owner->record_1d8;
+    if (record != 0) {
+        record->callback_1a0 = 0;
+        record->callback_260 = (u32)effect_callback0_empty;
+        record->callback_31c = (u32)particle_emitter_callback13;
+    }
+    owner->resource_268 = (Fn800B5064Resource *)arena_allocate_counted_list0(1, 0x114);
+    owner->flags_018 |= 0x1800;
+    owner->field_008 = 0;
+    radial_ring_mesh_build(owner, owner->resource_268);
+    task->state_19 = 1;
+    task->value_20 = lbl_80348F38;
+
+state_1:
+    script_actor_step(owner);
+    goto done;
+
+state_2:
+    radial_mesh_step(task, owner);
+    goto done;
+
+state_cleanup:
+    actor_script_state_free(owner);
+    resource = owner->resource_268;
+    if (resource != 0) {
+        node = resource->head_108;
+        if (node != 0) {
+            goto node_loop_check;
+        } else {
+            goto resource_release;
+        }
+    node_loop_body:
+        {
+            Fn800B5064Node *old_node = node;
+            node = node->next_7c;
+            if (old_node != 0) {
+                arena_free_list0(old_node);
+            }
+        }
+    node_loop_check:
+        if (node != 0) {
+            goto node_loop_body;
+        }
+        resource->field_10c = 0;
+        resource->head_108 = 0;
+    resource_release:
+        resource = owner->resource_268;
+        if (resource != 0) {
+            arena_free_list0(resource);
+            owner->resource_268 = 0;
+        }
+    }
+resource_cleanup_done:
+    route_task_release(task);
+    goto done;
+
+state_4:
+    if (owner->container_1c8->settings_10->frame_00 >= 0x33) {
+        task->state_19 = 0;
+    }
+done:
+    ;
+}

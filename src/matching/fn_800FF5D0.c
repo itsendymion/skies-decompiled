@@ -1,0 +1,34 @@
+typedef signed int s32;
+typedef unsigned int u32;
+
+extern u32 event_flag_bits[];
+extern char lbl_802B2308[];
+extern char lbl_802B2328[];
+
+extern void debug_print_compiled_out(const char *format, ...);
+extern s32 party_remove_member(s32 index);
+
+void party_member_leave(s32 index)
+{
+    u32 joined_word;
+    int joined_bit;
+    u32 slot;
+    s32 flag;
+
+    if (index < 0 || index >= 6) {
+        debug_print_compiled_out(lbl_802B2308);
+    }
+    slot = index + 0x408;
+    joined_word = slot >> 5;
+    joined_bit = 1 << (slot & 0x1F);
+    flag = event_flag_bits[joined_word] & joined_bit;
+    flag = flag != 0;
+    if (flag) {
+        if (party_remove_member(index) == 0) {
+            debug_print_compiled_out(lbl_802B2328);
+        }
+        event_flag_bits[joined_word] &= ~joined_bit;
+        slot = index + 0x402;
+        event_flag_bits[slot >> 5] |= 1 << (slot & 0x1F);
+    }
+}

@@ -1,0 +1,47 @@
+typedef unsigned char u8;
+typedef unsigned int u32;
+
+typedef struct Fn80014AB8Object {
+    u8 pad_00[0x68];
+    u32 flags_68;
+} Fn80014AB8Object;
+
+typedef struct Fn80014AB8Globals {
+    u8 pad_00[0x40];
+    Fn80014AB8Object *primary_40;
+    Fn80014AB8Object *secondary_44;
+    u8 pad_48[0x40];
+    u8 data_88[0x17C];
+} Fn80014AB8Globals;
+
+extern Fn80014AB8Globals battle_camera_globals;
+extern void render_camera_set_defaults(void *object);
+extern void *memset(void *destination, int value, unsigned int size);
+
+void battle_camera_install_body(u8 selector, Fn80014AB8Object *object)
+{
+    if (object != 0) {
+        render_camera_set_defaults(object);
+    }
+
+    switch (selector) {
+    case 0:
+        if (battle_camera_globals.secondary_44 != 0) {
+            battle_camera_globals.secondary_44->flags_68 |= 0x20000000U;
+        }
+        battle_camera_globals.secondary_44 = object;
+        break;
+    case 1:
+        if (battle_camera_globals.primary_40 != 0) {
+            battle_camera_globals.primary_40->flags_68 |= 0x20000000U;
+        }
+        battle_camera_globals.primary_40 = object;
+        memset(battle_camera_globals.data_88, 0, sizeof(battle_camera_globals.data_88));
+        break;
+    case 2:
+        if (battle_camera_globals.primary_40 != 0) {
+            battle_camera_globals.primary_40->flags_68 |= 0x20000000U;
+        }
+        break;
+    }
+}

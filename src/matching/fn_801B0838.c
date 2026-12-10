@@ -1,0 +1,76 @@
+typedef signed char s8;
+typedef unsigned char u8;
+typedef signed short s16;
+typedef unsigned short u16;
+typedef signed int s32;
+typedef float f32;
+
+typedef struct Fn801B0838Payload28 {
+    u8 pad_00[0x24];
+    f32 x_24;
+    f32 y_28;
+    u8 pad_2c[0x20];
+    void *name_4c;
+    u8 pad_50[4];
+    u16 kind_54;
+    u16 member_56;
+} Fn801B0838Payload28;
+
+typedef struct Fn801B0838Task {
+    u8 pad_00[0x28];
+    Fn801B0838Payload28 *payload28;
+} Fn801B0838Task;
+
+typedef struct Fn801B0838Member {
+    u8 pad_00;
+    s8 level_01;
+    s8 hp_02;
+    s8 mp_03;
+    u8 pad_04[8];
+    s16 hp_max_0C;
+    s16 mp_max_0E;
+    u8 pad_10[0x14];
+} Fn801B0838Member;
+
+typedef struct Fn801B0838RootData {
+    u8 pad_00[0x3C];
+    Fn801B0838Member members_3C[1];
+} Fn801B0838RootData;
+
+typedef struct Fn801B0838Root {
+    u8 pad_00[0x24];
+    Fn801B0838RootData *field_24;
+} Fn801B0838Root;
+
+extern Fn801B0838Root *shop_screen_task;
+__declspec(section ".sdata2") extern char lbl_8034B944[];
+__declspec(section ".sdata2") extern char lbl_8034B94C[];
+__declspec(section ".sdata2") extern char lbl_8034B954[];
+
+extern void text_style_set_colour(s32 color);
+extern void text_queue_at_position(s32 x, s32 y, void *text);
+extern void text_queue_number(s32 x, s32 y, s32 value, s32 format);
+
+void shop_draw_member_level_hp_mp(Fn801B0838Task *self) {
+    text_style_set_colour(0xff201008);
+    text_queue_at_position((s32)(86.0f + self->payload28->x_24), (s32)(6.0f + self->payload28->y_28),
+                self->payload28->name_4c);
+    text_queue_at_position((s32)(224.0f + self->payload28->x_24), (s32)(6.0f + self->payload28->y_28),
+                lbl_8034B944);
+    text_queue_at_position((s32)(86.0f + self->payload28->x_24), (s32)(30.0f + self->payload28->y_28),
+                lbl_8034B94C);
+    text_queue_at_position((s32)(224.0f + self->payload28->x_24), (s32)(30.0f + self->payload28->y_28),
+                lbl_8034B954);
+    if (self->payload28->kind_54 != 4) {
+        text_queue_number((s32)(248.0f + self->payload28->x_24), (s32)(6.0f + self->payload28->y_28),
+                    shop_screen_task->field_24->members_3C[self->payload28->member_56].level_01, 0xc002);
+        text_queue_number((s32)(248.0f + self->payload28->x_24), (s32)(30.0f + self->payload28->y_28),
+                    shop_screen_task->field_24->members_3C[self->payload28->member_56].hp_02, 0xc002);
+        text_queue_number((s32)(284.0f + self->payload28->x_24), (s32)(30.0f + self->payload28->y_28),
+                    shop_screen_task->field_24->members_3C[self->payload28->member_56].mp_03, 0xc002);
+        text_queue_number((s32)(110.0f + self->payload28->x_24), (s32)(30.0f + self->payload28->y_28),
+                    shop_screen_task->field_24->members_3C[self->payload28->member_56].hp_max_0C, 0xc004);
+        text_queue_number((s32)(170.0f + self->payload28->x_24), (s32)(30.0f + self->payload28->y_28),
+                    shop_screen_task->field_24->members_3C[self->payload28->member_56].mp_max_0E, 0xc004);
+    }
+}

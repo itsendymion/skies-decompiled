@@ -1,0 +1,60 @@
+typedef signed short s16;
+typedef unsigned int u32;
+
+typedef struct IndexedStateRecord {
+    s16 field_00;
+    s16 type_02;
+    s16 field_04;
+    s16 value_06;
+    u32 flags_08;
+    u32 field_0C;
+    u32 field_10;
+    u32 field_14;
+} IndexedStateRecord;
+
+typedef struct State80075C70 {
+    unsigned char pad_00[0x64];
+    s16 value_64;
+    unsigned char pad_66[0x76];
+    IndexedStateRecord *records_DC;
+    unsigned char pad_E0[0x10];
+    u32 flags_F0;
+    unsigned char pad_F4[0x110];
+    s16 alternate_204;
+} State80075C70;
+
+typedef struct Middle80075C70 {
+    unsigned char pad_00[0x4C];
+    State80075C70 *state_4C;
+} Middle80075C70;
+
+typedef struct Root80075C70 {
+    unsigned char pad_00[0x24];
+    Middle80075C70 *middle_24;
+} Root80075C70;
+
+extern int battle_actor_find_record(Middle80075C70 *middle, s16 mode, s16 variant);
+
+int battle_character_motion_matches_action(Root80075C70 *root, s16 mode, s16 variant) {
+    Middle80075C70 *middle = root->middle_24;
+    State80075C70 *state = middle->state_4C;
+    int index;
+    s16 value;
+
+    if (state->flags_F0 & 2) {
+        index = battle_actor_find_record(middle, mode, variant);
+
+        if ((mode == 2 || mode == 7) && state->alternate_204 != 0) {
+            value = state->records_DC[state->alternate_204].value_06;
+        } else {
+            value = state->records_DC[(s16)index].value_06;
+        }
+
+        if (state->value_64 == value) {
+            return 1;
+        } else {
+            return 0;
+        }
+    }
+    return 0;
+}

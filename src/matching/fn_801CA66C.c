@@ -1,0 +1,32 @@
+typedef signed char s8;
+
+typedef struct Fn801CA66CState {
+    char pad[0x24];
+    int *values;
+} Fn801CA66CState;
+
+extern int flag_40f_test(s8 selector);
+extern int lbl_802C3EA8[];
+
+void ending_fill_credit_entries(Fn801CA66CState *state)
+{
+    int i;
+    int offset;
+    int j;
+
+    for (i = 0; i < 0x21; i++) {
+        state->values[i + 8] = i;
+    }
+    for (; i < 0x24; i++) {
+        state->values[i + 8] = 0;
+    }
+    j = 0;
+    offset = 0x20;
+    for (; j < 0x16; offset += 4, j++) {
+        if (flag_40f_test((s8)j) != 0) {
+            *(int *)((char *)state->values + offset + 0x20) = lbl_802C3EA8[j];
+        } else {
+            *(int *)((char *)state->values + offset + 0x20) = 0;
+        }
+    }
+}

@@ -1,0 +1,777 @@
+{
+  "headers": {
+    "scpteve_rodata.h": {
+      "description": "scpteve.c .rodata pool (discovery texts, unlock/reward tables, two embedded scripts, messages); read by script_cmd_hakken and script_cmd_treasure.",
+      "base": "0x802D5648",
+      "size": "0x1009",
+      "objects": [
+        {
+          "kind": "cstrings",
+          "offset": "0x000",
+          "end": "0x2F8",
+          "prefix": "SCPTEVE_TEXT"
+        },
+        {
+          "kind": "records",
+          "offset": "0x2F8",
+          "count": 21,
+          "format": ">iI",
+          "macro": "SCPTEVE_UNLOCK_CHOICES"
+        },
+        {
+          "kind": "records",
+          "offset": "0x3A0",
+          "count": 119,
+          "format": ">II",
+          "macro": "SCPTEVE_REWARDS"
+        },
+        {
+          "kind": "cstrings",
+          "offset": "0x758",
+          "end": "0xC04",
+          "prefix": "SCPTEVE_TEXT"
+        },
+        {
+          "kind": "words",
+          "offset": "0xC04",
+          "count": 31,
+          "macro": "SCPTEVE_SCRIPT_C04"
+        },
+        {
+          "kind": "words",
+          "offset": "0xC80",
+          "count": 15,
+          "macro": "SCPTEVE_SCRIPT_C80"
+        },
+        {
+          "kind": "cstrings",
+          "offset": "0xCBC",
+          "end": "0xFB4",
+          "prefix": "SCPTEVE_TEXT"
+        },
+        {
+          "kind": "cstrings",
+          "offset": "0xFB4",
+          "end": "0x1009",
+          "prefix": "SCPTEVE_TEXT"
+        }
+      ]
+    },
+    "battle_802E6B30.h": {
+      "description": "ship_combination_start battle command-combination tables (.data pool: triplet records, input/row/selection byte maps).",
+      "base": "0x802E6B30",
+      "size": "0x3C0",
+      "objects": [
+        {
+          "kind": "records",
+          "offset": "0x000",
+          "count": 44,
+          "format": ">iii",
+          "macro": "TBL_RECORDS"
+        },
+        {
+          "kind": "records",
+          "offset": "0x210",
+          "count": 72,
+          "format": ">bbb",
+          "macro": "TBL_INPUT"
+        },
+        {
+          "kind": "records",
+          "offset": "0x2E8",
+          "count": 24,
+          "format": ">bbb",
+          "macro": "TBL_ROWS"
+        },
+        {
+          "kind": "records",
+          "offset": "0x330",
+          "count": 72,
+          "format": ">bb",
+          "macro": "TBL_SELECTION"
+        }
+      ]
+    },
+    "ship_802E4CB0.h": {
+      "description": "field_ship_ground_feet ship footprint .data pool: eight hull-box corners and the three ground-probe feet (read by ship_stop_find_ahead and field_ship_ground_feet).",
+      "base": "0x802E4CB0",
+      "size": "0x84",
+      "objects": [
+        {
+          "kind": "records",
+          "offset": "0x00",
+          "count": 8,
+          "format": ">fff",
+          "macro": "SHIP_BOX"
+        },
+        {
+          "kind": "record",
+          "offset": "0x60",
+          "format": ">fff",
+          "macro": "SHIP_FOOT_LEFT"
+        },
+        {
+          "kind": "record",
+          "offset": "0x6C",
+          "format": ">fff",
+          "macro": "SHIP_FOOT_RIGHT"
+        },
+        {
+          "kind": "record",
+          "offset": "0x78",
+          "format": ">fff",
+          "macro": "SHIP_FOOT_REAR"
+        }
+      ]
+    },
+    "menu_rodata.h": {
+      "description": "Menu status/equipment TU .rodata pool (menu item layouts, item lists, id tables, texts, stat columns); read by shop_item_detail_panel and shop_stat_comparison_page.",
+      "base": "0x802B6A18",
+      "size": "0x24D8",
+      "objects": [
+        {
+          "kind": "records",
+          "offset": "0x0000",
+          "count": 38,
+          "format": ">H",
+          "macro": "MENU_IDS_0000",
+          "symbol": "menu_ids_0000"
+        },
+        {
+          "kind": "records",
+          "offset": "0x004C",
+          "count": 7,
+          "format": ">HHfffHH",
+          "macro": "MENU_ITEMS_004C",
+          "symbol": "menu_items_004C"
+        },
+        {
+          "kind": "records",
+          "offset": "0x00D8",
+          "count": 8,
+          "format": ">H",
+          "macro": "MENU_IDS_00D8",
+          "symbol": "menu_ids_00D8"
+        },
+        {
+          "kind": "records",
+          "offset": "0x00E8",
+          "count": 6,
+          "format": ">H",
+          "macro": "MENU_IDS_00E8",
+          "symbol": "menu_ids_00E8"
+        },
+        {
+          "kind": "records",
+          "offset": "0x00F4",
+          "count": 4,
+          "format": ">HHfffHH",
+          "macro": "MENU_ITEMS_00F4",
+          "symbol": "menu_items_00F4"
+        },
+        {
+          "kind": "records",
+          "offset": "0x0144",
+          "count": 4,
+          "format": ">HHfffHH",
+          "macro": "MENU_ITEMS_0144",
+          "symbol": "menu_items_0144"
+        },
+        {
+          "kind": "records",
+          "offset": "0x0194",
+          "count": 4,
+          "format": ">HHfffHH",
+          "macro": "MENU_ITEMS_0194",
+          "symbol": "menu_items_0194"
+        },
+        {
+          "kind": "records",
+          "offset": "0x01E4",
+          "count": 4,
+          "format": ">HHfffHH",
+          "macro": "MENU_ITEMS_01E4",
+          "symbol": "menu_items_01E4"
+        },
+        {
+          "kind": "records",
+          "offset": "0x0234",
+          "count": 4,
+          "format": ">HHfffHH",
+          "macro": "MENU_ITEMS_0234",
+          "symbol": "menu_items_0234"
+        },
+        {
+          "kind": "records",
+          "offset": "0x0284",
+          "count": 4,
+          "format": ">HHfffHH",
+          "macro": "MENU_ITEMS_0284",
+          "symbol": "menu_items_0284"
+        },
+        {
+          "kind": "records",
+          "offset": "0x02D4",
+          "count": 4,
+          "format": ">HHfffHH",
+          "macro": "MENU_ITEMS_02D4",
+          "symbol": "menu_items_02D4"
+        },
+        {
+          "kind": "records",
+          "offset": "0x0324",
+          "count": 4,
+          "format": ">HHfffHH",
+          "macro": "MENU_ITEMS_0324",
+          "symbol": "menu_items_0324"
+        },
+        {
+          "kind": "records",
+          "offset": "0x0374",
+          "count": 1,
+          "format": ">HHfffHH",
+          "macro": "MENU_ITEMS_0374",
+          "symbol": "menu_items_0374"
+        },
+        {
+          "kind": "records",
+          "offset": "0x0388",
+          "count": 6,
+          "format": ">Pi",
+          "macro": "MENU_LISTS_0388",
+          "symbol": "menu_lists_0388"
+        },
+        {
+          "kind": "records",
+          "offset": "0x03B8",
+          "count": 2,
+          "format": ">HHfffHH",
+          "macro": "MENU_ITEMS_03B8",
+          "symbol": "menu_items_03B8"
+        },
+        {
+          "kind": "records",
+          "offset": "0x03E0",
+          "count": 4,
+          "format": ">HHfffHH",
+          "macro": "MENU_ITEMS_03E0",
+          "symbol": "menu_items_03E0"
+        },
+        {
+          "kind": "records",
+          "offset": "0x0430",
+          "count": 8,
+          "format": ">HHfffHH",
+          "macro": "MENU_ITEMS_0430",
+          "symbol": "menu_items_0430"
+        },
+        {
+          "kind": "records",
+          "offset": "0x04D0",
+          "count": 4,
+          "format": ">HHfffHH",
+          "macro": "MENU_ITEMS_04D0",
+          "symbol": "menu_items_04D0"
+        },
+        {
+          "kind": "records",
+          "offset": "0x0520",
+          "count": 10,
+          "format": ">HHfffHH",
+          "macro": "MENU_ITEMS_0520",
+          "symbol": "menu_items_0520"
+        },
+        {
+          "kind": "records",
+          "offset": "0x05E8",
+          "count": 6,
+          "format": ">HHfffHH",
+          "macro": "MENU_ITEMS_05E8",
+          "symbol": "menu_items_05E8"
+        },
+        {
+          "kind": "records",
+          "offset": "0x0660",
+          "count": 7,
+          "format": ">HHfffHH",
+          "macro": "MENU_ITEMS_0660",
+          "symbol": "menu_items_0660"
+        },
+        {
+          "kind": "records",
+          "offset": "0x06EC",
+          "count": 3,
+          "format": ">HHfffHH",
+          "macro": "MENU_ITEMS_06EC",
+          "symbol": "menu_items_06EC"
+        },
+        {
+          "kind": "records",
+          "offset": "0x0728",
+          "count": 2,
+          "format": ">HHfffHH",
+          "macro": "MENU_ITEMS_0728",
+          "symbol": "menu_items_0728"
+        },
+        {
+          "kind": "records",
+          "offset": "0x0750",
+          "count": 1,
+          "format": ">HHfffHH",
+          "macro": "MENU_ITEMS_0750",
+          "symbol": "menu_items_0750"
+        },
+        {
+          "kind": "records",
+          "offset": "0x0764",
+          "count": 4,
+          "format": ">Pi",
+          "macro": "MENU_LISTS_0764",
+          "symbol": "menu_lists_0764"
+        },
+        {
+          "kind": "records",
+          "offset": "0x0784",
+          "count": 7,
+          "format": ">HHfffHH",
+          "macro": "MENU_ITEMS_0784",
+          "symbol": "menu_items_0784"
+        },
+        {
+          "kind": "records",
+          "offset": "0x0810",
+          "count": 2,
+          "format": ">HHfffHH",
+          "macro": "MENU_ITEMS_0810",
+          "symbol": "menu_items_0810"
+        },
+        {
+          "kind": "records",
+          "offset": "0x0838",
+          "count": 2,
+          "format": ">HHfffHH",
+          "macro": "MENU_ITEMS_0838",
+          "symbol": "menu_items_0838"
+        },
+        {
+          "kind": "records",
+          "offset": "0x0860",
+          "count": 2,
+          "format": ">HHfffHH",
+          "macro": "MENU_ITEMS_0860",
+          "symbol": "menu_items_0860"
+        },
+        {
+          "kind": "records",
+          "offset": "0x0888",
+          "count": 2,
+          "format": ">HHfffHH",
+          "macro": "MENU_ITEMS_0888",
+          "symbol": "menu_items_0888"
+        },
+        {
+          "kind": "records",
+          "offset": "0x08B0",
+          "count": 2,
+          "format": ">HHfffHH",
+          "macro": "MENU_ITEMS_08B0",
+          "symbol": "menu_items_08B0"
+        },
+        {
+          "kind": "records",
+          "offset": "0x08D8",
+          "count": 1,
+          "format": ">HHfffHH",
+          "macro": "MENU_ITEMS_08D8",
+          "symbol": "menu_items_08D8"
+        },
+        {
+          "kind": "records",
+          "offset": "0x08EC",
+          "count": 5,
+          "format": ">Pi",
+          "macro": "MENU_LISTS_08EC",
+          "symbol": "menu_lists_08EC"
+        },
+        {
+          "kind": "records",
+          "offset": "0x0914",
+          "count": 2,
+          "format": ">HHfffHH",
+          "macro": "MENU_ITEMS_0914",
+          "symbol": "menu_items_0914"
+        },
+        {
+          "kind": "records",
+          "offset": "0x093C",
+          "count": 2,
+          "format": ">HHfffHH",
+          "macro": "MENU_ITEMS_093C",
+          "symbol": "menu_items_093C"
+        },
+        {
+          "kind": "records",
+          "offset": "0x0964",
+          "count": 2,
+          "format": ">HHfffHH",
+          "macro": "MENU_ITEMS_0964",
+          "symbol": "menu_items_0964"
+        },
+        {
+          "kind": "records",
+          "offset": "0x098C",
+          "count": 5,
+          "format": ">PHHii",
+          "macro": "MENU_GROUPS_098C",
+          "symbol": "menu_groups_098C"
+        },
+        {
+          "kind": "records",
+          "offset": "0x09DC",
+          "count": 4,
+          "format": ">HHfffHH",
+          "macro": "MENU_ITEMS_09DC",
+          "symbol": "menu_items_09DC"
+        },
+        {
+          "kind": "records",
+          "offset": "0x0A2C",
+          "count": 11,
+          "format": ">HHfffHH",
+          "macro": "MENU_ITEMS_0A2C",
+          "symbol": "menu_items_0A2C"
+        },
+        {
+          "kind": "records",
+          "offset": "0x0B08",
+          "count": 8,
+          "format": ">HHfffHH",
+          "macro": "MENU_ITEMS_0B08",
+          "symbol": "menu_items_0B08"
+        },
+        {
+          "kind": "records",
+          "offset": "0x0BA8",
+          "count": 8,
+          "format": ">HHfffHH",
+          "macro": "MENU_ITEMS_0BA8",
+          "symbol": "menu_items_0BA8"
+        },
+        {
+          "kind": "records",
+          "offset": "0x0C48",
+          "count": 8,
+          "format": ">HHfffHH",
+          "macro": "MENU_ITEMS_0C48",
+          "symbol": "menu_items_0C48"
+        },
+        {
+          "kind": "records",
+          "offset": "0x0CE8",
+          "count": 4,
+          "format": ">Pi",
+          "macro": "MENU_LISTS_0CE8",
+          "symbol": "menu_lists_0CE8"
+        },
+        {
+          "kind": "records",
+          "offset": "0x0D08",
+          "count": 4,
+          "format": ">HHfffHH",
+          "macro": "MENU_ITEMS_0D08",
+          "symbol": "menu_items_0D08"
+        },
+        {
+          "kind": "records",
+          "offset": "0x0D58",
+          "count": 3,
+          "format": ">HHfffHH",
+          "macro": "MENU_ITEMS_0D58",
+          "symbol": "menu_items_0D58"
+        },
+        {
+          "kind": "records",
+          "offset": "0x0D94",
+          "count": 1,
+          "format": ">HHfffHH",
+          "macro": "MENU_ITEMS_0D94",
+          "symbol": "menu_items_0D94"
+        },
+        {
+          "kind": "records",
+          "offset": "0x0DA8",
+          "count": 3,
+          "format": ">HHfffHH",
+          "macro": "MENU_ITEMS_0DA8",
+          "symbol": "menu_items_0DA8"
+        },
+        {
+          "kind": "records",
+          "offset": "0x0DE4",
+          "count": 7,
+          "format": ">HHfffHH",
+          "macro": "MENU_ITEMS_0DE4",
+          "symbol": "menu_items_0DE4"
+        },
+        {
+          "kind": "cstrings",
+          "offset": "0x0E70",
+          "end": "0x0E7C",
+          "prefix": "MENU_TEXT"
+        },
+        {
+          "kind": "records",
+          "offset": "0x0E7C",
+          "count": 7,
+          "format": ">Pi",
+          "macro": "MENU_LISTS_0E7C",
+          "symbol": "menu_lists_0E7C"
+        },
+        {
+          "kind": "records",
+          "offset": "0x0EB4",
+          "count": 7,
+          "format": ">HHfffHH",
+          "macro": "MENU_ITEMS_0EB4",
+          "symbol": "menu_items_0EB4"
+        },
+        {
+          "kind": "records",
+          "offset": "0x0F40",
+          "count": 7,
+          "format": ">HHfffHH",
+          "macro": "MENU_ITEMS_0F40",
+          "symbol": "menu_items_0F40"
+        },
+        {
+          "kind": "records",
+          "offset": "0x0FCC",
+          "count": 2,
+          "format": ">Pi",
+          "macro": "MENU_LISTS_0FCC",
+          "symbol": "menu_lists_0FCC"
+        },
+        {
+          "kind": "records",
+          "offset": "0x0FDC",
+          "count": 3,
+          "format": ">HHfffHH",
+          "macro": "MENU_ITEMS_0FDC",
+          "symbol": "menu_items_0FDC"
+        },
+        {
+          "kind": "records",
+          "offset": "0x1018",
+          "count": 2,
+          "format": ">HHfffHH",
+          "macro": "MENU_ITEMS_1018",
+          "symbol": "menu_items_1018"
+        },
+        {
+          "kind": "records",
+          "offset": "0x1040",
+          "count": 2,
+          "format": ">HHfffHH",
+          "macro": "MENU_ITEMS_1040",
+          "symbol": "menu_items_1040"
+        },
+        {
+          "kind": "records",
+          "offset": "0x1068",
+          "count": 2,
+          "format": ">HHfffHH",
+          "macro": "MENU_ITEMS_1068",
+          "symbol": "menu_items_1068"
+        },
+        {
+          "kind": "records",
+          "offset": "0x1090",
+          "count": 2,
+          "format": ">HHfffHH",
+          "macro": "MENU_ITEMS_1090",
+          "symbol": "menu_items_1090"
+        },
+        {
+          "kind": "records",
+          "offset": "0x10B8",
+          "count": 2,
+          "format": ">HHfffHH",
+          "macro": "MENU_ITEMS_10B8",
+          "symbol": "menu_items_10B8"
+        },
+        {
+          "kind": "records",
+          "offset": "0x10E0",
+          "count": 2,
+          "format": ">HHfffHH",
+          "macro": "MENU_ITEMS_10E0",
+          "symbol": "menu_items_10E0"
+        },
+        {
+          "kind": "records",
+          "offset": "0x1108",
+          "count": 6,
+          "format": ">Pi",
+          "macro": "MENU_LISTS_1108",
+          "symbol": "menu_lists_1108"
+        },
+        {
+          "kind": "records",
+          "offset": "0x1138",
+          "count": 1,
+          "format": ">HHfffHH",
+          "macro": "MENU_ITEMS_1138",
+          "symbol": "menu_items_1138"
+        },
+        {
+          "kind": "records",
+          "offset": "0x114C",
+          "count": 6,
+          "format": ">Pi",
+          "macro": "MENU_LISTS_114C",
+          "symbol": "menu_lists_114C"
+        },
+        {
+          "kind": "records",
+          "offset": "0x117C",
+          "count": 6,
+          "format": ">Pi",
+          "macro": "MENU_LISTS_117C",
+          "symbol": "menu_lists_117C"
+        },
+        {
+          "kind": "records",
+          "offset": "0x11AC",
+          "count": 3,
+          "format": ">HHfffHH",
+          "macro": "MENU_ITEMS_11AC",
+          "symbol": "menu_items_11AC"
+        },
+        {
+          "kind": "records",
+          "offset": "0x11E8",
+          "count": 1,
+          "format": ">HHfffHH",
+          "macro": "MENU_ITEMS_11E8",
+          "symbol": "menu_items_11E8"
+        },
+        {
+          "kind": "records",
+          "offset": "0x11FC",
+          "count": 4,
+          "format": ">HHfffHH",
+          "macro": "MENU_ITEMS_11FC",
+          "symbol": "menu_items_11FC"
+        },
+        {
+          "kind": "cstrings",
+          "offset": "0x124C",
+          "end": "0x2408",
+          "prefix": "MENU_TEXT"
+        },
+        {
+          "kind": "cstrings",
+          "offset": "0x2408",
+          "end": "0x241C",
+          "prefix": "MENU_TEXT"
+        },
+        {
+          "kind": "words",
+          "offset": "0x241C",
+          "count": 6,
+          "macro": "MENU_COLORS_241C",
+          "symbol": "menu_colors_241C"
+        },
+        {
+          "kind": "records",
+          "offset": "0x2434",
+          "count": 14,
+          "format": ">ff",
+          "macro": "STAT_POSITIONS_2434",
+          "symbol": "stat_positions_2434"
+        },
+        {
+          "kind": "records",
+          "offset": "0x24A4",
+          "count": 2,
+          "format": ">hhhh",
+          "macro": "STAT_COLUMNS_24A4",
+          "symbol": "stat_columns_24A4"
+        },
+        {
+          "kind": "records",
+          "offset": "0x24B4",
+          "count": 2,
+          "format": ">hhhh",
+          "macro": "STAT_COLUMNS_24B4",
+          "symbol": "stat_columns_24B4"
+        },
+        {
+          "kind": "records",
+          "offset": "0x24C4",
+          "count": 5,
+          "format": ">f",
+          "macro": "MENU_DEPTHS_24C4",
+          "symbol": "menu_depths_24C4"
+        }
+      ]
+    },
+    "battle_command_data.h": {
+      "description": ".data pool 0x802E6F58..0x802E7050 (index tables, command/item name pointer tables, id->kind byte maps); read by ship_command_packet_decode (pooled addressing) and by label from ship_side_classify_card, ship_command_card_display_record, ship_crew_subtract_hit, ship_side_apply_amount_and_status, ship_display_slots_rebuild, ship_command_summary_from_list, ship_side_entries_to_table.",
+      "base": "0x802E6F58",
+      "size": "0xF8",
+      "objects": [
+        {
+          "kind": "words",
+          "offset": "0x00",
+          "count": 4,
+          "macro": "BATTLE_COMMAND_KIND_INDEX"
+        },
+        {
+          "kind": "strptrs",
+          "offset": "0x10",
+          "count": 25,
+          "macro": "BATTLE_COMMAND_ITEM_NAMES"
+        },
+        {
+          "kind": "strptrs",
+          "offset": "0x74",
+          "count": 9,
+          "macro": "BATTLE_COMMAND_STATUS_NAMES"
+        },
+        {
+          "kind": "strptrs",
+          "offset": "0x98",
+          "count": 3,
+          "macro": "BATTLE_COMMAND_ACTION_NAMES"
+        },
+        {
+          "kind": "words",
+          "offset": "0xA4",
+          "count": 3,
+          "macro": "BATTLE_COMMAND_RANGE_INDEX"
+        },
+        {
+          "kind": "records",
+          "offset": "0xB0",
+          "count": 15,
+          "format": ">b",
+          "macro": "BATTLE_COMMAND_MAP_7"
+        },
+        {
+          "kind": "records",
+          "offset": "0xC0",
+          "count": 17,
+          "format": ">b",
+          "macro": "BATTLE_COMMAND_MAP_1EA"
+        },
+        {
+          "kind": "strptrs",
+          "offset": "0xD4",
+          "count": 9,
+          "macro": "BATTLE_COMMAND_FIXED_NAMES"
+        }
+      ]
+    }
+  }
+}

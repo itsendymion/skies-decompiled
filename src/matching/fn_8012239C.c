@@ -1,0 +1,141 @@
+typedef signed int s32;
+typedef unsigned char u8;
+typedef unsigned short u16;
+typedef unsigned int u32;
+typedef float f32;
+
+typedef struct Vec3f8012239C {
+    f32 x;
+    f32 y;
+    f32 z;
+} Vec3f8012239C;
+
+typedef struct Fn8012239CModel {
+    u8 pad_00[0x38];
+    u8 body_38[0x0C];
+    s32 rotation_44[3];
+} Fn8012239CModel;
+
+typedef struct Fn8012239CTarget {
+    u8 pad_00[0x38];
+    Vec3f8012239C position_38;
+    u8 pad_44[0x136];
+    u16 kind_17A;
+    u8 pad_17C[0x4C];
+    struct Fn8012239CTargetLink *link_1C8;
+} Fn8012239CTarget;
+
+typedef struct Fn8012239CTargetLink {
+    u8 pad_00[0x10];
+    u8 *frame_10;
+} Fn8012239CTargetLink;
+
+typedef struct Fn8012239CSlot {
+    u8 pad_00[0x24];
+    Fn8012239CTarget *target_24;
+} Fn8012239CSlot;
+
+typedef struct Fn8012239CAnchor {
+    u8 pad_00[0x10];
+    s32 flag_10;
+} Fn8012239CAnchor;
+
+typedef struct Fn8012239CContext {
+    u8 pad_00[0x10];
+    Fn8012239CSlot *slot_10;
+    u8 pad_14[0x54];
+    Fn8012239CAnchor anchor_68;
+} Fn8012239CContext;
+
+typedef struct Fn8012239COwner {
+    u8 pad_00[0x1E4];
+    Fn8012239CContext *context_1E4;
+    u8 pad_1E8[0x44];
+    u16 id_22C;
+    u16 id_22E;
+} Fn8012239COwner;
+
+typedef struct Fn8012239CObject {
+    u32 flags_00;
+    u8 pad_04[4];
+    s32 level_08;
+    u8 pad_0C[8];
+    Vec3f8012239C position_14;
+    u8 pad_20[0x0C];
+    void *body_2C;
+    u8 pad_30[8];
+    Vec3f8012239C angles_38;
+    u8 pad_44[0x20];
+    u16 id_64;
+    u16 id_66;
+    Fn8012239CTarget *target_68;
+    Fn8012239CModel *model_6C;
+    Fn8012239CModel *model_70;
+    Fn8012239CAnchor *anchor_74;
+    void *frame_78;
+} Fn8012239CObject;
+
+extern Fn8012239CModel *actor_find_by_id(u32 id);
+extern void script_request_queue_tag1(u16 id);
+extern void ship_object_screen_extent(Fn8012239CObject *object, Fn8012239COwner *owner);
+extern f32 points_distance_or_zero(Vec3f8012239C *a, Vec3f8012239C *b);
+extern s32 ship_entry_index_by_id(s32 kind);
+extern void ship_lane_sample_with_facing(Vec3f8012239C *angles, s32 mode, double value);
+extern void point_difference(Vec3f8012239C *out, const Vec3f8012239C *left, const Vec3f8012239C *right);
+extern void angle_pitch_and_yaw_of_vector(s32 rotation[3], const Vec3f8012239C *vector);
+extern void ship_shot_tama01_place(Fn8012239CObject *object, Fn8012239CModel *model);
+
+void ship_cannon_effect_anchor_setup(Fn8012239CObject *object, Fn8012239COwner *owner)
+{
+    u16 id;
+    Fn8012239CTarget *target;
+    s32 level;
+    Vec3f8012239C *position;
+    Vec3f8012239C *angles;
+    Fn8012239CContext *context;
+    Fn8012239CModel *model;
+    Vec3f8012239C delta;
+    Fn8012239CAnchor *anchor;
+
+    context = owner->context_1E4;
+    if (context == 0) {
+        return;
+    }
+    id = owner->id_22E;
+    object->id_66 = id;
+    model = actor_find_by_id(id);
+    object->model_70 = model;
+    if (model == 0) {
+        return;
+    }
+    id = owner->id_22C;
+    object->id_64 = id;
+    model = actor_find_by_id(id);
+    object->model_6C = model;
+    if (model == 0) {
+        return;
+    }
+    object->body_2C = object->model_70->body_38;
+    script_request_queue_tag1(id);
+    anchor = &context->anchor_68;
+    object->anchor_74 = anchor;
+    if (anchor->flag_10 != 0) {
+        object->flags_00 |= 1;
+    }
+    target = context->slot_10->target_24;
+    object->target_68 = target;
+    object->frame_78 = target->link_1C8->frame_10 + 0x3C;
+    ship_object_screen_extent(object, owner);
+    position = &object->position_14;
+    level = (s32)(0.2f * points_distance_or_zero(&target->position_38, position) + 1.0f);
+    if (level > 50) {
+        level = 50;
+    }
+    object->level_08 = level;
+    angles = &object->angles_38;
+    ship_lane_sample_with_facing(angles, ship_entry_index_by_id(target->kind_17A), (f32)level);
+    point_difference(&delta, angles, position);
+    angle_pitch_and_yaw_of_vector(object->model_6C->rotation_44, &delta);
+    ship_shot_tama01_place(object, object->model_6C);
+    object->flags_00 |= 0x40000000u;
+}

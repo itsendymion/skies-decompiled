@@ -1,0 +1,67 @@
+typedef signed char s8;
+typedef signed int s32;
+typedef unsigned char u8;
+typedef unsigned short u16;
+typedef float f32;
+
+typedef struct Fn80198CF4Node {
+    u8 pad0[0x24];
+    u8 *payload;
+} Fn80198CF4Node;
+
+extern u8 *field_menu_root;
+extern u8 menu_screen_table[];
+extern const f32 lbl_8034B484;
+extern const f32 lbl_8034B498;
+extern const f32 lbl_8034B4A0;
+extern const f32 lbl_8034B51C;
+
+extern void mode_label_node_task(void);
+extern void mode_label_node_init(s32 *arg0, s8 arg1, s8 arg2, f32 arg3);
+extern void party_panel_setup_state_by_variant(void *arg0, s8 arg1, f32 arg2);
+extern void *arena_allocate_tracked(s32 size);
+extern Fn80198CF4Node *task_set_task(void *owner, void (*callback)(void));
+
+void field_menu_create_nodes_1a_1d(void) {
+    s32 i;
+    Fn80198CF4Node *node;
+    u8 *payload;
+    u8 *inner;
+    f32 offset;
+
+    for (i = 0; i < 4; i++) {
+        node = task_set_task(field_menu_root, mode_label_node_task);
+        node->payload = arena_allocate_tracked(0xC0);
+        payload = node->payload;
+        *(s32 *)(payload + 0x00) = 0;
+        inner = arena_allocate_tracked(0x08);
+        *(u8 **)(payload + 0xBC) = inner;
+        mode_label_node_init((s32 *)inner, (s8)(i + 1), (s8)(i + 6), lbl_8034B484);
+        party_panel_setup_state_by_variant(node->payload + 0x74, (s8)(i + 6), lbl_8034B484);
+
+        *(f32 *)(payload + 0x14) = lbl_8034B4A0;
+        offset = lbl_8034B498 + (f32)(i * 0x40);
+        *(f32 *)(payload + 0x18) = offset;
+        *(f32 *)(payload + 0x0C) = lbl_8034B4A0;
+        *(f32 *)(payload + 0x10) = offset;
+        *(f32 *)(payload + 0x2C) = lbl_8034B4A0;
+        *(f32 *)(payload + 0x30) = lbl_8034B4A0;
+        *(f32 *)(payload + 0x34) = lbl_8034B4A0;
+        *(f32 *)(payload + 0x38) = lbl_8034B4A0;
+        *(f32 *)(payload + 0x1C) = lbl_8034B4A0;
+        *(f32 *)(payload + 0x20) = lbl_8034B4A0;
+        *(f32 *)(payload + 0x24) = lbl_8034B4A0;
+        *(f32 *)(payload + 0x28) = lbl_8034B4A0;
+        *(u16 *)(payload + 0x4A) = 0;
+        *(u16 *)(payload + 0x4E) = 0;
+        *(u16 *)(payload + 0x4C) = 0;
+        *(u8 *)(payload + 0x48) = 1;
+        *(f32 *)(payload + 0x3C) = lbl_8034B51C;
+        *(f32 *)(payload + 0x40) = lbl_8034B484;
+        *(s32 *)(payload + 0x44) = 0;
+        *(u8 *)(payload + 0x49) = 0;
+
+        *(Fn80198CF4Node **)(menu_screen_table + 0x78 + i * 4) = node;
+        *(s32 *)(node->payload + 0x04) = i + 0x1A;
+    }
+}

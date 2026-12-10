@@ -1,0 +1,161 @@
+typedef unsigned short u16;
+typedef signed short s16;
+typedef signed int s32;
+typedef unsigned int u32;
+typedef float f32;
+
+typedef struct Fn801E6438Anim {
+    s16 value_00;
+    s16 count_02;
+    int *table_04;
+    s32 wrapped_08;
+    s16 index_0C;
+    s16 timer_0E;
+    s16 period_10;
+    s16 step_12;
+} Fn801E6438Anim;
+
+typedef struct Fn801E6438State {
+    char pad_000[0x1C];
+    f32 field_01C;
+    char pad_020[0x18];
+    f32 position_038[3];
+    s32 rotation_044[3];
+    f32 scale_050[3];
+    char pad_05C[0x58];
+    f32 position_0B4[3];
+    s32 rotation_0C0[3];
+    char pad_0CC[0xA0];
+    s16 field_16C;
+    s16 field_16E;
+    char pad_170[6];
+    u16 field_176;
+    char pad_178[0x0C];
+    s32 field_184;
+    char pad_188[0x24];
+    void *resource_1AC;
+    Fn801E6438Anim *anim_1B0;
+} Fn801E6438State;
+
+extern f32 lbl_8034C000;
+
+extern void render_matrix_push(void);
+extern void light_bank1_to_view_space(void);
+extern void light_bank2_to_view_space(void);
+extern void render_matrix_translate(s32 matrix, f32 x, f32 y, f32 z);
+extern void render_matrix_scale(s32 matrix, f32 x, f32 y, f32 z);
+extern void render_matrix_rotate_yxz(s32 matrix, s32 x, s32 y, s32 z);
+extern void camera_face_matrix_all(s32 matrix, s32 x, s32 y, s32 z);
+extern void camera_face_matrix_x(s32 matrix, s32 x, s32 y, s32 z);
+extern void camera_face_matrix_y(s32 matrix, s32 x, s32 y, s32 z);
+extern void camera_face_matrix_z(s32 matrix, s32 x, s32 y, s32 z);
+extern void camera_rotate_matrix_with_angles(s32 matrix, s32 x, s32 y, s32 z);
+extern void route_object_push_draw_context(Fn801E6438State *state);
+extern void texture_slot_draw_model(u16 field, void *resource, s16 value);
+extern void draw_context_pop(s32 arg0);
+extern void render_matrix_pop(void);
+
+void route_object_draw_scroll_slot(Fn801E6438State *state) {
+    if (state->resource_1AC == 0) {
+        return;
+    }
+    if (state->field_01C <= lbl_8034C000) {
+        return;
+    }
+    switch (state->field_184) {
+    case 0:
+        break;
+    default:
+        return;
+    }
+
+    render_matrix_push();
+    light_bank1_to_view_space();
+    light_bank2_to_view_space();
+    route_object_push_draw_context(state);
+
+    if (state->field_16C == 0) {
+        s32 x;
+        s32 y;
+        s32 z;
+
+        render_matrix_translate(0, state->position_038[0], state->position_038[1],
+                    state->position_038[2]);
+        z = state->rotation_044[2];
+        y = state->rotation_044[1];
+        x = state->rotation_044[0];
+        switch (state->field_16E) {
+        case 0:
+            render_matrix_rotate_yxz(0, x, y, z);
+            break;
+        case 1:
+            x = 0;
+            y = 0;
+            z = 0;
+            camera_face_matrix_all(0, x, y, z);
+            break;
+        case 2:
+            x = 0;
+            camera_face_matrix_x(0, x, y, z);
+            break;
+        case 3:
+            y = 0;
+            camera_face_matrix_y(0, x, y, z);
+            break;
+        case 4:
+            z = 0;
+            camera_face_matrix_z(0, x, y, z);
+            break;
+        case 5:
+            x = 0;
+            y = 0;
+            camera_rotate_matrix_with_angles(0, x, y, z);
+            break;
+        }
+    } else {
+        render_matrix_translate(0, state->position_038[0], state->position_038[1],
+                    state->position_038[2]);
+        render_matrix_rotate_yxz(0, state->rotation_044[0], state->rotation_044[1],
+                    state->rotation_044[2]);
+        render_matrix_translate(0, state->position_0B4[0], state->position_0B4[1],
+                    state->position_0B4[2]);
+        switch (state->field_16E) {
+        case 0:
+            render_matrix_rotate_yxz(0, state->rotation_0C0[0], state->rotation_0C0[1],
+                        state->rotation_0C0[2]);
+            break;
+        case 1:
+            camera_face_matrix_all(0, -state->rotation_044[0], -state->rotation_044[1],
+                        -state->rotation_044[2]);
+            break;
+        case 2:
+            camera_face_matrix_x(0, -state->rotation_044[0], state->rotation_0C0[1],
+                        state->rotation_0C0[2]);
+            break;
+        case 3:
+            camera_face_matrix_y(0, state->rotation_0C0[0], -state->rotation_044[1],
+                        state->rotation_0C0[2]);
+            break;
+        case 4:
+            camera_face_matrix_z(0, state->rotation_0C0[0], state->rotation_0C0[1],
+                        -state->rotation_044[2]);
+            break;
+        case 5:
+            camera_rotate_matrix_with_angles(0, -state->rotation_044[0], -state->rotation_044[1],
+                        state->rotation_0C0[2]);
+            break;
+        }
+    }
+
+    render_matrix_scale(0, state->scale_050[0], state->scale_050[1], state->scale_050[2]);
+
+    if (state->anim_1B0 != 0) {
+        texture_slot_draw_model(state->field_176, state->resource_1AC,
+                    state->anim_1B0->value_00);
+    } else {
+        texture_slot_draw_model(state->field_176, state->resource_1AC, 0);
+    }
+
+    draw_context_pop(0);
+    render_matrix_pop();
+}

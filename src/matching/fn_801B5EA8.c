@@ -1,0 +1,78 @@
+typedef unsigned char u8;
+typedef signed int s32;
+typedef float f32;
+
+typedef struct Fn801B5EA8Payload24 {
+    u8 mode;
+} Fn801B5EA8Payload24;
+
+typedef struct Fn801B5EA8Payload28 {
+    f32 field_00;
+    f32 field_04;
+} Fn801B5EA8Payload28;
+
+typedef struct Fn801B5EA8Task {
+    char pad_00[0x18];
+    u8 flags18;
+    u8 state19;
+    char pad_1a[0xa];
+    Fn801B5EA8Payload24 *payload24;
+    Fn801B5EA8Payload28 *payload28;
+} Fn801B5EA8Task;
+
+extern const f32 lbl_8034B878;
+extern const f32 lbl_8034B8B4;
+extern char lbl_803082D0[];
+extern char lbl_802B6DD0[];
+
+extern void panel_record_step(Fn801B5EA8Payload28 *payload);
+extern void menu_sprites_draw_run(
+    void *arg0,
+    void *arg1,
+    void *arg2,
+    f32 arg3,
+    f32 arg4,
+    f32 arg5,
+    void *arg6);
+extern f32 text_style_get_depth(void);
+extern void text_colour_stack_push(void);
+extern void text_style_set_colour(s32 arg0);
+extern void shop_draw_equipment_detail_text(Fn801B5EA8Task *task);
+extern void text_style_set_depth(f32 arg0);
+extern void text_colour_stack_pop(s32 arg0);
+extern void panel_record_empty_stub(Fn801B5EA8Task *task);
+
+void shop_equipment_detail_window_task(Fn801B5EA8Task *self) {
+    f32 saved;
+
+    switch (self->state19) {
+    case 0:
+    case 0xfe:
+        if (self->payload24->mode == 1) {
+            break;
+        }
+
+        panel_record_step(self->payload28);
+        menu_sprites_draw_run(
+            lbl_803082D0 + 8,
+            lbl_802B6DD0,
+            (void *)2,
+            self->payload28->field_00,
+            lbl_8034B878,
+            lbl_8034B878,
+            &self->payload28->field_04);
+
+        saved = text_style_get_depth();
+        text_colour_stack_push();
+        text_style_set_colour(0xff201008);
+        shop_draw_equipment_detail_text(self);
+        text_style_set_depth(lbl_8034B8B4 + self->payload28->field_00);
+        text_colour_stack_pop(1);
+        text_style_set_depth(saved);
+        break;
+    case 0xff:
+        panel_record_empty_stub(self);
+        self->flags18 |= 0x40;
+        break;
+    }
+}

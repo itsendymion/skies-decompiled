@@ -1,0 +1,45 @@
+.DS_Store
+__pycache__/
+*.pyc
+
+# Local immutable payloads.
+/orig
+/extracted
+/Skies of Arcadia Legends (USA).rvz
+*.iso
+*.gcm
+*.rvz
+*.nkit
+
+# Local toolchain and generated build state.
+/build
+
+# Generated disassembly and reverse-engineering dumps.
+/asm
+/disasm
+/disassembly
+/dump
+/dumps
+*.s
+*.asm
+*.dump
+*.lst
+*.map
+
+# Compiled, linked, and extracted binary artifacts.
+*.o
+*.a
+*.so
+*.dylib
+*.dll
+*.exe
+*.elf
+*.dol
+*.rel
+*.bin
+
+# Scratch source and reports must not become production ownership accidentally.
+/scratch
+
+# Readable reconstructed compiler guards are maintained source.
+!tools/compiler_variants/*.s

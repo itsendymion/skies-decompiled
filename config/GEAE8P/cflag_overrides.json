@@ -1,0 +1,5915 @@
+{
+  "src/matching/fn_8028B6D4.c": ["-opt", "level=1"],
+  "src/matching/fn_80287124.c": ["-opt", "level=1"],
+  "src/matching/fn_8028B784.c": ["-opt", "level=1"],
+  "src/matching/fn_802871D8.c": ["-opt", "level=1"],
+  "src/matching/fn_80298CAC.c": ["-opt", "level=1,cse,lifetimes"],
+  "src/matching/fn_802978F4.c": ["-opt", "level=1,cse,propagation,strength"],
+  "src/matching/fn_80297864.c": ["-opt", "level=1,propagation"],
+  "src/matching/fn_802904E8.c": ["-opt", "level=1,cse"],
+  "src/matching/fn_80291C90.c": ["-opt", "level=1"],
+  "src/matching/fn_802913D4.c": ["-opt", "level=1"],
+  "src/matching/fn_80297804.c": ["-O2,p", "-opt", "lifetimes"],
+  "src/matching/fn_80217830.c": [
+    "-use_lmw_stmw", "on", "-nosyspath",
+    "-i", "third_party/dolsdk2004/include",
+    "-i", "third_party/dolsdk2004/include/libc"
+  ],
+  "src/matching/fn_800A40B0.c": ["-rostr", "-use_lmw_stmw", "on"],
+  "src/matching/fn_8014E0E4.c": ["-fp_contract", "on", "-opt", "nopropagation"],
+  "src/matching/fn_80218678.c": [
+    "-use_lmw_stmw", "on", "-nosyspath",
+    "-i", "third_party/dolsdk2004/include",
+    "-i", "third_party/dolsdk2004/include/libc"
+  ],
+  "src/matching/fn_80141610.c": ["-use_lmw_stmw", "on", "-rostr"],
+  "src/matching/fn_800F374C.c": ["-fp_contract", "on", "-use_lmw_stmw", "on", "-opt", "nopropagation"],
+  "src/matching/fn_8006F4B0.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_8005B2C8.c": ["-use_lmw_stmw", "on", "-fp_contract", "on"],
+  "src/matching/fn_800998F4.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_802A1B54.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_80166EC4.c": ["-opt", "nostrength"],
+  "src/matching/fn_800F1780.c": ["-fp_contract", "on", "-opt", "nocse"],
+  "src/matching/fn_8000BB28.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_80227810.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_8010BBD8.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_800EA4A8.c": ["-fp_contract", "on", "-use_lmw_stmw", "on"],
+  "src/matching/fn_8012ECF8.c": ["-fp_contract", "on"],
+  "src/matching/fn_801AC87C.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_8022DCC4.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_800A2264.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_800A2D2C.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_800A322C.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_800A1BA4.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_80104D64.c": ["-fp_contract", "on"],
+  "src/matching/fn_8016CAB4.c": ["-fp_contract", "on"],
+  "src/matching/fn_8016B1E4.c": ["-fp_contract", "on"],
+  "src/matching/fn_8016BF54.c": ["-fp_contract", "on"],
+  "src/matching/fn_8021F0EC.c": ["-fp_contract", "on", "-opt", "nocse"],
+  "src/matching/fn_8019D330.c": ["-fp_contract", "on"],
+  "src/matching/fn_8009CDB8.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_8009CBBC.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_800D6C04.c": ["-fp_contract", "on"],
+  "src/matching/fn_800D6974.c": ["-fp_contract", "on", "-opt", "nocse"],
+  "src/matching/fn_8009884C.c": ["-fp_contract", "on", "-use_lmw_stmw", "on"],
+  "src/matching/fn_800CB6D0.c": ["-use_lmw_stmw", "on", "-opt", "nopropagation"],
+  "src/matching/fn_800D2140.c": ["-fp_contract", "on"],
+  "src/matching/fn_800916A8.c": ["-fp_contract", "on", "-use_lmw_stmw", "on"],
+  "src/matching/fn_8005174C.c": ["-fp_contract", "on", "-use_lmw_stmw", "on"],
+  "src/matching/fn_800F0200.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_80133900.c": ["-fp_contract", "on"],
+  "src/matching/fn_8001D628.c": ["-fp_contract", "on", "-use_lmw_stmw", "on"],
+  "src/matching/fn_80027484.c": ["-fp_contract", "on", "-use_lmw_stmw", "on", "-opt", "nocse"],
+  "src/matching/fn_8021C0BC.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_800C3C78.c": ["-fp_contract", "on"],
+  "src/matching/fn_80199BC4.c": ["-fp_contract", "on", "-use_lmw_stmw", "on"],
+  "src/matching/fn_8011FFF0.c": ["-fp_contract", "on", "-opt", "nocse"],
+  "src/matching/fn_8001CED0.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_8013F8F8.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_8013E0BC.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_801365D8.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_801CB1AC.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_801E8004.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_801358A0.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_80135BE8.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_800208F4.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_8004AFD8.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_801CC6BC.c": ["-use_lmw_stmw", "on", "-opt", "nopropagation"],
+  "src/matching/fn_800C5EE8.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_8001CAA8.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_8002B584.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_800D59CC.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_8007B958.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_801F1280.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_8013A818.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_8013A538.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_801DAEB8.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_800AE300.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_8013E730.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_8013EA10.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_8013E42C.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_8015A888.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_8015E470.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_80148790.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_80143734.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_801F3CB0.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_801EF7E0.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_80148BE8.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_801D6CBC.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_80168A04.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_801B9810.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_801C8A0C.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_801CBA98.c": ["-opt", "nocse"],
+  "src/matching/fn_8010DEE8.c": ["-opt", "nocse"],
+  "src/matching/fn_8013FCF0.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_80136A28.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_80199678.c": ["-fp_contract", "on", "-use_lmw_stmw", "on"],
+  "src/matching/fn_80171484.c": ["-fp_contract", "on", "-use_lmw_stmw", "on"],
+  "src/matching/fn_80198CF4.c": ["-fp_contract", "on", "-use_lmw_stmw", "on"],
+  "src/matching/fn_80199024.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_8006C710.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_8020AAA8.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_8006C5B4.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_801C45D4.c": ["-use_lmw_stmw", "on", "-fp_contract", "on"],
+  "src/matching/fn_802AA110.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_801887EC.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_801B8F48.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_80200FC4.c": ["-use_lmw_stmw", "on", "-opt", "nocse"],
+  "src/matching/fn_80201228.c": ["-use_lmw_stmw", "on", "-opt", "nocse"],
+  "src/matching/fn_8017AB38.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_8021F8A8.c": ["-opt", "nocse", "-fp_contract", "on"],
+  "src/matching/fn_80058E20.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_802249CC.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_801FC68C.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_801649BC.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_80043C24.c": ["-fp_contract", "on", "-use_lmw_stmw", "on"],
+  "src/matching/fn_80198E90.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_8019936C.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_800DD5B4.c": ["-fp_contract", "on"],
+  "src/matching/fn_80175520.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_801999B4.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_80088E4C.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_80159F28.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_8021B644.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_8022E4CC.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_801C47E4.c": ["-use_lmw_stmw", "on", "-fp_contract", "on"],
+  "src/matching/fn_801C4074.c": ["-use_lmw_stmw", "on", "-fp_contract", "on"],
+  "src/matching/fn_8008974C.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_80089624.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_80089874.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_800894FC.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_800893D4.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_800892AC.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_80089184.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_80088F64.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_800405EC.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_801A4B40.c": ["-use_lmw_stmw", "on", "-fp_contract", "on"],
+  "src/matching/fn_800586F4.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_8014D398.c": ["-use_lmw_stmw", "on", "-fp_contract", "on"],
+  "src/matching/fn_80075FF0.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_800EEDD4.c": ["-opt", "nocse"],
+  "src/matching/fn_800DBF5C.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_80034E6C.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_801ABA30.c": ["-use_lmw_stmw", "on", "-fp_contract", "on"],
+  "src/matching/fn_801A2670.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_801A2500.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_801A388C.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_801A2D60.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_80010B64.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_8000FC14.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_80055F0C.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_80057038.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_8008E3BC.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_8008EC84.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_800521C4.c": ["-opt", "nocse"],
+  "src/matching/fn_80052B24.c": ["-opt", "nocse"],
+  "src/matching/fn_80117BE4.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_8003ECF4.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_8021FC5C.c": ["-use_lmw_stmw", "on", "-opt", "nocse"],
+  "src/matching/fn_8015A36C.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_8001604C.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_80072190.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_801DBA70.c": ["-use_lmw_stmw", "on", "-rostr"],
+  "src/matching/fn_80186BE4.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_80129AA4.c": ["-O3"],
+  "src/matching/fn_801DA51C.c": ["-O3"],
+  "src/matching/fn_801275E0.c": ["-fp_contract", "on"],
+  "src/matching/fn_80051264.c": ["-fp_contract", "on"],
+  "src/matching/fn_80046DE4.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_8024D5EC.c": ["-enum", "int"],
+  "src/matching/fn_8004A260.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_80041E64.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_80044178.c": ["-fp_contract", "on", "-use_lmw_stmw", "on"],
+  "src/matching/fn_800445D4.c": ["-fp_contract", "on"],
+  "src/matching/fn_800519F4.c": ["-fp_contract", "on", "-opt", "nocse"],
+  "src/matching/fn_800D1324.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_80047CF0.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_800472DC.c": ["-use_lmw_stmw", "on", "-O2"],
+  "src/matching/fn_801B1B3C.c": ["-use_lmw_stmw", "on", "-fp_contract", "on"],
+  "src/matching/fn_801EAA08.c": ["-fp_contract", "on"],
+  "src/matching/fn_80009874.c": [
+    "-rostr"
+  ],
+  "src/matching/fn_800AB280.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_8010361C.c": [
+    "-fp_contract",
+    "on"
+  ],
+  "src/matching/fn_8010D4F4.c": [
+    "-opt",
+    "nopropagation"
+  ],
+  "src/matching/fn_8012910C.c": [
+    "-opt",
+    "nocse"
+  ],
+  "src/matching/fn_8011F000.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_8011FC10.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_801DA0AC.c": ["-fp_contract", "on"],
+  "src/matching/fn_802285AC.c": ["-fp_contract", "on"],
+  "src/matching/__check_pad3.c": ["-inline", "all", "-char", "signed"],
+  "src/matching/__init_data.c": ["-schedule", "off", "-opt", "nopeephole"],
+  "src/matching/fn_80005330.c": ["-sdata", "0", "-sdata2", "0", "-inline", "auto,deferred", "-rostr", "-char", "signed", "-use_lmw_stmw", "on"],
+  "src/matching/fn_800068C4.c": ["-use_lmw_stmw", "on", "-fp_contract", "on"],
+  "src/matching/fn_801E46FC.c": ["-use_lmw_stmw", "on", "-fp_contract", "on"],
+  "src/matching/fn_80006A70.c": ["-use_lmw_stmw", "on", "-fp_contract", "on"],
+  "src/matching/fn_80006C00.c": ["-use_lmw_stmw", "on", "-fp_contract", "on"],
+  "src/matching/fn_801CE6D0.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_8016058C.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_800FFB24.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_80207830.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_801FE310.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_801FE560.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_80160A4C.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_801614E0.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_801644C8.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_80164748.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_8006228C.c": [
+    "-fp_contract",
+    "on"
+  ],
+  "src/matching/fn_80061FCC.c": [
+    "-fp_contract",
+    "on"
+  ],
+  "src/matching/fn_80013FD0.c": [
+    "-fp_contract",
+    "on"
+  ],
+  "src/matching/fn_800136DC.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_800D8214.c": [
+    "-fp_contract",
+    "on"
+  ],
+  "src/matching/fn_8004AD38.c": [
+    "-fp_contract",
+    "on"
+  ],
+  "src/matching/fn_8012B47C.c": [
+    "-fp_contract",
+    "on"
+  ],
+  "src/matching/fn_8017172C.c": ["-fp_contract", "on", "-use_lmw_stmw", "on"],
+  "src/matching/fn_8017EBD8.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_8017EE48.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_8017F07C.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_80072B3C.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_801CDC68.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_801DE504.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_801CD118.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_8000F2A0.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_8003266C.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_8003E7A4.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_80026B20.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_80081350.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_8008D3B0.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_8009DEF0.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_8021D648.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_8029D698.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_800EA244.c": [
+    "-fp_contract",
+    "on"
+  ],
+  "src/matching/fn_800C4C54.c": [
+    "-fp_contract",
+    "on"
+  ],
+  "src/matching/fn_800DCB78.c": [
+    "-fp_contract",
+    "on"
+  ],
+  "src/matching/fn_800CD270.c": [
+    "-fp_contract",
+    "on"
+  ],
+  "src/matching/fn_80165EE4.c": [
+    "-fp_contract",
+    "on",
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_801512DC.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_800D3668.c": [
+    "-fp_contract",
+    "on"
+  ],
+  "src/matching/fn_800D3598.c": [
+    "-fp_contract",
+    "on"
+  ],
+  "src/matching/fn_800D9E00.c": [
+    "-fp_contract",
+    "on"
+  ],
+  "src/matching/fn_800DC828.c": [
+    "-fp_contract",
+    "on"
+  ],
+  "src/matching/fn_800D3824.c": [
+    "-fp_contract",
+    "on"
+  ],
+  "src/matching/fn_800D42B8.c": [
+    "-fp_contract",
+    "on"
+  ],
+  "src/matching/fn_800D3F00.c": [
+    "-fp_contract",
+    "on"
+  ],
+  "src/matching/fn_8005DB1C.c": [
+    "-fp_contract",
+    "on"
+  ],
+  "src/matching/fn_80155438.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_800D0CC8.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_800D0E78.c": [
+    "-fp_contract",
+    "on"
+  ],
+  "src/matching/fn_80103140.c": [
+    "-fp_contract",
+    "on"
+  ],
+  "src/matching/fn_801580A4.c": [
+    "-fp_contract",
+    "on"
+  ],
+  "src/matching/fn_80159610.c": [
+    "-fp_contract",
+    "on"
+  ],
+  "src/matching/fn_801C4A04.c": [
+    "-fp_contract",
+    "on"
+  ],
+  "src/matching/fn_801A4E58.c": [
+    "-opt",
+    "nocse"
+  ],
+  "src/matching/fn_80105058.c": [
+    "-use_lmw_stmw",
+    "on",
+    "-opt",
+    "nocse"
+  ],
+  "src/matching/fn_801B5D68.c": [
+    "-fp_contract",
+    "on"
+  ],
+  "src/matching/fn_800AD588.c": [
+    "-fp_contract",
+    "on"
+  ],
+  "src/matching/fn_800AF780.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_8022E068.c": [
+    "-fp_contract",
+    "on"
+  ],
+  "src/matching/fn_8022E258.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_80196E20.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_801861F8.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_80172B54.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_80196F58.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_80197FCC.c": [
+    "-fp_contract",
+    "on",
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_80198118.c": [
+    "-fp_contract",
+    "on",
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_8019844C.c": [
+    "-fp_contract",
+    "on",
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_801986BC.c": [
+    "-fp_contract",
+    "on",
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_80197CC4.c": [
+    "-fp_contract",
+    "on",
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_8010BAE0.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_80198A0C.c": [
+    "-fp_contract",
+    "on",
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_80198B80.c": [
+    "-fp_contract",
+    "on",
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_801991EC.c": [
+    "-fp_contract",
+    "on",
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_80197998.c": [
+    "-fp_contract",
+    "on",
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_80197B1C.c": [
+    "-fp_contract",
+    "on",
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_801974B4.c": [
+    "-fp_contract",
+    "on",
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_80197E48.c": [
+    "-fp_contract",
+    "on",
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_801299B4.c": [
+    "-O1"
+  ],
+  "src/matching/fn_8003529C.c": [
+    "-O1"
+  ],
+  "src/matching/fn_8022A38C.c": [
+    "-opt",
+    "nocse"
+  ],
+  "src/matching/fn_80017324.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_8022F408.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_8022A46C.c": [
+    "-opt",
+    "nocse"
+  ],
+  "src/matching/fn_800EDAA4.c": [
+    "-opt",
+    "nocse"
+  ],
+  "src/matching/fn_8012FE2C.c": [
+    "-opt",
+    "nocse"
+  ],
+  "src/matching/fn_8003F890.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_802936E4.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_80037EB4.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_80089BA4.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_800899C0.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_80089AA0.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_80089CA8.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_80089EC8.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_80150800.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_8016748C.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_8017B0F8.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_8017A8A8.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_8017A6A4.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_80168398.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_801680B4.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_801687E0.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_80169144.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_80169360.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_801694FC.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_8001C12C.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_80187F30.c": [
+    "-opt",
+    "level=1"
+  ],
+  "src/matching/fn_80005A54.c": [
+    "-O2"
+  ],
+  "src/matching/fn_801096FC.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_802995CC.c": [
+    "-use_lmw_stmw",
+    "on",
+    "-opt",
+    "level=1"
+  ],
+  "src/matching/fn_80299500.c": [
+    "-opt",
+    "level=1"
+  ],
+  "src/matching/fn_8021AC20.c": [
+    "-opt",
+    "level=1"
+  ],
+  "src/matching/fn_8021AB60.c": [
+    "-opt",
+    "level=1"
+  ],
+  "src/matching/fn_8021ACE0.c": [
+    "-opt",
+    "level=1"
+  ],
+  "src/matching/fn_80007528.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_80006F1C.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_80006DA0.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_80007080.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_8000785C.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_80008274.c": [
+    "-sdata2",
+    "0"
+  ],
+  "src/matching/fn_8000832C.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_80008530.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_800085EC.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_80008800.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_800089F0.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_80008F08.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_80009030.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_800091E0.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_800093C0.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_800095D0.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_800096BC.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_8000F168.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_8002DD8C.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_8002DF0C.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_8002E320.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_8002E48C.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_8002EB4C.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_8002ECA4.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_80030AE8.c": [
+    "-opt",
+    "nopeephole"
+  ],
+  "src/matching/fn_80030B34.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_80030C94.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_80032E78.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_80059D6C.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_80060B20.c": [
+    "-fp_contract",
+    "on"
+  ],
+  "src/matching/fn_80060DFC.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_802916B8.c": [
+    "-opt",
+    "level=1"
+  ],
+  "src/matching/fn_80291930.c": [
+    "-opt",
+    "level=1"
+  ],
+  "src/matching/fn_80291B3C.c": [
+    "-opt",
+    "level=1"
+  ],
+  "src/matching/fn_80061654.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_800618FC.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_80068D7C.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_8006C9E4.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_8006D080.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_80068994.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_80068A58.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_80068B1C.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_80068BE0.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_80068CB8.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_8008B470.c": [
+    "-O1"
+  ],
+  "src/matching/fn_8008B4A0.c": [
+    "-O1"
+  ],
+  "src/matching/fn_8008B9E0.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_8008F084.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_8008F138.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_8008F5E0.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_8008F760.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_8009009C.c": [
+    "-fp_contract",
+    "on"
+  ],
+  "src/matching/fn_80090FF0.c": [
+    "-fp_contract",
+    "on"
+  ],
+  "src/matching/fn_8009ED04.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_8009FDA0.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_80071E5C.c": [
+    "-fp_contract",
+    "on"
+  ],
+  "src/matching/fn_80071E9C.c": [
+    "-fp_contract",
+    "on"
+  ],
+  "src/matching/fn_80073DD0.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_80073F14.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_80073FB8.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_800740D0.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_8007578C.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_80076478.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_800783A8.c": [
+    "-O4,s"
+  ],
+  "src/matching/fn_8007EBBC.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_8007F270.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_8007F6E4.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_8007FAB0.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_80086C68.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_800BE464.c": [
+    "-fp_contract",
+    "on"
+  ],
+  "src/matching/fn_800BF0CC.c": [
+    "-fp_contract",
+    "on"
+  ],
+  "src/matching/fn_800108EC.c": [
+    "-fp_contract",
+    "on"
+  ],
+  "src/matching/fn_800CCAE4.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_800CCB94.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_800F1598.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_800F1E5C.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_8011513C.c": [
+    "-fp_contract",
+    "on"
+  ],
+  "src/matching/fn_801157E4.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_80115A4C.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_80115EAC.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_8010A55C.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_8010A740.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_8010A834.c": [
+    "-use_lmw_stmw",
+    "on",
+    "-fp_contract",
+    "on"
+  ],
+  "src/matching/fn_8011622C.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_801186D8.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_80135290.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_801353A8.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_801355A4.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_801361B8.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_80153A44.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_801540D0.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_80153DC8.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_80156B04.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_80148EDC.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_801497CC.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_80149870.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_80195B38.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_801F1590.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_801AB580.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_801F5468.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_801FA630.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_801FD264.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_801FF604.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_801FF714.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_801FF8D4.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_801FFA60.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_80208C08.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_80208F30.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_8020A734.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_8020A938.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_8020AE04.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_8020D1C0.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_8020D2A8.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_8020D488.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_8020D668.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_8020D848.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_801A37D8.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_801A3510.c": [
+    "-use_lmw_stmw",
+    "on",
+    "-opt",
+    "nopropagation"
+  ],
+  "src/matching/fn_8019406C.c": [
+    "-O1"
+  ],
+  "src/matching/fn_801C588C.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_8016694C.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_801C610C.c": [
+    "-O1"
+  ],
+  "src/matching/fn_801CB744.c": [
+    "-fp_contract",
+    "on"
+  ],
+  "src/matching/fn_801DDAB0.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_801DF600.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_801DFA9C.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_801DFB7C.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_801E6C3C.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_801E7654.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_801E7C6C.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_801E735C.c": [
+    "-O3"
+  ],
+  "src/matching/fn_801EE344.c": [
+    "-O2"
+  ],
+  "src/matching/fn_8022638C.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_8022642C.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_80226984.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_80235E10.c": [
+    "-O1"
+  ],
+  "src/matching/TRKNubMainLoop.c": [
+    "-sdata",
+    "0"
+  ],
+  "src/matching/TRKInitializeDispatcher.c": [
+    "-sdata",
+    "0"
+  ],
+  "src/matching/TRK_main.c": [
+    "-sdata",
+    "0"
+  ],
+  "src/matching/fn_80257148.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_80259580.c": [
+    "-sdata",
+    "0"
+  ],
+  "src/matching/TRKTargetSupportRequest.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_80258A34.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_80258FDC.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_802926A4.c": [
+    "-fp_contract",
+    "on"
+  ],
+  "src/matching/fn_802905C8.c": [
+    "-fp_contract",
+    "on"
+  ],
+  "src/matching/fn_80290008.c": [
+    "-fp_contract",
+    "on"
+  ],
+  "src/matching/fn_8029076C.c": [
+    "-fp_contract",
+    "on"
+  ],
+  "src/matching/fn_8028F884.c": [
+    "-fp_contract",
+    "on"
+  ],
+  "src/matching/fn_8028F95C.c": [
+    "-opt",
+    "level=1",
+    "-fp_contract",
+    "on"
+  ],
+  "src/matching/fn_802927CC.c": [
+    "-fp_contract",
+    "on"
+  ],
+  "src/matching/fn_80292A00.c": [
+    "-O1"
+  ],
+  "src/matching/fn_801D24D0.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_802947D4.c": [
+    "-O1"
+  ],
+  "src/matching/fn_80294A0C.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_802951D4.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_802954EC.c": [
+    "-O1"
+  ],
+  "src/matching/fn_80296130.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_80296424.c": [
+    "-fp_contract",
+    "on"
+  ],
+  "src/matching/fn_80297504.c": [
+    "-O1"
+  ],
+  "src/matching/fn_80297558.c": [
+    "-O1"
+  ],
+  "src/matching/fn_802976F8.c": [
+    "-O1"
+  ],
+  "src/matching/fn_80298700.c": [
+    "-O1"
+  ],
+  "src/matching/fn_8029873C.c": [
+    "-O1"
+  ],
+  "src/matching/fn_802542B8.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/__fwrite.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_801E3BB4.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_801E3D20.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_801E448C.c": [
+    "-use_lmw_stmw",
+    "on",
+    "-fp_contract",
+    "on"
+  ],
+  "src/matching/fn_801E461C.c": [
+    "-use_lmw_stmw",
+    "on",
+    "-fp_contract",
+    "on"
+  ],
+  "src/matching/fn_80295738.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/__OSSetExceptionHandler.c": [
+    "-opt",
+    "nopeephole"
+  ],
+  "src/matching/__OSInterruptInit.c": [
+    "-opt",
+    "nopeephole"
+  ],
+  "src/matching/__OSContextInit.c": [
+    "-opt",
+    "nopeephole"
+  ],
+  "src/matching/__OSCacheInit.c": [
+    "-opt",
+    "nopeephole"
+  ],
+  "src/matching/L2GlobalInvalidate.c": [
+    "-opt",
+    "nopeephole"
+  ],
+  "src/matching/OSExceptionInit.c": [
+    "-opt",
+    "nopeephole"
+  ],
+  "src/matching/OSInit.c": [
+    "-opt",
+    "nopeephole"
+  ],
+  "src/matching/DMAErrorHandler.c": [
+    "-opt",
+    "nopeephole"
+  ],
+  "src/matching/EXIUnlock.c": [
+    "-opt",
+    "noschedule"
+  ],
+  "src/matching/OSClearContext.c": [
+    "-opt",
+    "nopeephole"
+  ],
+  "src/matching/OSDumpContext.c": [
+    "-opt",
+    "nopeephole"
+  ],
+  "src/matching/__OSGetSystemTime.c": [
+    "-opt",
+    "nopeephole"
+  ],
+  "src/matching/__OSInitSystemCall.c": [
+    "-opt",
+    "nopeephole"
+  ],
+  "src/matching/__OSMaskInterrupts.c": [
+    "-opt",
+    "nopeephole"
+  ],
+  "src/matching/__OSUnmaskInterrupts.c": [
+    "-opt",
+    "nopeephole"
+  ],
+  "src/matching/fn_802385E0.c": [
+    "-opt",
+    "nopeephole"
+  ],
+  "src/matching/__OSGetExceptionHandler.c": [
+    "-opt",
+    "nopeephole"
+  ],
+  "src/matching/__OSReboot.c": [
+    "-opt",
+    "nopeephole"
+  ],
+  "src/matching/OSRegisterVersion.c": [
+    "-opt",
+    "nopeephole"
+  ],
+  "src/matching/fn_802323D8.c": [
+    "-O0"
+  ],
+  "src/matching/OSGetConsoleType.c": [
+    "-opt",
+    "nopeephole"
+  ],
+  "src/matching/OSGetResetCode.c": [
+    "-opt",
+    "nopeephole"
+  ],
+  "src/matching/OSResetSystem.c": [
+    "-opt",
+    "nopeephole"
+  ],
+  "src/matching/__init_cpp.c": [
+    "-opt",
+    "nopeephole"
+  ],
+  "src/matching/fn_8025CB24.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_8025F3A4.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_80261CB8.c": [
+    "-fp_contract",
+    "on"
+  ],
+  "src/matching/fn_80260D70.c": [
+    "-fp_contract",
+    "on"
+  ],
+  "src/matching/fn_80261D58.c": [
+    "-fp_contract",
+    "on"
+  ],
+  "src/matching/fn_80261F6C.c": [
+    "-fp_contract",
+    "on"
+  ],
+  "src/matching/__OSSetInterruptHandler.c": [
+    "-opt",
+    "nopeephole"
+  ],
+  "src/matching/fn_80265CB0.c": [
+    "-opt",
+    "level=1"
+  ],
+  "src/matching/fn_80293B34.c": [
+    "-opt",
+    "level=1"
+  ],
+  "src/matching/fn_80296090.c": [
+    "-opt",
+    "level=1"
+  ],
+  "src/matching/fn_802A8FA8.c": [
+    "-opt",
+    "level=1"
+  ],
+  "src/matching/fn_80299040.c": [
+    "-opt",
+    "level=1"
+  ],
+  "src/matching/fn_80298BCC.c": [
+    "-opt",
+    "level=1"
+  ],
+  "src/matching/fn_80298BF8.c": [
+    "-opt",
+    "level=1"
+  ],
+  "src/matching/fn_80290EA8.c": [
+    "-opt",
+    "level=1"
+  ],
+  "src/matching/fn_8024B210.c": [
+    "-enum",
+    "int",
+    "-opt",
+    "nopeephole"
+  ],
+  "src/matching/fn_8024B28C.c": [
+    "-opt",
+    "level=1,nopeephole"
+  ],
+  "src/matching/fn_801E184C.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_80259B9C.c": [
+    "-sdata",
+    "0"
+  ],
+  "src/matching/fn_80259CA4.c": [
+    "-sdata",
+    "0"
+  ],
+  "src/matching/fn_80259AAC.c": [
+    "-sdata",
+    "0"
+  ],
+  "src/matching/fn_80259BC4.c": [
+    "-sdata",
+    "0"
+  ],
+  "src/matching/fn_8006AA40.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_8003B2E0.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_8003B584.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_8003B884.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_8003BB50.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_8003B708.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_8027556C.c": [
+    "-O3"
+  ],
+  "src/matching/fn_80275670.c": [
+    "-O3"
+  ],
+  "src/matching/fn_80275774.c": [
+    "-O3"
+  ],
+  "src/matching/fn_80275878.c": [
+    "-O3"
+  ],
+  "src/matching/fn_8027597C.c": [
+    "-O3"
+  ],
+  "src/matching/fn_80275A80.c": [
+    "-O3"
+  ],
+  "src/matching/fn_80275B84.c": [
+    "-O3"
+  ],
+  "src/matching/fn_80275C88.c": [
+    "-O3"
+  ],
+  "src/matching/fn_80275D8C.c": [
+    "-O3"
+  ],
+  "src/matching/fn_80275E90.c": [
+    "-O3"
+  ],
+  "src/matching/fn_80275F94.c": [
+    "-O3"
+  ],
+  "src/matching/fn_80276098.c": [
+    "-O3"
+  ],
+  "src/matching/fn_8027619C.c": [
+    "-O3"
+  ],
+  "src/matching/fn_801DBD9C.c": [
+    "-fp_contract",
+    "on"
+  ],
+  "src/matching/fn_802364C4.c": [
+    "-opt",
+    "nopeephole"
+  ],
+  "src/matching/fn_80238588.c": [
+    "-opt",
+    "nopeephole"
+  ],
+  "src/matching/fn_8023877C.c": [
+    "-opt",
+    "nopeephole"
+  ],
+  "src/matching/fn_8027B4DC.c": [
+    "-opt",
+    "nocse"
+  ],
+  "src/matching/fn_8025228C.c": [
+    "-opt",
+    "nocse"
+  ],
+  "src/matching/fn_80252484.c": [
+    "-enum",
+    "int"
+  ],
+  "src/matching/fn_802524AC.c": [
+    "-enum",
+    "int"
+  ],
+  "src/matching/fn_8024EB80.c": [
+    "-enum",
+    "int"
+  ],
+  "src/matching/fn_8024FD08.c": [
+    "-enum",
+    "int"
+  ],
+  "src/matching/fn_8024FBAC.c": [
+    "-enum",
+    "int"
+  ],
+  "src/matching/fn_8024FDD0.c": [
+    "-enum",
+    "int"
+  ],
+  "src/matching/fn_8025008C.c": [
+    "-enum",
+    "int"
+  ],
+  "src/matching/fn_80250228.c": [
+    "-enum",
+    "int"
+  ],
+  "src/matching/fn_8025030C.c": [
+    "-enum",
+    "int"
+  ],
+  "src/matching/fn_802504A4.c": [
+    "-enum",
+    "int"
+  ],
+  "src/matching/fn_802504F8.c": [
+    "-enum",
+    "int"
+  ],
+  "src/matching/fn_80250540.c": [
+    "-enum",
+    "int"
+  ],
+  "src/matching/fn_802508C0.c": [
+    "-enum",
+    "int"
+  ],
+  "src/matching/fn_80250978.c": [
+    "-enum",
+    "int"
+  ],
+  "src/matching/fn_80250D34.c": [
+    "-enum",
+    "int"
+  ],
+  "src/matching/fn_80250DD0.c": [
+    "-enum",
+    "int"
+  ],
+  "src/matching/fn_80250FBC.c": [
+    "-enum",
+    "int"
+  ],
+  "src/matching/fn_80251290.c": [
+    "-enum",
+    "int"
+  ],
+  "src/matching/fn_80251304.c": [
+    "-enum",
+    "int"
+  ],
+  "src/matching/fn_80251370.c": [
+    "-enum",
+    "int"
+  ],
+  "src/matching/fn_802513DC.c": [
+    "-enum",
+    "int"
+  ],
+  "src/matching/fn_802514C8.c": [
+    "-enum",
+    "int"
+  ],
+  "src/matching/fn_8025151C.c": [
+    "-enum",
+    "int"
+  ],
+  "src/matching/fn_802515A0.c": [
+    "-enum",
+    "int"
+  ],
+  "src/matching/fn_802517A8.c": [
+    "-enum",
+    "int"
+  ],
+  "src/matching/fn_80251958.c": [
+    "-enum",
+    "int"
+  ],
+  "src/matching/fn_80251B70.c": [
+    "-enum",
+    "int"
+  ],
+  "src/matching/fn_80251F8C.c": [
+    "-enum",
+    "int"
+  ],
+  "src/matching/fn_80252530.c": [
+    "-enum",
+    "int"
+  ],
+  "src/matching/fn_8025F868.c": [
+    "-fp_contract",
+    "on"
+  ],
+  "src/matching/fn_80260144.c": [
+    "-fp_contract",
+    "on"
+  ],
+  "src/matching/fn_80260E64.c": [
+    "-fp_contract",
+    "on",
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/longlong2str.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/__pformatter.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/wcstombs.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_8025EB4C.c": [
+    "-use_lmw_stmw",
+    "on",
+    "-char",
+    "signed"
+  ],
+  "src/matching/fn_8023FFD0.c": {
+    "inherit_default_include_paths": false,
+    "before_defaults": [
+      "-i",
+      "third_party/dolsdk2004/include",
+      "-i",
+      "third_party/dolsdk2004/include/libc",
+      "-i",
+      "third_party/musyx-154/include",
+      "-i",
+      "third_party/dolsdk2004/src/pad",
+      "-i",
+      "third_party/dolsdk2004/src/si"
+    ],
+    "after_defaults": [
+      "-align",
+      "powerpc",
+      "-enum",
+      "int",
+      "-multibyte",
+      "-char",
+      "unsigned",
+      "-fp",
+      "hardware",
+      "-pragma",
+      "cats off",
+      "-inline",
+      "auto",
+      "-pragma",
+      "warn_notinlined off",
+      "-pragma",
+      "warn_padding off",
+      "-once",
+      "-maxerrors",
+      "1",
+      "-nosyspath",
+      "-DVERSION_G8MJ01",
+      "-DSDK_REVISION=1",
+      "-DNDEBUG=1",
+      "-DDOLPHIN_SDK"
+    ]
+  },
+  "src/matching/fn_80240430.c": {
+    "inherit_default_include_paths": false,
+    "before_defaults": [
+      "-i",
+      "third_party/dolsdk2004/include",
+      "-i",
+      "third_party/dolsdk2004/include/libc",
+      "-i",
+      "third_party/musyx-154/include",
+      "-i",
+      "third_party/dolsdk2004/src/pad",
+      "-i",
+      "third_party/dolsdk2004/src/si"
+    ],
+    "after_defaults": [
+      "-align",
+      "powerpc",
+      "-enum",
+      "int",
+      "-multibyte",
+      "-char",
+      "unsigned",
+      "-fp",
+      "hardware",
+      "-pragma",
+      "cats off",
+      "-inline",
+      "auto",
+      "-pragma",
+      "warn_notinlined off",
+      "-pragma",
+      "warn_padding off",
+      "-once",
+      "-maxerrors",
+      "1",
+      "-nosyspath",
+      "-DVERSION_G8MJ01",
+      "-DSDK_REVISION=1",
+      "-DNDEBUG=1",
+      "-DDOLPHIN_SDK"
+    ]
+  },
+  "src/matching/fn_80240530.c": {
+    "inherit_default_include_paths": false,
+    "before_defaults": [
+      "-i",
+      "third_party/dolsdk2004/include",
+      "-i",
+      "third_party/dolsdk2004/include/libc",
+      "-i",
+      "third_party/musyx-154/include",
+      "-i",
+      "third_party/dolsdk2004/src/pad",
+      "-i",
+      "third_party/dolsdk2004/src/si"
+    ],
+    "after_defaults": [
+      "-align",
+      "powerpc",
+      "-enum",
+      "int",
+      "-multibyte",
+      "-char",
+      "unsigned",
+      "-fp",
+      "hardware",
+      "-pragma",
+      "cats off",
+      "-inline",
+      "auto",
+      "-pragma",
+      "warn_notinlined off",
+      "-pragma",
+      "warn_padding off",
+      "-once",
+      "-maxerrors",
+      "1",
+      "-nosyspath",
+      "-DVERSION_G8MJ01",
+      "-DSDK_REVISION=1",
+      "-DNDEBUG=1",
+      "-DDOLPHIN_SDK"
+    ]
+  },
+  "src/matching/fn_80240634.c": {
+    "inherit_default_include_paths": false,
+    "before_defaults": [
+      "-i",
+      "third_party/dolsdk2004/include",
+      "-i",
+      "third_party/dolsdk2004/include/libc",
+      "-i",
+      "third_party/musyx-154/include",
+      "-i",
+      "third_party/dolsdk2004/src/pad",
+      "-i",
+      "third_party/dolsdk2004/src/si"
+    ],
+    "after_defaults": [
+      "-align",
+      "powerpc",
+      "-enum",
+      "int",
+      "-multibyte",
+      "-char",
+      "unsigned",
+      "-fp",
+      "hardware",
+      "-pragma",
+      "cats off",
+      "-inline",
+      "auto",
+      "-pragma",
+      "warn_notinlined off",
+      "-pragma",
+      "warn_padding off",
+      "-once",
+      "-maxerrors",
+      "1",
+      "-nosyspath",
+      "-DVERSION_G8MJ01",
+      "-DSDK_REVISION=1",
+      "-DNDEBUG=1",
+      "-DDOLPHIN_SDK"
+    ]
+  },
+  "src/matching/fn_802413DC.c": {
+    "inherit_default_include_paths": false,
+    "before_defaults": [
+      "-i",
+      "third_party/dolsdk2004/include",
+      "-i",
+      "third_party/dolsdk2004/include/libc",
+      "-i",
+      "third_party/musyx-154/include",
+      "-i",
+      "third_party/dolsdk2004/src/pad",
+      "-i",
+      "third_party/dolsdk2004/src/si"
+    ],
+    "after_defaults": [
+      "-align",
+      "powerpc",
+      "-enum",
+      "int",
+      "-multibyte",
+      "-char",
+      "unsigned",
+      "-fp",
+      "hardware",
+      "-pragma",
+      "cats off",
+      "-inline",
+      "auto",
+      "-pragma",
+      "warn_notinlined off",
+      "-pragma",
+      "warn_padding off",
+      "-once",
+      "-maxerrors",
+      "1",
+      "-nosyspath",
+      "-DVERSION_G8MJ01",
+      "-DSDK_REVISION=1",
+      "-DNDEBUG=1",
+      "-DDOLPHIN_SDK"
+    ]
+  },
+  "src/matching/fn_80239958.c": {
+    "inherit_default_include_paths": false,
+    "before_defaults": [
+      "-i",
+      "third_party/dolsdk2004/include",
+      "-i",
+      "third_party/dolsdk2004/include/libc",
+      "-i",
+      "third_party/musyx-154/include",
+      "-i",
+      "third_party/dolsdk2004/src",
+      "-i",
+      "third_party/dolsdk2004/src/dvd",
+      "-i",
+      "third_party/dolsdk2004/src/os"
+    ],
+    "after_defaults": [
+      "-align",
+      "powerpc",
+      "-enum",
+      "int",
+      "-multibyte",
+      "-char",
+      "unsigned",
+      "-fp",
+      "hardware",
+      "-pragma",
+      "cats off",
+      "-inline",
+      "auto",
+      "-pragma",
+      "warn_notinlined off",
+      "-pragma",
+      "warn_padding off",
+      "-once",
+      "-maxerrors",
+      "1",
+      "-nosyspath",
+      "-char",
+      "signed",
+      "-DVERSION_G8MJ01",
+      "-DSDK_REVISION=1",
+      "-DNDEBUG=1",
+      "-DDOLPHIN_SDK"
+    ]
+  },
+  "src/matching/fn_80239BDC.c": {
+    "inherit_default_include_paths": false,
+    "before_defaults": [
+      "-i",
+      "third_party/dolsdk2004/include",
+      "-i",
+      "third_party/dolsdk2004/include/libc",
+      "-i",
+      "third_party/musyx-154/include",
+      "-i",
+      "third_party/dolsdk2004/src",
+      "-i",
+      "third_party/dolsdk2004/src/dvd",
+      "-i",
+      "third_party/dolsdk2004/src/os"
+    ],
+    "after_defaults": [
+      "-align",
+      "powerpc",
+      "-enum",
+      "int",
+      "-multibyte",
+      "-char",
+      "unsigned",
+      "-fp",
+      "hardware",
+      "-pragma",
+      "cats off",
+      "-inline",
+      "auto",
+      "-pragma",
+      "warn_notinlined off",
+      "-pragma",
+      "warn_padding off",
+      "-once",
+      "-maxerrors",
+      "1",
+      "-nosyspath",
+      "-char",
+      "signed",
+      "-DVERSION_G8MJ01",
+      "-DSDK_REVISION=1",
+      "-DNDEBUG=1",
+      "-DDOLPHIN_SDK"
+    ]
+  },
+  "src/matching/fn_80235664.c": {
+    "inherit_default_include_paths": false,
+    "before_defaults": [
+      "-i",
+      "third_party/dolsdk2004/include",
+      "-i",
+      "third_party/dolsdk2004/include/libc",
+      "-i",
+      "third_party/musyx-154/include",
+      "-i",
+      "third_party/dolsdk2004/src",
+      "-i",
+      "third_party/dolsdk2004/src/os"
+    ],
+    "after_defaults": [
+      "-align",
+      "powerpc",
+      "-enum",
+      "int",
+      "-multibyte",
+      "-char",
+      "unsigned",
+      "-fp",
+      "hardware",
+      "-pragma",
+      "cats off",
+      "-inline",
+      "auto",
+      "-pragma",
+      "warn_notinlined off",
+      "-pragma",
+      "warn_padding off",
+      "-once",
+      "-maxerrors",
+      "1",
+      "-nosyspath",
+      "-DVERSION_G8MJ01",
+      "-DSDK_REVISION=1",
+      "-DNDEBUG=1",
+      "-DDOLPHIN_SDK",
+      "-D__GEKKO__",
+      "-opt",
+      "nopeephole"
+    ]
+  },
+  "src/matching/fn_80235A4C.c": {
+    "inherit_default_include_paths": false,
+    "before_defaults": [
+      "-i",
+      "third_party/dolsdk2004/include",
+      "-i",
+      "third_party/dolsdk2004/include/libc",
+      "-i",
+      "third_party/musyx-154/include",
+      "-i",
+      "third_party/dolsdk2004/src",
+      "-i",
+      "third_party/dolsdk2004/src/os"
+    ],
+    "after_defaults": [
+      "-align",
+      "powerpc",
+      "-enum",
+      "int",
+      "-multibyte",
+      "-char",
+      "unsigned",
+      "-fp",
+      "hardware",
+      "-pragma",
+      "cats off",
+      "-inline",
+      "auto",
+      "-pragma",
+      "warn_notinlined off",
+      "-pragma",
+      "warn_padding off",
+      "-once",
+      "-maxerrors",
+      "1",
+      "-nosyspath",
+      "-DVERSION_G8MJ01",
+      "-DSDK_REVISION=1",
+      "-DNDEBUG=1",
+      "-DDOLPHIN_SDK",
+      "-D__GEKKO__",
+      "-opt",
+      "nopeephole"
+    ]
+  },
+  "src/matching/fn_8023DFB0.c": {
+    "inherit_default_include_paths": false,
+    "before_defaults": [
+      "-i",
+      "third_party/dolsdk2004/include",
+      "-i",
+      "third_party/dolsdk2004/include/libc",
+      "-i",
+      "third_party/musyx-154/include",
+      "-i",
+      "third_party/dolsdk2004/src/gx",
+      "-i",
+      "third_party/dolsdk2004/src/os",
+      "-i",
+      "third_party/dolsdk2004/src/vi"
+    ],
+    "after_defaults": [
+      "-align",
+      "powerpc",
+      "-enum",
+      "int",
+      "-multibyte",
+      "-char",
+      "unsigned",
+      "-fp",
+      "hardware",
+      "-pragma",
+      "cats off",
+      "-inline",
+      "auto",
+      "-pragma",
+      "warn_notinlined off",
+      "-pragma",
+      "warn_padding off",
+      "-once",
+      "-maxerrors",
+      "1",
+      "-nosyspath",
+      "-DVERSION_G8MJ01",
+      "-DSDK_REVISION=1",
+      "-DNDEBUG=1",
+      "-DDOLPHIN_SDK"
+    ]
+  },
+  "src/matching/fn_8023E4B4.c": {
+    "inherit_default_include_paths": false,
+    "before_defaults": [
+      "-i",
+      "third_party/dolsdk2004/include",
+      "-i",
+      "third_party/dolsdk2004/include/libc",
+      "-i",
+      "third_party/musyx-154/include",
+      "-i",
+      "third_party/dolsdk2004/src/gx",
+      "-i",
+      "third_party/dolsdk2004/src/os",
+      "-i",
+      "third_party/dolsdk2004/src/vi"
+    ],
+    "after_defaults": [
+      "-align",
+      "powerpc",
+      "-enum",
+      "int",
+      "-multibyte",
+      "-char",
+      "unsigned",
+      "-fp",
+      "hardware",
+      "-pragma",
+      "cats off",
+      "-inline",
+      "auto",
+      "-pragma",
+      "warn_notinlined off",
+      "-pragma",
+      "warn_padding off",
+      "-once",
+      "-maxerrors",
+      "1",
+      "-nosyspath",
+      "-DVERSION_G8MJ01",
+      "-DSDK_REVISION=1",
+      "-DNDEBUG=1",
+      "-DDOLPHIN_SDK"
+    ]
+  },
+  "src/matching/fn_8023E788.c": {
+    "inherit_default_include_paths": false,
+    "before_defaults": [
+      "-i",
+      "third_party/dolsdk2004/include",
+      "-i",
+      "third_party/dolsdk2004/include/libc",
+      "-i",
+      "third_party/musyx-154/include",
+      "-i",
+      "third_party/dolsdk2004/src/gx",
+      "-i",
+      "third_party/dolsdk2004/src/os",
+      "-i",
+      "third_party/dolsdk2004/src/vi"
+    ],
+    "after_defaults": [
+      "-align",
+      "powerpc",
+      "-enum",
+      "int",
+      "-multibyte",
+      "-char",
+      "unsigned",
+      "-fp",
+      "hardware",
+      "-pragma",
+      "cats off",
+      "-inline",
+      "auto",
+      "-pragma",
+      "warn_notinlined off",
+      "-pragma",
+      "warn_padding off",
+      "-once",
+      "-maxerrors",
+      "1",
+      "-nosyspath",
+      "-DVERSION_G8MJ01",
+      "-DSDK_REVISION=1",
+      "-DNDEBUG=1",
+      "-DDOLPHIN_SDK"
+    ]
+  },
+  "src/matching/fn_8023F150.c": {
+    "inherit_default_include_paths": false,
+    "before_defaults": [
+      "-i",
+      "third_party/dolsdk2004/include",
+      "-i",
+      "third_party/dolsdk2004/include/libc",
+      "-i",
+      "third_party/musyx-154/include",
+      "-i",
+      "third_party/dolsdk2004/src/gx",
+      "-i",
+      "third_party/dolsdk2004/src/os",
+      "-i",
+      "third_party/dolsdk2004/src/vi"
+    ],
+    "after_defaults": [
+      "-align",
+      "powerpc",
+      "-enum",
+      "int",
+      "-multibyte",
+      "-char",
+      "unsigned",
+      "-fp",
+      "hardware",
+      "-pragma",
+      "cats off",
+      "-inline",
+      "auto",
+      "-pragma",
+      "warn_notinlined off",
+      "-pragma",
+      "warn_padding off",
+      "-once",
+      "-maxerrors",
+      "1",
+      "-nosyspath",
+      "-DVERSION_G8MJ01",
+      "-DSDK_REVISION=1",
+      "-DNDEBUG=1",
+      "-DDOLPHIN_SDK"
+    ]
+  },
+  "src/matching/fn_8023F4E4.c": {
+    "inherit_default_include_paths": false,
+    "before_defaults": [
+      "-i",
+      "third_party/dolsdk2004/include",
+      "-i",
+      "third_party/dolsdk2004/include/libc",
+      "-i",
+      "third_party/musyx-154/include",
+      "-i",
+      "third_party/dolsdk2004/src/gx",
+      "-i",
+      "third_party/dolsdk2004/src/os",
+      "-i",
+      "third_party/dolsdk2004/src/vi"
+    ],
+    "after_defaults": [
+      "-align",
+      "powerpc",
+      "-enum",
+      "int",
+      "-multibyte",
+      "-char",
+      "unsigned",
+      "-fp",
+      "hardware",
+      "-pragma",
+      "cats off",
+      "-inline",
+      "auto",
+      "-pragma",
+      "warn_notinlined off",
+      "-pragma",
+      "warn_padding off",
+      "-once",
+      "-maxerrors",
+      "1",
+      "-nosyspath",
+      "-DVERSION_G8MJ01",
+      "-DSDK_REVISION=1",
+      "-DNDEBUG=1",
+      "-DDOLPHIN_SDK"
+    ]
+  },
+  "src/matching/fn_80245758.c": {
+    "inherit_default_include_paths": false,
+    "before_defaults": [
+      "-i",
+      "third_party/dolsdk2004/include",
+      "-i",
+      "third_party/dolsdk2004/include/libc",
+      "-i",
+      "third_party/dolsdk2004/src",
+      "-i",
+      "third_party/dolsdk2004/src/card"
+    ],
+    "after_defaults": [
+      "-align",
+      "powerpc",
+      "-enum",
+      "int",
+      "-multibyte",
+      "-char",
+      "unsigned",
+      "-fp",
+      "hardware",
+      "-pragma",
+      "cats off",
+      "-inline",
+      "auto",
+      "-pragma",
+      "warn_notinlined off",
+      "-pragma",
+      "warn_padding off",
+      "-once",
+      "-maxerrors",
+      "1",
+      "-nosyspath",
+      "-char",
+      "signed",
+      "-DVERSION_G8MJ01",
+      "-DSDK_REVISION=1",
+      "-DNDEBUG=1",
+      "-DDOLPHIN_SDK"
+    ]
+  },
+  "src/matching/fn_80245F3C.c": {
+    "inherit_default_include_paths": false,
+    "before_defaults": [
+      "-i",
+      "third_party/dolsdk2004/include",
+      "-i",
+      "third_party/dolsdk2004/include/libc",
+      "-i",
+      "third_party/dolsdk2004/src",
+      "-i",
+      "third_party/dolsdk2004/src/card"
+    ],
+    "after_defaults": [
+      "-align",
+      "powerpc",
+      "-enum",
+      "int",
+      "-multibyte",
+      "-char",
+      "unsigned",
+      "-fp",
+      "hardware",
+      "-pragma",
+      "cats off",
+      "-inline",
+      "auto",
+      "-pragma",
+      "warn_notinlined off",
+      "-pragma",
+      "warn_padding off",
+      "-once",
+      "-maxerrors",
+      "1",
+      "-nosyspath",
+      "-char",
+      "signed",
+      "-DVERSION_G8MJ01",
+      "-DSDK_REVISION=1",
+      "-DNDEBUG=1",
+      "-DDOLPHIN_SDK"
+    ]
+  },
+  "src/matching/fn_8024737C.c": {
+    "inherit_default_include_paths": false,
+    "before_defaults": [
+      "-i",
+      "third_party/dolsdk2004/include",
+      "-i",
+      "third_party/dolsdk2004/include/libc",
+      "-i",
+      "third_party/dolsdk2004/src",
+      "-i",
+      "third_party/dolsdk2004/src/card"
+    ],
+    "after_defaults": [
+      "-align",
+      "powerpc",
+      "-enum",
+      "int",
+      "-multibyte",
+      "-char",
+      "unsigned",
+      "-fp",
+      "hardware",
+      "-pragma",
+      "cats off",
+      "-inline",
+      "auto",
+      "-pragma",
+      "warn_notinlined off",
+      "-pragma",
+      "warn_padding off",
+      "-once",
+      "-maxerrors",
+      "1",
+      "-nosyspath",
+      "-char",
+      "signed",
+      "-DVERSION_G8MJ01",
+      "-DSDK_REVISION=1",
+      "-DNDEBUG=1",
+      "-DDOLPHIN_SDK"
+    ]
+  },
+  "src/matching/fn_8026329C.c": {
+    "inherit_default_include_paths": false,
+    "before_defaults": [
+      "-i",
+      "third_party/dolsdk2004/src/OdemuExi2",
+      "-i",
+      "third_party/dolsdk2004/include",
+      "-i",
+      "third_party/dolsdk2004/include/libc"
+    ],
+    "after_defaults": [
+      "-align",
+      "powerpc",
+      "-enum",
+      "int",
+      "-multibyte",
+      "-char",
+      "unsigned",
+      "-fp",
+      "hardware",
+      "-pragma",
+      "cats off",
+      "-inline",
+      "auto,deferred",
+      "-pragma",
+      "warn_notinlined off",
+      "-pragma",
+      "warn_padding off",
+      "-once",
+      "-maxerrors",
+      "1",
+      "-nosyspath",
+      "-DVERSION_G8MJ01",
+      "-DSDK_REVISION=1",
+      "-DNDEBUG=1",
+      "-DDOLPHIN_SDK"
+    ]
+  },
+  "src/matching/SetExiInterruptMask.c": [
+    "-opt",
+    "noschedule"
+  ],
+  "src/matching/fn_8026DEB8.c": [
+    "-enum",
+    "int"
+  ],
+  "src/matching/fn_8026AF94.c": [
+    "-inline",
+    "auto,depth=4",
+    "-enum",
+    "int",
+    "-str",
+    "reuse,pool,readonly",
+    "-fp_contract",
+    "off"
+  ],
+  "src/matching/fn_8026ABD4.c": [
+    "-inline",
+    "auto,depth=4",
+    "-enum",
+    "int",
+    "-str",
+    "reuse,pool,readonly",
+    "-fp_contract",
+    "off"
+  ],
+  "src/matching/fn_8026A934.c": [
+    "-inline",
+    "auto,depth=4",
+    "-enum",
+    "int",
+    "-str",
+    "reuse,pool,readonly",
+    "-fp_contract",
+    "off"
+  ],
+  "src/matching/EXIAttach.c": [
+    "-opt",
+    "noschedule"
+  ],
+  "src/matching/TRKMessageSend.c": [
+    "-align",
+    "powerpc",
+    "-use_lmw_stmw",
+    "on",
+    "-common",
+    "off",
+    "-sdata",
+    "0",
+    "-sdata2",
+    "0",
+    "-inline",
+    "auto,deferred",
+    "-enum",
+    "min",
+    "-sdatathreshold",
+    "0"
+  ],
+  "src/matching/TRKAppendScalar.c": [
+    "-sdata",
+    "0"
+  ],
+  "src/matching/fn_8025890C.c": [
+    "-sdata",
+    "0"
+  ],
+  "src/matching/fn_8025920C.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/TRKAppendBuffer_ui32.c": [
+    "-sdata",
+    "0",
+    "-inline",
+    "deferred",
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/TRKReadBuffer.c": [
+    "-sdata",
+    "0"
+  ],
+  "src/matching/TRKAppendBuffer.c": [
+    "-sdata",
+    "0"
+  ],
+  "src/matching/TRKReadBuffer1_ui8.c": [
+    "-sdata",
+    "0"
+  ],
+  "src/matching/TRKReadBuffer1_ui16.c": [
+    "-sdata",
+    "0",
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/TRKReadBuffer1_ui32.c": [
+    "-sdata",
+    "0",
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/TRKReadBuffer_ui8.c": [
+    "-sdata",
+    "0",
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/TRKReadBuffer_ui32.c": [
+    "-sdata",
+    "0",
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/TRKReadBuffer1_ui64.c": [
+    "-sdata",
+    "0",
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/TRKRequestSend.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_802572D8.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_802573F8.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/GXCalculateVLim.c": [
+    "-enum",
+    "int"
+  ],
+  "src/matching/GXXfVtxSpecs.c": [
+    "-enum",
+    "int"
+  ],
+  "src/matching/GXSetVAT.c": [
+    "-enum",
+    "int"
+  ],
+  "src/matching/fn_80210450.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_8020F278.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_8020F998.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_8020FB10.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_802107A4.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_80210860.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_802110E8.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_80211058.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_80210EA4.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_802136A8.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_80213718.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_802150FC.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_802100C8.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_8006AC68.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_8006AB6C.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_80068E20.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_8015C4D8.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_80225EDC.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_80225F58.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_800312F0.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_80090B68.c": [
+    "-fp_contract",
+    "on"
+  ],
+  "src/matching/fn_801DB2C8.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_80156994.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_8008E338.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_8008DEEC.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_800110C8.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_801D8118.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_800C86EC.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_800C879C.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_800C926C.c": [
+    "-fp_contract",
+    "on",
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_800C9E40.c": [
+    "-fp_contract",
+    "on",
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_8018C00C.c": [
+    "-fp_contract",
+    "on"
+  ],
+  "src/matching/fn_8016EC3C.c": [
+    "-fp_contract",
+    "on"
+  ],
+  "src/matching/fn_8018A07C.c": [
+    "-fp_contract",
+    "on"
+  ],
+  "src/matching/fn_8016F21C.c": [
+    "-fp_contract",
+    "on"
+  ],
+  "src/matching/fn_8016F594.c": [
+    "-fp_contract",
+    "on"
+  ],
+  "src/matching/fn_80170C64.c": [
+    "-fp_contract",
+    "on"
+  ],
+  "src/matching/fn_8018564C.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_80185AFC.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_801854B8.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_80184E2C.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_80184F68.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_80184A78.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_80183D90.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_80170DCC.c": [
+    "-fp_contract",
+    "on",
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_80171124.c": [
+    "-fp_contract",
+    "on",
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_8005121C.c": [
+    "-opt",
+    "nopropagation"
+  ],
+  "src/matching/fn_80051EC8.c": [
+    "-opt",
+    "nopropagation",
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_80051FA0.c": [
+    "-opt",
+    "nopropagation",
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_800976F8.c": [
+    "-opt",
+    "nopropagation"
+  ],
+  "src/matching/fn_80245AE0.c": [
+    "-opt",
+    "nopropagation"
+  ],
+  "src/matching/fn_8011B128.c": [
+    "-char",
+    "signed"
+  ],
+  "src/matching/fn_8006EDA0.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_801E236C.c": [
+    "-fp_contract",
+    "on"
+  ],
+  "src/matching/fn_801E5608.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_801E8360.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_801E85BC.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_801F7500.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_801FA060.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_801F7158.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_801F9988.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_801F9C18.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_801F9EA8.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_801FA4C0.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_801753D4.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_801752F4.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_8017519C.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_80174F40.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_80177348.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_801778AC.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_8017796C.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_80177AC8.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_80176D70.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_80175EE8.c": [
+    "-use_lmw_stmw",
+    "on",
+    "-fp_contract",
+    "on"
+  ],
+  "src/matching/fn_80177EFC.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_801780C8.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_801786C0.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_80178F6C.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_801790C8.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_8017B19C.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_8017B2AC.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_8017B3BC.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_8017BF14.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_8017C0EC.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_8017D35C.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_8017D534.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_8017D7C0.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_8017DA28.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_8017DCB4.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_8017DF14.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_8017F310.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_8017F644.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_801677D0.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_80168BD4.c": [
+    "-fp_contract",
+    "on"
+  ],
+  "src/matching/fn_800986C8.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_8009877C.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_80017018.c": [
+    "-fp_contract",
+    "on"
+  ],
+  "src/matching/fn_8002FEB0.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_800B2EEC.c": [
+    "-fp_contract",
+    "on"
+  ],
+  "src/matching/fn_800B4EEC.c": [
+    "-fp_contract",
+    "on"
+  ],
+  "src/matching/fn_800B7900.c": [
+    "-fp_contract",
+    "on"
+  ],
+  "src/matching/fn_8003E624.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_800482E0.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_80222B30.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_8002BA8C.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_8014093C.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_80140750.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_8013FE10.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_8006E640.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_8006E75C.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_800A37E8.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_800A3680.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_800A3744.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_800A38E4.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_8011F44C.c": [
+    "-fp_contract",
+    "on"
+  ],
+  "src/matching/fn_801B7274.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_80224768.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_80224884.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_80224D08.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_80225330.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_8022445C.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_802241B0.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_80224F28.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_802254A0.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_802256A0.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_8022C364.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_8022D9C4.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_800BA444.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_8023109C.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_80076170.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_80075DAC.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_8013ECF4.c": [
+    "-opt",
+    "nocse"
+  ],
+  "src/matching/fn_800168D8.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_8006E924.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/PADOriginCallback.c": [
+    "-opt",
+    "nocse"
+  ],
+  "src/matching/fn_8023FEF8.c": [
+    "-opt",
+    "nocse"
+  ],
+  "src/matching/fn_801607A0.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_800855AC.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_80084C78.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_80084E38.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_80085CE0.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_80087074.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_80086308.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_80087844.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_8008CDA8.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_80082948.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_800823E4.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_8009D294.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_80238F44.c": [
+    "-opt",
+    "nopeephole"
+  ],
+  "src/matching/fn_80238D74.c": [
+    "-opt",
+    "nopeephole"
+  ],
+  "src/matching/fn_80073C44.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_800483EC.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_801FFC20.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_80234444.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_80208D9C.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_8008A280.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_80048C40.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_80042B10.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_80044B24.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_800454A0.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_80045CD8.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_800819D0.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_801AD00C.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_80124A7C.c": [
+    "-fp_contract",
+    "on"
+  ],
+  "src/matching/fn_80113084.c": [
+    "-fp_contract",
+    "on"
+  ],
+  "src/matching/fn_801D20D8.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_801D184C.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_80185724.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_80185864.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_801859BC.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_80207CD0.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_8020549C.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_8020527C.c": [
+    "-fp_contract",
+    "on"
+  ],
+  "src/matching/fn_8021E75C.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_800D9BA0.c": [
+    "-fp_contract",
+    "on"
+  ],
+  "src/matching/fn_80110AA0.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_801CA66C.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_800A0BA0.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_80131A04.c": [
+    "-use_lmw_stmw",
+    "on",
+    "-fp_contract",
+    "on"
+  ],
+  "src/matching/fn_80130D30.c": [
+    "-fp_contract",
+    "on"
+  ],
+  "src/matching/fn_80148954.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_8001C7E8.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_800CC114.c": [
+    "-fp_contract",
+    "on"
+  ],
+  "src/matching/fn_80221048.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_80221328.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_80221AAC.c": [
+    "-fp_contract",
+    "on"
+  ],
+  "src/matching/fn_8020CEB4.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_8002C6B8.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_800331CC.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_80011694.c": [
+    "-fp_contract",
+    "on",
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_8021A880.c": [
+    "-O1"
+  ],
+  "src/matching/fn_8021A940.c": [
+    "-O1"
+  ],
+  "src/matching/fn_8021A9C4.c": [
+    "-O1"
+  ],
+  "src/matching/fn_80074A3C.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_8005BBC4.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_8005ACD4.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_8005B648.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_80030E5C.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_8017A754.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_8004D378.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_801CD73C.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_801CCD90.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_801CE1A4.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_800A432C.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_8005C73C.c": [
+    "-use_lmw_stmw",
+    "on",
+    "-fp_contract",
+    "on"
+  ],
+  "src/matching/fn_800601C0.c": [
+    "-use_lmw_stmw",
+    "on",
+    "-fp_contract",
+    "on"
+  ],
+  "src/matching/fn_800B4184.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_8014D9FC.c": [
+    "-use_lmw_stmw",
+    "on",
+    "-fp_contract",
+    "on"
+  ],
+  "src/matching/fn_80075060.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_80267E94.c": [
+    "-inline",
+    "auto,depth=4",
+    "-enum",
+    "int",
+    "-str",
+    "reuse,pool,readonly",
+    "-fp_contract",
+    "off"
+  ],
+  "src/matching/fn_802689EC.c": [
+    "-inline",
+    "auto,depth=4",
+    "-enum",
+    "int",
+    "-str",
+    "reuse,pool,readonly",
+    "-fp_contract",
+    "off"
+  ],
+  "src/matching/fn_80268C04.c": [
+    "-inline",
+    "auto,depth=4",
+    "-enum",
+    "int",
+    "-str",
+    "reuse,pool,readonly",
+    "-fp_contract",
+    "off"
+  ],
+  "src/matching/fn_8026980C.c": [
+    "-inline",
+    "auto,depth=4",
+    "-enum",
+    "int",
+    "-str",
+    "reuse,pool,readonly",
+    "-fp_contract",
+    "off"
+  ],
+  "src/matching/fn_80269CA8.c": [
+    "-inline",
+    "auto,depth=4",
+    "-enum",
+    "int",
+    "-str",
+    "reuse,pool,readonly",
+    "-fp_contract",
+    "off"
+  ],
+  "src/matching/fn_8026CF58.c": [
+    "-inline",
+    "auto,depth=4",
+    "-enum",
+    "int",
+    "-str",
+    "reuse,pool,readonly",
+    "-fp_contract",
+    "off"
+  ],
+  "src/matching/fn_802668E0.c": [
+    "-inline",
+    "auto,depth=4",
+    "-enum",
+    "int",
+    "-str",
+    "reuse,pool,readonly",
+    "-fp_contract",
+    "off",
+    "-gccinc",
+    "-nosyspath",
+    "-DMUSY_VERSION_MAJOR=1",
+    "-DMUSY_VERSION_MINOR=5",
+    "-DMUSY_VERSION_PATCH=4",
+    "-i",
+    "third_party/musyx-154/src",
+    "-i",
+    "third_party/musyx-154/include/libc",
+    "-i",
+    "third_party/musyx-154/include"
+  ],
+  "src/matching/fn_80267CC8.c": [
+    "-inline",
+    "auto,depth=4",
+    "-enum",
+    "int",
+    "-str",
+    "reuse,pool,readonly",
+    "-fp_contract",
+    "off",
+    "-gccinc",
+    "-nosyspath",
+    "-DMUSY_VERSION_MAJOR=1",
+    "-DMUSY_VERSION_MINOR=5",
+    "-DMUSY_VERSION_PATCH=4",
+    "-i",
+    "third_party/musyx-154/src",
+    "-i",
+    "third_party/musyx-154/include/libc",
+    "-i",
+    "third_party/musyx-154/include"
+  ],
+  "src/matching/fn_80279AA8.c": [
+    "-inline",
+    "auto,depth=4",
+    "-enum",
+    "int",
+    "-str",
+    "reuse,pool,readonly",
+    "-fp_contract",
+    "off",
+    "-gccinc",
+    "-nosyspath",
+    "-DMUSY_VERSION_MAJOR=1",
+    "-DMUSY_VERSION_MINOR=5",
+    "-DMUSY_VERSION_PATCH=4",
+    "-i",
+    "third_party/musyx-154/src",
+    "-i",
+    "third_party/musyx-154/include/libc",
+    "-i",
+    "third_party/musyx-154/include"
+  ],
+  "src/matching/fn_802790E8.c": [
+    "-inline",
+    "auto,depth=4",
+    "-enum",
+    "int",
+    "-str",
+    "reuse,pool,readonly",
+    "-fp_contract",
+    "off",
+    "-gccinc",
+    "-nosyspath",
+    "-DMUSY_VERSION_MAJOR=1",
+    "-DMUSY_VERSION_MINOR=5",
+    "-DMUSY_VERSION_PATCH=4",
+    "-i",
+    "third_party/musyx-154/src",
+    "-i",
+    "third_party/musyx-154/include/libc",
+    "-i",
+    "third_party/musyx-154/include"
+  ],
+  "src/matching/fn_80278E9C.c": [
+    "-inline",
+    "auto,depth=4",
+    "-enum",
+    "int",
+    "-str",
+    "reuse,pool,readonly",
+    "-fp_contract",
+    "off",
+    "-gccinc",
+    "-nosyspath",
+    "-DMUSY_VERSION_MAJOR=1",
+    "-DMUSY_VERSION_MINOR=5",
+    "-DMUSY_VERSION_PATCH=4",
+    "-i",
+    "third_party/musyx-154/src",
+    "-i",
+    "third_party/musyx-154/include/libc",
+    "-i",
+    "third_party/musyx-154/include"
+  ],
+  "src/matching/fn_80279548.c": [
+    "-inline",
+    "auto,depth=4",
+    "-enum",
+    "int",
+    "-str",
+    "reuse,pool,readonly",
+    "-fp_contract",
+    "off",
+    "-gccinc",
+    "-nosyspath",
+    "-DMUSY_VERSION_MAJOR=1",
+    "-DMUSY_VERSION_MINOR=5",
+    "-DMUSY_VERSION_PATCH=4",
+    "-i",
+    "third_party/musyx-154/src",
+    "-i",
+    "third_party/musyx-154/include/libc",
+    "-i",
+    "third_party/musyx-154/include"
+  ],
+  "src/matching/fn_8027970C.c": [
+    "-inline",
+    "auto,depth=4",
+    "-enum",
+    "int",
+    "-str",
+    "reuse,pool,readonly",
+    "-fp_contract",
+    "off",
+    "-gccinc",
+    "-nosyspath",
+    "-DMUSY_VERSION_MAJOR=1",
+    "-DMUSY_VERSION_MINOR=5",
+    "-DMUSY_VERSION_PATCH=4",
+    "-i",
+    "third_party/musyx-154/src",
+    "-i",
+    "third_party/musyx-154/include/libc",
+    "-i",
+    "third_party/musyx-154/include"
+  ],
+  "src/matching/fn_80279CC0.c": [
+    "-inline",
+    "auto,depth=4",
+    "-enum",
+    "int",
+    "-str",
+    "reuse,pool,readonly",
+    "-fp_contract",
+    "off",
+    "-gccinc",
+    "-nosyspath",
+    "-DMUSY_VERSION_MAJOR=1",
+    "-DMUSY_VERSION_MINOR=5",
+    "-DMUSY_VERSION_PATCH=4",
+    "-i",
+    "third_party/musyx-154/src",
+    "-i",
+    "third_party/musyx-154/include/libc",
+    "-i",
+    "third_party/musyx-154/include"
+  ],
+  "src/matching/fn_80270A98.c": [
+    "-inline",
+    "auto,depth=4",
+    "-enum",
+    "int",
+    "-str",
+    "reuse,pool,readonly",
+    "-fp_contract",
+    "off",
+    "-gccinc",
+    "-nosyspath",
+    "-DMUSY_VERSION_MAJOR=2",
+    "-DMUSY_VERSION_MINOR=0",
+    "-DMUSY_VERSION_PATCH=1",
+    "-i",
+    "third_party/musyx-154/src",
+    "-i",
+    "third_party/musyx-154/include/libc",
+    "-i",
+    "third_party/musyx-154/include"
+  ],
+  "src/matching/fn_8027116C.c": [
+    "-inline",
+    "auto,depth=4",
+    "-enum",
+    "int",
+    "-str",
+    "reuse,pool,readonly",
+    "-fp_contract",
+    "off",
+    "-gccinc",
+    "-nosyspath",
+    "-DMUSY_VERSION_MAJOR=2",
+    "-DMUSY_VERSION_MINOR=0",
+    "-DMUSY_VERSION_PATCH=1",
+    "-i",
+    "third_party/musyx-154/src",
+    "-i",
+    "third_party/musyx-154/include/libc",
+    "-i",
+    "third_party/musyx-154/include"
+  ],
+  "src/matching/fn_8026C6AC.c": [
+    "-inline",
+    "auto,depth=4",
+    "-enum",
+    "int",
+    "-str",
+    "reuse,pool,readonly",
+    "-fp_contract",
+    "off",
+    "-gccinc",
+    "-nosyspath",
+    "-DMUSY_VERSION_MAJOR=1",
+    "-DMUSY_VERSION_MINOR=5",
+    "-DMUSY_VERSION_PATCH=4",
+    "-i",
+    "third_party/musyx-154/src",
+    "-i",
+    "third_party/musyx-154/include/libc",
+    "-i",
+    "third_party/musyx-154/include"
+  ],
+  "src/matching/fn_8026B1F0.c": [
+    "-inline",
+    "auto,depth=4",
+    "-enum",
+    "int",
+    "-str",
+    "reuse,pool,readonly",
+    "-fp_contract",
+    "off",
+    "-gccinc",
+    "-nosyspath",
+    "-DMUSY_VERSION_MAJOR=1",
+    "-DMUSY_VERSION_MINOR=5",
+    "-DMUSY_VERSION_PATCH=4",
+    "-i",
+    "third_party/musyx-154/src",
+    "-i",
+    "third_party/musyx-154/include/libc",
+    "-i",
+    "third_party/musyx-154/include"
+  ],
+  "src/matching/fn_8026D5D4.c": [
+    "-inline",
+    "auto,depth=4",
+    "-enum",
+    "int",
+    "-str",
+    "reuse,pool,readonly",
+    "-fp_contract",
+    "off",
+    "-gccinc",
+    "-nosyspath",
+    "-DMUSY_VERSION_MAJOR=1",
+    "-DMUSY_VERSION_MINOR=5",
+    "-DMUSY_VERSION_PATCH=4",
+    "-i",
+    "third_party/musyx-154/src",
+    "-i",
+    "third_party/musyx-154/include/libc",
+    "-i",
+    "third_party/musyx-154/include"
+  ],
+  "src/matching/fn_8028161C.c": [
+    "-inline",
+    "auto,depth=4",
+    "-enum",
+    "int",
+    "-str",
+    "reuse,pool,readonly",
+    "-fp_contract",
+    "off",
+    "-gccinc",
+    "-nosyspath",
+    "-DMUSY_VERSION_MAJOR=1",
+    "-DMUSY_VERSION_MINOR=5",
+    "-DMUSY_VERSION_PATCH=4",
+    "-i",
+    "third_party/musyx-154/src",
+    "-i",
+    "third_party/musyx-154/include/libc",
+    "-i",
+    "third_party/musyx-154/include"
+  ],
+  "src/matching/fn_80276E70.c": {
+    "inherit_default_include_paths": false,
+    "before_defaults": [
+      "-i",
+      "third_party/musyx-154/src",
+      "-i",
+      "third_party/musyx-154/include/libc",
+      "-i",
+      "third_party/musyx-154/include"
+    ],
+    "after_defaults": [
+      "-inline",
+      "auto,depth=4",
+      "-enum",
+      "int",
+      "-str",
+      "reuse,pool,readonly",
+      "-fp_contract",
+      "off",
+      "-gccinc",
+      "-nosyspath",
+      "-DMUSY_VERSION_MAJOR=1",
+      "-DMUSY_VERSION_MINOR=5",
+      "-DMUSY_VERSION_PATCH=4"
+    ]
+  },
+  "src/matching/fn_8027CB9C.c": {
+    "inherit_default_include_paths": false,
+    "before_defaults": [
+      "-i",
+      "third_party/musyx-154/src",
+      "-i",
+      "third_party/musyx-154/include/libc",
+      "-i",
+      "third_party/musyx-154/include"
+    ],
+    "after_defaults": [
+      "-inline",
+      "auto,depth=4",
+      "-enum",
+      "int",
+      "-str",
+      "reuse,pool,readonly",
+      "-fp_contract",
+      "off",
+      "-gccinc",
+      "-nosyspath",
+      "-DMUSY_VERSION_MAJOR=1",
+      "-DMUSY_VERSION_MINOR=5",
+      "-DMUSY_VERSION_PATCH=4"
+    ]
+  },
+  "src/matching/fn_8027CDF4.c": {
+    "inherit_default_include_paths": false,
+    "before_defaults": [
+      "-i",
+      "third_party/musyx-154/src",
+      "-i",
+      "third_party/musyx-154/include/libc",
+      "-i",
+      "third_party/musyx-154/include"
+    ],
+    "after_defaults": [
+      "-inline",
+      "auto,depth=4",
+      "-enum",
+      "int",
+      "-str",
+      "reuse,pool,readonly",
+      "-fp_contract",
+      "off",
+      "-gccinc",
+      "-nosyspath",
+      "-DMUSY_VERSION_MAJOR=1",
+      "-DMUSY_VERSION_MINOR=5",
+      "-DMUSY_VERSION_PATCH=4"
+    ]
+  },
+  "src/matching/fn_8027FF18.c": {
+    "inherit_default_include_paths": false,
+    "before_defaults": [
+      "-i",
+      "third_party/musyx-154/src",
+      "-i",
+      "third_party/musyx-154/include/libc",
+      "-i",
+      "third_party/musyx-154/include"
+    ],
+    "after_defaults": [
+      "-inline",
+      "auto,depth=4",
+      "-enum",
+      "int",
+      "-str",
+      "reuse,pool,readonly",
+      "-fp_contract",
+      "off",
+      "-gccinc",
+      "-nosyspath",
+      "-DMUSY_VERSION_MAJOR=1",
+      "-DMUSY_VERSION_MINOR=5",
+      "-DMUSY_VERSION_PATCH=4"
+    ]
+  },
+  "src/matching/fn_8027F374.c": {
+    "inherit_default_include_paths": false,
+    "before_defaults": [
+      "-i",
+      "third_party/musyx-154/src",
+      "-i",
+      "third_party/musyx-154/include/libc",
+      "-i",
+      "third_party/musyx-154/include"
+    ],
+    "after_defaults": [
+      "-inline",
+      "auto,depth=4",
+      "-enum",
+      "int",
+      "-str",
+      "reuse,pool,readonly",
+      "-fp_contract",
+      "off",
+      "-gccinc",
+      "-nosyspath",
+      "-DMUSY_VERSION_MAJOR=1",
+      "-DMUSY_VERSION_MINOR=5",
+      "-DMUSY_VERSION_PATCH=4"
+    ]
+  },
+  "src/matching/fn_8027FA64.c": {
+    "inherit_default_include_paths": false,
+    "before_defaults": [
+      "-i",
+      "third_party/musyx-154/src",
+      "-i",
+      "third_party/musyx-154/include/libc",
+      "-i",
+      "third_party/musyx-154/include"
+    ],
+    "after_defaults": [
+      "-inline",
+      "auto,depth=4",
+      "-enum",
+      "int",
+      "-str",
+      "reuse,pool,readonly",
+      "-fp_contract",
+      "off",
+      "-gccinc",
+      "-nosyspath",
+      "-DMUSY_VERSION_MAJOR=1",
+      "-DMUSY_VERSION_MINOR=5",
+      "-DMUSY_VERSION_PATCH=4"
+    ]
+  },
+  "src/matching/fn_80280734.c": {
+    "inherit_default_include_paths": false,
+    "before_defaults": [
+      "-i",
+      "third_party/musyx-154/src",
+      "-i",
+      "third_party/musyx-154/include/libc",
+      "-i",
+      "third_party/musyx-154/include"
+    ],
+    "after_defaults": [
+      "-inline",
+      "auto,depth=4",
+      "-enum",
+      "int",
+      "-str",
+      "reuse,pool,readonly",
+      "-fp_contract",
+      "off",
+      "-gccinc",
+      "-nosyspath",
+      "-DMUSY_VERSION_MAJOR=1",
+      "-DMUSY_VERSION_MINOR=5",
+      "-DMUSY_VERSION_PATCH=4"
+    ]
+  },
+  "src/matching/fn_802805E8.c": {
+    "inherit_default_include_paths": false,
+    "before_defaults": [
+      "-i",
+      "third_party/musyx-154/src",
+      "-i",
+      "third_party/musyx-154/include/libc",
+      "-i",
+      "third_party/musyx-154/include"
+    ],
+    "after_defaults": [
+      "-inline",
+      "auto,depth=4",
+      "-enum",
+      "int",
+      "-str",
+      "reuse,pool,readonly",
+      "-fp_contract",
+      "off",
+      "-gccinc",
+      "-nosyspath",
+      "-DMUSY_VERSION_MAJOR=1",
+      "-DMUSY_VERSION_MINOR=5",
+      "-DMUSY_VERSION_PATCH=4"
+    ]
+  },
+  "src/matching/fn_80280AE4.c": {
+    "inherit_default_include_paths": false,
+    "before_defaults": [
+      "-i",
+      "third_party/musyx-154/src",
+      "-i",
+      "third_party/musyx-154/include/libc",
+      "-i",
+      "third_party/musyx-154/include"
+    ],
+    "after_defaults": [
+      "-inline",
+      "auto,depth=4",
+      "-enum",
+      "int",
+      "-str",
+      "reuse,pool,readonly",
+      "-fp_contract",
+      "off",
+      "-gccinc",
+      "-nosyspath",
+      "-DMUSY_VERSION_MAJOR=1",
+      "-DMUSY_VERSION_MINOR=5",
+      "-DMUSY_VERSION_PATCH=4"
+    ]
+  },
+  "src/matching/fn_8027B758.c": {
+    "inherit_default_include_paths": false,
+    "before_defaults": [
+      "-i",
+      "third_party/musyx-154/src",
+      "-i",
+      "third_party/musyx-154/include/libc",
+      "-i",
+      "third_party/musyx-154/include"
+    ],
+    "after_defaults": [
+      "-inline",
+      "auto,depth=4",
+      "-enum",
+      "int",
+      "-str",
+      "reuse,pool,readonly",
+      "-fp_contract",
+      "off",
+      "-gccinc",
+      "-nosyspath",
+      "-DMUSY_VERSION_MAJOR=1",
+      "-DMUSY_VERSION_MINOR=5",
+      "-DMUSY_VERSION_PATCH=4"
+    ]
+  },
+  "src/matching/fn_8027BA84.c": {
+    "inherit_default_include_paths": false,
+    "before_defaults": [
+      "-i",
+      "third_party/musyx-154/src",
+      "-i",
+      "third_party/musyx-154/include/libc",
+      "-i",
+      "third_party/musyx-154/include"
+    ],
+    "after_defaults": [
+      "-inline",
+      "auto,depth=4",
+      "-enum",
+      "int",
+      "-str",
+      "reuse,pool,readonly",
+      "-fp_contract",
+      "off",
+      "-gccinc",
+      "-nosyspath",
+      "-DMUSY_VERSION_MAJOR=1",
+      "-DMUSY_VERSION_MINOR=5",
+      "-DMUSY_VERSION_PATCH=4"
+    ]
+  },
+  "src/matching/fn_80278464.c": [
+    "-inline",
+    "auto,depth=4",
+    "-enum",
+    "int",
+    "-str",
+    "reuse,pool,readonly",
+    "-fp_contract",
+    "off",
+    "-gccinc",
+    "-nosyspath",
+    "-DMUSY_VERSION_MAJOR=1",
+    "-DMUSY_VERSION_MINOR=5",
+    "-DMUSY_VERSION_PATCH=4",
+    "-i",
+    "third_party/musyx-154/src",
+    "-i",
+    "third_party/musyx-154/include/libc",
+    "-i",
+    "third_party/musyx-154/include"
+  ],
+  "src/matching/fn_80241DA0.c": [
+    "-opt",
+    "all,nopeephole"
+  ],
+  "src/matching/GXSetTexCoordGen2.c": [
+    "-enum",
+    "int",
+    "-fp_contract",
+    "off"
+  ],
+  "src/matching/GXSetScissor.c": [
+    "-enum",
+    "int"
+  ],
+  "src/matching/GXSetTevSwapModeTable.c": [
+    "-enum",
+    "int"
+  ],
+  "src/matching/__GXInitGX.c": {
+    "inherit_default_include_paths": false,
+    "before_defaults": [
+      "-i",
+      "third_party/dolsdk2004/include",
+      "-i",
+      "third_party/dolsdk2004/include/libc"
+    ],
+    "after_defaults": [
+      "-align",
+      "powerpc",
+      "-enum",
+      "int",
+      "-multibyte",
+      "-char",
+      "unsigned",
+      "-fp",
+      "hardware",
+      "-pragma",
+      "cats off",
+      "-inline",
+      "auto",
+      "-pragma",
+      "warn_notinlined off",
+      "-pragma",
+      "warn_padding off",
+      "-once",
+      "-maxerrors",
+      "1",
+      "-nosyspath",
+      "-DVERSION_G8MJ01",
+      "-DSDK_REVISION=1",
+      "-DNDEBUG=1",
+      "-DDOLPHIN_SDK",
+      "-D__GEKKO__",
+      "-fp_contract",
+      "off",
+      "-opt",
+      "nopeephole"
+    ]
+  },
+  "src/matching/fn_8021F330.c": [
+    "-use_lmw_stmw",
+    "on",
+    "-opt",
+    "nocse"
+  ],
+  "src/matching/fn_801073B4.c": [
+    "-use_lmw_stmw",
+    "on",
+    "-opt",
+    "nocse"
+  ],
+  "src/matching/fn_801C394C.c": [
+    "-opt",
+    "nocse"
+  ],
+  "src/matching/fn_80233F6C.c": {
+    "inherit_default_include_paths": false,
+    "before_defaults": [
+      "-i",
+      "third_party/dolsdk2004/include",
+      "-i",
+      "third_party/dolsdk2004/include/libc",
+      "-i",
+      "third_party/dolsdk2004/src",
+      "-i",
+      "third_party/dolsdk2004/src/os"
+    ],
+    "after_defaults": [
+      "-align",
+      "powerpc",
+      "-enum",
+      "int",
+      "-multibyte",
+      "-char",
+      "unsigned",
+      "-fp",
+      "hardware",
+      "-pragma",
+      "cats off",
+      "-inline",
+      "auto",
+      "-pragma",
+      "warn_notinlined off",
+      "-pragma",
+      "warn_padding off",
+      "-once",
+      "-maxerrors",
+      "1",
+      "-nosyspath",
+      "-DVERSION_G8MJ01",
+      "-DSDK_REVISION=1",
+      "-DNDEBUG=1",
+      "-DDOLPHIN_SDK"
+    ]
+  },
+  "src/matching/__OSUnhandledException.c": {
+    "inherit_default_include_paths": false,
+    "before_defaults": [
+      "-i",
+      "third_party/dolsdk2004/include",
+      "-i",
+      "third_party/dolsdk2004/include/libc",
+      "-i",
+      "third_party/dolsdk2004/src",
+      "-i",
+      "third_party/dolsdk2004/src/os"
+    ],
+    "after_defaults": [
+      "-align",
+      "powerpc",
+      "-enum",
+      "int",
+      "-multibyte",
+      "-char",
+      "unsigned",
+      "-fp",
+      "hardware",
+      "-pragma",
+      "cats off",
+      "-inline",
+      "auto",
+      "-pragma",
+      "warn_notinlined off",
+      "-pragma",
+      "warn_padding off",
+      "-once",
+      "-maxerrors",
+      "1",
+      "-nosyspath",
+      "-DVERSION_G8MJ01",
+      "-DSDK_REVISION=1",
+      "-DNDEBUG=1",
+      "-DDOLPHIN_SDK"
+    ]
+  },
+  "src/matching/fn_80242240.c": {
+    "inherit_default_include_paths": false,
+    "before_defaults": [
+      "-i",
+      "third_party/dolsdk2004/include",
+      "-i",
+      "third_party/dolsdk2004/include/libc",
+      "-i",
+      "third_party/musyx-154/include",
+      "-i",
+      "third_party/dolsdk2004/src/ar"
+    ],
+    "after_defaults": [
+      "-align",
+      "powerpc",
+      "-enum",
+      "int",
+      "-multibyte",
+      "-char",
+      "unsigned",
+      "-fp",
+      "hardware",
+      "-pragma",
+      "cats off",
+      "-inline",
+      "auto",
+      "-pragma",
+      "warn_notinlined off",
+      "-pragma",
+      "warn_padding off",
+      "-once",
+      "-maxerrors",
+      "1",
+      "-nosyspath",
+      "-DVERSION_G8MJ01",
+      "-DSDK_REVISION=1",
+      "-DNDEBUG=1",
+      "-DDOLPHIN_SDK"
+    ]
+  },
+  "src/matching/fn_8006B8A8.c": [
+    "-opt",
+    "nocommonsubs"
+  ],
+  "src/matching/fn_800CF988.c": [
+    "-fp_contract",
+    "on",
+    "-opt",
+    "nocommonsubs"
+  ],
+  "src/matching/fn_800CFAB8.c": [
+    "-fp_contract",
+    "on",
+    "-opt",
+    "nocommonsubs"
+  ],
+  "src/matching/fn_800CF6A8.c": [
+    "-fp_contract",
+    "on",
+    "-opt",
+    "nocommonsubs"
+  ],
+  "src/matching/fn_8011660C.c": [
+    "-fp_contract",
+    "on",
+    "-opt",
+    "nocommonsubs"
+  ],
+  "src/matching/fn_80029980.c": [
+    "-fp_contract",
+    "on",
+    "-opt",
+    "nocommonsubs"
+  ],
+  "src/matching/fn_8000E664.c": [
+    "-fp_contract",
+    "on",
+    "-opt",
+    "nocommonsubs"
+  ],
+  "src/matching/fn_8001B1B0.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_800D7190.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_80073164.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_80203FFC.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_802034B0.c": [
+    "-fp_contract",
+    "on",
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_8020A584.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_8005E9D4.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_801C1FC0.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_8018B278.c": [
+    "-fp_contract",
+    "on",
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_800D6580.c": ["-fp_contract", "on"],
+  "src/matching/fn_800D5210.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_800D29B4.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_800DA564.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_800FF6B4.c": ["-use_lmw_stmw", "on"],
+  "src/matching/ClearArena.c": [
+    "-opt",
+    "nopeephole"
+  ],
+  "src/matching/fn_80181D94.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_80181F58.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_801822A0.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_801825D8.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_800541E0.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_80209330.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_80209028.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_8010699C.c": [
+    "-use_lmw_stmw",
+    "on",
+    "-opt",
+    "nolifetimes"
+  ],
+  "src/matching/fn_80105DD0.c": [
+    "-use_lmw_stmw",
+    "on",
+    "-opt",
+    "nolifetimes"
+  ],
+  "src/matching/fn_80106428.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_80106EE0.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_800BF194.c": [
+    "-use_lmw_stmw",
+    "on",
+    "-enum",
+    "int",
+    "-opt",
+    "nolifetimes"
+  ],
+  "src/matching/fn_8014A1FC.c": [
+    "-use_lmw_stmw",
+    "on",
+    "-enum",
+    "int",
+    "-opt",
+    "nolifetimes"
+  ],
+  "src/matching/fn_802280D4.c": [
+    "-O1"
+  ],
+  "src/matching/fn_8006FD6C.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_800D4F00.c": [
+    "-fp_contract",
+    "on"
+  ],
+  "src/matching/fn_8015D54C.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_8015D464.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_8003440C.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_80034AF0.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_80137414.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_80050DB0.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_8004FF8C.c": [
+    "-use_lmw_stmw",
+    "on",
+    "-fp_contract",
+    "on"
+  ],
+  "src/matching/fn_8020A338.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_80121680.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_8021B1CC.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_80115BBC.c": ["-use_lmw_stmw", "on", "-fp_contract", "on"],
+  "src/matching/fn_80011E50.c": ["-opt", "nocommonsubs"],
+  "src/matching/fn_801D9D2C.c": ["-use_lmw_stmw", "on", "-opt", "nopropagation"],
+  "src/matching/fn_800121D8.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_800BAC88.c": [
+    "-use_lmw_stmw",
+    "on",
+    "-fp_contract",
+    "on"
+  ],
+  "src/matching/fn_8004DE48.c": ["-use_lmw_stmw", "on", "-opt", "nocse"],
+  "src/matching/fn_800F0A18.c": ["-fp_contract", "on", "-use_lmw_stmw", "on"],
+  "src/matching/fn_800D5348.c": ["-use_lmw_stmw", "on", "-fp_contract", "on"],
+  "src/matching/fn_80213178.c": ["-fp_contract", "on"],
+  "src/matching/fn_802049BC.c": ["-opt", "nocse"],
+  "src/matching/fn_801E0D0C.c": ["-opt", "nocse"],
+  "src/matching/fn_80205F14.c": ["-opt", "nocse"],
+  "src/matching/fn_8012E6EC.c": ["-fp_contract", "on"],
+  "src/matching/fn_80200460.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_80200634.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_802007C0.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_801D7ED4.c": ["-opt", "nocommonsubs"],
+  "src/matching/fn_800EAAAC.c": ["-opt", "nocse"],
+  "src/matching/fn_80074E2C.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_8012C174.c": ["-fp_contract", "on"],
+  "src/matching/fn_801375A0.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_80136C14.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_8013D718.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_8013D938.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_80049DC0.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_801B4CF0.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_801B6BB4.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_801C4D00.c": [
+    "-use_lmw_stmw",
+    "on",
+    "-fp_contract",
+    "on"
+  ],
+  "src/matching/fn_801C4B88.c": [
+    "-use_lmw_stmw",
+    "on",
+    "-fp_contract",
+    "on"
+  ],
+  "src/matching/fn_801D4A2C.c": ["-use_lmw_stmw", "on", "-fp_contract", "on"],
+  "src/matching/fn_801D4C9C.c": ["-use_lmw_stmw", "on", "-fp_contract", "on"],
+  "src/matching/fn_801D4F54.c": ["-use_lmw_stmw", "on", "-fp_contract", "on"],
+  "src/matching/fn_80220074.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_8002E5D0.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_801FCAAC.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_801FB664.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_801FB120.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_801FABDC.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_801F8158.c": [
+    "-use_lmw_stmw",
+    "on",
+    "-rostr"
+  ],
+  "src/matching/fn_80123F30.c": [
+    "-use_lmw_stmw",
+    "on",
+    "-rostr"
+  ],
+  "src/matching/fn_8003D2E4.c": [
+    "-use_lmw_stmw",
+    "on",
+    "-rostr"
+  ],
+  "src/matching/fn_8009D190.c": [
+    "-rostr"
+  ],
+  "src/matching/fn_8001C6CC.c": [
+    "-use_lmw_stmw",
+    "on",
+    "-rostr"
+  ],
+  "src/matching/fn_801A3B30.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_8009CFD8.c": [
+    "-use_lmw_stmw",
+    "on",
+    "-fp_contract",
+    "on"
+  ],
+  "src/matching/fn_80097A1C.c": [
+    "-rostr"
+  ],
+  "src/matching/fn_8000CB44.c": [
+    "-use_lmw_stmw",
+    "on",
+    "-rostr"
+  ],
+  "src/matching/fn_80077B88.c": [
+    "-rostr"
+  ],
+  "src/matching/fn_80030280.c": [
+    "-use_lmw_stmw",
+    "on",
+    "-rostr"
+  ],
+  "src/matching/fn_8002EEFC.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_801B737C.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_8002969C.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_80017430.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_80018178.c": [
+    "-use_lmw_stmw",
+    "on",
+    "-fp_contract",
+    "on"
+  ],
+  "src/matching/fn_8022F0CC.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_8022E964.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_8022F6B8.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_800683D8.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_802168CC.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_80127994.c": [
+    "-use_lmw_stmw",
+    "on",
+    "-rostr"
+  ],
+  "src/matching/fn_801EF054.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_80016E1C.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_80222C80.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_800AC474.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_80077E60.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_801577CC.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_800086BC.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_800581B8.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_80054B74.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_80054DD8.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_801276E8.c": [
+    "-use_lmw_stmw",
+    "on",
+    "-fp_contract",
+    "on"
+  ],
+  "src/matching/fn_80126118.c": [
+    "-fp_contract",
+    "on"
+  ],
+  "src/matching/fn_80223A34.c": [
+    "-use_lmw_stmw",
+    "on",
+    "-rostr"
+  ],
+  "src/matching/fn_80224040.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_800C0368.c": [
+    "-fp_contract",
+    "on"
+  ],
+  "src/matching/fn_80094F90.c": [
+    "-rostr"
+  ],
+  "src/matching/fn_80224674.c": [
+    "-use_lmw_stmw",
+    "on",
+    "-fp_contract",
+    "on"
+  ],
+  "src/matching/fn_80122ED8.c": [
+    "-fp_contract",
+    "on"
+  ],
+  "src/matching/fn_80230634.c": [
+    "-use_lmw_stmw",
+    "on",
+    "-fp_contract",
+    "on"
+  ],
+  "src/matching/fn_8005D8F8.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_800F0860.c": [
+    "-fp_contract",
+    "on"
+  ],
+  "src/matching/fn_802275A4.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_801D3360.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_8010A278.c": [
+    "-use_lmw_stmw",
+    "on",
+    "-rostr"
+  ],
+  "src/matching/fn_8015ED90.c": [
+    "-rostr"
+  ],
+  "src/matching/fn_801493EC.c": [
+    "-rostr"
+  ],
+  "src/matching/fn_8023114C.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_80197270.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_801253E8.c": [
+    "-fp_contract",
+    "on"
+  ]
+,
+  "src/matching/fn_8006AFD0.c": [
+    "-use_lmw_stmw",
+    "on"
+  ]
+,
+  "src/matching/fn_801B4F78.c": [
+    "-use_lmw_stmw",
+    "on"
+  ]
+,
+  "src/matching/fn_80217FF4.c": [
+    "-use_lmw_stmw",
+    "on"
+  ]
+,
+  "src/matching/fn_80219834.c": [
+    "-use_lmw_stmw",
+    "on"
+  ]
+,
+  "src/matching/fn_801DA1C0.c": [
+    "-use_lmw_stmw",
+    "on"
+  ]
+,
+  "src/matching/fn_802182F4.c": [
+    "-use_lmw_stmw",
+    "on"
+  ]
+,
+  "src/matching/fn_802193BC.c": [
+    "-use_lmw_stmw",
+    "on"
+  ]
+,
+  "src/matching/fn_800E6E58.c": [
+    "-use_lmw_stmw",
+    "on"
+  ]
+,
+  "src/matching/fn_8002F80C.c": [
+    "-use_lmw_stmw",
+    "on",
+    "-rostr"
+  ]
+,
+  "src/matching/fn_8008178C.c": [
+    "-use_lmw_stmw",
+    "on"
+  ]
+,
+  "src/matching/fn_800CC4F0.c": [
+    "-use_lmw_stmw",
+    "on"
+  ]
+,
+  "src/matching/fn_8014B09C.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_8001A4F0.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_8001AB60.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_8020BEE8.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_802205E0.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_80220B14.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_80143928.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_8028AD9C.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_800CDA38.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_80289390.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_802A1374.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_8007D42C.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_801F2ED4.c": [
+    "-use_lmw_stmw",
+    "on"
+  ]
+,
+  "src/matching/fn_8004DB90.c": [
+    "-use_lmw_stmw",
+    "on"
+  ]
+,
+  "src/matching/fn_8004DD54.c": [
+    "-use_lmw_stmw",
+    "on"
+  ]
+,
+  "src/matching/fn_8004E474.c": [
+    "-use_lmw_stmw",
+    "on"
+  ]
+,
+  "src/matching/fn_80049130.c": [
+    "-use_lmw_stmw",
+    "on"
+  ]
+,
+  "src/matching/fn_800492C0.c": [
+    "-use_lmw_stmw",
+    "on"
+  ]
+,
+  "src/matching/fn_80048E58.c": [
+    "-use_lmw_stmw",
+    "on"
+  ]
+,
+  "src/matching/fn_8005D108.c": [
+    "-fp_contract",
+    "on"
+  ]
+,
+  "src/matching/fn_80060B98.c": [
+    "-fp_contract",
+    "on"
+  ]
+,
+  "src/matching/fn_8006A3E4.c": [
+    "-use_lmw_stmw",
+    "on"
+  ]
+,
+  "src/matching/fn_80082C98.c": [
+    "-use_lmw_stmw",
+    "on"
+  ]
+,
+  "src/matching/fn_80085414.c": [
+    "-use_lmw_stmw",
+    "on"
+  ]
+,
+  "src/matching/fn_800303EC.c": [
+    "-use_lmw_stmw",
+    "on"
+  ]
+,
+  "src/matching/fn_80008DF4.c": [
+    "-use_lmw_stmw",
+    "on"
+  ]
+,
+  "src/matching/fn_802287F4.c": [
+    "-fp_contract",
+    "on"
+  ]
+,
+  "src/matching/fn_8022E18C.c": [
+    "-fp_contract",
+    "on"
+  ]
+,
+  "src/matching/fn_800BA820.c": [
+    "-use_lmw_stmw",
+    "on",
+    "-rostr"
+  ]
+,
+  "src/matching/fn_802250E4.c": [
+    "-use_lmw_stmw",
+    "on"
+  ]
+,
+  "src/matching/fn_800B2800.c": [
+    "-use_lmw_stmw",
+    "on"
+  ]
+,
+  "src/matching/fn_80026FEC.c": [
+    "-use_lmw_stmw",
+    "on",
+    "-opt",
+    "nocse"
+  ]
+,
+  "src/matching/fn_80010A40.c": [
+    "-use_lmw_stmw",
+    "on",
+    "-opt",
+    "nopropagation"
+  ]
+,
+  "src/matching/fn_800949BC.c": [
+    "-opt",
+    "nopropagation"
+  ]
+,
+  "src/matching/fn_800C3F80.c": [
+    "-opt",
+    "nopropagation"
+  ]
+,
+  "src/matching/fn_800CBE98.c": [
+    "-opt",
+    "nocse",
+    "-fp_contract",
+    "on"
+  ]
+,
+  "src/matching/fn_80094CEC.c": [
+    "-opt",
+    "nopropagation"
+  ]
+,
+  "src/matching/fn_80094E50.c": [
+    "-fp_contract",
+    "on",
+    "-opt",
+    "nopropagation"
+  ]
+,
+  "src/matching/fn_800C5940.c": [
+    "-opt",
+    "nopropagation"
+  ]
+,
+  "src/matching/fn_801AAFAC.c": [
+    "-use_lmw_stmw",
+    "on",
+    "-opt",
+    "nopropagation"
+  ]
+,
+  "src/matching/fn_80144680.c": [
+    "-use_lmw_stmw",
+    "on"
+  ]
+,
+  "src/matching/fn_80197654.c": [
+    "-use_lmw_stmw",
+    "on"
+  ]
+,
+  "src/matching/fn_801C3AEC.c": [
+    "-opt",
+    "nocse"
+  ]
+,
+  "src/matching/fn_80048040.c": [
+    "-use_lmw_stmw",
+    "on"
+  ]
+,
+  "src/matching/fn_80122B34.c": [
+    "-use_lmw_stmw",
+    "on"
+  ]
+,
+  "src/matching/fn_8000EDE4.c": [
+    "-use_lmw_stmw",
+    "on"
+  ]
+,
+  "src/matching/fn_80061ABC.c": [
+    "-use_lmw_stmw",
+    "on"
+  ]
+,
+  "src/matching/fn_8000CFFC.c": [
+    "-use_lmw_stmw",
+    "on"
+  ]
+,
+  "src/matching/fn_80091040.c": [
+    "-opt",
+    "nocse"
+  ]
+,
+  "src/matching/fn_800F0D5C.c": [
+    "-use_lmw_stmw",
+    "on",
+    "-fp_contract",
+    "on"
+  ]
+,
+  "src/matching/fn_801CB380.c": [
+    "-use_lmw_stmw",
+    "on"
+  ]
+,
+  "src/matching/fn_8014912C.c": [
+    "-use_lmw_stmw",
+    "on"
+  ]
+,
+  "src/matching/fn_8015E600.c": [
+    "-use_lmw_stmw",
+    "on"
+  ]
+,
+  "src/matching/fn_8011A8B0.c": [
+    "-fp_contract",
+    "on"
+  ],
+  "src/matching/fn_80021934.c": [
+    "-opt",
+    "nopropagation"
+  ],
+  "src/matching/fn_801C4308.c": [
+    "-use_lmw_stmw",
+    "on",
+    "-opt",
+    "nopropagation"
+  ],
+  "src/matching/fn_80015A58.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_8021BF80.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_800D3464.c": ["-opt", "nocse"],
+  "src/matching/fn_80067CA4.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_8012239C.c": ["-use_lmw_stmw", "on", "-fp_contract", "on"],
+  "src/matching/fn_80016234.c": ["-use_lmw_stmw", "on", "-fp_contract", "on"],
+  "src/matching/fn_800163A4.c": ["-use_lmw_stmw", "on", "-fp_contract", "on"],
+  "src/matching/fn_8001ECB4.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_80014808.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_801D7A90.c": ["-fp_contract", "on"],
+  "src/matching/fn_800EB754.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_8018E3D0.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_8018E588.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_80034690.c": ["-O3"],
+  "src/matching/fn_80094800.c": ["-opt", "nopropagation"],
+  "src/matching/fn_8011FE2C.c": ["-fp_contract", "on"]
+,
+  "src/matching/fn_800CB90C.c": ["-opt", "nocse", "-fp_contract", "on"]
+,
+  "src/matching/fn_802A81B4.c": ["-use_lmw_stmw", "on"]
+,
+  "src/matching/fn_800CBBBC.c": ["-opt", "nocse", "-fp_contract", "on"],
+  "src/matching/fn_800ABFD4.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_80184558.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_8008C4C0.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_801EBA94.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_802295D0.c": ["-opt", "nocse"],
+  "src/matching/fn_8003598C.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_8001FABC.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_800692D8.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_800E67C0.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_8011E048.c": [
+    "-fp_contract",
+    "on"
+  ],
+  "src/matching/fn_8012A634.c": [
+    "-O3"
+  ],
+  "src/matching/fn_80130FB4.c": [
+    "-fp_contract",
+    "on"
+  ],
+  "src/matching/fn_80138114.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_8013D430.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_8015AB68.c": [
+    "-opt",
+    "nopropagation"
+  ],
+  "src/matching/fn_801B46EC.c": [
+    "-use_lmw_stmw",
+    "on"
+  ],
+  "src/matching/fn_80159948.c": [
+    "-opt",
+    "nopropagation"
+  ],
+  "src/matching/fn_800991AC.c": ["-use_lmw_stmw", "on", "-fp_contract", "on"],
+  "src/matching/fn_800B8028.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_800AC728.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_800EDFA8.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_80095910.c": ["-fp_contract", "on"],
+  "src/matching/fn_800E23B0.c": ["-rostr"],
+  "src/matching/fn_80125D40.c": ["-rostr"],
+  "src/matching/fn_80114C84.c": ["-use_lmw_stmw", "on", "-fp_contract", "on"],
+  "src/matching/fn_802297C4.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_8010D8C0.c": ["-fp_contract", "on"],
+  "src/matching/fn_800DA010.c": ["-fp_contract", "on"],
+  "src/matching/fn_800277F4.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_801F2A34.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_801E9EA8.c": ["-fp_contract", "on"],
+  "src/matching/fn_8022C56C.c": ["-fp_contract", "on", "-use_lmw_stmw", "on"],
+  "src/matching/fn_8022C9D4.c": ["-fp_contract", "on", "-use_lmw_stmw", "on"],
+  "src/matching/fn_8022CE28.c": ["-fp_contract", "on"],
+  "src/matching/fn_801913BC.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_8011A994.c": ["-use_lmw_stmw", "on", "-opt", "nocse"],
+  "src/matching/fn_80022F74.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_8000C19C.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_80181318.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_8022D384.c": ["-fp_contract", "on"],
+  "src/matching/fn_8018D250.c": ["-use_lmw_stmw", "on", "-fp_contract", "on", "-rostr"],
+  "src/matching/fn_800565B0.c": ["-use_lmw_stmw", "on", "-fp_contract", "on"],
+  "src/matching/fn_800177C0.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_8002B200.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_80055558.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_800B0278.c": ["-fp_contract", "on", "-use_lmw_stmw", "on"],
+  "src/matching/fn_80018CBC.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_8011E72C.c": ["-use_lmw_stmw", "on", "-fp_contract", "on"],
+  "src/matching/fn_801EA2DC.c": ["-fp_contract", "on"],
+  "src/matching/fn_801EBC5C.c": ["-fp_contract", "on"],
+  "src/matching/fn_800E96C0.c": ["-rostr", "-fp_contract", "on", "-use_lmw_stmw", "on"],
+  "src/matching/fn_8019D678.c": ["-use_lmw_stmw", "on", "-fp_contract", "on"],
+  "src/matching/fn_8000A3FC.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_8020F3D4.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_8012A39C.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_80140D04.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_8021AF94.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_8012F958.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_8013FB48.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_8008D6B4.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_800AD330.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_8003A370.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_80095DFC.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_800FF4EC.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_800FF5D0.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_8016E6E8.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_80167C34.c": ["-fp_contract", "on"],
+  "src/matching/fn_80127F20.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_800B3D78.c": ["-use_lmw_stmw", "on", "-fp_contract", "on"],
+  "src/matching/fn_800BF800.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_800A1EB0.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_80084A08.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_8014DDF4.c": ["-use_lmw_stmw", "on", "-fp_contract", "on", "-opt", "nopropagation"],
+  "src/matching/fn_800D8584.c": ["-opt", "nopropagation"],
+  "src/matching/fn_8009DDA8.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_800EA79C.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_801AFD34.c": ["-opt", "nopropagation"],
+  "src/matching/fn_801B0014.c": ["-opt", "nopropagation"],
+  "src/matching/fn_80125B60.c": ["-fp_contract", "on", "-opt", "nopropagation"],
+  "src/matching/fn_80098A68.c": ["-fp_contract", "on", "-opt", "nocse"],
+  "src/matching/fn_801CC434.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_801E203C.c": ["-use_lmw_stmw", "on", "-opt", "nopropagation"],
+  "src/matching/fn_800786C0.c": ["-rostr"],
+  "src/matching/fn_8002FA00.c": ["-use_lmw_stmw", "on", "-rostr"],
+  "src/matching/fn_8021BAEC.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_800EB90C.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_80141390.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_801410D4.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_80140A14.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_8018EB3C.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_801F3148.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_80184330.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_8001FE44.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_8018A2D8.c": ["-use_lmw_stmw", "on", "-fp_contract", "on"],
+  "src/matching/fn_801E7B2C.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_80230280.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_8009944C.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_80299188.c": ["-O3"],
+  "src/matching/fn_8028A058.c": ["-O2"],
+  "src/matching/fn_800BDF14.c": ["-use_lmw_stmw", "on", "-O2"],
+  "src/matching/fn_800696A8.c": ["-O2"],
+  "src/matching/fn_800DA744.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_800AE4E0.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_801E7E5C.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_8018EECC.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_801847F0.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_80094144.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_801A28F4.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_800A816C.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_801863E8.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_800250F4.c": ["-use_lmw_stmw", "on", "-rostr"],
+  "src/matching/fn_80146828.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_801DCDC0.c": ["-O2"],
+  "src/matching/fn_800EFAF4.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_8019A374.c": ["-use_lmw_stmw", "on", "-rostr"],
+  "src/matching/fn_8010AC00.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_80186A60.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_800BE6EC.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_800B1108.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_800A9D24.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_800631B0.c": ["-fp_contract", "on", "-use_lmw_stmw", "on"],
+  "src/matching/fn_8014A7EC.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_800B8CB8.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_801E78C8.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_80179554.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_80080710.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_801E04E8.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_801E0AC0.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_8011AEE4.c": ["-use_lmw_stmw", "on", "-fp_contract", "on", "-opt", "nopropagation"],
+  "src/matching/fn_80035FC0.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_80202DEC.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_8003F5B8.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_8000AE08.c": ["-opt", "nocse"],
+  "src/matching/fn_800EC488.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_801900F8.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_80196C10.c": ["-opt", "nopropagation"],
+  "src/matching/fn_80194150.c": ["-opt", "nopropagation"],
+  "src/matching/fn_8018C8B4.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_80083D3C.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_8013A8FC.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_80072770.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_80151610.c": ["-opt", "nopropagation"],
+  "src/matching/fn_801DEBE4.c": ["-fp_contract", "on"],
+  "src/matching/fn_801DEDC0.c": ["-fp_contract", "on"],
+  "src/matching/fn_8009D400.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_801E81AC.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_80231360.c": ["-use_lmw_stmw", "on", "-opt", "nopropagation"],
+  "src/matching/fn_80159D48.c": ["-opt", "nopropagation"],
+  "src/matching/fn_80167690.c": ["-use_lmw_stmw", "on", "-opt", "nopropagation"],
+  "src/matching/fn_80134E7C.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_801C441C.c": ["-use_lmw_stmw", "on", "-fp_contract", "on"],
+  "src/matching/fn_80081DE0.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_80195F9C.c": ["-use_lmw_stmw", "on", "-fp_contract", "on"],
+  "src/matching/fn_80217CB0.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_80296B60.c": ["-O2", "-opt", "nopropagation"],
+  "src/matching/fn_80296FA0.c": ["-opt", "nocse"],
+  "src/matching/fn_801286F4.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_8029F400.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_8029EFD0.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_802A907C.c": ["-use_lmw_stmw", "on", "-inline", "auto,level=3"],
+  "src/matching/fn_802A98D8.c": ["-use_lmw_stmw", "on", "-inline", "auto,level=3"],
+  "src/matching/fn_801B58E0.c": ["-use_lmw_stmw", "on", "-fp_contract", "on"],
+  "src/matching/fn_8014D658.c": ["-use_lmw_stmw", "on", "-fp_contract", "on"],
+  "src/matching/fn_800BF9A0.c": ["-use_lmw_stmw", "on", "-fp_contract", "on"],
+  "src/matching/fn_80015EC8.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_80188098.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_800ED530.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_800E7240.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_80099F28.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_8009C518.c": ["-use_lmw_stmw", "on", "-rostr"],
+  "src/matching/fn_8006C124.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_8006E4CC.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_80079F74.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_8004A40C.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_800A6F30.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_80186F58.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_801EE5A4.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_80133BE0.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_8002468C.c": ["-fp_contract", "on"],
+  "src/matching/fn_800A0028.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_800DE9BC.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_800E7D0C.c": ["-use_lmw_stmw", "on", "-fp_contract", "on", "-rostr"],
+  "src/matching/fn_8009A700.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_800BC960.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_8004C1E4.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_800317FC.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_801F0588.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_800662BC.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_8015184C.c": ["-fp_contract", "on"],
+  "src/matching/fn_800E9424.c": ["-use_lmw_stmw", "on", "-fp_contract", "on"],
+  "src/matching/fn_8012061C.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_800D7B28.c": ["-use_lmw_stmw", "on", "-rostr"],
+  "src/matching/fn_80169608.c": ["-use_lmw_stmw", "on", "-fp_contract", "on"],
+  "src/matching/fn_8014BD90.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_801C9198.c": ["-use_lmw_stmw", "on", "-rostr"],
+  "src/matching/fn_8000F8F8.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_800E6554.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_802001F8.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_800E9F28.c": ["-use_lmw_stmw", "on", "-fp_contract", "on"],
+  "src/matching/fn_8011F560.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_801237EC.c": ["-use_lmw_stmw", "on", "-fp_contract", "on"],
+  "src/matching/fn_8016EF10.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_8004B7C4.c": ["-use_lmw_stmw", "on", "-fp_contract", "on"],
+  "src/matching/fn_80048654.c": ["-use_lmw_stmw", "on", "-rostr"],
+  "src/matching/fn_8006782C.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_800E9B04.c": ["-use_lmw_stmw", "on", "-fp_contract", "on", "-rostr"],
+  "src/matching/fn_80144E60.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_8017CD88.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_800C04D8.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_80008AB4.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_8000E258.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_8000E968.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_800EE51C.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_8001FDD8.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_80078EFC.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_80035C38.c": ["-use_lmw_stmw", "on", "-opt", "nopropagation"],
+  "src/matching/fn_8006EF48.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_8011B024.c": ["-use_lmw_stmw", "on", "-fp_contract", "on", "-opt", "nocse", "-opt", "nopropagation"],
+  "src/matching/fn_800B444C.c": ["-opt", "nopropagation"],
+  "src/matching/fn_801F88D4.c": ["-use_lmw_stmw", "on", "-rostr"],
+  "src/matching/fn_801D30DC.c": ["-use_lmw_stmw", "on", "-fp_contract", "on"],
+  "src/matching/fn_800CEDDC.c": ["-use_lmw_stmw", "on", "-fp_contract", "on", "-opt", "nopropagation"],
+  "src/matching/fn_800CE67C.c": ["-use_lmw_stmw", "on", "-fp_contract", "on", "-opt", "nopropagation"],
+  "src/matching/fn_80081648.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_800670E4.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_8008A424.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_800C7DFC.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_800576B0.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_80035D4C.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_80033888.c": ["-use_lmw_stmw", "on", "-O2"],
+  "src/matching/fn_8017379C.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_800583D4.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_801213F0.c": ["-use_lmw_stmw", "on", "-fp_contract", "on"],
+  "src/matching/fn_80121B24.c": ["-use_lmw_stmw", "on", "-fp_contract", "on"],
+  "src/matching/fn_8008C21C.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_800E1A58.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_800C1C24.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_800F4BE8.c": ["-use_lmw_stmw", "on", "-opt", "nopropagation"],
+  "src/matching/fn_800F4E08.c": ["-use_lmw_stmw", "on", "-opt", "nopropagation"],
+  "src/matching/fn_801EDF24.c": ["-use_lmw_stmw", "on", "-opt", "nopropagation"],
+  "src/matching/fn_801EE140.c": ["-use_lmw_stmw", "on", "-opt", "nopropagation"],
+  "src/matching/fn_800B45D4.c": ["-use_lmw_stmw", "on", "-fp_contract", "on", "-opt", "nopropagation"],
+  "src/matching/fn_80035518.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_80035708.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_80211504.c": ["-use_lmw_stmw", "on", "-fp_contract", "on"],
+  "src/matching/fn_80006618.c": ["-use_lmw_stmw", "on", "-fp_contract", "on"],
+  "src/matching/fn_801E41E0.c": ["-use_lmw_stmw", "on", "-fp_contract", "on"],
+  "src/matching/fn_800ACBC8.c": ["-use_lmw_stmw", "on", "-fp_contract", "on"],
+  "src/matching/fn_80194ECC.c": ["-opt", "nopropagation"],
+  "src/matching/fn_80194E6C.c": ["-opt", "nopropagation"],
+  "src/matching/fn_80174E18.c": ["-opt", "nopropagation"],
+  "src/matching/fn_800B522C.c": ["-use_lmw_stmw", "on", "-fp_contract", "on"],
+  "src/matching/fn_8016F6A4.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_8000B320.c": ["-fp_contract", "on"],
+  "src/matching/fn_800B304C.c": ["-use_lmw_stmw", "on", "-fp_contract", "on"],
+  "src/matching/fn_800842A0.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_8008328C.c": ["-opt", "nopropagation"],
+  "src/matching/fn_800839D8.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_80083398.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_800743BC.c": ["-use_lmw_stmw", "on", "-opt", "nopropagation"],
+  "src/matching/fn_80081B94.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_800E7934.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_80088CE8.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_80065AB0.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_8013841C.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_8007B010.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_8007BC6C.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_80138ADC.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_800C7F64.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_80100E68.c": ["-use_lmw_stmw", "on", "-rostr"],
+  "src/matching/fn_80210D7C.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_801DFE48.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_801E89D0.c": ["-use_lmw_stmw", "on", "-opt", "nopropagation"],
+  "src/matching/fn_800F7438.c": ["-opt", "nocse"],
+  "src/matching/fn_8018E0A8.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_801DFC5C.c": ["-use_lmw_stmw", "on", "-fp_contract", "on", "-opt", "noloop"],
+  "src/matching/fn_80171C80.c": ["-opt", "nopropagation"],
+  "src/matching/fn_8018D7F0.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_801E8CA4.c": ["-use_lmw_stmw", "on", "-fp_contract", "on"],
+  "src/matching/fn_800E0C58.c": ["-use_lmw_stmw", "on", "-fp_contract", "on"],
+  "src/matching/fn_8020DA2C.c": ["-use_lmw_stmw", "on", "-fp_contract", "on"],
+  "src/matching/fn_801664A4.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_801C7D0C.c": ["-use_lmw_stmw", "on", "-opt", "nodeadstore"],
+  "src/matching/fn_801D289C.c": ["-opt", "nopropagation"],
+  "src/matching/fn_801D2934.c": ["-opt", "nopropagation"],
+  "src/matching/fn_801D29CC.c": ["-opt", "nopropagation"],
+  "src/matching/fn_801D48BC.c": ["-opt", "nopropagation"],
+  "src/matching/fn_800C0ACC.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_800A619C.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_80135474.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_8008D960.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_801DEF3C.c": ["-fp_contract", "on", "-use_lmw_stmw", "on"],
+  "src/matching/fn_80179BA4.c": ["-opt", "nopropagation"],
+  "src/matching/fn_8022B4D8.c": ["-use_lmw_stmw", "on", "-fp_contract", "on"],
+  "src/matching/fn_80098C58.c": ["-use_lmw_stmw", "on", "-fp_contract", "on", "-opt", "nopropagation"],
+  "src/matching/fn_801B02F4.c": ["-opt", "nopropagation"],
+  "src/matching/fn_8013F6E0.c": ["-use_lmw_stmw", "on", "-fp_contract", "on"],
+  "src/matching/fn_80174518.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_800B96D8.c": ["-use_lmw_stmw", "on", "-fp_contract", "on"],
+  "src/matching/fn_802023BC.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_801E2800.c": ["-O3"],
+  "src/matching/fn_802273E0.c": ["-use_lmw_stmw", "on", "-opt", "nopropagation"],
+  "src/matching/fn_801739B8.c": ["-use_lmw_stmw", "on", "-opt", "nopropagation"],
+  "src/matching/fn_800D4984.c": ["-use_lmw_stmw", "on", "-fp_contract", "on"],
+  "src/matching/fn_800DBB4C.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_8019CCB8.c": ["-fp_contract", "on", "-use_lmw_stmw", "on", "-O2"],
+  "src/matching/fn_801E2944.c": ["-O3"],
+  "src/matching/fn_8018FDAC.c": ["-use_lmw_stmw", "on", "-opt", "nopropagation"],
+  "src/matching/fn_80118AA4.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_8015635C.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_80212130.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_8019082C.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_80152284.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_801523A4.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_801A1B98.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_801CB244.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_800F04C8.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_801B49B0.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_80140264.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_801D3EB4.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_801D38D4.c": ["-use_lmw_stmw", "on", "-fp_contract", "on", "-opt", "nopropagation"],
+  "src/matching/fn_801D3BC8.c": ["-use_lmw_stmw", "on", "-opt", "nopropagation"],
+  "src/matching/fn_801D843C.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_80166220.c": ["-use_lmw_stmw", "on", "-fp_contract", "on"],
+  "src/matching/fn_800E88FC.c": ["-use_lmw_stmw", "on", "-fp_contract", "on"],
+  "src/matching/fn_8019B59C.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_801264C4.c": ["-fp_contract", "on"],
+  "src/matching/fn_8019DBA8.c": ["-use_lmw_stmw", "on", "-fp_contract", "on"],
+  "src/matching/fn_801CF248.c": ["-fp_contract", "on", "-use_lmw_stmw", "on"],
+  "src/matching/fn_800EC040.c": ["-opt", "nopropagation"],
+  "src/matching/fn_800A7860.c": ["-use_lmw_stmw", "on", "-fp_contract", "on"],
+  "src/matching/fn_800EF734.c": ["-use_lmw_stmw", "on", "-rostr"],
+  "src/matching/fn_801B6E5C.c": ["-opt", "nopropagation"],
+  "src/matching/fn_80011208.c": ["-use_lmw_stmw", "on", "-opt", "nocse"],
+  "src/matching/fn_801BDAC8.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_801C81DC.c": ["-opt", "nopropagation"],
+  "src/matching/fn_801C82C8.c": ["-opt", "nopropagation"],
+  "src/matching/fn_801C3C40.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_8012E970.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_80087F6C.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_80085064.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_80178BC8.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_80120C64.c": ["-use_lmw_stmw", "on", "-fp_contract", "on"],
+  "src/matching/fn_800D0970.c": ["-fp_contract", "on"],
+  "src/matching/fn_800ECC5C.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_80180414.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_800F13F0.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_80131820.c": ["-use_lmw_stmw", "on", "-fp_contract", "on"],
+  "src/matching/fn_80082D8C.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_801FCFF0.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_8014B6F8.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_801B95C8.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_8020ED58.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_8017F9D8.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_80180EA0.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_8014996C.c": ["-use_lmw_stmw", "on", "-rostr"],
+  "src/matching/fn_800B676C.c": ["-use_lmw_stmw", "on", "-opt", "nocse"],
+  "src/matching/fn_800B6F00.c": ["-use_lmw_stmw", "on", "-fp_contract", "on"],
+  "src/matching/fn_801705B8.c": ["-opt", "nopropagation"],
+  "src/matching/fn_80025624.c": ["-opt", "nocse,nodeadstore"],
+  "src/matching/fn_8012DB18.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_80136848.c": ["-use_lmw_stmw", "on", "-opt", "nopropagation"],
+  "src/matching/fn_8016D12C.c": ["-fp_contract", "on", "-opt", "nopropagation"],
+  "src/matching/fn_8017E5FC.c": ["-use_lmw_stmw", "on", "-opt", "nopropagation"],
+  "src/matching/fn_801621D4.c": ["-opt", "nopropagation"],
+  "src/matching/fn_80093668.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_80162F24.c": ["-use_lmw_stmw", "on", "-opt", "nopropagation"],
+  "src/matching/fn_80163680.c": ["-use_lmw_stmw", "on", "-opt", "nopropagation"],
+  "src/matching/fn_80163D8C.c": ["-use_lmw_stmw", "on", "-opt", "nopropagation"],
+  "src/matching/fn_801654BC.c": ["-use_lmw_stmw", "on", "-opt", "nopropagation"],
+  "src/matching/fn_8021D8D8.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_8011D548.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_80094410.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_80027C04.c": ["-use_lmw_stmw", "on", "-rostr"],
+  "src/matching/fn_800AD6D8.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_801E1138.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_80144400.c": ["-use_lmw_stmw", "on", "-opt", "nodeadstore"],
+  "src/matching/fn_8013FF50.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_80138E80.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_800F642C.c": ["-fp_contract", "on", "-opt", "nopropagation"],
+  "src/matching/fn_800A8A80.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_801C1728.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_800F5704.c": ["-opt", "nopropagation"],
+  "src/matching/fn_800F5064.c": ["-opt", "nopropagation"],
+  "src/matching/fn_800F5C6C.c": ["-opt", "nocse,nopropagation"],
+  "src/matching/fn_8013DEFC.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_80010584.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_800BE54C.c": ["-fp_contract", "on", "-opt", "nopropagation"],
+  "src/matching/fn_8018DABC.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_8006E244.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_80105800.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_80140460.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_801D2A64.c": ["-use_lmw_stmw", "on", "-fp_contract", "on"],
+  "src/matching/fn_800114AC.c": ["-use_lmw_stmw", "on", "-fp_contract", "on"],
+  "src/matching/fn_80147CC8.c": ["-opt", "nopropagation"],
+  "src/matching/fn_80067E8C.c": ["-opt", "nopropagation"],
+  "src/matching/fn_8019BB54.c": ["-opt", "nopropagation"],
+  "src/matching/fn_80016C54.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_8015CFA0.c": ["-use_lmw_stmw", "on", "-fp_contract", "on"],
+  "src/matching/fn_800334B8.c": ["-opt", "nopropagation"],
+  "src/matching/fn_8015983C.c": ["-use_lmw_stmw", "on", "-opt", "nodeadstore"],
+  "src/matching/fn_801377C0.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_801B42F8.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_801E1AC8.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_80125A08.c": ["-fp_contract", "on"],
+  "src/matching/fn_800ADA60.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_80096814.c": ["-opt", "nopropagation"],
+  "src/matching/fn_80135EBC.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_8014EF34.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_80190C58.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_80116B84.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_801F6120.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_80152B58.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_80136320.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_800DF74C.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_80193138.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_8013AD9C.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_80157948.c": ["-use_lmw_stmw", "on", "-fp_contract", "on", "-opt", "nopropagation"],
+  "src/matching/fn_80098084.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_801D7C44.c": ["-use_lmw_stmw", "on", "-fp_contract", "on"],
+  "src/matching/fn_802126C8.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_801723A4.c": ["-use_lmw_stmw", "on", "-opt", "nopropagation"],
+  "src/matching/fn_801370B0.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_8016FD10.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_80139AA4.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_801D81C0.c": ["-use_lmw_stmw", "on", "-fp_contract", "on", "-opt", "nocommonsubs"],
+  "src/matching/fn_8018F434.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_80170704.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_80134D1C.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_8021E94C.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_80070C18.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_801F3024.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_801502B8.c": ["-fp_contract", "on", "-opt", "nopropagation"],
+  "src/matching/fn_801FF470.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_8011D02C.c": ["-use_lmw_stmw", "on", "-opt", "nodeadstore"],
+  "src/matching/fn_8020DD1C.c": ["-use_lmw_stmw", "on", "-rostr"],
+  "src/matching/fn_80212C04.c": ["-use_lmw_stmw", "on", "-fp_contract", "on"],
+  "src/matching/fn_8020C390.c": ["-use_lmw_stmw", "on", "-rostr"],
+  "src/matching/fn_800221FC.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_8011F8A8.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_8022DBC8.c": ["-opt", "nocse"],
+  "src/matching/fn_80154CC4.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_8018796C.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_80227AF0.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_8010C978.c": ["-fp_contract", "on"],
+  "src/matching/fn_8010E5BC.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_800E9044.c": ["-use_lmw_stmw", "on", "-fp_contract", "on", "-rostr"],
+  "src/matching/fn_800E36F8.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_801D3574.c": ["-fp_contract", "on", "-use_lmw_stmw", "on", "-opt", "nopropagation"],
+  "src/matching/fn_800E8C6C.c": ["-use_lmw_stmw", "on", "-fp_contract", "on", "-rostr"],
+  "src/matching/fn_801231F8.c": ["-use_lmw_stmw", "on", "-fp_contract", "on"],
+  "src/matching/fn_80229E54.c": ["-rostr"],
+  "src/matching/fn_800939A4.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_80092878.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_8009F22C.c": ["-use_lmw_stmw", "on", "-opt", "nocse"],
+  "src/matching/fn_800AFCC0.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_801BCAF4.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_801BA9CC.c": ["-O3"],
+  "src/matching/fn_800CAC04.c": ["-fp_contract", "on", "-use_lmw_stmw", "on"],
+  "src/matching/fn_800A4924.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_80091CBC.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_8008E6F4.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_8021DC68.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_80076584.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_800C8998.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_80218DDC.c": [
+    "-use_lmw_stmw", "on", "-nosyspath",
+    "-i", "third_party/dolsdk2004/include",
+    "-i", "third_party/dolsdk2004/include/libc"
+  ],
+  "src/matching/fn_802159E0.c": [
+    "-use_lmw_stmw", "on", "-nosyspath",
+    "-i", "third_party/dolsdk2004/include",
+    "-i", "third_party/dolsdk2004/include/libc"
+  ],
+  "src/matching/fn_80219D78.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_800F2464.c": ["-fp_contract", "on", "-opt", "nopropagation"],
+  "src/matching/fn_80077428.c": ["-use_lmw_stmw", "on", "-rostr"],
+  "src/matching/fn_8005E42C.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_80124CE4.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_8019AE84.c": ["-fp_contract", "on"],
+  "src/matching/fn_800B5A04.c": ["-use_lmw_stmw", "on", "-fp_contract", "on", "-opt", "nopropagation"],
+  "src/matching/fn_800EC210.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_801C8DF0.c": ["-O4,s", "-use_lmw_stmw", "on", "-rostr"],
+  "src/matching/fn_8006F020.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_801EF300.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_8015ADCC.c": ["-use_lmw_stmw", "on", "-rostr"],
+  "src/matching/fn_80084570.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_8011BD5C.c": ["-use_lmw_stmw", "on", "-fp_contract", "on"],
+  "src/matching/fn_801326B0.c": ["-use_lmw_stmw", "on", "-fp_contract", "on"],
+  "src/matching/fn_801AD1D4.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_800F34B0.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_801F1F80.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_800BC0B8.c": ["-use_lmw_stmw", "on", "-fp_contract", "on"],
+  "src/matching/fn_801248C4.c": ["-use_lmw_stmw", "on", "-opt", "nopropagation"],
+  "src/matching/fn_800E4644.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_801A6BDC.c": ["-O3", "-use_lmw_stmw", "on"],
+  "src/matching/fn_800794D8.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_80223B88.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_801DDF48.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_801B1EA0.c": ["-use_lmw_stmw", "on", "-fp_contract", "on", "-proc", "7400"],
+  "src/matching/fn_80134A3C.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_802960A8.c": [
+    "-opt",
+    "level=1"
+  ],
+  "src/matching/fn_802960FC.c": [
+    "-opt",
+    "level=1"
+  ],
+  "src/matching/fn_802A8FC0.c": [
+    "-opt",
+    "level=1"
+  ],
+  "src/matching/fn_801B0B9C.c": ["-use_lmw_stmw", "on", "-fp_contract", "on"],
+  "src/matching/fn_8028B880.c": ["-fp_contract", "on", "-opt", "nopropagation"],
+  "src/matching/fn_802A88C0.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_8002356C.c": ["-use_lmw_stmw", "on", "-fp_contract", "on", "-opt", "nocse,nopropagation"],
+  "src/matching/fn_802A6398.c": ["-use_lmw_stmw", "on", "-opt", "nopropagation"],
+  "src/matching/fn_8028A0F4.c": ["-fp_contract", "on"],
+  "src/matching/fn_802900C0.c": ["-fp_contract", "on", "-opt", "level=1,cse"],
+  "src/matching/fn_80290668.c": ["-fp_contract", "on", "-opt", "level=1,cse"],
+  "src/matching/fn_802907D0.c": ["-fp_contract", "on"],
+  "src/matching/fn_80291700.c": ["-fp_contract", "on", "-opt", "level=1,cse"],
+  "src/matching/fn_802917C8.c": ["-fp_contract", "on"],
+  "src/matching/fn_8029E40C.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_8029EA5C.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_802A0C90.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_80289B70.c": ["-use_lmw_stmw", "on", "-fp_contract", "on"],
+  "src/matching/fn_8028A56C.c": ["-fp_contract", "on"],
+  "src/matching/fn_80290ED4.c": ["-fp_contract", "on"],
+  "src/matching/fn_80291064.c": ["-fp_contract", "on"],
+  "src/matching/fn_8029EE78.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_8029F2A8.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_8029F528.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_8029FFFC.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_802A04D8.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_802A0668.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_802A0B38.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_802A2604.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_802A2A8C.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_802A2C84.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_802A2E18.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_802A2770.c": ["-use_lmw_stmw", "on", "-opt", "nopropagation"],
+  "src/matching/fn_802A292C.c": ["-use_lmw_stmw", "on", "-opt", "nopropagation"],
+  "src/matching/fn_802A2F84.c": ["-use_lmw_stmw", "on", "-opt", "nopropagation"],
+  "src/matching/fn_802A30FC.c": ["-use_lmw_stmw", "on", "-opt", "nopropagation"],
+  "src/matching/fn_802A3274.c": ["-use_lmw_stmw", "on", "-opt", "nopropagation"],
+  "src/matching/fn_802A33EC.c": ["-use_lmw_stmw", "on", "-opt", "nopropagation"],
+  "src/matching/fn_802A35F0.c": ["-use_lmw_stmw", "on", "-opt", "nopropagation"],
+  "src/matching/fn_802A3790.c": ["-use_lmw_stmw", "on", "-opt", "nopropagation"],
+  "src/matching/fn_802A3994.c": ["-use_lmw_stmw", "on", "-opt", "nopropagation"],
+  "src/matching/fn_802A3B34.c": ["-use_lmw_stmw", "on", "-opt", "nopropagation"],
+  "src/matching/fn_802A3D08.c": ["-use_lmw_stmw", "on", "-opt", "nopropagation"],
+  "src/matching/fn_8028AB48.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_802873BC.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_802911CC.c": ["-fp_contract", "on"],
+  "src/matching/fn_80296918.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_8029DCD0.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_8029E850.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_8029EC1C.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_8029E1B4.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_8029F86C.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_802A0FD4.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_802A09AC.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_8029F9F8.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_8029FB54.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_8029FCB0.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_802A018C.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_802A2394.c": ["-use_lmw_stmw", "on", "-opt", "nopropagation"],
+  "src/matching/fn_802A24CC.c": ["-use_lmw_stmw", "on", "-opt", "nopropagation"],
+  "src/matching/fn_80296DC8.c": ["-opt", "level=1"],
+  "src/matching/fn_80296E4C.c": ["-opt", "level=2,nopropagation"],
+  "src/matching/fn_802A3EDC.c": ["-use_lmw_stmw", "on", "-opt", "nopropagation"],
+  "src/matching/fn_802A4884.c": ["-use_lmw_stmw", "on", "-opt", "nopropagation"],
+  "src/matching/fn_802A44F0.c": ["-use_lmw_stmw", "on", "-opt", "nopropagation"],
+  "src/matching/fn_802A46EC.c": ["-use_lmw_stmw", "on", "-opt", "nopropagation"],
+  "src/matching/fn_802A4E4C.c": ["-use_lmw_stmw", "on", "-opt", "nopropagation"],
+  "src/matching/fn_802A58DC.c": ["-use_lmw_stmw", "on", "-opt", "nopropagation"],
+  "src/matching/fn_802A5530.c": ["-use_lmw_stmw", "on", "-opt", "nopropagation"],
+  "src/matching/fn_802A5738.c": ["-use_lmw_stmw", "on", "-opt", "nopropagation"],
+  "src/matching/fn_802A49F4.c": ["-use_lmw_stmw", "on", "-opt", "nopropagation"],
+  "src/matching/fn_802A4C20.c": ["-use_lmw_stmw", "on", "-opt", "nopropagation"],
+  "src/matching/fn_8000B8E4.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_802A404C.c": ["-use_lmw_stmw", "on", "-opt", "nopropagation"],
+  "src/matching/fn_802A4FC8.c": ["-use_lmw_stmw", "on", "-opt", "nopropagation"],
+  "src/matching/fn_80289228.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_80287D98.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_8013ED9C.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_802A70B0.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_80287F00.c": ["-use_lmw_stmw", "on", "-opt", "level=3,nopropagation"],
+  "src/matching/fn_802A8D64.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_802A8E50.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_80291458.c": ["-use_lmw_stmw", "on", "-fp_contract", "on"],
+  "src/matching/fn_802A93CC.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_802A9C20.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_8028B498.c": ["-opt", "nocse"],
+  "src/matching/fn_8028DAE4.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_80296CAC.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_802970A0.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_8029D0F4.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_802AAE5C.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_80293F20.c": ["-use_lmw_stmw", "on", "-fp_contract", "on"],
+  "src/matching/fn_8029976C.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_802AB608.c": ["-opt", "nopropagation"],
+  "src/matching/fn_802AB340.c": ["-inline", "noauto"],
+  "src/matching/fn_8028ED64.c": ["-use_lmw_stmw", "on", "-fp_contract", "on"],
+  "src/matching/fn_802A1160.c": ["-opt", "nodeadstore"],
+  "src/matching/fn_802A6184.c": ["-opt", "nodeadstore"],
+  "src/matching/fn_802A7680.c": ["-opt", "nodeadstore"],
+  "src/matching/fn_802A7FA0.c": ["-opt", "nodeadstore"],
+  "src/matching/fn_80298A04.c": ["-use_lmw_stmw", "on", "-opt", "level=2"],
+  "src/matching/fn_802939C4.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_80290A60.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_8029E5CC.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_8028DD5C.c": ["-use_lmw_stmw", "on", "-fp_contract", "on"],
+  "src/matching/fn_802AA2F0.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_8028BE90.c": ["-use_lmw_stmw", "on", "-fp_contract", "on"],
+  "src/matching/fn_80287610.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_8029DEDC.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_8029F0F8.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_8029F680.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_8029FE0C.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_802A02E8.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_802A07C0.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_802A0DE8.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_802A7894.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_802AC31C.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_80298798.c": ["-use_lmw_stmw", "on", "-opt", "nopropagation"],
+  "src/matching/fn_8021C62C.c": ["-use_lmw_stmw", "on", "-fp_contract", "on", "-rostr"],
+  "src/matching/fn_80182DF4.c": ["-use_lmw_stmw", "on"],
+  "src/matching/fn_801B28D4.c": ["-use_lmw_stmw", "on"]
+}

@@ -1,0 +1,75 @@
+typedef signed short s16;
+typedef unsigned char u8;
+
+typedef struct Fn80008800Entry {
+    s16 unk0;
+    u8 pad2[0xA];
+    s16* points;
+} Fn80008800Entry;
+
+typedef struct Fn80008800Node {
+    s16 unk0;
+    s16 unk2;
+    s16 unk4;
+    s16 unk6;
+    struct Fn80008800Node* child;
+    struct Fn80008800Node* next;
+} Fn80008800Node;
+
+extern int battle_match_find_next_run(Fn80008800Entry* entries, s16 arg1, s16 arg2, s16* first, s16* second, int start);
+extern int arena_allocate_filled(void ** out, int size, u8 value);
+
+/* Splits an entry table into runs of entries matching a key pair and
+   returns a list of 16-byte nodes {key pair, first, second, forward
+   link +0x8, back link +0xC}. */
+Fn80008800Node* battle_match_build_tree(Fn80008800Entry* entries) {
+    Fn80008800Node* root = 0;
+    Fn80008800Node* tail = 0;
+    int index;
+    s16 first;
+    s16 second;
+    s16* points;
+
+    if (entries != 0) {
+        if (entries->unk0 < 0) {
+            return 0;
+        }
+
+        points = entries->points;
+        index = battle_match_find_next_run(entries, points[0], points[2], &first, &second, 0);
+
+        while ((s16)index != 0) {
+            if (root == 0) {
+                /* Zeroed allocation; spins forever on failure. */
+                arena_allocate_filled((void **)&root, 0x10, 0);
+                tail = root;
+            } else {
+                arena_allocate_filled((void **)&tail->child, 0x10, 0);
+                {
+                    Fn80008800Node* previous = tail;
+                    tail = tail->child;
+                    tail->next = previous;
+                }
+            }
+
+            tail->unk0 = points[0];
+            tail->unk2 = points[2];
+            tail->unk4 = first;
+            tail->unk6 = second;
+
+            {
+                int entry_value = entries[(s16)index].unk0;
+                if ((s16)entry_value < 0) {
+                    break;
+                }
+            }
+
+            points = entries[(s16)index].points;
+            index = battle_match_find_next_run(entries, points[0], points[2], &first, &second, index);
+        }
+
+        return root;
+    }
+
+    return 0;
+}

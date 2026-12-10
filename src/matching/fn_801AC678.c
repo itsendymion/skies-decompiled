@@ -1,0 +1,168 @@
+typedef unsigned char u8;
+typedef unsigned short u16;
+typedef unsigned int u32;
+typedef float f32;
+
+typedef struct Fn801AC678Payload24 {
+    u8 mode;
+} Fn801AC678Payload24;
+
+typedef struct Fn801AC678Payload28 {
+    f32 field_00;
+    f32 field_04;
+    f32 field_08;
+    f32 field_0c;
+    f32 field_10;
+    u8 pad_14[0x08];
+    f32 field_1c;
+    f32 field_20;
+    u8 pad_24[0x10];
+    f32 field_34;
+    f32 field_38;
+    u8 pad_3c[0x04];
+    u8 field_40;
+} Fn801AC678Payload28;
+
+typedef struct Fn801AC678Payload30 {
+    f32 field_00;
+    f32 field_04;
+    f32 field_08;
+    f32 field_0c;
+    f32 field_10;
+    u16 field_14;
+    u8 pad_16[0x02];
+    u16 field_18;
+    u16 field_1a;
+    u8 pad_1c[0x02];
+    u8 field_1e;
+    u8 field_1f;
+} Fn801AC678Payload30;
+
+typedef struct Fn801AC678Payload38 {
+    f32 field_00;
+    f32 field_04;
+    u16 field_08;
+} Fn801AC678Payload38;
+
+typedef struct Fn801AC678Task {
+    u8 pad_00[0x18];
+    u8 flags_18;
+    u8 state_19;
+    u8 pad_1a[0x0a];
+    Fn801AC678Payload24 *payload_24;
+    Fn801AC678Payload28 *payload_28;
+    u32 field_2c;
+    Fn801AC678Payload30 *payload_30;
+    u8 pad_34[0x04];
+    Fn801AC678Payload38 *payload_38;
+} Fn801AC678Task;
+
+typedef struct Fn801AC678State {
+    u8 pad_00[0x04];
+    u16 field_04;
+    u16 field_06;
+} Fn801AC678State;
+
+typedef struct Fn801AC678Root {
+    u8 pad_00[0x2c];
+    Fn801AC678State *state_2c;
+} Fn801AC678Root;
+
+extern char lbl_803082D0[];
+extern char lbl_802B6E48[];
+extern char lbl_802B6A64[];
+extern const f32 lbl_8034B878;
+extern const f32 lbl_8034B8A4;
+extern const f32 lbl_8034B8B4;
+extern const f32 lbl_8034B8D0;
+extern Fn801AC678Root *shop_screen_task;
+
+extern void panel_record_step(Fn801AC678Payload28 *payload);
+extern void menu_sprites_draw_run(void *arg0, void *arg1, void *arg2,
+                        f32 arg3, f32 arg4, f32 arg5, void *arg6);
+extern void menu_sprites_draw_placed_list(void *arg0, void *arg1, int arg2,
+                        f32 arg3, f32 arg4, f32 arg5,
+                        void *arg6, u8 arg7);
+extern void panel_record_empty_stub(void);
+extern void menu_panel_draw_anchor_marker(Fn801AC678Task *task);
+extern void discovery_list_draw_page(Fn801AC678Task *task);
+extern f32 text_style_get_depth(void);
+extern void text_style_set_depth(f32 value);
+extern void text_colour_stack_pop(int amount);
+extern void text_colour_stack_push(void);
+extern f32 angle_cosine_16bit(int angle);
+
+#pragma fp_contract on
+void discovery_list_window_task(Fn801AC678Task *self) {
+    Fn801AC678Payload30 *state;
+    Fn801AC678Payload28 *payload;
+    void *renderer;
+    f32 saved;
+
+    switch (self->state_19) {
+    case 0:
+    case 0xfe:
+        if (self->payload_24->mode == 1) {
+            break;
+        }
+
+        panel_record_step(self->payload_28);
+        renderer = lbl_803082D0 + 8;
+        menu_sprites_draw_run(
+            renderer,
+            lbl_802B6E48,
+            (void *)4,
+            self->payload_28->field_00,
+            lbl_8034B878,
+            lbl_8034B878,
+            &self->payload_28->field_04);
+
+        if (shop_screen_task->state_2c->field_06 != 0) {
+            state = self->payload_30;
+            payload = self->payload_28;
+            if ((state->field_1f & 1) != 0 && state->field_1e != 0xff) {
+                f32 sine = lbl_8034B8A4;
+
+                if ((state->field_1f & 2) != 0) {
+                    state->field_00 = payload->field_04 + state->field_08;
+                    state->field_04 = payload->field_08 + state->field_0c;
+                    state->field_10 = lbl_8034B8D0 *
+                                      angle_cosine_16bit(state->field_14) +
+                                      lbl_8034B878;
+                    state->field_14 += 0x800;
+                    sine = state->field_10;
+                }
+
+                menu_sprites_draw_placed_list(
+                    renderer,
+                    lbl_802B6A64,
+                    1,
+                    payload->field_00,
+                    sine,
+                    lbl_8034B878,
+                    state,
+                    state->field_1e);
+            }
+        }
+
+        if (shop_screen_task->state_2c->field_04 != 0) {
+            self->payload_38->field_08 = 2;
+            self->payload_38->field_00 = self->payload_28->field_04;
+            self->payload_38->field_04 = self->payload_28->field_08;
+            menu_panel_draw_anchor_marker(self);
+        }
+
+        saved = text_style_get_depth();
+        text_colour_stack_push();
+        discovery_list_draw_page(self);
+        text_style_set_depth(lbl_8034B8B4 + self->payload_28->field_00);
+        text_colour_stack_pop(1);
+        text_style_set_depth(saved);
+        break;
+    case 0xff:
+        panel_record_empty_stub();
+        self->flags_18 |= 0x40;
+        break;
+    }
+}
+#pragma fp_contract reset

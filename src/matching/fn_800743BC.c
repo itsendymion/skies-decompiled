@@ -1,0 +1,28 @@
+typedef signed short s16;
+
+typedef struct Fn800743BCNode Fn800743BCNode;
+
+struct Fn800743BCNode {
+    char pad_00[0x2C];
+    Fn800743BCNode *child_2c;
+    Fn800743BCNode *sibling_30;
+};
+
+/* Copies the tree rooted at node into output in preorder, advancing *count per node and
+   redirecting each copied non-null child/sibling link to the slot its subtree lands in. */
+void battle_ninja_tree_copy_to_array(Fn800743BCNode *output, Fn800743BCNode *node, s16 *count) {
+    s16 index = *count;
+    s16 next = index + 1;
+    Fn800743BCNode *copy = &output[index];
+
+    *copy = *node;
+    *count = next;
+    if (node->child_2c != 0) {
+        copy->child_2c = &output[*count];
+        battle_ninja_tree_copy_to_array(output, node->child_2c, count);
+    }
+    if (node->sibling_30 != 0) {
+        copy->sibling_30 = &output[*count];
+        battle_ninja_tree_copy_to_array(output, node->sibling_30, count);
+    }
+}

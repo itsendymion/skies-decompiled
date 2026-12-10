@@ -1,0 +1,102 @@
+typedef unsigned short u16;
+
+typedef struct Fn80129AA4Inner {
+    unsigned char pad[0x17A];
+    u16 field_17A;
+} Fn80129AA4Inner;
+
+typedef struct Fn80129AA4Outer {
+    unsigned char pad[0x24];
+    Fn80129AA4Inner *field_24;
+} Fn80129AA4Outer;
+
+typedef struct Fn80129AA4Entry {
+    Fn80129AA4Outer *field_0;
+    unsigned char pad[0x10];
+} Fn80129AA4Entry;
+
+extern char ship_search_error[];
+extern Fn80129AA4Entry ship_crew_entries[];
+extern int ship_crew_entry_count;
+extern int party_ship_id;
+
+extern void debug_print_compiled_out(char *format, ...);
+
+static inline Fn80129AA4Entry *find_entry(int id, Fn80129AA4Entry *entry, int count) {
+    Fn80129AA4Entry *found = 0;
+
+    while (count > 0) {
+        if (id == entry->field_0->field_24->field_17A) {
+            found = entry;
+        }
+        entry++;
+        count--;
+    }
+
+    return found;
+}
+
+static inline Fn80129AA4Entry *lookup_entry(int id) {
+    Fn80129AA4Entry *found;
+
+    if (id == 0xFFFF) {
+        id = party_ship_id;
+    }
+
+    found = find_entry(id, ship_crew_entries, ship_crew_entry_count);
+
+    if (found == 0) {
+        debug_print_compiled_out(ship_search_error, id); /* "Search Ship Error %d" */
+    }
+
+    return found;
+}
+
+typedef signed char s8;
+typedef struct RouteConfig {
+    unsigned char unknown[0x20];
+    int id_20;
+} RouteConfig;
+extern unsigned char party_route[];
+extern s8 script_byte_variables[];
+extern int ship_route_mode;
+extern RouteConfig *ship_route_entry;
+extern Fn80129AA4Outer *player_task;
+extern Fn80129AA4Inner *player_actor;
+extern int lbl_8034728C, lbl_80347290, lbl_80347288;
+extern void ship_subsystem_update_two_stages(void);
+extern void ship_cut_in_update_dispatch(void);
+extern void ship_owners_reset_work_blocks(void);
+static inline int route_active(int route_id) {
+    return route_id >= 500;
+}
+/* Route update while the route id >= 500: on a mode change selects the
+   ship entry for the current weighted entry's id (sets the focused object
+   and actor), handles the pending reset, then runs the two route updates. */
+void ship_route_mode_select_and_update(void) {
+    int active = route_active(*(int *)(party_route + 4));
+    int mode;
+    if (active == 0)
+        return;
+    mode = script_byte_variables[0x10B];
+    if (mode != ship_route_mode) {
+        int id;
+        Fn80129AA4Entry *found;
+        ship_route_mode = mode;
+        if (mode == 0)
+            id = 0;
+        else
+            id = ship_route_entry->id_20;
+        found = lookup_entry(id);
+        /* Retail dereferences a null result after the (no-op) error print. */
+        player_task = found->field_0;
+        player_actor = found->field_0->field_24;
+    }
+    if (lbl_8034728C == 1 && lbl_80347290 == 0) {
+        ship_subsystem_update_two_stages();
+        lbl_8034728C = 0;
+        lbl_80347288 = 1;
+    }
+    ship_cut_in_update_dispatch();
+    ship_owners_reset_work_blocks();
+}

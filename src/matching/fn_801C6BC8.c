@@ -1,0 +1,51 @@
+typedef int s32;
+
+typedef struct Fn801C6BC8Entry {
+    s32 state;
+    char pad_04[0x80];
+    struct Fn801C6BC8Entry *next_84;
+} Fn801C6BC8Entry;
+
+typedef struct EntryStateSnapshot {
+    s32 initial;
+} EntryStateSnapshot;
+
+__declspec(section ".sdata2") extern const char lbl_8034BC14[];
+extern const char lbl_802C3B70[];
+extern Fn801C6BC8Entry *loader_list;
+extern void boot_report_fatal_error(const char *file, s32 line, const char *message, ...);
+
+#pragma optimize_for_size on
+s32 loader_start_stepped(Fn801C6BC8Entry *entry) {
+    Fn801C6BC8Entry *current;
+    EntryStateSnapshot state;
+
+    state.initial = entry->state;
+    if (state.initial == 4 || state.initial == 0) {
+        return state.initial;
+    }
+
+    if (entry->state == 1) {
+        entry->state = 0;
+        boot_report_fatal_error(lbl_8034BC14, 0x285, lbl_802C3B70);
+    }
+
+    if (entry->state == 2) {
+        entry->state = 3;
+        if ((current = loader_list) == 0) {
+            loader_list = entry;
+        } else {
+            while (current->next_84 != 0) {
+                if (current == entry) {
+                    goto done;
+                }
+                current = current->next_84;
+            }
+            current->next_84 = entry;
+        }
+    }
+
+done:
+    return entry->state;
+}
+#pragma optimize_for_size reset

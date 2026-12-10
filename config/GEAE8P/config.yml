@@ -1,0 +1,20 @@
+name: main
+object: sys/main.dol
+hash: 8c0e278126fa3b0173400fdb632038172743cc13
+object_base: orig/GEAE8P
+extract_objects: false
+symbols: config/GEAE8P/symbols.txt
+splits: config/GEAE8P/splits.txt
+detect_objects: true
+detect_strings: true
+write_asm: true
+symbols_known: false
+fill_gaps: true
+export_all: true
+# dtk mistakes the mask constant 0x80004000 (lis 0x8000 / addi 0x4000) passed to
+# fn_80035910 by fn_8000E258 and fn_8000E968 for an address of .init lbl_80004000.
+block_relocations:
+- source: .text:0x8000E624
+- source: .text:0x8000E628
+- source: .text:0x8000ECD4
+- source: .text:0x8000ECD8

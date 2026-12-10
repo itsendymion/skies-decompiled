@@ -1,0 +1,67 @@
+typedef signed char s8;
+typedef unsigned char u8;
+typedef signed short s16;
+typedef signed int s32;
+
+typedef struct Fn80069DA0State {
+    u8 pad_00[0x3C];
+    s32 result_3C;
+    u8 pad_40[4];
+    s16 value_44;
+} Fn80069DA0State;
+
+typedef struct Fn80069DA0Object {
+    u8 pad_00[0x24];
+    Fn80069DA0State *state_24;
+} Fn80069DA0Object;
+
+typedef struct Fn80069DA0Slot {
+    u8 pad_00[6];
+    s16 resource_06;
+    u8 flag_08;
+    u8 pad_09[0x17];
+} Fn80069DA0Slot;
+
+typedef struct Fn80069DA0Status {
+    u8 pad_00[8];
+    u8 state_08;
+    u8 pad_09[7];
+} Fn80069DA0Status;
+
+typedef struct Fn80069DA0Special {
+    u8 pad_00[0x1C];
+    s16 power_1C;
+    u8 pad_1E[6];
+} Fn80069DA0Special;
+
+extern Fn80069DA0Object *battle_piece_tasks[];
+extern Fn80069DA0Slot battle_command_records[];
+extern Fn80069DA0Status battle_slots[];
+extern const Fn80069DA0Special item_records[];
+
+static inline s16 GetSpecialPower(s16 source) {
+    s32 index = battle_command_records[source].resource_06 - 0xF0;
+    const Fn80069DA0Special *special = item_records + index;
+
+    return special->power_1C;
+}
+
+void battle_action_power_lookup_kind4(s16 source, s16 target, s32 kind, s8 mode) {
+    s32 power;
+
+    switch (kind) {
+    case 3:
+        power = kind;
+        break;
+    case 4:
+        power = GetSpecialPower(source);
+        break;
+    default:
+        power = kind;
+        break;
+    }
+    battle_piece_tasks[target]->state_24->result_3C = (s16)power;
+    battle_piece_tasks[target]->state_24->value_44 = mode;
+    battle_command_records[target].flag_08 = 1;
+    battle_slots[target].state_08 = 1;
+}

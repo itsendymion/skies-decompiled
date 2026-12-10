@@ -1,0 +1,4 @@
+/* "Eff_ScreenFX1" (screen_fx1_handler) route callback 0 stub. Always returns 1. */
+int screen_fx1_callback0_stub(void) {
+    return 1;
+}

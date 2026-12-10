@@ -1,0 +1,106 @@
+typedef unsigned char u8;
+typedef unsigned long u32;
+typedef int BOOL;
+
+typedef struct ARQRequest {
+    struct ARQRequest *next;
+    u32 owner;
+    u32 type;
+    u32 priority;
+    u32 source;
+    u32 dest;
+    u32 length;
+    void (*callback)(u32);
+} ARQRequest;
+
+typedef struct ARAMTransferJob {
+    ARQRequest arq;
+    void (*callback)(u32);
+    u32 user;
+} ARAMTransferJob;
+
+typedef struct ARAMTransferQueue {
+    ARAMTransferJob queue[16];
+    volatile u8 write;
+    volatile u8 valid;
+} ARAMTransferQueue;
+
+extern ARAMTransferQueue lbl_80342278;
+extern ARAMTransferQueue lbl_803424FC;
+extern u32 lbl_80347DD4;
+extern void *(*lbl_80347DD8)(u32, u32);
+extern u32 lbl_80347DE0;
+
+extern BOOL OSDisableInterrupts(void);
+extern BOOL OSRestoreInterrupts(BOOL enabled);
+extern void DCFlushRange(void *address, u32 length);
+extern void fn_80243C74(ARQRequest *request, u32 owner, u32 type, u32 priority,
+                        u32 source, u32 dest, u32 length,
+                        void (*callback)(u32));
+extern void fn_80284450(u32 pointer);
+
+static inline void aramUploadData(void *mram, u32 aram, u32 len, u32 highPrio,
+                                  void (*callback)(u32), u32 user)
+{
+    ARAMTransferQueue *aramQueue;
+    int old;
+
+    aramQueue = highPrio != 0 ? &lbl_803424FC : &lbl_80342278;
+
+    for (;;) {
+        old = OSDisableInterrupts();
+        if (aramQueue->valid < 16) {
+            aramQueue->queue[aramQueue->write].arq.owner = 42;
+            aramQueue->queue[aramQueue->write].arq.type = 0;
+            aramQueue->queue[aramQueue->write].arq.priority =
+                highPrio != 0 ? 1 : 0;
+            aramQueue->queue[aramQueue->write].arq.source = (u32)mram;
+            aramQueue->queue[aramQueue->write].arq.dest = aram;
+            aramQueue->queue[aramQueue->write].arq.length = len;
+            aramQueue->queue[aramQueue->write].arq.callback = fn_80284450;
+            aramQueue->queue[aramQueue->write].callback = callback;
+            aramQueue->queue[aramQueue->write].user = user;
+            fn_80243C74(&aramQueue->queue[aramQueue->write].arq,
+                        aramQueue->queue[aramQueue->write].arq.owner,
+                        aramQueue->queue[aramQueue->write].arq.type,
+                        aramQueue->queue[aramQueue->write].arq.priority,
+                        aramQueue->queue[aramQueue->write].arq.source,
+                        aramQueue->queue[aramQueue->write].arq.dest,
+                        aramQueue->queue[aramQueue->write].arq.length,
+                        aramQueue->queue[aramQueue->write].arq.callback);
+            ++aramQueue->valid;
+            aramQueue->write = (aramQueue->write + 1) % 16;
+            OSRestoreInterrupts(old);
+            return;
+        }
+        OSRestoreInterrupts(old);
+    }
+}
+
+void *fn_802849F4(void *src, u32 len)
+{
+    u32 addr;
+    void *buffer;
+    u32 blkSize;
+
+    len = (len + 31) & ~31;
+    addr = lbl_80347DE0;
+    if (lbl_80347DD8 == 0) {
+        DCFlushRange(src, len);
+        aramUploadData(src, lbl_80347DE0, len, 0, 0, 0);
+        lbl_80347DE0 += len;
+        return (void *)addr;
+    }
+
+    while (len != 0) {
+        blkSize = len >= lbl_80347DD4 ? lbl_80347DD4 : len;
+        buffer = lbl_80347DD8((u32)src, blkSize);
+        DCFlushRange(buffer, blkSize);
+        aramUploadData(buffer, lbl_80347DE0, blkSize, 0, 0, 0);
+        len -= blkSize;
+        lbl_80347DE0 += blkSize;
+        src = (void *)((u32)src + blkSize);
+    }
+
+    return (void *)addr;
+}

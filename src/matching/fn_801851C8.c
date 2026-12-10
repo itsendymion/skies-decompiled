@@ -1,0 +1,52 @@
+typedef unsigned char u8;
+
+typedef struct Fn801851C8Owner {
+    u8 pad_00[0x24];
+    u8 **slot_24;
+} Fn801851C8Owner;
+
+extern u8 menu_screen_table[];
+extern Fn801851C8Owner *field_menu_root;
+extern int lbl_80347110;
+
+extern void field_menu_select_screen_record(int index);
+
+void formation_screen_open_choice(void)
+{
+    int state;
+
+    state = *(int *)(field_menu_root->slot_24[0] + 4);
+    switch (state) {
+    case 4:
+    case 5:
+        *(int *)(menu_screen_table + 0x2F8) = 0;
+        lbl_80347110 = 1;
+        field_menu_select_screen_record(1);
+        break;
+    case 0:
+        *(int *)(menu_screen_table + 0x330) = 0;
+        lbl_80347110 = 0xF;
+        field_menu_select_screen_record(0xF);
+        break;
+    case 1:
+        *(int *)(menu_screen_table + 0x328) = 0;
+        lbl_80347110 = 0xD;
+        field_menu_select_screen_record(0xD);
+        break;
+    case 2:
+        *(int *)(menu_screen_table + 0x340) = 0;
+        lbl_80347110 = 0x13;
+        field_menu_select_screen_record(0x13);
+        break;
+    case 3:
+        *(int *)(menu_screen_table + 0x33C) = 0;
+        lbl_80347110 = 0x12;
+        field_menu_select_screen_record(0x12);
+        break;
+    default:
+        *(int *)(menu_screen_table + 0x300) = 0;
+        lbl_80347110 = 3;
+        field_menu_select_screen_record(3);
+        break;
+    }
+}
