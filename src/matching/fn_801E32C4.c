@@ -1,11 +1,11 @@
 typedef unsigned int u32;
 
-typedef struct Fn801E32C4Record {
+typedef struct TextStyleCopyRecord {
     u32 words[10];
-} Fn801E32C4Record;
+} TextStyleCopyRecord;
 
-extern Fn801E32C4Record text_style;
+extern TextStyleCopyRecord text_style;
 
-void text_style_copy(Fn801E32C4Record* destination) {
+void text_style_copy(TextStyleCopyRecord* destination) {
     *destination = text_style;
 }

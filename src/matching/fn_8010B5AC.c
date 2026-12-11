@@ -3,14 +3,14 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
 
-typedef struct Fn8010B5ACCursor {
+typedef struct MessageWindowReadCharacterCursor {
     u8 *cursor_00;
-} Fn8010B5ACCursor;
+} MessageWindowReadCharacterCursor;
 
-extern u16 text_read_character_code(Fn8010B5ACCursor *state);
+extern u16 text_read_character_code(MessageWindowReadCharacterCursor *state);
 extern const s8 text_backslash_codes[];
 
-u32 message_window_read_character(Fn8010B5ACCursor *state) {
+u32 message_window_read_character(MessageWindowReadCharacterCursor *state) {
     u16 value;
     u16 code;
     u16 next;

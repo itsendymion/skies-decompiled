@@ -3,13 +3,13 @@ typedef signed int s32;
 typedef unsigned char u8;
 typedef float f32;
 
-typedef struct Fn801918C4Payload {
+typedef struct ShipStatusDrawLinePayload {
     char pad_00[0x2C];
     f32 x_2C;
     f32 y_30;
     char pad_34[0x40];
     f32 offset_74;
-} Fn801918C4Payload;
+} ShipStatusDrawLinePayload;
 
 extern u8 menu_screen_table[];
 extern const f32 lbl_8034B444;
@@ -26,7 +26,7 @@ extern void text_queue_at_position(s16 x, s16 y, const char *text);
 extern void text_add_debug_line(s16 x, s16 y, const char *format, ...);
 extern void *field_menu_ship_max_hp(void);
 
-void ship_status_draw_line(Fn801918C4Payload *arg0)
+void ship_status_draw_line(ShipStatusDrawLinePayload *arg0)
 {
     s16 x = (s16)arg0->x_2C;
     s16 y = (s16)arg0->y_30;

@@ -6,28 +6,28 @@ typedef unsigned short u16;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn800D2E60Channel {
+typedef struct LightAreaStepChannel {
     f32 value_00;
     f32 target_04;
     f32 factor_08;
     s32 angle_0C;
     s32 step_10;
     s32 count_14;
-} Fn800D2E60Channel;
+} LightAreaStepChannel;
 
-typedef struct Fn800D2E60Pair {
+typedef struct LightAreaStepPair {
     u32 word_00;
     u32 word_04;
-} Fn800D2E60Pair;
+} LightAreaStepPair;
 
-typedef struct Fn800D2E60Layer {
+typedef struct LightAreaStepLayer {
     s8 flag_00;
     s8 mode_01;
     s8 enabled_02;
     s8 kind_03;
     s16 level_04;
     s16 ready_06;
-    Fn800D2E60Pair pair_08;
+    LightAreaStepPair pair_08;
     u32 word_10;
     u8 pad_14[4];
     f32 float_18;
@@ -40,58 +40,58 @@ typedef struct Fn800D2E60Layer {
     u32 field_30;
     u8 pad_34[8];
     s32 count_3C;
-} Fn800D2E60Layer;
+} LightAreaStepLayer;
 
-typedef struct Fn800D2E60Fade {
+typedef struct LightAreaStepFade {
     s16 state_00[2];
-    Fn800D2E60Channel channels_04[2];
-} Fn800D2E60Fade;
+    LightAreaStepChannel channels_04[2];
+} LightAreaStepFade;
 
-typedef struct Fn800D2E60Output {
+typedef struct LightAreaStepOutput {
     f32 value_00;
     s32 angle_04;
-} Fn800D2E60Output;
+} LightAreaStepOutput;
 
-typedef struct Fn800D2E60Outputs {
+typedef struct LightAreaStepOutputs {
     u8 pad_00[0x3C];
-    Fn800D2E60Output outputs_3C[2];
-} Fn800D2E60Outputs;
+    LightAreaStepOutput outputs_3C[2];
+} LightAreaStepOutputs;
 
-typedef struct Fn800D2E60Record {
+typedef struct LightAreaStepRecord {
     u8 pad_00[0x34];
     s32 value_34;
     u8 pad_38[0x30];
-} Fn800D2E60Record;
+} LightAreaStepRecord;
 
-typedef struct Fn800D2E60Block {
+typedef struct LightAreaStepBlock {
     s32 count_00;
-    Fn800D2E60Record *records_04;
-} Fn800D2E60Block;
+    LightAreaStepRecord *records_04;
+} LightAreaStepBlock;
 
-typedef struct Fn800D2E60Node {
+typedef struct LightAreaStepNode {
     u8 pad_00[4];
-    Fn800D2E60Block *block_04;
+    LightAreaStepBlock *block_04;
     u8 pad_08[0x28];
-    struct Fn800D2E60Node *next_30;
-} Fn800D2E60Node;
+    struct LightAreaStepNode *next_30;
+} LightAreaStepNode;
 
-typedef struct Fn800D2E60Owner {
+typedef struct LightAreaStepOwner {
     u8 pad_00[0x1B8];
-    struct Fn800D2E60Target *target_1B8;
-} Fn800D2E60Owner;
+    struct LightAreaStepTarget *target_1B8;
+} LightAreaStepOwner;
 
-typedef struct Fn800D2E60Target {
+typedef struct LightAreaStepTarget {
     u8 pad_00[0x2A];
     u16 id_2A;
-} Fn800D2E60Target;
+} LightAreaStepTarget;
 
 /* The fade module's private state, held together in one section base by
  * retail (translation-unit-local objects); the 0x4C block between the fade
  * channels and the layers belongs to the neighbouring functions. */
-static Fn800D2E60Fade fade_waves;
+static LightAreaStepFade fade_waves;
 static u8 fade_layer_tweens[0x4C];
-static Fn800D2E60Layer fade_layer_request;
-static Fn800D2E60Layer fade_layer_current;
+static LightAreaStepLayer fade_layer_request;
+static LightAreaStepLayer fade_layer_current;
 
 /* Matching-only emission-order aid: the retail unit lays its objects out in
  * this order because earlier functions of the unit touch them first; the
@@ -110,8 +110,8 @@ void *fn_800D2E60_state(u32 which)
     return &fade_layer_current;
 }
 extern u8 live_camera[];
-extern Fn800D2E60Owner *player_actor;
-extern Fn800D2E60Node *field_data_registry;
+extern LightAreaStepOwner *player_actor;
+extern LightAreaStepNode *field_data_registry;
 extern s32 field_fog_enabled;
 extern const f32 lbl_80349400;
 extern const f32 lbl_80349418;
@@ -177,9 +177,9 @@ static inline void step_channel(s32 index)
 
 void light_area_step(void)
 {
-    Fn800D2E60Node *node;
-    Fn800D2E60Block *block;
-    Fn800D2E60Record *record;
+    LightAreaStepNode *node;
+    LightAreaStepBlock *block;
+    LightAreaStepRecord *record;
     s32 remaining;
     s32 value;
     s32 mode;

@@ -10,11 +10,11 @@ typedef struct Vec3f {
     f32 z;
 } Vec3f;
 
-typedef enum Fn800422D0Resource {
+typedef enum BattleDriftingSpriteTaskResource {
     FN800422D0_RESOURCE_19729 = 0x19729
-} Fn800422D0Resource;
+} BattleDriftingSpriteTaskResource;
 
-typedef struct Fn800422D0Object {
+typedef struct BattleDriftingSpriteTaskObject {
     char pad0[0x1C];
     f32 value1C;
     f32 value20;
@@ -22,12 +22,12 @@ typedef struct Fn800422D0Object {
     char pad28[0xC];
     f32 value34;
     char pad38[0x2C];
-} Fn800422D0Object;
+} BattleDriftingSpriteTaskObject;
 
-typedef struct Fn800422D0Config {
+typedef struct BattleDriftingSpriteTaskConfig {
     char pad0[0x6];
     s16 resourceFlags06;
-    Fn800422D0Resource resource;
+    BattleDriftingSpriteTaskResource resource;
     char padC[4];
     u32 flags;
     char pad14[6];
@@ -45,9 +45,9 @@ typedef struct Fn800422D0Config {
     s16 value15C;
     char pad15E[2];
     Vec3f vector160;
-} Fn800422D0Config;
+} BattleDriftingSpriteTaskConfig;
 
-typedef struct Fn800422D0State {
+typedef struct BattleDriftingSpriteTaskState {
     s16 current;
     s16 tick;
     void *angleContext;
@@ -59,7 +59,7 @@ typedef struct Fn800422D0State {
     f32 value14;
     s16 result18;
     char pad1A[6];
-    Fn800422D0Config *config20;
+    BattleDriftingSpriteTaskConfig *config20;
     s16 frame24;
     s16 end26;
     s16 threshold28;
@@ -72,9 +72,9 @@ typedef struct Fn800422D0State {
     s16 value40;
     char pad42[2];
     f32 value44;
-} Fn800422D0State;
+} BattleDriftingSpriteTaskState;
 
-typedef struct Fn800422D0Payload {
+typedef struct BattleDriftingSpriteTaskPayload {
     char pad0[0x1C];
     f32 value1C;
     f32 value20;
@@ -82,25 +82,25 @@ typedef struct Fn800422D0Payload {
     char pad28[0xC];
     f32 value34;
     char pad38[0x14];
-    Fn800422D0State *state4C;
+    BattleDriftingSpriteTaskState *state4C;
     u32 resource50;
     s32 resource54;
-} Fn800422D0Payload;
+} BattleDriftingSpriteTaskPayload;
 
-typedef struct Fn800422D0Task {
+typedef struct BattleDriftingSpriteTaskTask {
     char pad0[0x18];
     u8 flags;
     u8 state;
     char pad1A[0xA];
-    Fn800422D0Payload *payload24;
-} Fn800422D0Task;
+    BattleDriftingSpriteTaskPayload *payload24;
+} BattleDriftingSpriteTaskTask;
 
-typedef struct Fn800422D0Globals {
+typedef struct BattleDriftingSpriteTaskGlobals {
     char pad0[0x1C4];
     s32 queued;
-} Fn800422D0Globals;
+} BattleDriftingSpriteTaskGlobals;
 
-extern Fn800422D0Globals battle_state;
+extern BattleDriftingSpriteTaskGlobals battle_state;
 extern const f32 lbl_8034863C;
 extern const f32 lbl_80348648;
 extern const f32 lbl_80348658;
@@ -124,9 +124,9 @@ extern int battle_command_task_abort_check(void *object, u8 *state);
 
 #pragma fp_contract on
 
-void battle_drifting_sprite_task(Fn800422D0Task *task) {
-    Fn800422D0Payload *payload = task->payload24;
-    Fn800422D0State *state = payload->state4C;
+void battle_drifting_sprite_task(BattleDriftingSpriteTaskTask *task) {
+    BattleDriftingSpriteTaskPayload *payload = task->payload24;
+    BattleDriftingSpriteTaskState *state = payload->state4C;
     int variant;
 #define config (state->config20)
 

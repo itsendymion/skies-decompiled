@@ -6,16 +6,16 @@ typedef signed int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn800B09C0Vertex {
+typedef struct ScreenTransitionStartWaveVertex {
     f32 x;
     f32 y;
     f32 z;
     f32 u;
     f32 v;
     u32 color;
-} Fn800B09C0Vertex;
+} ScreenTransitionStartWaveVertex;
 
-typedef struct Fn800B09C0Transition {
+typedef struct ScreenTransitionStartWaveTransition {
     s32 mode;
     void *entries;
     u16 count;
@@ -25,10 +25,10 @@ typedef struct Fn800B09C0Transition {
     u32 sequence;
     f32 scale;
     f32 depth;
-} Fn800B09C0Transition;
+} ScreenTransitionStartWaveTransition;
 
-typedef struct Fn800B09C0Strip {
-    Fn800B09C0Vertex *vertices;
+typedef struct ScreenTransitionStartWaveStrip {
+    ScreenTransitionStartWaveVertex *vertices;
     s16 count;
     s16 mode;
     f32 x;
@@ -36,18 +36,18 @@ typedef struct Fn800B09C0Strip {
     f32 phase_10;
     f32 phase_14;
     f32 rate_18;
-} Fn800B09C0Strip;
+} ScreenTransitionStartWaveStrip;
 
-typedef struct Fn800B09C0Render {
+typedef struct ScreenTransitionStartWaveRender {
     u32 flags;
     u8 pad_04[0x94];
-} Fn800B09C0Render;
+} ScreenTransitionStartWaveRender;
 
-typedef struct Fn800B09C0Task {
+typedef struct ScreenTransitionStartWaveTask {
     u8 pad_00[0x24];
     s32 *payload_24;
     s32 storage_28[2];
-} Fn800B09C0Task;
+} ScreenTransitionStartWaveTask;
 
 extern void *task_layer6;
 
@@ -55,14 +55,14 @@ extern void arena_free_list0(void *resource);
 extern s32 fn_8025A1A4(f32 value);
 extern void *arena_allocate_counted_list0(u32 count, u32 size);
 extern void screen_transition_task(void);
-extern Fn800B09C0Task *task_create_payload_after_parent(void *owner, void *callback, s32 size);
+extern ScreenTransitionStartWaveTask *task_create_payload_after_parent(void *owner, void *callback, s32 size);
 
 /* The screen-transition module's private state (owned by the screen_transition_reset
  * unit); addressing all three from one section base needs the objects to be
  * translation-unit-local here as in retail. */
-static Fn800B09C0Transition screen_transition_grid;
-static Fn800B09C0Strip screen_transition_wave;
-static Fn800B09C0Render screen_transition_render;
+static ScreenTransitionStartWaveTransition screen_transition_grid;
+static ScreenTransitionStartWaveStrip screen_transition_wave;
+static ScreenTransitionStartWaveRender screen_transition_render;
 
 /* Pairs of strip vertices needed to cover the screen at this wipe speed. */
 #define PAIR_COUNT(length, speed) (2.0f + (length) / (speed))
@@ -73,15 +73,15 @@ static Fn800B09C0Render screen_transition_render;
 /* Matching-only emission-order aid: the unit's earlier functions touch the
  * first record before this one, which fixes the retail layout; the function
  * selector drops this helper's text. */
-Fn800B09C0Transition *fn_800B09C0_state(void)
+ScreenTransitionStartWaveTransition *fn_800B09C0_state(void)
 {
     return &screen_transition_grid;
 }
 
 void *screen_transition_start_wave(f32 depth, f32 x, f32 y, f32 turns, f32 speed, s8 mode, s8 flagged)
 {
-    Fn800B09C0Vertex *vertex;
-    Fn800B09C0Task *task;
+    ScreenTransitionStartWaveVertex *vertex;
+    ScreenTransitionStartWaveTask *task;
     f32 step;
     f32 shift;
 
@@ -98,7 +98,7 @@ void *screen_transition_start_wave(f32 depth, f32 x, f32 y, f32 turns, f32 speed
         {
             s32 k;
             s32 i;
-            Fn800B09C0Vertex *out;
+            ScreenTransitionStartWaveVertex *out;
 
             vertex = arena_allocate_counted_list0(1, fn_8025A1A4(24.0f * PAIR_COUNT(1280.0f, speed)));
             screen_transition_wave.vertices = vertex;
@@ -141,7 +141,7 @@ void *screen_transition_start_wave(f32 depth, f32 x, f32 y, f32 turns, f32 speed
     case 3:
         {
             s32 k;
-            Fn800B09C0Vertex *out;
+            ScreenTransitionStartWaveVertex *out;
             s32 i;
 
             vertex = arena_allocate_counted_list0(1, fn_8025A1A4(24.0f * PAIR_COUNT(960.0f, speed)));

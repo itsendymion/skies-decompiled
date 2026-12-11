@@ -4,51 +4,51 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
 
-typedef struct Fn8015E470Query {
+typedef struct ActorTargetResolvePlacementQuery {
     s32 kind_00;
     s32 id_04;
     u32 flags_08;
     s32 pad_0C;
-} Fn8015E470Query;
+} ActorTargetResolvePlacementQuery;
 
-typedef struct Fn8015E470Data {
+typedef struct ActorTargetResolvePlacementData {
     u8 pad_00[0x1C];
     void *threshold_1C;
-} Fn8015E470Data;
+} ActorTargetResolvePlacementData;
 
-typedef struct Fn8015E470Found {
+typedef struct ActorTargetResolvePlacementFound {
     u8 pad_00[8];
     u32 index_08;
-    Fn8015E470Data *data_0C;
-} Fn8015E470Found;
+    ActorTargetResolvePlacementData *data_0C;
+} ActorTargetResolvePlacementFound;
 
-typedef struct Fn8015E470Target {
+typedef struct ActorTargetResolvePlacementTarget {
     u8 pad_00[0x0E];
     s16 state_0E;
     void *mode_10;
     s16 id_14;
     s16 value_16;
-} Fn8015E470Target;
+} ActorTargetResolvePlacementTarget;
 
-typedef struct Fn8015E470Owner {
+typedef struct ActorTargetResolvePlacementOwner {
     u8 pad_00[0x1D8];
-    Fn8015E470Target *target_1D8;
-} Fn8015E470Owner;
+    ActorTargetResolvePlacementTarget *target_1D8;
+} ActorTargetResolvePlacementOwner;
 
 extern s32 actor_placement_record_match(void *entry);
-extern Fn8015E470Found *field_record_find_matching_below(void *match, Fn8015E470Query *query, s32 cursor);
+extern ActorTargetResolvePlacementFound *field_record_find_matching_below(void *match, ActorTargetResolvePlacementQuery *query, s32 cursor);
 /* route_threshold_compare is the route threshold compare `int (int mode, int value,
    int threshold)`; the pointer-typed parameters here are word-sized
    carriers only. */
 extern s32 route_threshold_compare(void *mode, s32 value, void *threshold);
 
-void actor_target_resolve_placement(Fn8015E470Owner *owner)
+void actor_target_resolve_placement(ActorTargetResolvePlacementOwner *owner)
 {
-    Fn8015E470Query second;
-    Fn8015E470Query first;
-    Fn8015E470Query third;
-    Fn8015E470Target *target;
-    Fn8015E470Found *found;
+    ActorTargetResolvePlacementQuery second;
+    ActorTargetResolvePlacementQuery first;
+    ActorTargetResolvePlacementQuery third;
+    ActorTargetResolvePlacementTarget *target;
+    ActorTargetResolvePlacementFound *found;
     s32 cursor;
     s32 missFirst;
     s32 missSecond;

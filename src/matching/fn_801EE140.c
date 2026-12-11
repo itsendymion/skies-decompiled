@@ -3,22 +3,22 @@ typedef unsigned char u8;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn801EE140Vector {
+typedef struct ActorPickDirectionNearVector {
     s32 x;
     s32 y;
     s32 z;
-} Fn801EE140Vector;
+} ActorPickDirectionNearVector;
 
-typedef struct Fn801EE140Entity {
+typedef struct ActorPickDirectionNearEntity {
     u8 pad_000[0x1C8];
     void *inner_1C8;
-} Fn801EE140Entity;
+} ActorPickDirectionNearEntity;
 
 extern const f32 lbl_8034C05C;
 
 extern s32 game_rand(void);
 extern u32 fn_8025A1A4(f32 value);
-extern void actor_record_rotation_angles(Fn801EE140Entity *entity, Fn801EE140Vector *output);
+extern void actor_record_rotation_angles(ActorPickDirectionNearEntity *entity, ActorPickDirectionNearVector *output);
 
 /* The u16 index width is register-evidenced only (a judgment call,
  * as the field_puzzle_lead_plan_wander helpers). */
@@ -76,10 +76,10 @@ static inline u8 fn_801EE140_choose(u8 index, u8 tolerance)
     return picked;
 }
 
-static inline s32 fn_801EE140_face(Fn801EE140Entity *entity, u8 octant)
+static inline s32 fn_801EE140_face(ActorPickDirectionNearEntity *entity, u8 octant)
 {
     s32 ok = 0;
-    Fn801EE140Vector angles;
+    ActorPickDirectionNearVector angles;
 
     if (entity != 0 && entity->inner_1C8 != 0) {
         actor_record_rotation_angles(entity, &angles);
@@ -89,7 +89,7 @@ static inline s32 fn_801EE140_face(Fn801EE140Entity *entity, u8 octant)
     return ok;
 }
 
-u8 actor_pick_direction_near(Fn801EE140Entity *entity, u8 index, u8 tolerance)
+u8 actor_pick_direction_near(ActorPickDirectionNearEntity *entity, u8 index, u8 tolerance)
 {
     u8 picked;
     u8 result = 8;

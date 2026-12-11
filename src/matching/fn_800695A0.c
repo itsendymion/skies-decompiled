@@ -1,19 +1,19 @@
 typedef signed short s16;
 typedef signed int s32;
 
-typedef struct Fn800695A0State {
+typedef struct BattleActionDamageOnRollBitsState {
     char pad_00[0x3c];
     s32 position;
     char pad_40[4];
     s16 value;
-} Fn800695A0State;
+} BattleActionDamageOnRollBitsState;
 
-typedef struct Fn800695A0Object {
+typedef struct BattleActionDamageOnRollBitsObject {
     char pad_00[0x24];
-    Fn800695A0State *state;
-} Fn800695A0Object;
+    BattleActionDamageOnRollBitsState *state;
+} BattleActionDamageOnRollBitsObject;
 
-extern Fn800695A0Object *battle_piece_tasks[];
+extern BattleActionDamageOnRollBitsObject *battle_piece_tasks[];
 
 extern s32 flags_count_set_of_22(void);
 extern void battle_action_resolve_power(s32 arg0, s16 index, s32 arg2, s32 value);

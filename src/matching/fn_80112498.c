@@ -5,67 +5,67 @@ typedef signed int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn80112498Vector {
+typedef struct PlayerShipTurnOntoDockVector {
     f32 x;
     f32 y;
     f32 z;
-} Fn80112498Vector;
+} PlayerShipTurnOntoDockVector;
 
-typedef struct Fn80112498Clock {
+typedef struct PlayerShipTurnOntoDockClock {
     s32 frame_00;
     u8 pad_04[0x20];
     s32 value_24;
-} Fn80112498Clock;
+} PlayerShipTurnOntoDockClock;
 
-typedef struct Fn80112498ClockHolder {
+typedef struct PlayerShipTurnOntoDockClockHolder {
     u8 pad_00[0x10];
-    Fn80112498Clock *clock_10;
-} Fn80112498ClockHolder;
+    PlayerShipTurnOntoDockClock *clock_10;
+} PlayerShipTurnOntoDockClockHolder;
 
-typedef struct Fn80112498Owner {
+typedef struct PlayerShipTurnOntoDockOwner {
     u8 pad_000[0x1C8];
-    Fn80112498ClockHolder *holder_1C8;
-} Fn80112498Owner;
+    PlayerShipTurnOntoDockClockHolder *holder_1C8;
+} PlayerShipTurnOntoDockOwner;
 
-typedef struct Fn80112498Heading {
+typedef struct PlayerShipTurnOntoDockHeading {
     u8 pad_00[4];
     s32 angle_04;
-} Fn80112498Heading;
+} PlayerShipTurnOntoDockHeading;
 
-typedef struct Fn80112498Table {
+typedef struct PlayerShipTurnOntoDockTable {
     u8 pad_00[4];
-    Fn80112498Owner *owner_04;
+    PlayerShipTurnOntoDockOwner *owner_04;
     u8 pad_08[0xA];
     u16 index_12;
     u8 pad_14[0xC];
-    Fn80112498Heading *heading_20;
-} Fn80112498Table;
+    PlayerShipTurnOntoDockHeading *heading_20;
+} PlayerShipTurnOntoDockTable;
 
-typedef struct Fn80112498List {
+typedef struct PlayerShipTurnOntoDockList {
     s32 count_00;
     void *animations_04[1];
-} Fn80112498List;
+} PlayerShipTurnOntoDockList;
 
-typedef struct Fn80112498Context {
+typedef struct PlayerShipTurnOntoDockContext {
     u8 pad_00[0x1C];
-    Fn80112498List *list_1C;
-} Fn80112498Context;
+    PlayerShipTurnOntoDockList *list_1C;
+} PlayerShipTurnOntoDockContext;
 
-typedef struct Fn80112498State {
+typedef struct PlayerShipTurnOntoDockState {
     u8 pad_000[0x38];
-    Fn80112498Vector position_38;
+    PlayerShipTurnOntoDockVector position_38;
     s32 rotation_44;
     s32 rotation_48;
     s32 rotation_4C;
     u8 pad_050[0x64];
-    Fn80112498Vector offset_B4;
+    PlayerShipTurnOntoDockVector offset_B4;
     s32 turn_C0;
     s32 turn_C4;
     s32 turn_C8;
     u8 pad_0CC[0x1C];
     void *animation_E8;
     u8 pad_EC[0x18];
-    Fn80112498Vector position_104;
+    PlayerShipTurnOntoDockVector position_104;
     s32 field_110;
     s32 field_114;
     s32 field_118;
@@ -83,47 +83,47 @@ typedef struct Fn80112498State {
     u8 pad_1A0[0x18];
     void *resource_1B8;
     u8 pad_1BC[0xC];
-    Fn80112498Context *context_1C8;
+    PlayerShipTurnOntoDockContext *context_1C8;
     u8 pad_1CC[0x20];
     u8 flag_1EC;
     u8 pad_1ED[0x1F];
     s32 direction_20C;
     u8 pad_210[0x2C];
     void *handle_23C;
-} Fn80112498State;
+} PlayerShipTurnOntoDockState;
 
-typedef struct Fn80112498Output {
-    Fn80112498Vector position;
+typedef struct PlayerShipTurnOntoDockOutput {
+    PlayerShipTurnOntoDockVector position;
     s32 rotation[3];
     u8 pad_18[0x0C];
-} Fn80112498Output;
+} PlayerShipTurnOntoDockOutput;
 
 extern const f32 lbl_80349D40;
 extern const f32 lbl_80349D44;
 extern s32 player_climbing_flag;
-extern Fn80112498Table *climb_end_volume;
+extern PlayerShipTurnOntoDockTable *climb_end_volume;
 
 extern void words_copy_block(void *destination, const void *source, s32 size);
-extern void follower_place_beside_ship(Fn80112498State *state);
-extern void follower_sample_offset(Fn80112498Output *output, Fn80112498State *state, void *animation, f32 frame);
-extern void player_object_draw(Fn80112498State *state);
-extern void actor_note_selected_change(s32 event, Fn80112498State *state);
-extern s32 ground_floor_named_mesh(Fn80112498Vector *position, void *resource, s32 limit, u16 value);
+extern void follower_place_beside_ship(PlayerShipTurnOntoDockState *state);
+extern void follower_sample_offset(PlayerShipTurnOntoDockOutput *output, PlayerShipTurnOntoDockState *state, void *animation, f32 frame);
+extern void player_object_draw(PlayerShipTurnOntoDockState *state);
+extern void actor_note_selected_change(s32 event, PlayerShipTurnOntoDockState *state);
+extern s32 ground_floor_named_mesh(PlayerShipTurnOntoDockVector *position, void *resource, s32 limit, u16 value);
 extern void sound_request_stop_by_id(void *handle);
 extern s32 angle_difference_wrapped(u16 target, u16 current);
-extern s32 ship_motion_ground_test(Fn80112498State *state, void *animation);
+extern s32 ship_motion_ground_test(PlayerShipTurnOntoDockState *state, void *animation);
 extern void render_matrix_set_identity(void *matrix);
 extern void render_matrix_translate(void *matrix, f32 x, f32 y, f32 z);
 extern void render_matrix_rotate_zyx(void *matrix, s32 x, s32 y, s32 z);
-extern void render_matrix_transform_point(void *matrix, Fn80112498Vector *source, Fn80112498Vector *destination);
-extern void player_motion_offsets_clear(Fn80112498State *state);
+extern void render_matrix_transform_point(void *matrix, PlayerShipTurnOntoDockVector *source, PlayerShipTurnOntoDockVector *destination);
+extern void player_motion_offsets_clear(PlayerShipTurnOntoDockState *state);
 extern void camera_set_enabled(s32 enabled);
 
-void player_ship_turn_onto_dock(Fn80112498State *state) {
-    Fn80112498Output output;
+void player_ship_turn_onto_dock(PlayerShipTurnOntoDockState *state) {
+    PlayerShipTurnOntoDockOutput output;
     u8 saved[0x24];
     u8 matrix[0x40];
-    Fn80112498Vector origin;
+    PlayerShipTurnOntoDockVector origin;
 
     state->field_190 = lbl_80349D40;
     words_copy_block(saved, &state->position_38, 0x24);

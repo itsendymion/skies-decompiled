@@ -2,16 +2,16 @@ typedef signed short s16;
 typedef unsigned short u16;
 typedef unsigned char u8;
 
-typedef struct Fn801590F4Record {
+typedef struct ShipGaugePayloadBuildRecordsRecord {
     char pad_00[0x1A];
     s16 state_1A;
     char pad_1C[0x02];
     s16 mode_1E;
     char pad_20[0x02];
     u8 value_22;
-} Fn801590F4Record;
+} ShipGaugePayloadBuildRecordsRecord;
 
-typedef struct Fn801590F4Payload {
+typedef struct ShipGaugePayloadBuildRecordsPayload {
     char pad_00[0x12];
     s16 state_12;
     char pad_14[0x28];
@@ -21,7 +21,7 @@ typedef struct Fn801590F4Payload {
     char pad_42[0x2A];
     s16 value_6C;
     char pad_6E[0x2E];
-} Fn801590F4Payload;
+} ShipGaugePayloadBuildRecordsPayload;
 
 #define EMIT_RECORD(bit) \
     if ((flags & (1 << (bit))) != 0) { \
@@ -39,9 +39,9 @@ typedef struct Fn801590F4Payload {
         } \
     }
 
-u8 ship_gauge_payload_build_records(Fn801590F4Payload *payload, int mode)
+u8 ship_gauge_payload_build_records(ShipGaugePayloadBuildRecordsPayload *payload, int mode)
 {
-    Fn801590F4Record *record = (Fn801590F4Record *)((char *)payload + 0x9C);
+    ShipGaugePayloadBuildRecordsRecord *record = (ShipGaugePayloadBuildRecordsRecord *)((char *)payload + 0x9C);
     int value = 0;
     u8 count = 0;
     u16 flags;

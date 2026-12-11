@@ -3,57 +3,57 @@ typedef unsigned int u32;
 typedef unsigned char u8;
 typedef signed short s16;
 
-typedef struct Fn80149870Entry {
+typedef struct ShipSequenceAdvanceShipsEntry {
     u32 resource_id;
     u32 route_id;
-} Fn80149870Entry;
+} ShipSequenceAdvanceShipsEntry;
 
-typedef struct Fn80149870List {
+typedef struct ShipSequenceAdvanceShipsList {
     s32 count;
     u32 state;
-    Fn80149870Entry entries[1];
-} Fn80149870List;
+    ShipSequenceAdvanceShipsEntry entries[1];
+} ShipSequenceAdvanceShipsList;
 
-typedef struct Fn80149870Group {
+typedef struct ShipSequenceAdvanceShipsGroup {
     u8 pad_00[0x10];
-    Fn80149870List *list_10;
-} Fn80149870Group;
+    ShipSequenceAdvanceShipsList *list_10;
+} ShipSequenceAdvanceShipsGroup;
 
-typedef struct Fn80149870Resource {
+typedef struct ShipSequenceAdvanceShipsResource {
     u8 pad_00[0x1FA];
     u8 handled_1FA;
     u8 pad_1FB[0x71];
     u8 ready_26C;
-} Fn80149870Resource;
+} ShipSequenceAdvanceShipsResource;
 
-typedef struct Fn80149870Ship {
+typedef struct ShipSequenceAdvanceShipsShip {
     u8 pad_00[0x19];
     u8 state_19;
     u8 pad_1A[0xA];
-    Fn80149870Resource *resource_24;
-} Fn80149870Ship;
+    ShipSequenceAdvanceShipsResource *resource_24;
+} ShipSequenceAdvanceShipsShip;
 
-typedef struct Fn80149870Owner {
+typedef struct ShipSequenceAdvanceShipsOwner {
     u8 pad_000[0x1C8];
-    Fn80149870Group *group_1C8;
+    ShipSequenceAdvanceShipsGroup *group_1C8;
     u8 pad_1CC[0x10];
     u32 route_base_1DC;
     u8 pad_1E0[0x1C];
     s16 current_1FC;
     s16 limit_1FE;
-} Fn80149870Owner;
+} ShipSequenceAdvanceShipsOwner;
 
 extern int __cntlzw(u32 value);
-extern Fn80149870Ship *field_record_spawned_object(u32 id);
+extern ShipSequenceAdvanceShipsShip *field_record_spawned_object(u32 id);
 
-s32 ship_sequence_advance_ships(Fn80149870Owner *owner, s32 arg1) {
+s32 ship_sequence_advance_ships(ShipSequenceAdvanceShipsOwner *owner, s32 arg1) {
     s32 limit;
-    Fn80149870Entry *entry;
+    ShipSequenceAdvanceShipsEntry *entry;
     u8 *route_base;
-    Fn80149870List *list;
+    ShipSequenceAdvanceShipsList *list;
     s32 i;
-    Fn80149870Ship *ship;
-    Fn80149870Resource *resource;
+    ShipSequenceAdvanceShipsShip *ship;
+    ShipSequenceAdvanceShipsResource *resource;
     u32 active;
 
     list = owner->group_1C8->list_10;

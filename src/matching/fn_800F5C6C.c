@@ -6,53 +6,53 @@ typedef signed int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn800F5C6CVec {
+typedef struct RouteActorChooseMoveRetreatVec {
     f32 x;
     f32 y;
     f32 z;
-} Fn800F5C6CVec;
+} RouteActorChooseMoveRetreatVec;
 
-typedef struct Fn800F5C6CAngles {
+typedef struct RouteActorChooseMoveRetreatAngles {
     s32 x;
     s32 y;
     s32 z;
-} Fn800F5C6CAngles;
+} RouteActorChooseMoveRetreatAngles;
 
-typedef struct Fn800F5C6CRouteTable {
+typedef struct RouteActorChooseMoveRetreatRouteTable {
     u32 count_00;
     void *routes_04[1];
-} Fn800F5C6CRouteTable;
+} RouteActorChooseMoveRetreatRouteTable;
 
-typedef struct Fn800F5C6CSettings {
+typedef struct RouteActorChooseMoveRetreatSettings {
     u8 pad_00[0x2C];
     u32 radius_2C;
-} Fn800F5C6CSettings;
+} RouteActorChooseMoveRetreatSettings;
 
-typedef struct Fn800F5C6CController {
+typedef struct RouteActorChooseMoveRetreatController {
     u8 pad_00[0x10];
-    Fn800F5C6CSettings *settings_10;
+    RouteActorChooseMoveRetreatSettings *settings_10;
     u8 pad_14[8];
-    Fn800F5C6CRouteTable *table_1C;
+    RouteActorChooseMoveRetreatRouteTable *table_1C;
     u8 pad_20[0x24];
-    Fn800F5C6CVec target_44;
-} Fn800F5C6CController;
+    RouteActorChooseMoveRetreatVec target_44;
+} RouteActorChooseMoveRetreatController;
 
-typedef struct Fn800F5C6COwner {
+typedef struct RouteActorChooseMoveRetreatOwner {
     u8 pad_000[0x38];
-    Fn800F5C6CVec position_38;
+    RouteActorChooseMoveRetreatVec position_38;
     u8 pad_044[0x18];
     f32 velocity_x_5C;
     f32 velocity_y_60;
     f32 velocity_z_64;
     u8 pad_068[0x9C];
-    Fn800F5C6CVec previous_104;
+    RouteActorChooseMoveRetreatVec previous_104;
     u8 pad_110[0x54];
     f32 radius_164;
     s16 state_168;
     u8 pad_16A[6];
     u16 route_170;
     u8 pad_172[0x56];
-    Fn800F5C6CController *controller_1C8;
+    RouteActorChooseMoveRetreatController *controller_1C8;
     u8 pad_1CC[0x32];
     s16 wait_1FE;
     s16 timer_200;
@@ -60,26 +60,26 @@ typedef struct Fn800F5C6COwner {
     s32 heading_218;
     u8 pad_21C;
     u8 turn_21D;
-} Fn800F5C6COwner;
+} RouteActorChooseMoveRetreatOwner;
 
-extern f32 points_distance(Fn800F5C6CVec *from, Fn800F5C6CVec *to);
-extern s32 controller_table_nonempty(Fn800F5C6COwner *owner);
-extern s32 route_parameter_count_at_least(Fn800F5C6COwner *owner, u32 threshold);
-extern void record_rotation_between_points(Fn800F5C6CVec *from, Fn800F5C6CVec *to, Fn800F5C6CAngles *angles);
-extern void actor_record_rotation_angles(Fn800F5C6COwner *owner, Fn800F5C6CAngles *angles);
-extern void actor_record_motion_restart(Fn800F5C6COwner *owner, u16 route);
+extern f32 points_distance(RouteActorChooseMoveRetreatVec *from, RouteActorChooseMoveRetreatVec *to);
+extern s32 controller_table_nonempty(RouteActorChooseMoveRetreatOwner *owner);
+extern s32 route_parameter_count_at_least(RouteActorChooseMoveRetreatOwner *owner, u32 threshold);
+extern void record_rotation_between_points(RouteActorChooseMoveRetreatVec *from, RouteActorChooseMoveRetreatVec *to, RouteActorChooseMoveRetreatAngles *angles);
+extern void actor_record_rotation_angles(RouteActorChooseMoveRetreatOwner *owner, RouteActorChooseMoveRetreatAngles *angles);
+extern void actor_record_motion_restart(RouteActorChooseMoveRetreatOwner *owner, u16 route);
 extern s32 game_rand(void);
 extern s32 fn_8025A1A4(f32 value);
-extern s32 route_actor_pick_open_direction(Fn800F5C6COwner *owner, s32 sector, s32 mode);
-extern s32 route_actor_pick_open_direction_adjacent(Fn800F5C6COwner *owner, u8 sector);
+extern s32 route_actor_pick_open_direction(RouteActorChooseMoveRetreatOwner *owner, s32 sector, s32 mode);
+extern s32 route_actor_pick_open_direction_adjacent(RouteActorChooseMoveRetreatOwner *owner, u8 sector);
 
-static inline void fn_800F5C6C_collect_routes(Fn800F5C6COwner *owner, u8 *routes, u32 *count)
+static inline void fn_800F5C6C_collect_routes(RouteActorChooseMoveRetreatOwner *owner, u8 *routes, u32 *count)
 {
     s32 limit;
     s32 available;
     u8 index;
     s32 last;
-    Fn800F5C6CController *controller;
+    RouteActorChooseMoveRetreatController *controller;
     u8 *cursor;
     u32 found;
 
@@ -101,7 +101,7 @@ static inline void fn_800F5C6C_collect_routes(Fn800F5C6COwner *owner, u8 *routes
     *count = found;
 }
 
-static inline u8 fn_800F5C6C_random_route(Fn800F5C6COwner *owner)
+static inline u8 fn_800F5C6C_random_route(RouteActorChooseMoveRetreatOwner *owner)
 {
     u8 routes[8];
     u32 count;
@@ -117,7 +117,7 @@ static inline u8 fn_800F5C6C_random_route(Fn800F5C6COwner *owner)
     return route;
 }
 
-static inline void fn_800F5C6C_store_route(Fn800F5C6COwner *owner, u16 route)
+static inline void fn_800F5C6C_store_route(RouteActorChooseMoveRetreatOwner *owner, u16 route)
 {
     if (owner != 0) {
         owner->route_170 = route;
@@ -125,14 +125,14 @@ static inline void fn_800F5C6C_store_route(Fn800F5C6COwner *owner, u16 route)
     }
 }
 
-static inline void fn_800F5C6C_set_route(Fn800F5C6COwner *owner, s32 route)
+static inline void fn_800F5C6C_set_route(RouteActorChooseMoveRetreatOwner *owner, s32 route)
 {
     if (owner != 0 && route != owner->route_170) {
         fn_800F5C6C_store_route(owner, route);
     }
 }
 
-static inline void fn_800F5C6C_restart(Fn800F5C6COwner *owner, u16 route)
+static inline void fn_800F5C6C_restart(RouteActorChooseMoveRetreatOwner *owner, u16 route)
 {
     if (owner != 0) {
         owner->velocity_x_5C = 0.0f;
@@ -145,7 +145,7 @@ static inline void fn_800F5C6C_restart(Fn800F5C6COwner *owner, u16 route)
     }
 }
 
-static inline s32 fn_800F5C6C_outside(Fn800F5C6COwner *owner)
+static inline s32 fn_800F5C6C_outside(RouteActorChooseMoveRetreatOwner *owner)
 {
     struct RouteLimitQuery {
         s32 ready;
@@ -171,9 +171,9 @@ static inline s32 fn_800F5C6C_outside(Fn800F5C6COwner *owner)
     return query.chase;
 }
 
-static inline u8 fn_800F5C6C_sector(Fn800F5C6COwner *owner, s32 angle)
+static inline u8 fn_800F5C6C_sector(RouteActorChooseMoveRetreatOwner *owner, s32 angle)
 {
-    Fn800F5C6CAngles angles;
+    RouteActorChooseMoveRetreatAngles angles;
     s32 sector;
     u8 result;
 
@@ -189,17 +189,17 @@ static inline u8 fn_800F5C6C_sector(Fn800F5C6COwner *owner, s32 angle)
     return result;
 }
 
-static inline void fn_800F5C6C_direction(Fn800F5C6COwner *owner, Fn800F5C6CController *controller,
-                                         Fn800F5C6CAngles *angles)
+static inline void fn_800F5C6C_direction(RouteActorChooseMoveRetreatOwner *owner, RouteActorChooseMoveRetreatController *controller,
+                                         RouteActorChooseMoveRetreatAngles *angles)
 {
     if (owner != 0 && controller != 0 && angles != 0) {
         record_rotation_between_points(&owner->position_38, &controller->target_44, angles);
     }
 }
 
-static inline u8 fn_800F5C6C_target_sector(Fn800F5C6COwner *owner, Fn800F5C6CController *controller)
+static inline u8 fn_800F5C6C_target_sector(RouteActorChooseMoveRetreatOwner *owner, RouteActorChooseMoveRetreatController *controller)
 {
-    Fn800F5C6CAngles angles;
+    RouteActorChooseMoveRetreatAngles angles;
     s32 angle;
     u8 result;
 
@@ -212,9 +212,9 @@ static inline u8 fn_800F5C6C_target_sector(Fn800F5C6COwner *owner, Fn800F5C6CCon
     return result;
 }
 
-static inline s32 fn_800F5C6C_sector_angle(Fn800F5C6COwner *owner, u8 sector)
+static inline s32 fn_800F5C6C_sector_angle(RouteActorChooseMoveRetreatOwner *owner, u8 sector)
 {
-    Fn800F5C6CAngles angles;
+    RouteActorChooseMoveRetreatAngles angles;
     s32 result;
 
     result = 0;
@@ -226,7 +226,7 @@ static inline s32 fn_800F5C6C_sector_angle(Fn800F5C6COwner *owner, u8 sector)
     return result;
 }
 
-static inline u16 fn_800F5C6C_turn(Fn800F5C6COwner *owner, s32 choice, u8 mode)
+static inline u16 fn_800F5C6C_turn(RouteActorChooseMoveRetreatOwner *owner, s32 choice, u8 mode)
 {
     struct TurnState {
         u16 state;
@@ -249,7 +249,7 @@ static inline u16 fn_800F5C6C_turn(Fn800F5C6COwner *owner, s32 choice, u8 mode)
     return turn.state;
 }
 
-static inline s32 fn_800F5C6C_chase_target(Fn800F5C6COwner *owner)
+static inline s32 fn_800F5C6C_chase_target(RouteActorChooseMoveRetreatOwner *owner)
 {
     s32 result;
 
@@ -260,7 +260,7 @@ static inline s32 fn_800F5C6C_chase_target(Fn800F5C6COwner *owner)
     return result;
 }
 
-static inline s32 fn_800F5C6C_retreat_target(Fn800F5C6COwner *owner)
+static inline s32 fn_800F5C6C_retreat_target(RouteActorChooseMoveRetreatOwner *owner)
 {
     extern s32 route_actor_pick_open_direction_adjacent();
     s32 result;
@@ -272,7 +272,7 @@ static inline s32 fn_800F5C6C_retreat_target(Fn800F5C6COwner *owner)
     return result;
 }
 
-static inline s32 fn_800F5C6C_has_extra_route(Fn800F5C6COwner *owner)
+static inline s32 fn_800F5C6C_has_extra_route(RouteActorChooseMoveRetreatOwner *owner)
 {
     s32 found;
     s32 limit;
@@ -297,12 +297,12 @@ static inline s32 fn_800F5C6C_has_extra_route(Fn800F5C6COwner *owner)
     return found;
 }
 
-static inline s32 fn_800F5C6C_retreat_roll(Fn800F5C6COwner *owner)
+static inline s32 fn_800F5C6C_retreat_roll(RouteActorChooseMoveRetreatOwner *owner)
 {
     return 1.0f / 32768.0f * game_rand() < 0.5f && fn_800F5C6C_has_extra_route(owner) != 0;
 }
 
-static inline u8 fn_800F5C6C_wander(Fn800F5C6COwner *owner)
+static inline u8 fn_800F5C6C_wander(RouteActorChooseMoveRetreatOwner *owner)
 {
     u8 route;
 
@@ -313,7 +313,7 @@ static inline u8 fn_800F5C6C_wander(Fn800F5C6COwner *owner)
     return route;
 }
 
-u16 route_actor_choose_move_retreat(Fn800F5C6COwner *owner, s32 force)
+u16 route_actor_choose_move_retreat(RouteActorChooseMoveRetreatOwner *owner, s32 force)
 {
     f32 distance;
     u8 route;

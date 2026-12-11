@@ -1,23 +1,23 @@
 typedef float f32;
 typedef signed int s32;
 
-typedef struct Fn80158200Vec {
+typedef struct ShipEmitterArmVec {
     f32 x;
     f32 y;
     f32 z;
-} Fn80158200Vec;
+} ShipEmitterArmVec;
 
-typedef struct Fn80158200State {
+typedef struct ShipEmitterArmState {
     s32 active;
     char pad_4[0x10];
-    Fn80158200Vec position;
+    ShipEmitterArmVec position;
     s32 words[3];
-} Fn80158200State;
+} ShipEmitterArmState;
 
 /*
  * Arms an emitter state: active flag, position and integer rotation.
  */
-void ship_emitter_arm(Fn80158200State *state, Fn80158200Vec *position, s32 *words) {
+void ship_emitter_arm(ShipEmitterArmState *state, ShipEmitterArmVec *position, s32 *words) {
     state->active = 1;
     state->position.x = position->x;
     state->position.y = position->y;

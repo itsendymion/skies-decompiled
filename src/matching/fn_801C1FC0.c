@@ -5,33 +5,33 @@ typedef unsigned short u16;
 typedef signed int s32;
 typedef unsigned int u32;
 
-typedef struct Fn801C1FC0ItemState {
+typedef struct ShopPreviewMemberEquipmentItemState {
     s16 id;
     s16 category;
     s16 value_4;
     s16 values[7];
     u8 pad_14[4];
-} Fn801C1FC0ItemState;
+} ShopPreviewMemberEquipmentItemState;
 
-typedef struct Fn801C1FC0EntityRow {
+typedef struct ShopPreviewMemberEquipmentEntityRow {
     s8 id;
     u8 pad_01[5];
     s16 selected[3];
     u8 pad_0C[4];
     s16 stats[7];
     u8 pad_1E[6];
-} Fn801C1FC0EntityRow;
+} ShopPreviewMemberEquipmentEntityRow;
 
-typedef struct Fn801C1FC0EntityTable {
+typedef struct ShopPreviewMemberEquipmentEntityTable {
     u8 pad_00[0x3C];
-    Fn801C1FC0EntityRow rows[4];
-} Fn801C1FC0EntityTable;
+    ShopPreviewMemberEquipmentEntityRow rows[4];
+} ShopPreviewMemberEquipmentEntityTable;
 
-typedef struct Fn801C1FC0Output {
+typedef struct ShopPreviewMemberEquipmentOutput {
     u8 index;
     u8 pad_01[3];
-    Fn801C1FC0ItemState primary;
-    Fn801C1FC0ItemState secondary;
+    ShopPreviewMemberEquipmentItemState primary;
+    ShopPreviewMemberEquipmentItemState secondary;
     s16 selected_id;
     u8 pad_36[2];
     s16 special;
@@ -44,15 +44,15 @@ typedef struct Fn801C1FC0Output {
     s16 baseline[7];
     u8 pad_7C[4];
     u32 reverse_colors[7];
-} Fn801C1FC0Output;
+} ShopPreviewMemberEquipmentOutput;
 
-typedef struct Fn801C1FC0Root {
+typedef struct ShopPreviewMemberEquipmentRoot {
     u8 pad_00[0x24];
-    Fn801C1FC0EntityTable *entities;
-    Fn801C1FC0Output *outputs;
-} Fn801C1FC0Root;
+    ShopPreviewMemberEquipmentEntityTable *entities;
+    ShopPreviewMemberEquipmentOutput *outputs;
+} ShopPreviewMemberEquipmentRoot;
 
-extern Fn801C1FC0Root *shop_screen_task;
+extern ShopPreviewMemberEquipmentRoot *shop_screen_task;
 extern u8 game_progress[];
 extern const char lbl_802C3B44[];
 
@@ -63,7 +63,7 @@ extern void party_member_set_weapon(s32 entity, s32 id);
 extern void party_member_set_armor(s32 entity, s32 id);
 extern void party_member_set_accessory(s32 entity, s32 id);
 extern void shop_copy_party_member(u8 index);
-extern s32 shop_fill_equipment_stats(Fn801C1FC0ItemState *state, s32 id);
+extern s32 shop_fill_equipment_stats(ShopPreviewMemberEquipmentItemState *state, s32 id);
 
 #define ENTITY_ROW(index_value)                                               \
     (shop_screen_task->entities->rows[(index_value)])
@@ -130,7 +130,7 @@ extern s32 shop_fill_equipment_stats(Fn801C1FC0ItemState *state, s32 id);
 void shop_preview_member_equipment(s32 object_id, s32 raw_index)
 {
     s32 selected;
-    Fn801C1FC0Output *output;
+    ShopPreviewMemberEquipmentOutput *output;
     u16 index;
     s32 category;
 

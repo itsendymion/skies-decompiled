@@ -1,19 +1,19 @@
 typedef int s32;
 
-typedef struct Fn801BD5A4Inner {
+typedef struct WantedListReleaseResourcesInner {
     char pad_0[0x20];
     void *field_20;
-} Fn801BD5A4Inner;
+} WantedListReleaseResourcesInner;
 
-typedef struct Fn801BD5A4Outer {
+typedef struct WantedListReleaseResourcesOuter {
     char pad_0[4];
-    Fn801BD5A4Inner *field_4;
-} Fn801BD5A4Outer;
+    WantedListReleaseResourcesInner *field_4;
+} WantedListReleaseResourcesOuter;
 
 extern void *lbl_803471A8;
 extern void *lbl_803471AC;
 extern void *lbl_803471B0;
-extern Fn801BD5A4Outer *lbl_803471B4;
+extern WantedListReleaseResourcesOuter *lbl_803471B4;
 
 void sprite_file_release_table(void *arg0);
 void arena_free_list0_clone(void *arg0);

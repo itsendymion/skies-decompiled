@@ -1,15 +1,15 @@
 typedef void (*Fn801C86D8Callback)(void *value);
 
-typedef struct Fn801C86D8Entry {
+typedef struct FrameCallbacksClearAndHookEntry {
     Fn801C86D8Callback callback_00;
     void *value_04;
     Fn801C86D8Callback callback_08;
     void *value_0C;
     Fn801C86D8Callback callback_10;
     void *value_14;
-} Fn801C86D8Entry;
+} FrameCallbacksClearAndHookEntry;
 
-extern Fn801C86D8Entry frame_callback_registry[8];
+extern FrameCallbacksClearAndHookEntry frame_callback_registry[8];
 
 extern void frame_callbacks_run_1_and_4(void *value);
 extern void motion_set_node_callback(void (*callback)(void *value));

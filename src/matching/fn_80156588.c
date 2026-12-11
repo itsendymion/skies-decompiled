@@ -1,15 +1,15 @@
 typedef signed int s32;
 typedef float f32;
 
-typedef struct CountState80156588 {
+typedef struct ShipOwnerUpdateFrameCountState {
     s32 count;
-} CountState80156588;
+} ShipOwnerUpdateFrameCountState;
 
-typedef struct Callback80156588 {
+typedef struct ShipOwnerUpdateFrameCallback {
     char pad_0[0x4];
     void *arg;
     void (*callback)(void *);
-} Callback80156588;
+} ShipOwnerUpdateFrameCallback;
 
 extern s32 ship_resource_slots_refresh(void);
 extern void ship_party_average_position(s32 index);
@@ -18,14 +18,14 @@ extern void ship_route_reset_frame_state(void);
 extern void ship_records_clear_pending_flags(void);
 extern void ship_subsystem_hook_empty(void);
 
-extern CountState80156588 *ship_selected_route;
+extern ShipOwnerUpdateFrameCountState *ship_selected_route;
 extern void *ship_lane_table;
 extern s32 ship_round_counter;
 extern s32 ship_rounds_per_turn;
 extern f32 ship_battle_clock;
 extern s32 ship_round_start_clock;
 extern s32 ship_round_phase;
-extern Callback80156588 *route_owners[2];
+extern ShipOwnerUpdateFrameCallback *route_owners[2];
 
 /*
  * Per-frame ship-battle owner update (called by ship_route_timeline_frame): retargets the
@@ -37,7 +37,7 @@ void ship_owner_update_frame(void) {
     s32 index0;
     s32 count1;
     s32 index1;
-    Callback80156588 *callback;
+    ShipOwnerUpdateFrameCallback *callback;
 
     if (ship_resource_slots_refresh() == 1) {
         ship_party_average_position(0);

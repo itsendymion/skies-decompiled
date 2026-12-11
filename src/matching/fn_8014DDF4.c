@@ -5,65 +5,65 @@ typedef signed int s32;
 typedef float f32;
 typedef double f64;
 
-typedef struct Fn8014DDF4Stream {
+typedef struct ShipActorFollowSlotRotatedTaskStream {
     s32 kind;
     u8 pad_004[0x38];
     u32 value_03c;
     u32 value_040;
     u32 value_044;
     u32 value_048;
-} Fn8014DDF4Stream;
+} ShipActorFollowSlotRotatedTaskStream;
 
-typedef struct Fn8014DDF4StreamOwner {
+typedef struct ShipActorFollowSlotRotatedTaskStreamOwner {
     u8 pad_000[0x10];
-    Fn8014DDF4Stream *stream;
-} Fn8014DDF4StreamOwner;
+    ShipActorFollowSlotRotatedTaskStream *stream;
+} ShipActorFollowSlotRotatedTaskStreamOwner;
 
-typedef struct Fn8014DDF4Data {
+typedef struct ShipActorFollowSlotRotatedTaskData {
     u8 pad_000[0x17a];
     u16 id;
     u8 pad_17c[0xc0];
     void *object_23c;
-} Fn8014DDF4Data;
+} ShipActorFollowSlotRotatedTaskData;
 
-typedef struct Fn8014DDF4Resource {
+typedef struct ShipActorFollowSlotRotatedTaskResource {
     u8 pad_000[0x24];
-    Fn8014DDF4Data *data;
-} Fn8014DDF4Resource;
+    ShipActorFollowSlotRotatedTaskData *data;
+} ShipActorFollowSlotRotatedTaskResource;
 
-typedef struct Fn8014DDF4Object {
+typedef struct ShipActorFollowSlotRotatedTaskObject {
     u8 pad_000[0x1d4];
     u8 field_1d4[1];
-} Fn8014DDF4Object;
+} ShipActorFollowSlotRotatedTaskObject;
 
-typedef struct Fn8014DDF4Work {
+typedef struct ShipActorFollowSlotRotatedTaskWork {
     s32 active;
-    Fn8014DDF4Object *object;
+    ShipActorFollowSlotRotatedTaskObject *object;
     s32 index;
     f32 scale;
     s32 rotation[3];
     s32 pad_01c;
-} Fn8014DDF4Work;
+} ShipActorFollowSlotRotatedTaskWork;
 
-typedef struct Fn8014DDF4Context {
+typedef struct ShipActorFollowSlotRotatedTaskContext {
     u8 pad_000[0x100];
     void *resource_100;
     u8 pad_104[0x76];
     u16 id_17a;
     u8 pad_17c[0x4c];
-    Fn8014DDF4StreamOwner *stream_owner_1c8;
+    ShipActorFollowSlotRotatedTaskStreamOwner *stream_owner_1c8;
     u8 pad_1cc[0x1c];
-    Fn8014DDF4Resource *resource_1e8;
+    ShipActorFollowSlotRotatedTaskResource *resource_1e8;
     u8 pad_1ec[0x50];
-    Fn8014DDF4Work *work_23c;
-} Fn8014DDF4Context;
+    ShipActorFollowSlotRotatedTaskWork *work_23c;
+} ShipActorFollowSlotRotatedTaskContext;
 
-typedef struct Fn8014DDF4Self {
+typedef struct ShipActorFollowSlotRotatedTaskSelf {
     u8 pad_000[0x19];
     u8 state;
     u8 pad_01a[0xa];
-    Fn8014DDF4Context *context;
-} Fn8014DDF4Self;
+    ShipActorFollowSlotRotatedTaskContext *context;
+} ShipActorFollowSlotRotatedTaskSelf;
 
 __declspec(section ".sdata2") extern const f32 lbl_8034A760;
 __declspec(section ".sdata2") extern const f32 lbl_8034A798;
@@ -74,27 +74,27 @@ extern char ship_missing_resource_message[];
 extern char ship_leader_mismatch_message[];
 
 extern void texture_cache_register_list(void *resource);
-extern void actor_script_state_create(Fn8014DDF4Self *self);
+extern void actor_script_state_create(ShipActorFollowSlotRotatedTaskSelf *self);
 extern void *field_index_spawned_object(u32 id);
 extern void debug_print_compiled_out(char *format, ...);
 extern void *arena_allocate_counted_flagged_list0(u32 count, u32 size);
 extern void *memset(void *dest, int value, unsigned long size);
 extern int fn_8025EF88(const char *left, const char *right);
-extern void ship_context_build_matrix(void *destination, Fn8014DDF4Context *context,
+extern void ship_context_build_matrix(void *destination, ShipActorFollowSlotRotatedTaskContext *context,
                         s32 *position_offset, s32 *rotation_offset,
                         void *callback);
-extern s32 script_actor_step(Fn8014DDF4Context *context);
-extern void ship_actor_draw_static(Fn8014DDF4Context *context, void *nested);
+extern s32 script_actor_step(ShipActorFollowSlotRotatedTaskContext *context);
+extern void ship_actor_draw_static(ShipActorFollowSlotRotatedTaskContext *context, void *nested);
 extern void arena_free_list0_clone(void *resource);
-extern void actor_script_state_free(Fn8014DDF4Context *context);
+extern void actor_script_state_free(ShipActorFollowSlotRotatedTaskContext *context);
 extern void texture_cache_release_list(void *resource, s32 mode);
-extern void route_task_release(Fn8014DDF4Self *self);
+extern void route_task_release(ShipActorFollowSlotRotatedTaskSelf *self);
 
-void ship_actor_follow_slot_rotated_task(Fn8014DDF4Self *self) {
-    Fn8014DDF4Context *context;
-    Fn8014DDF4Stream *stream;
-    Fn8014DDF4Resource *resource;
-    Fn8014DDF4Work *work;
+void ship_actor_follow_slot_rotated_task(ShipActorFollowSlotRotatedTaskSelf *self) {
+    ShipActorFollowSlotRotatedTaskContext *context;
+    ShipActorFollowSlotRotatedTaskStream *stream;
+    ShipActorFollowSlotRotatedTaskResource *resource;
+    ShipActorFollowSlotRotatedTaskWork *work;
     u32 stream_value;
     u8 callback[0x40];
 

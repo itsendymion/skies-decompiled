@@ -2,7 +2,7 @@ typedef unsigned char u8;
 typedef signed int s32;
 typedef float f32;
 
-typedef struct Fn801A2304Payload {
+typedef struct CardMenuOpenToLoadPayload {
   u8 field_00;
   u8 field_01;
   u8 pad_02[8];
@@ -11,25 +11,25 @@ typedef struct Fn801A2304Payload {
   f32 field_18;
   u8 pad_1C[0x1F0];
   void *fields_20C[16];
-} Fn801A2304Payload;
+} CardMenuOpenToLoadPayload;
 
-typedef struct Fn801A2304Object {
+typedef struct CardMenuOpenToLoadObject {
   u8 pad_00[0x24];
-  Fn801A2304Payload *payload_24;
-} Fn801A2304Object;
+  CardMenuOpenToLoadPayload *payload_24;
+} CardMenuOpenToLoadObject;
 
 extern void *default_texture_list;
 extern s32 card_menu_result;
 extern const f32 lbl_8034B658;
 
-extern void card_menu_task(Fn801A2304Object *object);
-extern Fn801A2304Object *task_create_after_parent(Fn801A2304Object *owner,
-                                     void (*callback)(Fn801A2304Object *));
-extern Fn801A2304Payload *arena_allocate_counted_flagged_list0(s32 count, s32 size);
+extern void card_menu_task(CardMenuOpenToLoadObject *object);
+extern CardMenuOpenToLoadObject *task_create_after_parent(CardMenuOpenToLoadObject *owner,
+                                     void (*callback)(CardMenuOpenToLoadObject *));
+extern CardMenuOpenToLoadPayload *arena_allocate_counted_flagged_list0(s32 count, s32 size);
 
-Fn801A2304Object *card_menu_open_to_load(Fn801A2304Object *owner, s32 value) {
+CardMenuOpenToLoadObject *card_menu_open_to_load(CardMenuOpenToLoadObject *owner, s32 value) {
   void *previous;
-  Fn801A2304Object *object;
+  CardMenuOpenToLoadObject *object;
   s32 i;
 
   previous = default_texture_list;

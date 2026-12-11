@@ -2,25 +2,25 @@ typedef signed char s8;
 typedef signed int s32;
 typedef unsigned char u8;
 
-typedef struct Fn80157360Range {
+typedef struct ShipBoardMarkRangeLanesRange {
     u8 pad_00[0x54];
     s8 cells_54[0x4C];
     s32 lo_A0;
     s32 hi_A4;
-} Fn80157360Range;
+} ShipBoardMarkRangeLanesRange;
 
-typedef struct Fn80157360Board {
+typedef struct ShipBoardMarkRangeLanesBoard {
     u8 pad_00[0x38];
-    Fn80157360Range first_38;
-    Fn80157360Range second_E0;
-} Fn80157360Board;
+    ShipBoardMarkRangeLanesRange first_38;
+    ShipBoardMarkRangeLanesRange second_E0;
+} ShipBoardMarkRangeLanesBoard;
 
-typedef struct Fn80157360Owner {
+typedef struct ShipBoardMarkRangeLanesOwner {
     u8 pad_00[0x10];
-    Fn80157360Board *board_10;
-} Fn80157360Owner;
+    ShipBoardMarkRangeLanesBoard *board_10;
+} ShipBoardMarkRangeLanesOwner;
 
-typedef struct Fn80157360Entry {
+typedef struct ShipBoardMarkRangeLanesEntry {
     u8 pad_00[0x618C];
     s32 x_618C;
     s32 y_6190;
@@ -30,27 +30,27 @@ typedef struct Fn80157360Entry {
     u8 pad_6CD4[0x8454 - 0x6CD4];
     u8 flags_8454[4];
     u8 pad_8458[0x8468 - 0x8458];
-} Fn80157360Entry;
+} ShipBoardMarkRangeLanesEntry;
 
-typedef struct Fn80157360Zone {
-    Fn80157360Entry entries_00[4];
+typedef struct ShipBoardMarkRangeLanesZone {
+    ShipBoardMarkRangeLanesEntry entries_00[4];
     u8 pad_211A0[4];
-} Fn80157360Zone;
+} ShipBoardMarkRangeLanesZone;
 
-typedef struct Fn80157360Counter {
+typedef struct ShipBoardMarkRangeLanesCounter {
     s32 count_00;
-} Fn80157360Counter;
+} ShipBoardMarkRangeLanesCounter;
 
-__declspec(section ".sdata") extern Fn80157360Owner *route_owners[];
-extern Fn80157360Counter *ship_selected_route;
-extern Fn80157360Zone *ship_lane_table;
+__declspec(section ".sdata") extern ShipBoardMarkRangeLanesOwner *route_owners[];
+extern ShipBoardMarkRangeLanesCounter *ship_selected_route;
+extern ShipBoardMarkRangeLanesZone *ship_lane_table;
 
 void ship_board_mark_range_lanes(s32 index)
 {
-    Fn80157360Board *board;
-    Fn80157360Range *first;
-    Fn80157360Range *second;
-    Fn80157360Entry *entry;
+    ShipBoardMarkRangeLanesBoard *board;
+    ShipBoardMarkRangeLanesRange *first;
+    ShipBoardMarkRangeLanesRange *second;
+    ShipBoardMarkRangeLanesEntry *entry;
     s32 col2;
     s32 col;
     s32 row;

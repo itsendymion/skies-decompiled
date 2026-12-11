@@ -2,7 +2,7 @@ typedef signed int s32;
 typedef unsigned char u8;
 typedef unsigned int u32;
 
-typedef struct Fn801C74D0Loader {
+typedef struct AklzDecodeFileSyncLoader {
     u8 pad_00[0x48];
     u8 *address_48;
     u8 pad_4C[0x1C];
@@ -12,11 +12,11 @@ typedef struct Fn801C74D0Loader {
     u8 *window_78;
     u8 pad_7C[4];
     u32 flags_80;
-} Fn801C74D0Loader;
+} AklzDecodeFileSyncLoader;
 
-extern s32 aklz_next_byte_sync(Fn801C74D0Loader *loader, u8 *out);
+extern s32 aklz_next_byte_sync(AklzDecodeFileSyncLoader *loader, u8 *out);
 
-void aklz_decode_file_sync(Fn801C74D0Loader *loader)
+void aklz_decode_file_sync(AklzDecodeFileSyncLoader *loader)
 {
     u8 *output;
     u8 value;

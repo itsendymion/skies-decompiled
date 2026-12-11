@@ -1,17 +1,17 @@
 typedef unsigned int u32;
 
-typedef struct Fn8008ADD4Record {
+typedef struct BattleAiTakePending100Cond51Record {
     char pad[0x10];
     u32 flags;
-} Fn8008ADD4Record;
+} BattleAiTakePending100Cond51Record;
 
-extern Fn8008ADD4Record* battle_members[];
+extern BattleAiTakePending100Cond51Record* battle_members[];
 
 /* AI condition (ai_tests[51]): test-and-clear pending bit 0x100
  * in the acting slot's +0x10 word; returns 1 if it was set.
  */
 int battle_ai_take_pending_100_cond51(int index) {
-    Fn8008ADD4Record* record = battle_members[index];
+    BattleAiTakePending100Cond51Record* record = battle_members[index];
     u32 flags = record->flags;
 
     if (flags & 0x100) {

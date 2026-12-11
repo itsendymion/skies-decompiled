@@ -4,25 +4,25 @@ typedef unsigned short u16;
 typedef unsigned char u8;
 typedef float f32;
 
-typedef struct RouteTask8010A55C RouteTask8010A55C;
-typedef struct RouteRecord8010A55C RouteRecord8010A55C;
-typedef struct RouteTime8010A55C RouteTime8010A55C;
+typedef struct Modifi2HandlerTaskRouteTask Modifi2HandlerTaskRouteTask;
+typedef struct Modifi2HandlerTaskRouteRecord Modifi2HandlerTaskRouteRecord;
+typedef struct Modifi2HandlerTaskRouteTime Modifi2HandlerTaskRouteTime;
 
-struct RouteTask8010A55C {
+struct Modifi2HandlerTaskRouteTask {
     u8 pad_00[0x19];
     u8 state_19;
     u8 pad_1A[0x0A];
-    RouteRecord8010A55C* record_24;
+    Modifi2HandlerTaskRouteRecord* record_24;
 };
 
-struct RouteTime8010A55C {
+struct Modifi2HandlerTaskRouteTime {
     u8 pad_00[0x04];
     u32 frames_04;
 };
 
-struct RouteRecord8010A55C {
+struct Modifi2HandlerTaskRouteRecord {
     u8 pad_000[0x0E8];
-    RouteTime8010A55C* time_E8;
+    Modifi2HandlerTaskRouteTime* time_E8;
     u8 pad_0EC[0x084];
     u16 half_170;
     u16 half_172;
@@ -36,23 +36,23 @@ struct RouteRecord8010A55C {
 extern f32 lbl_80349C30;
 extern f32 lbl_80349C34;
 
-extern s32 modifi_callback13(RouteTask8010A55C* task, RouteRecord8010A55C* src);
-extern void actor_script_state_create(RouteTask8010A55C* task);
-extern void script_handler_install(RouteRecord8010A55C* record, s32 id, void* callback);
-extern void ship_route_select_pointer(RouteRecord8010A55C* record, s32 id);
-extern s32 script_actor_step(RouteRecord8010A55C* record);
-extern s32 fade_layer_object_shown(RouteRecord8010A55C* record);
-extern void actor_apply_animation_offset(RouteRecord8010A55C* record);
-extern void actor_script_state_free(RouteRecord8010A55C* record);
-extern void route_task_release(RouteTask8010A55C* task);
+extern s32 modifi_callback13(Modifi2HandlerTaskRouteTask* task, Modifi2HandlerTaskRouteRecord* src);
+extern void actor_script_state_create(Modifi2HandlerTaskRouteTask* task);
+extern void script_handler_install(Modifi2HandlerTaskRouteRecord* record, s32 id, void* callback);
+extern void ship_route_select_pointer(Modifi2HandlerTaskRouteRecord* record, s32 id);
+extern s32 script_actor_step(Modifi2HandlerTaskRouteRecord* record);
+extern s32 fade_layer_object_shown(Modifi2HandlerTaskRouteRecord* record);
+extern void actor_apply_animation_offset(Modifi2HandlerTaskRouteRecord* record);
+extern void actor_script_state_free(Modifi2HandlerTaskRouteRecord* record);
+extern void route_task_release(Modifi2HandlerTaskRouteTask* task);
 
 /*
  * "modifi2" handler (lbl_802E2888): script-driven route object that advances its
  * motion frame each tick and sets +0x198 when the motion wraps.
  */
-void modifi2_handler_task(RouteTask8010A55C* task) {
-    RouteRecord8010A55C* record;
-    RouteRecord8010A55C* initRecord;
+void modifi2_handler_task(Modifi2HandlerTaskRouteTask* task) {
+    Modifi2HandlerTaskRouteRecord* record;
+    Modifi2HandlerTaskRouteRecord* initRecord;
     s32 state;
     f32 zero;
 

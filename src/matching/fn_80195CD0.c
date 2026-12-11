@@ -7,18 +7,18 @@ typedef struct {
     u8 field_8;
     s8 field_9;
     unsigned char pad_a[0x86];
-} Fn80195CD0Entry;
+} InventoryQueryPageCountEntry;
 
-void inventory_query_equipment(Fn80195CD0Entry *entry);
-void inventory_query_items(Fn80195CD0Entry *entry);
-void inventory_query_arts(Fn80195CD0Entry *entry);
-void inventory_query_special_arts(Fn80195CD0Entry *entry);
+void inventory_query_equipment(InventoryQueryPageCountEntry *entry);
+void inventory_query_items(InventoryQueryPageCountEntry *entry);
+void inventory_query_arts(InventoryQueryPageCountEntry *entry);
+void inventory_query_special_arts(InventoryQueryPageCountEntry *entry);
 
 /* Runs a menu list query (member, category, builder mode, page) and returns
  * its page count (query byte +0x09); returns 1 when the category is -1.
  */
 int inventory_query_page_count(s8 arg0, s8 arg1, int mode, u8 arg3) {
-    Fn80195CD0Entry entry;
+    InventoryQueryPageCountEntry entry;
     int ret = 1;
 
     entry.field_0 = arg0;

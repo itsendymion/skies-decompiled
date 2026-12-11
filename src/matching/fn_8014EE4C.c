@@ -2,50 +2,50 @@ typedef signed int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn8014EE4CCount {
+typedef struct ShipObjectStartRoutePlaybackCount {
     s32 pad_0;
     s32 count;
-} Fn8014EE4CCount;
+} ShipObjectStartRoutePlaybackCount;
 
-typedef struct Fn8014EE4CList {
+typedef struct ShipObjectStartRoutePlaybackList {
     u32 count;
     void *items[];
-} Fn8014EE4CList;
+} ShipObjectStartRoutePlaybackList;
 
-typedef struct Fn8014EE4CListOwner {
+typedef struct ShipObjectStartRoutePlaybackListOwner {
     char pad_00[0x1C];
-    Fn8014EE4CList *list;
-} Fn8014EE4CListOwner;
+    ShipObjectStartRoutePlaybackList *list;
+} ShipObjectStartRoutePlaybackListOwner;
 
-typedef struct Fn8014EE4CInner {
+typedef struct ShipObjectStartRoutePlaybackInner {
     char pad_000[0xE8];
-    Fn8014EE4CCount *count;
+    ShipObjectStartRoutePlaybackCount *count;
     void *next_item;
     char pad_0F0[0xA0];
     f32 phase;
     char pad_194[0x34];
-    Fn8014EE4CListOwner *list_owner;
-} Fn8014EE4CInner;
+    ShipObjectStartRoutePlaybackListOwner *list_owner;
+} ShipObjectStartRoutePlaybackInner;
 
-typedef struct Fn8014EE4CSelf {
-    Fn8014EE4CInner *inner;
+typedef struct ShipObjectStartRoutePlaybackSelf {
+    ShipObjectStartRoutePlaybackInner *inner;
     s32 timer;
     s32 index;
     char pad_0C[0x4];
     s32 target;
     f32 fallback;
     s32 wrap_phase;
-} Fn8014EE4CSelf;
+} ShipObjectStartRoutePlaybackSelf;
 
-extern void actor_switch_motion(s32 arg0, Fn8014EE4CInner *arg1, f32 arg2);
+extern void actor_switch_motion(s32 arg0, ShipObjectStartRoutePlaybackInner *arg1, f32 arg2);
 
 /*
  * Starts route playback at a target entry unless a higher-priority
  * (timer) playback is still running; caches the following list item.
  */
-void ship_object_start_route_playback(Fn8014EE4CSelf *self, s32 target, s32 value, s32 wrap_phase, s32 timer) {
-    Fn8014EE4CInner *inner;
-    Fn8014EE4CList *list;
+void ship_object_start_route_playback(ShipObjectStartRoutePlaybackSelf *self, s32 target, s32 value, s32 wrap_phase, s32 timer) {
+    ShipObjectStartRoutePlaybackInner *inner;
+    ShipObjectStartRoutePlaybackList *list;
     void **items;
     void *item;
     u32 next;
@@ -76,7 +76,7 @@ void ship_object_start_route_playback(Fn8014EE4CSelf *self, s32 target, s32 valu
 
     next = target + 1;
     if (next < list->count) {
-        list = (Fn8014EE4CList *)((char *)list + 4);
+        list = (ShipObjectStartRoutePlaybackList *)((char *)list + 4);
         items = (void **)list;
         item = items[next];
         if (item != 0) {

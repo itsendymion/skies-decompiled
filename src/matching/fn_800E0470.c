@@ -8,14 +8,14 @@ typedef struct {
     f32 field_190;
     char pad_194[0x4];
     u32 field_198;
-} Record800E0470;
+} GateCallbackFinishRecord;
 
-extern f32 route_table_value_fraction_twin(Record800E0470 *arg0, int arg1);
-extern int route_parameter_count_at_least(Record800E0470 *arg0, int arg1);
+extern f32 route_table_value_fraction_twin(GateCallbackFinishRecord *arg0, int arg1);
+extern int route_parameter_count_at_least(GateCallbackFinishRecord *arg0, int arg1);
 
 /* Route gate callback slot 3 "finish": stores minus the rate (1.0f or the
  * controller table value / 100) at +0x190 and clears completion. */
-void gate_callback_finish(Record800E0470 *arg0) {
+void gate_callback_finish(GateCallbackFinishRecord *arg0) {
     f32 value;
 
     if (arg0 == 0) {

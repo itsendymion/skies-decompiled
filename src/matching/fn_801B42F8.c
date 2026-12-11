@@ -5,7 +5,7 @@ typedef signed int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn801B42F8Payload {
+typedef struct ShopDrawComparisonSlotsPayload {
     u8 pad_00[0x24];
     f32 x_24;
     f32 y_28;
@@ -13,9 +13,9 @@ typedef struct Fn801B42F8Payload {
     f32 alpha_34;
     u8 pad_38[0x1E];
     u16 selector_56;
-} Fn801B42F8Payload;
+} ShopDrawComparisonSlotsPayload;
 
-typedef struct Fn801B42F8Row {
+typedef struct ShopDrawComparisonSlotsRow {
     u8 pad_00[8];
     s16 value_08;
     s16 value_0A;
@@ -24,20 +24,20 @@ typedef struct Fn801B42F8Row {
     u8 pad_10[4];
     s16 value_14;
     u8 pad_16[0x92];
-} Fn801B42F8Row;
+} ShopDrawComparisonSlotsRow;
 
-typedef struct Fn801B42F8Task {
+typedef struct ShopDrawComparisonSlotsTask {
     u8 pad_00[0x24];
     u8 *data_24;
     u8 *rows_28;
-} Fn801B42F8Task;
+} ShopDrawComparisonSlotsTask;
 
-typedef struct Fn801B42F8Owner {
+typedef struct ShopDrawComparisonSlotsOwner {
     u8 pad_00[0x28];
-    Fn801B42F8Payload *payload_28;
-} Fn801B42F8Owner;
+    ShopDrawComparisonSlotsPayload *payload_28;
+} ShopDrawComparisonSlotsOwner;
 
-extern Fn801B42F8Task *shop_screen_task;
+extern ShopDrawComparisonSlotsTask *shop_screen_task;
 extern void *lbl_802EC04C[];
 extern const s16 lbl_802B8ECC[];
 extern const f32 lbl_8034B904;
@@ -49,7 +49,7 @@ extern void text_style_set_colour(u32 color);
 extern void text_queue_at_position(s32 x, s32 y, void *text);
 extern void text_queue_number(short x, s32 y, s32 value, s32 format);
 extern void *item_data_row(s16 id);
-extern void menu_draw_item_icon(Fn801B42F8Payload *payload, f32 *position, s16 id, s32 arg3, s32 arg4, s16 arg5, f32 alpha);
+extern void menu_draw_item_icon(ShopDrawComparisonSlotsPayload *payload, f32 *position, s16 id, s32 arg3, s32 arg4, s16 arg5, f32 alpha);
 
 /* IDs occupy the first short of each ten-byte row in the current task. */
 static inline s16 get_id(s32 index)
@@ -57,24 +57,24 @@ static inline s16 get_id(s32 index)
     return ((s16 *)shop_screen_task->data_24)[index];
 }
 
-static inline void draw_values(Fn801B42F8Payload *p, s32 i)
+static inline void draw_values(ShopDrawComparisonSlotsPayload *p, s32 i)
 {
     s16 x;
     s32 y;
-    Fn801B42F8Row *row;
+    ShopDrawComparisonSlotsRow *row;
 
     x = p->x_24;
     y = (s32)(lbl_8034B9D8 + p->y_28 + (f32)(i * 24));
-    row = (Fn801B42F8Row *)(shop_screen_task->rows_28 + i * 0xA8 + 0x2E8);
+    row = (ShopDrawComparisonSlotsRow *)(shop_screen_task->rows_28 + i * 0xA8 + 0x2E8);
     text_queue_number((s16)(x + lbl_802B8ECC[0]), y, row->value_08, 0xC004);
     text_queue_number((s16)(x + lbl_802B8ECC[1]), y, row->value_0A, 0xC004);
     text_queue_number((s16)(x + lbl_802B8ECC[2]), y, row->value_0E, 0xC004);
     text_queue_number((s16)(x + lbl_802B8ECC[3]), y, row->value_14, 0xC004);
 }
 
-void shop_draw_comparison_slots(Fn801B42F8Owner *owner)
+void shop_draw_comparison_slots(ShopDrawComparisonSlotsOwner *owner)
 {
-    Fn801B42F8Payload *p = owner->payload_28;
+    ShopDrawComparisonSlotsPayload *p = owner->payload_28;
     s32 i;
     s16 id;
 

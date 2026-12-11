@@ -2,7 +2,7 @@ typedef signed int s32;
 typedef unsigned char u8;
 typedef float f32;
 
-typedef struct Fn800342BCObject {
+typedef struct BattleModelReferenceDrawObject {
     void *resource_00;
     u8 pad_04[0x18];
     f32 position_1c[3];
@@ -10,7 +10,7 @@ typedef struct Fn800342BCObject {
     f32 scale_34[3];
     u8 pad_40[4];
     u8 mode_44;
-} Fn800342BCObject;
+} BattleModelReferenceDrawObject;
 
 extern void *battle_secondary_render_flags;
 extern void render_matrix_push(void);
@@ -25,7 +25,7 @@ extern void render_command_run_00000080(void *resource, void *global);
 extern void render_command_run_00000010(void *resource, void *global);
 extern void render_command_run_00000020(void *resource, void *global);
 
-void battle_model_reference_draw(Fn800342BCObject *object)
+void battle_model_reference_draw(BattleModelReferenceDrawObject *object)
 {
     s32 angle_x;
     s32 angle_y;

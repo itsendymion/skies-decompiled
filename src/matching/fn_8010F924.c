@@ -3,16 +3,16 @@ typedef unsigned int u32;
 typedef signed int s32;
 typedef float f32;
 
-typedef struct Fn8010F924Child Fn8010F924Child;
-typedef struct Fn8010F924Object Fn8010F924Object;
-typedef struct Fn8010F924Resource Fn8010F924Resource;
+typedef struct ScriptedRouteCollisionTaskChild ScriptedRouteCollisionTaskChild;
+typedef struct ScriptedRouteCollisionTaskObject ScriptedRouteCollisionTaskObject;
+typedef struct ScriptedRouteCollisionTaskResource ScriptedRouteCollisionTaskResource;
 
-struct Fn8010F924Resource {
+struct ScriptedRouteCollisionTaskResource {
     u8 pad_00[0x20];
     void *target_20;
 };
 
-struct Fn8010F924Child {
+struct ScriptedRouteCollisionTaskChild {
     u8 pad_000[0x38];
     f32 field_038;
     f32 field_03C;
@@ -27,33 +27,33 @@ struct Fn8010F924Child {
     f32 field_10C;
     u8 pad_110[0xA8];
     void *handle_1B8;
-    Fn8010F924Resource *resource_1BC;
+    ScriptedRouteCollisionTaskResource *resource_1BC;
     u8 pad_1C0[0x4C];
     s32 field_20C;
     s32 field_210;
     s32 field_214;
 };
 
-struct Fn8010F924Object {
+struct ScriptedRouteCollisionTaskObject {
     u8 pad_00[0x19];
     u8 state_19;
     u8 pad_1A[0xA];
-    Fn8010F924Child *child_24;
+    ScriptedRouteCollisionTaskChild *child_24;
 };
 
-extern void actor_script_state_create(Fn8010F924Object *object);
-extern s32 script_actor_step(Fn8010F924Child *child);
-extern void collision_list_update_world(Fn8010F924Resource *resource);
+extern void actor_script_state_create(ScriptedRouteCollisionTaskObject *object);
+extern s32 script_actor_step(ScriptedRouteCollisionTaskChild *child);
+extern void collision_list_update_world(ScriptedRouteCollisionTaskResource *resource);
 extern void texture_cache_release_list(void *resource, s32 mode);
 extern void texture_cache_register_list(void *resource);
 extern void *ground_probe_state_new(u32 first, u32 second, s32 count);
-extern void route_object_draw_plain_wrapped(Fn8010F924Child *child);
+extern void route_object_draw_plain_wrapped(ScriptedRouteCollisionTaskChild *child);
 extern void arena_free_list0_clone(void *handle);
-extern void field_object_release_model(Fn8010F924Object *object);
+extern void field_object_release_model(ScriptedRouteCollisionTaskObject *object);
 
-void scripted_route_collision_task(Fn8010F924Object *object)
+void scripted_route_collision_task(ScriptedRouteCollisionTaskObject *object)
 {
-    Fn8010F924Child *child = object->child_24;
+    ScriptedRouteCollisionTaskChild *child = object->child_24;
 
     switch (object->state_19) {
     case 0:

@@ -1,52 +1,52 @@
 typedef unsigned char u8;
 
-typedef struct Fn8015DACCVec {
+typedef struct ScriptCmdCopyModelVectorVec {
     int x;
     int y;
     int z;
-} Fn8015DACCVec;
+} ScriptCmdCopyModelVectorVec;
 
-typedef struct Fn8015DACCInner {
+typedef struct ScriptCmdCopyModelVectorInner {
     u8 pad0[0x8];
     void *unk8;
     u8 padC[0x60];
-    Fn8015DACCVec *unk6C;
+    ScriptCmdCopyModelVectorVec *unk6C;
     u8 pad70[0x4];
-    Fn8015DACCVec *unk74;
-} Fn8015DACCInner;
+    ScriptCmdCopyModelVectorVec *unk74;
+} ScriptCmdCopyModelVectorInner;
 
-typedef struct Fn8015DACCVecOwnerInner {
-    Fn8015DACCVec *vec;
-} Fn8015DACCVecOwnerInner;
+typedef struct ScriptCmdCopyModelVectorVecOwnerInner {
+    ScriptCmdCopyModelVectorVec *vec;
+} ScriptCmdCopyModelVectorVecOwnerInner;
 
-typedef struct Fn8015DACCVecOwner {
+typedef struct ScriptCmdCopyModelVectorVecOwner {
     u8 pad0[0x20];
-    Fn8015DACCVecOwnerInner *inner;
-} Fn8015DACCVecOwner;
+    ScriptCmdCopyModelVectorVecOwnerInner *inner;
+} ScriptCmdCopyModelVectorVecOwner;
 
-typedef struct Fn8015DACCSelf {
+typedef struct ScriptCmdCopyModelVectorSelf {
     u8 pad0[0x1C8];
-    Fn8015DACCVecOwner *vecOwner;
+    ScriptCmdCopyModelVectorVecOwner *vecOwner;
     u8 pad1CC[0xC];
-    Fn8015DACCInner *inner;
-} Fn8015DACCSelf;
+    ScriptCmdCopyModelVectorInner *inner;
+} ScriptCmdCopyModelVectorSelf;
 
-typedef struct Fn8015DACCArg {
+typedef struct ScriptCmdCopyModelVectorArg {
     u8 pad0[0x1C];
     int index;
-} Fn8015DACCArg;
+} ScriptCmdCopyModelVectorArg;
 
-extern Fn8015DACCVec *actor_chain_find_entry(Fn8015DACCSelf *self, int index);
-extern Fn8015DACCVec *actor_chain_find_texture_name(Fn8015DACCSelf *self, Fn8015DACCVec *vec);
+extern ScriptCmdCopyModelVectorVec *actor_chain_find_entry(ScriptCmdCopyModelVectorSelf *self, int index);
+extern ScriptCmdCopyModelVectorVec *actor_chain_find_texture_name(ScriptCmdCopyModelVectorSelf *self, ScriptCmdCopyModelVectorVec *vec);
 
 /*
  * Script command 3 (actor_message_table): copies the model vector entry `index`
  * into the named entry cached at state +0x74 (looked up on first use).
  */
-int script_cmd_copy_model_vector(Fn8015DACCSelf *self, Fn8015DACCArg *arg) {
-    Fn8015DACCInner *inner = self->inner;
+int script_cmd_copy_model_vector(ScriptCmdCopyModelVectorSelf *self, ScriptCmdCopyModelVectorArg *arg) {
+    ScriptCmdCopyModelVectorInner *inner = self->inner;
     int index = arg->index;
-    Fn8015DACCVec *vec;
+    ScriptCmdCopyModelVectorVec *vec;
 
     if (inner->unk8 == 0) {
         return 0;

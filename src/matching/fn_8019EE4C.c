@@ -3,12 +3,12 @@ typedef unsigned short u16;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn8019EE4CInterpolator {
+typedef struct CardMenuTimedMessageInterpolator {
     u8 pad_00[0x28];
     void *value_28;
-} Fn8019EE4CInterpolator;
+} CardMenuTimedMessageInterpolator;
 
-typedef struct Fn8019EE4CPayload {
+typedef struct CardMenuTimedMessagePayload {
     u8 pad_00[4];
     u8 mode_04;
     u8 pad_05[4];
@@ -18,39 +18,39 @@ typedef struct Fn8019EE4CPayload {
     u8 pad_10[8];
     f32 value_18;
     u8 pad_1C[0x1F4];
-    Fn8019EE4CInterpolator *interpolator_210;
+    CardMenuTimedMessageInterpolator *interpolator_210;
     u8 pad_214[0x48];
     int slot_25C[16];
-} Fn8019EE4CPayload;
+} CardMenuTimedMessagePayload;
 
-typedef struct Fn8019EE4CObject {
+typedef struct CardMenuTimedMessageObject {
     u8 pad_00[0x19];
     u8 state_19;
     u8 pad_1A[0x0A];
-    Fn8019EE4CPayload *payload_24;
-} Fn8019EE4CObject;
+    CardMenuTimedMessagePayload *payload_24;
+} CardMenuTimedMessageObject;
 
-typedef struct Fn8019EE4CController {
+typedef struct CardMenuTimedMessageController {
     u8 pad_00[8];
     u32 flags_08;
-} Fn8019EE4CController;
+} CardMenuTimedMessageController;
 
 extern const f32 lbl_8034B650;
 extern const f32 lbl_8034B658;
-extern Fn8019EE4CController *pad_record_table[];
+extern CardMenuTimedMessageController *pad_record_table[];
 
-extern int card_menu_show_slot_rows(Fn8019EE4CObject *object, u32 mode);
+extern int card_menu_show_slot_rows(CardMenuTimedMessageObject *object, u32 mode);
 extern int memory_card_probe_status(u8 mode);
-extern void save_display_fade_create(Fn8019EE4CObject *object, u32 mode);
+extern void save_display_fade_create(CardMenuTimedMessageObject *object, u32 mode);
 extern u8 save_menu_help_message_index(u8 mode, int resource);
-extern void card_menu_set_help_text(Fn8019EE4CObject *object, int index);
-extern int card_menu_any_display_animating(Fn8019EE4CObject *object);
+extern void card_menu_set_help_text(CardMenuTimedMessageObject *object, int index);
+extern int card_menu_any_display_animating(CardMenuTimedMessageObject *object);
 extern void menu_sound_play(u32 index);
 extern void panel_record_set_animation_state(void *target, u16 value, u16 arg2);
-extern void panel_record_start_if_target_changed(Fn8019EE4CInterpolator *interpolator, u16 duration,
+extern void panel_record_start_if_target_changed(CardMenuTimedMessageInterpolator *interpolator, u16 duration,
                         u16 target_id, f32 value);
 
-void card_menu_timed_message(Fn8019EE4CObject *object) {
+void card_menu_timed_message(CardMenuTimedMessageObject *object) {
     u8 index;
 
     if (card_menu_any_display_animating(object) != 0) {

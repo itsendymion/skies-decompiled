@@ -1,14 +1,14 @@
-typedef struct Vec3f80095360 {
+typedef struct CameraTrackedActorPoseVec3f {
     float x;
     float y;
     float z;
-} Vec3f80095360;
+} CameraTrackedActorPoseVec3f;
 
 extern void *player_actor;
-extern void camera_actor_pose(void *state, Vec3f80095360 *position,
-                        Vec3f80095360 *rotation);
+extern void camera_actor_pose(void *state, CameraTrackedActorPoseVec3f *position,
+                        CameraTrackedActorPoseVec3f *rotation);
 
-void camera_tracked_actor_pose(Vec3f80095360 *position, Vec3f80095360 *rotation) {
+void camera_tracked_actor_pose(CameraTrackedActorPoseVec3f *position, CameraTrackedActorPoseVec3f *rotation) {
     void *state = player_actor;
 
     if (state != 0) {

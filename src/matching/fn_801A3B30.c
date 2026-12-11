@@ -4,30 +4,30 @@ typedef unsigned int u32;
 typedef signed int s32;
 typedef float f32;
 
-typedef struct Fn801A3B30Image {
+typedef struct MemoryCardWriteSaveImage {
     u8 pad_00[8];
     void *data_08;
-} Fn801A3B30Image;
+} MemoryCardWriteSaveImage;
 
-typedef struct Fn801A3B30Palette {
-    Fn801A3B30Image *texture_00;
-    Fn801A3B30Image *palette_04;
-} Fn801A3B30Palette;
+typedef struct MemoryCardWriteSavePalette {
+    MemoryCardWriteSaveImage *texture_00;
+    MemoryCardWriteSaveImage *palette_04;
+} MemoryCardWriteSavePalette;
 
-typedef struct Fn801A3B30Progress {
+typedef struct MemoryCardWriteSaveProgress {
     u8 pad_00[0x0C];
     u32 transferred_0C;
     u32 total_10;
     u8 pad_14[0x3C];
-} Fn801A3B30Progress;
+} MemoryCardWriteSaveProgress;
 
-typedef struct Fn801A3B30FileInfo {
+typedef struct MemoryCardWriteSaveFileInfo {
     s32 channel;
     s32 file_number;
     u8 pad_08[0x0C];
-} Fn801A3B30FileInfo;
+} MemoryCardWriteSaveFileInfo;
 
-typedef struct Fn801A3B30Stat {
+typedef struct MemoryCardWriteSaveStat {
     u8 pad_00[0x2E];
     u8 bannerFormat;
     u8 pad_2F;
@@ -36,14 +36,14 @@ typedef struct Fn801A3B30Stat {
     u16 iconSpeed;
     u32 commentAddr;
     u8 pad_3C[0x30];
-} Fn801A3B30Stat;
+} MemoryCardWriteSaveStat;
 
-typedef struct Fn801A3B30Descriptor {
+typedef struct MemoryCardWriteSaveDescriptor {
     u8 *buffer_00;
     char name_04[0x18];
-} Fn801A3B30Descriptor;
+} MemoryCardWriteSaveDescriptor;
 
-typedef struct Fn801A3B30State {
+typedef struct MemoryCardWriteSaveState {
     u8 pad_00;
     u8 existing_01;
     u8 pad_02[2];
@@ -55,16 +55,16 @@ typedef struct Fn801A3B30State {
     u8 pad_0A[0x12];
     f32 progress_1C;
     u8 pad_20[0x238];
-    Fn801A3B30Descriptor *descriptor_258;
+    MemoryCardWriteSaveDescriptor *descriptor_258;
     u8 pad_25C[8];
     s32 transferred_264;
     u32 phase_268;
-} Fn801A3B30State;
+} MemoryCardWriteSaveState;
 
-typedef struct Fn801A3B30Object {
+typedef struct MemoryCardWriteSaveObject {
     u8 pad_00[0x24];
-    Fn801A3B30State *state_24;
-} Fn801A3B30Object;
+    MemoryCardWriteSaveState *state_24;
+} MemoryCardWriteSaveObject;
 
 #define CARD_STAT_BANNER_MASK 0x03
 #define CARD_STAT_ANIM_MASK 0x04
@@ -89,32 +89,32 @@ extern const char lbl_802B4984[];
 extern s32 memory_card_mount_and_check(s32 channel, s32 *status);
 extern s32 fn_8024A88C(s32 channel, const char *name, void *callback);
 extern s32 fn_80245960(s32 channel);
-extern s32 fn_80249E1C(s32 channel, const char *name, s32 size, Fn801A3B30FileInfo *file_info,
+extern s32 fn_80249E1C(s32 channel, const char *name, s32 size, MemoryCardWriteSaveFileInfo *file_info,
                        void *callback);
-extern s32 fn_8024AB94(s32 channel, s32 file_number, Fn801A3B30Stat *stat);
+extern s32 fn_8024AB94(s32 channel, s32 file_number, MemoryCardWriteSaveStat *stat);
 extern s32 fn_8024B18C(s32 channel, s32 file_number, s32 attributes);
 extern s32 fn_802470A8(s32 channel);
-extern s32 fn_8024A6D4(Fn801A3B30FileInfo *file_info, void *buffer, s32 length, s32 offset,
+extern s32 fn_8024A6D4(MemoryCardWriteSaveFileInfo *file_info, void *buffer, s32 length, s32 offset,
                        void *callback);
-extern s32 fn_8024AE34(s32 channel, s32 file_number, Fn801A3B30Stat *stat);
-extern s32 fn_80249C90(Fn801A3B30FileInfo *file_info);
+extern s32 fn_8024AE34(s32 channel, s32 file_number, MemoryCardWriteSaveStat *stat);
+extern s32 fn_80249C90(MemoryCardWriteSaveFileInfo *file_info);
 extern s32 fn_80249008(s32 channel);
 extern void reset_button_track(void);
 extern void arena_free_list0_clone(void *payload);
 extern void fn_8025F120(void *destination, const char *source);
 extern void memory_card_format_slot_label(s32 slot, s32 value, void *destination, s32 length);
-extern Fn801A3B30Palette *tpl_get_image(void *resource, s32 index);
+extern MemoryCardWriteSavePalette *tpl_get_image(void *resource, s32 index);
 extern void *memcpy(void *destination, const void *source, u32 size);
 
 /* The memory-card module's private state (owned by the memory_card_private_state unit);
  * addressing it from one section base needs the objects to be
  * translation-unit-local here as in retail. */
-static Fn801A3B30Stat lbl_803080F8;
-static Fn801A3B30FileInfo lbl_80308164;
+static MemoryCardWriteSaveStat lbl_803080F8;
+static MemoryCardWriteSaveFileInfo lbl_80308164;
 static u8 lbl_80308178[0x20];
 static u16 lbl_80308198[6];
 static u32 card_transfer_descriptor[10];
-static Fn801A3B30Progress lbl_803081CC[2];
+static MemoryCardWriteSaveProgress lbl_803081CC[2];
 
 /* Matching-only emission-order aid: the unit's earlier functions touch these
  * objects in address order; the function selector drops this helper's text. */
@@ -150,7 +150,7 @@ static inline void unmount_channel(s32 channel)
     }
 }
 
-static inline void set_metadata(Fn801A3B30Stat *stat)
+static inline void set_metadata(MemoryCardWriteSaveStat *stat)
 {
     CARDSetCommentAddress(stat, 0);
     CARDSetIconAddress(stat, 0x40);
@@ -174,11 +174,11 @@ static inline s32 fetch_status(s32 channel)
 }
 
 /* Same steps as memory_card_private_state, inlined here as in retail. */
-static inline s32 finish_transfer(s32 channel, Fn801A3B30Object *object)
+static inline s32 finish_transfer(s32 channel, MemoryCardWriteSaveObject *object)
 {
     s32 result;
     s32 status;
-    Fn801A3B30Progress *entry = &lbl_803081CC[channel];
+    MemoryCardWriteSaveProgress *entry = &lbl_803081CC[channel];
 
     entry->total_10 = 0x6000;
     if (!object->state_24->existing_01) {
@@ -205,7 +205,7 @@ static inline s32 finish_transfer(s32 channel, Fn801A3B30Object *object)
     return result;
 }
 
-s32 memory_card_write_save(Fn801A3B30Object *object, s32 *output)
+s32 memory_card_write_save(MemoryCardWriteSaveObject *object, s32 *output)
 {
     s32 status;
     u8 *buffer;
@@ -286,7 +286,7 @@ s32 memory_card_write_save(Fn801A3B30Object *object, s32 *output)
         break;
 
     case 6: {
-        Fn801A3B30Palette *palette;
+        MemoryCardWriteSavePalette *palette;
 
         fn_8025F120(buffer, lbl_802B4984);
         memory_card_format_slot_label(object->state_24->slot_07 + 1, *(u16 *)(buffer + 0x4628), buffer + 0x20, 0x20);

@@ -2,18 +2,18 @@ typedef signed int s32;
 typedef unsigned char u8;
 typedef float f32;
 
-typedef struct Fn801169D4Vec3 {
+typedef struct PoseFindFreeSpotAlongAxisVec3 {
     f32 x;
     f32 y;
     f32 z;
-} Fn801169D4Vec3;
+} PoseFindFreeSpotAlongAxisVec3;
 
-typedef struct Fn801169D4Pose {
-    Fn801169D4Vec3 position_00;
+typedef struct PoseFindFreeSpotAlongAxisPose {
+    PoseFindFreeSpotAlongAxisVec3 position_00;
     u8 pad_0C[4];
     s32 angle_10;
     u8 pad_14[0x10];
-} Fn801169D4Pose;
+} PoseFindFreeSpotAlongAxisPose;
 
 typedef f32 Fn801169D4Matrix[4][4];
 
@@ -26,15 +26,15 @@ extern const f32 lbl_80349E48;
 extern void words_copy_block(void *destination, const void *source, s32 size);
 extern void render_matrix_set_identity(Fn801169D4Matrix matrix);
 extern void render_matrix_rotate_y(Fn801169D4Matrix matrix, s32 angle);
-extern void render_matrix_transform_point(Fn801169D4Matrix matrix, Fn801169D4Vec3 *in, Fn801169D4Vec3 *out);
-extern s32 floor_probe_sample_points(s32 mode, Fn801169D4Pose *pose, void *data, void *owner);
+extern void render_matrix_transform_point(Fn801169D4Matrix matrix, PoseFindFreeSpotAlongAxisVec3 *in, PoseFindFreeSpotAlongAxisVec3 *out);
+extern s32 floor_probe_sample_points(s32 mode, PoseFindFreeSpotAlongAxisPose *pose, void *data, void *owner);
 
-s32 pose_find_free_spot_along_axis(s32 axis, Fn801169D4Pose *pose, void *owner, f32 limit, f32 step)
+s32 pose_find_free_spot_along_axis(s32 axis, PoseFindFreeSpotAlongAxisPose *pose, void *owner, f32 limit, f32 step)
 {
     Fn801169D4Matrix matrix;
-    Fn801169D4Pose probe;
-    Fn801169D4Vec3 offset;
-    Fn801169D4Vec3 moved;
+    PoseFindFreeSpotAlongAxisPose probe;
+    PoseFindFreeSpotAlongAxisVec3 offset;
+    PoseFindFreeSpotAlongAxisVec3 moved;
     f32 y;
     f32 x;
     f32 z;

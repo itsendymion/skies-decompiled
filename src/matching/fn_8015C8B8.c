@@ -1,17 +1,17 @@
-typedef struct RouteState8015C8B8 {
+typedef struct ShipRouteSelectPointerRouteState {
     char pad_000[0x260];
     void *route_260;
-} RouteState8015C8B8;
+} ShipRouteSelectPointerRouteState;
 
-typedef struct RouteOwner8015C8B8 {
+typedef struct ShipRouteSelectPointerRouteOwner {
     char pad_000[0x1D8];
-    RouteState8015C8B8 *state_1D8;
-} RouteOwner8015C8B8;
+    ShipRouteSelectPointerRouteState *state_1D8;
+} ShipRouteSelectPointerRouteOwner;
 
 extern void *ship_route_pointers[6];
 
-void ship_route_select_pointer(RouteOwner8015C8B8 *owner, int route_id) {
-    RouteState8015C8B8 *state = owner->state_1D8;
+void ship_route_select_pointer(ShipRouteSelectPointerRouteOwner *owner, int route_id) {
+    ShipRouteSelectPointerRouteState *state = owner->state_1D8;
     void *route;
 
     if (state == 0) {

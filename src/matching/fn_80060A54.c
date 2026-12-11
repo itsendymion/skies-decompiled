@@ -1,7 +1,7 @@
 typedef unsigned char u8;
 typedef unsigned int u32;
 
-typedef struct Fn80060A54State {
+typedef struct BattleRumbleRefreshAvailabilityState {
     u8 pad_000[0x6C];
     u32 flags;
     u8 pad_070[0xF8];
@@ -11,9 +11,9 @@ typedef struct Fn80060A54State {
     u8 adjustment;
     u8 minimum;
     u8 maximum;
-} Fn80060A54State;
+} BattleRumbleRefreshAvailabilityState;
 
-extern Fn80060A54State battle_state;
+extern BattleRumbleRefreshAvailabilityState battle_state;
 extern int rumble_channel_available(int index);
 
 void battle_rumble_refresh_availability(void) {

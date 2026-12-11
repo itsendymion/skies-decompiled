@@ -9,19 +9,19 @@ typedef struct Vec3f {
     f32 z;
 } Vec3f;
 
-typedef struct Fn80051FA0State {
+typedef struct BattleCameraFarthestPairOfCandidatesState {
     u8 index_00;
-} Fn80051FA0State;
+} BattleCameraFarthestPairOfCandidatesState;
 
-typedef struct Fn80051FA0Inner {
+typedef struct BattleCameraFarthestPairOfCandidatesInner {
     char pad_00[0x4C];
-    Fn80051FA0State *state_4C;
-} Fn80051FA0Inner;
+    BattleCameraFarthestPairOfCandidatesState *state_4C;
+} BattleCameraFarthestPairOfCandidatesInner;
 
-typedef struct Fn80051FA0Object {
+typedef struct BattleCameraFarthestPairOfCandidatesObject {
     char pad_00[0x24];
-    Fn80051FA0Inner *inner_24;
-} Fn80051FA0Object;
+    BattleCameraFarthestPairOfCandidatesInner *inner_24;
+} BattleCameraFarthestPairOfCandidatesObject;
 
 extern const f32 lbl_80348748;
 extern void battle_pair_distance_transform(u8 first_index, u8 second_index,
@@ -29,12 +29,12 @@ extern void battle_pair_distance_transform(u8 first_index, u8 second_index,
 extern f32 battle_distance_3d(f32 *first, f32 *second);
 extern void battle_vector_copy(Vec3f *source, Vec3f *destination);
 
-f32 battle_camera_farthest_pair_of_candidates(Fn80051FA0Object *object, s8 *indices,
+f32 battle_camera_farthest_pair_of_candidates(BattleCameraFarthestPairOfCandidatesObject *object, s8 *indices,
                 Vec3f *first_output, Vec3f *second_output)
 {
-    Fn80051FA0Inner *inner = object->inner_24;
+    BattleCameraFarthestPairOfCandidatesInner *inner = object->inner_24;
     s16 i;
-    Fn80051FA0State *state = inner->state_4C;
+    BattleCameraFarthestPairOfCandidatesState *state = inner->state_4C;
     f32 maximum = lbl_80348748;
     Vec3f first;
     Vec3f second;

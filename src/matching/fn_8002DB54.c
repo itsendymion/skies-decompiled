@@ -5,9 +5,9 @@ typedef struct {
     short flags;
     char pad10[0xc];
     unsigned int flags2;
-} Obj8002DB54;
+} BattleEffectHandlerKind3Obj;
 
-extern Obj8002DB54* battle_members[];
+extern BattleEffectHandlerKind3Obj* battle_members[];
 
 /*
  * Effect handler for kind 3 of battle_effect_handlers, called by
@@ -15,7 +15,7 @@ extern Obj8002DB54* battle_members[];
  * state. The ungated form of kind 4.
  */
 void battle_effect_handler_kind_3(void* unused, short index) {
-    Obj8002DB54* obj;
+    BattleEffectHandlerKind3Obj* obj;
 
     (void)unused;
 

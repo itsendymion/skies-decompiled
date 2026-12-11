@@ -3,33 +3,33 @@ typedef unsigned short u16;
 typedef signed int s32;
 typedef float f32;
 
-typedef struct Fn80111DE8Vector {
+typedef struct PlayerShipTurnInPlaceVector {
     f32 x;
     f32 y;
     f32 z;
-} Fn80111DE8Vector;
+} PlayerShipTurnInPlaceVector;
 
-typedef struct Fn80111DE8Asset {
+typedef struct PlayerShipTurnInPlaceAsset {
     s32 type_00;
     u8 pad_004[0xAC - 0x04];
     void *resource_AC;
-} Fn80111DE8Asset;
+} PlayerShipTurnInPlaceAsset;
 
-typedef struct Fn80111DE8Container {
+typedef struct PlayerShipTurnInPlaceContainer {
     u8 pad_00[0x1C];
-    Fn80111DE8Asset *asset_1C;
-} Fn80111DE8Container;
+    PlayerShipTurnInPlaceAsset *asset_1C;
+} PlayerShipTurnInPlaceContainer;
 
-typedef struct Fn80111DE8State {
+typedef struct PlayerShipTurnInPlaceState {
     u8 pad_000[0x38];
-    Fn80111DE8Vector position_38;
+    PlayerShipTurnInPlaceVector position_38;
     s32 rotation_44;
     s32 rotation_48;
     s32 rotation_4C;
     u8 pad_050[0x98];
     void *animation_E8;
     u8 pad_EC[0x18];
-    Fn80111DE8Vector position_104;
+    PlayerShipTurnInPlaceVector position_104;
     s32 field_110;
     s32 field_114;
     s32 field_118;
@@ -43,36 +43,36 @@ typedef struct Fn80111DE8State {
     s32 field_198;
     s32 field_19C;
     u8 pad_1A0[0x28];
-    Fn80111DE8Container *container_1C8;
-} Fn80111DE8State;
+    PlayerShipTurnInPlaceContainer *container_1C8;
+} PlayerShipTurnInPlaceState;
 
-typedef struct Fn80111DE8Output {
-    Fn80111DE8Vector position;
+typedef struct PlayerShipTurnInPlaceOutput {
+    PlayerShipTurnInPlaceVector position;
     s32 rotation[3];
     u8 pad_18[0x0C];
-} Fn80111DE8Output;
+} PlayerShipTurnInPlaceOutput;
 
-typedef struct Fn80111DE8Global {
+typedef struct PlayerShipTurnInPlaceGlobal {
     u8 pad_00[0x20];
     s32 field_20;
-} Fn80111DE8Global;
+} PlayerShipTurnInPlaceGlobal;
 
 extern const f32 lbl_80349D40;
 extern s32 player_climbing_flag;
-extern Fn80111DE8Global live_camera;
+extern PlayerShipTurnInPlaceGlobal live_camera;
 
 extern void words_copy_block(void *destination, const void *source, s32 size);
-extern void follower_place_beside_ship(Fn80111DE8State *state);
-extern void follower_sample_offset(Fn80111DE8Output *output,
-                        Fn80111DE8State *state,
+extern void follower_place_beside_ship(PlayerShipTurnInPlaceState *state);
+extern void follower_sample_offset(PlayerShipTurnInPlaceOutput *output,
+                        PlayerShipTurnInPlaceState *state,
                         void *animation,
                         f32 frame);
-extern void player_object_draw(Fn80111DE8State *state);
-extern s32 stick_sector_relative_to_actor(Fn80111DE8State *state, s32 value);
-extern void actor_note_selected_change(s32 event, Fn80111DE8State *state);
+extern void player_object_draw(PlayerShipTurnInPlaceState *state);
+extern s32 stick_sector_relative_to_actor(PlayerShipTurnInPlaceState *state, s32 value);
+extern void actor_note_selected_change(s32 event, PlayerShipTurnInPlaceState *state);
 
-void player_ship_turn_in_place(Fn80111DE8State *state) {
-    Fn80111DE8Output output;
+void player_ship_turn_in_place(PlayerShipTurnInPlaceState *state) {
+    PlayerShipTurnInPlaceOutput output;
     u8 saved[0x24];
     s32 result;
     s32 current;

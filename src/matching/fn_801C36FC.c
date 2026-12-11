@@ -3,7 +3,7 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef float f32;
 
-typedef struct Fn801C36FCInterpolator {
+typedef struct PanelRecordStartIfTargetChangedInterpolator {
     f32 origin;
     f32 currentX;
     f32 currentY;
@@ -26,11 +26,11 @@ typedef struct Fn801C36FCInterpolator {
     u16 elapsed;
     u16 easing;
     u16 targetId;
-} Fn801C36FCInterpolator;
+} PanelRecordStartIfTargetChangedInterpolator;
 
 extern const f32 lbl_8034BBA8;
 
-s32 panel_record_start_if_target_changed(Fn801C36FCInterpolator *interpolator, u16 duration,
+s32 panel_record_start_if_target_changed(PanelRecordStartIfTargetChangedInterpolator *interpolator, u16 duration,
                  u16 targetId, f32 target) {
     if (interpolator == 0) {
         return 0;

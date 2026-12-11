@@ -2,11 +2,11 @@ typedef unsigned char u8;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn801A51A8Payload24 {
+typedef struct SaveDisplayCreateSiblingTaskPayload24 {
     u8 field_00;
-} Fn801A51A8Payload24;
+} SaveDisplayCreateSiblingTaskPayload24;
 
-typedef struct Fn801A51A8Payload28 {
+typedef struct SaveDisplayCreateSiblingTaskPayload28 {
     f32 field_00;
     f32 field_04;
     f32 field_08;
@@ -21,13 +21,13 @@ typedef struct Fn801A51A8Payload28 {
     u8 field_40;
     unsigned char pad_41[0x0B];
     void *field_4c;
-} Fn801A51A8Payload28;
+} SaveDisplayCreateSiblingTaskPayload28;
 
-typedef struct Fn801A51A8Object {
+typedef struct SaveDisplayCreateSiblingTaskObject {
     unsigned char pad_00[0x24];
-    Fn801A51A8Payload24 *payload_24;
-    Fn801A51A8Payload28 *payload_28;
-} Fn801A51A8Object;
+    SaveDisplayCreateSiblingTaskPayload24 *payload_24;
+    SaveDisplayCreateSiblingTaskPayload28 *payload_28;
+} SaveDisplayCreateSiblingTaskObject;
 
 extern const f32 lbl_8034B6B4;
 extern const f32 lbl_8034B6EC;
@@ -35,15 +35,15 @@ extern const f32 lbl_8034B700;
 extern const f32 lbl_8034B704;
 extern const f32 lbl_8034B708;
 
-extern void save_display_text_window_task(Fn801A51A8Object *object);
-extern Fn801A51A8Object *task_create_after_parent(
+extern void save_display_text_window_task(SaveDisplayCreateSiblingTaskObject *object);
+extern SaveDisplayCreateSiblingTaskObject *task_create_after_parent(
     void *owner,
-    void (*callback)(Fn801A51A8Object *)
+    void (*callback)(SaveDisplayCreateSiblingTaskObject *)
 );
 extern void *arena_allocate_counted_flagged_list0(u32 count, u32 size);
 
-Fn801A51A8Object *save_display_create_sibling_task(void *owner) {
-    Fn801A51A8Object *object = task_create_after_parent(owner, save_display_text_window_task);
+SaveDisplayCreateSiblingTaskObject *save_display_create_sibling_task(void *owner) {
+    SaveDisplayCreateSiblingTaskObject *object = task_create_after_parent(owner, save_display_text_window_task);
 
     object->payload_24 = arena_allocate_counted_flagged_list0(1, 0x58);
     object->payload_28 = arena_allocate_counted_flagged_list0(1, 0x6c);

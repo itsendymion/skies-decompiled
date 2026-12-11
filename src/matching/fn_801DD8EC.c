@@ -1,26 +1,26 @@
 typedef signed short s16;
 typedef signed int s32;
 
-typedef struct Fn801DD8ECEntry {
+typedef struct KeyframeAnimationStartEntry {
     s16 value;
     s16 duration;
-} Fn801DD8ECEntry;
+} KeyframeAnimationStartEntry;
 
-typedef struct Fn801DD8ECState {
+typedef struct KeyframeAnimationStartState {
     s16 value;
     s16 count;
-    const Fn801DD8ECEntry *entries;
+    const KeyframeAnimationStartEntry *entries;
     s32 elapsed;
     s16 index;
     s16 duration;
-} Fn801DD8ECState;
+} KeyframeAnimationStartState;
 
 #define FN801DD8EC_DIRECTION(state) \
     (*(s16 *)((char *)(state) + 0x12))
 
 void keyframe_animation_start(
-    Fn801DD8ECState *state,
-    const Fn801DD8ECEntry *entries,
+    KeyframeAnimationStartState *state,
+    const KeyframeAnimationStartEntry *entries,
     s32 count,
     s32 direction
 ) {

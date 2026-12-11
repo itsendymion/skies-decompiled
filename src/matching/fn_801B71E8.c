@@ -1,13 +1,13 @@
 typedef signed char s8;
 typedef signed short s16;
 
-typedef struct Fn801B71E8Pair {
+typedef struct ShopPanelDrawIndexedVariantPair {
     void *first;
     void *second;
-} Fn801B71E8Pair;
+} ShopPanelDrawIndexedVariantPair;
 
 extern s8 script_byte_variables[];
-extern Fn801B71E8Pair lbl_802EBFDC[];
+extern ShopPanelDrawIndexedVariantPair lbl_802EBFDC[];
 extern char lbl_802B8F80[];
 
 extern void text_queue_at_position(s16 x, s16 y, void *data);

@@ -3,12 +3,12 @@ typedef unsigned short u16;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn80128E7CTemp {
+typedef struct ShipSelectorInitLastTemp {
     u16 value_240;
     u32 value_244;
     u32 value_248;
     u8 value_24C;
-} Fn80128E7CTemp;
+} ShipSelectorInitLastTemp;
 
 extern u16 lbl_8034A240;
 extern u32 lbl_8034A244;
@@ -21,7 +21,7 @@ extern const f32 lbl_8034A368;
 
 int ship_selector_init_last(void *object)
 {
-    Fn80128E7CTemp value;
+    ShipSelectorInitLastTemp value;
     f32 value_35C = lbl_8034A35C;
     u8 *bytes = (u8 *)object;
 

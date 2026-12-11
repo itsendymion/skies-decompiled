@@ -5,141 +5,141 @@ typedef unsigned char u8;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn8000C19CRecord {
+typedef struct BattleStageRunCommandListRecord {
     void *model_00;
     u8 pad_04[0xC];
     void *resource_10;
     u8 pad_14[0x38];
-} Fn8000C19CRecord;
+} BattleStageRunCommandListRecord;
 
-typedef struct Fn8000C19CResource {
+typedef struct BattleStageRunCommandListResource {
     u8 pad_00[0x8];
     u32 *data_08;
-} Fn8000C19CResource;
+} BattleStageRunCommandListResource;
 
-typedef struct Fn8000C19CEntry {
-    Fn8000C19CRecord *records_00;
-    Fn8000C19CResource *resource_04;
+typedef struct BattleStageRunCommandListEntry {
+    BattleStageRunCommandListRecord *records_00;
+    BattleStageRunCommandListResource *resource_04;
     void **runtime_08;
     u8 count_0C;
     u8 pad_0D[0x3];
     void *extra_10;
-} Fn8000C19CEntry;
+} BattleStageRunCommandListEntry;
 
-typedef struct Fn8000C19CState {
+typedef struct BattleStageRunCommandListState {
     u8 pad_00[0x20];
     s32 selected_20;
     u32 field_24;
-    Fn8000C19CEntry *entries_28;
-} Fn8000C19CState;
+    BattleStageRunCommandListEntry *entries_28;
+} BattleStageRunCommandListState;
 
-typedef struct Fn8000C19CCommand {
+typedef struct BattleStageRunCommandListCommand {
     s16 kind_00;
     s16 group_02;
     u8 pad_04[0x8];
     void *data_0C;
-} Fn8000C19CCommand;
+} BattleStageRunCommandListCommand;
 
-typedef struct Fn8000C19CBlock {
+typedef struct BattleStageRunCommandListBlock {
     u32 words[16];
-} Fn8000C19CBlock;
+} BattleStageRunCommandListBlock;
 
-typedef struct Fn8000C19CSpawn {
+typedef struct BattleStageRunCommandListSpawn {
     s16 index_00;
     s16 key_02;
-    Fn8000C19CBlock block_04;
-} Fn8000C19CSpawn;
+    BattleStageRunCommandListBlock block_04;
+} BattleStageRunCommandListSpawn;
 
-typedef struct Fn8000C19CPair {
+typedef struct BattleStageRunCommandListPair {
     s16 index_00;
     s16 key_02;
     s16 first_04;
     s16 second_06;
-} Fn8000C19CPair;
+} BattleStageRunCommandListPair;
 
-typedef struct Fn8000C19CFloatEntry {
+typedef struct BattleStageRunCommandListFloatEntry {
     s16 index_00;
     s16 pad_02;
     f32 value_04;
     s16 value_08;
-} Fn8000C19CFloatEntry;
+} BattleStageRunCommandListFloatEntry;
 
-typedef struct Fn8000C19CFloatPair {
+typedef struct BattleStageRunCommandListFloatPair {
     s16 index_00;
     s16 pad_02;
     f32 first_04;
     f32 second_08;
-} Fn8000C19CFloatPair;
+} BattleStageRunCommandListFloatPair;
 
-typedef struct Fn8000C19CFive {
+typedef struct BattleStageRunCommandListFive {
     s16 index_00;
     s16 key_02;
     s16 values_04[5];
-} Fn8000C19CFive;
+} BattleStageRunCommandListFive;
 
-typedef struct Fn8000C19CShort {
+typedef struct BattleStageRunCommandListShort {
     s16 index_00;
     s16 pad_02[3];
     s16 value_08;
-} Fn8000C19CShort;
+} BattleStageRunCommandListShort;
 
-typedef struct Fn8000C19CPayloadA {
+typedef struct BattleStageRunCommandListPayloadA {
     u8 pad_00[0x4];
     s16 marker_04;
     u8 pad_06[0x6];
-    Fn8000C19CBlock block_0C;
-} Fn8000C19CPayloadA;
+    BattleStageRunCommandListBlock block_0C;
+} BattleStageRunCommandListPayloadA;
 
-typedef struct Fn8000C19CPayloadB {
+typedef struct BattleStageRunCommandListPayloadB {
     u8 pad_00[0x4];
     s16 first_04;
     s16 second_06;
-} Fn8000C19CPayloadB;
+} BattleStageRunCommandListPayloadB;
 
-typedef struct Fn8000C19CPayloadC {
+typedef struct BattleStageRunCommandListPayloadC {
     f32 value_00;
     s16 value_04;
     u8 pad_06[0x2];
     void *runtime_08;
-} Fn8000C19CPayloadC;
+} BattleStageRunCommandListPayloadC;
 
-typedef struct Fn8000C19CPayloadD {
+typedef struct BattleStageRunCommandListPayloadD {
     f32 first_00;
     f32 second_04;
     f32 third_08;
     void *runtime_0C;
-} Fn8000C19CPayloadD;
+} BattleStageRunCommandListPayloadD;
 
-typedef struct Fn8000C19CPayloadE {
+typedef struct BattleStageRunCommandListPayloadE {
     s16 values_00[5];
-} Fn8000C19CPayloadE;
+} BattleStageRunCommandListPayloadE;
 
-typedef struct Fn8000C19CPayloadF {
+typedef struct BattleStageRunCommandListPayloadF {
     void *runtime_00;
     s16 value_04;
-} Fn8000C19CPayloadF;
+} BattleStageRunCommandListPayloadF;
 
-typedef union Fn8000C19CPayload {
-    Fn8000C19CPayloadA *spawn;
-    Fn8000C19CPayloadB *pair;
-    Fn8000C19CPayloadC *scalar;
-    Fn8000C19CPayloadD *vector;
-    Fn8000C19CPayloadE *five;
-    Fn8000C19CPayloadF *single;
-} Fn8000C19CPayload;
+typedef union BattleStageRunCommandListPayload {
+    BattleStageRunCommandListPayloadA *spawn;
+    BattleStageRunCommandListPayloadB *pair;
+    BattleStageRunCommandListPayloadC *scalar;
+    BattleStageRunCommandListPayloadD *vector;
+    BattleStageRunCommandListPayloadE *five;
+    BattleStageRunCommandListPayloadF *single;
+} BattleStageRunCommandListPayload;
 
-typedef struct Fn8000C19CInner {
+typedef struct BattleStageRunCommandListInner {
     void *model_00;
     u8 pad_04[0x48];
-    Fn8000C19CPayload payload_4C;
-} Fn8000C19CInner;
+    BattleStageRunCommandListPayload payload_4C;
+} BattleStageRunCommandListInner;
 
-typedef struct Fn8000C19CObject {
+typedef struct BattleStageRunCommandListObject {
     u8 pad_00[0x24];
-    Fn8000C19CInner *inner_24;
-} Fn8000C19CObject;
+    BattleStageRunCommandListInner *inner_24;
+} BattleStageRunCommandListObject;
 
-extern Fn8000C19CState battle_stage_state;
+extern BattleStageRunCommandListState battle_stage_state;
 extern void *task_layer4;
 extern const f32 lbl_80348114;
 
@@ -147,15 +147,15 @@ extern void *arena_allocate_tracked(u32 size);
 extern void battle_stage_object_create(u8 index);
 extern void battle_stage_lights_start_list(void *data);
 extern void *battle_stage_task_kind_callback(s32 kind);
-extern Fn8000C19CObject *task_set_task(void *pool, void *resource);
+extern BattleStageRunCommandListObject *task_set_task(void *pool, void *resource);
 extern void arena_allocate_filled(void *out, u32 size, s32 arg);
 extern void *ninja_tree_nth_node_preorder(void *model, u16 key);
-extern void battle_stage_rotation_create(Fn8000C19CCommand *command);
-extern void battle_stage_effect_create_kind_b(Fn8000C19CCommand *command);
-extern void battle_stage_effect_create_kind_c(Fn8000C19CCommand *command);
+extern void battle_stage_rotation_create(BattleStageRunCommandListCommand *command);
+extern void battle_stage_effect_create_kind_b(BattleStageRunCommandListCommand *command);
+extern void battle_stage_effect_create_kind_c(BattleStageRunCommandListCommand *command);
 
-static inline void fn_8000C19C_load(Fn8000C19CCommand *command) {
-    Fn8000C19CRecord *source;
+static inline void fn_8000C19C_load(BattleStageRunCommandListCommand *command) {
+    BattleStageRunCommandListRecord *source;
     s32 i;
 
     battle_stage_state.entries_28[battle_stage_state.selected_20].count_0C =
@@ -174,10 +174,10 @@ static inline void fn_8000C19C_load(Fn8000C19CCommand *command) {
     }
 }
 
-static inline void fn_8000C19C_spawn(Fn8000C19CCommand *command) {
-    Fn8000C19CObject *object;
-    Fn8000C19CSpawn *input;
-    Fn8000C19CInner *inner;
+static inline void fn_8000C19C_spawn(BattleStageRunCommandListCommand *command) {
+    BattleStageRunCommandListObject *object;
+    BattleStageRunCommandListSpawn *input;
+    BattleStageRunCommandListInner *inner;
 
     input = command->data_0C;
     if (input->index_00 < battle_stage_state.entries_28[battle_stage_state.selected_20].count_0C) {
@@ -192,10 +192,10 @@ static inline void fn_8000C19C_spawn(Fn8000C19CCommand *command) {
     }
 }
 
-static inline void fn_8000C19C_pair(Fn8000C19CCommand *command) {
-    Fn8000C19CObject *object;
-    Fn8000C19CPair *input;
-    Fn8000C19CInner *inner;
+static inline void fn_8000C19C_pair(BattleStageRunCommandListCommand *command) {
+    BattleStageRunCommandListObject *object;
+    BattleStageRunCommandListPair *input;
+    BattleStageRunCommandListInner *inner;
 
     input = command->data_0C;
     if (input->index_00 < battle_stage_state.entries_28[battle_stage_state.selected_20].count_0C) {
@@ -210,10 +210,10 @@ static inline void fn_8000C19C_pair(Fn8000C19CCommand *command) {
     }
 }
 
-static inline void fn_8000C19C_scalar(Fn8000C19CCommand *command) {
-    Fn8000C19CObject *object;
-    Fn8000C19CFloatEntry *input;
-    Fn8000C19CInner *inner;
+static inline void fn_8000C19C_scalar(BattleStageRunCommandListCommand *command) {
+    BattleStageRunCommandListObject *object;
+    BattleStageRunCommandListFloatEntry *input;
+    BattleStageRunCommandListInner *inner;
 
     input = command->data_0C;
     if (input->index_00 < battle_stage_state.entries_28[battle_stage_state.selected_20].count_0C) {
@@ -227,10 +227,10 @@ static inline void fn_8000C19C_scalar(Fn8000C19CCommand *command) {
     }
 }
 
-static inline void fn_8000C19C_vector(Fn8000C19CCommand *command) {
-    Fn8000C19CObject *object;
-    Fn8000C19CFloatPair *input;
-    Fn8000C19CInner *inner;
+static inline void fn_8000C19C_vector(BattleStageRunCommandListCommand *command) {
+    BattleStageRunCommandListObject *object;
+    BattleStageRunCommandListFloatPair *input;
+    BattleStageRunCommandListInner *inner;
 
     input = command->data_0C;
     if (input->index_00 < battle_stage_state.entries_28[battle_stage_state.selected_20].count_0C) {
@@ -245,10 +245,10 @@ static inline void fn_8000C19C_vector(Fn8000C19CCommand *command) {
     }
 }
 
-static inline void fn_8000C19C_five(Fn8000C19CCommand *command) {
-    Fn8000C19CObject *object;
-    Fn8000C19CFive *input;
-    Fn8000C19CInner *inner;
+static inline void fn_8000C19C_five(BattleStageRunCommandListCommand *command) {
+    BattleStageRunCommandListObject *object;
+    BattleStageRunCommandListFive *input;
+    BattleStageRunCommandListInner *inner;
 
     input = command->data_0C;
     if (input->index_00 < battle_stage_state.entries_28[battle_stage_state.selected_20].count_0C) {
@@ -266,10 +266,10 @@ static inline void fn_8000C19C_five(Fn8000C19CCommand *command) {
     }
 }
 
-static inline void fn_8000C19C_single(Fn8000C19CCommand *command) {
-    Fn8000C19CObject *object;
-    Fn8000C19CShort *input;
-    Fn8000C19CInner *inner;
+static inline void fn_8000C19C_single(BattleStageRunCommandListCommand *command) {
+    BattleStageRunCommandListObject *object;
+    BattleStageRunCommandListShort *input;
+    BattleStageRunCommandListInner *inner;
 
     input = command->data_0C;
     if (input->index_00 < battle_stage_state.entries_28[battle_stage_state.selected_20].count_0C) {
@@ -282,7 +282,7 @@ static inline void fn_8000C19C_single(Fn8000C19CCommand *command) {
     }
 }
 
-void battle_stage_run_command_list(Fn8000C19CCommand *command) {
+void battle_stage_run_command_list(BattleStageRunCommandListCommand *command) {
     s16 kind;
     s16 group;
 

@@ -1,16 +1,16 @@
-typedef struct Nested8015C820 {
+typedef struct ShipRouteObjectUpdateBNested {
     char pad_00[8];
     void* object_08;
-} Nested8015C820;
+} ShipRouteObjectUpdateBNested;
 
-typedef struct Owner8015C820 {
+typedef struct ShipRouteObjectUpdateBOwner {
     char pad_000[0x1D8];
-    Nested8015C820* nested_1D8;
-} Owner8015C820;
+    ShipRouteObjectUpdateBNested* nested_1D8;
+} ShipRouteObjectUpdateBOwner;
 
 extern void route_update_simple_draw_and_animate(void* object);
 
-int ship_route_object_update_b(Owner8015C820* owner) {
+int ship_route_object_update_b(ShipRouteObjectUpdateBOwner* owner) {
     if (owner != 0 && owner->nested_1D8 != 0 &&
         owner->nested_1D8->object_08 != 0) {
         route_update_simple_draw_and_animate(owner->nested_1D8->object_08);

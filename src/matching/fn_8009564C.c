@@ -3,17 +3,17 @@ typedef unsigned int u32;
 typedef unsigned char u8;
 typedef float f32;
 
-typedef struct Fn8009564CChild {
+typedef struct CameraKind12SetupChild {
     u8 pad0[0x14];
     s16 flags;
-} Fn8009564CChild;
+} CameraKind12SetupChild;
 
-typedef struct Fn8009564CFlags {
+typedef struct CameraKind12SetupFlags {
     u8 pad0[0x2];
     s16 flags;
-} Fn8009564CFlags;
+} CameraKind12SetupFlags;
 
-typedef struct Fn8009564CObject {
+typedef struct CameraKind12SetupObject {
     u8 pad0[0x2];
     s16 flags;
     s16 state;
@@ -49,8 +49,8 @@ typedef struct Fn8009564CObject {
     u32 length;
     s16 duration;
     u8 pade6[0x22];
-    Fn8009564CChild *child;
-} Fn8009564CObject;
+    CameraKind12SetupChild *child;
+} CameraKind12SetupObject;
 
 extern const f32 lbl_80348B58;
 extern const f32 lbl_80348BC8;
@@ -58,8 +58,8 @@ extern const f32 lbl_80348B84;
 extern const f32 lbl_80348BA4;
 
 #pragma fp_contract on
-void camera_kind12_setup(Fn8009564CObject *obj, Fn8009564CFlags *arg1) {
-    Fn8009564CChild *child = obj->child;
+void camera_kind12_setup(CameraKind12SetupObject *obj, CameraKind12SetupFlags *arg1) {
+    CameraKind12SetupChild *child = obj->child;
     s16 state;
 
     if (child != 0) {

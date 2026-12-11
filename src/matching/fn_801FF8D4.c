@@ -5,16 +5,16 @@ typedef unsigned short u16;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn801FF8D4Block {
+typedef struct ScriptCmdQueueType9Tag1FlaggedBlock {
     u32 state;
     u8 pad_04[0x14];
     u16 identifier;
     u8 pad_1A[2];
     u32 identifier_copy;
     u8 pad_20[0x24];
-} Fn801FF8D4Block;
+} ScriptCmdQueueType9Tag1FlaggedBlock;
 
-typedef struct Fn801FF8D4State {
+typedef struct ScriptCmdQueueType9Tag1FlaggedState {
     u32 active;
     u32 index;
     s32 handle;
@@ -26,27 +26,27 @@ typedef struct Fn801FF8D4State {
     void *handle_arg1;
     void *handle_arg2;
     void *handle_arg3;
-    Fn801FF8D4Block *block;
-} Fn801FF8D4State;
+    ScriptCmdQueueType9Tag1FlaggedBlock *block;
+} ScriptCmdQueueType9Tag1FlaggedState;
 
-typedef struct Fn801FF8D4Global {
+typedef struct ScriptCmdQueueType9Tag1FlaggedGlobal {
     u8 pad_00[8];
     s16 next_id;
-} Fn801FF8D4Global;
+} ScriptCmdQueueType9Tag1FlaggedGlobal;
 
 extern const f32 lbl_8034C1E0;
-extern Fn801FF8D4Global field_script_state;
+extern ScriptCmdQueueType9Tag1FlaggedGlobal field_script_state;
 
 extern f32 script_eval_expression(u8 **cursor);
 extern void *arena_allocate_counted_list0(s32 heap, u32 size);
 extern s32 field_message_post(void *arg0, void *arg1, void *arg2, void *arg3);
-extern void script_command_post_object(Fn801FF8D4State *state, s32 type, s32 identifier,
-                        s32 tag, s32 instance, Fn801FF8D4Block *block);
-extern void script_task_record_insert(Fn801FF8D4State *state);
+extern void script_command_post_object(ScriptCmdQueueType9Tag1FlaggedState *state, s32 type, s32 identifier,
+                        s32 tag, s32 instance, ScriptCmdQueueType9Tag1FlaggedBlock *block);
+extern void script_task_record_insert(ScriptCmdQueueType9Tag1FlaggedState *state);
 
-s32 script_cmd_queue_type9_tag1_flagged(u32 flags, Fn801FF8D4State *state) {
+s32 script_cmd_queue_type9_tag1_flagged(u32 flags, ScriptCmdQueueType9Tag1FlaggedState *state) {
     u16 flag_bits;
-    Fn801FF8D4Block *block;
+    ScriptCmdQueueType9Tag1FlaggedBlock *block;
     u8 *cursor;
     u8 *values;
     s32 index;

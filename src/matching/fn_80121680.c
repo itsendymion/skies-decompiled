@@ -4,89 +4,89 @@ typedef unsigned int u32;
 typedef signed int s32;
 typedef float f32;
 
-typedef struct Fn80121680Vector {
+typedef struct ShipShotTransitionTaskVector {
     f32 x;
     f32 y;
     f32 z;
-} Fn80121680Vector;
+} ShipShotTransitionTaskVector;
 
-typedef struct Fn80121680Transform {
+typedef struct ShipShotTransitionTaskTransform {
     u8 pad_00[0x38];
-    Fn80121680Vector position_38;
+    ShipShotTransitionTaskVector position_38;
     s32 rotation_44[3];
-} Fn80121680Transform;
+} ShipShotTransitionTaskTransform;
 
-typedef struct Fn80121680Counter {
+typedef struct ShipShotTransitionTaskCounter {
     u8 pad_00[0x14];
     s32 count_14;
     s32 count_18;
-} Fn80121680Counter;
+} ShipShotTransitionTaskCounter;
 
-typedef struct Fn80121680Actor {
+typedef struct ShipShotTransitionTaskActor {
     u8 pad_00[0x1EF];
     u8 active_1EF;
-} Fn80121680Actor;
+} ShipShotTransitionTaskActor;
 
-typedef struct Fn80121680State {
+typedef struct ShipShotTransitionTaskState {
     u32 flags_00;
     s32 counter_04;
     s32 duration_08;
     u8 pad_0C[8];
     u16 identifier_14;
     u16 identifier_16;
-    Fn80121680Vector start_18;
-    Fn80121680Vector end_24;
+    ShipShotTransitionTaskVector start_18;
+    ShipShotTransitionTaskVector end_24;
     u8 pad_30[0x18];
-    Fn80121680Vector current_48;
+    ShipShotTransitionTaskVector current_48;
     u8 pad_54[8];
-    Fn80121680Transform *source_5C;
-    Fn80121680Counter *counter_60;
+    ShipShotTransitionTaskTransform *source_5C;
+    ShipShotTransitionTaskCounter *counter_60;
     u8 pad_64[4];
-    Fn80121680Transform *output_68;
-    Fn80121680Transform *target_6C;
-    Fn80121680Actor *actor_70;
-} Fn80121680State;
+    ShipShotTransitionTaskTransform *output_68;
+    ShipShotTransitionTaskTransform *target_6C;
+    ShipShotTransitionTaskActor *actor_70;
+} ShipShotTransitionTaskState;
 
-typedef struct Fn80121680Owner {
+typedef struct ShipShotTransitionTaskOwner {
     u8 pad_00[0x25C];
-    Fn80121680State *state_25C;
-} Fn80121680Owner;
+    ShipShotTransitionTaskState *state_25C;
+} ShipShotTransitionTaskOwner;
 
-typedef struct Fn80121680ReadyState {
+typedef struct ShipShotTransitionTaskReadyState {
     u8 pad_00[0x19];
     u8 state_19;
-} Fn80121680ReadyState;
+} ShipShotTransitionTaskReadyState;
 
-typedef struct Fn80121680ReadyChild {
+typedef struct ShipShotTransitionTaskReadyChild {
     u8 pad_00[4];
-    Fn80121680ReadyState *state;
-} Fn80121680ReadyChild;
+    ShipShotTransitionTaskReadyState *state;
+} ShipShotTransitionTaskReadyChild;
 
-typedef struct Fn80121680Context {
+typedef struct ShipShotTransitionTaskContext {
     u8 pad_00[0x1D8];
-    Fn80121680ReadyChild *child_1D8;
-} Fn80121680Context;
+    ShipShotTransitionTaskReadyChild *child_1D8;
+} ShipShotTransitionTaskContext;
 
-typedef struct Fn80121680Matrix {
+typedef struct ShipShotTransitionTaskMatrix {
     f32 values[4][4];
-} Fn80121680Matrix;
+} ShipShotTransitionTaskMatrix;
 
-extern Fn80121680Context *actor_script_target(Fn80121680Owner *owner);
-extern void ship_cannon_effect_route_setup(Fn80121680State *state, Fn80121680Context *context);
-extern void vec3_lerp_points(Fn80121680Vector *out, f32 t,
-                        Fn80121680Vector *start, Fn80121680Vector *end);
-extern void render_matrix_set_identity(Fn80121680Matrix *matrix);
-extern void render_matrix_translate(Fn80121680Matrix *matrix, f32 x, f32 y, f32 z);
-extern void render_matrix_rotate_yxz(Fn80121680Matrix *matrix, s32 x, s32 y, s32 z);
-extern void render_matrix_get_translation(Fn80121680Matrix *matrix, f32 *output);
+extern ShipShotTransitionTaskContext *actor_script_target(ShipShotTransitionTaskOwner *owner);
+extern void ship_cannon_effect_route_setup(ShipShotTransitionTaskState *state, ShipShotTransitionTaskContext *context);
+extern void vec3_lerp_points(ShipShotTransitionTaskVector *out, f32 t,
+                        ShipShotTransitionTaskVector *start, ShipShotTransitionTaskVector *end);
+extern void render_matrix_set_identity(ShipShotTransitionTaskMatrix *matrix);
+extern void render_matrix_translate(ShipShotTransitionTaskMatrix *matrix, f32 x, f32 y, f32 z);
+extern void render_matrix_rotate_yxz(ShipShotTransitionTaskMatrix *matrix, s32 x, s32 y, s32 z);
+extern void render_matrix_get_translation(ShipShotTransitionTaskMatrix *matrix, f32 *output);
 extern void script_request_queue(u16 identifier);
 extern void script_request_queue_tag1(u16 identifier);
 
-s32 ship_shot_transition_task(Fn80121680Owner *owner) {
-    Fn80121680Context *context;
-    Fn80121680State *state;
-    Fn80121680Transform *end;
-    Fn80121680Counter *counter;
+s32 ship_shot_transition_task(ShipShotTransitionTaskOwner *owner) {
+    ShipShotTransitionTaskContext *context;
+    ShipShotTransitionTaskState *state;
+    ShipShotTransitionTaskTransform *end;
+    ShipShotTransitionTaskCounter *counter;
 
     context = actor_script_target(owner);
     if (context->child_1D8->state->state_19 != 2) {
@@ -103,7 +103,7 @@ s32 ship_shot_transition_task(Fn80121680Owner *owner) {
         return 0;
     }
 
-    end = (Fn80121680Transform *)&state->end_24;
+    end = (ShipShotTransitionTaskTransform *)&state->end_24;
     counter = state->counter_60;
     state->counter_04++;
     if ((state->flags_00 & 2) != 0) {
@@ -112,10 +112,10 @@ s32 ship_shot_transition_task(Fn80121680Owner *owner) {
         }
 
         {
-            Fn80121680Matrix matrix;
+            ShipShotTransitionTaskMatrix matrix;
             end = state->source_5C;
             {
-                Fn80121680Transform *target = state->target_6C;
+                ShipShotTransitionTaskTransform *target = state->target_6C;
 
                 render_matrix_set_identity(&matrix);
                 render_matrix_translate(&matrix, end->position_38.x,
@@ -139,9 +139,9 @@ s32 ship_shot_transition_task(Fn80121680Owner *owner) {
                 script_request_queue(state->identifier_14);
                 script_request_queue_tag1(state->identifier_16);
                 {
-                    Fn80121680Matrix matrix;
-                    Fn80121680Transform *source;
-                    Fn80121680Transform *target;
+                    ShipShotTransitionTaskMatrix matrix;
+                    ShipShotTransitionTaskTransform *source;
+                    ShipShotTransitionTaskTransform *target;
 
                     source = state->source_5C;
                     target = state->target_6C;
@@ -172,7 +172,7 @@ s32 ship_shot_transition_task(Fn80121680Owner *owner) {
 
         t = (f32)state->counter_04 / (f32)state->duration_08;
         vec3_lerp_points(&state->output_68->position_38, t,
-                    &state->start_18, (Fn80121680Vector *)end);
+                    &state->start_18, (ShipShotTransitionTaskVector *)end);
     }
     }
 

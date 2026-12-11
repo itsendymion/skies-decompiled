@@ -1,41 +1,41 @@
 typedef unsigned char u8;
 typedef unsigned short u16;
 
-typedef struct Fn800B77E4Node Fn800B77E4Node;
-typedef struct Fn800B77E4Manager Fn800B77E4Manager;
-typedef struct Fn800B77E4Settings Fn800B77E4Settings;
-typedef struct Fn800B77E4Self Fn800B77E4Self;
+typedef struct ArcEffectNodesRebuildNode ArcEffectNodesRebuildNode;
+typedef struct ArcEffectNodesRebuildManager ArcEffectNodesRebuildManager;
+typedef struct ArcEffectNodesRebuildSettings ArcEffectNodesRebuildSettings;
+typedef struct ArcEffectNodesRebuildSelf ArcEffectNodesRebuildSelf;
 
-struct Fn800B77E4Node {
+struct ArcEffectNodesRebuildNode {
     u8 pad_00[0x10];
-    Fn800B77E4Node *next_10;
+    ArcEffectNodesRebuildNode *next_10;
 };
 
-struct Fn800B77E4Settings {
+struct ArcEffectNodesRebuildSettings {
     u8 pad_00[0xB0];
     int count_B0;
 };
 
-struct Fn800B77E4Manager {
+struct ArcEffectNodesRebuildManager {
     u8 pad_00[0x10];
-    Fn800B77E4Settings *settings_10;
+    ArcEffectNodesRebuildSettings *settings_10;
 };
 
-struct Fn800B77E4Self {
+struct ArcEffectNodesRebuildSelf {
     u8 pad_000[0x1C8];
-    Fn800B77E4Manager *manager_1C8;
+    ArcEffectNodesRebuildManager *manager_1C8;
     u8 pad_1CC[0x22C - 0x1CC];
     u16 count_22C;
     u8 pad_22E[0x258 - 0x22E];
     float inverse_258;
-    Fn800B77E4Node *nodes_25C;
+    ArcEffectNodesRebuildNode *nodes_25C;
 };
 
-extern Fn800B77E4Node *arena_allocate_counted_list0(int heap, unsigned int size);
+extern ArcEffectNodesRebuildNode *arena_allocate_counted_list0(int heap, unsigned int size);
 extern void arena_free_list0(void *resource);
 
-void arc_effect_nodes_rebuild(Fn800B77E4Self *self) {
-    Fn800B77E4Node *node;
+void arc_effect_nodes_rebuild(ArcEffectNodesRebuildSelf *self) {
+    ArcEffectNodesRebuildNode *node;
     int done;
     int index;
     int count;
@@ -43,7 +43,7 @@ void arc_effect_nodes_rebuild(Fn800B77E4Self *self) {
     done = 0;
     node = self->nodes_25C;
     while (node != 0) {
-        Fn800B77E4Node *old_node = node;
+        ArcEffectNodesRebuildNode *old_node = node;
 
         node = node->next_10;
         if (old_node != 0) {
@@ -69,7 +69,7 @@ void arc_effect_nodes_rebuild(Fn800B77E4Self *self) {
         if (index > self->count_22C) {
             done = 1;
         } else {
-            Fn800B77E4Node *new_node = arena_allocate_counted_list0(1, 0x18);
+            ArcEffectNodesRebuildNode *new_node = arena_allocate_counted_list0(1, 0x18);
 
             new_node->next_10 = node;
             node = new_node;

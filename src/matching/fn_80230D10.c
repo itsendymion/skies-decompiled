@@ -3,18 +3,18 @@ typedef signed int s32;
 typedef unsigned char u8;
 typedef unsigned short u16;
 
-typedef struct Fn80230D10Records {
+typedef struct ChunkEditFindChunkRecords {
     s16 *primary_00;
     s16 *secondary_04;
-} Fn80230D10Records;
+} ChunkEditFindChunkRecords;
 
-typedef struct Fn80230D10Input {
+typedef struct ChunkEditFindChunkInput {
     u8 pad_00[4];
-    Fn80230D10Records *records_04;
-} Fn80230D10Input;
+    ChunkEditFindChunkRecords *records_04;
+} ChunkEditFindChunkInput;
 
-s32 chunk_edit_find_chunk(u8 kind, Fn80230D10Input *input, s16 **out) {
-    Fn80230D10Records *records;
+s32 chunk_edit_find_chunk(u8 kind, ChunkEditFindChunkInput *input, s16 **out) {
+    ChunkEditFindChunkRecords *records;
     s16 *record;
     s16 code;
     s32 swapped;

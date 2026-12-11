@@ -2,17 +2,17 @@ typedef unsigned char u8;
 typedef signed char s8;
 typedef unsigned int u32;
 
-typedef struct ArenaNode801E15FC {
+typedef struct ArenaFreeTrackedArenaNode {
     char pad_00[4];
     u32 size_04;
     char pad_08[0x0C];
-    struct ArenaNode801E15FC *previous_14;
-    struct ArenaNode801E15FC *next_18;
+    struct ArenaFreeTrackedArenaNode *previous_14;
+    struct ArenaFreeTrackedArenaNode *next_18;
     u8 pad_1C;
     s8 state_1D;
     char marker_1E[1];
     s8 allocator_1F;
-} ArenaNode801E15FC;
+} ArenaFreeTrackedArenaNode;
 
 extern int heap_current_index;
 extern int arena_heap;
@@ -28,8 +28,8 @@ extern void debug_print_compiled_out(const char *format, ...);
 extern void fn_8025F0DC(void *destination, const void *source, u32 count);
 extern void heap_free(int heap_index, void *value);
 
-void arena_free_tracked(ArenaNode801E15FC **head, void *value) {
-    ArenaNode801E15FC *node;
+void arena_free_tracked(ArenaFreeTrackedArenaNode **head, void *value) {
+    ArenaFreeTrackedArenaNode *node;
     int saved_allocator;
 
     arena_last_freed_payload = value;
@@ -38,7 +38,7 @@ void arena_free_tracked(ArenaNode801E15FC **head, void *value) {
         return;
     }
 
-    node = (ArenaNode801E15FC *)((char *)value - 0x20);
+    node = (ArenaFreeTrackedArenaNode *)((char *)value - 0x20);
     if (words_blocks_equal(node->marker_1E, lbl_8034BF70, 1) != 1) {
         debug_print_compiled_out(lbl_802C46DC);
     }

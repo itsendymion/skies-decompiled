@@ -5,7 +5,7 @@ typedef unsigned int u32;
 typedef unsigned char u8;
 typedef float f32;
 
-typedef struct Fn8018D250Record {
+typedef struct StatusPanelTextPageRecord {
     u8 kind_00;
     s8 level_01;
     s8 mode_02;
@@ -31,9 +31,9 @@ typedef struct Fn8018D250Record {
     char *name_54;
     char *text_58;
     char *text_5C;
-} Fn8018D250Record;
+} StatusPanelTextPageRecord;
 
-typedef struct Fn8018D250Panel {
+typedef struct StatusPanelTextPagePanel {
     u8 pad_00[0x28];
     f32 alpha_28;
     f32 x_2C;
@@ -41,8 +41,8 @@ typedef struct Fn8018D250Panel {
     u8 pad_34[0x40];
     f32 depth_74;
     u8 pad_78[0x44];
-    Fn8018D250Record *record_BC;
-} Fn8018D250Panel;
+    StatusPanelTextPageRecord *record_BC;
+} StatusPanelTextPagePanel;
 
 extern char *lbl_803467C0[2];
 extern char lbl_802EBB20[];
@@ -52,7 +52,7 @@ extern const f32 lbl_8034B3CC;
 extern const f32 lbl_8034B3D4;
 extern const f32 lbl_8034B3F0;
 
-extern void status_panel_fill_member_record(Fn8018D250Record *record, u8 flag, s8 level, s8 mode, u8 kind);
+extern void status_panel_fill_member_record(StatusPanelTextPageRecord *record, u8 flag, s8 level, s8 mode, u8 kind);
 extern f32 text_style_get_depth(void);
 extern void text_style_set_depth(f32 value);
 extern void text_colour_stack_push(void);
@@ -61,10 +61,10 @@ extern void text_colour_stack_pop(s32 value);
 extern void text_queue_at_position(s16 x, s16 y, char *text);
 extern void menu_draw_eight_digit_number(f32 x, f32 y, f32 depth, char *text, u32 color, s32 flag);
 
-void status_panel_text_page(Fn8018D250Panel *panel) {
+void status_panel_text_page(StatusPanelTextPagePanel *panel) {
     s16 x;
     s16 y;
-    Fn8018D250Record *record;
+    StatusPanelTextPageRecord *record;
     f32 depth;
     s32 rank;
 

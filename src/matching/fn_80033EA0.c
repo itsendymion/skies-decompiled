@@ -3,18 +3,18 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
 
-typedef struct Fn80033EA0Aux {
+typedef struct BattleEffectStateUpdateColoursAux {
     u16 values[8];
-} Fn80033EA0Aux;
+} BattleEffectStateUpdateColoursAux;
 
-typedef struct Fn80033EA0Carrier {
+typedef struct BattleEffectStateUpdateColoursCarrier {
     f32 *state;
     u32 *colors;
-    Fn80033EA0Aux *aux;
+    BattleEffectStateUpdateColoursAux *aux;
     int count;
-} Fn80033EA0Carrier;
+} BattleEffectStateUpdateColoursCarrier;
 
-typedef struct Fn80033EA0Source {
+typedef struct BattleEffectStateUpdateColoursSource {
     u8 pad0[4];
     f32 vector0[3];
     f32 vector1[3];
@@ -23,11 +23,11 @@ typedef struct Fn80033EA0Source {
     u8 color1[4];
     u8 color2[4];
     u8 color3[4];
-} Fn80033EA0Source;
+} BattleEffectStateUpdateColoursSource;
 
 extern void battle_vec3_copy(f32 *src, f32 *dst);
 
-void battle_effect_state_update_colours(Fn80033EA0Carrier *carrier, Fn80033EA0Source *source,
+void battle_effect_state_update_colours(BattleEffectStateUpdateColoursCarrier *carrier, BattleEffectStateUpdateColoursSource *source,
                  f32 delta_x, f32 delta_z, u8 mode) {
     battle_vec3_copy(source->vector0, carrier->state);
     switch (mode) {

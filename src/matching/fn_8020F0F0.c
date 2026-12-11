@@ -2,27 +2,27 @@ typedef unsigned char u8;
 typedef signed int s32;
 typedef float f32;
 
-typedef struct Fn8020F0F0Snapshot {
+typedef struct ScriptCameraTakeLivePoseSnapshot {
     f32 first;
     f32 second;
     f32 third;
     s32 fourth;
     s32 fifth;
     s32 sixth;
-} Fn8020F0F0Snapshot;
+} ScriptCameraTakeLivePoseSnapshot;
 
-typedef struct Fn8020F0F0SourceState {
+typedef struct ScriptCameraTakeLivePoseSourceState {
     u8 unknown_00[0x10];
-    Fn8020F0F0Snapshot snapshot;
-} Fn8020F0F0SourceState;
+    ScriptCameraTakeLivePoseSnapshot snapshot;
+} ScriptCameraTakeLivePoseSourceState;
 
-typedef struct Fn8020F0F0GlobalState {
+typedef struct ScriptCameraTakeLivePoseGlobalState {
     u8 unknown_0000[0x18FC];
-    Fn8020F0F0Snapshot snapshot;
-} Fn8020F0F0GlobalState;
+    ScriptCameraTakeLivePoseSnapshot snapshot;
+} ScriptCameraTakeLivePoseGlobalState;
 
-extern Fn8020F0F0SourceState live_camera;
-extern Fn8020F0F0GlobalState field_script_state;
+extern ScriptCameraTakeLivePoseSourceState live_camera;
+extern ScriptCameraTakeLivePoseGlobalState field_script_state;
 extern void camera_view_request_start(s32 value);
 
 void script_camera_take_live_pose(void) {

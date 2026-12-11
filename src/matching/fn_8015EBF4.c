@@ -4,7 +4,7 @@ typedef unsigned short u16;
 typedef unsigned int u32;
 typedef unsigned char u8;
 
-typedef struct Fn8015EBF4Entry {
+typedef struct ActorScriptStateFreeEntry {
     const char *value_00;
     u32 value_04;
     u32 value_08;
@@ -12,15 +12,15 @@ typedef struct Fn8015EBF4Entry {
     u32 value_14;
     u32 value_18;
     u32 value_1c;
-} Fn8015EBF4Entry;
+} ActorScriptStateFreeEntry;
 
-typedef struct Fn8015EBF4Triple {
+typedef struct ActorScriptStateFreeTriple {
     const char *value_00;
     u32 value_04;
     u32 value_08;
-} Fn8015EBF4Triple;
+} ActorScriptStateFreeTriple;
 
-typedef struct Fn8015EBF4State {
+typedef struct ActorScriptStateFreeState {
     u32 value_00;
     void *callback_arg;
     void *resource_08;
@@ -33,8 +33,8 @@ typedef struct Fn8015EBF4State {
     u32 value_5c;
     u8 pad_60[0x14];
     const char **lookup_key;
-    Fn8015EBF4Triple values_78;
-    struct Fn8015EBF4StateNode *node_84;
+    ActorScriptStateFreeTriple values_78;
+    struct ActorScriptStateFreeStateNode *node_84;
     u8 pad_88[0x0c];
     u32 value_94;
     u8 pad_98[0x48];
@@ -43,57 +43,57 @@ typedef struct Fn8015EBF4State {
     u32 value_12c;
     u8 pad_130[0x1ec];
     void (*callback_31c)(void *, void *);
-} Fn8015EBF4State;
+} ActorScriptStateFreeState;
 
-typedef struct Fn8015EBF4NodeValue {
+typedef struct ActorScriptStateFreeNodeValue {
     u8 pad_00[0x2c];
-    Fn8015EBF4Entry *entry_2c;
-} Fn8015EBF4NodeValue;
+    ActorScriptStateFreeEntry *entry_2c;
+} ActorScriptStateFreeNodeValue;
 
-typedef struct Fn8015EBF4Node {
+typedef struct ActorScriptStateFreeNode {
     u8 pad_00[0x20];
-    Fn8015EBF4NodeValue *value_20;
-} Fn8015EBF4Node;
+    ActorScriptStateFreeNodeValue *value_20;
+} ActorScriptStateFreeNode;
 
-typedef struct Fn8015EBF4StateNode {
+typedef struct ActorScriptStateFreeStateNode {
     u8 pad_00[0x2c];
-    Fn8015EBF4Entry *entry_2c;
-} Fn8015EBF4StateNode;
+    ActorScriptStateFreeEntry *entry_2c;
+} ActorScriptStateFreeStateNode;
 
-typedef struct Fn8015EBF4TableEntry {
+typedef struct ActorScriptStateFreeTableEntry {
     u32 active;
     u32 identifier;
-} Fn8015EBF4TableEntry;
+} ActorScriptStateFreeTableEntry;
 
-typedef struct Fn8015EBF4Table {
+typedef struct ActorScriptStateFreeTable {
     u8 pad_00[0x18];
-    Fn8015EBF4TableEntry entries[0x100];
-} Fn8015EBF4Table;
+    ActorScriptStateFreeTableEntry entries[0x100];
+} ActorScriptStateFreeTable;
 
-typedef struct Fn8015EBF4Owner {
+typedef struct ActorScriptStateFreeOwner {
     u8 pad_000[0x17a];
     u16 id_17a;
     u8 pad_17c[0x4c];
-    Fn8015EBF4Node *owner_1c8;
+    ActorScriptStateFreeNode *owner_1c8;
     u8 pad_1cc[0x08];
     u32 value_1d4;
-    Fn8015EBF4State *state_1d8;
+    ActorScriptStateFreeState *state_1d8;
     u8 pad_1dc[0x1f8];
-} Fn8015EBF4Owner;
+} ActorScriptStateFreeOwner;
 
-extern void actor_script_reset_finish(Fn8015EBF4Owner *owner);
-extern Fn8015EBF4Entry *actor_chain_find_texture_name(Fn8015EBF4Owner *owner, const char **key);
+extern void actor_script_reset_finish(ActorScriptStateFreeOwner *owner);
+extern ActorScriptStateFreeEntry *actor_chain_find_texture_name(ActorScriptStateFreeOwner *owner, const char **key);
 extern void arena_free_list0(void *resource);
 extern void texture_cache_release_list(void *resource, s32 mode);
 extern void script_task_destruct_by_id(u16 id);
 extern s16 script_slot_find_by_id(u16 id);
-extern Fn8015EBF4Table field_script_state;
+extern ActorScriptStateFreeTable field_script_state;
 
-void actor_script_state_free(Fn8015EBF4Owner *owner)
+void actor_script_state_free(ActorScriptStateFreeOwner *owner)
 {
-    Fn8015EBF4State *state = owner->state_1d8;
+    ActorScriptStateFreeState *state = owner->state_1d8;
     void *resource;
-    Fn8015EBF4Entry *entry;
+    ActorScriptStateFreeEntry *entry;
     s16 index;
 
     if (state == 0) {
@@ -118,7 +118,7 @@ void actor_script_state_free(Fn8015EBF4Owner *owner)
 
     if (state->values_78.value_00 != 0 && state->lookup_key != 0) {
         entry = actor_chain_find_texture_name(owner, state->lookup_key);
-        *(Fn8015EBF4Triple *)entry = state->values_78;
+        *(ActorScriptStateFreeTriple *)entry = state->values_78;
     }
 
     if (state->callback_31c != 0 && resource != 0) {

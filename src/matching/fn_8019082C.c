@@ -5,7 +5,7 @@ typedef unsigned int u32;
 typedef unsigned char u8;
 typedef float f32;
 
-typedef struct Fn8019082CObject {
+typedef struct ShipPartDrawRowObject {
     s32 field_00;
     s32 field_04;
     u8 pad_08[0x24];
@@ -21,7 +21,7 @@ typedef struct Fn8019082CObject {
     u8 pad_84[8];
     f32 field_8C;
     f32 field_90;
-} Fn8019082CObject;
+} ShipPartDrawRowObject;
 
 extern void *field_menu_sprites2;
 extern void *field_menu_sprites3;
@@ -41,7 +41,7 @@ extern void text_colour_stack_pop(s32 value);
 extern void text_colour_stack_push(void);
 extern void text_queue_at_position(s16 x, s16 y, void *text);
 
-void ship_part_draw_row(Fn8019082CObject *self, s32 index)
+void ship_part_draw_row(ShipPartDrawRowObject *self, s32 index)
 {
     f32 saved;
     s16 x = (s16)self->field_2C;

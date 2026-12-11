@@ -3,81 +3,81 @@ typedef signed short s16;
 typedef signed int s32;
 typedef unsigned char u8;
 
-typedef struct Fn8014419CGauge {
+typedef struct ShipApplySlotScoreGauge {
     u8 pad_00[0x14];
     s32 max_14;
     s32 current_18;
-} Fn8014419CGauge;
+} ShipApplySlotScoreGauge;
 
-typedef struct Fn8014419CRecord {
+typedef struct ShipApplySlotScoreRecord {
     u8 pad_00[2];
     s16 value_02;
     u8 pad_04[4];
     s32 gain_08;
     s32 loss_0C;
     u8 pad_10[0x80];
-} Fn8014419CRecord;
+} ShipApplySlotScoreRecord;
 
-typedef struct Fn8014419CSlot {
+typedef struct ShipApplySlotScoreSlot {
     s16 status_00;
     u8 pad_02[0xA];
     s8 active_0C;
     u8 pad_0D[0x1A];
     s8 ship_27;
     u8 pad_28[0x3E - 0x28];
-} Fn8014419CSlot;
+} ShipApplySlotScoreSlot;
 
-typedef struct Fn8014419CStatus {
+typedef struct ShipApplySlotScoreStatus {
     u8 pad_00[0x2E];
     s16 status_2E;
     u8 pad_30[0x3E - 0x30];
-} Fn8014419CStatus;
+} ShipApplySlotScoreStatus;
 
-typedef struct Fn8014419CBonus {
+typedef struct ShipApplySlotScoreBonus {
     s16 id;
     s16 value;
-} Fn8014419CBonus;
+} ShipApplySlotScoreBonus;
 
-typedef struct Fn8014419CShip {
+typedef struct ShipApplySlotScoreShip {
     u8 pad_00[0x64];
     s32 value_64;
     s32 value_68;
-    Fn8014419CBonus bonuses_6C[3];
-} Fn8014419CShip;
+    ShipApplySlotScoreBonus bonuses_6C[3];
+} ShipApplySlotScoreShip;
 
-typedef union Fn8014419CState {
+typedef union ShipApplySlotScoreState {
     struct {
         u8 pad_00[4];
         s16 phase_04;
-        Fn8014419CBonus bonuses_06[3];
+        ShipApplySlotScoreBonus bonuses_06[3];
         u8 pad_12[6];
         s32 value_18;
         s32 value_1C;
-        Fn8014419CGauge *player_20;
-        Fn8014419CGauge *enemy_24;
+        ShipApplySlotScoreGauge *player_20;
+        ShipApplySlotScoreGauge *enemy_24;
         u8 pad_28[6];
-        Fn8014419CSlot slots_2E[3];
+        ShipApplySlotScoreSlot slots_2E[3];
         u8 pad_E8[0x124 - 0xE8];
-        Fn8014419CRecord player_records_124[8];
-        Fn8014419CRecord enemy_records_5A4[8];
+        ShipApplySlotScoreRecord player_records_124[8];
+        ShipApplySlotScoreRecord enemy_records_5A4[8];
 } f;
-    Fn8014419CStatus rows[3];
-} Fn8014419CState;
+    ShipApplySlotScoreStatus rows[3];
+} ShipApplySlotScoreState;
 
-typedef struct Fn8014419CParty {
+typedef struct ShipApplySlotScoreParty {
     u8 pad_00[6];
     s16 max_06;
     s16 current_08;
-} Fn8014419CParty;
+} ShipApplySlotScoreParty;
 
-extern Fn8014419CState *ship_battle_table;
+extern ShipApplySlotScoreState *ship_battle_table;
 extern s32 ship_card_play_kind;
-extern const Fn8014419CShip ship_templates[];
+extern const ShipApplySlotScoreShip ship_templates[];
 extern s32 (*ship_bonus_conditions[])(void);
 
-extern Fn8014419CParty *ship_party_record(void);
+extern ShipApplySlotScoreParty *ship_party_record(void);
 
-static inline void apply_ship(const Fn8014419CShip *ship)
+static inline void apply_ship(const ShipApplySlotScoreShip *ship)
 {
     s32 i;
     s32 id;
@@ -100,10 +100,10 @@ s32 ship_apply_slot_score(s32 slot, s32 side)
 {
     s8 *entry;
     s32 index;
-    Fn8014419CGauge *player;
-    Fn8014419CGauge *enemy;
+    ShipApplySlotScoreGauge *player;
+    ShipApplySlotScoreGauge *enemy;
     s8 (*rows)[0x3E];
-    Fn8014419CParty *party;
+    ShipApplySlotScoreParty *party;
 
     player = ship_battle_table->f.player_20;
     enemy = ship_battle_table->f.enemy_24;

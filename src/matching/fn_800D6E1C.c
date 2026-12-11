@@ -3,45 +3,45 @@ typedef signed int s32;
 typedef unsigned char u8;
 typedef unsigned int u32;
 
-typedef struct Fn800D6E1CSub {
+typedef struct RouteObjectModeSetupSub {
     s32 state_00;
     char pad_04[0x18];
     s32 level_1C;
-} Fn800D6E1CSub;
+} RouteObjectModeSetupSub;
 
-typedef struct Fn800D6E1CRecord {
+typedef struct RouteObjectModeSetupRecord {
     char pad_00[0x08];
     u32 flags_08;
-    Fn800D6E1CSub *sub_0C;
-} Fn800D6E1CRecord;
+    RouteObjectModeSetupSub *sub_0C;
+} RouteObjectModeSetupRecord;
 
-typedef struct Fn800D6E1CItem {
+typedef struct RouteObjectModeSetupItem {
     char pad_00[0x04];
     u32 id_04;
-} Fn800D6E1CItem;
+} RouteObjectModeSetupItem;
 
-typedef struct Fn800D6E1CObject {
+typedef struct RouteObjectModeSetupObject {
     char pad_00[0x188];
     u32 flags_188;
     char pad_18C[0x3C];
-    Fn800D6E1CItem *item_1C8;
+    RouteObjectModeSetupItem *item_1C8;
     char pad_1CC[0x20];
     u8 flag_1EC;
     u8 flag_1ED;
     s8 level_1EE;
     s8 flag_1EF;
-} Fn800D6E1CObject;
+} RouteObjectModeSetupObject;
 
-extern Fn800D6E1CRecord *field_record_find_lowest(s32 kind, u32 id);
-extern void door_motion_start(Fn800D6E1CObject *object);
-extern void door_actor_motion_start(Fn800D6E1CObject *object);
+extern RouteObjectModeSetupRecord *field_record_find_lowest(s32 kind, u32 id);
+extern void door_motion_start(RouteObjectModeSetupObject *object);
+extern void door_actor_motion_start(RouteObjectModeSetupObject *object);
 
-s32 route_object_mode_setup(Fn800D6E1CObject *object)
+s32 route_object_mode_setup(RouteObjectModeSetupObject *object)
 {
     s8 level;
     s32 result = -1;
-    Fn800D6E1CRecord *record;
-    Fn800D6E1CSub *sub;
+    RouteObjectModeSetupRecord *record;
+    RouteObjectModeSetupSub *sub;
     s8 mode;
     s32 value;
 

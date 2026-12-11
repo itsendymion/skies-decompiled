@@ -5,7 +5,7 @@ typedef signed int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn8019AE84Inner {
+typedef struct SequencePanelDrawGaugeInner {
     u8 pad_00[0xC];
     f32 width_0C;
     u8 pad_10[4];
@@ -14,17 +14,17 @@ typedef struct Fn8019AE84Inner {
     f32 width_40;
     u8 pad_44[4];
     u32 color_48;
-} Fn8019AE84Inner;
+} SequencePanelDrawGaugeInner;
 
-typedef struct Fn8019AE84Handle {
+typedef struct SequencePanelDrawGaugeHandle {
     u8 pad_00[4];
-    Fn8019AE84Inner *inner_04;
+    SequencePanelDrawGaugeInner *inner_04;
     u8 pad_08[0xC];
     f32 x_14;
     f32 y_18;
-} Fn8019AE84Handle;
+} SequencePanelDrawGaugeHandle;
 
-typedef struct Fn8019AE84Task {
+typedef struct SequencePanelDrawGaugeTask {
     u8 pad_00[0x2C];
     f32 x_2C;
     f32 y_30;
@@ -38,42 +38,42 @@ typedef struct Fn8019AE84Task {
     f32 lift_90;
     u8 pad_94[0x28];
     s32 *state_BC;
-} Fn8019AE84Task;
+} SequencePanelDrawGaugeTask;
 
-typedef struct Fn8019AE84Record {
+typedef struct SequencePanelDrawGaugeRecord {
     u8 pad_00[0xC];
     u32 current_0C;
     u32 total_10;
     s32 kind_14;
     u8 pad_18[0x38];
-} Fn8019AE84Record;
+} SequencePanelDrawGaugeRecord;
 
-typedef struct Fn8019AE84Row {
+typedef struct SequencePanelDrawGaugeRow {
     s32 first;
     s32 second;
-} Fn8019AE84Row;
+} SequencePanelDrawGaugeRow;
 
 extern void *field_menu_sprites3;
 extern void *field_menu_sprites2;
 extern s32 lbl_80347120;
 extern s32 active_pad_index;
-extern Fn8019AE84Row lbl_802EBB94[];
-extern Fn8019AE84Record lbl_803081CC[];
+extern SequencePanelDrawGaugeRow lbl_802EBB94[];
+extern SequencePanelDrawGaugeRecord lbl_803081CC[];
 extern s16 lbl_802EBC90[][8];
 extern s8 lbl_803467D8;
 extern const f32 lbl_8034B53C;
 extern f32 lbl_80347158;
 
-extern Fn8019AE84Handle *sprite_file_find_group(void *table, s32 index);
+extern SequencePanelDrawGaugeHandle *sprite_file_find_group(void *table, s32 index);
 extern void sprite_group_draw_quads_state2_default(void *arg0, f32 value0, f32 value1, void *arg1, void *arg2, f32 value2, f32 value3, s32 mode);
 extern void sprite_group_emit_menu_fourth(void *arg0, f32 value0, f32 value1, void *arg1, void *arg2, f32 value2, f32 value3);
 
-void sequence_panel_draw_gauge(Fn8019AE84Task *task)
+void sequence_panel_draw_gauge(SequencePanelDrawGaugeTask *task)
 {
-    Fn8019AE84Handle *handles[4];
+    SequencePanelDrawGaugeHandle *handles[4];
     s16 x;
     s16 y;
-    Fn8019AE84Record *record;
+    SequencePanelDrawGaugeRecord *record;
     f32 ratio;
     f32 width;
     u32 color;

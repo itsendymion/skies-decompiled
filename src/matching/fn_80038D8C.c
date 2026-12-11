@@ -3,58 +3,58 @@ typedef unsigned int u32;
 typedef struct {
     char pad0[0x8];
     void *unk8;
-} fn_80038D8C_resource;
+} BattleCommandPutmodelSpStartResource;
 
 typedef struct {
     char pad0[0xC];
-    fn_80038D8C_resource *unkC;
-} fn_80038D8C_arg0;
+    BattleCommandPutmodelSpStartResource *unkC;
+} BattleCommandPutmodelSpStartArg0;
 
 typedef struct {
     char pad0[0x4C];
     void *unk4C;
-} fn_80038D8C_inner;
+} BattleCommandPutmodelSpStartInner;
 
 typedef struct {
     char pad0[0x24];
-    fn_80038D8C_inner *unk24;
-} fn_80038D8C_arg1;
+    BattleCommandPutmodelSpStartInner *unk24;
+} BattleCommandPutmodelSpStartArg1;
 
 typedef struct {
     char pad0[0x1C4];
     int unk1C4;
-} fn_80038D8C_globals;
+} BattleCommandPutmodelSpStartGlobals;
 
 typedef struct {
     unsigned int words[0x13];
-} fn_80038D8C_copy;
+} BattleCommandPutmodelSpStartCopy;
 
 typedef struct {
     char pad0[0x4];
-    fn_80038D8C_arg1 *unk4;
+    BattleCommandPutmodelSpStartArg1 *unk4;
     char pad8[0x60];
-    fn_80038D8C_resource *unk68;
-} fn_80038D8C_child;
+    BattleCommandPutmodelSpStartResource *unk68;
+} BattleCommandPutmodelSpStartChild;
 
 typedef struct {
-    fn_80038D8C_copy copy;
-    fn_80038D8C_child *unk4C;
-} fn_80038D8C_payload;
+    BattleCommandPutmodelSpStartCopy copy;
+    BattleCommandPutmodelSpStartChild *unk4C;
+} BattleCommandPutmodelSpStartPayload;
 
 typedef struct {
     char pad0[0x24];
-    fn_80038D8C_payload *unk24;
-} fn_80038D8C_node;
+    BattleCommandPutmodelSpStartPayload *unk24;
+} BattleCommandPutmodelSpStartNode;
 
 extern void *task_layer4;
-extern fn_80038D8C_globals battle_state;
+extern BattleCommandPutmodelSpStartGlobals battle_state;
 extern char battle_task_null_message[];
 extern char battle_task_misaligned_message[];
 
-extern int battle_command_params_apply_to_actor(fn_80038D8C_resource *arg0, void *arg1);
-extern void battle_model_reference_load_by_id(void *arg0, fn_80038D8C_copy *arg1);
+extern int battle_command_params_apply_to_actor(BattleCommandPutmodelSpStartResource *arg0, void *arg1);
+extern void battle_model_reference_load_by_id(void *arg0, BattleCommandPutmodelSpStartCopy *arg1);
 extern void battle_attached_effect_task(void);
-extern fn_80038D8C_node *task_set_task(void *arg0, void (*arg1)(void));
+extern BattleCommandPutmodelSpStartNode *task_set_task(void *arg0, void (*arg1)(void));
 extern void debug_print_compiled_out(char *fmt, ...);
 extern void arena_allocate_filled(void *arg0, int arg1, int arg2);
 
@@ -63,14 +63,14 @@ extern void arena_allocate_filled(void *arg0, int arg1, int arg2);
  * battle_match_dispatch_group3_handler): when the params (entry +0xC) apply to the context actor,
  * starts a battle_attached_effect_task task with a 0x58-byte payload and returns 1; else 0.
  */
-int battle_command_putmodel_sp_start(fn_80038D8C_arg0 *arg0, fn_80038D8C_arg1 *arg1) {
-    fn_80038D8C_resource *resource = arg0->unkC;
+int battle_command_putmodel_sp_start(BattleCommandPutmodelSpStartArg0 *arg0, BattleCommandPutmodelSpStartArg1 *arg1) {
+    BattleCommandPutmodelSpStartResource *resource = arg0->unkC;
     void *unk4C = arg1->unk24->unk4C;
 
     /* Target applicability of params vs actor (context +0x24 -> +0x4C). */
     if (battle_command_params_apply_to_actor(resource, unk4C) != 0) {
-        fn_80038D8C_copy copy;
-        fn_80038D8C_node *node;
+        BattleCommandPutmodelSpStartCopy copy;
+        BattleCommandPutmodelSpStartNode *node;
 
         /* 0x4C-byte record for the id at params +0x8. */
         battle_model_reference_load_by_id(resource->unk8, &copy);
@@ -88,8 +88,8 @@ int battle_command_putmodel_sp_start(fn_80038D8C_arg0 *arg0, fn_80038D8C_arg1 *a
         battle_state.unk1C4++;
         arena_allocate_filled(&node->unk24, 0x58, 0);
         {
-            fn_80038D8C_payload *payload = node->unk24;
-            fn_80038D8C_child *child;
+            BattleCommandPutmodelSpStartPayload *payload = node->unk24;
+            BattleCommandPutmodelSpStartChild *child;
 
             payload->copy = copy;
             arena_allocate_filled(&payload->unk4C, 0x6C, 0);

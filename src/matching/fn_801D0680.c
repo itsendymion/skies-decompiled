@@ -4,14 +4,14 @@ typedef unsigned char u8;
 typedef signed char s8;
 typedef float f32;
 
-typedef struct Fn801D0680State {
+typedef struct SceneSetAreaExceptionsState {
     s32 field_00;
     char pad_04[4];
     s8 field_08;
     char pad_09[0xB];
-} Fn801D0680State;
+} SceneSetAreaExceptionsState;
 
-extern Fn801D0680State party_route;
+extern SceneSetAreaExceptionsState party_route;
 extern s32 scene_far_plane_override;
 extern s32 main_mode;
 extern u8 draw_alpha_threshold;

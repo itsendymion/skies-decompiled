@@ -5,27 +5,27 @@ typedef unsigned char u8;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn8012E970Object {
+typedef struct ShipBattleListDrawRowsObject {
     u8 pad00[0x14];
     f32 field14;
     f32 field18;
-} Fn8012E970Object;
+} ShipBattleListDrawRowsObject;
 
-typedef struct Fn8012E970Payload {
+typedef struct ShipBattleListDrawRowsPayload {
     u8 pad00[0x0C];
     const char *entries[6];
     s8 textIds[6];
     s8 resourceIds[6];
     u8 pad30[4];
-} Fn8012E970Payload;
+} ShipBattleListDrawRowsPayload;
 
-typedef struct Fn8012E970State {
+typedef struct ShipBattleListDrawRowsState {
     u8 pad00[0x24];
-    Fn8012E970Payload *payload;
-    Fn8012E970Object **resources;
-} Fn8012E970State;
+    ShipBattleListDrawRowsPayload *payload;
+    ShipBattleListDrawRowsObject **resources;
+} ShipBattleListDrawRowsState;
 
-typedef struct Fn8012E970DrawArg {
+typedef struct ShipBattleListDrawRowsDrawArg {
     void *list;
     f32 field04;
     f32 field08;
@@ -33,9 +33,9 @@ typedef struct Fn8012E970DrawArg {
     u32 mode;
     f32 field14;
     f32 field18;
-} Fn8012E970DrawArg;
+} ShipBattleListDrawRowsDrawArg;
 
-extern Fn8012E970State *ship_battle_list;
+extern ShipBattleListDrawRowsState *ship_battle_list;
 extern void *ship_hud_sprites2;
 extern const f32 lbl_8034A4D8;
 extern const f32 lbl_8034A4F0;
@@ -50,7 +50,7 @@ extern void text_colour_stack_push(void);
 extern void text_style_set_colour(s32 value);
 extern void text_colour_stack_pop(s32 amount);
 extern void *sprite_file_find_group(void *table, s32 index);
-extern void ship_draw_sprite_group_context_f0(Fn8012E970DrawArg *arg);
+extern void ship_draw_sprite_group_context_f0(ShipBattleListDrawRowsDrawArg *arg);
 extern void text_queue_at_position(s16 x, s16 y, const char *text);
 extern void text_add_debug_line(s16 x, s16 y, const char *format, ...);
 
@@ -65,9 +65,9 @@ void ship_battle_list_draw_rows(void) {
 
     text_style_set_depth(lbl_8034A4F0);
     for (index = 0; index < 6; index++) {
-        Fn8012E970Payload *payload;
+        ShipBattleListDrawRowsPayload *payload;
         s8 resourceId;
-        Fn8012E970DrawArg arg;
+        ShipBattleListDrawRowsDrawArg arg;
 
         text_colour_stack_push();
         payload = ship_battle_list->payload;
@@ -127,8 +127,8 @@ void ship_battle_list_draw_rows(void) {
 
             y = row + 0x12D;
             arg.list = ship_battle_list->resources[0x0B];
-            ((Fn8012E970Object *)arg.list)->field14 = lbl_8034A4F4;
-            ((Fn8012E970Object *)arg.list)->field18 = (f32)y;
+            ((ShipBattleListDrawRowsObject *)arg.list)->field14 = lbl_8034A4F4;
+            ((ShipBattleListDrawRowsObject *)arg.list)->field18 = (f32)y;
             arg.field04 = lbl_8034A4F0;
             arg.field08 = lbl_8034A4D8;
             arg.flags = 0;

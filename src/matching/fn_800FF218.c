@@ -1,17 +1,17 @@
 typedef signed int s32;
 typedef float f32;
 
-typedef struct Fn800FF218Effect {
+typedef struct FieldQueuedSpritesDrawEffect {
     char pad_00[0x1C];
     f32 scale_1C;
     f32 rate_20;
     f32 offset_24;
     s32 kind_28;
-} Fn800FF218Effect;
+} FieldQueuedSpritesDrawEffect;
 
 extern s32 reset_in_progress;
 extern char *field_queued_menu_nodes;
-extern Fn800FF218Effect *field_queued_sprite_groups;
+extern FieldQueuedSpritesDrawEffect *field_queued_sprite_groups;
 extern s32 field_queued_menu_node_count;
 extern s32 field_queued_sprite_group_count;
 extern const f32 lbl_80349AF8;
@@ -19,15 +19,15 @@ extern const f32 lbl_80349AFC;
 
 extern void field_quads_sort_and_draw(void);
 extern void menu_node_draw_sprite_layers(void *entry);
-extern void sprite_group_draw_quads_state2_default(Fn800FF218Effect *effect, s32 a, s32 b, s32 c, f32 scale, f32 x, f32 y, f32 offset);
-extern void sprite_group_draw_quads_state_default(Fn800FF218Effect *effect, s32 a, s32 b, s32 c, f32 scale, f32 x, f32 y, f32 offset);
-extern void sprite_group_emit_menu_fourth(Fn800FF218Effect *effect, s32 a, s32 b, f32 scale, f32 x, f32 y, f32 offset);
+extern void sprite_group_draw_quads_state2_default(FieldQueuedSpritesDrawEffect *effect, s32 a, s32 b, s32 c, f32 scale, f32 x, f32 y, f32 offset);
+extern void sprite_group_draw_quads_state_default(FieldQueuedSpritesDrawEffect *effect, s32 a, s32 b, s32 c, f32 scale, f32 x, f32 y, f32 offset);
+extern void sprite_group_emit_menu_fourth(FieldQueuedSpritesDrawEffect *effect, s32 a, s32 b, f32 scale, f32 x, f32 y, f32 offset);
 
 void field_queued_sprites_draw(void)
 {
     s32 i;
     char *entry;
-    Fn800FF218Effect *effect;
+    FieldQueuedSpritesDrawEffect *effect;
 
     if (reset_in_progress != 0) {
         return;

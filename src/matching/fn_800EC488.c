@@ -6,7 +6,7 @@ typedef unsigned short u16;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn800EC488Sprite {
+typedef struct SonarMapLayoutSpritesSprite {
     s16 shown_00;
     u8 pad_02[0xA];
     f32 value_0C;
@@ -21,42 +21,42 @@ typedef struct Fn800EC488Sprite {
     f32 v1_40;
     f32 x_44;
     f32 y_48;
-} Fn800EC488Sprite;
+} SonarMapLayoutSpritesSprite;
 
-typedef struct Fn800EC488Sprites {
-    Fn800EC488Sprite frame_000;
-    Fn800EC488Sprite cursor_04C;
-    Fn800EC488Sprite marker_098;
-    Fn800EC488Sprite items_0E4[10];
-    Fn800EC488Sprite panel_3DC;
-    Fn800EC488Sprite labels_428[10];
-    Fn800EC488Sprite cells_720[8][9];
-} Fn800EC488Sprites;
+typedef struct SonarMapLayoutSpritesSprites {
+    SonarMapLayoutSpritesSprite frame_000;
+    SonarMapLayoutSpritesSprite cursor_04C;
+    SonarMapLayoutSpritesSprite marker_098;
+    SonarMapLayoutSpritesSprite items_0E4[10];
+    SonarMapLayoutSpritesSprite panel_3DC;
+    SonarMapLayoutSpritesSprite labels_428[10];
+    SonarMapLayoutSpritesSprite cells_720[8][9];
+} SonarMapLayoutSpritesSprites;
 
-typedef struct Fn800EC488Tween {
+typedef struct SonarMapLayoutSpritesTween {
     u32 flags_00;
     u8 pad_04[0x30];
     f32 x_34;
     f32 y_38;
     u8 pad_3C[0x14];
-} Fn800EC488Tween;
+} SonarMapLayoutSpritesTween;
 
-typedef struct Fn800EC488Slot {
+typedef struct SonarMapLayoutSpritesSlot {
     u8 active_00;
     u8 pad_01[3];
-} Fn800EC488Slot;
+} SonarMapLayoutSpritesSlot;
 
-typedef struct Fn800EC488State {
+typedef struct SonarMapLayoutSpritesState {
     u8 pad_0000[0x1C98];
-    Fn800EC488Tween vector_1C98;
-    Fn800EC488Tween scalar_1CE8;
-    Fn800EC488Tween items_1D38[10];
-    Fn800EC488Tween cells_2058[8][9];
-    Fn800EC488Sprite overlays_36D8[8][9];
-    Fn800EC488Slot slots_4C38[8][9];
-} Fn800EC488State;
+    SonarMapLayoutSpritesTween vector_1C98;
+    SonarMapLayoutSpritesTween scalar_1CE8;
+    SonarMapLayoutSpritesTween items_1D38[10];
+    SonarMapLayoutSpritesTween cells_2058[8][9];
+    SonarMapLayoutSpritesSprite overlays_36D8[8][9];
+    SonarMapLayoutSpritesSlot slots_4C38[8][9];
+} SonarMapLayoutSpritesState;
 
-typedef struct Fn800EC488Grid {
+typedef struct SonarMapLayoutSpritesGrid {
     s16 ready_00;
     u8 pad_02[2];
     s16 horizontal_04;
@@ -68,43 +68,43 @@ typedef struct Fn800EC488Grid {
     u8 cells_2C[8][9];
     s16 value_74;
     u8 pad_76[2];
-} Fn800EC488Grid;
+} SonarMapLayoutSpritesGrid;
 
-typedef struct Fn800EC488Resource {
+typedef struct SonarMapLayoutSpritesResource {
     u8 pad_00[0x20];
     void *table_20;
-} Fn800EC488Resource;
+} SonarMapLayoutSpritesResource;
 
-typedef struct Fn800EC488Handle {
+typedef struct SonarMapLayoutSpritesHandle {
     u8 pad_00[4];
-    Fn800EC488Resource *resource_04;
-} Fn800EC488Handle;
+    SonarMapLayoutSpritesResource *resource_04;
+} SonarMapLayoutSpritesHandle;
 
-typedef struct Fn800EC488Clock {
+typedef struct SonarMapLayoutSpritesClock {
     u8 pad_00[0x48];
     s32 tick_48;
-} Fn800EC488Clock;
+} SonarMapLayoutSpritesClock;
 
-extern Fn800EC488Handle *sonar_map_model;
-extern Fn800EC488Sprites *sonar_map_sprite_data;
-extern Fn800EC488State *sonar_map_data;
-extern Fn800EC488Clock *player_actor;
-extern Fn800EC488Grid sonar_map_grid;
+extern SonarMapLayoutSpritesHandle *sonar_map_model;
+extern SonarMapLayoutSpritesSprites *sonar_map_sprite_data;
+extern SonarMapLayoutSpritesState *sonar_map_data;
+extern SonarMapLayoutSpritesClock *player_actor;
+extern SonarMapLayoutSpritesGrid sonar_map_grid;
 extern s16 sonar_map_sprite_rects[10][4];
 extern u8 sonar_map_blocked_cells[8][9];
 
-extern void plain_sprite_set_offset(Fn800EC488Sprite *sprite, f32 x, f32 y);
-extern void plain_sprite_set_rectangle(Fn800EC488Sprite *sprite, f32 u0, f32 v0, f32 u1, f32 v1);
-extern void plain_sprite_draw(void *table, Fn800EC488Sprite *sprite);
+extern void plain_sprite_set_offset(SonarMapLayoutSpritesSprite *sprite, f32 x, f32 y);
+extern void plain_sprite_set_rectangle(SonarMapLayoutSpritesSprite *sprite, f32 u0, f32 v0, f32 u1, f32 v1);
+extern void plain_sprite_draw(void *table, SonarMapLayoutSpritesSprite *sprite);
 
-static inline void fn_800EC488_uv(Fn800EC488Sprite *sprite, s16 *rect)
+static inline void fn_800EC488_uv(SonarMapLayoutSpritesSprite *sprite, s16 *rect)
 {
     plain_sprite_set_rectangle(sprite, rect[0], rect[1], rect[2], rect[3]);
 }
 
 /* Picks the cell icon from its flags (2, 1, 4, otherwise the plain icon),
    colours flag-0x40 cells 0xFFFF0000; returns 0 for an empty cell. */
-static inline s32 fn_800EC488_cell_icon(Fn800EC488Sprite *sprite, s8 flags)
+static inline s32 fn_800EC488_cell_icon(SonarMapLayoutSpritesSprite *sprite, s8 flags)
 {
     if (flags != 0) {
         if (flags & 2) {
@@ -126,7 +126,7 @@ static inline s32 fn_800EC488_cell_icon(Fn800EC488Sprite *sprite, s8 flags)
 
 /* Positions a sprite relative to the map origin tween and binds the map
    texture table. */
-static inline void fn_800EC488_place(Fn800EC488Sprite *sprite, f32 x, f32 y)
+static inline void fn_800EC488_place(SonarMapLayoutSpritesSprite *sprite, f32 x, f32 y)
 {
     plain_sprite_set_offset(sprite, x + sonar_map_data->vector_1C98.x_34, y + sonar_map_data->vector_1C98.y_38);
     plain_sprite_draw(sonar_map_model->resource_04->table_20, sprite);
@@ -140,7 +140,7 @@ static inline void fn_800EC488_place(Fn800EC488Sprite *sprite, f32 x, f32 y)
    selection marker. `i` doubles as the horizontal cell index. */
 void sonar_map_layout_sprites(void)
 {
-    Fn800EC488Sprite *sprite;
+    SonarMapLayoutSpritesSprite *sprite;
     s16 i;
     s16 vertical;
 

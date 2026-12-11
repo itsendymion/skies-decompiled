@@ -11,30 +11,30 @@ typedef struct Vec3f {
     f32 z;
 } Vec3f;
 
-typedef struct Fn80052B24Data {
+typedef struct BattleCameraActionFramePairSideData {
     u8 first_00;
     u8 pad_01[3];
     u8 second_04;
     u8 pad_05[0x157];
     f32 height_15C;
-} Fn80052B24Data;
+} BattleCameraActionFramePairSideData;
 
-typedef struct Fn80052B24OtherState {
+typedef struct BattleCameraActionFramePairSideOtherState {
     u8 pad_00[0x10];
     u32 flags_10;
     u8 pad_14[4];
     s16 start_18;
-} Fn80052B24OtherState;
+} BattleCameraActionFramePairSideOtherState;
 
-typedef struct Fn80052B24Owner {
+typedef struct BattleCameraActionFramePairSideOwner {
     u8 pad_00[0x24];
     struct {
         u8 pad_00[0x4C];
-        Fn80052B24Data *data_4C;
+        BattleCameraActionFramePairSideData *data_4C;
     } *middle_24;
-} Fn80052B24Owner;
+} BattleCameraActionFramePairSideOwner;
 
-typedef struct Fn80052B24Object {
+typedef struct BattleCameraActionFramePairSideObject {
     u8 pad_00[0x20];
     Vec3f position_20;
     Vec3f direction_2C;
@@ -42,7 +42,7 @@ typedef struct Fn80052B24Object {
     u8 pad_44[0x2C];
     s16 frame_70;
     u8 pad_72[2];
-    Fn80052B24Owner *owner_74;
+    BattleCameraActionFramePairSideOwner *owner_74;
     u8 pad_78[0x60];
     f32 random_D8;
     u8 pad_DC[4];
@@ -59,14 +59,14 @@ typedef struct Fn80052B24Object {
         u8 raw;
     } second_175;
     u8 pad_176[2];
-    Fn80052B24OtherState *state_178;
-} Fn80052B24Object;
+    BattleCameraActionFramePairSideOtherState *state_178;
+} BattleCameraActionFramePairSideObject;
 
-typedef struct Fn80052B24Other {
+typedef struct BattleCameraActionFramePairSideOther {
     u8 pad_00[0x20];
     u8 pad_20[0x50];
-    Fn80052B24OtherState *state_70;
-} Fn80052B24Other;
+    BattleCameraActionFramePairSideOtherState *state_70;
+} BattleCameraActionFramePairSideOther;
 
 extern const f32 lbl_80348748;
 extern const f32 lbl_80348780;
@@ -80,8 +80,8 @@ extern void battle_character_resolve_partner(void *object);
 extern int battle_character_exists(int value);
 extern void battle_camera_install_body(int selector, void *object);
 extern int game_rand(void);
-extern void battle_actors_limit_speed_overwrite(u8 first, u8 second);
-extern void battle_actors_stop_all(int value);
+extern void battle_characters_set_fade_near_eye(u8 first, u8 second);
+extern void battle_characters_unfade_all(int value);
 extern void battle_status_window_set_step_gated(u8 index, int state);
 extern void battle_status_window_show_or_hide_gated(u8 index, int state);
 extern void battle_character_local_position_to_world(Vec3f *output, s8 index);
@@ -96,8 +96,8 @@ extern void battle_character_last_node_position(void *object, Vec3f *position);
 extern void vec3_scaled_gap_reduce(Vec3f *first, Vec3f *second, Vec3f *result);
 extern void direction_angles_from_a_to_b(void *output, Vec3f *first, Vec3f *second);
 
-void battle_camera_action_frame_pair_side(Fn80052B24Object *object) {
-    Fn80052B24Data *data = object->owner_74->middle_24->data_4C;
+void battle_camera_action_frame_pair_side(BattleCameraActionFramePairSideObject *object) {
+    BattleCameraActionFramePairSideData *data = object->owner_74->middle_24->data_4C;
     Vec3f first;
     Vec3f second;
     Vec3f delta;
@@ -122,7 +122,7 @@ void battle_camera_action_frame_pair_side(Fn80052B24Object *object) {
             object->second_175.raw = data->second_04;
             battle_camera_install_body(1, object);
             object->random_D8 = lbl_803487B4 * (f32)(game_rand() % 4) + lbl_80348780;
-            battle_actors_limit_speed_overwrite(data->first_00, data->second_04);
+            battle_characters_set_fade_near_eye(data->first_00, data->second_04);
             if ((object->state_178->flags_10 & 0x10000000U) == 0) {
                 battle_status_window_set_step_gated((u8)object->first_174.raw, 1);
                 battle_status_window_show_or_hide_gated((u8)object->first_174.raw, 1);
@@ -152,8 +152,8 @@ void battle_camera_action_frame_pair_side(Fn80052B24Object *object) {
             battle_character_local_position_to_world(&first_result, first_index);
             battle_camera_nearest_candidate_radius(&first_result, first_index, &object->position_20, &result1);
             if ((s8)result1 >= 0 && (s8)result1 != second_index) {
-                Fn80052B24Owner *owner = battle_character_find_by_id_or_first((u8)result1);
-                Fn80052B24Data *other = owner->middle_24->data_4C;
+                BattleCameraActionFramePairSideOwner *owner = battle_character_find_by_id_or_first((u8)result1);
+                BattleCameraActionFramePairSideData *other = owner->middle_24->data_4C;
 
                 battle_vector_copy((Vec3f *)((u8 *)owner->middle_24 + 0x1C), &first_result);
                 first_height = other->height_15C;
@@ -167,8 +167,8 @@ void battle_camera_action_frame_pair_side(Fn80052B24Object *object) {
             battle_character_local_position_to_world(&second_result, second_index);
             battle_camera_nearest_candidate_radius(&second_result, second_index, &object->position_20, &result2);
             if ((s8)result2 >= 0 && (s8)result2 != first_index) {
-                Fn80052B24Owner *owner = battle_character_find_by_id_or_first((u8)result2);
-                Fn80052B24Data *other = owner->middle_24->data_4C;
+                BattleCameraActionFramePairSideOwner *owner = battle_character_find_by_id_or_first((u8)result2);
+                BattleCameraActionFramePairSideData *other = owner->middle_24->data_4C;
 
                 battle_vector_copy((Vec3f *)((u8 *)owner->middle_24 + 0x1C), &second_result);
                 second_height = other->height_15C;
@@ -199,8 +199,8 @@ void battle_camera_action_frame_pair_side(Fn80052B24Object *object) {
     }
 
     case 3:
-        battle_actors_stop_all(0);
-        battle_actors_limit_speed_overwrite(data->first_00, data->second_04);
+        battle_characters_unfade_all(0);
+        battle_characters_set_fade_near_eye(data->first_00, data->second_04);
         break;
     }
 }

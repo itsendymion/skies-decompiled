@@ -4,7 +4,7 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
 
-typedef struct Fn800EC210Grid {
+typedef struct SonarMapMarkAroundCursorGrid {
     s16 ready_00;
     u8 pad_02[2];
     s16 row_04;
@@ -13,30 +13,30 @@ typedef struct Fn800EC210Grid {
     u8 cells_2C[8][9];
     s16 value_74;
     u8 pad_76[2];
-} Fn800EC210Grid;
+} SonarMapMarkAroundCursorGrid;
 
-typedef struct Fn800EC210Marker {
+typedef struct SonarMapMarkAroundCursorMarker {
     u16 shown_00;
     u8 pad_02[2];
     s32 row_04;
     s32 column_08;
-} Fn800EC210Marker;
+} SonarMapMarkAroundCursorMarker;
 
-typedef struct Fn800EC210State {
+typedef struct SonarMapMarkAroundCursorState {
     u8 pad_0000[0x1C94];
     s16 ping_1C94;
     s16 selection_1C96;
-} Fn800EC210State;
+} SonarMapMarkAroundCursorState;
 
-extern Fn800EC210Grid sonar_map_grid;
-extern Fn800EC210Marker sonar_map_markers[3];
-extern Fn800EC210State *sonar_map_data;
+extern SonarMapMarkAroundCursorGrid sonar_map_grid;
+extern SonarMapMarkAroundCursorMarker sonar_map_markers[3];
+extern SonarMapMarkAroundCursorState *sonar_map_data;
 
 extern void sonar_map_cell_start_transition(s16 horizontal, s16 vertical, u32 flags, s32 delay);
 void sonar_map_mark_around_cursor(void)
 {
-    Fn800EC210Grid *grid;
-    Fn800EC210Marker *marker;
+    SonarMapMarkAroundCursorGrid *grid;
+    SonarMapMarkAroundCursorMarker *marker;
     s16 i;
     s16 j;
     s16 k;

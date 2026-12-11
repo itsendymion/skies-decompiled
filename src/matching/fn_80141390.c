@@ -3,20 +3,20 @@ typedef unsigned char u8;
 typedef signed int s32;
 typedef unsigned int u32;
 
-typedef struct Fn80141390State {
+typedef struct ShipCommandListCursorStepState {
     u8 pad_00[3];
     s8 selection_03;
     u8 pad_04[7];
     s8 moving_0B;
-} Fn80141390State;
+} ShipCommandListCursorStepState;
 
-typedef struct Fn80141390Pad {
+typedef struct ShipCommandListCursorStepPad {
     u32 held_00;
     u8 pad_04[4];
     u32 pressed_08;
-} Fn80141390Pad;
+} ShipCommandListCursorStepPad;
 
-extern Fn80141390Pad *pad_record_table[];
+extern ShipCommandListCursorStepPad *pad_record_table[];
 
 /* Caller-side view: the party stats bytes read below are signed. */
 extern s8 *ship_party_record(void);
@@ -121,7 +121,7 @@ static inline int maximum_selection(void) {
     return 5;
 }
 
-int ship_command_list_cursor_step(Fn80141390State *state) {
+int ship_command_list_cursor_step(ShipCommandListCursorStepState *state) {
     int result;
 
     result = 9;

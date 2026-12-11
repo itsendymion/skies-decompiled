@@ -2,29 +2,29 @@ typedef float f32;
 typedef signed short s16;
 typedef unsigned int u32;
 
-typedef struct Fn801E4DA0Point {
+typedef struct ScreenRectDrawGradientPoint {
     f32 x;
     f32 y;
-} Fn801E4DA0Point;
+} ScreenRectDrawGradientPoint;
 
-typedef struct Fn801E4DA0Packet {
-    Fn801E4DA0Point *points;
+typedef struct ScreenRectDrawGradientPacket {
+    ScreenRectDrawGradientPoint *points;
     u32 *colors;
     int flags;
     int count;
-} Fn801E4DA0Packet;
+} ScreenRectDrawGradientPacket;
 
 extern f32 screen_depth_map_range(f32 arg0);
-extern void sprite_draw_polygon(Fn801E4DA0Packet *packet, int count, int flags, f32 arg3);
+extern void sprite_draw_polygon(ScreenRectDrawGradientPacket *packet, int count, int flags, f32 arg3);
 
 /*
  * Draws a screen rectangle with four corner colours (TL, TR, BL, BR) as an
  * untextured polygon at a depth mapped by screen_depth_map_range.
  */
 void screen_rect_draw_gradient(u32 *arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, f32 arg5) {
-    Fn801E4DA0Packet packet;
+    ScreenRectDrawGradientPacket packet;
     u32 colors[4];
-    Fn801E4DA0Point points[4];
+    ScreenRectDrawGradientPoint points[4];
 
     if (arg1 < 0) {
         arg1 = 0;

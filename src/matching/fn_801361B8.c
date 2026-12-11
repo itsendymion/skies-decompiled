@@ -1,22 +1,22 @@
 typedef signed char s8;
 
-typedef struct Fn80131658Command {
+typedef struct ShipChoiceGridSetSlotAndRowCommand {
     s8 row;
     s8 column;
     s8 slot;
     s8 value;
     s8 row_value;
-} Fn80131658Command;
+} ShipChoiceGridSetSlotAndRowCommand;
 
-extern void ship_choice_grid_set_slot_and_row(Fn80131658Command *command);
+extern void ship_choice_grid_set_slot_and_row(ShipChoiceGridSetSlotAndRowCommand *command);
 extern void ship_choice_grid_set_cell_value(s8 row, s8 column, unsigned char value);
 extern int ship_command_adjust_value_by_pad(int first, int second, int value, int mode);
 
 int ship_command_columns_init_range(int first, int row, int column, int last_row, int mode) {
-    Fn80131658Command fourth_command;
-    Fn80131658Command first_command;
-    Fn80131658Command second_command;
-    Fn80131658Command third_command;
+    ShipChoiceGridSetSlotAndRowCommand fourth_command;
+    ShipChoiceGridSetSlotAndRowCommand first_command;
+    ShipChoiceGridSetSlotAndRowCommand second_command;
+    ShipChoiceGridSetSlotAndRowCommand third_command;
     int result;
     int value;
     int current;

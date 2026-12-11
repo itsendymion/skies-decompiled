@@ -6,29 +6,29 @@ typedef struct {
     s32 field_0;
     s32 field_4;
     u8 field_8;
-} Fn80195540Out;
+} FieldMenuBuildCurrentQueryOut;
 
 typedef struct {
     u8 pad_0[0x14];
     s32 field_14;
     u8 pad_18[0x2C];
     s32 field_44;
-} Fn80195540Entry;
+} FieldMenuBuildCurrentQueryEntry;
 
 extern u8 menu_page_records[];
 extern s8 game_progress[];
 
-extern void inventory_query_equipment(Fn80195540Out *);
-extern void inventory_query_items(Fn80195540Out *);
-extern void inventory_query_arts(Fn80195540Out *);
-extern void inventory_query_special_arts(Fn80195540Out *);
+extern void inventory_query_equipment(FieldMenuBuildCurrentQueryOut *);
+extern void inventory_query_items(FieldMenuBuildCurrentQueryOut *);
+extern void inventory_query_arts(FieldMenuBuildCurrentQueryOut *);
+extern void inventory_query_special_arts(FieldMenuBuildCurrentQueryOut *);
 
-void *field_menu_build_current_query(Fn80195540Out *out) {
+void *field_menu_build_current_query(FieldMenuBuildCurrentQueryOut *out) {
     s32 index;
     s32 mode;
     s32 table_index;
     s8 call_index;
-    Fn80195540Entry *entry;
+    FieldMenuBuildCurrentQueryEntry *entry;
     s32 value;
 
     index = *(s32 *)(menu_page_records + 0x7C);
@@ -54,7 +54,7 @@ void *field_menu_build_current_query(Fn80195540Out *out) {
         break;
     }
 
-    entry = (Fn80195540Entry *)(menu_page_records + table_index * 0x78);
+    entry = (FieldMenuBuildCurrentQueryEntry *)(menu_page_records + table_index * 0x78);
     {
         s32 field_14 = entry->field_14;
         s32 field_44 = entry->field_44;

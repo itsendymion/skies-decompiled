@@ -4,36 +4,36 @@ typedef unsigned short u16;
 typedef unsigned char u8;
 typedef float f32;
 
-typedef struct Fn80296680Track {
+typedef struct VertexStreamBlendAttributeChunkTrack {
     u8 field_00[6];
     u16 stream;
-} Fn80296680Track;
+} VertexStreamBlendAttributeChunkTrack;
 
-typedef struct Fn80296680State {
+typedef struct VertexStreamBlendAttributeChunkState {
     u32 field_00;
     f32 field_04;
     u32 field_08;
     s32 field_0C;
-    Fn80296680Track *track;
+    VertexStreamBlendAttributeChunkTrack *track;
     u32 generation;
     u32 index;
-} Fn80296680State;
+} VertexStreamBlendAttributeChunkState;
 
-typedef struct Fn80296680Blend {
+typedef struct VertexStreamBlendAttributeChunkBlend {
     u32 generation;
     u32 first;
     u32 second;
     f32 weight;
-} Fn80296680Blend;
+} VertexStreamBlendAttributeChunkBlend;
 
-typedef struct Fn80296680Resource {
+typedef struct VertexStreamBlendAttributeChunkResource {
     u16 **streams;
     u32 metadata;
-} Fn80296680Resource;
+} VertexStreamBlendAttributeChunkResource;
 
-extern Fn80296680State *vertex_stream_active;
-extern Fn80296680Blend *vertex_stream_work_area;
-extern Fn80296680Resource **lbl_80347E80;
+extern VertexStreamBlendAttributeChunkState *vertex_stream_active;
+extern VertexStreamBlendAttributeChunkBlend *vertex_stream_work_area;
+extern VertexStreamBlendAttributeChunkResource **lbl_80347E80;
 
 extern void vertex_stream_blend_between_keys(u8 *dst, u8 *src0, u8 *src1, f32 weight, s32 format_count);
 
@@ -43,7 +43,7 @@ void vertex_stream_blend_attribute_chunk(void *destination, u8 format)
     s32 stride;
     s32 count;
     s32 packed;
-    Fn80296680Blend *blend = &vertex_stream_work_area[vertex_stream_active->index];
+    VertexStreamBlendAttributeChunkBlend *blend = &vertex_stream_work_area[vertex_stream_active->index];
     s32 sourceFormat;
     u32 stream = vertex_stream_active->track->stream;
     u16 *first = (*lbl_80347E80)[blend->first].streams[stream];

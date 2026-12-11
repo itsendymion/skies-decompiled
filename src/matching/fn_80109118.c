@@ -5,27 +5,27 @@ typedef struct {
     char pad0[0x4];
     u32 key4;
     char pad8[0x60];
-} Fn80109118Record;
-typedef struct { u32 count0; Fn80109118Record *records4; } Fn80109118Block;
-typedef struct Fn80109118Node {
+} RouteFileDropNodeRecord;
+typedef struct { u32 count0; RouteFileDropNodeRecord *records4; } RouteFileDropNodeBlock;
+typedef struct RouteFileDropNodeNode {
     int id0;
-    Fn80109118Block *block4;
+    RouteFileDropNodeBlock *block4;
     char pad8[0x28];
-    struct Fn80109118Node *next30;
-} Fn80109118Node;
+    struct RouteFileDropNodeNode *next30;
+} RouteFileDropNodeNode;
 
-extern Fn80109118Record **field_record_index;
-extern Fn80109118Node *field_data_registry;
+extern RouteFileDropNodeRecord **field_record_index;
+extern RouteFileDropNodeNode *field_data_registry;
 extern void arena_free_list0_clone(void *ptr);
 extern void *memset(void *dest, int value, size_t count);
 extern void ship_shared_table_release_finished(void);
 
-void route_file_drop_node(int id, Fn80109118Block *target) {
-    Fn80109118Node **link;
-    Fn80109118Node *node;
-    Fn80109118Block *block;
+void route_file_drop_node(int id, RouteFileDropNodeBlock *target) {
+    RouteFileDropNodeNode **link;
+    RouteFileDropNodeNode *node;
+    RouteFileDropNodeBlock *block;
     u32 count;
-    Fn80109118Record *record;
+    RouteFileDropNodeRecord *record;
     u32 key;
 
     link = &field_data_registry;

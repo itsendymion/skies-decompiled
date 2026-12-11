@@ -3,7 +3,7 @@ typedef signed short s16;
 typedef signed int s32;
 typedef unsigned int u32;
 
-typedef struct Fn801D74FCPad {
+typedef struct ControllerUpdateDirectionsPad {
     u32 held_00;
     u32 notHeld_04;
     u32 pressed_08;
@@ -14,12 +14,12 @@ typedef struct Fn801D74FCPad {
     s16 stickY_16;
     s16 substickX_18;
     s16 substickY_1A;
-} Fn801D74FCPad;
+} ControllerUpdateDirectionsPad;
 
-extern Fn801D74FCPad pad_records[4];
-extern Fn801D74FCPad *pad_record_table[6];
-extern Fn801D74FCPad pad_active_raw_copy;
-extern Fn801D74FCPad pad_active_copy;
+extern ControllerUpdateDirectionsPad pad_records[4];
+extern ControllerUpdateDirectionsPad *pad_record_table[6];
+extern ControllerUpdateDirectionsPad pad_active_raw_copy;
+extern ControllerUpdateDirectionsPad pad_active_copy;
 extern s8 pad_button_hold_frames[4][12];
 extern s32 active_pad_index;
 extern u32 stick_direction_previous;
@@ -34,7 +34,7 @@ extern void memcpy(void *destination, const void *source, u32 size);
 
 void controller_update_directions(void)
 {
-    Fn801D74FCPad *pad;
+    ControllerUpdateDirectionsPad *pad;
     u32 direction;
     u32 held;
     u32 mask;
@@ -46,7 +46,7 @@ void controller_update_directions(void)
     pad_record_table[1] = &pad_records[1];
     pad_record_table[2] = &pad_records[2];
     pad_record_table[3] = &pad_records[3];
-    memcpy(&pad_active_raw_copy, pad_record_table[active_pad_index], sizeof(Fn801D74FCPad));
+    memcpy(&pad_active_raw_copy, pad_record_table[active_pad_index], sizeof(ControllerUpdateDirectionsPad));
     pad_record_table[5] = &pad_active_raw_copy;
 
     direction = 0;
@@ -113,6 +113,6 @@ void controller_update_directions(void)
         i++;
     } while (i < 4);
 
-    memcpy(&pad_active_copy, pad_record_table[active_pad_index], sizeof(Fn801D74FCPad));
+    memcpy(&pad_active_copy, pad_record_table[active_pad_index], sizeof(ControllerUpdateDirectionsPad));
     pad_record_table[0] = &pad_active_copy;
 }

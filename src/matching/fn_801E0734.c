@@ -7,36 +7,36 @@ typedef struct Vec3f {
     f32 z;
 } Vec3f;
 
-typedef struct Fn801E0734Result {
+typedef struct VertexSetMoveTowardPlaneResult {
     f32 distance;
     Vec3f position;
     Vec3f direction;
-} Fn801E0734Result;
+} VertexSetMoveTowardPlaneResult;
 
-typedef struct Fn801E0734Plane {
+typedef struct VertexSetMoveTowardPlanePlane {
     Vec3f point;
     Vec3f normal;
-} Fn801E0734Plane;
+} VertexSetMoveTowardPlanePlane;
 
-typedef struct Fn801E0734Bounds {
+typedef struct VertexSetMoveTowardPlaneBounds {
     Vec3f min;
     Vec3f max;
     f32 scale;
-} Fn801E0734Bounds;
+} VertexSetMoveTowardPlaneBounds;
 
 extern const f32 lbl_8034BF28;
 extern const f32 lbl_8034BF58;
 
-extern f32 vertex_set_box_attenuation(Vec3f *point, Fn801E0734Bounds *bounds);
-extern f32 geometry_point_line_distance(Vec3f *point, Fn801E0734Plane *plane,
+extern f32 vertex_set_box_attenuation(Vec3f *point, VertexSetMoveTowardPlaneBounds *bounds);
+extern f32 geometry_point_line_distance(Vec3f *point, VertexSetMoveTowardPlanePlane *plane,
                       Vec3f *intersection);
 extern f32 math_signed_sqrt(double value);
 extern void render_matrix_transform_point(const void *matrix, Vec3f *input, Vec3f *output);
 extern void render_matrix_transform_direction(void *matrix, Vec3f *input, Vec3f *output);
 extern f32 vector_normalise(Vec3f *vector);
 
-void vertex_set_move_toward_plane(Fn801E0734Result *result, Fn801E0734Plane *plane,
-                 void *matrix, Fn801E0734Bounds *bounds)
+void vertex_set_move_toward_plane(VertexSetMoveTowardPlaneResult *result, VertexSetMoveTowardPlanePlane *plane,
+                 void *matrix, VertexSetMoveTowardPlaneBounds *bounds)
 {
     Vec3f transformed;
     Vec3f intersection;

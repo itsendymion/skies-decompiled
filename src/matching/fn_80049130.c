@@ -8,34 +8,34 @@ typedef struct {
     f32 x;
     f32 y;
     f32 z;
-} Fn80049130Vec3;
+} BattleTrailTaskSpawnFromPayloadVec3;
 
 typedef struct {
     u32 words_00[4];
-} Fn80049130Header;
+} BattleTrailTaskSpawnFromPayloadHeader;
 
 typedef struct {
-    Fn80049130Header header_00;
+    BattleTrailTaskSpawnFromPayloadHeader header_00;
     u8 pad_10[0x04];
-    Fn80049130Vec3 position_14;
+    BattleTrailTaskSpawnFromPayloadVec3 position_14;
     u8 pad_20[0x10];
-} Fn80049130Block;
+} BattleTrailTaskSpawnFromPayloadBlock;
 
-typedef struct Fn80049130Source {
-    Fn80049130Header header_00;
+typedef struct BattleTrailTaskSpawnFromPayloadSource {
+    BattleTrailTaskSpawnFromPayloadHeader header_00;
     u8 pad_10[0x46];
     s16 value_56;
-} Fn80049130Source;
+} BattleTrailTaskSpawnFromPayloadSource;
 
-typedef struct Fn80049130Record {
+typedef struct BattleTrailTaskSpawnFromPayloadRecord {
     u8 pad_00[0x04];
     u32 value_04;
     void *data_08;
     u8 pad_0C[0x10];
-    Fn80049130Source *source_1C;
-} Fn80049130Record;
+    BattleTrailTaskSpawnFromPayloadSource *source_1C;
+} BattleTrailTaskSpawnFromPayloadRecord;
 
-typedef struct Fn80049130State {
+typedef struct BattleTrailTaskSpawnFromPayloadState {
     u8 pad_00[0x02];
     s16 current_02;
     s16 limit_04;
@@ -43,55 +43,55 @@ typedef struct Fn80049130State {
     u32 value_0C;
     void *data_10;
     u32 handle_14;
-    Fn80049130Block block_18;
-} Fn80049130State;
+    BattleTrailTaskSpawnFromPayloadBlock block_18;
+} BattleTrailTaskSpawnFromPayloadState;
 
-typedef struct Fn80049130Common {
+typedef struct BattleTrailTaskSpawnFromPayloadCommon {
     u8 pad_00[0x10];
     u8 *owner_10;
     u8 pad_14[0x08];
-    Fn80049130Vec3 position_1C;
+    BattleTrailTaskSpawnFromPayloadVec3 position_1C;
     u8 pad_28[0x24];
-} Fn80049130Common;
+} BattleTrailTaskSpawnFromPayloadCommon;
 
-typedef struct Fn80049130Payload {
-    Fn80049130Common common_00;
+typedef struct BattleTrailTaskSpawnFromPayloadPayload {
+    BattleTrailTaskSpawnFromPayloadCommon common_00;
     void *record_4C;
     void *resource_50;
     s32 marker_54;
-} Fn80049130Payload;
+} BattleTrailTaskSpawnFromPayloadPayload;
 
-typedef struct Fn80049130Task {
+typedef struct BattleTrailTaskSpawnFromPayloadTask {
     u8 pad_00[0x24];
-    Fn80049130Payload *payload_24;
-} Fn80049130Task;
+    BattleTrailTaskSpawnFromPayloadPayload *payload_24;
+} BattleTrailTaskSpawnFromPayloadTask;
 
-extern void battle_trail_copy_task(Fn80049130Task *task);
-extern Fn80049130Task *battle_task_node_create_counted(void (*callback)(Fn80049130Task *));
+extern void battle_trail_copy_task(BattleTrailTaskSpawnFromPayloadTask *task);
+extern BattleTrailTaskSpawnFromPayloadTask *battle_task_node_create_counted(void (*callback)(BattleTrailTaskSpawnFromPayloadTask *));
 extern void arena_allocate_filled(void *slot, s32 size, s32 flags);
-extern void battle_vector_copy(const Fn80049130Vec3 *source, Fn80049130Vec3 *destination);
+extern void battle_vector_copy(const BattleTrailTaskSpawnFromPayloadVec3 *source, BattleTrailTaskSpawnFromPayloadVec3 *destination);
 extern void *arena_allocate_tracked(s32 size);
 extern void *memset(void *destination, s32 value, u32 size);
 extern void *memcpy(void *destination, const void *source, u32 size);
 extern void battle_parse_save_command_name(void *source, u32 *result);
 
-void battle_trail_task_spawn_from_payload(Fn80049130Task *task)
+void battle_trail_task_spawn_from_payload(BattleTrailTaskSpawnFromPayloadTask *task)
 {
-    Fn80049130State *state;
-    Fn80049130Task *child;
-    Fn80049130Payload *spawned;
-    Fn80049130Record *record;
+    BattleTrailTaskSpawnFromPayloadState *state;
+    BattleTrailTaskSpawnFromPayloadTask *child;
+    BattleTrailTaskSpawnFromPayloadPayload *spawned;
+    BattleTrailTaskSpawnFromPayloadRecord *record;
     u32 value;
     void *data;
-    Fn80049130Payload *payload;
+    BattleTrailTaskSpawnFromPayloadPayload *payload;
     s16 limit;
-    Fn80049130Source *source;
-    Fn80049130Block block;
+    BattleTrailTaskSpawnFromPayloadSource *source;
+    BattleTrailTaskSpawnFromPayloadBlock block;
     u32 handle;
 
     payload = task->payload_24;
-    record = (Fn80049130Record *)payload->record_4C;
-    memset(&block, 0, sizeof(Fn80049130Block));
+    record = (BattleTrailTaskSpawnFromPayloadRecord *)payload->record_4C;
+    memset(&block, 0, sizeof(BattleTrailTaskSpawnFromPayloadBlock));
     battle_vector_copy(&payload->common_00.position_1C, &block.position_14);
     source = record->source_1C;
     block.header_00 = source->header_00;
@@ -99,11 +99,11 @@ void battle_trail_task_spawn_from_payload(Fn80049130Task *task)
     limit = source->value_56;
     value = record->value_04;
     child = battle_task_node_create_counted(battle_trail_copy_task);
-    arena_allocate_filled(&child->payload_24, sizeof(Fn80049130Payload), 0);
+    arena_allocate_filled(&child->payload_24, sizeof(BattleTrailTaskSpawnFromPayloadPayload), 0);
     spawned = child->payload_24;
     spawned->common_00 = task->payload_24->common_00;
-    arena_allocate_filled(&spawned->record_4C, sizeof(Fn80049130State), 0);
-    state = (Fn80049130State *)spawned->record_4C;
+    arena_allocate_filled(&spawned->record_4C, sizeof(BattleTrailTaskSpawnFromPayloadState), 0);
+    state = (BattleTrailTaskSpawnFromPayloadState *)spawned->record_4C;
     state->block_18 = block;
     state->value_0C = value;
     if (data != 0) {

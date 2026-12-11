@@ -1,13 +1,13 @@
-typedef struct Fn8009009CVec3 {
+typedef struct VectorSetLengthVec3 {
     float x;
     float y;
     float z;
-} Fn8009009CVec3;
+} VectorSetLengthVec3;
 
 extern float lbl_80348B38;
 extern float math_signed_sqrt(double value);
 
-void vector_set_length(Fn8009009CVec3* vector, float length) {
+void vector_set_length(VectorSetLengthVec3* vector, float length) {
     float scale;
 
     if (lbl_80348B38 == vector->x && lbl_80348B38 == vector->y &&

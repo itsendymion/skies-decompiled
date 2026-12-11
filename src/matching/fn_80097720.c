@@ -2,15 +2,15 @@ typedef unsigned char u8;
 typedef unsigned int u32;
 typedef signed int s32;
 
-typedef struct Fn80097720FileInfo {
+typedef struct EncounterSoundLoaderFileInfo {
     u8 pad_00[0x34];
     u32 length_34;
     u8 pad_38[4];
-} Fn80097720FileInfo;
+} EncounterSoundLoaderFileInfo;
 
-typedef struct Fn80097720Record {
+typedef struct EncounterSoundLoaderRecord {
     u8 pad_00[0x40];
-} Fn80097720Record;
+} EncounterSoundLoaderRecord;
 
 extern u32 encounter_sound_load_phase;
 extern s32 boss_bank_is_m0462;
@@ -22,12 +22,12 @@ extern s32 boss_music_m0462_layout;
 extern s32 battle_bank_is_boss;
 
 extern void encounter_sound_load_start(void);
-extern s32 fn_8023CD10(Fn80097720FileInfo *file_info);
-extern s32 fn_8023A8E0(Fn80097720FileInfo *file_info);
-extern void sound_track_load_and_wait(Fn80097720Record *record, void *buffer, u32 size);
-extern s32 fn_8023A818(Fn80097720Record *record, Fn80097720FileInfo *file_info);
+extern s32 fn_8023CD10(EncounterSoundLoaderFileInfo *file_info);
+extern s32 fn_8023A8E0(EncounterSoundLoaderFileInfo *file_info);
+extern void sound_track_load_and_wait(EncounterSoundLoaderRecord *record, void *buffer, u32 size);
+extern s32 fn_8023A818(EncounterSoundLoaderRecord *record, EncounterSoundLoaderFileInfo *file_info);
 extern void *arena_allocate_tracked(u32 size);
-extern s32 fn_8023AB88(Fn80097720FileInfo *file_info, void *buffer, u32 length, s32 offset,
+extern s32 fn_8023AB88(EncounterSoundLoaderFileInfo *file_info, void *buffer, u32 length, s32 offset,
                        void *callback, s32 priority);
 extern s32 sound_bank_mode_get(void);
 extern s32 party_is_healthy(void);
@@ -37,10 +37,10 @@ extern void music_queue_request(s32 a, s32 b, s32 c);
 
 /* The intro loader's private state: two DVD file infos and two resource
  * records, translation-unit-local in retail (one section base). */
-static Fn80097720FileInfo encounter_stv_file_info;
-static Fn80097720FileInfo lbl_80303284;
-static Fn80097720Record lbl_803032C0;
-static Fn80097720Record lbl_80303300;
+static EncounterSoundLoaderFileInfo encounter_stv_file_info;
+static EncounterSoundLoaderFileInfo lbl_80303284;
+static EncounterSoundLoaderRecord lbl_803032C0;
+static EncounterSoundLoaderRecord lbl_80303300;
 
 /* Matching-only emission-order aid: the objects are laid out in address
  * order although this function touches the second file first; the selector

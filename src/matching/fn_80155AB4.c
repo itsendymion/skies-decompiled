@@ -1,10 +1,10 @@
 typedef struct {
     int field_0;
     void *field_4;
-} Fn80155AB4Entry;
+} ShipPcmStreamTakeAndStartEntry;
 
 extern int ship_pcm_stream_take_index;
-extern Fn80155AB4Entry ship_pcm_streams[1];
+extern ShipPcmStreamTakeAndStartEntry ship_pcm_streams[1];
 extern char ship_se_prepare_miss_message[];
 extern char ship_se_preparing_message[];
 
@@ -16,7 +16,7 @@ extern void sound_request_stop_by_id(void *);
 /* Takes the prepared PCM stream for sound `arg0` from the one-entry ring and
  * starts it; returns its handle, or 0 on a sequence mismatch. */
 void *ship_pcm_stream_take_and_start(int arg0) {
-    Fn80155AB4Entry *entry = &ship_pcm_streams[ship_pcm_stream_take_index];
+    ShipPcmStreamTakeAndStartEntry *entry = &ship_pcm_streams[ship_pcm_stream_take_index];
 
     if (entry->field_0 != arg0) {
         /* "SE preparation sequence miss %d" */

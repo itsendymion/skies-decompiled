@@ -2,33 +2,33 @@ typedef signed char s8;
 typedef signed short s16;
 typedef unsigned int u32;
 
-typedef struct Fn80008F08Payload {
+typedef struct BattleMatchTableFindPayload {
     s16 first;
     s16 pad02;
     s16 second;
-} Fn80008F08Payload;
+} BattleMatchTableFindPayload;
 
-typedef struct Fn80008F08Record {
+typedef struct BattleMatchTableFindRecord {
     s16 first;
     s16 second;
     char pad04[8];
-    Fn80008F08Payload* payload;
-} Fn80008F08Record;
+    BattleMatchTableFindPayload* payload;
+} BattleMatchTableFindRecord;
 
 extern int battle_kind_sub_match(s16, s16, int, int);
 
 int battle_match_table_find(
-    Fn80008F08Record* records,
+    BattleMatchTableFindRecord* records,
     int first,
     int second,
     s16 filterFirst,
     s16 filterSecond,
     s8 mode,
-    Fn80008F08Record** out
+    BattleMatchTableFindRecord** out
 ) {
-    Fn80008F08Record* record;
+    BattleMatchTableFindRecord* record;
     int localMode;
-    Fn80008F08Payload* payload;
+    BattleMatchTableFindPayload* payload;
     u32 filterKey;
     u32 recordKey;
     int matched = 0;

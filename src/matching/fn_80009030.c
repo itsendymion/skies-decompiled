@@ -1,28 +1,28 @@
 typedef signed short s16;
 
-typedef struct Fn80009030Payload {
+typedef struct BattleMatchTableCountPayload {
     s16 first;
     s16 pad02;
     s16 second;
-} Fn80009030Payload;
+} BattleMatchTableCountPayload;
 
-typedef struct Fn80009030Record {
+typedef struct BattleMatchTableCountRecord {
     s16 first;
     s16 second;
     char pad04[8];
-    Fn80009030Payload* payload;
-} Fn80009030Record;
+    BattleMatchTableCountPayload* payload;
+} BattleMatchTableCountRecord;
 
 extern int battle_kind_sub_match(s16, s16, int, int);
 
 int battle_match_table_count(
-    Fn80009030Record* records,
+    BattleMatchTableCountRecord* records,
     int first,
     int second,
     s16 filterFirst,
     s16 filterSecond
 ) {
-    Fn80009030Record* record;
+    BattleMatchTableCountRecord* record;
     unsigned int filterKey;
     int count = 0;
     int filterEnabled = 0;

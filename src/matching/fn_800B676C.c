@@ -106,17 +106,17 @@ typedef struct ProjectionPair {
     Vec2 b;
 } ProjectionPair;
 
-typedef enum Bool800B676C {
+typedef enum RouteRibbonDrawBool {
     BOOL_800B676C_FALSE,
     BOOL_800B676C_TRUE
-} Bool800B676C;
+} RouteRibbonDrawBool;
 
 static inline s32 is_special_course(s32 course)
 {
     return course >= 500 && course < 600;
 }
 
-static inline Bool800B676C normalize_special(s32 value)
+static inline RouteRibbonDrawBool normalize_special(s32 value)
 {
     return value != 0;
 }
@@ -240,7 +240,7 @@ void route_ribbon_draw(Owner *owner)
     draw_context_push(context);
 
     {
-        Bool800B676C special = BOOL_800B676C_FALSE;
+        RouteRibbonDrawBool special = BOOL_800B676C_FALSE;
 
         render.resource_28 = 0;
         route = (RouteState *)party_route;

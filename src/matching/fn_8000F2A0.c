@@ -1,18 +1,18 @@
-typedef struct Fn8000F2A0Node Fn8000F2A0Node;
+typedef struct BattleNinjaTreeApplyColourNode BattleNinjaTreeApplyColourNode;
 
-struct Fn8000F2A0Node {
+struct BattleNinjaTreeApplyColourNode {
     char pad_00[0x2C];
-    Fn8000F2A0Node *child_2C;
-    Fn8000F2A0Node *child_30;
+    BattleNinjaTreeApplyColourNode *child_2C;
+    BattleNinjaTreeApplyColourNode *child_30;
 };
 
-extern int chunk_edit_find_next_chunk(int kind, Fn8000F2A0Node *object,
+extern int chunk_edit_find_next_chunk(int kind, BattleNinjaTreeApplyColourNode *object,
                        void **current, void **next,
                        int first, int arg5, int arg6);
-extern void chunk_edit_write_material_words(Fn8000F2A0Node *object, int value, int channel,
+extern void chunk_edit_write_material_words(BattleNinjaTreeApplyColourNode *object, int value, int channel,
                         int mode, int layer, int unused);
 
-void battle_ninja_tree_apply_colour(Fn8000F2A0Node *root, int mask, void *value,
+void battle_ninja_tree_apply_colour(BattleNinjaTreeApplyColourNode *root, int mask, void *value,
                  int mode, int flags)
 {
     void *current;

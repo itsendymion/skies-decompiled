@@ -10,12 +10,12 @@ typedef struct {
     u16 field_24;
     u16 field_26;
     u16 field_28;
-} Fn8029D698State;
+} MaterialApplyMaterialChunkState;
 
 extern u32 material_blend_override;
 extern u32 chunk_draw_flags;
 extern float scene_diffuse_offset[4];
-extern Fn8029D698State render_state_current;
+extern MaterialApplyMaterialChunkState render_state_current;
 extern u32 lbl_802DAD78[12];
 
 extern void colour_pack_argb_to_rgba(void *arg0, void *arg1);

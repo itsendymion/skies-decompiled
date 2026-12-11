@@ -2,59 +2,59 @@ typedef unsigned short u16;
 typedef unsigned char u8;
 typedef unsigned int u32;
 
-typedef union Fn8009B6B8Word {
+typedef union EffectCmdVertexProjectionWord {
     u32 word;
     float value;
-} Fn8009B6B8Word;
+} EffectCmdVertexProjectionWord;
 
-typedef struct Fn8009B6B8Pair {
-    Fn8009B6B8Word first;
-    Fn8009B6B8Word second;
-} Fn8009B6B8Pair;
+typedef struct EffectCmdVertexProjectionPair {
+    EffectCmdVertexProjectionWord first;
+    EffectCmdVertexProjectionWord second;
+} EffectCmdVertexProjectionPair;
 
-typedef struct Fn8009B6B8Value {
+typedef struct EffectCmdVertexProjectionValue {
     u16 field_00;
     u8 pad_02[2];
-    Fn8009B6B8Pair field_04;
-    Fn8009B6B8Pair field_0C;
-    Fn8009B6B8Pair field_14;
+    EffectCmdVertexProjectionPair field_04;
+    EffectCmdVertexProjectionPair field_0C;
+    EffectCmdVertexProjectionPair field_14;
     u32 field_1C;
     u32 field_20;
-    Fn8009B6B8Pair field_24;
-    Fn8009B6B8Pair field_2C;
-    Fn8009B6B8Pair field_34;
-    Fn8009B6B8Pair field_3C;
+    EffectCmdVertexProjectionPair field_24;
+    EffectCmdVertexProjectionPair field_2C;
+    EffectCmdVertexProjectionPair field_34;
+    EffectCmdVertexProjectionPair field_3C;
     u32 field_44;
-} Fn8009B6B8Value;
+} EffectCmdVertexProjectionValue;
 
-typedef struct Fn8009B6B8Record {
-    Fn8009B6B8Pair field_00;
-    Fn8009B6B8Pair field_08;
-    Fn8009B6B8Pair field_10;
-    Fn8009B6B8Pair field_18;
-    Fn8009B6B8Pair field_20;
-    Fn8009B6B8Pair field_28;
-    Fn8009B6B8Pair field_30;
+typedef struct EffectCmdVertexProjectionRecord {
+    EffectCmdVertexProjectionPair field_00;
+    EffectCmdVertexProjectionPair field_08;
+    EffectCmdVertexProjectionPair field_10;
+    EffectCmdVertexProjectionPair field_18;
+    EffectCmdVertexProjectionPair field_20;
+    EffectCmdVertexProjectionPair field_28;
+    EffectCmdVertexProjectionPair field_30;
     u32 field_38;
     u32 field_3C;
-} Fn8009B6B8Record;
+} EffectCmdVertexProjectionRecord;
 
 extern const float lbl_80348CF8;
 extern void *model_chunk_skip_known_header(void *value);
-extern Fn8009B6B8Value *vertex_set_build(void *value);
-extern void vertex_set_run_projection(Fn8009B6B8Value *value);
-extern void vertex_set_run_second_projection(Fn8009B6B8Value *value);
+extern EffectCmdVertexProjectionValue *vertex_set_build(void *value);
+extern void vertex_set_run_projection(EffectCmdVertexProjectionValue *value);
+extern void vertex_set_run_second_projection(EffectCmdVertexProjectionValue *value);
 
-int effect_cmd_vertex_projection(void *unused, u8 *object, Fn8009B6B8Record *record)
+int effect_cmd_vertex_projection(void *unused, u8 *object, EffectCmdVertexProjectionRecord *record)
 {
     int result = 0;
-    Fn8009B6B8Value *value = *(Fn8009B6B8Value **)(object + 0x25C);
+    EffectCmdVertexProjectionValue *value = *(EffectCmdVertexProjectionValue **)(object + 0x25C);
 
     if (value == 0) {
         value = vertex_set_build(model_chunk_skip_known_header(*(void **)(object + 0xE4)));
     }
     if (value != 0) {
-        *(Fn8009B6B8Value **)(object + 0x25C) = value;
+        *(EffectCmdVertexProjectionValue **)(object + 0x25C) = value;
         value->field_00 = 1;
         value->field_04 = record->field_00;
         value->field_0C = record->field_08;
@@ -76,16 +76,16 @@ int effect_cmd_vertex_projection(void *unused, u8 *object, Fn8009B6B8Record *rec
     return result;
 }
 
-int effect_cmd_vertex_second_projection(void *unused, u8 *object, Fn8009B6B8Record *record)
+int effect_cmd_vertex_second_projection(void *unused, u8 *object, EffectCmdVertexProjectionRecord *record)
 {
     int result = 0;
-    Fn8009B6B8Value *value = *(Fn8009B6B8Value **)(object + 0x25C);
+    EffectCmdVertexProjectionValue *value = *(EffectCmdVertexProjectionValue **)(object + 0x25C);
 
     if (value == 0) {
         value = vertex_set_build(model_chunk_skip_known_header(*(void **)(object + 0xE4)));
     }
     if (value != 0) {
-        *(Fn8009B6B8Value **)(object + 0x25C) = value;
+        *(EffectCmdVertexProjectionValue **)(object + 0x25C) = value;
         value->field_00 = 0;
         value->field_04 = record->field_00;
         value->field_0C = record->field_08;

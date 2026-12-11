@@ -1,7 +1,7 @@
 typedef unsigned char u8;
 typedef unsigned int u32;
 
-typedef struct Fn8017A510Record {
+typedef struct SettingsScreenStepCursorRecord {
     int field_00;
     int field_04;
     int field_08;
@@ -9,21 +9,21 @@ typedef struct Fn8017A510Record {
     u8 pad_10[0x34];
     int field_44;
     int field_48;
-} Fn8017A510Record;
+} SettingsScreenStepCursorRecord;
 
-typedef struct Fn8017A510Owner {
+typedef struct SettingsScreenStepCursorOwner {
     u8 pad_00[0x24];
-    Fn8017A510Record **slot_24;
-} Fn8017A510Owner;
+    SettingsScreenStepCursorRecord **slot_24;
+} SettingsScreenStepCursorOwner;
 
-typedef struct Fn8017A510Entry {
+typedef struct SettingsScreenStepCursorEntry {
     u8 pad_00[0x10];
     void *value_10;
-} Fn8017A510Entry;
+} SettingsScreenStepCursorEntry;
 
-extern Fn8017A510Owner *field_menu_root;
+extern SettingsScreenStepCursorOwner *field_menu_root;
 extern void *lbl_80347154;
-extern Fn8017A510Entry settings_options[];
+extern SettingsScreenStepCursorEntry settings_options[];
 
 extern int menu_input_fires(void *manager, int input);
 extern int menu_mask_next_enabled(u32 mask, int step, int value, int minimum, int maximum);
@@ -32,7 +32,7 @@ extern void field_menu_set_help_text(void *value);
 
 int settings_screen_step_cursor(void)
 {
-    Fn8017A510Record *record;
+    SettingsScreenStepCursorRecord *record;
 
     record = field_menu_root->slot_24[0];
 

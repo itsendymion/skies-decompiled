@@ -3,19 +3,19 @@ typedef signed int s32;
 typedef unsigned char u8;
 typedef unsigned short u16;
 
-typedef struct Fn80031254Payload {
+typedef struct BattleWorkTaskCreateDerivedPayload {
     void *source_00;
     void *resolved_04;
     u16 state_08;
     s16 value_0A;
     s16 value_0C;
     u16 state_0E;
-} Fn80031254Payload;
+} BattleWorkTaskCreateDerivedPayload;
 
-typedef struct Fn80031254Task {
+typedef struct BattleWorkTaskCreateDerivedTask {
     void *callback_00;
-    struct Fn80031254Task *next_04;
-    struct Fn80031254Task *parent_08;
+    struct BattleWorkTaskCreateDerivedTask *next_04;
+    struct BattleWorkTaskCreateDerivedTask *parent_08;
     void *field_0C;
     s32 size_10;
     s32 index_14;
@@ -25,15 +25,15 @@ typedef struct Fn80031254Task {
     u8 child_count_1B;
     s32 state_1C;
     float value_20;
-    Fn80031254Payload *payload_24;
-} Fn80031254Task;
+    BattleWorkTaskCreateDerivedPayload *payload_24;
+} BattleWorkTaskCreateDerivedTask;
 
 extern void *task_layer4;
 
 extern void battle_pair_task_launch_left(void);
 extern void battle_actor_effective_mode(void *source, s16 *value_a, s16 *value_c);
 extern void *battle_character_resolve_partner(void *source);
-extern Fn80031254Task *task_set_task(void *owner, void (*callback)(void));
+extern BattleWorkTaskCreateDerivedTask *task_set_task(void *owner, void (*callback)(void));
 extern void arena_allocate_filled(void *out, int size, int value);
 
 void battle_work_task_create_derived(void *source)
@@ -41,7 +41,7 @@ void battle_work_task_create_derived(void *source)
     s16 value_a;
     s16 value_c;
     void *resolved;
-    Fn80031254Task *task;
+    BattleWorkTaskCreateDerivedTask *task;
 
     battle_actor_effective_mode(source, &value_a, &value_c);
     resolved = battle_character_resolve_partner(source);

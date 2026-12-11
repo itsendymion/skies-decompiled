@@ -3,7 +3,7 @@ typedef signed int s32;
 typedef unsigned char u8;
 typedef float f32;
 
-typedef struct Fn802287F4Bounce {
+typedef struct InterpSetStartBounce {
     s32 flag_00;
     f32 field_04;
     f32 field_08;
@@ -11,9 +11,9 @@ typedef struct Fn802287F4Bounce {
     f32 field_10;
     f32 field_14;
     f32 field_18;
-} Fn802287F4Bounce;
+} InterpSetStartBounce;
 
-typedef struct Fn802287F4Track {
+typedef struct InterpSetStartTrack {
     s32 active_00;
     u8 pad_04[0x04];
     f32 start_08;
@@ -29,10 +29,10 @@ typedef struct Fn802287F4Track {
     f32 from_34;
     f32 delta_38;
     f32 speed_3C;
-    Fn802287F4Bounce bounce_40;
-} Fn802287F4Track;
+    InterpSetStartBounce bounce_40;
+} InterpSetStartTrack;
 
-typedef struct Fn802287F4Sequence {
+typedef struct InterpSetStartSequence {
     s32 playing_00;
     u8 pad_04[0x02];
     s16 frames_06;
@@ -40,13 +40,13 @@ typedef struct Fn802287F4Sequence {
     f32 scale_0C;
     u8 pad_10[0x04];
     s16 count_14;
-    Fn802287F4Track *tracks_18;
-} Fn802287F4Sequence;
+    InterpSetStartTrack *tracks_18;
+} InterpSetStartSequence;
 
-void interp_set_start(Fn802287F4Sequence *sequence, s32 frames, f32 scale)
+void interp_set_start(InterpSetStartSequence *sequence, s32 frames, f32 scale)
 {
-    Fn802287F4Track *track;
-    Fn802287F4Bounce *bounce;
+    InterpSetStartTrack *track;
+    InterpSetStartBounce *bounce;
     s32 count;
     s32 i;
     f32 change;

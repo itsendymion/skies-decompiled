@@ -4,7 +4,7 @@ typedef signed int s32;
 typedef unsigned char u8;
 typedef unsigned int u32;
 
-typedef struct Fn80046704Config {
+typedef struct BattleScrollingOverlayTaskConfig {
     u8 pad_00[8];
     u32 model_08;
     u8 pad_0C[4];
@@ -22,9 +22,9 @@ typedef struct Fn80046704Config {
     u8 blue_126;
     u8 green_127;
     u8 red_128;
-} Fn80046704Config;
+} BattleScrollingOverlayTaskConfig;
 
-typedef struct Fn80046704State {
+typedef struct BattleScrollingOverlayTaskState {
     s16 frame_00;
     s16 counter_02;
     u8 pad_04[4];
@@ -33,32 +33,32 @@ typedef struct Fn80046704State {
     s16 offset_x_0E;
     s16 offset_y_10;
     u8 pad_12[2];
-    Fn80046704Config *config_14;
-} Fn80046704State;
+    BattleScrollingOverlayTaskConfig *config_14;
+} BattleScrollingOverlayTaskState;
 
-typedef struct Fn80046704Payload {
+typedef struct BattleScrollingOverlayTaskPayload {
     u8 pad_00[8];
     void *resource_08;
     u8 pad_0C[0x40];
-    Fn80046704State *state_4C;
+    BattleScrollingOverlayTaskState *state_4C;
     s32 model_50;
     s32 marker_54;
-} Fn80046704Payload;
+} BattleScrollingOverlayTaskPayload;
 
-typedef struct Fn80046704Task {
+typedef struct BattleScrollingOverlayTaskTask {
     u8 pad_00[0x18];
     u8 flags_18;
     u8 phase_19;
     u8 pad_1A[0xA];
-    Fn80046704Payload *payload_24;
-} Fn80046704Task;
+    BattleScrollingOverlayTaskPayload *payload_24;
+} BattleScrollingOverlayTaskTask;
 
-typedef struct Fn80046704Globals {
+typedef struct BattleScrollingOverlayTaskGlobals {
     u8 pad_00[0x1C4];
     s32 count_1C4;
-} Fn80046704Globals;
+} BattleScrollingOverlayTaskGlobals;
 
-typedef struct Fn80046704Quad {
+typedef struct BattleScrollingOverlayTaskQuad {
     s16 x0;
     s16 y0;
     s16 x1;
@@ -78,13 +78,13 @@ typedef struct Fn80046704Quad {
     s16 u3;
     s16 v3;
     void *resource;
-} Fn80046704Quad;
+} BattleScrollingOverlayTaskQuad;
 
-typedef struct Fn80046704RenderState {
+typedef struct BattleScrollingOverlayTaskRenderState {
     u32 values[10];
-} Fn80046704RenderState;
+} BattleScrollingOverlayTaskRenderState;
 
-extern Fn80046704Globals battle_state;
+extern BattleScrollingOverlayTaskGlobals battle_state;
 extern const f32 lbl_80348698;
 extern const f32 lbl_8034869C;
 extern const f32 lbl_803486A4;
@@ -92,22 +92,22 @@ extern const f32 lbl_803486A4;
 extern void battle_mld_add_reference(u32 model);
 extern void battle_mld_file_id_release(u32 model);
 extern s16 battle_effect_keyframe_value(s16 counter, void *table, s16 start, s16 end);
-extern void draw_context_init_default(Fn80046704RenderState *render);
-extern s32 draw_context_push(Fn80046704RenderState *render);
+extern void draw_context_init_default(BattleScrollingOverlayTaskRenderState *render);
+extern s32 draw_context_push(BattleScrollingOverlayTaskRenderState *render);
 extern void draw_context_pop(void *arg);
 extern void battle_render_set_blend_from_flags(s32 arg);
 extern s32 battle_render_get_submit_flags(void);
 extern void battle_render_set_submit_flags(s32 mode);
-extern void battle_draw_quad(Fn80046704Quad *quad);
-extern void arena_free_list0_clone(Fn80046704State *state);
-extern void battle_command_task_abort_check(Fn80046704Config *config, u8 *phase);
+extern void battle_draw_quad(BattleScrollingOverlayTaskQuad *quad);
+extern void arena_free_list0_clone(BattleScrollingOverlayTaskState *state);
+extern void battle_command_task_abort_check(BattleScrollingOverlayTaskConfig *config, u8 *phase);
 
-void battle_scrolling_overlay_task(Fn80046704Task *task)
+void battle_scrolling_overlay_task(BattleScrollingOverlayTaskTask *task)
 {
-    Fn80046704Payload *payload = task->payload_24;
-    Fn80046704State *state = payload->state_4C;
-    Fn80046704RenderState render;
-    Fn80046704Quad quad;
+    BattleScrollingOverlayTaskPayload *payload = task->payload_24;
+    BattleScrollingOverlayTaskState *state = payload->state_4C;
+    BattleScrollingOverlayTaskRenderState render;
+    BattleScrollingOverlayTaskQuad quad;
     s32 saved;
 
     switch (task->phase_19) {

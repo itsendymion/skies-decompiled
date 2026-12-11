@@ -1,12 +1,12 @@
 typedef signed char s8;
 typedef unsigned char u8;
 
-typedef struct Entry80194C00 {
+typedef struct CrewRoleNameRecordEntry {
     u8 bytes[9];
-} Entry80194C00;
+} CrewRoleNameRecordEntry;
 
-extern Entry80194C00 lbl_802E98A0[];
+extern CrewRoleNameRecordEntry lbl_802E98A0[];
 
-Entry80194C00* crew_role_name_record(int index) {
+CrewRoleNameRecordEntry* crew_role_name_record(int index) {
     return &lbl_802E98A0[(s8)index];
 }

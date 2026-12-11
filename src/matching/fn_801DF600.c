@@ -1,15 +1,15 @@
 typedef unsigned int u32;
 typedef signed int s32;
 
-typedef struct Fn801DF600Payload {
+typedef struct VertexSetCountPayload {
     void *field_00;
-} Fn801DF600Payload;
+} VertexSetCountPayload;
 
-typedef struct Fn801DF600Node Fn801DF600Node;
+typedef struct VertexSetCountNode VertexSetCountNode;
 
-struct Fn801DF600Node {
+struct VertexSetCountNode {
     u32 flags;
-    Fn801DF600Payload *payload;
+    VertexSetCountPayload *payload;
     u32 field_08;
     u32 field_0C;
     u32 field_10;
@@ -19,13 +19,13 @@ struct Fn801DF600Node {
     u32 field_20;
     u32 field_24;
     u32 field_28;
-    Fn801DF600Node *child;
-    Fn801DF600Node *next;
+    VertexSetCountNode *child;
+    VertexSetCountNode *next;
 };
 
 extern s32 ninja_count_vertices(void *arg0);
 
-void vertex_set_count(Fn801DF600Node *node, s32 *index, s32 *count) {
+void vertex_set_count(VertexSetCountNode *node, s32 *index, s32 *count) {
     s32 value;
 
     if ((node->flags & 0x8) == 0 && node->payload != 0) {

@@ -1,35 +1,35 @@
 typedef unsigned char u8;
 typedef unsigned int u32;
 
-typedef struct Fn801671C0Vec3 {
+typedef struct ActorSyncCollisionListVec3 {
     float x;
     float y;
     float z;
-} Fn801671C0Vec3;
+} ActorSyncCollisionListVec3;
 
-typedef struct Fn801671C0Child {
+typedef struct ActorSyncCollisionListChild {
     u8 pad_00[0x18];
-    Fn801671C0Vec3 *position_18;
+    ActorSyncCollisionListVec3 *position_18;
     u8 pad_1C[4];
     u32 *values_20;
-} Fn801671C0Child;
+} ActorSyncCollisionListChild;
 
-typedef struct Fn801671C0Owner {
+typedef struct ActorSyncCollisionListOwner {
     u8 pad_00[0x38];
-    Fn801671C0Vec3 position_38;
+    ActorSyncCollisionListVec3 position_38;
     u32 value_44;
     u32 value_48;
     u32 value_4C;
     u8 pad_50[0x16C];
-    Fn801671C0Child *child_1BC;
-} Fn801671C0Owner;
+    ActorSyncCollisionListChild *child_1BC;
+} ActorSyncCollisionListOwner;
 
-extern void collision_list_update_world(Fn801671C0Child *child);
+extern void collision_list_update_world(ActorSyncCollisionListChild *child);
 
-void actor_sync_collision_list(Fn801671C0Owner *owner)
+void actor_sync_collision_list(ActorSyncCollisionListOwner *owner)
 {
-    Fn801671C0Child *child;
-    Fn801671C0Vec3 *position;
+    ActorSyncCollisionListChild *child;
+    ActorSyncCollisionListVec3 *position;
     float x;
     float y;
     float z;

@@ -2,7 +2,7 @@ typedef signed int s32;
 typedef unsigned char u8;
 typedef unsigned int u32;
 
-typedef struct Fn8022ACA8Entry {
+typedef struct AramCacheReadBackEntry {
     s32 valid_00;
     u32 owner_04;
     u8 pad_08[4];
@@ -11,15 +11,15 @@ typedef struct Fn8022ACA8Entry {
     u32 source_14;
     u32 length_18;
     void (*callback_1C)(void);
-} Fn8022ACA8Entry;
+} AramCacheReadBackEntry;
 
-typedef struct Fn8022ACA8Request {
+typedef struct AramCacheReadBackRequest {
     u8 pad_00[0x24];
-} Fn8022ACA8Request;
+} AramCacheReadBackRequest;
 
 extern u8 aram_cache_directory[0x204];
 extern u32 aram_cache_checksum;
-extern Fn8022ACA8Request lbl_803167CC;
+extern AramCacheReadBackRequest lbl_803167CC;
 extern volatile s32 aram_transfer_done;
 
 extern void *arena_allocate_tracked(u32 size);
@@ -27,7 +27,7 @@ extern u32 fn_80241FC8(void);
 extern u32 fn_80243DF0(void);
 extern void fn_80243DD0(u32 size);
 extern void DCInvalidateRange(void *address, u32 length);
-extern void fn_80243C74(Fn8022ACA8Request *request, u32 owner, u32 type, u32 priority, u32 source,
+extern void fn_80243C74(AramCacheReadBackRequest *request, u32 owner, u32 type, u32 priority, u32 source,
                         u32 destination, u32 length, void (*callback)(void));
 
 static inline s32 fn_8022ACA8_present(s32 index)
@@ -47,19 +47,19 @@ static inline s32 fn_8022ACA8_present(s32 index)
         valid = 1;
     }
     if (valid) {
-        present = ((Fn8022ACA8Entry *)aram_cache_directory)[index].valid_00;
+        present = ((AramCacheReadBackEntry *)aram_cache_directory)[index].valid_00;
     }
     return present;
 }
 
 void *aram_cache_read_back(s32 index)
 {
-    Fn8022ACA8Entry *entry;
+    AramCacheReadBackEntry *entry;
     void *buffer = 0;
     u32 chunk;
 
     if (fn_8022ACA8_present(index)) {
-        entry = &((Fn8022ACA8Entry *)aram_cache_directory)[index];
+        entry = &((AramCacheReadBackEntry *)aram_cache_directory)[index];
         if (entry->valid_00 != 0) {
             buffer = arena_allocate_tracked(entry->length_18);
             if (buffer != 0) {

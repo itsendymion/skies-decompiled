@@ -2,12 +2,12 @@ typedef signed char s8;
 typedef signed int s32;
 typedef unsigned int u32;
 
-typedef struct Fn801300E0State {
+typedef struct ShipRankPanelCacheWordsState {
     char pad0[0x24];
     s8 *field_24;
-} Fn801300E0State;
+} ShipRankPanelCacheWordsState;
 
-extern Fn801300E0State *ship_rank_panel;
+extern ShipRankPanelCacheWordsState *ship_rank_panel;
 
 void ship_rank_panel_cache_words(u32 *arg0) {
     s32 start;

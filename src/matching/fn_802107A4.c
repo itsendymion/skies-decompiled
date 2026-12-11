@@ -3,7 +3,7 @@ typedef signed short s16;
 typedef unsigned short u16;
 typedef unsigned int u32;
 
-typedef struct Fn802107A4Object {
+typedef struct ScriptObjectPostTag0dObject {
     u32 field_00;
     u8 pad_04[4];
     u16 field_08;
@@ -13,35 +13,35 @@ typedef struct Fn802107A4Object {
     u8 pad_14[4];
     u16 identifier;
     u8 pad_1A[0x2A];
-} Fn802107A4Object;
+} ScriptObjectPostTag0dObject;
 
-typedef struct Fn802107A4Destination {
+typedef struct ScriptObjectPostTag0dDestination {
     u8 pad_00[8];
     void *handle;
-    Fn802107A4Object *object_0C;
+    ScriptObjectPostTag0dObject *object_0C;
     u8 pad_10[0x10];
     u32 type;
     u32 identifier;
     u32 taggedId;
-    Fn802107A4Object *object_2C;
-    Fn802107A4Object *object_30;
-} Fn802107A4Destination;
+    ScriptObjectPostTag0dObject *object_2C;
+    ScriptObjectPostTag0dObject *object_30;
+} ScriptObjectPostTag0dDestination;
 
-typedef struct Fn802107A4Global {
+typedef struct ScriptObjectPostTag0dGlobal {
     u8 pad_00[8];
     s16 nextId;
-} Fn802107A4Global;
+} ScriptObjectPostTag0dGlobal;
 
-extern Fn802107A4Global field_script_state;
+extern ScriptObjectPostTag0dGlobal field_script_state;
 extern void *arena_allocate_counted_list0(u32 count, u32 size);
 extern void *field_message_post(u32 type, u32 identifier, u32 taggedId,
-                         Fn802107A4Object *object);
+                         ScriptObjectPostTag0dObject *object);
 
-Fn802107A4Object *script_object_post_tag0d(Fn802107A4Destination *destination,
+ScriptObjectPostTag0dObject *script_object_post_tag0d(ScriptObjectPostTag0dDestination *destination,
                               u32 identifier)
 {
     u32 taggedId;
-    Fn802107A4Object *object;
+    ScriptObjectPostTag0dObject *object;
 
     object = arena_allocate_counted_list0(1, 0x44);
 

@@ -1,27 +1,27 @@
 typedef signed char s8;
 typedef signed int s32;
 
-typedef struct Fn80016B20Record {
+typedef struct BattleSlotsAnyMaskedStateSetRecord {
     char pad_00[0x1C];
     s32 field_1C;
-} Fn80016B20Record;
+} BattleSlotsAnyMaskedStateSetRecord;
 
-typedef struct Fn80016B20State {
+typedef struct BattleSlotsAnyMaskedStateSetState {
     s8 index_00;
-} Fn80016B20State;
+} BattleSlotsAnyMaskedStateSetState;
 
-typedef struct Fn80016B20Inner {
+typedef struct BattleSlotsAnyMaskedStateSetInner {
     char pad_00[0x4C];
-    Fn80016B20State *state_4C;
-} Fn80016B20Inner;
+    BattleSlotsAnyMaskedStateSetState *state_4C;
+} BattleSlotsAnyMaskedStateSetInner;
 
-typedef struct Fn80016B20Root {
+typedef struct BattleSlotsAnyMaskedStateSetRoot {
     char pad_00[0x24];
-    Fn80016B20Inner *inner_24;
-} Fn80016B20Root;
+    BattleSlotsAnyMaskedStateSetInner *inner_24;
+} BattleSlotsAnyMaskedStateSetRoot;
 
-extern Fn80016B20Record *battle_members[];
-extern Fn80016B20Root *battle_character_find_by_id(s32 index);
+extern BattleSlotsAnyMaskedStateSetRecord *battle_members[];
+extern BattleSlotsAnyMaskedStateSetRoot *battle_character_find_by_id(s32 index);
 
 s32 battle_slots_any_masked_state_set(s8 mode)
 {
@@ -52,10 +52,10 @@ s32 battle_slots_any_masked_state_set(s8 mode)
     end = end_temp;
 
     for (; (s8)start < end; start++) {
-        Fn80016B20Root *root = battle_character_find_by_id(start);
+        BattleSlotsAnyMaskedStateSetRoot *root = battle_character_find_by_id(start);
 
         if (root != 0) {
-            Fn80016B20State *state = root->inner_24->state_4C;
+            BattleSlotsAnyMaskedStateSetState *state = root->inner_24->state_4C;
 
             if (state->index_00 < 12) {
                 value = battle_members[state->index_00]->field_1C & 0x80;

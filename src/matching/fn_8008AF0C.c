@@ -1,11 +1,11 @@
 typedef unsigned int u32;
 
-typedef struct Fn8008AF0CRecord {
+typedef struct BattleAiPendingBit10Record {
     char pad[0x10];
     u32 flags;
-} Fn8008AF0CRecord;
+} BattleAiPendingBit10Record;
 
-extern Fn8008AF0CRecord* battle_members[];
+extern BattleAiPendingBit10Record* battle_members[];
 
 /* AI condition (ai_tests[43]): bit 10 (0x400) of the acting slot's
  * +0x10 word, without clearing it.

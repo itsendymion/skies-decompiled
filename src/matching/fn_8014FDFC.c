@@ -2,29 +2,29 @@ typedef signed int s32;
 typedef unsigned char u8;
 typedef unsigned int u32;
 
-typedef struct Fn8014FDFCPoolEntry {
+typedef struct ShipCameraBlocksAllocatePoolEntry {
     u8 pad_000[0x1C8];
     u8 body_1C8[0x4C];
-} Fn8014FDFCPoolEntry;
+} ShipCameraBlocksAllocatePoolEntry;
 
-typedef struct Fn8014FDFCState {
+typedef struct ShipCameraBlocksAllocateState {
     u8 pad_00[0x10];
-    Fn8014FDFCPoolEntry *pool_10;
+    ShipCameraBlocksAllocatePoolEntry *pool_10;
     void *slots_14[0x80];
     u8 pad_214[0x4C];
-} Fn8014FDFCState;
+} ShipCameraBlocksAllocateState;
 
-typedef struct Fn8014FDFCTable {
-    Fn8014FDFCPoolEntry *pool_00;
+typedef struct ShipCameraBlocksAllocateTable {
+    ShipCameraBlocksAllocatePoolEntry *pool_00;
     u8 pad_04[0x1A10];
-} Fn8014FDFCTable;
+} ShipCameraBlocksAllocateTable;
 
 extern u8 ship_camera_pose_history[];
-extern Fn8014FDFCPoolEntry *ship_camera_slots;
-extern Fn8014FDFCTable *ship_auto_camera_table;
+extern ShipCameraBlocksAllocatePoolEntry *ship_camera_slots;
+extern ShipCameraBlocksAllocateTable *ship_auto_camera_table;
 extern void *ship_camera_table_entries;
 extern void *ship_camera_selection;
-extern Fn8014FDFCState *ship_camera_manager;
+extern ShipCameraBlocksAllocateState *ship_camera_manager;
 extern void *ship_camera_block;
 
 extern void *arena_allocate_tracked(s32 size);
@@ -33,10 +33,10 @@ extern void ship_level_lookup_table_build(void);
 
 static inline void fn_8014FDFC_body(void)
 {
-    Fn8014FDFCPoolEntry *pool;
-    Fn8014FDFCTable *table;
+    ShipCameraBlocksAllocatePoolEntry *pool;
+    ShipCameraBlocksAllocateTable *table;
     void *buffer;
-    Fn8014FDFCState *state;
+    ShipCameraBlocksAllocateState *state;
     s32 i;
 
     pool = arena_allocate_tracked(0x10A00);

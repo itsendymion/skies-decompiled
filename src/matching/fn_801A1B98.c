@@ -3,40 +3,40 @@ typedef unsigned short u16;
 typedef signed short s16;
 typedef float f32;
 
-typedef struct Fn801A1B98Value {
+typedef struct CardMenuShowSlotRowsValue {
     u8 pad_00[0x08];
     f32 x_08;
     u8 pad_0C[0x04];
     f32 y_10;
-} Fn801A1B98Value;
+} CardMenuShowSlotRowsValue;
 
-typedef struct Fn801A1B98Part {
+typedef struct CardMenuShowSlotRowsPart {
     u8 pad_00[0x28];
-    Fn801A1B98Value *value_28;
-} Fn801A1B98Part;
+    CardMenuShowSlotRowsValue *value_28;
+} CardMenuShowSlotRowsPart;
 
-typedef struct Fn801A1B98Payload {
+typedef struct CardMenuShowSlotRowsPayload {
     u8 pad_00[0x06];
     u8 count_06;
     u8 selected_07;
     u8 pad_08[0x204];
-    Fn801A1B98Part *parts_20C[20];
-} Fn801A1B98Payload;
+    CardMenuShowSlotRowsPart *parts_20C[20];
+} CardMenuShowSlotRowsPayload;
 
-typedef struct Fn801A1B98Object {
+typedef struct CardMenuShowSlotRowsObject {
     u8 pad_00[0x24];
-    Fn801A1B98Payload *payload_24;
-} Fn801A1B98Object;
+    CardMenuShowSlotRowsPayload *payload_24;
+} CardMenuShowSlotRowsObject;
 
 extern const u8 lbl_802B494C[7][6];
 extern const f32 lbl_802B4920[];
 extern const f32 lbl_8034B678;
 
-extern Fn801A1B98Part *save_display_slot_row_create(Fn801A1B98Object *object, u8 kind);
-extern void panel_record_start_transition(Fn801A1B98Value *value, u16 a, s16 b, f32 c);
-extern void panel_record_set_animation_state(Fn801A1B98Value *value, u16 a, u16 b);
+extern CardMenuShowSlotRowsPart *save_display_slot_row_create(CardMenuShowSlotRowsObject *object, u8 kind);
+extern void panel_record_start_transition(CardMenuShowSlotRowsValue *value, u16 a, s16 b, f32 c);
+extern void panel_record_set_animation_state(CardMenuShowSlotRowsValue *value, u16 a, u16 b);
 
-void card_menu_show_slot_rows(Fn801A1B98Object *object, u8 mode)
+void card_menu_show_slot_rows(CardMenuShowSlotRowsObject *object, u8 mode)
 {
     int offset = 4 - object->payload_24->count_06;
 

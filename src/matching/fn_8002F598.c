@@ -3,19 +3,19 @@ typedef signed int s32;
 typedef unsigned char u8;
 typedef unsigned int u32;
 
-typedef struct Fn8002F598Masks {
+typedef struct BattleStateFlagsAllSetForRowMasks {
     u32 masks[3][10];
-} Fn8002F598Masks;
+} BattleStateFlagsAllSetForRowMasks;
 
-typedef struct Fn8002F598State {
+typedef struct BattleStateFlagsAllSetForRowState {
     u8 pad_00[0x194];
     u32 flags_194[10];
-} Fn8002F598State;
+} BattleStateFlagsAllSetForRowState;
 
-extern const Fn8002F598Masks lbl_802AD0F8;
-extern Fn8002F598State battle_state;
+extern const BattleStateFlagsAllSetForRowMasks lbl_802AD0F8;
+extern BattleStateFlagsAllSetForRowState battle_state;
 
-static inline s32 fn_8002F598_scan(Fn8002F598Masks masks, s8 index) {
+static inline s32 fn_8002F598_scan(BattleStateFlagsAllSetForRowMasks masks, s8 index) {
     u32 *mask = masks.masks[index];
     s8 count = 0;
 

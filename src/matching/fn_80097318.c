@@ -1,13 +1,13 @@
 typedef signed char s8;
 typedef unsigned char u8;
 
-typedef struct Fn80097318State {
+typedef struct CameraRequestSetFlag0State {
     u8 value;
     u8 flags;
     u8 pad2[0xA];
-} Fn80097318State;
+} CameraRequestSetFlag0State;
 
-extern Fn80097318State camera_request;
+extern CameraRequestSetFlag0State camera_request;
 
 /* Sets (enabled != 0) or clears bit 0 of the camera request flags byte
  * (camera_request +1), which camera_apply_view_request copies into the camera state flags. */

@@ -3,13 +3,13 @@ typedef struct {
     char pad1[0xeb];
     unsigned int unkEC;
     unsigned int unkF0;
-} Unk80017A14;
+} BattleActorClassifyStateRecordUnk;
 
 extern int battle_slot_status_bits(unsigned char value, int mask);
 
 /* Classifies an actor state record: 1 when +0xF0 has 0x800, 2 when the
    battle actor mask has 0x400 and +0xEC has 8, else 0. */
-int battle_actor_classify_state_record(Unk80017A14 *arg) {
+int battle_actor_classify_state_record(BattleActorClassifyStateRecordUnk *arg) {
     if (arg->unkF0 & 0x800) {
         return 1;
     }

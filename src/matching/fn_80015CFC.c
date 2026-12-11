@@ -1,18 +1,18 @@
 typedef signed short s16;
 typedef unsigned int u32;
 
-typedef struct Fn80015CFCEntry {
+typedef struct BattleTextureFindTkOrTxEntry {
     signed char *name_00;
     u32 type_04;
     u32 flags_08;
-} Fn80015CFCEntry;
+} BattleTextureFindTkOrTxEntry;
 
-typedef struct Fn80015CFCList {
-    Fn80015CFCEntry *entries_00;
+typedef struct BattleTextureFindTkOrTxList {
+    BattleTextureFindTkOrTxEntry *entries_00;
     u32 count_04;
-} Fn80015CFCList;
+} BattleTextureFindTkOrTxList;
 
-s16 battle_texture_find_tk_or_tx(Fn80015CFCList *list)
+s16 battle_texture_find_tk_or_tx(BattleTextureFindTkOrTxList *list)
 {
     s16 index;
 

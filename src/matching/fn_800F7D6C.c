@@ -5,24 +5,24 @@ typedef signed short s16;
 typedef signed int s32;
 typedef float f32;
 
-typedef struct RouteEntry800F7D6C {
+typedef struct NpcWalkerStateFromModeRouteEntry {
     u8 pad_00[0x18];
     s16 value_18;
-} RouteEntry800F7D6C;
+} NpcWalkerStateFromModeRouteEntry;
 
-typedef struct RouteState800F7D6C {
+typedef struct NpcWalkerStateFromModeRouteState {
     u8 pad_00[0x28];
     u32 state_28;
     u8 pad_2C[0x04];
     u32 frames_30;
-} RouteState800F7D6C;
+} NpcWalkerStateFromModeRouteState;
 
-typedef struct RouteController800F7D6C {
+typedef struct NpcWalkerStateFromModeRouteController {
     u8 pad_00[0x10];
-    RouteState800F7D6C *state_10;
-} RouteController800F7D6C;
+    NpcWalkerStateFromModeRouteState *state_10;
+} NpcWalkerStateFromModeRouteController;
 
-typedef struct RouteObject800F7D6C {
+typedef struct NpcWalkerStateFromModeRouteObject {
     u8 pad_000[0x164];
     f32 value_164;
     s16 half_168;
@@ -31,24 +31,24 @@ typedef struct RouteObject800F7D6C {
     u8 pad_174[0x1C];
     f32 value_190;
     u8 pad_194[0x34];
-    RouteController800F7D6C *controller_1C8;
+    NpcWalkerStateFromModeRouteController *controller_1C8;
     u8 pad_1CC[0x0C];
-    RouteEntry800F7D6C *entry_1D8;
+    NpcWalkerStateFromModeRouteEntry *entry_1D8;
     u8 pad_1DC[0x40];
     u8 byte_21C;
     u8 pad_21D[0x37];
     f32 value_254;
-} RouteObject800F7D6C;
+} NpcWalkerStateFromModeRouteObject;
 
 extern f32 lbl_80349A28;
 extern f32 lbl_80349A48;
 extern f32 lbl_80349A54;
 
-extern void npc_walker_choose_next(RouteObject800F7D6C *route);
-extern s32 controller_table_nonempty(RouteObject800F7D6C *route);
-extern s32 route_parameter_count_at_least(RouteObject800F7D6C *route, u32 threshold);
+extern void npc_walker_choose_next(NpcWalkerStateFromModeRouteObject *route);
+extern s32 controller_table_nonempty(NpcWalkerStateFromModeRouteObject *route);
+extern s32 route_parameter_count_at_least(NpcWalkerStateFromModeRouteObject *route, u32 threshold);
 
-s32 npc_walker_state_from_mode(RouteObject800F7D6C *route) {
+s32 npc_walker_state_from_mode(NpcWalkerStateFromModeRouteObject *route) {
     s32 ready;
     s32 result;
 

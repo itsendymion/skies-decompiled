@@ -11,7 +11,7 @@ typedef struct Vec3 {
     f32 z;
 } Vec3;
 
-typedef struct Fn801213F0State {
+typedef struct ShipCannonEffectRouteSetupState {
     u32 flags_00;
     u8 pad_04[4];
     s32 duration_08;
@@ -26,44 +26,44 @@ typedef struct Fn801213F0State {
     void *target_64;
     void *resource_68;
     void *resource_6C;
-} Fn801213F0State;
+} ShipCannonEffectRouteSetupState;
 
-typedef struct Fn801213F0PathRecord {
+typedef struct ShipCannonEffectRouteSetupPathRecord {
     u8 pad_00[0x10];
     s32 duration_10;
     u8 pad_14[8];
-} Fn801213F0PathRecord;
+} ShipCannonEffectRouteSetupPathRecord;
 
-typedef struct Fn801213F0RouteRoot {
+typedef struct ShipCannonEffectRouteSetupRouteRoot {
     u8 pad_00[0x24];
     void *node_24;
-} Fn801213F0RouteRoot;
+} ShipCannonEffectRouteSetupRouteRoot;
 
-typedef struct Fn801213F0Route {
+typedef struct ShipCannonEffectRouteSetupRoute {
     u8 pad_00[0x10];
-    Fn801213F0RouteRoot *root_10;
-    Fn801213F0PathRecord records[1];
-} Fn801213F0Route;
+    ShipCannonEffectRouteSetupRouteRoot *root_10;
+    ShipCannonEffectRouteSetupPathRecord records[1];
+} ShipCannonEffectRouteSetupRoute;
 
-typedef struct Fn801213F0NodeLink {
+typedef struct ShipCannonEffectRouteSetupNodeLink {
     u8 pad_00[0x10];
     void *object_10;
-} Fn801213F0NodeLink;
+} ShipCannonEffectRouteSetupNodeLink;
 
-typedef struct Fn801213F0Node {
+typedef struct ShipCannonEffectRouteSetupNode {
     u8 pad_00[0x38];
     Vec3 position_38;
     u8 pad_44[0x136];
     u16 identifier_17A;
     u8 pad_17C[0x4C];
-    Fn801213F0NodeLink *link_1C8;
-} Fn801213F0Node;
+    ShipCannonEffectRouteSetupNodeLink *link_1C8;
+} ShipCannonEffectRouteSetupNode;
 
-typedef struct Fn801213F0Owner {
+typedef struct ShipCannonEffectRouteSetupOwner {
     u8 pad_00[0x38];
     Vec3 position_38;
     u8 pad_44[0x1A0];
-    Fn801213F0Route *route_1E4;
+    ShipCannonEffectRouteSetupRoute *route_1E4;
     u8 pad_1E8[5];
     s8 mode_1ED;
     s8 variant_1EE;
@@ -72,7 +72,7 @@ typedef struct Fn801213F0Owner {
     u8 pad_1F1[0x3B];
     u16 id_22C;
     u16 id_22E;
-} Fn801213F0Owner;
+} ShipCannonEffectRouteSetupOwner;
 
 extern void *actor_find_by_id(u32 id);
 extern void script_request_queue_tag1(u16 id);
@@ -81,7 +81,7 @@ extern void ship_lane_sample_with_facing(void *state, s32 index, double duration
 extern s32 ship_entry_index_by_id(u16 id);
 extern void point_difference(Vec3 *out, const Vec3 *left, const Vec3 *right);
 extern void angle_pitch_and_yaw_of_vector(s32 rotation[3], const Vec3 *vector);
-extern void ship_shot_tama00_place(Fn801213F0State *state, void *resource);
+extern void ship_shot_tama00_place(ShipCannonEffectRouteSetupState *state, void *resource);
 extern s32 game_rand(void);
 
 extern const f32 lbl_8034A0B8;
@@ -90,9 +90,9 @@ extern const f32 lbl_8034A0DC;
 extern const f32 lbl_8034A0E0;
 extern const f32 lbl_8034A0E4;
 
-void ship_cannon_effect_route_setup(Fn801213F0State *state, Fn801213F0Owner *owner) {
-    Fn801213F0Node *node;
-    Fn801213F0Route *route;
+void ship_cannon_effect_route_setup(ShipCannonEffectRouteSetupState *state, ShipCannonEffectRouteSetupOwner *owner) {
+    ShipCannonEffectRouteSetupNode *node;
+    ShipCannonEffectRouteSetupRoute *route;
     u16 id_low;
     s32 duration;
     s32 mode;

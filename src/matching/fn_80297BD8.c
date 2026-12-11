@@ -2,50 +2,50 @@ typedef signed int s32;
 typedef unsigned int u32;
 typedef unsigned char u8;
 
-typedef struct Fn80297BD8Cache {
+typedef struct RenderTextureUploadTexelsCache {
     u8 pad_00[0x44];
     void *resource;
-} Fn80297BD8Cache;
+} RenderTextureUploadTexelsCache;
 
-typedef struct Fn80297BD8Entry {
+typedef struct RenderTextureUploadTexelsEntry {
     u8 pad_00[0x08];
     void *container;
-} Fn80297BD8Entry;
+} RenderTextureUploadTexelsEntry;
 
-typedef struct Fn80297BD8Resource {
-    Fn80297BD8Entry *entries;
-} Fn80297BD8Resource;
+typedef struct RenderTextureUploadTexelsResource {
+    RenderTextureUploadTexelsEntry *entries;
+} RenderTextureUploadTexelsResource;
 
-typedef struct Fn80297BD8Container {
+typedef struct RenderTextureUploadTexelsContainer {
     u8 pad_00[0x0C];
     void *state;
-} Fn80297BD8Container;
+} RenderTextureUploadTexelsContainer;
 
-typedef struct Fn80297BD8State {
+typedef struct RenderTextureUploadTexelsState {
     u8 pad_00[0x1C];
     u32 flags;
-} Fn80297BD8State;
+} RenderTextureUploadTexelsState;
 
-typedef struct Fn80297BD8Error {
+typedef struct RenderTextureUploadTexelsError {
     s32 index;
     s32 field_04;
     s32 error;
-} Fn80297BD8Error;
+} RenderTextureUploadTexelsError;
 
-extern Fn80297BD8Cache render_state_current;
-extern Fn80297BD8Error texture_cache_error;
+extern RenderTextureUploadTexelsCache render_state_current;
+extern RenderTextureUploadTexelsError texture_cache_error;
 
 extern void render_texture_clear_error(void);
 extern s32 render_texture_replace_mip_level(void *state, const void *source, s32 divisor);
 extern s32 render_texture_copy_whole_image(void *state, void *source);
 
 s32 render_texture_upload_texels(s32 index, void *source, u32 divisor) {
-    Fn80297BD8State *state;
+    RenderTextureUploadTexelsState *state;
     s32 result;
 
     render_texture_clear_error();
-    state = ((Fn80297BD8Resource *)render_state_current.resource)->entries[index].container;
-    state = ((Fn80297BD8Container *)state)->state;
+    state = ((RenderTextureUploadTexelsResource *)render_state_current.resource)->entries[index].container;
+    state = ((RenderTextureUploadTexelsContainer *)state)->state;
     if ((state->flags & 0x80000000U) != 0 && divisor != 0) {
         result = render_texture_replace_mip_level((u8 *)state + 4, source, divisor);
         if (result != 0) {

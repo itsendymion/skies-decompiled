@@ -10,10 +10,10 @@ typedef struct Rotation {
     s32 z_14;
 } Rotation;
 
-typedef struct Fn8022BDD0Camera {
+typedef struct CameraTurnRotationLimitedCamera {
     u8 pad_00[0x08];
     f32 limit_08;
-} Fn8022BDD0Camera;
+} CameraTurnRotationLimitedCamera;
 
 extern const f32 lbl_8034C6C8;
 extern const f32 lbl_8034C6D0;
@@ -28,7 +28,7 @@ extern f32 math_fractional_part(f32 value);
         (degrees) = (f32)((s32)(degrees) % 360) + math_fractional_part(degrees); \
     }
 
-s32 camera_turn_rotation_limited(Rotation *out, Rotation *current, Rotation *target, Fn8022BDD0Camera *camera)
+s32 camera_turn_rotation_limited(Rotation *out, Rotation *current, Rotation *target, CameraTurnRotationLimitedCamera *camera)
 {
     f32 wbx;
     f32 wax;

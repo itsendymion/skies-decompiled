@@ -5,16 +5,16 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
 
-typedef struct Fn801BE468Entry {
+typedef struct DiscoveryFlagsRefreshEntry {
     u8 pad_00[0x0C];
     u16 required_0C;
     u8 threshold_0E;
     u8 threshold_0F;
     u8 pad_10[0x18];
-} Fn801BE468Entry;
+} DiscoveryFlagsRefreshEntry;
 
 extern u32 event_flag_bits[];
-extern Fn801BE468Entry discovery_entries[];
+extern DiscoveryFlagsRefreshEntry discovery_entries[];
 extern u8 lbl_803473BE;
 
 static inline s32 fn_801BE468_flag(u32 bit)
@@ -37,7 +37,7 @@ static inline void fn_801BE468_clear(u32 bit)
 static inline s32 fn_801BE468_rank(s16 id, u8 level)
 {
     s8 rank;
-    Fn801BE468Entry *entry;
+    DiscoveryFlagsRefreshEntry *entry;
 
     if (id == -1) {
         return -1;

@@ -5,30 +5,30 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
 
-typedef struct Fn80055A38State {
+typedef struct BattleCommandSeRequestTaskState {
     u8 pad_00[0xEC];
     u32 flags_EC;
     u32 flags_F0;
-} Fn80055A38State;
+} BattleCommandSeRequestTaskState;
 
-typedef struct Fn80055A38Model {
+typedef struct BattleCommandSeRequestTaskModel {
     u8 pad_00[0xC];
     u8 name_0C[1];
-} Fn80055A38Model;
+} BattleCommandSeRequestTaskModel;
 
-typedef struct Fn80055A38Actor {
+typedef struct BattleCommandSeRequestTaskActor {
     u8 pad_00[0x10];
-    Fn80055A38Model *model_10;
+    BattleCommandSeRequestTaskModel *model_10;
     u8 pad_14[0x38];
-    Fn80055A38State *state_4C;
-} Fn80055A38Actor;
+    BattleCommandSeRequestTaskState *state_4C;
+} BattleCommandSeRequestTaskActor;
 
-typedef struct Fn80055A38Owner {
+typedef struct BattleCommandSeRequestTaskOwner {
     u8 pad_00[0x24];
-    Fn80055A38Actor *actor_24;
-} Fn80055A38Owner;
+    BattleCommandSeRequestTaskActor *actor_24;
+} BattleCommandSeRequestTaskOwner;
 
-typedef struct Fn80055A38Source {
+typedef struct BattleCommandSeRequestTaskSource {
     u8 pad_00[0x10];
     u32 flags_10;
     u8 pad_14[4];
@@ -40,56 +40,56 @@ typedef struct Fn80055A38Source {
     s16 priority_22;
     s16 sound_24;
     s16 sound_26;
-} Fn80055A38Source;
+} BattleCommandSeRequestTaskSource;
 
-typedef struct Fn80055A38Payload {
+typedef struct BattleCommandSeRequestTaskPayload {
     u16 frame_00;
     u8 pad_02[2];
     s32 handle_04;
-    Fn80055A38Owner *owner_08;
-    Fn80055A38Source *source_0C;
-} Fn80055A38Payload;
+    BattleCommandSeRequestTaskOwner *owner_08;
+    BattleCommandSeRequestTaskSource *source_0C;
+} BattleCommandSeRequestTaskPayload;
 
-typedef struct Fn80055A38Task {
+typedef struct BattleCommandSeRequestTaskTask {
     u8 pad_00[0x18];
     u8 flags_18;
     u8 state_19;
     u8 pad_1A[0xA];
-    Fn80055A38Payload *payload_24;
-} Fn80055A38Task;
+    BattleCommandSeRequestTaskPayload *payload_24;
+} BattleCommandSeRequestTaskTask;
 
-typedef struct Fn80055A38Globals {
+typedef struct BattleCommandSeRequestTaskGlobals {
     u8 pad_00[0x6C];
     u32 flags_6C;
     s16 index_70;
     u8 pad_72[0x152];
     s32 pending_1C4;
-} Fn80055A38Globals;
+} BattleCommandSeRequestTaskGlobals;
 
-extern Fn80055A38Globals battle_state;
+extern BattleCommandSeRequestTaskGlobals battle_state;
 
 extern s32 battle_id_lookup_802de630(s32 sound);
 extern s32 game_rand(void);
 extern s32 sound_effect_play(s32 priority, s8 index, s8 variant);
-extern void *battle_character_resolve_partner(Fn80055A38Owner *owner);
+extern void *battle_character_resolve_partner(BattleCommandSeRequestTaskOwner *owner);
 extern s32 battle_character_motion_matches_action(void *object, s16 kind, s16 value);
 extern void sound_request_stop_by_id(s32 handle);
 extern void sound_handle_set_volume(s32 handle, s32 value);
 extern s32 sound_handle_is_playing(s32 handle);
 extern s8 battle_name_classify_six_pairs(u8 *name);
-extern void battle_command_task_abort_check(Fn80055A38Source *source, u8 *state);
+extern void battle_command_task_abort_check(BattleCommandSeRequestTaskSource *source, u8 *state);
 
-void battle_command_se_request_task(Fn80055A38Task *task)
+void battle_command_se_request_task(BattleCommandSeRequestTaskTask *task)
 {
-    Fn80055A38Payload *payload;
-    Fn80055A38State *state;
-    Fn80055A38Source *source;
+    BattleCommandSeRequestTaskPayload *payload;
+    BattleCommandSeRequestTaskState *state;
+    BattleCommandSeRequestTaskSource *source;
     s16 choices[3];
     s16 count;
     s16 pick;
     s32 variant;
     void *object;
-    Fn80055A38Owner *owner;
+    BattleCommandSeRequestTaskOwner *owner;
 
     count = 0;
     payload = task->payload_24;

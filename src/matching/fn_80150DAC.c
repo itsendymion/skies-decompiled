@@ -2,16 +2,16 @@ typedef signed short s16;
 typedef signed int s32;
 typedef unsigned char u8;
 
-typedef struct Fn80150DACEntry {
+typedef struct ShipLevelLookupTableBuildEntry {
     s16 index_00;
     s16 offset_02;
     s16 span_04;
-} Fn80150DACEntry;
+} ShipLevelLookupTableBuildEntry;
 
-extern Fn80150DACEntry *ship_camera_step_codes;
+extern ShipLevelLookupTableBuildEntry *ship_camera_step_codes;
 extern s16 ship_level_boundaries[];
 
-extern Fn80150DACEntry *arena_allocate_tracked(s32 size);
+extern ShipLevelLookupTableBuildEntry *arena_allocate_tracked(s32 size);
 
 void ship_level_lookup_table_build(void)
 {

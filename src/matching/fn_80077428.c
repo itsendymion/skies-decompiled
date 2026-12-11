@@ -7,12 +7,12 @@ typedef unsigned short u16;
 typedef signed int s32;
 typedef unsigned int u32;
 
-typedef struct Fn80077428Slot {
+typedef struct BattleSetupMembersAndFormationSlot {
     s16 first;
     s16 second;
-} Fn80077428Slot;
+} BattleSetupMembersAndFormationSlot;
 
-typedef struct Fn80077428Setup {
+typedef struct BattleSetupMembersAndFormationSetup {
     u8 formation_00;
     u8 group_01;
     u8 value_02;
@@ -23,13 +23,13 @@ typedef struct Fn80077428Setup {
     s16 value_08;
     s16 value_0A;
     s16 value_0C;
-    Fn80077428Slot slots_0E[8];
+    BattleSetupMembersAndFormationSlot slots_0E[8];
     u32 value_30;
     u32 value_34;
     u8 party_38[0x140];
-} Fn80077428Setup;
+} BattleSetupMembersAndFormationSetup;
 
-typedef struct Fn80077428Config {
+typedef struct BattleSetupMembersAndFormationConfig {
     u8 pad_000[0x2D0];
     s16 value_2D0;
     s16 value_2D2;
@@ -37,44 +37,44 @@ typedef struct Fn80077428Config {
     s8 formation_2D6;
     u8 value_2D7;
     u8 value_2D8;
-} Fn80077428Config;
+} BattleSetupMembersAndFormationConfig;
 
-typedef struct Fn80077428Party {
+typedef struct BattleSetupMembersAndFormationParty {
     u8 pad_000[0x328];
     s8 members_328[4];
     u8 pad_32C[0x24];
     u32 value_350;
     u8 pad_354[0x3C0];
     u8 party_714[0x140];
-} Fn80077428Party;
+} BattleSetupMembersAndFormationParty;
 
-typedef struct Fn80077428Stage {
+typedef struct BattleSetupMembersAndFormationStage {
     s16 number_00;
     s16 variant_02;
     u8 pad_04[0xC];
-} Fn80077428Stage;
+} BattleSetupMembersAndFormationStage;
 
-typedef struct Fn80077428Member {
+typedef struct BattleSetupMembersAndFormationMember {
     u8 pad_00[0x1C];
     u32 flags_1C;
-} Fn80077428Member;
+} BattleSetupMembersAndFormationMember;
 
-typedef struct Fn80077428Buffer {
+typedef struct BattleSetupMembersAndFormationBuffer {
     s8 formation_00;
     u8 group_01;
     BattleEncounterSlot entries_02[12];
-} Fn80077428Buffer;
+} BattleSetupMembersAndFormationBuffer;
 
 typedef struct Fn800770B8Config Fn80077428EnemyData;
 
 extern s16 battle_slot_characters[12];
-extern Fn80077428Member *battle_members[12];
-extern Fn80077428Setup *party_spirit;
-extern Fn80077428Buffer *battle_formation;
+extern BattleSetupMembersAndFormationMember *battle_members[12];
+extern BattleSetupMembersAndFormationSetup *party_spirit;
+extern BattleSetupMembersAndFormationBuffer *battle_formation;
 extern s16 battle_enemy_kinds_loaded[4];
-extern Fn80077428Config party_derived_stats;
-extern Fn80077428Party game_progress;
-extern Fn80077428Stage battle_setup;
+extern BattleSetupMembersAndFormationConfig party_derived_stats;
+extern BattleSetupMembersAndFormationParty game_progress;
+extern BattleSetupMembersAndFormationStage battle_setup;
 extern BattleEventFile *battle_event_file;
 extern BattleSceneFile *battle_encounter_file;
 extern BattleFormation *battle_event_formation;
@@ -87,14 +87,14 @@ extern void *arena_allocate_counted_flagged_list0(s32 heap, u32 size);
 extern void words_copy_block(void *destination, void *source, u32 size);
 extern void block_fill_bytes(void *destination, s32 value, u32 size);
 extern void block_copy_bytes(void *destination, void *source, u32 size);
-extern void battle_member_init_party(s8 kind, Fn80077428Member *member);
+extern void battle_member_init_party(s8 kind, BattleSetupMembersAndFormationMember *member);
 extern s32 battle_slot_is_able(s8 index);
 extern void battle_helper_task_spawn(s32 mode);
 extern void *file_load_whole(const char *path);
 extern s32 file_exists_on_disc(char *path);
 extern s32 fn_8025CB24(char *destination, const char *format, ...);
 extern Fn80077428EnemyData *battle_enemy_config_lookup(u8 index);
-extern void battle_member_init_enemy(Fn80077428Member *member, Fn80077428EnemyData *config);
+extern void battle_member_init_enemy(BattleSetupMembersAndFormationMember *member, Fn80077428EnemyData *config);
 
 /* Shared with battle_enemy_config_lookup. The final format and seven alignment bytes
  * occupy the last 0x20 bytes of the retail string pool. */
@@ -103,7 +103,7 @@ static const char boss_init_pattern[] = "../battle/ebinit%03d.dat";
 static const char enemy_init_fallback[] = "../battle/ecinit000.dat";
 static const char enemy_init_pattern[0x20] = "../battle/ecinit%03d.dat";
 
-static inline s32 fn_80077428_leader_present(Fn80077428Member **member)
+static inline s32 fn_80077428_leader_present(BattleSetupMembersAndFormationMember **member)
 {
     s32 i;
 
@@ -156,7 +156,7 @@ void battle_setup_members_and_formation(void)
     Fn80077428EnemyData *configs[4];
     s32 enemy;
     s16 *known;
-    Fn80077428Member *object;
+    BattleSetupMembersAndFormationMember *object;
     s8 formation_id;
     s32 slot;
 

@@ -4,38 +4,38 @@ typedef signed short s16;
 typedef signed int s32;
 typedef unsigned int u32;
 
-typedef struct Fn8013A8FCMember {
+typedef struct ShipMenuFillMemberListsMember {
     u8 pad_00[0x14];
     s8 kind_14;
     u8 pad_15[0x0A];
     s8 level_1F;
     s8 bonus_20;
     u8 pad_21;
-} Fn8013A8FCMember;
+} ShipMenuFillMemberListsMember;
 
-typedef struct Fn8013A8FCRoster {
+typedef struct ShipMenuFillMemberListsRoster {
     u8 pad_00[0x11];
     s8 rank_11;
     u8 pad_12[0x4E];
-    Fn8013A8FCMember members_60[5];
-} Fn8013A8FCRoster;
+    ShipMenuFillMemberListsMember members_60[5];
+} ShipMenuFillMemberListsRoster;
 
-typedef struct Fn8013A8FCParty {
+typedef struct ShipMenuFillMemberListsParty {
     s8 order_000[4];
     u8 pad_004[0x234];
-    Fn8013A8FCRoster roster_238;
-} Fn8013A8FCParty;
+    ShipMenuFillMemberListsRoster roster_238;
+} ShipMenuFillMemberListsParty;
 
-typedef struct Fn8013A8FCRecord {
+typedef struct ShipMenuFillMemberListsRecord {
     s16 state_00;
     u8 pad_02[2];
-} Fn8013A8FCRecord;
+} ShipMenuFillMemberListsRecord;
 
 extern s8 ship_command_window[];
 
-extern Fn8013A8FCParty *ship_party_record(void);
-extern Fn8013A8FCRecord *ship_weighted_record_slot_base(void);
-extern void ship_battle_list_copy_row_entries(Fn8013A8FCMember **entries);
+extern ShipMenuFillMemberListsParty *ship_party_record(void);
+extern ShipMenuFillMemberListsRecord *ship_weighted_record_slot_base(void);
+extern void ship_battle_list_copy_row_entries(ShipMenuFillMemberListsMember **entries);
 extern void ship_battle_list_copy_row_values(s8 *values);
 extern void ship_battle_list_copy_row_icons(s8 *types);
 extern void ship_battle_list_set_row_mask(s32 mask);
@@ -43,7 +43,7 @@ extern void ship_battle_list_set_row_mask(s32 mask);
 static inline s32 party_count(void)
 {
     s32 count = 0;
-    Fn8013A8FCParty *party = ship_party_record();
+    ShipMenuFillMemberListsParty *party = ship_party_record();
     if (party != 0) {
         for (count = 0; count < 4; count++) {
             if (party->order_000[count] < 0) {
@@ -78,7 +78,7 @@ static inline s32 any_selected(void)
     return found;
 }
 
-static inline void initialize(Fn8013A8FCMember **entries, s8 *values, s8 *types, s8 *flags)
+static inline void initialize(ShipMenuFillMemberListsMember **entries, s8 *values, s8 *types, s8 *flags)
 {
     s32 i;
     if (entries == 0) {
@@ -101,7 +101,7 @@ static inline void initialize(Fn8013A8FCMember **entries, s8 *values, s8 *types,
     }
 }
 
-static inline s32 member_valid(Fn8013A8FCRoster *roster, s32 index)
+static inline s32 member_valid(ShipMenuFillMemberListsRoster *roster, s32 index)
 {
     s32 valid = 0;
     if (roster != 0 && index >= 0 && index < 5 && roster->members_60[index].kind_14 >= 0) {
@@ -110,7 +110,7 @@ static inline s32 member_valid(Fn8013A8FCRoster *roster, s32 index)
     return valid;
 }
 
-static inline s32 member_kind(Fn8013A8FCRoster *roster, s32 index)
+static inline s32 member_kind(ShipMenuFillMemberListsRoster *roster, s32 index)
 {
     s32 kind = 4;
     if (member_valid(roster, index)) {
@@ -119,7 +119,7 @@ static inline s32 member_kind(Fn8013A8FCRoster *roster, s32 index)
     return kind;
 }
 
-static inline s32 get_value(Fn8013A8FCMember *member)
+static inline s32 get_value(ShipMenuFillMemberListsMember *member)
 {
     s32 value = 100;
     if (member) {
@@ -131,7 +131,7 @@ static inline s32 get_value(Fn8013A8FCMember *member)
 static inline s32 rank_ready(void)
 {
     s32 ready = 0;
-    Fn8013A8FCRoster *roster = &ship_party_record()->roster_238;
+    ShipMenuFillMemberListsRoster *roster = &ship_party_record()->roster_238;
     if (roster != 0 && roster->rank_11 >= 2) {
         ready = 1;
     }
@@ -179,12 +179,12 @@ void ship_menu_fill_member_lists(s32 limit)
     s8 values[6];
     s8 types[6];
     s8 flags[6];
-    Fn8013A8FCMember *members;
-    Fn8013A8FCMember *member;
+    ShipMenuFillMemberListsMember *members;
+    ShipMenuFillMemberListsMember *member;
     s32 found;
-    Fn8013A8FCMember *entries[6];
-    Fn8013A8FCRoster *roster;
-    Fn8013A8FCParty *party;
+    ShipMenuFillMemberListsMember *entries[6];
+    ShipMenuFillMemberListsRoster *roster;
+    ShipMenuFillMemberListsParty *party;
     s32 mask;
     s32 type;
 

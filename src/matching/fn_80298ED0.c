@@ -2,41 +2,41 @@ typedef signed int s32;
 typedef unsigned char u8;
 typedef unsigned int u32;
 
-typedef struct Fn80298ED0Item {
+typedef struct RenderTextureInvalidateEntryItem {
     u8 pad_00[0x0C];
     u8 *data_0C;
-} Fn80298ED0Item;
+} RenderTextureInvalidateEntryItem;
 
-typedef struct Fn80298ED0Entry {
+typedef struct RenderTextureInvalidateEntryEntry {
     u8 pad_00[8];
-    Fn80298ED0Item *item_08;
-} Fn80298ED0Entry;
+    RenderTextureInvalidateEntryItem *item_08;
+} RenderTextureInvalidateEntryEntry;
 
-typedef struct Fn80298ED0List {
-    Fn80298ED0Entry *entries_00;
+typedef struct RenderTextureInvalidateEntryList {
+    RenderTextureInvalidateEntryEntry *entries_00;
     u32 count_04;
-} Fn80298ED0List;
+} RenderTextureInvalidateEntryList;
 
-typedef struct Fn80298ED0State {
+typedef struct RenderTextureInvalidateEntryState {
     u8 pad_00[0x44];
-    Fn80298ED0List *list_44;
+    RenderTextureInvalidateEntryList *list_44;
     s32 current_48;
     s32 previous_4C;
-} Fn80298ED0State;
+} RenderTextureInvalidateEntryState;
 
-typedef struct Fn80298ED0Record {
+typedef struct RenderTextureInvalidateEntryRecord {
     u8 pad_00[0x20];
     u8 *target_20;
-} Fn80298ED0Record;
+} RenderTextureInvalidateEntryRecord;
 
-extern Fn80298ED0State render_state_current;
-extern Fn80298ED0Record texture_cache_regions[8];
+extern RenderTextureInvalidateEntryState render_state_current;
+extern RenderTextureInvalidateEntryRecord texture_cache_regions[8];
 
-extern void fn_80250744(Fn80298ED0Record *record);
+extern void fn_80250744(RenderTextureInvalidateEntryRecord *record);
 
 s32 render_texture_invalidate_entry(u32 index)
 {
-    Fn80298ED0List *list;
+    RenderTextureInvalidateEntryList *list;
     u8 *target;
     s32 k;
 

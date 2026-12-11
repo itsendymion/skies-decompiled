@@ -1,9 +1,9 @@
 typedef signed int s32;
 typedef unsigned char u8;
 
-typedef struct Fn8022638CTask {
+typedef struct TaskCreateRootsTask {
     void* callback_00;
-    struct Fn8022638CTask* next_04;
+    struct TaskCreateRootsTask* next_04;
     u8 pad_08[0x0C];
     s32 index_14;
     u8 flags_18;
@@ -11,7 +11,7 @@ typedef struct Fn8022638CTask {
     u8 flags_1b;
     u8 pad_1c[0x04];
     float value_20;
-} Fn8022638CTask;
+} TaskCreateRootsTask;
 
 extern char task_scheduler_root[];
 extern float lbl_8034C5B8;
@@ -24,14 +24,14 @@ extern void* arena_allocate_counted_flagged_list0(s32 count, s32 size);
  * priority 0.0f and no parent. Stops quietly if an allocation fails.
  */
 void task_create_roots(void** callbacks) {
-    Fn8022638CTask* cursor = (Fn8022638CTask*)(task_scheduler_root + 8);
+    TaskCreateRootsTask* cursor = (TaskCreateRootsTask*)(task_scheduler_root + 8);
     void* callback;
     s32 index = 0;
     u8 zero = 0;
     float value = lbl_8034C5B8;
 
     while ((callback = *callbacks++) != 0) {
-        Fn8022638CTask* task = arena_allocate_counted_flagged_list0(1, 0x40);
+        TaskCreateRootsTask* task = arena_allocate_counted_flagged_list0(1, 0x40);
 
         if (task == 0) {
             return;

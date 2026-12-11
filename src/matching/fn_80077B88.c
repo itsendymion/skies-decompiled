@@ -5,13 +5,13 @@ typedef unsigned int u32;
 typedef signed short s16;
 typedef signed int s32;
 
-typedef struct Fn80077B88Stage {
+typedef struct BattleEnemyConfigLookupStage {
     s16 number_00;
     s16 variant_02;
     u8 pad_04[0x0C];
-} Fn80077B88Stage;
+} BattleEnemyConfigLookupStage;
 
-extern Fn80077B88Stage battle_setup;
+extern BattleEnemyConfigLookupStage battle_setup;
 extern BattleEventFile *battle_event_file;
 extern BattleSceneFile *battle_encounter_file;
 

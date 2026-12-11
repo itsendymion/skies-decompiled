@@ -2,28 +2,28 @@ typedef signed int s32;
 typedef unsigned int u32;
 typedef unsigned char u8;
 
-typedef struct Fn80298CACObject {
+typedef struct RenderTextureAcquireRecordObject {
     void *owner;
     u8 pad04[0x40];
     u32 references;
-} Fn80298CACObject;
+} RenderTextureAcquireRecordObject;
 
-typedef struct Fn80298CACEntry {
+typedef struct RenderTextureAcquireRecordEntry {
     u32 size_code;
     u32 control;
     u32 mode;
-    Fn80298CACObject *object;
+    RenderTextureAcquireRecordObject *object;
     u32 references;
     u32 field_14;
-} Fn80298CACEntry;
+} RenderTextureAcquireRecordEntry;
 
-extern Fn80298CACEntry *texture_record_table;
+extern RenderTextureAcquireRecordEntry *texture_record_table;
 
 extern s32 render_texture_find_record_by_key(void *owner);
 extern s32 render_texture_format_is_palettised(u8 kind);
 extern s32 render_texture_find_record_by_key_and_mode(void *owner, u32 mode);
-extern s32 render_texture_take_free_record(Fn80298CACEntry **out_entry, void **out_slot);
-extern void render_texture_pack_hardware_words(Fn80298CACEntry *entry);
+extern s32 render_texture_take_free_record(RenderTextureAcquireRecordEntry **out_entry, void **out_slot);
+extern void render_texture_pack_hardware_words(RenderTextureAcquireRecordEntry *entry);
 
 /* Acquires a cache entry for owner. Kinds 8-10 use a per-mode entry, created
  * from the owner's base entry when none exists yet. Returns 1 with the entry
@@ -31,7 +31,7 @@ extern void render_texture_pack_hardware_words(Fn80298CACEntry *entry);
  * entry is left. */
 s32 render_texture_acquire_record(void *owner, u32 mode, u8 kind, s32 *out_index)
 {
-    Fn80298CACEntry *entry;
+    RenderTextureAcquireRecordEntry *entry;
     s32 base = render_texture_find_record_by_key(owner);
     s32 index;
 

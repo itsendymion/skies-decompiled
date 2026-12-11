@@ -3,41 +3,41 @@ typedef signed short s16;
 typedef signed int s32;
 typedef unsigned char u8;
 
-typedef struct Fn800E67C0Stats {
+typedef struct LevelUpFlagPendingStats {
     s8 job_00;
     u8 bonus_01;
     u8 pad_02[2];
     s32 exp_04;
     s32 next_08;
-} Fn800E67C0Stats;
+} LevelUpFlagPendingStats;
 
-typedef struct Fn800E67C0Member {
+typedef struct LevelUpFlagPendingMember {
     u8 active_00;
     u8 pad_01[0x41];
-} Fn800E67C0Member;
+} LevelUpFlagPendingMember;
 
-typedef struct Fn800E67C0Status {
+typedef struct LevelUpFlagPendingStatus {
     u8 flag_00;
     u8 slots_01[0x6D];
-} Fn800E67C0Status;
+} LevelUpFlagPendingStatus;
 
-typedef struct Fn800E67C0Event {
+typedef struct LevelUpFlagPendingEvent {
     u8 pad_00[4];
     s16 kind_04;
     s16 value_06;
     s16 flags_08;
     s16 active_0A;
-} Fn800E67C0Event;
+} LevelUpFlagPendingEvent;
 
-typedef struct Fn800E67C0Growth {
+typedef struct LevelUpFlagPendingGrowth {
     s32 progress_00[6];
     s16 step_18[6];
     s8 count_24[6];
     s16 total_2A[6];
     u8 pad_36[2];
-} Fn800E67C0Growth;
+} LevelUpFlagPendingGrowth;
 
-typedef struct Fn800E67C0State {
+typedef struct LevelUpFlagPendingState {
     u8 pad_00[0xC];
     s32 count_0C;
     u8 pad_10[4];
@@ -45,30 +45,30 @@ typedef struct Fn800E67C0State {
     u8 pad_18[0x1C];
     s8 levels_34[4];
     u8 pad_38[0x18];
-    Fn800E67C0Stats stats_50[4];
-    Fn800E67C0Growth growth_80[4];
+    LevelUpFlagPendingStats stats_50[4];
+    LevelUpFlagPendingGrowth growth_80[4];
     u8 pad_160[0x60];
-    Fn800E67C0Member members_1C0[4];
+    LevelUpFlagPendingMember members_1C0[4];
     u8 pad_2C8[0xC08];
-    Fn800E67C0Status status_ED0[4];
+    LevelUpFlagPendingStatus status_ED0[4];
     u8 pad_1088[0x46A];
     s16 pending_14F2;
     u8 pad_14F4[0x44];
-    Fn800E67C0Event events_1538[16];
-} Fn800E67C0State;
+    LevelUpFlagPendingEvent events_1538[16];
+} LevelUpFlagPendingState;
 
-typedef struct Fn800E67C0Tables {
+typedef struct LevelUpFlagPendingTables {
     s32 exp_000[6][99];
     s16 growth_948[6][6][6];
-} Fn800E67C0Tables;
+} LevelUpFlagPendingTables;
 
-typedef struct Fn800E67C0Config {
+typedef struct LevelUpFlagPendingConfig {
     u8 pad_00[0x1C];
-    Fn800E67C0Tables *tables_1C;
-} Fn800E67C0Config;
+    LevelUpFlagPendingTables *tables_1C;
+} LevelUpFlagPendingConfig;
 
-extern Fn800E67C0State *battle_results_state;
-extern Fn800E67C0Config battle_result;
+extern LevelUpFlagPendingState *battle_results_state;
+extern LevelUpFlagPendingConfig battle_result;
 
 /* Flags every pending level-up event once the countdown has run out. */
 static inline void flag_events(void)
@@ -84,7 +84,7 @@ static inline void flag_events(void)
 
 s32 level_up_flag_pending(s32 count)
 {
-    Fn800E67C0Config *config = &battle_result;
+    LevelUpFlagPendingConfig *config = &battle_result;
 
     for (; count > 0; count--) {
         s32 j;
@@ -92,7 +92,7 @@ s32 level_up_flag_pending(s32 count)
         if (battle_results_state->delay_14 > 0) {
             battle_results_state->delay_14--;
             if (battle_results_state->pending_14F2 == 0) {
-                Fn800E67C0State *state = battle_results_state;
+                LevelUpFlagPendingState *state = battle_results_state;
 
                 state->events_1538[15].kind_04 = 0x19;
                 state->events_1538[15].value_06 = 0;
@@ -132,7 +132,7 @@ s32 level_up_flag_pending(s32 count)
                     if (reached == 6 || *count == 0) {
                         remaining = -1;
                     } else {
-                        Fn800E67C0Tables *tables = config->tables_1C;
+                        LevelUpFlagPendingTables *tables = config->tables_1C;
                         s8 job = battle_results_state->stats_50[(s16)j].job_00;
 
                         remaining = tables->growth_948[job][(s8)k][reached] -

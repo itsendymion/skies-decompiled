@@ -1,19 +1,19 @@
 typedef void (*Fn801C8450Callback)(void *value);
 
-typedef struct Fn801C8450Entry {
+typedef struct FrameCallbacksAddEntry {
     void *value_00;
     Fn801C8450Callback callback_04;
     void *value_08;
     void *value_0C;
     void *value_10;
     void *value_14;
-} Fn801C8450Entry;
+} FrameCallbacksAddEntry;
 
 typedef struct EntrySearchState {
     int index;
 } EntrySearchState;
 
-extern Fn801C8450Entry frame_callback_registry[8];
+extern FrameCallbacksAddEntry frame_callback_registry[8];
 extern const char lbl_802C3C00[];
 extern void debug_print_compiled_out(const char *format, ...);
 

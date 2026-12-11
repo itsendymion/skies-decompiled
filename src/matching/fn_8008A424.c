@@ -4,37 +4,37 @@ typedef signed int s32;
 typedef unsigned char u8;
 typedef unsigned int u32;
 
-typedef struct Fn8008A424Step {
+typedef struct BattleAiAssignEnemyCommandStep {
     s16 kind_00;
     s16 index_02;
     s16 next_04;
-} Fn8008A424Step;
+} BattleAiAssignEnemyCommandStep;
 
-typedef struct Fn8008A424Script {
+typedef struct BattleAiAssignEnemyCommandScript {
     u8 pad_00[0x8A];
-    Fn8008A424Step steps_8A[];
-} Fn8008A424Script;
+    BattleAiAssignEnemyCommandStep steps_8A[];
+} BattleAiAssignEnemyCommandScript;
 
-typedef struct Fn8008A424Actor {
+typedef struct BattleAiAssignEnemyCommandActor {
     u8 pad_00[0x1C];
     u32 flags_1C;
     u8 pad_20[0x8E];
     s16 flags_AE;
     u8 pad_B0[0x60];
-    Fn8008A424Script *script_110;
-} Fn8008A424Actor;
+    BattleAiAssignEnemyCommandScript *script_110;
+} BattleAiAssignEnemyCommandActor;
 
-typedef struct Fn8008A424Action {
+typedef struct BattleAiAssignEnemyCommandAction {
     s32 command_00;
     s8 target_04;
     s8 handler_05;
     s16 value_06;
     u8 pad_08[0x18];
-} Fn8008A424Action;
+} BattleAiAssignEnemyCommandAction;
 
-extern Fn8008A424Actor *battle_members[];
-extern Fn8008A424Action battle_command_records[];
-extern s32 (*ai_tests[])(s32 slot, Fn8008A424Actor *actor);
+extern BattleAiAssignEnemyCommandActor *battle_members[];
+extern BattleAiAssignEnemyCommandAction battle_command_records[];
+extern s32 (*ai_tests[])(s32 slot, BattleAiAssignEnemyCommandActor *actor);
 extern s32 (*ai_target_pickers[])(s32 slot);
 extern const char battle_enemy_command_kind_error[];
 
@@ -63,9 +63,9 @@ static inline s16 fn_8008A424_assign(s32 slot, s32 command, u8 handler)
 
 s32 battle_ai_assign_enemy_command(s32 slot)
 {
-    Fn8008A424Actor *actor;
-    Fn8008A424Script *script;
-    Fn8008A424Step *step;
+    BattleAiAssignEnemyCommandActor *actor;
+    BattleAiAssignEnemyCommandScript *script;
+    BattleAiAssignEnemyCommandStep *step;
     s32 position;
     s16 command;
     s16 flags;

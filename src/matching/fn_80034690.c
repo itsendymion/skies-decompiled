@@ -5,7 +5,7 @@ typedef unsigned char u8;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn80034690Object {
+typedef struct BattleDrawFullscreenFadeObject {
     u8 pad_00[0x10];
     f32 alpha_10;
     f32 x_14;
@@ -15,34 +15,34 @@ typedef struct Fn80034690Object {
     s16 mode_24;
     s16 width_26;
     s16 height_28;
-} Fn80034690Object;
+} BattleDrawFullscreenFadeObject;
 
-typedef struct Fn80034690Quad {
+typedef struct BattleDrawFullscreenFadeQuad {
     f32 xy[4][2];
     u8 pad_20[8];
     u8 color[4][4];
     f32 uv[4][2];
-} Fn80034690Quad;
+} BattleDrawFullscreenFadeQuad;
 
-typedef struct Fn80034690Context {
+typedef struct BattleDrawFullscreenFadeContext {
     u32 words[10];
-} Fn80034690Context;
+} BattleDrawFullscreenFadeContext;
 
 
-extern void draw_context_init_default(Fn80034690Context *);
-extern s32 draw_context_push(Fn80034690Context *);
+extern void draw_context_init_default(BattleDrawFullscreenFadeContext *);
+extern s32 draw_context_push(BattleDrawFullscreenFadeContext *);
 extern void draw_context_pop(s32);
 extern s32 battle_two_pass_enabled(void);
-extern s32 battle_two_pass_fill_sizes(Fn80034690Context *, s32 *);
+extern s32 battle_two_pass_fill_sizes(BattleDrawFullscreenFadeContext *, s32 *);
 extern void battle_two_pass_advance_counter(void);
-extern void battle_draw_screen_quad_at_depth(Fn80034690Quad *, s8, f32);
+extern void battle_draw_screen_quad_at_depth(BattleDrawFullscreenFadeQuad *, s8, f32);
 extern void boot_set_depth_state_and_quad(void);
 
-void battle_draw_fullscreen_fade(Fn80034690Object *object)
+void battle_draw_fullscreen_fade(BattleDrawFullscreenFadeObject *object)
 {
     s32 first;
-    Fn80034690Context context;
-    Fn80034690Quad quad;
+    BattleDrawFullscreenFadeContext context;
+    BattleDrawFullscreenFadeQuad quad;
     s32 handled;
     s16 i;
 

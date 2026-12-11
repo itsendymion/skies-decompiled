@@ -11,35 +11,35 @@ typedef struct Vec3f {
     f32 z;
 } Vec3f;
 
-typedef struct ActorData8001D628 {
+typedef struct BattleGridCollectRectangleActorData {
     s8 kind_00;
     char pad_01[3];
     s8 leader_04;
-} ActorData8001D628;
+} BattleGridCollectRectangleActorData;
 
-typedef struct ActorBody8001D628 {
+typedef struct BattleGridCollectRectangleActorBody {
     char pad_00[0x1C];
     Vec3f position_1C;
     char pad_28[0x4C - 0x28];
-    ActorData8001D628 *data_4C;
-} ActorBody8001D628;
+    BattleGridCollectRectangleActorData *data_4C;
+} BattleGridCollectRectangleActorBody;
 
-typedef struct Actor8001D628 {
+typedef struct BattleGridCollectRectangleActor {
     char pad_00[0x24];
-    ActorBody8001D628 *body_24;
-} Actor8001D628;
+    BattleGridCollectRectangleActorBody *body_24;
+} BattleGridCollectRectangleActor;
 
-extern Actor8001D628 *battle_character_tasks[14];
+extern BattleGridCollectRectangleActor *battle_character_tasks[14];
 
 extern void battle_vector_copy(Vec3f *source, Vec3f *destination);
 extern s8 battle_grid_character_at(Vec3f *position, s8 mode);
-extern s32 battle_characters_on_opposite_sides(s8 kind, Actor8001D628 *actor);
+extern s32 battle_characters_on_opposite_sides(s8 kind, BattleGridCollectRectangleActor *actor);
 
-static inline Actor8001D628 *FindActorByKind(s8 kind) {
+static inline BattleGridCollectRectangleActor *FindActorByKind(s8 kind) {
     s8 index;
 
     for (index = 0; index < 14; index++) {
-        Actor8001D628 *entry = battle_character_tasks[index];
+        BattleGridCollectRectangleActor *entry = battle_character_tasks[index];
 
         if (entry != 0 && entry->body_24->data_4C->kind_00 == kind) {
             return battle_character_tasks[index];
@@ -48,8 +48,8 @@ static inline Actor8001D628 *FindActorByKind(s8 kind) {
     return 0;
 }
 
-s8 battle_grid_collect_rectangle(Actor8001D628 *actor, s16 *ids, s8 width, s8 height, Vec3f *origin, s8 mode) {
-    ActorData8001D628 *data = actor->body_24->data_4C;
+s8 battle_grid_collect_rectangle(BattleGridCollectRectangleActor *actor, s16 *ids, s8 width, s8 height, Vec3f *origin, s8 mode) {
+    BattleGridCollectRectangleActorData *data = actor->body_24->data_4C;
     Vec3f position;
     s8 count = 1;
     s8 found;
@@ -62,7 +62,7 @@ s8 battle_grid_collect_rectangle(Actor8001D628 *actor, s16 *ids, s8 width, s8 he
 
     if (origin == 0) {
         if (mode == 0) {
-            Actor8001D628 *leader;
+            BattleGridCollectRectangleActor *leader;
             self = data->leader_04;
             ids[0] = self;
             leader = FindActorByKind(actor->body_24->data_4C->leader_04);

@@ -4,20 +4,20 @@ typedef signed int s32;
 typedef unsigned short u16;
 typedef unsigned int u32;
 
-typedef struct Fn8020EF30Object {
+typedef struct ScriptRequestQueueObject {
     u32 state;
     u8 pad_04[0x14];
     u16 identifier;
     u8 pad_1A[2];
     u32 field_1C;
     u8 pad_20[0x24];
-} Fn8020EF30Object;
+} ScriptRequestQueueObject;
 
-typedef struct Fn8020EF30Record {
+typedef struct ScriptRequestQueueRecord {
     s32 active;
     u32 field_04;
     void *handle;
-    Fn8020EF30Object *object_0C;
+    ScriptRequestQueueObject *object_0C;
     u16 field_10;
     u16 field_12;
     u32 field_14;
@@ -26,28 +26,28 @@ typedef struct Fn8020EF30Record {
     u32 type;
     u32 identifier;
     u32 taggedId;
-    Fn8020EF30Object *object_2C;
-    Fn8020EF30Object *object_30;
-} Fn8020EF30Record;
+    ScriptRequestQueueObject *object_2C;
+    ScriptRequestQueueObject *object_30;
+} ScriptRequestQueueRecord;
 
-typedef struct Fn8020EF30Global {
+typedef struct ScriptRequestQueueGlobal {
     u8 pad_00[8];
     s16 nextId;
-} Fn8020EF30Global;
+} ScriptRequestQueueGlobal;
 
-extern Fn8020EF30Global field_script_state;
-extern Fn8020EF30Object *arena_allocate_counted_list0(u32 count, u32 size);
-extern void script_command_post_object(Fn8020EF30Record *record, u32 type,
+extern ScriptRequestQueueGlobal field_script_state;
+extern ScriptRequestQueueObject *arena_allocate_counted_list0(u32 count, u32 size);
+extern void script_command_post_object(ScriptRequestQueueRecord *record, u32 type,
                         u32 identifier, u32 tag, u32 instance,
-                        Fn8020EF30Object *object);
-extern void script_task_record_insert(Fn8020EF30Record *record);
+                        ScriptRequestQueueObject *object);
+extern void script_task_record_insert(ScriptRequestQueueRecord *record);
 
 s32 script_request_queue(u32 identifier)
 {
-    Fn8020EF30Record record;
-    Fn8020EF30Object *object;
+    ScriptRequestQueueRecord record;
+    ScriptRequestQueueObject *object;
 
-    object = arena_allocate_counted_list0(1, sizeof(Fn8020EF30Object));
+    object = arena_allocate_counted_list0(1, sizeof(ScriptRequestQueueObject));
     if (object == 0) {
         return 0;
     }
@@ -68,10 +68,10 @@ s32 script_request_queue(u32 identifier)
 
 s32 script_request_queue_tag1(u32 identifier)
 {
-    Fn8020EF30Record record;
-    Fn8020EF30Object *object;
+    ScriptRequestQueueRecord record;
+    ScriptRequestQueueObject *object;
 
-    object = arena_allocate_counted_list0(1, sizeof(Fn8020EF30Object));
+    object = arena_allocate_counted_list0(1, sizeof(ScriptRequestQueueObject));
     if (object == 0) {
         return 0;
     }

@@ -2,7 +2,7 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef signed short s16;
 
-typedef struct CollisionState802254A0 {
+typedef struct GroundFloorPositionCollisionState {
     u8 pad_00[0x28];
     u16 pool_selector_28;
     u16 resource_selector_2A;
@@ -10,26 +10,26 @@ typedef struct CollisionState802254A0 {
     s16 resource_index_2E;
     u16 flags_30;
     u16 pad_32;
-} CollisionState802254A0;
+} GroundFloorPositionCollisionState;
 
-typedef struct CollisionPoolEntry802254A0 {
+typedef struct GroundFloorPositionCollisionPoolEntry {
     void *allocation_00;
     u8 pad_04[4];
     u16 selector_08;
     u8 pad_0A[6];
-} CollisionPoolEntry802254A0;
+} GroundFloorPositionCollisionPoolEntry;
 
 extern s16 collision_pools_registered;
-extern CollisionPoolEntry802254A0 *collision_pool_table;
-extern int ground_floor_pool_position(CollisionPoolEntry802254A0 *entry,
-                       void *position, CollisionState802254A0 *state);
+extern GroundFloorPositionCollisionPoolEntry *collision_pool_table;
+extern int ground_floor_pool_position(GroundFloorPositionCollisionPoolEntry *entry,
+                       void *position, GroundFloorPositionCollisionState *state);
 
-int ground_floor_position(void *position, CollisionState802254A0 *state)
+int ground_floor_position(void *position, GroundFloorPositionCollisionState *state)
 {
     s16 invalid;
-    CollisionState802254A0 local;
+    GroundFloorPositionCollisionState local;
     int active;
-    CollisionPoolEntry802254A0 *entry;
+    GroundFloorPositionCollisionPoolEntry *entry;
     s16 index;
     int result;
 

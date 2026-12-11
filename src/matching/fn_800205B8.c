@@ -4,11 +4,11 @@ typedef signed int s32;
 typedef unsigned char u8;
 typedef unsigned int u32;
 
-typedef struct Fn800205B8State Fn800205B8State;
+typedef struct BattleActorIdIsCurrentState BattleActorIdIsCurrentState;
 typedef struct Fn800205B8Inner Fn800205B8Inner;
 typedef struct Fn800205B8Object Fn800205B8Object;
 
-struct Fn800205B8State {
+struct BattleActorIdIsCurrentState {
     s8 index_00;
 };
 
@@ -16,7 +16,7 @@ struct Fn800205B8State {
 #define OBJECT_INNER(object) \
     (*(Fn800205B8Inner **)((u8 *)(object) + 0x24))
 #define INNER_STATE(inner) \
-    (*(Fn800205B8State **)((u8 *)(inner) + 0x4C))
+    (*(BattleActorIdIsCurrentState **)((u8 *)(inner) + 0x4C))
 #define STATE_FLAGS_F0(state) \
     (*(u32 *)((u8 *)(state) + 0xF0))
 

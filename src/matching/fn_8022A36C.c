@@ -1,9 +1,9 @@
 typedef struct {
     unsigned char pad_0[0xC];
     int field_C;
-} Fn8022A36CState;
+} TitleEnterState6State;
 
-extern Fn8022A36CState main_mode_states;
+extern TitleEnterState6State main_mode_states;
 extern int lbl_80347820;
 extern int lbl_80347824;
 

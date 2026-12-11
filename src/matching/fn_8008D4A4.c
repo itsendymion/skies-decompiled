@@ -2,30 +2,30 @@ typedef signed char s8;
 typedef signed short s16;
 typedef unsigned char u8;
 
-typedef struct Fn8008D4A4Data {
+typedef struct BattleSlotTaskTwoModeOperationData {
     s16 index;
     char pad_02[0xA];
     s8 field_0C;
     s8 field_0D;
-} Fn8008D4A4Data;
+} BattleSlotTaskTwoModeOperationData;
 
-typedef struct Fn8008D4A4Object {
+typedef struct BattleSlotTaskTwoModeOperationObject {
     char pad_00[0x19];
     u8 state;
     char pad_1A[0xA];
-    Fn8008D4A4Data* data;
-} Fn8008D4A4Object;
+    BattleSlotTaskTwoModeOperationData* data;
+} BattleSlotTaskTwoModeOperationObject;
 
 extern int battle_slot_readiness_filter(s16 index, int mode);
-extern void battle_piece_task_interrupt(Fn8008D4A4Object* object);
+extern void battle_piece_task_interrupt(BattleSlotTaskTwoModeOperationObject* object);
 extern void battle_slot_state_reset_to_4(s16 index);
 extern void battle_slot_pick_idle_state(s16 index, int mode);
-extern void battle_piece_trace_path(Fn8008D4A4Data* data, s16 index);
-extern void battle_piece_try_move_footprint(Fn8008D4A4Data* data, int mode, int value, s16 index);
+extern void battle_piece_trace_path(BattleSlotTaskTwoModeOperationData* data, s16 index);
+extern void battle_piece_try_move_footprint(BattleSlotTaskTwoModeOperationData* data, int mode, int value, s16 index);
 
-void battle_slot_task_two_mode_operation(Fn8008D4A4Object* object) {
+void battle_slot_task_two_mode_operation(BattleSlotTaskTwoModeOperationObject* object) {
     s16 index;
-    Fn8008D4A4Data* data;
+    BattleSlotTaskTwoModeOperationData* data;
     s8 mode;
     s8 value;
 

@@ -2,7 +2,7 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
 
-typedef struct Fn80156A8CObject {
+typedef struct ShipEntryIndexByIdObject {
     u32 identifier_00;
     u32 flags_04;
     u32 owner_08;
@@ -13,20 +13,20 @@ typedef struct Fn80156A8CObject {
     u32 data_1C;
     u32 runtime_20;
     void *payload_24;
-} Fn80156A8CObject;
+} ShipEntryIndexByIdObject;
 
-typedef struct Fn80156A8CEntry {
-    Fn80156A8CObject *object_00;
+typedef struct ShipEntryIndexByIdEntry {
+    ShipEntryIndexByIdObject *object_00;
     u32 state_04;
     u32 flags_08;
     u32 owner_0C;
     u32 mode_10;
-} Fn80156A8CEntry;
+} ShipEntryIndexByIdEntry;
 
 #define FN80156A8C_PAYLOAD_ID(payload) \
     (*(u16 *)((u8 *)(payload) + 0x17A))
 
-extern Fn80156A8CEntry ship_crew_entries[];
+extern ShipEntryIndexByIdEntry ship_crew_entries[];
 extern int ship_crew_entry_count;
 extern char ship_entry_not_found_message[];
 

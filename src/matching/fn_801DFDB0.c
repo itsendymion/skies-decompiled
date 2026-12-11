@@ -2,7 +2,7 @@ typedef signed short s16;
 typedef signed int s32;
 typedef unsigned char u8;
 
-typedef struct Fn801DFDB0State {
+typedef struct VertexSetAdvanceWaveState {
     u8 pad_00[2];
     s16 field_02;
     u8 pad_04[0x18];
@@ -11,13 +11,13 @@ typedef struct Fn801DFDB0State {
     float field_24;
     u8 pad_28[0x24];
     void* field_4C;
-} Fn801DFDB0State;
+} VertexSetAdvanceWaveState;
 
 extern const float lbl_8034BF44;
 
 extern void vertex_set_move_along_waves(float* value, void* resource, s16 index, float position);
 
-void vertex_set_advance_wave(Fn801DFDB0State* state) {
+void vertex_set_advance_wave(VertexSetAdvanceWaveState* state) {
     float position;
     float scale;
     s32 wraps;

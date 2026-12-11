@@ -1,22 +1,22 @@
 typedef signed int s32;
 typedef unsigned char u8;
 
-typedef struct Fn80226984State {
+typedef struct TaskRunDeferredQueueState {
     u8 pad_00[0x04];
     s32 field_04;
     u8 pad_08[0x0C];
-} Fn80226984State;
+} TaskRunDeferredQueueState;
 
-typedef struct Fn80226984Task {
-    void (*callback_00)(struct Fn80226984Task *task);
+typedef struct TaskRunDeferredQueueTask {
+    void (*callback_00)(struct TaskRunDeferredQueueTask *task);
     u8 pad_04[0x14];
     u8 flags_18;
     u8 pad_19[0x07];
     float value_20;
-} Fn80226984Task;
+} TaskRunDeferredQueueTask;
 
-extern Fn80226984State party_route;
-extern Fn80226984Task *task_deferred_queue[];
+extern TaskRunDeferredQueueState party_route;
+extern TaskRunDeferredQueueTask *task_deferred_queue[];
 extern s32 task_deferred_count;
 extern float lbl_8034C5BC;
 extern float lbl_8034C5C0;
@@ -24,8 +24,8 @@ extern float lbl_8034C5C4;
 extern void deferred_replay_sorted(s32 value);
 
 void task_run_deferred_queue(void) {
-    Fn80226984State *state = &party_route;
-    Fn80226984Task *task;
+    TaskRunDeferredQueueState *state = &party_route;
+    TaskRunDeferredQueueTask *task;
     s32 index;
     s32 final_pending = 1;
     s32 state_was_99 = state->field_04 == 99;

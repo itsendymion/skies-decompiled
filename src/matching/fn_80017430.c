@@ -5,49 +5,49 @@ typedef signed int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn80017430Actor {
+typedef struct BattlePartyStartTurnPosesActor {
     s8 state_00;
     u8 pad_01[3];
     s8 state_04;
     u8 pad_05[0xE7];
     s32 flags_EC;
     s32 flags_F0;
-} Fn80017430Actor;
+} BattlePartyStartTurnPosesActor;
 
-typedef struct Fn80017430Inner {
+typedef struct BattlePartyStartTurnPosesInner {
     u8 pad_00[0x10];
     char *path_10;
     u8 pad_14[0x38];
-    Fn80017430Actor *actor_4C;
-} Fn80017430Inner;
+    BattlePartyStartTurnPosesActor *actor_4C;
+} BattlePartyStartTurnPosesInner;
 
-typedef struct Fn80017430Entry {
+typedef struct BattlePartyStartTurnPosesEntry {
     u8 pad_00[0x24];
-    Fn80017430Inner *inner_24;
-} Fn80017430Entry;
+    BattlePartyStartTurnPosesInner *inner_24;
+} BattlePartyStartTurnPosesEntry;
 
-typedef struct Fn80017430Record {
+typedef struct BattlePartyStartTurnPosesRecord {
     u8 pad_00[0x14];
     s32 value_14;
     s32 value_18;
     u32 flags_1C;
-} Fn80017430Record;
+} BattlePartyStartTurnPosesRecord;
 
-extern Fn80017430Entry *battle_character_tasks[12];
-extern Fn80017430Record *battle_members[];
+extern BattlePartyStartTurnPosesEntry *battle_character_tasks[12];
+extern BattlePartyStartTurnPosesRecord *battle_members[];
 
 extern s8 battle_name_classify_six_pairs(char *name);
-extern Fn80017430Entry *battle_character_find_by_id_or_first(s8 index);
+extern BattlePartyStartTurnPosesEntry *battle_character_find_by_id_or_first(s8 index);
 extern void battle_character_switch_event_by_id(s8 index, s16 event, s8 argument);
 
 static inline s8 find_slot(s8 position) {
     s8 i;
 
     for (i = 0; i < 12; i++) {
-        Fn80017430Entry *entry = battle_character_tasks[i];
+        BattlePartyStartTurnPosesEntry *entry = battle_character_tasks[i];
 
         if (entry != 0) {
-            Fn80017430Inner *inner = entry->inner_24;
+            BattlePartyStartTurnPosesInner *inner = entry->inner_24;
 
             if (position == battle_name_classify_six_pairs(inner->path_10 + 0xC)) {
                 return inner->actor_4C->state_00;
@@ -83,7 +83,7 @@ void battle_party_start_turn_poses(s8 selected) {
     s32 all_clear = no_slot_flagged();
 
     for (position = 0; position < 6; position++) {
-        Fn80017430Actor *actor;
+        BattlePartyStartTurnPosesActor *actor;
         s8 kind;
 
         slot = find_slot(position);

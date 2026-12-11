@@ -1,12 +1,12 @@
 typedef unsigned int u32;
 typedef unsigned char u8;
 
-typedef struct Fn80130040State {
+typedef struct ShipRankPanelRecolourAndPublishState {
     u8 pad0[0x24];
     u8 *field_24;
-} Fn80130040State;
+} ShipRankPanelRecolourAndPublishState;
 
-extern Fn80130040State *ship_rank_panel;
+extern ShipRankPanelRecolourAndPublishState *ship_rank_panel;
 
 void ship_rank_panel_colours_all(void);
 

@@ -2,19 +2,19 @@ typedef signed char s8;
 typedef unsigned char u8;
 typedef unsigned int u32;
 
-typedef struct Fn8008571CRecord {
+typedef struct BattlePartySlotTargetForCommandRecord {
     char pad_00[0x1C];
     u32 flags_1C;
-} Fn8008571CRecord;
+} BattlePartySlotTargetForCommandRecord;
 
-typedef struct Fn8008571CState {
+typedef struct BattlePartySlotTargetForCommandState {
     int state_00;
     s8 value_04;
     char pad_05[0x1B];
-} Fn8008571CState;
+} BattlePartySlotTargetForCommandState;
 
-extern Fn8008571CRecord *battle_members[];
-extern Fn8008571CState battle_command_records[];
+extern BattlePartySlotTargetForCommandRecord *battle_members[];
+extern BattlePartySlotTargetForCommandState battle_command_records[];
 
 extern int battle_board_pick_first_candidate(int index, int flags);
 extern int battle_move_targeting_code(int index);

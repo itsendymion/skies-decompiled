@@ -1,7 +1,7 @@
 typedef signed short s16;
 typedef unsigned int u32;
 
-typedef struct Fn8015887CPayload {
+typedef struct ShipGaugeWindowRunPayload {
     u32 flags;
     int field_04;
     char pad_08[0x04];
@@ -21,12 +21,12 @@ typedef struct Fn8015887CPayload {
     s16 field_1EC;
     char pad_1EE[0x0E];
     s16 field_1FC;
-} Fn8015887CPayload;
+} ShipGaugeWindowRunPayload;
 
-typedef struct Fn8015887CObject {
+typedef struct ShipGaugeWindowRunObject {
     char pad_00[0x24];
-    Fn8015887CPayload *payload;
-} Fn8015887CObject;
+    ShipGaugeWindowRunPayload *payload;
+} ShipGaugeWindowRunObject;
 
 extern void *lbl_8034702C;
 extern void *lbl_80347034;
@@ -35,15 +35,15 @@ extern const float lbl_8034A944;
 extern const float lbl_8034A948;
 extern const float lbl_8034A94C;
 
-extern void ship_gauge_payload_update(Fn8015887CObject *object);
-extern void ship_gauge_slot_value_step(Fn8015887CObject *object);
-extern void ship_gauge_slot_fade_step(Fn8015887CObject *object);
-extern void status_window_draw_layout(Fn8015887CPayload *payload, void *model, s16 index);
-extern void ship_gauge_window_draw_portraits(Fn8015887CPayload *payload);
+extern void ship_gauge_payload_update(ShipGaugeWindowRunObject *object);
+extern void ship_gauge_slot_value_step(ShipGaugeWindowRunObject *object);
+extern void ship_gauge_slot_fade_step(ShipGaugeWindowRunObject *object);
+extern void status_window_draw_layout(ShipGaugeWindowRunPayload *payload, void *model, s16 index);
+extern void ship_gauge_window_draw_portraits(ShipGaugeWindowRunPayload *payload);
 
-void ship_gauge_window_run(Fn8015887CObject *object)
+void ship_gauge_window_run(ShipGaugeWindowRunObject *object)
 {
-    Fn8015887CPayload *payload = object->payload;
+    ShipGaugeWindowRunPayload *payload = object->payload;
     int has_resource = 1;
 
     if (lbl_8034702C == 0) {

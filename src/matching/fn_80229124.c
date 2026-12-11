@@ -3,62 +3,62 @@ typedef unsigned char u8;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn80229124Slot {
+typedef struct TitleMovieStateFadeListSlot {
     u32 flags_00;
     u8 pad_04[0x30];
     f32 value_34;
     u8 pad_38[0x18];
-} Fn80229124Slot;
+} TitleMovieStateFadeListSlot;
 
-typedef struct Fn80229124Resource {
+typedef struct TitleMovieStateFadeListResource {
     u8 pad_00[0x20];
     void *field_20;
-} Fn80229124Resource;
+} TitleMovieStateFadeListResource;
 
-typedef struct Fn80229124Holder {
+typedef struct TitleMovieStateFadeListHolder {
     u8 pad_00[4];
-    Fn80229124Resource *resource_04;
-} Fn80229124Holder;
+    TitleMovieStateFadeListResource *resource_04;
+} TitleMovieStateFadeListHolder;
 
-typedef struct Fn80229124Root {
+typedef struct TitleMovieStateFadeListRoot {
     u8 pad_000[0x18];
     u8 state_18;
     u8 pad_019[0x10F];
-    Fn80229124Slot slots_128[5];
+    TitleMovieStateFadeListSlot slots_128[5];
     u8 pad_2B8[0xA4];
-    Fn80229124Holder *holder_35C;
-} Fn80229124Root;
+    TitleMovieStateFadeListHolder *holder_35C;
+} TitleMovieStateFadeListRoot;
 
-typedef struct Fn80229124Controller {
+typedef struct TitleMovieStateFadeListController {
     u8 pad_00[8];
     u32 flags_08;
-} Fn80229124Controller;
+} TitleMovieStateFadeListController;
 
-typedef struct Fn80229124List {
+typedef struct TitleMovieStateFadeListList {
     u8 pad_00[0x1C];
-} Fn80229124List;
+} TitleMovieStateFadeListList;
 
-typedef struct Fn80229124Screen {
+typedef struct TitleMovieStateFadeListScreen {
     u8 pad_000[0x138];
-    Fn80229124List list_138;
+    TitleMovieStateFadeListList list_138;
     u8 pad_154[0xD4];
-    Fn80229124List list_228;
+    TitleMovieStateFadeListList list_228;
     u8 pad_244[0x2B4];
-    Fn80229124List list_4F8;
-} Fn80229124Screen;
+    TitleMovieStateFadeListList list_4F8;
+} TitleMovieStateFadeListScreen;
 
-typedef struct Fn80229124Scene {
+typedef struct TitleMovieStateFadeListScene {
     u8 pad_00[0x0C];
     u32 mode_0C;
-} Fn80229124Scene;
+} TitleMovieStateFadeListScene;
 
 extern u32 __OSBusClock : 0x800000F8;
 #define OS_TIMER_CLOCK (__OSBusClock / 4)
 
-extern Fn80229124Root *lbl_8034784C;
-extern Fn80229124Controller *pad_record_table[];
-extern Fn80229124Screen title_sprite_data;
-extern Fn80229124Scene main_mode_states;
+extern TitleMovieStateFadeListRoot *lbl_8034784C;
+extern TitleMovieStateFadeListController *pad_record_table[];
+extern TitleMovieStateFadeListScreen title_sprite_data;
+extern TitleMovieStateFadeListScene main_mode_states;
 extern u32 lbl_80347840;
 extern u32 title_stream_handle;
 extern s32 lbl_80347820;
@@ -75,7 +75,7 @@ extern const f32 lbl_8034C650;
 extern const f32 lbl_8034C654;
 
 extern void title_draw_cycle_scene(void);
-extern void stepped_values_advance_four(Fn80229124Slot *slot);
+extern void stepped_values_advance_four(TitleMovieStateFadeListSlot *slot);
 extern void sprite_group_emit_to_ring_logo(void *list, f32, f32, f32, f32, u32, u32, f32, f32, void *);
 extern void title_start_fade_list(void);
 extern s32 sound_handle_is_playing(u32 handle);
@@ -109,8 +109,8 @@ static inline void update_items(void)
 
 static inline void draw_panels(void)
 {
-    Fn80229124Screen *screen = &title_sprite_data;
-    Fn80229124Slot *slots;
+    TitleMovieStateFadeListScreen *screen = &title_sprite_data;
+    TitleMovieStateFadeListSlot *slots;
 
     title_draw_cycle_scene();
     slots = lbl_8034784C->slots_128;

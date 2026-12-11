@@ -10,7 +10,7 @@ typedef struct Vec3f {
     f32 z;
 } Vec3f;
 
-typedef struct Fn80013FD0State {
+typedef struct BattleCameraIdleDriftState {
     char pad_00[8];
     f32 value_08;
     f32 step_0c;
@@ -19,40 +19,40 @@ typedef struct Fn80013FD0State {
     char pad_2e[2];
     s16 mode_30;
     u32 flags_34;
-} Fn80013FD0State;
+} BattleCameraIdleDriftState;
 
-typedef struct Fn80013FD0Inner {
+typedef struct BattleCameraIdleDriftInner {
     char pad_00[0x20];
     Vec3f vector_20;
     u32 context_2c[3];
     Vec3f vector_38;
     char pad_44[0x28];
-    Fn80013FD0State *state_6c;
-} Fn80013FD0Inner;
+    BattleCameraIdleDriftState *state_6c;
+} BattleCameraIdleDriftInner;
 
-typedef struct Fn80013FD0Object {
+typedef struct BattleCameraIdleDriftObject {
     char pad_00[0x24];
-    Fn80013FD0Inner *inner_24;
-} Fn80013FD0Object;
+    BattleCameraIdleDriftInner *inner_24;
+} BattleCameraIdleDriftObject;
 
-typedef struct Fn80013FD0Globals {
+typedef struct BattleCameraIdleDriftGlobals {
     char pad_00[0x48];
     u32 flags_48;
-} Fn80013FD0Globals;
+} BattleCameraIdleDriftGlobals;
 
-typedef struct Fn80013FD0Mode {
+typedef struct BattleCameraIdleDriftMode {
     u16 value_00;
     char tail[0x10];
-} Fn80013FD0Mode;
+} BattleCameraIdleDriftMode;
 
-typedef struct Fn80013FD0GlobalState {
+typedef struct BattleCameraIdleDriftGlobalState {
     char pad_00[0x190];
     void *field_190;
-} Fn80013FD0GlobalState;
+} BattleCameraIdleDriftGlobalState;
 
-extern Fn80013FD0Globals battle_camera_globals;
-extern Fn80013FD0GlobalState battle_state;
-extern Fn80013FD0Mode battle_stage_state;
+extern BattleCameraIdleDriftGlobals battle_camera_globals;
+extern BattleCameraIdleDriftGlobalState battle_state;
+extern BattleCameraIdleDriftMode battle_stage_state;
 extern const f32 lbl_803481B8;
 extern const f32 lbl_803481C4;
 extern const f32 lbl_803481C8;
@@ -71,9 +71,9 @@ extern void battle_status_window_reset_forward(void);
 extern void battle_vector_copy_words(u32 *source, u32 *destination);
 extern void *memset(void *dst, int value, unsigned int size);
 
-void battle_camera_idle_drift(Fn80013FD0Object *object) {
-    Fn80013FD0Inner *inner = object->inner_24;
-    Fn80013FD0State *state = inner->state_6c;
+void battle_camera_idle_drift(BattleCameraIdleDriftObject *object) {
+    BattleCameraIdleDriftInner *inner = object->inner_24;
+    BattleCameraIdleDriftState *state = inner->state_6c;
 
     if (state->mode_30 != 0) {
         if ((battle_camera_globals.flags_48 & 0x80000000U) != 0) {

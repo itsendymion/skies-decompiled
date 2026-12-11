@@ -3,17 +3,17 @@ typedef signed int s32;
 typedef unsigned char u8;
 typedef unsigned int u32;
 
-typedef struct Fn80070848State {
+typedef struct BattlePhaseWaitState {
     u32 field_00;
     u32 flags_04;
-} Fn80070848State;
+} BattlePhaseWaitState;
 
-typedef struct Fn80070848Object {
+typedef struct BattlePhaseWaitObject {
     u8 reserved_00[0x24];
-    Fn80070848State *state_24;
-} Fn80070848Object;
+    BattlePhaseWaitState *state_24;
+} BattlePhaseWaitObject;
 
-extern Fn80070848Object *battle_piece_tasks[];
+extern BattlePhaseWaitObject *battle_piece_tasks[];
 extern u8 acting_battle_slot;
 extern s32 current_battle_phase_step;
 extern s32 current_battle_phase;
@@ -22,7 +22,7 @@ extern void battle_pending_flag_task_start_unless_blocked(void);
 
 void battle_phase_wait(void)
 {
-    Fn80070848Object *object;
+    BattlePhaseWaitObject *object;
 
     object = battle_piece_tasks[(s8)acting_battle_slot];
     if (object == 0) {

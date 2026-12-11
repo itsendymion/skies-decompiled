@@ -3,15 +3,15 @@ typedef signed short s16;
 typedef signed int s32;
 typedef unsigned char u8;
 
-typedef struct Fn8006B774Slot {
+typedef struct BattleStageLightsStartListSlot {
     void *field_00;
     void *field_04;
     void *field_08;
     u8 field_0C;
     char pad_0D[3];
-} Fn8006B774Slot;
+} BattleStageLightsStartListSlot;
 
-typedef struct Fn8006B774Entry {
+typedef struct BattleStageLightsStartListEntry {
     s8 field_00;
     char pad_01;
     s16 field_02;
@@ -19,17 +19,17 @@ typedef struct Fn8006B774Entry {
     s16 field_08;
     char pad_0A[0x5A];
     void *field_64;
-} Fn8006B774Entry;
+} BattleStageLightsStartListEntry;
 
-extern Fn8006B774Slot battle_light_registry[];
+extern BattleStageLightsStartListSlot battle_light_registry[];
 
-s32 battle_stage_light_start_task(s32 arg0, void **out, Fn8006B774Entry *entry, void *arg3);
+s32 battle_stage_light_start_task(s32 arg0, void **out, BattleStageLightsStartListEntry *entry, void *arg3);
 
 /* Walks up to 32 0x68-byte entries (terminated by a negative kind byte),
    creating a descriptor with battle_stage_light_start_task for each entry whose registry slot
    (+0x08) is free and recording it there. Returns the entries examined. */
-s32 battle_stage_lights_start_list(Fn8006B774Entry *entries) {
-    Fn8006B774Entry *entry;
+s32 battle_stage_lights_start_list(BattleStageLightsStartListEntry *entries) {
+    BattleStageLightsStartListEntry *entry;
     s8 index;
     s32 slot_index;
     s32 arg0;
@@ -63,7 +63,7 @@ loop_body:
     if ((s16)slot_index >= 4) {
         is_available = 0;
     } else {
-        Fn8006B774Slot *probe_slot;
+        BattleStageLightsStartListSlot *probe_slot;
 
         probe_slot = &battle_light_registry[(s16)slot_index];
         if (probe_slot->field_0C != 0) {

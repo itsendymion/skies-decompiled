@@ -1,17 +1,17 @@
 typedef unsigned char u8;
 
-typedef struct Fn801854B8Entry {
+typedef struct FormationScreenFollowModeChangeEntry {
     u8 pad_00[0x24];
     u8 *payload_24;
-} Fn801854B8Entry;
+} FormationScreenFollowModeChangeEntry;
 
-typedef struct Fn801854B8Owner {
+typedef struct FormationScreenFollowModeChangeOwner {
     u8 pad_00[0x24];
     u8 **slot_24;
-} Fn801854B8Owner;
+} FormationScreenFollowModeChangeOwner;
 
 extern u8 menu_screen_table[];
-extern Fn801854B8Owner *field_menu_root;
+extern FormationScreenFollowModeChangeOwner *field_menu_root;
 extern int lbl_803470C8;
 extern int lbl_80347124;
 
@@ -42,22 +42,22 @@ void formation_screen_follow_mode_change(void)
     if (mode != previous) {
         lbl_803470C8 = 1;
         if (previous == 1) {
-            payload = ((Fn801854B8Entry **)menu_screen_table)[0x20]->payload_24;
+            payload = ((FormationScreenFollowModeChangeEntry **)menu_screen_table)[0x20]->payload_24;
             *(int *)payload = 1;
-            record = (float *)(((Fn801854B8Entry **)menu_screen_table)[0x20]->payload_24 + 8);
+            record = (float *)(((FormationScreenFollowModeChangeEntry **)menu_screen_table)[0x20]->payload_24 + 8);
             panel_record_start_two_axis(record, 6, 5, lbl_8034B224, lbl_8034B228);
             panel_record_set_animation_state(record, 10, 0);
             *(int *)(state + 0x0C) &= ~4;
             if (*(int *)(state + 4) == 2) {
                 *(int *)(state + 4) = 0;
-                record = (float *)(((Fn801854B8Entry **)menu_screen_table)[0x1E]->payload_24 + 8);
+                record = (float *)(((FormationScreenFollowModeChangeEntry **)menu_screen_table)[0x1E]->payload_24 + 8);
                 panel_record_set_animation_state(record, 21, 0);
                 field_menu_resolve_resource_slot(4);
             }
         } else {
-            payload = ((Fn801854B8Entry **)menu_screen_table)[0x20]->payload_24;
+            payload = ((FormationScreenFollowModeChangeEntry **)menu_screen_table)[0x20]->payload_24;
             *(int *)payload = 1;
-            record = (float *)(((Fn801854B8Entry **)menu_screen_table)[0x20]->payload_24 + 8);
+            record = (float *)(((FormationScreenFollowModeChangeEntry **)menu_screen_table)[0x20]->payload_24 + 8);
             panel_record_set_target(record, lbl_8034B224, lbl_8034B228);
             panel_record_set_position(record, lbl_8034B224, lbl_8034B228);
             panel_record_reset_to_lower(record);

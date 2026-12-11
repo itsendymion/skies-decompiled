@@ -1,36 +1,36 @@
 typedef unsigned char u8;
 typedef signed int s32;
 
-typedef struct Entry80167604 {
+typedef struct ActorChainChunkFirstWordEntry {
     void *value_000;
-} Entry80167604;
+} ActorChainChunkFirstWordEntry;
 
-typedef struct EntryTable80167604 {
+typedef struct ActorChainChunkFirstWordEntryTable {
     s32 count;
-    Entry80167604 *entries[1];
-} EntryTable80167604;
+    ActorChainChunkFirstWordEntry *entries[1];
+} ActorChainChunkFirstWordEntryTable;
 
-typedef struct EntryOwner80167604 {
+typedef struct ActorChainChunkFirstWordEntryOwner {
     u8 pad_000[0x14];
-    EntryTable80167604 *table_014;
-} EntryOwner80167604;
+    ActorChainChunkFirstWordEntryTable *table_014;
+} ActorChainChunkFirstWordEntryOwner;
 
-typedef struct Node80167604 {
+typedef struct ActorChainChunkFirstWordNode {
     u8 pad_000[0x1C8];
-    EntryOwner80167604 *owner_1C8;
+    ActorChainChunkFirstWordEntryOwner *owner_1C8;
     u8 pad_1CC[4];
-    struct Node80167604 *next_1D0;
-} Node80167604;
+    struct ActorChainChunkFirstWordNode *next_1D0;
+} ActorChainChunkFirstWordNode;
 
-void *actor_chain_chunk_first_word(Node80167604 *root, s32 index)
+void *actor_chain_chunk_first_word(ActorChainChunkFirstWordNode *root, s32 index)
 {
-    Node80167604 *node;
-    EntryTable80167604 *table;
-    Entry80167604 *entry;
+    ActorChainChunkFirstWordNode *node;
+    ActorChainChunkFirstWordEntryTable *table;
+    ActorChainChunkFirstWordEntry *entry;
 
     table = root->owner_1C8->table_014;
     if (table->count > index) {
-        table = (EntryTable80167604 *)((u8 *)table + index * 4);
+        table = (ActorChainChunkFirstWordEntryTable *)((u8 *)table + index * 4);
         entry = table->entries[0];
     } else {
         entry = 0;
@@ -42,7 +42,7 @@ void *actor_chain_chunk_first_word(Node80167604 *root, s32 index)
     for (node = root->next_1D0; node != 0; node = node->next_1D0) {
         table = node->owner_1C8->table_014;
         if (table->count > index) {
-            table = (EntryTable80167604 *)((u8 *)table + index * 4);
+            table = (ActorChainChunkFirstWordEntryTable *)((u8 *)table + index * 4);
             entry = table->entries[0];
         } else {
             entry = 0;

@@ -3,23 +3,23 @@ typedef signed short s16;
 typedef signed int s32;
 typedef unsigned char u8;
 
-typedef struct Fn8000FA30Data {
+typedef struct BattleActiveByteValueNormalisedData {
     u8 pad_00[0x5A];
     s16 value_5A;
-} Fn8000FA30Data;
+} BattleActiveByteValueNormalisedData;
 
-typedef struct Fn8000FA30Root {
+typedef struct BattleActiveByteValueNormalisedRoot {
     u8 pad_00[0x24];
-    Fn8000FA30Data *data_24;
-} Fn8000FA30Root;
+    BattleActiveByteValueNormalisedData *data_24;
+} BattleActiveByteValueNormalisedRoot;
 
-typedef struct Fn8000FA30Fallback {
+typedef struct BattleActiveByteValueNormalisedFallback {
     u8 pad_00[0xB6];
     s16 value_B6;
-} Fn8000FA30Fallback;
+} BattleActiveByteValueNormalisedFallback;
 
-extern Fn8000FA30Root *lbl_80347394;
-extern Fn8000FA30Fallback *battle_members[];
+extern BattleActiveByteValueNormalisedRoot *lbl_80347394;
+extern BattleActiveByteValueNormalisedFallback *battle_members[];
 
 s8 battle_active_byte_value_normalised(s8 index) {
     s8 value;

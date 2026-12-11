@@ -4,19 +4,19 @@ typedef signed int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn80022F74Owner {
+typedef struct BattleStatusPanelTaskOwner {
     s8 *kinds_00;
-} Fn80022F74Owner;
+} BattleStatusPanelTaskOwner;
 
-typedef struct Fn80022F74Task {
+typedef struct BattleStatusPanelTaskTask {
     u8 pad_00[0x18];
     u8 flags_18;
     u8 state_19;
     u8 pad_1A[0x6];
     f32 depth_20;
-    Fn80022F74Owner *owner_24;
+    BattleStatusPanelTaskOwner *owner_24;
     void **handles_28;
-} Fn80022F74Task;
+} BattleStatusPanelTaskTask;
 
 extern u8 game_progress[];
 extern s32 battle_status_panel_count;
@@ -32,7 +32,7 @@ extern void *sprite_copy_draw_context_head(void *resource);
 extern void sprite_arena_release(void *handle);
 extern void battle_status_draw_member_row(s8 *kinds, void **handles, s8 member, s8 slot);
 
-void battle_status_panel_task(Fn80022F74Task *task) {
+void battle_status_panel_task(BattleStatusPanelTaskTask *task) {
     s8 *kinds;
     s32 count;
     s32 i;

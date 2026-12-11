@@ -5,13 +5,13 @@ typedef unsigned char u8;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn8007D42CTask {
+typedef struct BattleMusicMoodTaskTask {
     u8 pad_00[0x18];
     u8 flags_18;
     u8 state_19;
     u8 pad_1A[0x0A];
     s32 *menu_24;
-} Fn8007D42CTask;
+} BattleMusicMoodTaskTask;
 
 extern u8 *battle_members[];
 extern s16 battle_slot_characters[];
@@ -26,7 +26,7 @@ extern s32 battle_slot_is_able(s8 index);
 extern s32 music_queue_request_list(s32 first, s32 count, ...);
 extern void sound_request_stop_by_id(s32 enabled);
 
-void battle_music_mood_task(Fn8007D42CTask *task)
+void battle_music_mood_task(BattleMusicMoodTaskTask *task)
 {
     s32 i;
     s32 total_max;

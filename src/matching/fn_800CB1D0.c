@@ -8,7 +8,7 @@ typedef struct Vec3 {
     f32 z;
 } Vec3;
 
-typedef struct Fn800CB1D0Object {
+typedef struct ParticleGridMoveDrawObject {
     char pad_000[0x38];
     f32 x_038;
     f32 y_03c;
@@ -39,13 +39,13 @@ typedef struct Fn800CB1D0Object {
     char pad_250[0x0C];
     void *field_25c;
     void *field_260;
-} Fn800CB1D0Object;
+} ParticleGridMoveDrawObject;
 
 extern const f32 lbl_80349260;
 extern int ground_floor_position(Vec3 *position, void *collision);
 extern void arena_free_list0_clone(void *value);
-extern int fade_layer_object_shown(Fn800CB1D0Object *object);
-extern void route_object_draw_plain_wrapped(Fn800CB1D0Object *object);
+extern int fade_layer_object_shown(ParticleGridMoveDrawObject *object);
+extern void route_object_draw_plain_wrapped(ParticleGridMoveDrawObject *object);
 extern void render_matrix_push(void);
 extern void light_bank1_to_view_space(void);
 extern void light_bank2_to_view_space(void);
@@ -54,7 +54,7 @@ extern void primitive_draw_points(void *value, s16 state, f32 amount);
 extern void primitive_end_points(void);
 extern void render_matrix_pop(void);
 
-void particle_grid_move_draw(Fn800CB1D0Object *object) {
+void particle_grid_move_draw(ParticleGridMoveDrawObject *object) {
     Vec3 position;
 
     object->x_038 += object->field_05c;

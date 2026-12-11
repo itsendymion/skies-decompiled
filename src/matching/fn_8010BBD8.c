@@ -5,12 +5,12 @@ typedef unsigned short u16;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn8010BBD8Cursor {
+typedef struct MessageWindowParseMessageCursor {
     u8 *cursor_00;
-} Fn8010BBD8Cursor;
+} MessageWindowParseMessageCursor;
 
-typedef struct Fn8010BBD8Node {
-    struct Fn8010BBD8Node *next_00;
+typedef struct MessageWindowParseMessageNode {
+    struct MessageWindowParseMessageNode *next_00;
     void *field_04;
     u32 color_08;
     f32 field_0C;
@@ -19,9 +19,9 @@ typedef struct Fn8010BBD8Node {
     s16 size_16;
     s16 span_18;
     u8 text_1A[2];
-} Fn8010BBD8Node;
+} MessageWindowParseMessageNode;
 
-typedef struct Fn8010BBD8State {
+typedef struct MessageWindowParseMessageState {
     u8 pad_00[0x14];
     s16 field_14;
     s16 field_16;
@@ -30,27 +30,27 @@ typedef struct Fn8010BBD8State {
     u8 pad_38[4];
     s16 field_3C;
     s16 count_3E;
-    Fn8010BBD8Node *head_40;
-    Fn8010BBD8Node *tail_44;
+    MessageWindowParseMessageNode *head_40;
+    MessageWindowParseMessageNode *tail_44;
     u32 color_48;
     f32 scale_4C;
     f32 scale_50;
-} Fn8010BBD8State;
+} MessageWindowParseMessageState;
 
 extern const f32 lbl_80349C8C;
 extern const f32 lbl_80349C90;
 
-extern u32 message_window_read_character(Fn8010BBD8Cursor *cursor);
-extern Fn8010BBD8Node *message_window_append_text_node(Fn8010BBD8State *state, s32 length);
+extern u32 message_window_read_character(MessageWindowParseMessageCursor *cursor);
+extern MessageWindowParseMessageNode *message_window_append_text_node(MessageWindowParseMessageState *state, s32 length);
 extern void *memcpy(void *destination, const void *source, u32 length);
-extern s32 message_window_parse_number(Fn8010BBD8Cursor *cursor);
-extern void message_window_parse_speaker(Fn8010BBD8State *state, Fn8010BBD8Cursor *cursor);
-extern u32 message_window_parse_colour(Fn8010BBD8Cursor *cursor);
+extern s32 message_window_parse_number(MessageWindowParseMessageCursor *cursor);
+extern void message_window_parse_speaker(MessageWindowParseMessageState *state, MessageWindowParseMessageCursor *cursor);
+extern u32 message_window_parse_colour(MessageWindowParseMessageCursor *cursor);
 
 /* Reuses the open tail node when it is still a plain text node, else opens a new one. */
-static inline Fn8010BBD8Node *fn_8010BBD8_open(Fn8010BBD8State *state)
+static inline MessageWindowParseMessageNode *fn_8010BBD8_open(MessageWindowParseMessageState *state)
 {
-    Fn8010BBD8Node *node;
+    MessageWindowParseMessageNode *node;
 
     if (state->count_3E != 0) {
         node = state->tail_44;
@@ -62,15 +62,15 @@ static inline Fn8010BBD8Node *fn_8010BBD8_open(Fn8010BBD8State *state)
     return message_window_append_text_node(state, 0);
 }
 
-void message_window_parse_message(Fn8010BBD8State *state, u8 *text)
+void message_window_parse_message(MessageWindowParseMessageState *state, u8 *text)
 {
-    Fn8010BBD8Cursor cursor;
+    MessageWindowParseMessageCursor cursor;
     u8 *start;
     u8 *end;
     s32 count;
     s32 chars;
     u32 code;
-    Fn8010BBD8Node *node;
+    MessageWindowParseMessageNode *node;
     s32 value;
     u32 color;
 

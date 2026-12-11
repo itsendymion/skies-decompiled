@@ -1,7 +1,7 @@
 typedef signed int s32;
 typedef signed short s16;
 
-typedef struct Fn801DDCA8Slot {
+typedef struct TextureSlotManagerDestroySlot {
     s32 state_00;
     void *handle_04;
     void *key_08;
@@ -13,13 +13,13 @@ typedef struct Fn801DDCA8Slot {
     s16 field_1E;
     s16 x_20;
     s16 y_22;
-} Fn801DDCA8Slot;
+} TextureSlotManagerDestroySlot;
 
-typedef struct Fn801DDCA8Manager {
-    Fn801DDCA8Slot *slots_00;
+typedef struct TextureSlotManagerDestroyManager {
+    TextureSlotManagerDestroySlot *slots_00;
     s16 slot_count_04;
     s16 active_count_06;
-} Fn801DDCA8Manager;
+} TextureSlotManagerDestroyManager;
 
 extern void arena_free_list0_clone(void *arg0);
 extern void texcoord_table_free(void *arg0);
@@ -28,8 +28,8 @@ extern void texcoord_table_free(void *arg0);
  * Destroys a resource-slot manager: releases the handles and buffers of
  * every referenced slot, then frees the slot array and zeroes the manager.
  */
-void texture_slot_manager_destroy(Fn801DDCA8Manager *manager) {
-    Fn801DDCA8Slot *slot;
+void texture_slot_manager_destroy(TextureSlotManagerDestroyManager *manager) {
+    TextureSlotManagerDestroySlot *slot;
     s32 count;
 
     if (manager->active_count_06 != 0) {

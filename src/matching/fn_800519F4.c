@@ -18,36 +18,36 @@ typedef struct Angles {
     s32 z;
 } Angles;
 
-typedef struct Fn800519F4State {
+typedef struct BattleCameraActionSetupState {
     char pad_00[0x10];
     s32 flags_10;
     char pad_14[0x0E];
     s16 mode_22;
-} Fn800519F4State;
+} BattleCameraActionSetupState;
 
-typedef struct Fn800519F4InnerState {
+typedef struct BattleCameraActionSetupInnerState {
     char pad_00[4];
     u8 index_04;
     char pad_05[0x157];
     f32 value_15C;
-} Fn800519F4InnerState;
+} BattleCameraActionSetupInnerState;
 
-typedef struct Fn800519F4Inner {
+typedef struct BattleCameraActionSetupInner {
     char pad_00[0x4C];
-    Fn800519F4InnerState *state_4C;
-} Fn800519F4Inner;
+    BattleCameraActionSetupInnerState *state_4C;
+} BattleCameraActionSetupInner;
 
-typedef struct Fn800519F4Context {
+typedef struct BattleCameraActionSetupContext {
     char pad_00[0x24];
-    Fn800519F4Inner *inner_24;
-} Fn800519F4Context;
+    BattleCameraActionSetupInner *inner_24;
+} BattleCameraActionSetupContext;
 
-typedef struct Fn800519F4ObjectRef {
+typedef struct BattleCameraActionSetupObjectRef {
     char pad_00[0x24];
-    Fn800519F4Inner *inner_24;
-} Fn800519F4ObjectRef;
+    BattleCameraActionSetupInner *inner_24;
+} BattleCameraActionSetupObjectRef;
 
-typedef struct Fn800519F4Object {
+typedef struct BattleCameraActionSetupObject {
     char pad_00[0x20];
     Vec3f field_20;
     Vec3f field_2C;
@@ -55,7 +55,7 @@ typedef struct Fn800519F4Object {
     char pad_44[0x24];
     u32 flags_68;
     char pad_6C[8];
-    Fn800519F4Context *context_74;
+    BattleCameraActionSetupContext *context_74;
     char pad_78[4];
     s8 indices_7C[8];
     f32 field_84;
@@ -69,8 +69,8 @@ typedef struct Fn800519F4Object {
     Vec3f field_E8;
     char pad_F4[0x80];
     s16 field_174;
-    Fn800519F4State *state_178;
-} Fn800519F4Object;
+    BattleCameraActionSetupState *state_178;
+} BattleCameraActionSetupObject;
 
 extern const f32 lbl_80348748;
 extern const f32 lbl_8034874C;
@@ -87,20 +87,20 @@ extern const f32 lbl_80348790;
 extern const f32 lbl_80348794;
 extern const double lbl_80348798;
 
-extern void battle_area_query_lanes(Fn800519F4Context *context, s8 *indices,
+extern void battle_area_query_lanes(BattleCameraActionSetupContext *context, s8 *indices,
                         s16 count, s16 arg3);
-extern Fn800519F4ObjectRef *battle_character_find_by_id_or_first(u8 index);
+extern BattleCameraActionSetupObjectRef *battle_character_find_by_id_or_first(u8 index);
 extern int game_rand(void);
 extern void vec3_scaled_gap_reduce(Vec3f *first, Vec3f *second, Vec3f *output);
 extern void battle_vector_copy(Vec3f *source, Vec3f *destination);
 extern void direction_angles_from_a_to_b(Angles *angles, Vec3f *first, Vec3f *second);
-extern f32 battle_camera_farthest_pair_of_candidates(Fn800519F4Context *context, s8 *indices,
+extern f32 battle_camera_farthest_pair_of_candidates(BattleCameraActionSetupContext *context, s8 *indices,
                        Vec3f *first, Vec3f *second);
-extern f32 battle_camera_highest_of_candidates(Fn800519F4Context *context, s8 *indices, Vec3f *output);
+extern f32 battle_camera_highest_of_candidates(BattleCameraActionSetupContext *context, s8 *indices, Vec3f *output);
 
-void battle_camera_action_setup(Fn800519F4Object *object)
+void battle_camera_action_setup(BattleCameraActionSetupObject *object)
 {
-    Fn800519F4InnerState *inner_state = object->context_74->inner_24->state_4C;
+    BattleCameraActionSetupInnerState *inner_state = object->context_74->inner_24->state_4C;
     s16 angle = 0;
     f32 other_value;
 
@@ -146,7 +146,7 @@ void battle_camera_action_setup(Fn800519F4Object *object)
         break;
     }
     case 0: {
-        Fn800519F4InnerState *other_state =
+        BattleCameraActionSetupInnerState *other_state =
             battle_character_find_by_id_or_first(inner_state->index_04)->inner_24->state_4C;
         f32 other_height = other_state->value_15C;
         f32 own_height = inner_state->value_15C;

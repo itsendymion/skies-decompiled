@@ -2,23 +2,23 @@ typedef signed int s32;
 typedef unsigned char u8;
 typedef float f32;
 
-typedef struct Fn800D9BA0Task Fn800D9BA0Task;
-typedef struct Fn800D9BA0Route Fn800D9BA0Route;
-typedef struct Fn800D9BA0Gate Fn800D9BA0Gate;
+typedef struct WorldCellMarkerTaskTask WorldCellMarkerTaskTask;
+typedef struct WorldCellMarkerTaskRoute WorldCellMarkerTaskRoute;
+typedef struct WorldCellMarkerTaskGate WorldCellMarkerTaskGate;
 
-struct Fn800D9BA0Gate {
+struct WorldCellMarkerTaskGate {
     s32 value_00;
 };
 
-struct Fn800D9BA0Task {
+struct WorldCellMarkerTaskTask {
     u8 pad_00[0x19];
     u8 state_19;
     u8 pad_1A[0x06];
     f32 field_20;
-    Fn800D9BA0Route *route_24;
+    WorldCellMarkerTaskRoute *route_24;
 };
 
-struct Fn800D9BA0Route {
+struct WorldCellMarkerTaskRoute {
     u8 pad_00[0x0C];
     f32 field_0C;
     f32 field_10;
@@ -34,46 +34,46 @@ struct Fn800D9BA0Route {
     u8 byte_16A;
     u8 byte_16B;
     u8 pad_16C[0xF4];
-    Fn800D9BA0Gate *gate_260;
+    WorldCellMarkerTaskGate *gate_260;
 };
 
-typedef struct Fn800D9BA0Vec3f {
+typedef struct WorldCellMarkerTaskVec3f {
     f32 x;
     f32 y;
     f32 z;
-} Fn800D9BA0Vec3f;
+} WorldCellMarkerTaskVec3f;
 
-typedef struct Fn800D9BA0Vec3i {
+typedef struct WorldCellMarkerTaskVec3i {
     s32 x;
     s32 y;
     s32 z;
-} Fn800D9BA0Vec3i;
+} WorldCellMarkerTaskVec3i;
 
-typedef struct Fn800D9BA0Global {
+typedef struct WorldCellMarkerTaskGlobal {
     u8 pad_00[0x38];
-    Fn800D9BA0Vec3f position;
-} Fn800D9BA0Global;
+    WorldCellMarkerTaskVec3f position;
+} WorldCellMarkerTaskGlobal;
 
-extern Fn800D9BA0Global *player_actor;
+extern WorldCellMarkerTaskGlobal *player_actor;
 extern s32 player_input_diverted;
 extern const f32 lbl_803495C0;
 extern const f32 lbl_803495C4;
 extern double lbl_803495C8;
 extern u8 field_script_state[];
 
-extern void grid_cell_centre(const Fn800D9BA0Vec3f *input,
-                        Fn800D9BA0Vec3f *output);
-extern void world_cell_centre_position(const Fn800D9BA0Vec3i *input,
-                        Fn800D9BA0Vec3f *output);
-extern void grid_cell_steps(const Fn800D9BA0Vec3f *input,
-                        Fn800D9BA0Vec3i *output);
-extern s32 route_marker_proximity_label(Fn800D9BA0Route *route);
-extern void route_task_release(Fn800D9BA0Task *task);
+extern void grid_cell_centre(const WorldCellMarkerTaskVec3f *input,
+                        WorldCellMarkerTaskVec3f *output);
+extern void world_cell_centre_position(const WorldCellMarkerTaskVec3i *input,
+                        WorldCellMarkerTaskVec3f *output);
+extern void grid_cell_steps(const WorldCellMarkerTaskVec3f *input,
+                        WorldCellMarkerTaskVec3i *output);
+extern s32 route_marker_proximity_label(WorldCellMarkerTaskRoute *route);
+extern void route_task_release(WorldCellMarkerTaskTask *task);
 
-void world_cell_marker_task(Fn800D9BA0Task *task) {
-    Fn800D9BA0Route *route = task->route_24;
-    Fn800D9BA0Vec3i coords;
-    Fn800D9BA0Vec3f point;
+void world_cell_marker_task(WorldCellMarkerTaskTask *task) {
+    WorldCellMarkerTaskRoute *route = task->route_24;
+    WorldCellMarkerTaskVec3i coords;
+    WorldCellMarkerTaskVec3f point;
 
     coords.x = route->byte_16A;
     coords.y = 0;

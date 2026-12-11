@@ -2,27 +2,27 @@ typedef signed short s16;
 typedef unsigned char u8;
 typedef unsigned int u32;
 
-typedef struct Fn800095D0Entry {
+typedef struct BattleResourceUnpackTableEntry {
     u32 field_00;
     u32 field_04;
     u32 field_08;
     u32 field_0C;
-} Fn800095D0Entry;
+} BattleResourceUnpackTableEntry;
 
-extern void battle_resource_release_payloads(Fn800095D0Entry* entries);
-extern int battle_entry_status_or_create(Fn800095D0Entry* entry);
-extern s16 records16_count_through_sentinel(Fn800095D0Entry* entries);
+extern void battle_resource_release_payloads(BattleResourceUnpackTableEntry* entries);
+extern int battle_entry_status_or_create(BattleResourceUnpackTableEntry* entry);
+extern s16 records16_count_through_sentinel(BattleResourceUnpackTableEntry* entries);
 extern void arena_free_list0_clone(void* ptr);
-extern Fn800095D0Entry* arena_allocate_tracked(int size);
+extern BattleResourceUnpackTableEntry* arena_allocate_tracked(int size);
 extern void* memcpy(void* dest, const void* src, unsigned long count);
 
 /* Replaces a table with an unpacked copy of `entries`: it copies each
    16-byte record, allocates its payload and copies the payload bytes from
    the packed source, then frees the source buffer. */
-Fn800095D0Entry* battle_resource_unpack_table(Fn800095D0Entry* old_entries, Fn800095D0Entry* entries, void* owner) {
-    Fn800095D0Entry* src;
-    Fn800095D0Entry* dst;
-    Fn800095D0Entry* out;
+BattleResourceUnpackTableEntry* battle_resource_unpack_table(BattleResourceUnpackTableEntry* old_entries, BattleResourceUnpackTableEntry* entries, void* owner) {
+    BattleResourceUnpackTableEntry* src;
+    BattleResourceUnpackTableEntry* dst;
+    BattleResourceUnpackTableEntry* out;
     s16 count;
     s16 index;
 

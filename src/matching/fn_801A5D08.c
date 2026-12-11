@@ -2,21 +2,21 @@ typedef signed int s32;
 typedef unsigned char u8;
 typedef float f32;
 
-typedef struct Fn801A5D08Scale {
+typedef struct SaveDisplayDrawTitledBoxScale {
     unsigned char pad_00[0x18];
     f32 field_18;
-} Fn801A5D08Scale;
+} SaveDisplayDrawTitledBoxScale;
 
-typedef struct Fn801A5D08Parent {
+typedef struct SaveDisplayDrawTitledBoxParent {
     unsigned char pad_00[0x24];
-    Fn801A5D08Scale *scale_24;
-} Fn801A5D08Parent;
+    SaveDisplayDrawTitledBoxScale *scale_24;
+} SaveDisplayDrawTitledBoxParent;
 
-typedef struct Fn801A5D08Payload24 {
+typedef struct SaveDisplayDrawTitledBoxPayload24 {
     u8 mode;
-} Fn801A5D08Payload24;
+} SaveDisplayDrawTitledBoxPayload24;
 
-typedef struct Fn801A5D08Payload28 {
+typedef struct SaveDisplayDrawTitledBoxPayload28 {
     f32 field_00;
     unsigned char pad_04[0x20];
     f32 field_24;
@@ -26,18 +26,18 @@ typedef struct Fn801A5D08Payload28 {
     f32 field_34;
     unsigned char pad_38[0x14];
     void *field_4c;
-} Fn801A5D08Payload28;
+} SaveDisplayDrawTitledBoxPayload28;
 
-typedef struct Fn801A5D08 {
+typedef struct SaveDisplayDrawTitledBoxRecord {
     unsigned char pad_00[0x08];
-    Fn801A5D08Parent *parent_08;
+    SaveDisplayDrawTitledBoxParent *parent_08;
     unsigned char pad_0c[0x0c];
     u8 flags_18;
     u8 state_19;
     unsigned char pad_1a[0x0a];
-    Fn801A5D08Payload24 *payload_24;
-    Fn801A5D08Payload28 *payload_28;
-} Fn801A5D08;
+    SaveDisplayDrawTitledBoxPayload24 *payload_24;
+    SaveDisplayDrawTitledBoxPayload28 *payload_28;
+} SaveDisplayDrawTitledBoxRecord;
 
 extern char lbl_802B4B4C[];
 extern char lbl_802B4B88[];
@@ -47,8 +47,8 @@ extern const f32 lbl_8034B6F8;
 extern const f32 lbl_8034B714;
 extern const f32 lbl_8034B778;
 
-extern void panel_record_step(Fn801A5D08Payload28 *arg0);
-extern void panel_record_update_corners(Fn801A5D08Payload28 *arg0);
+extern void panel_record_step(SaveDisplayDrawTitledBoxPayload28 *arg0);
+extern void panel_record_update_corners(SaveDisplayDrawTitledBoxPayload28 *arg0);
 extern void menu_sprites_draw_run(
     void *arg0,
     void *arg1,
@@ -64,8 +64,8 @@ extern void text_style_set_colour(s32 arg0);
 extern void text_colour_stack_pop(s32 arg0);
 extern void text_colour_stack_push(void);
 
-void save_display_draw_titled_box(Fn801A5D08 *self) {
-    Fn801A5D08Payload28 *payload;
+void save_display_draw_titled_box(SaveDisplayDrawTitledBoxRecord *self) {
+    SaveDisplayDrawTitledBoxPayload28 *payload;
     f32 x;
     f32 y;
     f32 saved;

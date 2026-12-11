@@ -1,7 +1,7 @@
 typedef signed int s32;
 typedef unsigned int u32;
 
-typedef struct Fn8013DBDCInput {
+typedef struct ShipItemPageStepInput {
     u32 currentButtons;
     u32 previousButtons;
     u32 pressedButtons;
@@ -11,9 +11,9 @@ typedef struct Fn8013DBDCInput {
     u32 analogY;
     u32 triggerLeft;
     u32 triggerRight;
-} Fn8013DBDCInput;
+} ShipItemPageStepInput;
 
-extern Fn8013DBDCInput lbl_8030A6D4[];
+extern ShipItemPageStepInput lbl_8030A6D4[];
 extern s32 active_pad_index;
 extern s32 ship_item_page_wrap(s32 first, s32 second, s32 direction);
 
@@ -22,7 +22,7 @@ extern s32 ship_item_page_wrap(s32 first, s32 second, s32 direction);
 s32 ship_item_page_step(s32 first, s32 value) {
     s32 direction;
     u32 flags;
-    Fn8013DBDCInput *inputs;
+    ShipItemPageStepInput *inputs;
 
     inputs = lbl_8030A6D4;
     flags = inputs[active_pad_index].directionFlags;

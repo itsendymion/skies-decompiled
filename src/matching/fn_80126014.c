@@ -3,16 +3,16 @@ typedef unsigned int u32;
 typedef signed char s8;
 typedef signed short s16;
 
-typedef struct Fn80126014State {
+typedef struct ShipSelectorDispatchUpdatesState {
     u8 pad_00[0x10];
     s16 mode_10;
     u8 pad_12[2];
     s16 active_14;
     u8 pad_16[0x0A];
     s16 enabled_20;
-} Fn80126014State;
+} ShipSelectorDispatchUpdatesState;
 
-typedef struct Fn80126014Output {
+typedef struct ShipSelectorDispatchUpdatesOutput {
     u8 pad_00[0x12];
     s8 active_12;
     s8 code_13;
@@ -24,17 +24,17 @@ typedef struct Fn80126014Output {
     u32 flags_24;
     u8 pad_28[0xF0];
     s8 table_118[1];
-} Fn80126014Output;
+} ShipSelectorDispatchUpdatesOutput;
 
-extern void ship_record_update_from_input(Fn80126014State *state);
-extern void ship_selector_raise_hit_cues(Fn80126014State *state, Fn80126014Output *output);
-extern void ship_animation_transition_step(void *object, Fn80126014Output *output);
-extern void ship_animation_transition_handoff(void *object, Fn80126014Output *output);
-extern void ship_selector_step_motion_sequence(void *object, Fn80126014Output *output);
+extern void ship_record_update_from_input(ShipSelectorDispatchUpdatesState *state);
+extern void ship_selector_raise_hit_cues(ShipSelectorDispatchUpdatesState *state, ShipSelectorDispatchUpdatesOutput *output);
+extern void ship_animation_transition_step(void *object, ShipSelectorDispatchUpdatesOutput *output);
+extern void ship_animation_transition_handoff(void *object, ShipSelectorDispatchUpdatesOutput *output);
+extern void ship_selector_step_motion_sequence(void *object, ShipSelectorDispatchUpdatesOutput *output);
 
 void ship_selector_dispatch_updates(void *object,
-                 Fn80126014State *state,
-                 Fn80126014Output *output) {
+                 ShipSelectorDispatchUpdatesState *state,
+                 ShipSelectorDispatchUpdatesOutput *output) {
     ship_record_update_from_input(state);
 
     if (output->flags_24 & 1) {

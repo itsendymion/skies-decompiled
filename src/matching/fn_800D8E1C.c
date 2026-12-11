@@ -17,19 +17,19 @@ typedef struct Vec3i {
     s32 z;
 } Vec3i;
 
-typedef struct Task800D8E1C {
+typedef struct FadedSortedScriptedActorTaskTask {
     u8 pad_00[0x19];
     u8 state_19;
     u8 pad_1A[0x06];
     f32 field_20;
     void *route_24;
-} Task800D8E1C;
+} FadedSortedScriptedActorTaskTask;
 
-typedef struct Gate800D8E1C {
+typedef struct FadedSortedScriptedActorTaskGate {
     s32 value_00;
-} Gate800D8E1C;
+} FadedSortedScriptedActorTaskGate;
 
-typedef struct Resource800D8E1C {
+typedef struct FadedSortedScriptedActorTaskResource {
     u32 state_00;
     u8 pad_04[0x10];
     s32 flags_14;
@@ -43,22 +43,22 @@ typedef struct Resource800D8E1C {
     s32 field_3C;
     f32 field_40;
     f32 field_44;
-} Resource800D8E1C;
+} FadedSortedScriptedActorTaskResource;
 
-typedef struct Config800D8E1C {
+typedef struct FadedSortedScriptedActorTaskConfig {
     s32 state_00;
     s32 value_04;
     s32 value_08;
-} Config800D8E1C;
+} FadedSortedScriptedActorTaskConfig;
 
-typedef struct Motion800D8E1C {
+typedef struct FadedSortedScriptedActorTaskMotion {
     u8 pad_00[0x10];
-    Resource800D8E1C *resource_10;
+    FadedSortedScriptedActorTaskResource *resource_10;
     u8 pad_14[0x08];
-    Config800D8E1C *resource_1C;
-} Motion800D8E1C;
+    FadedSortedScriptedActorTaskConfig *resource_1C;
+} FadedSortedScriptedActorTaskMotion;
 
-typedef struct Route800D8E1C {
+typedef struct FadedSortedScriptedActorTaskRoute {
     u8 pad_00[0x08];
     s32 field_08;
     f32 field_0C;
@@ -87,21 +87,21 @@ typedef struct Route800D8E1C {
     u8 pad_16C[0x50];
     void *resource_1BC;
     u8 pad_1C0[0x08];
-    Motion800D8E1C *motion_1C8;
+    FadedSortedScriptedActorTaskMotion *motion_1C8;
     u8 pad_1CC[0x20];
     s8 state_1EC;
     u8 pad_1ED[0x1F];
     s32 field_20C;
     u8 pad_210[0x50];
-    Gate800D8E1C *gate_260;
-} Route800D8E1C;
+    FadedSortedScriptedActorTaskGate *gate_260;
+} FadedSortedScriptedActorTaskRoute;
 
-typedef struct Global800D8E1C {
+typedef struct FadedSortedScriptedActorTaskGlobal {
     u8 pad_00[0x38];
     Vec3f position;
-} Global800D8E1C;
+} FadedSortedScriptedActorTaskGlobal;
 
-extern Global800D8E1C *player_actor;
+extern FadedSortedScriptedActorTaskGlobal *player_actor;
 extern f32 view_near;
 extern f32 fog_near;
 extern f32 fog_far;
@@ -122,15 +122,15 @@ extern void texcoord_scroll_tree(void *, s32, s32);
 extern void grid_cell_centre(const Vec3f *, Vec3f *);
 extern void world_cell_centre_position(const Vec3i *, Vec3f *);
 extern void grid_cell_steps(const Vec3f *, Vec3i *);
-extern void route_task_release(Task800D8E1C *);
-extern s32 script_actor_step(Route800D8E1C *);
-extern void actor_script_state_free(Route800D8E1C *);
-extern void actor_script_state_create(Task800D8E1C *);
-extern void actor_poll_sync_record(Route800D8E1C *);
+extern void route_task_release(FadedSortedScriptedActorTaskTask *);
+extern s32 script_actor_step(FadedSortedScriptedActorTaskRoute *);
+extern void actor_script_state_free(FadedSortedScriptedActorTaskRoute *);
+extern void actor_script_state_create(FadedSortedScriptedActorTaskTask *);
+extern void actor_poll_sync_record(FadedSortedScriptedActorTaskRoute *);
 extern void clip_planes_pop(void);
 extern void clip_planes_push(void);
 extern void debug_print_compiled_out(void *, ...);
-extern void route_object_draw_with_textures(Route800D8E1C *);
+extern void route_object_draw_with_textures(FadedSortedScriptedActorTaskRoute *);
 extern void collision_list_unlink(void *);
 extern void collision_sorted_node_insert(void *);
 extern void texture_cache_release_list(void *, s32);
@@ -146,17 +146,17 @@ static inline f32 absolute_float(f32 value) {
     return value;
 }
 
-void faded_sorted_scripted_actor_task(Task800D8E1C *task) {
-    Resource800D8E1C *resource;
-    Route800D8E1C *route;
+void faded_sorted_scripted_actor_task(FadedSortedScriptedActorTaskTask *task) {
+    FadedSortedScriptedActorTaskResource *resource;
+    FadedSortedScriptedActorTaskRoute *route;
     Vec3i coords;
     Vec3f point;
     Vec3f result;
     s32 value;
     u32 event_active;
 
-    route = (Route800D8E1C *)task->route_24;
-    resource = ((Motion800D8E1C *)route->motion_1C8)->resource_10;
+    route = (FadedSortedScriptedActorTaskRoute *)task->route_24;
+    resource = ((FadedSortedScriptedActorTaskMotion *)route->motion_1C8)->resource_10;
 
     coords.x = route->byte_16A;
     coords.y = 0;
@@ -187,7 +187,7 @@ void faded_sorted_scripted_actor_task(Task800D8E1C *task) {
     switch (task->state_19) {
     case 0:
         route->state_1EC = 1;
-        if (((Motion800D8E1C *)route->motion_1C8)->resource_10->state_00 != 0x11) {
+        if (((FadedSortedScriptedActorTaskMotion *)route->motion_1C8)->resource_10->state_00 != 0x11) {
             debug_print_compiled_out(lbl_802B15E0);
         }
         if (route->resource_100 != 0) {
@@ -202,14 +202,14 @@ void faded_sorted_scripted_actor_task(Task800D8E1C *task) {
         route->y_108 = route->y_3C;
         route->z_10C = route->z_40;
         actor_script_state_create(task);
-        value = ((Motion800D8E1C *)route->motion_1C8)->resource_1C->state_00;
+        value = ((FadedSortedScriptedActorTaskMotion *)route->motion_1C8)->resource_1C->state_00;
         if (value > 1) {
-            value = ((Motion800D8E1C *)route->motion_1C8)->resource_1C->value_08;
+            value = ((FadedSortedScriptedActorTaskMotion *)route->motion_1C8)->resource_1C->value_08;
         } else {
             value = 0;
         }
         route->field_EC = value;
-        ((Motion800D8E1C *)route->motion_1C8)->resource_10->flags_14 |= 1;
+        ((FadedSortedScriptedActorTaskMotion *)route->motion_1C8)->resource_10->flags_14 |= 1;
         task->field_20 = lbl_803495A0;
         task->state_19 = 1;
         break;

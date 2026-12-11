@@ -1,6 +1,6 @@
 typedef signed int s32;
 
-typedef struct Fn80298144Child {
+typedef struct RenderTextureClearReleasedRecordChild {
     s32 field00;
     s32 field04;
     s32 field08;
@@ -12,21 +12,21 @@ typedef struct Fn80298144Child {
     s32 field20;
     unsigned char pad24[0x20];
     s32 field44;
-} Fn80298144Child;
+} RenderTextureClearReleasedRecordChild;
 
-typedef struct Fn80298144State {
+typedef struct RenderTextureClearReleasedRecordState {
     s32 field00;
     s32 field04;
     s32 field08;
-    Fn80298144Child *child;
+    RenderTextureClearReleasedRecordChild *child;
     s32 field10;
     s32 field14;
-} Fn80298144State;
+} RenderTextureClearReleasedRecordState;
 
 extern s32 render_texture_live_count;
 
-void render_texture_clear_released_record(Fn80298144State *state) {
-    Fn80298144Child *child = state->child;
+void render_texture_clear_released_record(RenderTextureClearReleasedRecordState *state) {
+    RenderTextureClearReleasedRecordChild *child = state->child;
 
     if (child->field44 <= 0) {
         child->field00 = -1;

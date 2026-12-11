@@ -2,7 +2,7 @@ typedef signed char s8;
 typedef signed short s16;
 typedef signed int s32;
 
-typedef struct Fn80081EF4State {
+typedef struct BattleSlotApplyPendingEffectState {
     char pad_00[0x37];
     s8 active;
     char pad_38[4];
@@ -12,14 +12,14 @@ typedef struct Fn80081EF4State {
     s16 field_46;
     s16 field_48;
     s16 field_4A;
-} Fn80081EF4State;
+} BattleSlotApplyPendingEffectState;
 
-typedef struct Fn80081EF4Object {
+typedef struct BattleSlotApplyPendingEffectObject {
     char pad_00[0x24];
-    Fn80081EF4State* state;
-} Fn80081EF4Object;
+    BattleSlotApplyPendingEffectState* state;
+} BattleSlotApplyPendingEffectObject;
 
-extern Fn80081EF4Object* battle_piece_tasks[];
+extern BattleSlotApplyPendingEffectObject* battle_piece_tasks[];
 extern s8 acting_battle_slot;
 
 extern s8 battle_slot_command_resource_byte(s16 index);
@@ -28,7 +28,7 @@ extern void battle_effect_apply_to_slot(s16 index, s16 arg1, s16 arg2);
 
 void battle_slot_apply_pending_effect(s16 index, s16 arg1) {
     s8 result;
-    Fn80081EF4State* state;
+    BattleSlotApplyPendingEffectState* state;
 
     result = battle_slot_command_resource_byte(acting_battle_slot);
 

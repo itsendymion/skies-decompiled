@@ -9,21 +9,21 @@ typedef struct Vec3 {
     f32 z;
 } Vec3;
 
-typedef struct Fn801577CCEntry {
+typedef struct ShipMotionChannelRetargetEntry {
     f32 x;
     f32 y;
     f32 z;
     s32 angle_x;
     s32 angle_y;
     s32 angle_z;
-} Fn801577CCEntry;
+} ShipMotionChannelRetargetEntry;
 
-typedef struct Fn801577CCRoot {
+typedef struct ShipMotionChannelRetargetRoot {
     u8 pad_000[0x5F4];
     Vec3 offset_5F4;
-} Fn801577CCRoot;
+} ShipMotionChannelRetargetRoot;
 
-extern Fn801577CCRoot *route_owners[2];
+extern ShipMotionChannelRetargetRoot *route_owners[2];
 
 extern void render_matrix_set_identity(f32 (*matrix)[4]);
 extern void render_matrix_rotate_yxz(f32 (*matrix)[4], s32 x, s32 y, s32 z);
@@ -31,10 +31,10 @@ extern void render_matrix_transform_point(f32 (*matrix)[4], Vec3 *in, Vec3 *out)
 extern void direction_to_masked_rotation(s32 rotation[3], Vec3 *vector);
 
 void ship_motion_channel_retarget(u8 *base, s32 channel, s32 reference, s32 slot) {
-    Fn801577CCRoot *root;
+    ShipMotionChannelRetargetRoot *root;
     s32 i;
-    Fn801577CCEntry *entry;
-    Fn801577CCEntry *ref;
+    ShipMotionChannelRetargetEntry *entry;
+    ShipMotionChannelRetargetEntry *ref;
     s32 *rotation;
     s32 value;
     Vec3 delta;
@@ -42,8 +42,8 @@ void ship_motion_channel_retarget(u8 *base, s32 channel, s32 reference, s32 slot
     f32 matrix[4][4];
 
     root = route_owners[reference];
-    entry = (Fn801577CCEntry *)(base + channel * 0x211A4 + slot * 0x8468);
-    ref = (Fn801577CCEntry *)(base + reference * 0x211A4 + slot * 0x8468);
+    entry = (ShipMotionChannelRetargetEntry *)(base + channel * 0x211A4 + slot * 0x8468);
+    ref = (ShipMotionChannelRetargetEntry *)(base + reference * 0x211A4 + slot * 0x8468);
     rotation = (s32 *)(base + channel * 0x211A4 + slot * 0x8468 + 0x5838);
 
     for (i = 0; i < 0x3AD; i++) {

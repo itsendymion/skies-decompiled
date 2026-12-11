@@ -1,14 +1,14 @@
 typedef unsigned int u32;
 
-typedef struct Fn800C9070State {
+typedef struct RouteManagerCreateState {
     char pad_00[0x24];
     unsigned char *slots;
-} Fn800C9070State;
+} RouteManagerCreateState;
 
 extern void *task_layer4;
-extern Fn800C9070State * route_manager;
+extern RouteManagerCreateState * route_manager;
 
-Fn800C9070State *task_set_task(void *arg0, void (*arg1)(void *));
+RouteManagerCreateState *task_set_task(void *arg0, void (*arg1)(void *));
 void *arena_allocate_tracked(int size);
 void route_manager_task(void *arg0);
 

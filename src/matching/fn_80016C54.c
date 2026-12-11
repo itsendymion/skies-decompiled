@@ -4,58 +4,58 @@ typedef signed short s16;
 typedef signed int s32;
 typedef unsigned int u32;
 
-typedef struct Fn80016C54Record {
+typedef struct BattleEndOfTurnDrainTaskRecord {
     u8 pad_00[0x1C];
     s32 flags_1C;
-} Fn80016C54Record;
+} BattleEndOfTurnDrainTaskRecord;
 
-typedef struct Fn80016C54State {
+typedef struct BattleEndOfTurnDrainTaskState {
     s8 index_00;
-} Fn80016C54State;
+} BattleEndOfTurnDrainTaskState;
 
-typedef struct Fn80016C54Inner {
+typedef struct BattleEndOfTurnDrainTaskInner {
     u8 pad_00[0x4C];
-    Fn80016C54State *state_4C;
-} Fn80016C54Inner;
+    BattleEndOfTurnDrainTaskState *state_4C;
+} BattleEndOfTurnDrainTaskInner;
 
-typedef struct Fn80016C54Root {
+typedef struct BattleEndOfTurnDrainTaskRoot {
     u8 pad_00[0x24];
-    Fn80016C54Inner *inner_24;
-} Fn80016C54Root;
+    BattleEndOfTurnDrainTaskInner *inner_24;
+} BattleEndOfTurnDrainTaskRoot;
 
-typedef struct Fn80016C54Object {
+typedef struct BattleEndOfTurnDrainTaskObject {
     u8 pad_00[0x04];
     u32 flags_04;
-} Fn80016C54Object;
+} BattleEndOfTurnDrainTaskObject;
 
-typedef struct Fn80016C54Payload {
+typedef struct BattleEndOfTurnDrainTaskPayload {
     s16 timer_00;
     u8 pad_02[0x02];
-    Fn80016C54Object *object_04;
+    BattleEndOfTurnDrainTaskObject *object_04;
     u8 side_08;
-} Fn80016C54Payload;
+} BattleEndOfTurnDrainTaskPayload;
 
-typedef struct Fn80016C54Task {
+typedef struct BattleEndOfTurnDrainTaskTask {
     u8 pad_00[0x18];
     u8 flags_18;
     u8 state_19;
     u8 pad_1A[0x0A];
-    Fn80016C54Payload *payload_24;
-} Fn80016C54Task;
+    BattleEndOfTurnDrainTaskPayload *payload_24;
+} BattleEndOfTurnDrainTaskTask;
 
-typedef struct Fn80016C54Globals {
+typedef struct BattleEndOfTurnDrainTaskGlobals {
     u8 pad_000[0x0C];
     s32 value_0C;
     u8 pad_010[0x170];
     void *list_180;
     u8 pad_184[0x40];
     s32 queued_1C4;
-} Fn80016C54Globals;
+} BattleEndOfTurnDrainTaskGlobals;
 
-extern Fn80016C54Record *battle_members[];
-extern Fn80016C54Globals battle_state;
+extern BattleEndOfTurnDrainTaskRecord *battle_members[];
+extern BattleEndOfTurnDrainTaskGlobals battle_state;
 
-extern Fn80016C54Root *battle_character_find_by_id(s32 index);
+extern BattleEndOfTurnDrainTaskRoot *battle_character_find_by_id(s32 index);
 extern void battle_status_window_show_or_hide_gated(u8 index, s32 state);
 extern void battle_status_window_set_step_gated(u8 index, s32 state);
 extern s32 battle_slot_payload_pointer(s32 index);
@@ -64,19 +64,19 @@ extern void battle_status_window_set_mask_gated(u8 index, s32 state);
 extern void battle_match_dispatch_list_nodes(void *actor, s32 first, s32 second, s32 third, void *list);
 extern void battle_status_window_reset_forward(void);
 
-void battle_end_of_turn_drain_task(Fn80016C54Task *task) {
-    Fn80016C54Payload *payload = task->payload_24;
+void battle_end_of_turn_drain_task(BattleEndOfTurnDrainTaskTask *task) {
+    BattleEndOfTurnDrainTaskPayload *payload = task->payload_24;
     s8 end;
     s32 start;
-    Fn80016C54Root *root;
-    Fn80016C54State *state;
+    BattleEndOfTurnDrainTaskRoot *root;
+    BattleEndOfTurnDrainTaskState *state;
     s32 start_temp;
     s8 end_temp;
     s32 value;
     s16 amount;
     s16 clamped;
     s32 index;
-    Fn80016C54Record *record;
+    BattleEndOfTurnDrainTaskRecord *record;
 
     if (payload->side_08 != 0) {
         start_temp = 4;

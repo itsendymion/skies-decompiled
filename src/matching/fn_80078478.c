@@ -4,35 +4,35 @@ typedef signed short s16;
 typedef signed int s32;
 typedef unsigned int u32;
 
-typedef struct Fn80078478Slot {
+typedef struct BattleMoveTargetingCodeSlot {
     u32 kind_00;
     s8 rank_04;
     u8 pad_05[1];
     s16 resource_06;
     u8 pad_08[0x18];
-} Fn80078478Slot;
+} BattleMoveTargetingCodeSlot;
 
-typedef struct Fn80078478Data {
+typedef struct BattleMoveTargetingCodeData {
     u8 pad_00[0x1C];
     s32 flags_1C;
-} Fn80078478Data;
+} BattleMoveTargetingCodeData;
 
-typedef struct Fn80078478Weapon {
+typedef struct BattleMoveTargetingCodeWeapon {
     u8 pad_00[0x16];
     u8 field_16;
     u8 pad_17[0x19];
-} Fn80078478Weapon;
+} BattleMoveTargetingCodeWeapon;
 
-typedef struct Fn80078478Resource {
+typedef struct BattleMoveTargetingCodeResource {
     u8 pad_00[0x17];
     u8 field_17;
     u8 pad_18[0xC];
-} Fn80078478Resource;
+} BattleMoveTargetingCodeResource;
 
-extern Fn80078478Slot battle_command_records[];
-extern Fn80078478Data *battle_members[];
-extern Fn80078478Weapon magic_records[];
-extern Fn80078478Resource enemy_moves[];
+extern BattleMoveTargetingCodeSlot battle_command_records[];
+extern BattleMoveTargetingCodeData *battle_members[];
+extern BattleMoveTargetingCodeWeapon magic_records[];
+extern BattleMoveTargetingCodeResource enemy_moves[];
 extern u8 item_records[];
 
 u8 battle_move_targeting_code(s32 index) {

@@ -5,18 +5,18 @@ typedef signed int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn800916A8Vec3 {
+typedef struct CameraProbeMarchVec3 {
     f32 x;
     f32 y;
     f32 z;
-} Fn800916A8Vec3;
+} CameraProbeMarchVec3;
 
-typedef struct Fn800916A8Segment {
-    Fn800916A8Vec3 start;
-    Fn800916A8Vec3 end;
-} Fn800916A8Segment;
+typedef struct CameraProbeMarchSegment {
+    CameraProbeMarchVec3 start;
+    CameraProbeMarchVec3 end;
+} CameraProbeMarchSegment;
 
-typedef struct Fn800916A8Collision {
+typedef struct CameraProbeMarchCollision {
     u32 words[9];
     u16 flags;
     u8 pad_26[2];
@@ -25,28 +25,28 @@ typedef struct Fn800916A8Collision {
     s16 second_2E;
     s16 mode_30;
     u8 pad_32[2];
-} Fn800916A8Collision;
+} CameraProbeMarchCollision;
 
-typedef struct Fn800916A8Context {
-    Fn800916A8Vec3 origin_00;
+typedef struct CameraProbeMarchContext {
+    CameraProbeMarchVec3 origin_00;
     u8 pad_0C[0x14];
     u32 owner_20;
-    Fn800916A8Vec3 target_24;
-} Fn800916A8Context;
+    CameraProbeMarchVec3 target_24;
+} CameraProbeMarchContext;
 
 extern const f32 lbl_80348B58;
 extern const f32 lbl_80348B80;
 
 extern f32 math_signed_sqrt(f32 value);
-extern s32 ground_floor_position(Fn800916A8Vec3 *position, Fn800916A8Collision *collision);
-extern s32 triangle_move_crossing_with_slide(Fn800916A8Vec3 *point, Fn800916A8Vec3 *target, Fn800916A8Context *context, Fn800916A8Collision *collision);
-extern void triangle_edge_segment(Fn800916A8Segment *segment, s32 index, void *points);
+extern s32 ground_floor_position(CameraProbeMarchVec3 *position, CameraProbeMarchCollision *collision);
+extern s32 triangle_move_crossing_with_slide(CameraProbeMarchVec3 *point, CameraProbeMarchVec3 *target, CameraProbeMarchContext *context, CameraProbeMarchCollision *collision);
+extern void triangle_edge_segment(CameraProbeMarchSegment *segment, s32 index, void *points);
 
-s32 camera_probe_march(Fn800916A8Vec3 *out, Fn800916A8Segment *segment, Fn800916A8Context *context)
+s32 camera_probe_march(CameraProbeMarchVec3 *out, CameraProbeMarchSegment *segment, CameraProbeMarchContext *context)
 {
-    Fn800916A8Vec3 position;
-    Fn800916A8Vec3 point;
-    Fn800916A8Collision collision;
+    CameraProbeMarchVec3 position;
+    CameraProbeMarchVec3 point;
+    CameraProbeMarchCollision collision;
     f32 step_x;
     f32 step_y;
     f32 step_z;

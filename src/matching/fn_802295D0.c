@@ -3,55 +3,55 @@ typedef unsigned char u8;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn802295D0Slot {
+typedef struct TitleStartFadeListSlot {
     u32 flags_00;
     u8 pad_04[0x30];
     f32 value_34;
     u8 pad_38[0x18];
-} Fn802295D0Slot;
+} TitleStartFadeListSlot;
 
-typedef struct Fn802295D0Resource {
+typedef struct TitleStartFadeListResource {
     u8 pad_00[0x20];
     void *field_20;
-} Fn802295D0Resource;
+} TitleStartFadeListResource;
 
-typedef struct Fn802295D0Holder {
+typedef struct TitleStartFadeListHolder {
     u8 pad_00[4];
-    Fn802295D0Resource *resource_04;
-} Fn802295D0Holder;
+    TitleStartFadeListResource *resource_04;
+} TitleStartFadeListHolder;
 
-typedef struct Fn802295D0Root {
+typedef struct TitleStartFadeListRoot {
     u8 pad_000[0x128];
-    Fn802295D0Slot slots_128[5];
+    TitleStartFadeListSlot slots_128[5];
     u8 pad_2B8[0xA4];
-    Fn802295D0Holder *holder_35C;
-} Fn802295D0Root;
+    TitleStartFadeListHolder *holder_35C;
+} TitleStartFadeListRoot;
 
-typedef struct Fn802295D0Controller {
+typedef struct TitleStartFadeListController {
     u8 pad_00[8];
     u32 flags_08;
-} Fn802295D0Controller;
+} TitleStartFadeListController;
 
-typedef struct Fn802295D0List {
+typedef struct TitleStartFadeListList {
     u8 pad_00[0x14];
     f32 limit_14;
-} Fn802295D0List;
+} TitleStartFadeListList;
 
-extern Fn802295D0Root *lbl_8034784C;
-extern Fn802295D0Controller *pad_record_table[];
-extern Fn802295D0List lbl_802F8C50;
+extern TitleStartFadeListRoot *lbl_8034784C;
+extern TitleStartFadeListController *pad_record_table[];
+extern TitleStartFadeListList lbl_802F8C50;
 extern const f32 lbl_8034C640;
 extern const f32 lbl_8034C644;
 extern const f32 lbl_8034C648;
 extern const f32 lbl_8034C658;
 
 extern void sprite_group_emit_to_ring_logo(void *list, f32, f32, f32, f32, u32, u32, f32, f32, void *);
-extern void stepped_values_start_one(Fn802295D0Slot *record, u32 duration, s32 delay, f32 first, f32 second);
+extern void stepped_values_start_one(TitleStartFadeListSlot *record, u32 duration, s32 delay, f32 first, f32 second);
 
 s32 title_start_fade_list(void)
 {
     s32 started = 0;
-    Fn802295D0Root *root;
+    TitleStartFadeListRoot *root;
     s32 count;
     s32 i;
 

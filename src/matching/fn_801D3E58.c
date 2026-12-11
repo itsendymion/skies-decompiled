@@ -1,21 +1,21 @@
 typedef signed int s32;
 typedef float f32;
 
-typedef struct Fn801D3E58Vector {
+typedef struct TriangleEdgeSegmentVector {
     f32 x;
     f32 y;
     f32 z;
-} Fn801D3E58Vector;
+} TriangleEdgeSegmentVector;
 
-typedef struct Fn801D3E58Segment {
-    Fn801D3E58Vector start;
-    Fn801D3E58Vector end;
-} Fn801D3E58Segment;
+typedef struct TriangleEdgeSegmentSegment {
+    TriangleEdgeSegmentVector start;
+    TriangleEdgeSegmentVector end;
+} TriangleEdgeSegmentSegment;
 
 void triangle_edge_segment(
-    Fn801D3E58Segment* segment,
+    TriangleEdgeSegmentSegment* segment,
     s32 index,
-    Fn801D3E58Vector* points) {
+    TriangleEdgeSegmentVector* points) {
     s32 next_index;
 
     if (index < 0) {

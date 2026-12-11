@@ -2,16 +2,16 @@ typedef unsigned int u32;
 typedef unsigned char u8;
 typedef float f32;
 
-typedef struct Fn8015FBE4Item {
+typedef struct ActorSwitchAnimationItem {
     u32 value_00;
     u32 count_04;
-} Fn8015FBE4Item;
+} ActorSwitchAnimationItem;
 
-typedef struct Fn8015FBE4State {
+typedef struct ActorSwitchAnimationState {
     u8 pad_000[0xE8];
-    Fn8015FBE4Item *current_E8;
+    ActorSwitchAnimationItem *current_E8;
     u8 pad_EC[4];
-    Fn8015FBE4Item *previous_F0;
+    ActorSwitchAnimationItem *previous_F0;
     u8 pad_F4[0x98];
     f32 phase_18C;
     f32 value_190;
@@ -21,17 +21,17 @@ typedef struct Fn8015FBE4State {
     f32 previous_phase_1A0;
     f32 offset_1A4;
     f32 ratio_1A8;
-} Fn8015FBE4State;
+} ActorSwitchAnimationState;
 
 extern const f32 lbl_8034AA80;
 extern const f32 lbl_8034AA88;
 extern const f32 lbl_8034AA8C;
 
-int actor_switch_animation(Fn8015FBE4Item *item, Fn8015FBE4State *state, f32 value,
+int actor_switch_animation(ActorSwitchAnimationItem *item, ActorSwitchAnimationState *state, f32 value,
                 f32 duration) {
     if (item == 0) {
-        Fn8015FBE4Item *previous = state->current_E8;
-        Fn8015FBE4Item *current = 0;
+        ActorSwitchAnimationItem *previous = state->current_E8;
+        ActorSwitchAnimationItem *current = 0;
 
         state->previous_F0 = previous;
         state->current_E8 = current;
@@ -40,7 +40,7 @@ int actor_switch_animation(Fn8015FBE4Item *item, Fn8015FBE4State *state, f32 val
         state->mode_198 = 1;
         return 0;
     } else {
-        Fn8015FBE4Item *current = item;
+        ActorSwitchAnimationItem *current = item;
         f32 previous_value = state->value_190;
 
         state->mode_198 = 0;

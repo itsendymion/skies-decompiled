@@ -3,14 +3,14 @@ typedef signed int s32;
 typedef unsigned char u8;
 typedef float f32;
 
-typedef struct Fn800ED8C4Owner {
+typedef struct WorldmapRegionCodeAtPlayerOwner {
     u8 pad_00[0x38];
     f32 x_38;
     u8 pad_3C[4];
     f32 z_40;
-} Fn800ED8C4Owner;
+} WorldmapRegionCodeAtPlayerOwner;
 
-extern Fn800ED8C4Owner *player_actor;
+extern WorldmapRegionCodeAtPlayerOwner *player_actor;
 extern s8 script_byte_variables[];
 
 extern const f32 lbl_803498C8;

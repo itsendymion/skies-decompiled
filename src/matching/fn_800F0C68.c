@@ -1,34 +1,34 @@
 typedef signed int s32;
 typedef float f32;
 
-typedef struct Fn800F0C68Pair {
+typedef struct RoutePointsMorphStepPair {
     f32 x;
     f32 y;
-} Fn800F0C68Pair;
+} RoutePointsMorphStepPair;
 
-typedef struct Fn800F0C68List {
+typedef struct RoutePointsMorphStepList {
     s32 count_00;
-    Fn800F0C68Pair points_04[1];
-} Fn800F0C68List;
+    RoutePointsMorphStepPair points_04[1];
+} RoutePointsMorphStepList;
 
-typedef struct Fn800F0C68Object {
+typedef struct RoutePointsMorphStepObject {
     char pad_00[0x20C];
     s32 remaining_20C;
     char pad_210[0x4C];
     void *shape_25C;
-    Fn800F0C68List *current_260;
-    Fn800F0C68List *target_264;
-} Fn800F0C68Object;
+    RoutePointsMorphStepList *current_260;
+    RoutePointsMorphStepList *target_264;
+} RoutePointsMorphStepObject;
 
-extern void route_path_fill_scales(void *shape, Fn800F0C68Pair *points, s32 count);
+extern void route_path_fill_scales(void *shape, RoutePointsMorphStepPair *points, s32 count);
 
-s32 route_points_morph_step(Fn800F0C68Object *object)
+s32 route_points_morph_step(RoutePointsMorphStepObject *object)
 {
     s32 moved = 0;
-    Fn800F0C68List *current;
+    RoutePointsMorphStepList *current;
     s32 remaining = object->remaining_20C;
-    Fn800F0C68Pair *point;
-    Fn800F0C68Pair *goal;
+    RoutePointsMorphStepPair *point;
+    RoutePointsMorphStepPair *goal;
     f32 divisor;
     s32 n;
 

@@ -1,22 +1,22 @@
 typedef unsigned int u32;
 typedef int s32;
 
-typedef struct Fn8015F768Child {
+typedef struct PoseLinkActiveChild {
     char pad_000[0x178];
     s32 state_178;
-} Fn8015F768Child;
+} PoseLinkActiveChild;
 
-typedef struct Fn8015F768Root {
+typedef struct PoseLinkActiveRoot {
     char pad_000[0x1D8];
-    Fn8015F768Child* child_1D8;
-} Fn8015F768Root;
+    PoseLinkActiveChild* child_1D8;
+} PoseLinkActiveRoot;
 
 /*
  * Returns 1 when the actor's pose link record exists and is active
  * (state 1 or 3), otherwise 0.
  */
-u32 pose_link_active(Fn8015F768Root* root) {
-    Fn8015F768Child* child = root->child_1D8;
+u32 pose_link_active(PoseLinkActiveRoot* root) {
+    PoseLinkActiveChild* child = root->child_1D8;
     s32 value;
     u32 result;
 

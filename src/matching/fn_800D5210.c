@@ -2,32 +2,32 @@ typedef signed short s16;
 typedef signed int s32;
 typedef unsigned int u32;
 
-typedef struct Fn800D5210Entry {
+typedef struct ObjectCommandsDispatchEntry {
     s16 key_00;
     s16 variant_02;
     s32 (*handler_04)(void *owner, void *object, s16 *payload, s32 variant);
-} Fn800D5210Entry;
+} ObjectCommandsDispatchEntry;
 
-typedef struct Fn800D5210Record {
+typedef struct ObjectCommandsDispatchRecord {
     u32 count_00;
     char pad_04[0x20];
     s16 commands_24[1];
-} Fn800D5210Record;
+} ObjectCommandsDispatchRecord;
 
-typedef struct Fn800D5210Item {
+typedef struct ObjectCommandsDispatchItem {
     char pad_00[0x10];
-    Fn800D5210Record *record_10;
-} Fn800D5210Item;
+    ObjectCommandsDispatchRecord *record_10;
+} ObjectCommandsDispatchItem;
 
-typedef struct Fn800D5210Object {
+typedef struct ObjectCommandsDispatchObject {
     char pad_00[0x1C8];
-    Fn800D5210Item *item_1C8;
-} Fn800D5210Object;
+    ObjectCommandsDispatchItem *item_1C8;
+} ObjectCommandsDispatchObject;
 
-typedef struct Fn800D5210Owner {
+typedef struct ObjectCommandsDispatchOwner {
     char pad_00[0x24];
-    Fn800D5210Object *object_24;
-} Fn800D5210Owner;
+    ObjectCommandsDispatchObject *object_24;
+} ObjectCommandsDispatchOwner;
 
 static inline s16 *fn_800D5210_next(s16 *cursor, s32 remaining)
 {
@@ -39,22 +39,22 @@ static inline s16 *fn_800D5210_next(s16 *cursor, s32 remaining)
     return next;
 }
 
-s32 object_commands_dispatch(Fn800D5210Owner *owner, Fn800D5210Entry *table, s32 count)
+s32 object_commands_dispatch(ObjectCommandsDispatchOwner *owner, ObjectCommandsDispatchEntry *table, s32 count)
 {
-    Fn800D5210Object *object = owner->object_24;
+    ObjectCommandsDispatchObject *object = owner->object_24;
     s32 result = 0;
     s16 *cursor;
     s32 remaining;
     s16 variant;
     s32 i;
-    Fn800D5210Entry *entry;
+    ObjectCommandsDispatchEntry *entry;
     s16 key;
 
     if (object == 0 || count <= 0) {
         return 0;
     }
     if (object->item_1C8 != 0) {
-        Fn800D5210Record *record = object->item_1C8->record_10;
+        ObjectCommandsDispatchRecord *record = object->item_1C8->record_10;
 
         if (record->count_00 > 8) {
             remaining = record->count_00 - 8;

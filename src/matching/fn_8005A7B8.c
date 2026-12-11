@@ -4,25 +4,25 @@ typedef unsigned char u8;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn8005A7B8Vec3 {
+typedef struct BattleBouncingDebrisTaskVec3 {
     f32 x;
     f32 y;
     f32 z;
-} Fn8005A7B8Vec3;
+} BattleBouncingDebrisTaskVec3;
 
-typedef struct Fn8005A7B8Callback {
+typedef struct BattleBouncingDebrisTaskCallback {
     u8 pad_00[0x06];
     s16 flags_06;
-} Fn8005A7B8Callback;
+} BattleBouncingDebrisTaskCallback;
 
-typedef struct Fn8005A7B8State {
+typedef struct BattleBouncingDebrisTaskState {
     s16 current_00;
     s16 start_02;
     s16 end_04;
     u8 pad_06[0x02];
-    Fn8005A7B8Vec3 value_08;
-    Fn8005A7B8Vec3 value_14;
-    Fn8005A7B8Vec3 value_20;
+    BattleBouncingDebrisTaskVec3 value_08;
+    BattleBouncingDebrisTaskVec3 value_14;
+    BattleBouncingDebrisTaskVec3 value_20;
     f32 step_2C;
     f32 scale_30;
     f32 initial_34;
@@ -40,44 +40,44 @@ typedef struct Fn8005A7B8State {
     f32 value_A0;
     u8 pad_A4[0x138];
     int helper_1DC;
-    Fn8005A7B8Callback callback_1E0;
-} Fn8005A7B8State;
+    BattleBouncingDebrisTaskCallback callback_1E0;
+} BattleBouncingDebrisTaskState;
 
-typedef struct Fn8005A7B8Task Fn8005A7B8Task;
+typedef struct BattleBouncingDebrisTaskTask BattleBouncingDebrisTaskTask;
 
-typedef struct Fn8005A7B8Payload {
+typedef struct BattleBouncingDebrisTaskPayload {
     u8 pad_00[0x08];
     void *value_08;
     u8 pad_0C[0x10];
-    Fn8005A7B8Vec3 vector_1C;
+    BattleBouncingDebrisTaskVec3 vector_1C;
     u32 words_28[3];
     f32 values_34[3];
     u8 pad_40[0x04];
     u8 output_44;
     u8 pad_45[0x07];
-    Fn8005A7B8State *state_4C;
+    BattleBouncingDebrisTaskState *state_4C;
     void *resource_50;
     s32 resource_54;
-} Fn8005A7B8Payload;
+} BattleBouncingDebrisTaskPayload;
 
-struct Fn8005A7B8Task {
+struct BattleBouncingDebrisTaskTask {
     u8 pad_00[0x18];
     u8 flags_18;
     u8 state_19;
     u8 pad_1A[0x0A];
-    Fn8005A7B8Payload *payload_24;
+    BattleBouncingDebrisTaskPayload *payload_24;
 };
 
-typedef struct Fn8005A7B8Globals {
+typedef struct BattleBouncingDebrisTaskGlobals {
     u8 pad_00[0x1C4];
     s32 pending_1C4;
-} Fn8005A7B8Globals;
+} BattleBouncingDebrisTaskGlobals;
 
-typedef struct Fn8005A7B8Context {
+typedef struct BattleBouncingDebrisTaskContext {
     u32 words[10];
-} Fn8005A7B8Context;
+} BattleBouncingDebrisTaskContext;
 
-extern Fn8005A7B8Globals battle_state;
+extern BattleBouncingDebrisTaskGlobals battle_state;
 extern const f32 lbl_80348820;
 extern const f32 lbl_8034883C;
 extern const f32 lbl_80348844;
@@ -90,19 +90,19 @@ extern int float_store_zero_return_one(f32 *value, f32 x, f32 z);
 extern int game_rand(void);
 extern int battle_render_get_secondary_mode(void);
 extern void battle_render_set_secondary_mode(int value);
-extern void draw_context_init_default(Fn8005A7B8Context *context);
-extern int draw_context_push(Fn8005A7B8Context *context);
+extern void draw_context_init_default(BattleBouncingDebrisTaskContext *context);
+extern int draw_context_push(BattleBouncingDebrisTaskContext *context);
 extern void draw_context_pop(int value);
 extern void battle_object_bind_texture_list(void *value);
 extern void battle_model_reference_draw_attached(void *value, int arg1, int arg2, void *arg3, int arg4, int arg5,
                         f32 amount);
 extern void battle_command_task_abort_check(void *value, u8 *state);
-extern void battle_effect_render_context_init(Fn8005A7B8Context *context, f32 value, u32 flags, u8 *output);
+extern void battle_effect_render_context_init(BattleBouncingDebrisTaskContext *context, f32 value, u32 flags, u8 *output);
 extern void arena_free_list0_clone(void *value);
 
-void battle_bouncing_debris_task(Fn8005A7B8Task *task) {
-    Fn8005A7B8Payload *payload = task->payload_24;
-    Fn8005A7B8State *state = payload->state_4C;
+void battle_bouncing_debris_task(BattleBouncingDebrisTaskTask *task) {
+    BattleBouncingDebrisTaskPayload *payload = task->payload_24;
+    BattleBouncingDebrisTaskState *state = payload->state_4C;
     f32 saved = lbl_80348820;
 
     switch (task->state_19) {
@@ -213,7 +213,7 @@ void battle_bouncing_debris_task(Fn8005A7B8Task *task) {
             battle_render_set_secondary_mode(0x01004000);
         }
         {
-            Fn8005A7B8Context context;
+            BattleBouncingDebrisTaskContext context;
             u8 saved_output;
 
             draw_context_init_default(&context);

@@ -1,11 +1,11 @@
 typedef signed short s16;
 
-typedef struct Fn80068348Record {
+typedef struct BattleCupilModelIndexRecord {
     unsigned char pad_00[0xB6];
     s16 model_index;
-} Fn80068348Record;
+} BattleCupilModelIndexRecord;
 
-extern Fn80068348Record *battle_members[];
+extern BattleCupilModelIndexRecord *battle_members[];
 extern char battle_cut_texture_prefixes[];
 extern char lbl_803489B0;
 

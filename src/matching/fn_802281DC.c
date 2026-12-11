@@ -1,6 +1,6 @@
 typedef signed int s32;
 
-typedef struct Fn802281DCChild {
+typedef struct TextureCacheClearRecordChild {
     s32 field_00;
     s32 field_04;
     s32 field_08;
@@ -12,19 +12,19 @@ typedef struct Fn802281DCChild {
     s32 field_20;
     unsigned char pad_24[0x20];
     s32 field_44;
-} Fn802281DCChild;
+} TextureCacheClearRecordChild;
 
-typedef struct Fn802281DCState {
+typedef struct TextureCacheClearRecordState {
     s32 field_00;
     s32 field_04;
     s32 field_08;
-    Fn802281DCChild *child_0C;
+    TextureCacheClearRecordChild *child_0C;
     s32 field_10;
     s32 field_14;
-} Fn802281DCState;
+} TextureCacheClearRecordState;
 
-void texture_cache_clear_record(Fn802281DCState *state) {
-    Fn802281DCChild *child = state->child_0C;
+void texture_cache_clear_record(TextureCacheClearRecordState *state) {
+    TextureCacheClearRecordChild *child = state->child_0C;
 
     if (child != 0) {
         child->field_00 = -1;

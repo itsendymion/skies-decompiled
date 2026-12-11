@@ -2,7 +2,7 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
 
-typedef struct Fn800ABEB4Descriptor {
+typedef struct EffectOwnerResetSpawnDescriptor {
     u8 pad_00[0x2C];
     float value_2c;
     float value_30;
@@ -11,14 +11,14 @@ typedef struct Fn800ABEB4Descriptor {
     u32 value_3c;
     u32 value_40;
     u32 mode_44;
-} Fn800ABEB4Descriptor;
+} EffectOwnerResetSpawnDescriptor;
 
-typedef struct Fn800ABEB4Mid {
+typedef struct EffectOwnerResetSpawnMid {
     u8 pad_00[0x10];
-    Fn800ABEB4Descriptor *desc_10;
-} Fn800ABEB4Mid;
+    EffectOwnerResetSpawnDescriptor *desc_10;
+} EffectOwnerResetSpawnMid;
 
-typedef struct Fn800ABEB4Self {
+typedef struct EffectOwnerResetSpawnSelf {
     u8 pad_000[0xB4];
     float value_b4;
     float value_b8;
@@ -31,7 +31,7 @@ typedef struct Fn800ABEB4Self {
     u8 pad_0e8[0x84];
     u16 field_16c;
     u8 pad_16e[0x5A];
-    Fn800ABEB4Mid *mid_1c8;
+    EffectOwnerResetSpawnMid *mid_1c8;
     u8 pad_1cc[0x2E];
     u8 field_1fa;
     u8 field_1fb;
@@ -46,7 +46,7 @@ typedef struct Fn800ABEB4Self {
     void *field_25c;
     u8 pad_260[0x4];
     void *field_264;
-} Fn800ABEB4Self;
+} EffectOwnerResetSpawnSelf;
 
 extern void *slot_list_allocate(int count);
 extern void *model_chunk_skip_known_header(void *arg0);
@@ -55,7 +55,7 @@ extern void *model_uv_table_build(void *arg0);
 /* Resets an effect owner's spawn state: counters, offset position/angles from
  * the descriptor (mode 1 = attached), an 8-slot child list and the record
  * block at +0x25C. */
-void effect_owner_reset_spawn(Fn800ABEB4Self *self) {
+void effect_owner_reset_spawn(EffectOwnerResetSpawnSelf *self) {
     self->field_1fb = 0;
     self->field_1fa = 1;
     self->field_232 = 0;

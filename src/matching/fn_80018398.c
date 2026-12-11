@@ -4,43 +4,43 @@ typedef unsigned char u8;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn80018398Vector {
+typedef struct BattleGridCharacterAtVector {
     f32 x;
     f32 y;
     f32 z;
-} Fn80018398Vector;
+} BattleGridCharacterAtVector;
 
-typedef struct Fn80018398State {
+typedef struct BattleGridCharacterAtState {
     char pad_00[0xEC];
     u32 flags_EC;
-} Fn80018398State;
+} BattleGridCharacterAtState;
 
-typedef struct Fn80018398Middle {
+typedef struct BattleGridCharacterAtMiddle {
     char pad_00[0x4C];
-    Fn80018398State *state_4C;
-} Fn80018398Middle;
+    BattleGridCharacterAtState *state_4C;
+} BattleGridCharacterAtMiddle;
 
-typedef struct Fn80018398Object {
+typedef struct BattleGridCharacterAtObject {
     char pad_00[0x24];
-    Fn80018398Middle *middle_24;
-} Fn80018398Object;
+    BattleGridCharacterAtMiddle *middle_24;
+} BattleGridCharacterAtObject;
 
-typedef struct Fn80018398Globals {
+typedef struct BattleGridCharacterAtGlobals {
     char pad_00[0x14];
     s8 grid[9][9];
-} Fn80018398Globals;
+} BattleGridCharacterAtGlobals;
 
-extern Fn80018398Globals battle_state;
-extern Fn80018398Object *battle_character_find_by_id(s8 index);
+extern BattleGridCharacterAtGlobals battle_state;
+extern BattleGridCharacterAtObject *battle_character_find_by_id(s8 index);
 
-int battle_grid_character_at(Fn80018398Vector *vector, s8 mode) {
+int battle_grid_character_at(BattleGridCharacterAtVector *vector, s8 mode) {
     f32 offset = 67.5f;
     f32 scale = 15.0f;
     s16 x = (s16)((offset + vector->x) / scale);
     s16 z = (s16)((offset + vector->z) / scale);
     s8 index;
-    Fn80018398Object *object;
-    Fn80018398State *state;
+    BattleGridCharacterAtObject *object;
+    BattleGridCharacterAtState *state;
 
     if (x < 0 || z < 0 || x >= 9 || z >= 9) {
         return -1;

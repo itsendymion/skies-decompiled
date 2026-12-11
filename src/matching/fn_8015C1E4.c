@@ -4,71 +4,71 @@ typedef signed int s32;
 typedef unsigned char u8;
 typedef unsigned int u32;
 
-typedef struct Fn8015C1E4Slot {
+typedef struct ShipBattleSetupSidesSlot {
     s8 kind_00;
     s8 side_01;
     u8 pad_02[5];
     s8 held_07;
     u8 pad_08[8];
-} Fn8015C1E4Slot;
+} ShipBattleSetupSidesSlot;
 
-typedef struct Fn8015C1E4Player {
+typedef struct ShipBattleSetupSidesPlayer {
     s16 count_00;
     u8 pad_02[0x0A];
     s32 score_0C;
-    Fn8015C1E4Slot slots_10[8];
-} Fn8015C1E4Player;
+    ShipBattleSetupSidesSlot slots_10[8];
+} ShipBattleSetupSidesPlayer;
 
-typedef struct Fn8015C1E4Actor {
+typedef struct ShipBattleSetupSidesActor {
     u8 pad_00[0x10];
     void *partner_10;
-} Fn8015C1E4Actor;
+} ShipBattleSetupSidesActor;
 
-typedef struct Fn8015C1E4Model {
+typedef struct ShipBattleSetupSidesModel {
     u8 pad_00[0x1E4];
-    Fn8015C1E4Actor *actor_1E4;
-} Fn8015C1E4Model;
+    ShipBattleSetupSidesActor *actor_1E4;
+} ShipBattleSetupSidesModel;
 
-typedef struct Fn8015C1E4Object {
+typedef struct ShipBattleSetupSidesObject {
     u8 pad_00[0x24];
-    Fn8015C1E4Model *model_24;
-} Fn8015C1E4Object;
+    ShipBattleSetupSidesModel *model_24;
+} ShipBattleSetupSidesObject;
 
-typedef struct Fn8015C1E4Match {
+typedef struct ShipBattleSetupSidesMatch {
     u8 pad_00[0x20];
     s32 opponent_20;
-} Fn8015C1E4Match;
+} ShipBattleSetupSidesMatch;
 
-extern Fn8015C1E4Player ship_side_entries[2];
+extern ShipBattleSetupSidesPlayer ship_side_entries[2];
 extern u8 *ship_battle_table;
 extern s32 ship_route_entry_index;
-extern Fn8015C1E4Match *ship_route_entry;
+extern ShipBattleSetupSidesMatch *ship_route_entry;
 extern s32 ship_acting_side;
 extern s32 ship_scoring_side;
 extern s32 ship_party_side_index;
 extern s32 ship_enemy_side_index;
 extern s32 lbl_803472B8;
-__declspec(section ".sdata") extern Fn8015C1E4Object *ship_side_objects[2];
-__declspec(section ".sdata") extern Fn8015C1E4Actor *ship_side_aux_blocks[2];
+__declspec(section ".sdata") extern ShipBattleSetupSidesObject *ship_side_objects[2];
+__declspec(section ".sdata") extern ShipBattleSetupSidesActor *ship_side_aux_blocks[2];
 extern s8 script_byte_variables[];
 extern char ship_transition_error[];
 
 extern void ship_resolve_slot_after_play(s32 table, s32 side);
 extern void words_copy_block(void *destination, const void *source, s32 size);
 extern void ship_crew_status_flags(s32 side);
-extern Fn8015C1E4Object *field_record_spawned_object(unsigned int id);
+extern ShipBattleSetupSidesObject *field_record_spawned_object(unsigned int id);
 extern void debug_print_compiled_out(char *format, ...);
 
 void ship_battle_setup_sides(void)
 {
-    Fn8015C1E4Player *player;
-    Fn8015C1E4Slot *slots;
+    ShipBattleSetupSidesPlayer *player;
+    ShipBattleSetupSidesSlot *slots;
     s32 first;
     s32 second;
     s32 count;
     s32 i;
     s32 value;
-    Fn8015C1E4Object *object;
+    ShipBattleSetupSidesObject *object;
 
     ship_resolve_slot_after_play(ship_route_entry_index, 0);
     words_copy_block(&ship_side_entries[0], ship_battle_table + 0xA24, 0x90);

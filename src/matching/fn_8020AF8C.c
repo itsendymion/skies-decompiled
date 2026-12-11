@@ -15,11 +15,11 @@ extern const f32 lbl_8034C264;
 extern const f32 lbl_8034C268;
 __declspec(section ".sdata2") extern const char lbl_8034C260[];
 
-typedef struct Fn8020AF8CBuffers {
+typedef struct ScriptStatisticsTextBuildBuffers {
     char first[17];
     char second[17];
     char third[22];
-} Fn8020AF8CBuffers;
+} ScriptStatisticsTextBuildBuffers;
 
 extern char *arena_allocate_counted_list0(s32 heap, u32 size);
 extern s32 fn_8025CB24(char *destination, const char *format, ...);
@@ -45,7 +45,7 @@ static inline s32 count_flags(void)
 char *script_statistics_text_build(s32 kind)
 {
     char *text;
-    Fn8020AF8CBuffers buffers;
+    ScriptStatisticsTextBuildBuffers buffers;
 
     text = arena_allocate_counted_list0(1, 0x96);
     switch (kind) {

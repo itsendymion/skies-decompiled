@@ -2,25 +2,25 @@ typedef signed char s8;
 typedef signed short s16;
 typedef unsigned int u32;
 
-typedef struct Fn800688E8Inner {
+typedef struct BattleActionHandlerMode2aInner {
     char pad_0[0x3c];
     int word;
     char pad_40[4];
     s16 value;
-} Fn800688E8Inner;
+} BattleActionHandlerMode2aInner;
 
-typedef struct Fn800688E8Outer {
+typedef struct BattleActionHandlerMode2aOuter {
     char pad_0[0x24];
-    Fn800688E8Inner* inner;
-} Fn800688E8Outer;
+    BattleActionHandlerMode2aInner* inner;
+} BattleActionHandlerMode2aOuter;
 
-typedef struct Fn800688E8Record {
+typedef struct BattleActionHandlerMode2aRecord {
     char pad_0[0x1c];
     u32 flags;
-} Fn800688E8Record;
+} BattleActionHandlerMode2aRecord;
 
-extern Fn800688E8Outer* battle_piece_tasks[];
-extern Fn800688E8Record* battle_members[];
+extern BattleActionHandlerMode2aOuter* battle_piece_tasks[];
+extern BattleActionHandlerMode2aRecord* battle_members[];
 
 /*
  * Battle action handler for mode 0x2A (battle_action_handlers entry 42): clear

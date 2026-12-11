@@ -3,15 +3,15 @@ typedef signed short s16;
 typedef unsigned char u8;
 typedef unsigned int u32;
 
-typedef struct Fn8002188CObject {
+typedef struct BattleSlotCapabilityCodeObject {
     s8 index_00;
     u8 pad_01[0x23];
     s16 subtype_24;
-} Fn8002188CObject;
+} BattleSlotCapabilityCodeObject;
 
 extern int battle_slot_status_bits(s8 index, u32 mask);
 
-int battle_slot_capability_code(Fn8002188CObject *object)
+int battle_slot_capability_code(BattleSlotCapabilityCodeObject *object)
 {
     int result;
 

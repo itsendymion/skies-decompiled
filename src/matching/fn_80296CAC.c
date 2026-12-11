@@ -3,15 +3,15 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
 
-typedef struct Fn80296CACState {
+typedef struct RenderSetBlendSideState {
     u8 pad_00[0x22];
     u16 blend_type_22;
     u16 source_factor_24;
     u16 destination_factor_26;
     u16 logic_op_28;
-} Fn80296CACState;
+} RenderSetBlendSideState;
 
-extern Fn80296CACState render_state_current;
+extern RenderSetBlendSideState render_state_current;
 
 extern void fn_80251A58(u32 type, u32 source, u32 destination, u32 operation);
 

@@ -16,13 +16,13 @@ typedef struct VaList {
 #define va_start(arguments, format) \
     ((void)format, __builtin_va_info(&arguments))
 
-typedef struct Fn8020F3D4Vector {
+typedef struct ScriptObjectQueuePathFollowVector {
     f32 x;
     f32 y;
     f32 z;
-} Fn8020F3D4Vector;
+} ScriptObjectQueuePathFollowVector;
 
-typedef struct Fn8020F3D4PathRecord {
+typedef struct ScriptObjectQueuePathFollowPathRecord {
     f32 x;
     f32 y;
     f32 z;
@@ -33,25 +33,25 @@ typedef struct Fn8020F3D4PathRecord {
     f32 value_24;
     u32 word_28;
     u32 word_2C;
-} Fn8020F3D4PathRecord;
+} ScriptObjectQueuePathFollowPathRecord;
 
-typedef struct Fn8020F3D4Object {
+typedef struct ScriptObjectQueuePathFollowObject {
     u32 state;
     u8 unknown_04[0x10];
     u32 active;
     u16 identifier;
     u16 unknown_1A;
     u32 count;
-    Fn8020F3D4PathRecord *records;
+    ScriptObjectQueuePathFollowPathRecord *records;
     void *interpolator;
     u8 unknown_28[0x1C];
-} Fn8020F3D4Object;
+} ScriptObjectQueuePathFollowObject;
 
-typedef struct Fn8020F3D4Record {
+typedef struct ScriptObjectQueuePathFollowRecord {
     s32 active;
     u32 field_04;
     void *handle;
-    Fn8020F3D4Object *object_0C;
+    ScriptObjectQueuePathFollowObject *object_0C;
     u16 field_10;
     u16 field_12;
     u32 field_14;
@@ -60,62 +60,62 @@ typedef struct Fn8020F3D4Record {
     u32 type;
     u32 identifier;
     u32 taggedId;
-    Fn8020F3D4Object *object_2C;
-    Fn8020F3D4Object *object_30;
-} Fn8020F3D4Record;
+    ScriptObjectQueuePathFollowObject *object_2C;
+    ScriptObjectQueuePathFollowObject *object_30;
+} ScriptObjectQueuePathFollowRecord;
 
-typedef struct Fn8020F3D4Positioned {
+typedef struct ScriptObjectQueuePathFollowPositioned {
     u8 unknown_00[0x38];
-    Fn8020F3D4Vector position;
-} Fn8020F3D4Positioned;
+    ScriptObjectQueuePathFollowVector position;
+} ScriptObjectQueuePathFollowPositioned;
 
-typedef struct Fn8020F3D4EntityState {
+typedef struct ScriptObjectQueuePathFollowEntityState {
     u8 unknown_00[8];
     void *activeObject;
-} Fn8020F3D4EntityState;
+} ScriptObjectQueuePathFollowEntityState;
 
-typedef struct Fn8020F3D4Entity {
+typedef struct ScriptObjectQueuePathFollowEntity {
     u8 unknown_000[0x1D8];
-    Fn8020F3D4EntityState *state;
-} Fn8020F3D4Entity;
+    ScriptObjectQueuePathFollowEntityState *state;
+} ScriptObjectQueuePathFollowEntity;
 
-typedef struct Fn8020F3D4Lookup {
+typedef struct ScriptObjectQueuePathFollowLookup {
     u8 unknown_00[0x24];
-    Fn8020F3D4Entity *entity;
-} Fn8020F3D4Lookup;
+    ScriptObjectQueuePathFollowEntity *entity;
+} ScriptObjectQueuePathFollowLookup;
 
-typedef struct Fn8020F3D4Global {
+typedef struct ScriptObjectQueuePathFollowGlobal {
     u8 unknown_00[8];
     s16 nextId;
-} Fn8020F3D4Global;
+} ScriptObjectQueuePathFollowGlobal;
 
-extern Fn8020F3D4Global field_script_state;
-extern Fn8020F3D4Entity *player_actor;
+extern ScriptObjectQueuePathFollowGlobal field_script_state;
+extern ScriptObjectQueuePathFollowEntity *player_actor;
 
-extern Fn8020F3D4Lookup *field_index_spawned_object(u32 identifier);
-extern void *script_slot_object_post(Fn8020F3D4Record *record, u16 identifier);
-extern Fn8020F3D4Object *arena_allocate_counted_list0(u32 count, u32 size);
+extern ScriptObjectQueuePathFollowLookup *field_index_spawned_object(u32 identifier);
+extern void *script_slot_object_post(ScriptObjectQueuePathFollowRecord *record, u16 identifier);
+extern ScriptObjectQueuePathFollowObject *arena_allocate_counted_list0(u32 count, u32 size);
 extern void arena_free_list0(void *object);
-extern void script_command_post_object(Fn8020F3D4Record *record, u32 type,
+extern void script_command_post_object(ScriptObjectQueuePathFollowRecord *record, u32 type,
                         u32 identifier, u32 tag, u32 instance,
-                        Fn8020F3D4Object *object);
-extern void script_task_record_insert(Fn8020F3D4Record *record);
-extern void script_path_snap_ground(s32 count, Fn8020F3D4PathRecord *records,
+                        ScriptObjectQueuePathFollowObject *object);
+extern void script_task_record_insert(ScriptObjectQueuePathFollowRecord *record);
+extern void script_path_snap_ground(s32 count, ScriptObjectQueuePathFollowPathRecord *records,
                         void *entity);
-extern void *spline_path_build_twin(s32 count, Fn8020F3D4PathRecord *records,
-                         Fn8020F3D4Vector *initial);
+extern void *spline_path_build_twin(s32 count, ScriptObjectQueuePathFollowPathRecord *records,
+                         ScriptObjectQueuePathFollowVector *initial);
 extern void *__va_arg(struct VaList *arguments, int type);
 
 s32 script_object_queue_path_follow(u32 identifier, s32 count,
-                Fn8020F3D4PathRecord *first, ...)
+                ScriptObjectQueuePathFollowPathRecord *first, ...)
 {
     VaList arguments;
-    Fn8020F3D4Record record;
-    Fn8020F3D4Record prerequisite;
-    Fn8020F3D4Object *object;
-    Fn8020F3D4Entity *entity;
-    Fn8020F3D4Positioned *base;
-    Fn8020F3D4PathRecord *records;
+    ScriptObjectQueuePathFollowRecord record;
+    ScriptObjectQueuePathFollowRecord prerequisite;
+    ScriptObjectQueuePathFollowObject *object;
+    ScriptObjectQueuePathFollowEntity *entity;
+    ScriptObjectQueuePathFollowPositioned *base;
+    ScriptObjectQueuePathFollowPathRecord *records;
     void *interpolator;
     f32 saved_x;
     f32 saved_y;
@@ -129,7 +129,7 @@ s32 script_object_queue_path_follow(u32 identifier, s32 count,
     if ((u16)identifier == 0xFFFF) {
         entity = player_actor;
     } else {
-        Fn8020F3D4Lookup *lookup = field_index_spawned_object(identifier);
+        ScriptObjectQueuePathFollowLookup *lookup = field_index_spawned_object(identifier);
 
         if (lookup == 0) {
             goto create_object;
@@ -148,7 +148,7 @@ s32 script_object_queue_path_follow(u32 identifier, s32 count,
     }
 
 create_object:
-    object = arena_allocate_counted_list0(1, sizeof(Fn8020F3D4Object));
+    object = arena_allocate_counted_list0(1, sizeof(ScriptObjectQueuePathFollowObject));
     if (object == 0) {
         return 0;
     }
@@ -157,8 +157,8 @@ create_object:
     object->identifier = (u16)identifier;
     object->state = 0;
     object->count = count;
-    records = (Fn8020F3D4PathRecord *)arena_allocate_counted_list0(
-        1, count * sizeof(Fn8020F3D4PathRecord));
+    records = (ScriptObjectQueuePathFollowPathRecord *)arena_allocate_counted_list0(
+        1, count * sizeof(ScriptObjectQueuePathFollowPathRecord));
     if (records == 0) {
         if (object != 0) {
             arena_free_list0(object);
@@ -170,17 +170,17 @@ create_object:
     object->records[0] = *first;
     va_start(arguments, first);
     for (record_index = 1; record_index < count; record_index++) {
-        Fn8020F3D4PathRecord *source;
+        ScriptObjectQueuePathFollowPathRecord *source;
 
-        source = *(Fn8020F3D4PathRecord **)__va_arg(arguments, 1);
-        records = (Fn8020F3D4PathRecord *)((u8 *)object->records + record_index * 0x30);
+        source = *(ScriptObjectQueuePathFollowPathRecord **)__va_arg(arguments, 1);
+        records = (ScriptObjectQueuePathFollowPathRecord *)((u8 *)object->records + record_index * 0x30);
         *records = *source;
     }
 
     if (object->identifier == 0xFFFF) {
         entity = player_actor;
     } else {
-        Fn8020F3D4Lookup *lookup = field_index_spawned_object(object->identifier);
+        ScriptObjectQueuePathFollowLookup *lookup = field_index_spawned_object(object->identifier);
 
         if (lookup == 0) {
             return 0;
@@ -194,9 +194,9 @@ create_object:
     if (entity->state != 0) {
         f32 *values;
 
-        base = (Fn8020F3D4Positioned *)entity->state->activeObject;
+        base = (ScriptObjectQueuePathFollowPositioned *)entity->state->activeObject;
         if (base == 0) {
-            base = (Fn8020F3D4Positioned *)entity;
+            base = (ScriptObjectQueuePathFollowPositioned *)entity;
         }
         saved_x = base->position.x;
         saved_y = base->position.y;

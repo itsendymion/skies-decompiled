@@ -1,28 +1,28 @@
 typedef signed int s32;
 typedef unsigned char u8;
 
-typedef struct Fn801CBD48Entry {
+typedef struct FileRequestStepEntry {
     u8 pad_00[0x4C];
     void *buffer_4C;
     u8 pad_50[0x38];
     s32 state_88;
-} Fn801CBD48Entry;
+} FileRequestStepEntry;
 
-typedef struct Fn801CBD48Request {
+typedef struct FileRequestStepRequest {
     u8 pad_00[4];
-    Fn801CBD48Entry *entry_04;
+    FileRequestStepEntry *entry_04;
     u8 buffer_08[8];
     s32 result_10;
     s32 state_14;
     u8 pad_18[8];
     s32 flag_20;
-} Fn801CBD48Request;
+} FileRequestStepRequest;
 
-extern s32 loader_start_stepped(Fn801CBD48Entry *entry);
+extern s32 loader_start_stepped(FileRequestStepEntry *entry);
 
-s32 file_request_step(Fn801CBD48Request *request) {
+s32 file_request_step(FileRequestStepRequest *request) {
     s32 finished = 0;
-    Fn801CBD48Entry *entry;
+    FileRequestStepEntry *entry;
     s32 status;
 
     if (request->flag_20 == 1) {

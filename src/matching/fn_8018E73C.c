@@ -2,29 +2,29 @@ typedef signed short s16;
 typedef signed int s32;
 typedef float f32;
 
-typedef struct Fn8018E73CArgs {
+typedef struct MenuNodeDrawObjectMarkerArgs {
     f32 depth_00;
     s16 x_04;
     s16 y_06;
     f32 alpha_08;
     f32 rgb_0C;
-} Fn8018E73CArgs;
+} MenuNodeDrawObjectMarkerArgs;
 
-typedef struct Fn8018E73CObject {
+typedef struct MenuNodeDrawObjectMarkerObject {
     char pad_00[0x2C];
     f32 x_2C;
     f32 y_30;
     char pad_34[0xBC - 0x34];
     s32 *state_BC;
-} Fn8018E73CObject;
+} MenuNodeDrawObjectMarkerObject;
 
 extern const f32 lbl_8034B408;
 extern const f32 lbl_8034B420;
 
-extern f32 marker_frame_draw_large(Fn8018E73CArgs *args);
-extern f32 marker_frame_draw_small_twin(Fn8018E73CArgs *args);
-extern void marker_draw_mode2(Fn8018E73CArgs *args);
-extern f32 marker_frame_draw_small(Fn8018E73CArgs *args);
+extern f32 marker_frame_draw_large(MenuNodeDrawObjectMarkerArgs *args);
+extern f32 marker_frame_draw_small_twin(MenuNodeDrawObjectMarkerArgs *args);
+extern void marker_draw_mode2(MenuNodeDrawObjectMarkerArgs *args);
+extern f32 marker_frame_draw_small(MenuNodeDrawObjectMarkerArgs *args);
 
 /*
  * Draws the object marker at its truncated screen position and returns the
@@ -33,9 +33,9 @@ extern f32 marker_frame_draw_small(Fn8018E73CArgs *args);
  * whatever f1 holds (the only caller discards the value). Retail never uses
  * f1 as scratch (standing allowance).
  */
-f32 menu_node_draw_object_marker(Fn8018E73CObject *object)
+f32 menu_node_draw_object_marker(MenuNodeDrawObjectMarkerObject *object)
 {
-    Fn8018E73CArgs args;
+    MenuNodeDrawObjectMarkerArgs args;
     s32 x;
     s32 y;
     s32 *state;

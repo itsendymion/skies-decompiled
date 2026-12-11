@@ -2,25 +2,25 @@ typedef unsigned int u32;
 typedef signed int s32;
 typedef float f32;
 
-typedef struct Fn800068C4Key {
+typedef struct MotionKeysSplineF32Key {
     u32 time;
     f32 x;
     f32 y;
     f32 z;
-} Fn800068C4Key;
+} MotionKeysSplineF32Key;
 
-typedef struct Fn800068C4State {
+typedef struct MotionKeysSplineF32State {
     u32 base;
     char pad_04[8];
     f32 frame;
-} Fn800068C4State;
+} MotionKeysSplineF32State;
 
-typedef union Fn800068C4Scale {
+typedef union MotionKeysSplineF32Scale {
     u32 word;
     f32 value;
-} Fn800068C4Scale;
+} MotionKeysSplineF32Scale;
 
-extern Fn800068C4State motion_sampler_state;
+extern MotionKeysSplineF32State motion_sampler_state;
 extern u32 lbl_80348020;
 extern u32 lbl_80348024;
 extern const f32 lbl_80348034;
@@ -29,12 +29,12 @@ extern const f32 lbl_8034803C;
 extern const f32 lbl_80348040;
 extern const f32 lbl_80348044;
 
-void motion_keys_spline_f32(Fn800068C4Key *keys, u32 index, u32 count, f32 *out) {
-    Fn800068C4Key *current;
-    Fn800068C4Key *next;
-    Fn800068C4Key *previous;
-    Fn800068C4Key *following;
-    Fn800068C4Scale scales[2];
+void motion_keys_spline_f32(MotionKeysSplineF32Key *keys, u32 index, u32 count, f32 *out) {
+    MotionKeysSplineF32Key *current;
+    MotionKeysSplineF32Key *next;
+    MotionKeysSplineF32Key *previous;
+    MotionKeysSplineF32Key *following;
+    MotionKeysSplineF32Scale scales[2];
     s32 delta;
     f32 t;
     f32 t2;

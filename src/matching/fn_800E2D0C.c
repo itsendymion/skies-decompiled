@@ -2,7 +2,7 @@ typedef signed int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn800E2D0CTypeData {
+typedef struct MinimapPointFromWorldTypeData {
     s32 type;
     char pad_04[0x20];
     s32 value_24;
@@ -10,23 +10,23 @@ typedef struct Fn800E2D0CTypeData {
     s32 value_2C;
     s32 value_30;
     u32 value_34;
-} Fn800E2D0CTypeData;
+} MinimapPointFromWorldTypeData;
 
-typedef struct Fn800E2D0CContainer {
+typedef struct MinimapPointFromWorldContainer {
     char pad_00[0x10];
-    Fn800E2D0CTypeData *type_data;
-} Fn800E2D0CContainer;
+    MinimapPointFromWorldTypeData *type_data;
+} MinimapPointFromWorldContainer;
 
-typedef struct Fn800E2D0CState {
+typedef struct MinimapPointFromWorldState {
     char pad_00[0x1C8];
-    Fn800E2D0CContainer *container;
-} Fn800E2D0CState;
+    MinimapPointFromWorldContainer *container;
+} MinimapPointFromWorldState;
 
 static inline s32 fn_800E2D0CAdd(s32 left, s32 right) {
     return left + right;
 }
 
-void minimap_point_from_world(s32 mode, Fn800E2D0CState *state, f32 *out_x,
+void minimap_point_from_world(s32 mode, MinimapPointFromWorldState *state, f32 *out_x,
                  f32 *out_y, f32 x, f32 y, f32 z) {
     s32 value;
     s32 previous;

@@ -6,7 +6,7 @@ typedef unsigned short u16;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn800EC040Grid {
+typedef struct SonarMapCursorExploreGrid {
     s16 ready_00;
     u8 pad_02[2];
     s16 row_04;
@@ -15,15 +15,15 @@ typedef struct Fn800EC040Grid {
     u8 cells_2C[8][9];
     s16 value_74;
     u8 pad_76[2];
-} Fn800EC040Grid;
+} SonarMapCursorExploreGrid;
 
-typedef struct Fn800EC040Marker {
+typedef struct SonarMapCursorExploreMarker {
     u16 shown_00;
     s32 row_04;
     s32 column_08;
-} Fn800EC040Marker;
+} SonarMapCursorExploreMarker;
 
-extern Fn800EC040Grid sonar_map_grid;
+extern SonarMapCursorExploreGrid sonar_map_grid;
 
 f32 sonar_map_column_edges[8] = {-50.0f, -150.0f, -250.0f, -350.0f, -450.0f, -550.0f, -650.0f, -750.0f};
 f32 sonar_map_row_bounds[9] = {1042.0f, 936.0f, 830.0f, 724.0f, 618.0f, 512.0f, 406.0f, 300.0f, 0.0f};
@@ -39,7 +39,7 @@ s16 sonar_map_sprite_rects[10][4] = {
     {0x40, 0x00, 0xC0, 0xC0},
     {0x40, 0xC0, 0x78, 0x0E},
 };
-Fn800EC040Marker sonar_map_markers[3] = {
+SonarMapCursorExploreMarker sonar_map_markers[3] = {
     {0, 4, 7},
     {0, 1, 4},
     {0, 7, 3},
@@ -67,7 +67,7 @@ s16 sonar_map_cell_event_flags[8][9] = {
 extern u32 event_flag_bits[];
 extern void sonar_map_cell_start_transition(s32 row, s32 column, s32 kind, s32 arg3);
 
-static inline s16 is_open(Fn800EC040Grid *grid)
+static inline s16 is_open(SonarMapCursorExploreGrid *grid)
 {
     u32 differs = sonar_map_blocked_cells[grid->row_04][grid->column_06];
 
@@ -77,9 +77,9 @@ static inline s16 is_open(Fn800EC040Grid *grid)
 
 s16 sonar_map_cursor_explore(void)
 {
-    Fn800EC040Grid *grid = &sonar_map_grid;
+    SonarMapCursorExploreGrid *grid = &sonar_map_grid;
     s16 found = -1;
-    Fn800EC040Marker *marker;
+    SonarMapCursorExploreMarker *marker;
     s16 row;
     s16 column;
     s16 i;

@@ -3,19 +3,19 @@ typedef signed short s16;
 typedef signed int s32;
 typedef unsigned char u8;
 
-typedef struct Fn80135290Output {
+typedef struct ShipSummaryMemberCopyOutput {
     u8 pad_00[0x0B];
     s8 record_index;
     u8 fields_0C[0x0C];
     s16 value_18;
     s16 value_1A;
-} Fn80135290Output;
+} ShipSummaryMemberCopyOutput;
 
 extern u8 game_progress[];
 extern u8 party_derived_stats[];
 extern void words_copy_block(void *dst, const void *src, s32 size);
 
-void ship_summary_member_copy(Fn80135290Output *output, s32 index, s32 value)
+void ship_summary_member_copy(ShipSummaryMemberCopyOutput *output, s32 index, s32 value)
 {
     s32 record_index;
     u8 *record;

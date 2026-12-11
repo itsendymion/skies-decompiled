@@ -1,16 +1,16 @@
 typedef unsigned char u8;
 typedef unsigned int u32;
 
-typedef struct fn_80214A20State {
+typedef struct ScriptOpShipSceneControllerSetFlagState {
     u8 pad_00[0x1C];
     u8* cursor_1C;
-} fn_80214A20State;
+} ScriptOpShipSceneControllerSetFlagState;
 
 extern void ship_scene_controller_set_flag_and_request(u8* cursor);
 
 /* Script opcode 0xD0 (script_opcode_table handler): consume the opcode word and run
  * ship_scene_controller_set_flag_and_request once; the old cursor it receives is ignored. */
-int script_op_ship_scene_controller_set_flag(u32 message, fn_80214A20State* state) {
+int script_op_ship_scene_controller_set_flag(u32 message, ScriptOpShipSceneControllerSetFlagState* state) {
     u8* cursor;
 
     /* Bit 0 of the message word is the parse message; returning 0 inserts no record. */

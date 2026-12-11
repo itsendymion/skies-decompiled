@@ -3,12 +3,12 @@ typedef signed int s32;
 typedef unsigned char u8;
 typedef float f32;
 
-typedef struct Fn800DE00CItem {
+typedef struct ScreenPictureActorTaskItem {
     char pad_00[0x20];
     void *handle_20;
-} Fn800DE00CItem;
+} ScreenPictureActorTaskItem;
 
-typedef struct Fn800DE00CObject {
+typedef struct ScreenPictureActorTaskObject {
     char pad_00[0x1C];
     f32 timer_1C;
     char pad_20[0x18];
@@ -18,15 +18,15 @@ typedef struct Fn800DE00CObject {
     char pad_44[0xBC];
     void *handle_100;
     char pad_104[0xC4];
-    Fn800DE00CItem *item_1C8;
-} Fn800DE00CObject;
+    ScreenPictureActorTaskItem *item_1C8;
+} ScreenPictureActorTaskObject;
 
-typedef struct Fn800DE00CTask {
+typedef struct ScreenPictureActorTaskTask {
     char pad_00[0x19];
     u8 state_19;
     char pad_1A[0x0A];
-    Fn800DE00CObject *object_24;
-} Fn800DE00CTask;
+    ScreenPictureActorTaskObject *object_24;
+} ScreenPictureActorTaskTask;
 
 extern const f32 lbl_80349674;
 extern const f32 lbl_80349678;
@@ -37,17 +37,17 @@ extern const f32 lbl_80349688;
 extern const f32 lbl_8034968C;
 extern const f32 lbl_80349690;
 
-extern void actor_script_state_create(Fn800DE00CTask *task);
-extern s32 actor_poll_sync_record(Fn800DE00CObject *object);
-extern void script_actor_step(Fn800DE00CObject *object);
-extern void actor_script_state_free(Fn800DE00CObject *object);
+extern void actor_script_state_create(ScreenPictureActorTaskTask *task);
+extern s32 actor_poll_sync_record(ScreenPictureActorTaskObject *object);
+extern void script_actor_step(ScreenPictureActorTaskObject *object);
+extern void actor_script_state_free(ScreenPictureActorTaskObject *object);
 extern void texture_cache_release_list(void *handle, s32 mode);
-extern void route_task_release(Fn800DE00CTask *task);
+extern void route_task_release(ScreenPictureActorTaskTask *task);
 extern void screen_rectangle_draw_textured(s32 x, s32 y, s32 x2, s32 y2, void *handle, s32 index, f32 timer, f32 z);
 
-void screen_picture_actor_task(Fn800DE00CTask *task)
+void screen_picture_actor_task(ScreenPictureActorTaskTask *task)
 {
-    Fn800DE00CObject *object = task->object_24;
+    ScreenPictureActorTaskObject *object = task->object_24;
     f32 step;
 
     switch (task->state_19) {

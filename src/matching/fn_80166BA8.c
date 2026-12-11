@@ -3,43 +3,43 @@ typedef signed int s32;
 typedef unsigned char u8;
 typedef float f32;
 
-typedef struct Fn80166BA8Channels {
+typedef struct ActorLookAnglesClampChannels {
     u8 pad_00[0x44];
     s32 base_44[3];
     u8 pad_50[0x18];
     s32 speed_68[3];
     u8 pad_74[0x9C];
     s32 angle_110[3];
-} Fn80166BA8Channels;
+} ActorLookAnglesClampChannels;
 
-typedef struct Fn80166BA8Values {
+typedef struct ActorLookAnglesClampValues {
     u8 pad_00[0x14];
     s32 offset_14[3];
-} Fn80166BA8Values;
+} ActorLookAnglesClampValues;
 
-typedef struct Fn80166BA8Owner {
+typedef struct ActorLookAnglesClampOwner {
     u8 pad_00[0x2C];
-    Fn80166BA8Values *values_2C;
-} Fn80166BA8Owner;
+    ActorLookAnglesClampValues *values_2C;
+} ActorLookAnglesClampOwner;
 
-typedef struct Fn80166BA8Runtime {
+typedef struct ActorLookAnglesClampRuntime {
     u8 pad_00[0x8];
-    Fn80166BA8Channels *channels_08;
+    ActorLookAnglesClampChannels *channels_08;
     u8 pad_0C[0x48];
     s32 velocity_54[3];
     u8 pad_60[0x24];
-    Fn80166BA8Owner *owner_84;
-} Fn80166BA8Runtime;
+    ActorLookAnglesClampOwner *owner_84;
+} ActorLookAnglesClampRuntime;
 
-typedef struct Fn80166BA8Self {
+typedef struct ActorLookAnglesClampSelf {
     u8 pad_000[0x1D8];
-    Fn80166BA8Runtime *runtime_1D8;
-} Fn80166BA8Self;
+    ActorLookAnglesClampRuntime *runtime_1D8;
+} ActorLookAnglesClampSelf;
 
 extern void *player_actor;
 extern const f32 lbl_8034AAFC;
 
-static inline void clamp_angles(Fn80166BA8Runtime *runtime, Fn80166BA8Channels *channels, Fn80166BA8Values *values, s32 *angles, s32 *limits)
+static inline void clamp_angles(ActorLookAnglesClampRuntime *runtime, ActorLookAnglesClampChannels *channels, ActorLookAnglesClampValues *values, s32 *angles, s32 *limits)
 {
     s32 i;
 
@@ -63,12 +63,12 @@ static inline void clamp_angles(Fn80166BA8Runtime *runtime, Fn80166BA8Channels *
     }
 }
 
-s32 actor_look_angles_clamp(Fn80166BA8Self *self, s32 *angles)
+s32 actor_look_angles_clamp(ActorLookAnglesClampSelf *self, s32 *angles)
 {
     s32 limits[3] = {90, 60, 30};
-    Fn80166BA8Runtime *runtime;
-    Fn80166BA8Owner *owner;
-    Fn80166BA8Channels *channels;
+    ActorLookAnglesClampRuntime *runtime;
+    ActorLookAnglesClampOwner *owner;
+    ActorLookAnglesClampChannels *channels;
 
     if (player_actor == 0) {
         return 0;

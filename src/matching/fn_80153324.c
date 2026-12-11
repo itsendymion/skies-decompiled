@@ -1,13 +1,13 @@
-typedef struct Fn80153324Entry {
+typedef struct ShipSmodeReadBytesEntry {
     void *field0;
     signed char field4;
     signed char field5;
     signed char field6;
     signed char pad7[3];
     signed char fieldA;
-} Fn80153324Entry;
+} ShipSmodeReadBytesEntry;
 
-extern Fn80153324Entry *ship_smode_records[];
+extern ShipSmodeReadBytesEntry *ship_smode_records[];
 extern char ship_smode_error[];
 extern void ship_diagnostic_format(char *message, int index);
 

@@ -3,19 +3,19 @@ typedef unsigned short u16;
 typedef float f32;
 typedef unsigned int u32;
 
-typedef struct Fn801E7B2CObject {
+typedef struct MotionDriveTargetsFromPathObject {
     void **list_00;
     char pad_04[0x04];
     u16 flags_08;
     u16 mode_0A;
-} Fn801E7B2CObject;
+} MotionDriveTargetsFromPathObject;
 
-extern void motion_sampler_select(Fn801E7B2CObject *object, f32 frame);
+extern void motion_sampler_select(MotionDriveTargetsFromPathObject *object, f32 frame);
 extern void motion_sampler_position_channel(void *handle, s32 kind);
 extern void motion_sampler_rotation_channel(void *handle, s32 kind);
 
 /* Applies an animated path to its one or two targets; returns the flags that were applied. */
-u16 motion_drive_targets_from_path(Fn801E7B2CObject *object, void *first, f32 frame, void *second)
+u16 motion_drive_targets_from_path(MotionDriveTargetsFromPathObject *object, void *first, f32 frame, void *second)
 {
     s32 mode;
     s32 kind;

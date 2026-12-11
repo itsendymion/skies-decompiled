@@ -2,20 +2,20 @@ typedef signed short s16;
 typedef unsigned int u32;
 typedef unsigned int size_t;
 
-typedef struct Fn80158708Input {
+typedef struct ShipGaugeWindowCreateInput {
     int field_00;
     int field_04;
     s16 slot;
     int field_0c;
     int field_10;
-} Fn80158708Input;
+} ShipGaugeWindowCreateInput;
 
-typedef struct Fn80158708Object {
+typedef struct ShipGaugeWindowCreateObject {
     char pad_00[0x24];
     void *state;
-} Fn80158708Object;
+} ShipGaugeWindowCreateObject;
 
-typedef struct Fn80158708State {
+typedef struct ShipGaugeWindowCreateState {
     u32 flags;
     int field_04;
     int field_08;
@@ -57,22 +57,22 @@ typedef struct Fn80158708State {
     char pad_1b2[0x22];
     s16 slot_1d4;
     char pad_1d6[0x1e];
-    Fn80158708Object *owner;
-} Fn80158708State;
+    ShipGaugeWindowCreateObject *owner;
+} ShipGaugeWindowCreateState;
 
-extern Fn80158708State *ship_display_slots[];
-extern Fn80158708Object *task_layer4;
+extern ShipGaugeWindowCreateState *ship_display_slots[];
+extern ShipGaugeWindowCreateObject *task_layer4;
 extern double lbl_8034A938;
 extern const float lbl_8034A940;
 
-extern Fn80158708Object *task_set_task(Fn80158708Object *manager, void (*callback)(Fn80158708Object *));
+extern ShipGaugeWindowCreateObject *task_set_task(ShipGaugeWindowCreateObject *manager, void (*callback)(ShipGaugeWindowCreateObject *));
 extern void *arena_allocate_tracked(size_t size);
 extern void *memset(void *dest, int value, size_t count);
-extern void ship_gauge_window_effect_callback(Fn80158708Object *object);
+extern void ship_gauge_window_effect_callback(ShipGaugeWindowCreateObject *object);
 
-void ship_gauge_window_create(Fn80158708Input *input) {
-    Fn80158708Object *object = 0;
-    Fn80158708State *state;
+void ship_gauge_window_create(ShipGaugeWindowCreateInput *input) {
+    ShipGaugeWindowCreateObject *object = 0;
+    ShipGaugeWindowCreateState *state;
     int value;
     float float_value;
     int int_value;

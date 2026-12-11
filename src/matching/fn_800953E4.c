@@ -16,7 +16,7 @@ typedef struct Vec3 {
     f32 z;
 } Vec3;
 
-typedef struct Fn800953E4Camera {
+typedef struct CameraFreeLookStepCamera {
     u8 pad_00[0x40];
     s32 rotation_40[3];
     u8 pad_4C[0x24];
@@ -25,24 +25,24 @@ typedef struct Fn800953E4Camera {
     u8 pad_78[0x1C];
     Vec3 position_94;
     Vec3 up_A0;
-} Fn800953E4Camera;
+} CameraFreeLookStepCamera;
 
-typedef struct Fn800953E4Pad {
+typedef struct CameraFreeLookStepPad {
     u8 pad_00[0x14];
     s16 stick_x_14;
     s16 stick_y_16;
-} Fn800953E4Pad;
+} CameraFreeLookStepPad;
 
-typedef struct Fn800953E4Runtime {
+typedef struct CameraFreeLookStepRuntime {
     u8 pad_00[0x88];
     u32 flags_88;
-} Fn800953E4Runtime;
+} CameraFreeLookStepRuntime;
 
 extern s32 free_look_delta_mode;
 extern f32 free_look_deltas[2];
 extern s32 active_pad_index;
-extern Fn800953E4Pad *pad_record_table[];
-extern Fn800953E4Runtime event_flag_bits;
+extern CameraFreeLookStepPad *pad_record_table[];
+extern CameraFreeLookStepRuntime event_flag_bits;
 
 extern void vector_cross_product(Vec3 *from, Vec3 *up, Vec3 *out);
 extern void render_matrix_set_identity(Matrix4x4 matrix);
@@ -50,7 +50,7 @@ extern void render_matrix_rotate_about_axis(Matrix4x4 matrix, Vec3 *axis, s32 an
 extern void render_matrix_transform_direction(Matrix4x4 matrix, Vec3 *in, Vec3 *out);
 extern void angle_pitch_and_yaw_of_vector(s32 rotation[3], const Vec3 *vector);
 
-void camera_free_look_step(Fn800953E4Camera *camera)
+void camera_free_look_step(CameraFreeLookStepCamera *camera)
 {
     Matrix4x4 matrix;
     Vec3 axis;
@@ -62,7 +62,7 @@ void camera_free_look_step(Fn800953E4Camera *camera)
         camera->yaw_70 = (s32)((f32)camera->yaw_70 + free_look_deltas[0]);
         camera->pitch_74 = (s32)((f32)camera->pitch_74 + free_look_deltas[1]);
     } else {
-        Fn800953E4Pad *pad = pad_record_table[active_pad_index];
+        CameraFreeLookStepPad *pad = pad_record_table[active_pad_index];
 
         stick_x = 5.0f * (f32)pad->stick_x_14 / 128.0f;
         stick_y = 5.0f * (f32)pad->stick_y_16 / 128.0f;

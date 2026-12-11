@@ -1,17 +1,17 @@
-typedef struct Resource801E5DF0 {
+typedef struct RouteObjectDrawWithTexturesResource {
     void* field_00;
     void* field_04;
-} Resource801E5DF0;
+} RouteObjectDrawWithTexturesResource;
 
-typedef struct RouteObject801E5DF0 {
+typedef struct RouteObjectDrawWithTexturesRouteObject {
     char pad_000[0x100];
-    Resource801E5DF0* resource_100;
-} RouteObject801E5DF0;
+    RouteObjectDrawWithTexturesResource* resource_100;
+} RouteObjectDrawWithTexturesRouteObject;
 
-extern void route_object_draw_animated_model(RouteObject801E5DF0* route, int arg1, void* arg2);
+extern void route_object_draw_animated_model(RouteObjectDrawWithTexturesRouteObject* route, int arg1, void* arg2);
 
-void route_object_draw_with_textures(RouteObject801E5DF0* route) {
-    Resource801E5DF0* resource = route->resource_100;
+void route_object_draw_with_textures(RouteObjectDrawWithTexturesRouteObject* route) {
+    RouteObjectDrawWithTexturesResource* resource = route->resource_100;
     void* value;
 
     if (resource != 0) {

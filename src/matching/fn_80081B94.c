@@ -4,7 +4,7 @@ typedef signed int s32;
 typedef unsigned char u8;
 typedef unsigned int u32;
 
-typedef struct Fn80081B94Status {
+typedef struct BattleBoardAttackResolveStatus {
     u8 pad_00[4];
     s8 partner_04;
     u8 pad_05[3];
@@ -14,9 +14,9 @@ typedef struct Fn80081B94Status {
     u8 target_0B;
     u8 flag_0C;
     u8 pad_0D[0x13];
-} Fn80081B94Status;
+} BattleBoardAttackResolveStatus;
 
-typedef struct Fn80081B94Runtime {
+typedef struct BattleBoardAttackResolveRuntime {
     u8 pad_00[4];
     u8 target_04;
     u8 pad_05[3];
@@ -26,9 +26,9 @@ typedef struct Fn80081B94Runtime {
     u8 target_0B;
     u8 flag_0C;
     u8 pad_0D[3];
-} Fn80081B94Runtime;
+} BattleBoardAttackResolveRuntime;
 
-typedef struct Fn80081B94Data {
+typedef struct BattleBoardAttackResolveData {
     u8 pad_00[0x3C];
     s32 value_3C;
     u8 pad_40[4];
@@ -36,24 +36,24 @@ typedef struct Fn80081B94Data {
     s16 field_46;
     s16 field_48;
     s16 field_4A;
-} Fn80081B94Data;
+} BattleBoardAttackResolveData;
 
-typedef struct Fn80081B94Object {
+typedef struct BattleBoardAttackResolveObject {
     u8 pad_00[0x24];
-    Fn80081B94Data *data_24;
-} Fn80081B94Object;
+    BattleBoardAttackResolveData *data_24;
+} BattleBoardAttackResolveObject;
 
-typedef struct Fn80081B94Entity {
+typedef struct BattleBoardAttackResolveEntity {
     u8 pad_00[0x14];
     s32 limit_14;
     u8 pad_18[4];
     u32 flags_1C;
-} Fn80081B94Entity;
+} BattleBoardAttackResolveEntity;
 
-extern Fn80081B94Status battle_command_records[];
-extern Fn80081B94Runtime battle_slots[];
-extern Fn80081B94Object *battle_piece_tasks[];
-extern Fn80081B94Entity *battle_members[];
+extern BattleBoardAttackResolveStatus battle_command_records[];
+extern BattleBoardAttackResolveRuntime battle_slots[];
+extern BattleBoardAttackResolveObject *battle_piece_tasks[];
+extern BattleBoardAttackResolveEntity *battle_members[];
 
 extern s32 battle_roll_hit_between_records(s16 attacker, s16 target);
 extern s16 battle_attack_power_and_hit(s16 attacker, s16 target, s32 kind, s32 mode);
@@ -76,7 +76,7 @@ static inline void link_targets(s16 index, u8 linked, s16 target)
  * bound_sfx_slots_service (standing allowance). The only caller (battle_slot_apply_command_to_target) ignores the value. */
 s32 battle_board_attack_resolve(s16 index, s16 attacker)
 {
-    Fn80081B94Data *data;
+    BattleBoardAttackResolveData *data;
     s32 result;
     s32 kind;
     s16 value;

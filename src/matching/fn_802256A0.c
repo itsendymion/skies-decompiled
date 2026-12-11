@@ -4,7 +4,7 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
 
-typedef struct CollisionState802256A0 {
+typedef struct GroundFloorNamedMeshCollisionState {
     u8 pad_00[0x28];
     u16 pool_selector_28;
     u16 resource_selector_2A;
@@ -12,32 +12,32 @@ typedef struct CollisionState802256A0 {
     s16 resource_index_2E;
     u16 flags_30;
     u16 pad_32;
-} CollisionState802256A0;
+} GroundFloorNamedMeshCollisionState;
 
-typedef struct Resource802256A0 {
+typedef struct GroundFloorNamedMeshResource {
     u8 pad_00[0x8E];
     u16 selector_8E;
-} Resource802256A0;
+} GroundFloorNamedMeshResource;
 
-typedef struct PoolEntry802256A0 {
-    Resource802256A0 *allocation_00;
+typedef struct GroundFloorNamedMeshPoolEntry {
+    GroundFloorNamedMeshResource *allocation_00;
     u8 pad_04[4];
     u16 selector_08;
     s16 resource_count_0A;
     u32 field_0C;
-} PoolEntry802256A0;
+} GroundFloorNamedMeshPoolEntry;
 
 extern s16 collision_pools_registered;
-extern PoolEntry802256A0 *collision_pool_table;
-extern s32 ground_test_position(Resource802256A0 *resource, void *position,
-                       CollisionState802256A0 *state);
-extern s32 triangle_plane_height_at(CollisionState802256A0 *state, void *position,
+extern GroundFloorNamedMeshPoolEntry *collision_pool_table;
+extern s32 ground_test_position(GroundFloorNamedMeshResource *resource, void *position,
+                       GroundFloorNamedMeshCollisionState *state);
+extern s32 triangle_plane_height_at(GroundFloorNamedMeshCollisionState *state, void *position,
                        float x, float z);
 
-static inline s16 find_resource_index(PoolEntry802256A0 *entry,
+static inline s16 find_resource_index(GroundFloorNamedMeshPoolEntry *entry,
                                       u16 resource_selector)
 {
-    Resource802256A0 *cursor;
+    GroundFloorNamedMeshResource *cursor;
     s32 index;
 
     index = 0;
@@ -51,12 +51,12 @@ static inline s16 find_resource_index(PoolEntry802256A0 *entry,
     return -1;
 }
 
-s32 ground_floor_named_mesh(void *position, CollisionState802256A0 *state,
+s32 ground_floor_named_mesh(void *position, GroundFloorNamedMeshCollisionState *state,
                 u32 pool_selector, u16 resource_selector)
 {
-    CollisionState802256A0 local;
-    PoolEntry802256A0 *entry;
-    Resource802256A0 *allocation;
+    GroundFloorNamedMeshCollisionState local;
+    GroundFloorNamedMeshPoolEntry *entry;
+    GroundFloorNamedMeshResource *allocation;
     s16 pool_index;
     s16 resource_index;
     s32 result;

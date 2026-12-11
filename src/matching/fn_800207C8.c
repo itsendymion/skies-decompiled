@@ -2,11 +2,11 @@ typedef signed short s16;
 typedef unsigned char u8;
 typedef unsigned int u32;
 
-typedef struct Fn800207C8State Fn800207C8State;
-typedef struct Fn800207C8Inner Fn800207C8Inner;
-typedef struct Fn800207C8Owner Fn800207C8Owner;
+typedef struct BattleActorRouteStateEligibleState BattleActorRouteStateEligibleState;
+typedef struct BattleActorRouteStateEligibleInner BattleActorRouteStateEligibleInner;
+typedef struct BattleActorRouteStateEligibleOwner BattleActorRouteStateEligibleOwner;
 
-struct Fn800207C8State {
+struct BattleActorRouteStateEligibleState {
     u8 pad_00[6];
     s16 coordinate_06;
     s16 coordinate_08;
@@ -22,21 +22,21 @@ struct Fn800207C8State {
     s16 value_20E;
 };
 
-struct Fn800207C8Inner {
+struct BattleActorRouteStateEligibleInner {
     u8 pad_00[0x4C];
-    Fn800207C8State* state_4C;
+    BattleActorRouteStateEligibleState* state_4C;
 };
 
-struct Fn800207C8Owner {
+struct BattleActorRouteStateEligibleOwner {
     u8 pad_00[0x24];
-    Fn800207C8Inner* inner_24;
+    BattleActorRouteStateEligibleInner* inner_24;
 };
 
 extern u32 battle_route_key_classify(s16 selector, s16 value);
 extern int battle_character_action_motion_id(void* object, s16 mode, s16 value);
 
-int battle_actor_route_state_eligible(Fn800207C8Owner* owner) {
-    Fn800207C8State* state = owner->inner_24->state_4C;
+int battle_actor_route_state_eligible(BattleActorRouteStateEligibleOwner* owner) {
+    BattleActorRouteStateEligibleState* state = owner->inner_24->state_4C;
     int invalid;
     s16 first;
     s16 second;

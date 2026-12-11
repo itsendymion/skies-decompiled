@@ -2,41 +2,41 @@ typedef signed int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn80160424Vector Fn80160424Vector;
-typedef struct Fn80160424Pair Fn80160424Pair;
-typedef struct Fn80160424State Fn80160424State;
+typedef struct KeyedPathSampleEasedVector KeyedPathSampleEasedVector;
+typedef struct KeyedPathSampleEasedPair KeyedPathSampleEasedPair;
+typedef struct KeyedPathSampleEasedState KeyedPathSampleEasedState;
 
-struct Fn80160424Vector {
+struct KeyedPathSampleEasedVector {
     f32 x;
     f32 y;
     f32 z;
 };
 
-struct Fn80160424Pair {
-    Fn80160424Vector *first;
-    Fn80160424Vector *second;
+struct KeyedPathSampleEasedPair {
+    KeyedPathSampleEasedVector *first;
+    KeyedPathSampleEasedVector *second;
 };
 
-struct Fn80160424State {
+struct KeyedPathSampleEasedState {
     u32 count;
     u32 index;
     s32 *times;
-    Fn80160424Vector **first;
-    Fn80160424Pair *second;
+    KeyedPathSampleEasedVector **first;
+    KeyedPathSampleEasedPair *second;
 };
 
 extern const f32 lbl_8034AA80;
 
 extern f32 easing_ratio(f32 value, f32 duration, s32 mode);
 extern void bezier_cubic_evaluate(f32 first, f32 second,
-                        Fn80160424Vector *a,
-                        Fn80160424Vector *b,
-                        Fn80160424Vector *c,
-                        Fn80160424Vector *d,
-                        Fn80160424Vector *out);
+                        KeyedPathSampleEasedVector *a,
+                        KeyedPathSampleEasedVector *b,
+                        KeyedPathSampleEasedVector *c,
+                        KeyedPathSampleEasedVector *d,
+                        KeyedPathSampleEasedVector *out);
 
-s32 keyed_path_sample_eased(Fn80160424State *state,
-                Fn80160424Vector *out,
+s32 keyed_path_sample_eased(KeyedPathSampleEasedState *state,
+                KeyedPathSampleEasedVector *out,
                 f32 time,
                 s32 mode) {
     u32 index;

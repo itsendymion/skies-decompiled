@@ -3,7 +3,7 @@ typedef signed short s16;
 typedef int s32;
 typedef unsigned int u32;
 
-typedef struct Fn8007F270Inner {
+typedef struct BattleCommandAttackApplyHitReactionsInner {
     char pad_00[0x1C];
     s32 field_1C;
     char pad_20[0x1C];
@@ -15,20 +15,20 @@ typedef struct Fn8007F270Inner {
     s16 field_4A;
     char pad_4C[4];
     s8 state_50;
-} Fn8007F270Inner;
+} BattleCommandAttackApplyHitReactionsInner;
 
-typedef struct Fn8007F270Outer {
+typedef struct BattleCommandAttackApplyHitReactionsOuter {
     char pad_00[0x24];
-    Fn8007F270Inner *inner_24;
-} Fn8007F270Outer;
+    BattleCommandAttackApplyHitReactionsInner *inner_24;
+} BattleCommandAttackApplyHitReactionsOuter;
 
-typedef struct Fn8007F270Record {
+typedef struct BattleCommandAttackApplyHitReactionsRecord {
     char pad_00[0x1C];
     u32 flags_1C;
-} Fn8007F270Record;
+} BattleCommandAttackApplyHitReactionsRecord;
 
-extern Fn8007F270Outer *battle_piece_tasks[];
-extern Fn8007F270Record *battle_members[];
+extern BattleCommandAttackApplyHitReactionsOuter *battle_piece_tasks[];
+extern BattleCommandAttackApplyHitReactionsRecord *battle_members[];
 
 extern s32 battle_slot_is_able(s8 index);
 extern void battle_command_attack_hit_reaction_one(s32 arg0, s32 index);

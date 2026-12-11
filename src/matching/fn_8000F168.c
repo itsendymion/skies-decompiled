@@ -1,51 +1,51 @@
 typedef unsigned int u32;
 typedef unsigned char u8;
 
-typedef struct Fn8000F168CopySourceInner {
+typedef struct BattleMaModelCopyTextureWordCopySourceInner {
     char pad_0[0x8];
     u32 value;
-} Fn8000F168CopySourceInner;
+} BattleMaModelCopyTextureWordCopySourceInner;
 
-typedef struct Fn8000F168CopySource {
-    Fn8000F168CopySourceInner *inner;
-} Fn8000F168CopySource;
+typedef struct BattleMaModelCopyTextureWordCopySource {
+    BattleMaModelCopyTextureWordCopySourceInner *inner;
+} BattleMaModelCopyTextureWordCopySource;
 
-typedef struct Fn8000F168MatchData {
+typedef struct BattleMaModelCopyTextureWordMatchData {
     char pad_0[0xC];
-} Fn8000F168MatchData;
+} BattleMaModelCopyTextureWordMatchData;
 
-typedef struct Fn8000F168Middle {
+typedef struct BattleMaModelCopyTextureWordMiddle {
     char pad_0[0x8];
-    Fn8000F168CopySource *copy_source;
+    BattleMaModelCopyTextureWordCopySource *copy_source;
     char pad_C[0x4];
-    Fn8000F168MatchData *match_data;
-} Fn8000F168Middle;
+    BattleMaModelCopyTextureWordMatchData *match_data;
+} BattleMaModelCopyTextureWordMiddle;
 
-typedef struct Fn8000F168Entry {
+typedef struct BattleMaModelCopyTextureWordEntry {
     char pad_0[0x24];
-    Fn8000F168Middle *middle;
-} Fn8000F168Entry;
+    BattleMaModelCopyTextureWordMiddle *middle;
+} BattleMaModelCopyTextureWordEntry;
 
-typedef struct Fn8000F168DestInner {
+typedef struct BattleMaModelCopyTextureWordDestInner {
     char pad_0[0x8];
     u32 value;
-} Fn8000F168DestInner;
+} BattleMaModelCopyTextureWordDestInner;
 
-typedef struct Fn8000F168Arg {
-    Fn8000F168DestInner *dest;
-} Fn8000F168Arg;
+typedef struct BattleMaModelCopyTextureWordArg {
+    BattleMaModelCopyTextureWordDestInner *dest;
+} BattleMaModelCopyTextureWordArg;
 
-typedef struct Fn8000F168LoopState {
+typedef struct BattleMaModelCopyTextureWordLoopState {
     u8 index;
-    Fn8000F168Entry *current_entry;
-    Fn8000F168Entry *found_entry;
-} Fn8000F168LoopState;
+    BattleMaModelCopyTextureWordEntry *current_entry;
+    BattleMaModelCopyTextureWordEntry *found_entry;
+} BattleMaModelCopyTextureWordLoopState;
 
-extern Fn8000F168Entry *battle_character_tasks[];
+extern BattleMaModelCopyTextureWordEntry *battle_character_tasks[];
 int name_is_ma1_or_ma2(void *);
 
-void battle_ma_model_copy_texture_word(Fn8000F168Arg *arg0) {
-    Fn8000F168LoopState state;
+void battle_ma_model_copy_texture_word(BattleMaModelCopyTextureWordArg *arg0) {
+    BattleMaModelCopyTextureWordLoopState state;
     int found;
 
     for (state.index = 0; state.index < 14; state.index++) {

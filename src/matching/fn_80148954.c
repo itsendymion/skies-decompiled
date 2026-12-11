@@ -4,7 +4,7 @@ typedef unsigned short u16;
 typedef unsigned char u8;
 typedef float f32;
 
-typedef struct Fn80148954Values {
+typedef struct ShipScriptPublishParameterRecordValues {
     u32 record_index;
     s32 delta;
     s32 value_08;
@@ -24,9 +24,9 @@ typedef struct Fn80148954Values {
     f32 value_38;
     u16 value_3c;
     u16 value_3e;
-} Fn80148954Values;
+} ShipScriptPublishParameterRecordValues;
 
-typedef struct Fn80148954Record {
+typedef struct ShipScriptPublishParameterRecordRecord {
     s32 record_index;
     s32 delta;
     s32 value_08;
@@ -47,21 +47,21 @@ typedef struct Fn80148954Record {
     u16 value_44;
     u16 value_46;
     u8 pad_48[0x10];
-} Fn80148954Record;
+} ShipScriptPublishParameterRecordRecord;
 
-typedef struct Fn80148954TableEntry {
+typedef struct ShipScriptPublishParameterRecordTableEntry {
     s32 count;
     s32 total;
-    Fn80148954Record *records;
-} Fn80148954TableEntry;
+    ShipScriptPublishParameterRecordRecord *records;
+} ShipScriptPublishParameterRecordTableEntry;
 
 extern char ship_route_strings[];
-extern Fn80148954TableEntry ship_route_table[];
+extern ShipScriptPublishParameterRecordTableEntry ship_route_table[];
 extern s32 ship_pending_route;
 extern void debug_print_compiled_out(char *format, ...);
 extern void ship_table_record_refresh_bytes(s32 table_index, s32 record_index);
 
-void ship_script_publish_parameter_record(Fn80148954Values *values)
+void ship_script_publish_parameter_record(ShipScriptPublishParameterRecordValues *values)
 {
     u32 record_index;
     s32 delta;

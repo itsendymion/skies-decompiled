@@ -2,8 +2,8 @@ typedef signed short s16;
 typedef unsigned short u16;
 typedef unsigned int u32;
 
-typedef struct Fn8010C0E4Node {
-    struct Fn8010C0E4Node *next_00;
+typedef struct MessageWindowApplyControlNodeNode {
+    struct MessageWindowApplyControlNodeNode *next_00;
     u32 *field_04;
     u32 field_08;
     float field_0C;
@@ -12,9 +12,9 @@ typedef struct Fn8010C0E4Node {
     s16 field_16;
     s16 span_18;
     char text_1A[1];
-} Fn8010C0E4Node;
+} MessageWindowApplyControlNodeNode;
 
-typedef struct Fn8010C0E4State {
+typedef struct MessageWindowApplyControlNodeState {
     u16 flags_00;
     char pad_02[0x0E];
     u16 field_10;
@@ -26,12 +26,12 @@ typedef struct Fn8010C0E4State {
     char pad_34[0x20];
     u16 field_54;
     char text_56[0x30];
-} Fn8010C0E4State;
+} MessageWindowApplyControlNodeState;
 
 extern char *text_copy_shift_jis(char *destination, const char *source, s16 count);
 extern u32 text_string_length(const char *string);
 
-void message_window_apply_control_node(Fn8010C0E4State *state, Fn8010C0E4Node *node) {
+void message_window_apply_control_node(MessageWindowApplyControlNodeState *state, MessageWindowApplyControlNodeNode *node) {
     u16 flags;
     u32 *value;
     char *end;

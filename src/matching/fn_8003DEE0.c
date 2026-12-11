@@ -4,36 +4,36 @@ typedef signed int s32;
 typedef unsigned int u32;
 typedef unsigned char u8;
 
-typedef struct Fn8003DEE0Payload {
+typedef struct BattleStvStartNextLoadPayload {
     u32 flags_00;
     u8 pad_04[0x68];
     char name_6C[0x40];
-} Fn8003DEE0Payload;
+} BattleStvStartNextLoadPayload;
 
-typedef struct Fn8003DEE0Task {
+typedef struct BattleStvStartNextLoadTask {
     u8 pad_00[0x24];
-    Fn8003DEE0Payload *payload_24;
-} Fn8003DEE0Task;
+    BattleStvStartNextLoadPayload *payload_24;
+} BattleStvStartNextLoadTask;
 
-typedef struct Fn8003DEE0Slot {
+typedef struct BattleStvStartNextLoadSlot {
     u8 pad_00[0x0C];
     void *handle_0C;
-} Fn8003DEE0Slot;
+} BattleStvStartNextLoadSlot;
 
-typedef struct Fn8003DEE0Globals {
+typedef struct BattleStvStartNextLoadGlobals {
     u8 pad_00[0x6C];
     u32 flags_6C;
     u8 pad_70[0x50];
-    Fn8003DEE0Slot slots_C0[2];
-} Fn8003DEE0Globals;
+    BattleStvStartNextLoadSlot slots_C0[2];
+} BattleStvStartNextLoadGlobals;
 
-extern Fn8003DEE0Globals battle_state;
+extern BattleStvStartNextLoadGlobals battle_state;
 extern void *task_layer4;
 extern char battle_stv_bank_format[];
 
 extern s16 battle_music_pick_category(void);
 extern void sound_request_stop_by_id(void *handle);
-extern Fn8003DEE0Task *task_set_task(void *allocator, void (*callback)(void *));
+extern BattleStvStartNextLoadTask *task_set_task(void *allocator, void (*callback)(void *));
 extern void arena_allocate_filled(void *destination, s32 size, s32 value);
 extern void fn_8025CB24(char *buffer, const char *format, ...);
 extern void battle_stv_load_task(void *task);
@@ -41,9 +41,9 @@ extern void battle_stv_load_task(void *task);
 void battle_stv_start_next_load(void)
 {
     s16 index;
-    Fn8003DEE0Globals *globals;
+    BattleStvStartNextLoadGlobals *globals;
     s8 i;
-    Fn8003DEE0Task *task;
+    BattleStvStartNextLoadTask *task;
 
     index = battle_music_pick_category();
     globals = &battle_state;

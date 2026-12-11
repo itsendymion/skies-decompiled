@@ -7,9 +7,9 @@ typedef struct {
     u16 field_20;
     unsigned char pad_22[0x26];
     s32 field_48;
-} Unk8029CF04;
+} MaterialBindDefaultTextureUnk;
 
-extern Unk8029CF04 render_state_current;
+extern MaterialBindDefaultTextureUnk render_state_current;
 extern unsigned char default_texture_header[];
 
 extern void render_texture_init_gx_object(void *arg0, int arg1);

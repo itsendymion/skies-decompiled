@@ -3,7 +3,7 @@ typedef unsigned int u32;
 typedef unsigned char u8;
 typedef float f32;
 
-typedef struct Fn80167034State {
+typedef struct AngleStepMinimumState {
     u8 pad_000[0x44];
     int current[3];
     u8 pad_050[0x0C];
@@ -15,7 +15,7 @@ typedef struct Fn80167034State {
     int target[3];
     u8 pad_11C[0x74];
     f32 speed_190;
-} Fn80167034State;
+} AngleStepMinimumState;
 
 extern const f32 lbl_8034AAF4;
 extern const f32 lbl_8034AB00;
@@ -23,7 +23,7 @@ extern const f32 lbl_8034AB00;
 extern void *memset(void *destination, int value, u32 size);
 
 /* Minimum per-frame step (0xB6) in the direction of the remaining s16 delta. */
-static inline int step_sign(Fn80167034State *state, unsigned int axis)
+static inline int step_sign(AngleStepMinimumState *state, unsigned int axis)
 {
     int step = 0;
 
@@ -39,7 +39,7 @@ static inline int step_sign(Fn80167034State *state, unsigned int axis)
 }
 
 /* Same computation as angle_triple_set_steps, inlined here by the retail compiler. */
-static inline void set_steps(Fn80167034State *state, int value)
+static inline void set_steps(AngleStepMinimumState *state, int value)
 {
     int i;
     s16 divisor;
@@ -62,7 +62,7 @@ static inline void set_steps(Fn80167034State *state, int value)
     }
 }
 
-void angle_step_minimum(Fn80167034State *state, int *target, int value, f32 *previous_speed)
+void angle_step_minimum(AngleStepMinimumState *state, int *target, int value, f32 *previous_speed)
 {
     if (state != 0) {
         memset(state->step, 0, 0xC);

@@ -1,14 +1,14 @@
 typedef unsigned int u32;
 
-typedef struct Fn8008A8B4Record {
+typedef struct BattleAiTakePending100Record {
     char pad[0x10];
     u32 flags;
-} Fn8008A8B4Record;
+} BattleAiTakePending100Record;
 
-extern Fn8008A8B4Record *battle_members[];
+extern BattleAiTakePending100Record *battle_members[];
 
 int battle_ai_take_pending_100(int index) {
-    Fn8008A8B4Record *record = battle_members[index];
+    BattleAiTakePending100Record *record = battle_members[index];
     u32 flags = record->flags;
 
     if (flags & 0x100) {

@@ -8,29 +8,29 @@ typedef float f32;
 
 #pragma fp_contract on
 
-typedef struct Fn8014A7ECVec3 {
+typedef struct ShipSmokeParticleTaskVec3 {
     f32 x;
     f32 y;
     f32 z;
-} Fn8014A7ECVec3;
+} ShipSmokeParticleTaskVec3;
 
-typedef struct Fn8014A7ECAngles {
+typedef struct ShipSmokeParticleTaskAngles {
     s32 x;
     s32 y;
     s32 z;
-} Fn8014A7ECAngles;
+} ShipSmokeParticleTaskAngles;
 
-typedef struct Fn8014A7ECBlend {
+typedef struct ShipSmokeParticleTaskBlend {
     f32 fade;
     u32 rest[3];
-} Fn8014A7ECBlend;
+} ShipSmokeParticleTaskBlend;
 
-typedef struct Fn8014A7ECSlotList {
+typedef struct ShipSmokeParticleTaskSlotList {
     void **slots;
     u32 count;
-} Fn8014A7ECSlotList;
+} ShipSmokeParticleTaskSlotList;
 
-typedef struct Fn8014A7ECData {
+typedef struct ShipSmokeParticleTaskData {
     u8 pad_00[0x44];
     s32 refresh;
     u8 pad_48[0x1C];
@@ -46,24 +46,24 @@ typedef struct Fn8014A7ECData {
     u8 pad_c4[0x04];
     u32 random_angle;
     f32 angle;
-} Fn8014A7ECData;
+} ShipSmokeParticleTaskData;
 
-typedef struct Fn8014A7ECController {
+typedef struct ShipSmokeParticleTaskController {
     u8 pad_00[0x10];
-    Fn8014A7ECData *data;
-} Fn8014A7ECController;
+    ShipSmokeParticleTaskData *data;
+} ShipSmokeParticleTaskController;
 
-typedef struct Fn8014A7ECRelation {
+typedef struct ShipSmokeParticleTaskRelation {
     u8 pad_000[0x1A0];
     s32 mode;
-} Fn8014A7ECRelation;
+} ShipSmokeParticleTaskRelation;
 
-typedef struct Fn8014A7ECPayload {
-    Fn8014A7ECVec3 position;
+typedef struct ShipSmokeParticleTaskPayload {
+    ShipSmokeParticleTaskVec3 position;
     u8 pad_0c[0x04];
     s32 rotation;
     u8 pad_14[0x04];
-    Fn8014A7ECAngles orientation;
+    ShipSmokeParticleTaskAngles orientation;
     f32 speed;
     f32 acceleration;
     s32 angular_speed;
@@ -73,9 +73,9 @@ typedef struct Fn8014A7ECPayload {
     f32 matrix[16];
     f32 radius;
     f32 radius_delta;
-} Fn8014A7ECPayload;
+} ShipSmokeParticleTaskPayload;
 
-typedef struct Fn8014A7ECParentPayload {
+typedef struct ShipSmokeParticleTaskParentPayload {
     u32 flags;
     u8 pad_04[0x08];
     s32 angular_accel;
@@ -93,17 +93,17 @@ typedef struct Fn8014A7ECParentPayload {
     f32 radial_factor;
     u8 pad_38[0x88];
     f32 matrix[16];
-} Fn8014A7ECParentPayload;
+} ShipSmokeParticleTaskParentPayload;
 
-typedef struct Fn8014A7ECObject {
+typedef struct ShipSmokeParticleTaskObject {
     u8 pad_000[0x18];
     u32 flags;
-    Fn8014A7ECBlend blend;
+    ShipSmokeParticleTaskBlend blend;
     u8 pad_02c[0x0C];
-    Fn8014A7ECVec3 position;
-    Fn8014A7ECAngles orientation;
-    Fn8014A7ECVec3 scale;
-    Fn8014A7ECVec3 scale_delta;
+    ShipSmokeParticleTaskVec3 position;
+    ShipSmokeParticleTaskAngles orientation;
+    ShipSmokeParticleTaskVec3 scale;
+    ShipSmokeParticleTaskVec3 scale_delta;
     u8 pad_068[0x80];
     void *resource_e8;
     void *resource_ec;
@@ -119,67 +119,67 @@ typedef struct Fn8014A7ECObject {
     u8 pad_194[0x08];
     s32 resource_state;
     u8 pad_1a0[0x28];
-    Fn8014A7ECController *controller;
+    ShipSmokeParticleTaskController *controller;
     u8 pad_1cc[0x0C];
-    Fn8014A7ECRelation *relation;
+    ShipSmokeParticleTaskRelation *relation;
     u8 pad_1dc[0x20];
     s16 delay;
     s16 completed;
     u8 pad_200[0x0C];
-    Fn8014A7ECVec3 vector_20c;
+    ShipSmokeParticleTaskVec3 vector_20c;
     u8 pad_218[0x20];
     u16 slot;
     u8 pad_23a[0x12];
-    Fn8014A7ECVec3 offset;
+    ShipSmokeParticleTaskVec3 offset;
     u8 pad_258[0x04];
     void *pending;
     void *payload;
-    Fn8014A7ECSlotList *list;
-} Fn8014A7ECObject;
+    ShipSmokeParticleTaskSlotList *list;
+} ShipSmokeParticleTaskObject;
 
-typedef struct Fn8014A7ECTask Fn8014A7ECTask;
+typedef struct ShipSmokeParticleTaskTask ShipSmokeParticleTaskTask;
 
-struct Fn8014A7ECTask {
+struct ShipSmokeParticleTaskTask {
     u32 word_00;
     u8 pad_04[0x04];
-    Fn8014A7ECTask *parent;
+    ShipSmokeParticleTaskTask *parent;
     u8 pad_0c[0x0C];
     u8 flags;
     u8 state;
     u8 pad_1a;
     u8 byte_1b;
     u8 pad_1c[0x08];
-    Fn8014A7ECObject *object;
+    ShipSmokeParticleTaskObject *object;
 };
 
-extern Fn8014A7ECVec3 ship_smoke_pivot;
+extern ShipSmokeParticleTaskVec3 ship_smoke_pivot;
 
 extern u32 game_rand(void);
 extern void *memcpy(void *destination, const void *source, u32 length);
 extern void render_matrix_transform_point(const void *matrix, const void *source, void *destination);
-extern void ship_smoke_draw_particle(Fn8014A7ECObject *self, Fn8014A7ECObject *parent);
-extern int point_push_from_centre(Fn8014A7ECVec3 *point, Fn8014A7ECVec3 *center, f32 distance, s32 planar);
-extern void rotate_point_xz_about(Fn8014A7ECVec3 *point, Fn8014A7ECVec3 *center, s32 angle);
+extern void ship_smoke_draw_particle(ShipSmokeParticleTaskObject *self, ShipSmokeParticleTaskObject *parent);
+extern int point_push_from_centre(ShipSmokeParticleTaskVec3 *point, ShipSmokeParticleTaskVec3 *center, f32 distance, s32 planar);
+extern void rotate_point_xz_about(ShipSmokeParticleTaskVec3 *point, ShipSmokeParticleTaskVec3 *center, s32 angle);
 /* Retail callers also pass the frame count in r5; pair_table_second_word ignores it. */
 extern void *pair_table_second_word(void **frames, int frame, s32 count);
 extern void arena_free_list0(void *payload);
-extern void slot_list_clear_slot(Fn8014A7ECSlotList *list, int slot);
-extern void route_task_release(Fn8014A7ECTask *task);
+extern void slot_list_clear_slot(ShipSmokeParticleTaskSlotList *list, int slot);
+extern void route_task_release(ShipSmokeParticleTaskTask *task);
 extern void draw_context_pop(int value);
 extern double __fabs(double);
 
-void ship_smoke_particle_task(Fn8014A7ECTask *task)
+void ship_smoke_particle_task(ShipSmokeParticleTaskTask *task)
 {
-    Fn8014A7ECData *d;
-    Fn8014A7ECTask *parent_task;
-    Fn8014A7ECObject *o;
-    Fn8014A7ECObject *p;
-    Fn8014A7ECPayload *a;
-    Fn8014A7ECParentPayload *b;
+    ShipSmokeParticleTaskData *d;
+    ShipSmokeParticleTaskTask *parent_task;
+    ShipSmokeParticleTaskObject *o;
+    ShipSmokeParticleTaskObject *p;
+    ShipSmokeParticleTaskPayload *a;
+    ShipSmokeParticleTaskParentPayload *b;
 
     o = task->object;
     d = o->controller->data;
-    a = (Fn8014A7ECPayload *)o->payload;
+    a = (ShipSmokeParticleTaskPayload *)o->payload;
     parent_task = task->parent;
     b = 0;
     if (task->flags & 0x20) {
@@ -192,7 +192,7 @@ void ship_smoke_particle_task(Fn8014A7ECTask *task)
         }
     } else {
         p = parent_task->object;
-        b = (Fn8014A7ECParentPayload *)p->payload;
+        b = (ShipSmokeParticleTaskParentPayload *)p->payload;
     }
 
     switch (task->state) {
@@ -266,7 +266,7 @@ void ship_smoke_particle_task(Fn8014A7ECTask *task)
         }
         if ((p->relation ? p->relation->mode : 1) == 0) {
             if (o->position_mode == 0) {
-                Fn8014A7ECVec3 local = a->position;
+                ShipSmokeParticleTaskVec3 local = a->position;
 
                 if (d->scale_local) {
                     local.x *= d->local_x;
@@ -282,7 +282,7 @@ void ship_smoke_particle_task(Fn8014A7ECTask *task)
             }
         }
         {
-            Fn8014A7ECVec3 pivot = ship_smoke_pivot;
+            ShipSmokeParticleTaskVec3 pivot = ship_smoke_pivot;
             int result = 0;
             f32 step;
             s32 angle;

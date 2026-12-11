@@ -3,55 +3,55 @@ typedef unsigned char u8;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn802293E0Slot {
+typedef struct TitleMovieStateRestartMusicSlot {
     u32 flags_00;
     u8 pad_04[0x30];
     f32 value_34;
     u8 pad_38[0x18];
-} Fn802293E0Slot;
+} TitleMovieStateRestartMusicSlot;
 
-typedef struct Fn802293E0Resource {
+typedef struct TitleMovieStateRestartMusicResource {
     u8 pad_00[0x20];
     void *field_20;
-} Fn802293E0Resource;
+} TitleMovieStateRestartMusicResource;
 
-typedef struct Fn802293E0Holder {
+typedef struct TitleMovieStateRestartMusicHolder {
     u8 pad_00[4];
-    Fn802293E0Resource *resource_04;
-} Fn802293E0Holder;
+    TitleMovieStateRestartMusicResource *resource_04;
+} TitleMovieStateRestartMusicHolder;
 
-typedef struct Fn802293E0Root {
+typedef struct TitleMovieStateRestartMusicRoot {
     u8 pad_000[0x18];
     u8 pad_018[0x110];
-    Fn802293E0Slot slots_128[5];
+    TitleMovieStateRestartMusicSlot slots_128[5];
     u8 pad_2B8[0xA4];
-    Fn802293E0Holder *holder_35C;
-} Fn802293E0Root;
+    TitleMovieStateRestartMusicHolder *holder_35C;
+} TitleMovieStateRestartMusicRoot;
 
-typedef struct Fn802293E0List {
+typedef struct TitleMovieStateRestartMusicList {
     u8 pad_00[0x1C];
-} Fn802293E0List;
+} TitleMovieStateRestartMusicList;
 
-typedef struct Fn802293E0Screen {
+typedef struct TitleMovieStateRestartMusicScreen {
     u8 pad_000[0x138];
-    Fn802293E0List list_138;
+    TitleMovieStateRestartMusicList list_138;
     u8 pad_154[0xD4];
-    Fn802293E0List list_228;
+    TitleMovieStateRestartMusicList list_228;
     u8 pad_244[0x2B4];
-    Fn802293E0List list_4F8;
-} Fn802293E0Screen;
+    TitleMovieStateRestartMusicList list_4F8;
+} TitleMovieStateRestartMusicScreen;
 
-typedef struct Fn802293E0Scene {
+typedef struct TitleMovieStateRestartMusicScene {
     u8 pad_00[0x0C];
     u32 mode_0C;
-} Fn802293E0Scene;
+} TitleMovieStateRestartMusicScene;
 
 extern u32 __OSBusClock : 0x800000F8;
 #define OS_TIMER_CLOCK (__OSBusClock / 4)
 
-extern Fn802293E0Root *lbl_8034784C;
-extern Fn802293E0Screen title_sprite_data;
-extern Fn802293E0Scene main_mode_states;
+extern TitleMovieStateRestartMusicRoot *lbl_8034784C;
+extern TitleMovieStateRestartMusicScreen title_sprite_data;
+extern TitleMovieStateRestartMusicScene main_mode_states;
 extern u32 lbl_80347840;
 extern u32 title_stream_handle;
 extern u32 title_stream_start_tick;
@@ -64,7 +64,7 @@ extern const f32 lbl_8034C64C;
 extern const f32 lbl_8034C650;
 
 extern void title_draw_cycle_scene(void);
-extern void stepped_values_advance_four(Fn802293E0Slot *slot);
+extern void stepped_values_advance_four(TitleMovieStateRestartMusicSlot *slot);
 extern void sprite_group_emit_to_ring_logo(void *list, f32, f32, f32, f32, u32, u32, f32, f32, void *);
 extern s32 title_start_fade_list(void);
 extern s32 sound_handle_is_playing(u32 handle);
@@ -85,8 +85,8 @@ static inline void update_items(void)
 
 static inline void draw_panels(void)
 {
-    Fn802293E0Screen *screen = &title_sprite_data;
-    Fn802293E0Slot *slots;
+    TitleMovieStateRestartMusicScreen *screen = &title_sprite_data;
+    TitleMovieStateRestartMusicSlot *slots;
 
     title_draw_cycle_scene();
     slots = lbl_8034784C->slots_128;

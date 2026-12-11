@@ -2,29 +2,29 @@ typedef signed int s32;
 typedef unsigned char u8;
 typedef unsigned int u32;
 
-typedef struct Fn80168908Data {
+typedef struct BoundSfxSlotsServiceData {
     u32 handle_00;
     char pad_04[0x08];
     u8 kind_0C;
     u8 variant_0D;
     char pad_0E[0x01];
     u8 mode_0F;
-} Fn80168908Data;
+} BoundSfxSlotsServiceData;
 
-typedef struct Fn80168908Object {
+typedef struct BoundSfxSlotsServiceObject {
     char pad_00[0x18];
     u8 flags_18;
     u8 timer_19;
     char pad_1A[0x0A];
-    Fn80168908Data *data_24;
-} Fn80168908Object;
+    BoundSfxSlotsServiceData *data_24;
+} BoundSfxSlotsServiceObject;
 
-typedef struct Fn80168908Slot {
-    Fn80168908Object *object_00;
+typedef struct BoundSfxSlotsServiceSlot {
+    BoundSfxSlotsServiceObject *object_00;
     s32 state_04;
-} Fn80168908Slot;
+} BoundSfxSlotsServiceSlot;
 
-extern Fn80168908Slot sfx_slot_table[3];
+extern BoundSfxSlotsServiceSlot sfx_slot_table[3];
 
 extern s32 sound_handle_is_playing(u32 handle);
 extern u32 sound_effect_play(s32 priority, s32 kind, s32 variant);
@@ -37,8 +37,8 @@ extern void sound_handle_set_volume(u32 handle, s32 mode);
 s32 bound_sfx_slots_service(void)
 {
     s32 i;
-    Fn80168908Object *object;
-    Fn80168908Data *data;
+    BoundSfxSlotsServiceObject *object;
+    BoundSfxSlotsServiceData *data;
 
     for (i = 0; i < 3; i++) {
         object = sfx_slot_table[i].object_00;

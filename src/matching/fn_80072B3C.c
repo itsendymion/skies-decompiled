@@ -5,21 +5,21 @@ typedef unsigned short u16;
 typedef signed short s16;
 typedef float f32;
 
-typedef struct Anim80072B3C {
+typedef struct BattleAnimationTrackApplyRecordAnim {
     u32 tracks_00;
     u32 frame_count_04;
     u16 channel_mask_08;
     u16 flags_0A;
-} Anim80072B3C;
+} BattleAnimationTrackApplyRecordAnim;
 
 extern const u8 lbl_80348A50;
 extern int fn_8025EF48(const u8 *left, const u8 *right, u32 count);
-extern void motion_sampler_select(Anim80072B3C *anim, f32 frame);
+extern void motion_sampler_select(BattleAnimationTrackApplyRecordAnim *anim, f32 frame);
 extern void motion_sampler_position_channel(void *out, u32 flag);
 extern void motion_sampler_rotation_channel(void *out, u32 flag);
 extern void motion_sampler_scale_channel(void *out, u32 flag);
 
-u32 battle_animation_track_apply_record(void *unused, f32 frame, Anim80072B3C *anim,
+u32 battle_animation_track_apply_record(void *unused, f32 frame, BattleAnimationTrackApplyRecordAnim *anim,
                 void *arg2, void *arg3, void *arg4, s32 index) {
     u32 *records;
     u32 *record;

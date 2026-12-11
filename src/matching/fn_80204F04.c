@@ -5,10 +5,10 @@ typedef unsigned short u16;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn80204F04ParserState {
+typedef struct ScriptCmdCameraFovParserState {
     u8 pad_00[0x1C];
     u8* cursor;
-} Fn80204F04ParserState;
+} ScriptCmdCameraFovParserState;
 
 extern f32 lbl_8034C1E0;
 extern f32 lbl_8034C238;
@@ -16,7 +16,7 @@ extern f32 lbl_8034C238;
 extern f32 script_eval_expression(u8** cursor);
 extern void camera_ease_field_of_view(s32 count, f32 value);
 
-s16 script_cmd_camera_fov(u32 flags, Fn80204F04ParserState* state) {
+s16 script_cmd_camera_fov(u32 flags, ScriptCmdCameraFovParserState* state) {
     u16 narrowed_flags;
 
     narrowed_flags = flags;

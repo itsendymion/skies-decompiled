@@ -1,17 +1,17 @@
 typedef signed char s8;
 typedef unsigned int u32;
 
-typedef struct ArenaNode801E1138 {
+typedef struct ArenaResizeTrackedArenaNode {
     void *value_00;
     u32 size_04;
     char pad_08[8];
     u32 field_10;
-    struct ArenaNode801E1138 *previous_14;
-    struct ArenaNode801E1138 *next_18;
+    struct ArenaResizeTrackedArenaNode *previous_14;
+    struct ArenaResizeTrackedArenaNode *next_18;
     char pad_1C;
     s8 state_1D[2];
     unsigned char allocator_1F;
-} ArenaNode801E1138;
+} ArenaResizeTrackedArenaNode;
 
 /* Recovered volatile qualifier. */
 extern volatile int heap_current_index;
@@ -32,14 +32,14 @@ static inline int current_heap(void) {
     return heap_current_index;
 }
 
-void *arena_resize_tracked(ArenaNode801E1138 **head, void *value, u32 size, int mode) {
+void *arena_resize_tracked(ArenaResizeTrackedArenaNode **head, void *value, u32 size, int mode) {
     int fresh_allocator;
     int saved_allocator;
     int retry_allocator;
-    ArenaNode801E1138 *allocation;
+    ArenaResizeTrackedArenaNode *allocation;
     u32 allocation_size;
-    ArenaNode801E1138 *node;
-    ArenaNode801E1138 *old;
+    ArenaResizeTrackedArenaNode *node;
+    ArenaResizeTrackedArenaNode *old;
     int moved;
     u32 aligned;
     u32 copy_size;
@@ -47,7 +47,7 @@ void *arena_resize_tracked(ArenaNode801E1138 **head, void *value, u32 size, int 
     if (value == 0) {
         return 0;
     }
-    old = (ArenaNode801E1138 *)((char *)value - 0x20);
+    old = (ArenaResizeTrackedArenaNode *)((char *)value - 0x20);
     aligned = (size + 0x1F) & ~0x1FU;
     if (aligned == old->size_04) {
         return value;

@@ -4,7 +4,7 @@ typedef unsigned int u32;
 typedef unsigned char u8;
 typedef float f32;
 
-typedef struct Fn801D81C0Entry {
+typedef struct SpriteGroupDrawThroughRingEntry {
     u32 source_index;
     f32 x;
     f32 y;
@@ -12,25 +12,25 @@ typedef struct Fn801D81C0Entry {
     f32 w;
     u32 color;
     u8 rest[0x1C];
-} Fn801D81C0Entry;
+} SpriteGroupDrawThroughRingEntry;
 
-typedef struct Fn801D81C0Table {
+typedef struct SpriteGroupDrawThroughRingTable {
     void *records;
-    Fn801D81C0Entry *entries;
+    SpriteGroupDrawThroughRingEntry *entries;
     u32 count;
     u8 pad_0C[8];
     f32 base_x;
     f32 base_y;
-} Fn801D81C0Table;
+} SpriteGroupDrawThroughRingTable;
 
-typedef struct Fn801D81C0Input {
+typedef struct SpriteGroupDrawThroughRingInput {
     s32 mode;
     s16 x;
     s16 y;
     f32 index;
-} Fn801D81C0Input;
+} SpriteGroupDrawThroughRingInput;
 
-typedef struct Fn801D81C0Rect {
+typedef struct SpriteGroupDrawThroughRingRect {
     s16 width;
     s16 height;
     s16 halfWidth;
@@ -41,9 +41,9 @@ typedef struct Fn801D81C0Rect {
     s16 bottom;
     s16 u;
     s16 v;
-} Fn801D81C0Rect;
+} SpriteGroupDrawThroughRingRect;
 
-typedef struct Fn801D81C0Sprite {
+typedef struct SpriteGroupDrawThroughRingSprite {
     f32 x;
     f32 y;
     f32 z;
@@ -51,43 +51,43 @@ typedef struct Fn801D81C0Sprite {
     f32 scaleY;
     s32 index;
     void *owner;
-    Fn801D81C0Rect *rect;
-} Fn801D81C0Sprite;
+    SpriteGroupDrawThroughRingRect *rect;
+} SpriteGroupDrawThroughRingSprite;
 
-typedef struct Fn801D81C0Color {
+typedef struct SpriteGroupDrawThroughRingColor {
     f32 r, g, b, a;
-} Fn801D81C0Color;
+} SpriteGroupDrawThroughRingColor;
 
-typedef struct Fn801D81C0Context {
+typedef struct SpriteGroupDrawThroughRingContext {
     u32 words[10];
-} Fn801D81C0Context;
+} SpriteGroupDrawThroughRingContext;
 
 extern const f32 lbl_8034BE10;
 extern const f32 lbl_8034BE18;
 extern const f32 lbl_8034BE28;
 extern const f32 lbl_8034BE2C;
 
-extern s32 sprite_group_can_draw(Fn801D81C0Table *table);
-extern Fn801D81C0Rect *sprite_frame_table_build(Fn801D81C0Table *table);
+extern s32 sprite_group_can_draw(SpriteGroupDrawThroughRingTable *table);
+extern SpriteGroupDrawThroughRingRect *sprite_frame_table_build(SpriteGroupDrawThroughRingTable *table);
 extern void sprite_frame_table_free(void *object);
-extern Fn801D81C0Sprite *sprite_ring_next_record(void);
-extern void draw_context_init_default(Fn801D81C0Context *context);
-extern s32 draw_context_push(Fn801D81C0Context *context);
-extern void packed_colour_to_scaled_floats(u32 color, Fn801D81C0Color *out, f32 rgb, f32 alpha);
-extern void chunk_cpu_set_four_values(Fn801D81C0Color *color);
+extern SpriteGroupDrawThroughRingSprite *sprite_ring_next_record(void);
+extern void draw_context_init_default(SpriteGroupDrawThroughRingContext *context);
+extern s32 draw_context_push(SpriteGroupDrawThroughRingContext *context);
+extern void packed_colour_to_scaled_floats(u32 color, SpriteGroupDrawThroughRingColor *out, f32 rgb, f32 alpha);
+extern void chunk_cpu_set_four_values(SpriteGroupDrawThroughRingColor *color);
 extern f32 screen_depth_map_range(f32 depth);
 extern void sprite_draw_record(void *sprite, s32 frame, s32 mode, f32 depth);
 extern void draw_context_pop(s32 mode);
 extern void draw_context_reapply_full(void);
 
-void sprite_group_draw_through_ring(Fn801D81C0Table *table, Fn801D81C0Input *input, u32 flags, u32 stretch,
+void sprite_group_draw_through_ring(SpriteGroupDrawThroughRingTable *table, SpriteGroupDrawThroughRingInput *input, u32 flags, u32 stretch,
                  void *owner, f32 depth, f32 rgb, f32 alpha)
 {
-    Fn801D81C0Context context;
-    Fn801D81C0Color color;
+    SpriteGroupDrawThroughRingContext context;
+    SpriteGroupDrawThroughRingColor color;
     s32 i;
-    Fn801D81C0Sprite *sprite;
-    Fn801D81C0Rect *rects;
+    SpriteGroupDrawThroughRingSprite *sprite;
+    SpriteGroupDrawThroughRingRect *rects;
 
     if (sprite_group_can_draw(table) == 0) {
         return;

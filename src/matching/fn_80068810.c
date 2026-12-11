@@ -2,44 +2,44 @@ typedef signed char s8;
 typedef signed short s16;
 typedef unsigned int u32;
 
-typedef struct Fn80068810Inner {
+typedef struct BattleActionEffectWithWeaponLevelInner {
     char pad0[0x3C];
     int word;
     char pad40[4];
     s16 value;
-} Fn80068810Inner;
+} BattleActionEffectWithWeaponLevelInner;
 
-typedef struct Fn80068810Outer {
+typedef struct BattleActionEffectWithWeaponLevelOuter {
     char pad0[0x24];
-    Fn80068810Inner *inner;
-} Fn80068810Outer;
+    BattleActionEffectWithWeaponLevelInner *inner;
+} BattleActionEffectWithWeaponLevelOuter;
 
-typedef struct Fn80068810Record {
+typedef struct BattleActionEffectWithWeaponLevelRecord {
     char pad0[0x1C];
     u32 flags;
-} Fn80068810Record;
+} BattleActionEffectWithWeaponLevelRecord;
 
-typedef struct Fn80068810Entry {
+typedef struct BattleActionEffectWithWeaponLevelEntry {
     char pad0[0x06];
     s16 kind;
     char pad08[0x18];
-} Fn80068810Entry;
+} BattleActionEffectWithWeaponLevelEntry;
 
-typedef struct Fn80068810Kind {
+typedef struct BattleActionEffectWithWeaponLevelKind {
     char pad0[0x1C];
     s16 level;
     char pad1E[0x12];
-} Fn80068810Kind;
+} BattleActionEffectWithWeaponLevelKind;
 
-extern Fn80068810Outer *battle_piece_tasks[];
-extern Fn80068810Record *battle_members[];
-extern Fn80068810Entry battle_command_records[];
-extern const Fn80068810Kind magic_records[];
+extern BattleActionEffectWithWeaponLevelOuter *battle_piece_tasks[];
+extern BattleActionEffectWithWeaponLevelRecord *battle_members[];
+extern BattleActionEffectWithWeaponLevelEntry battle_command_records[];
+extern const BattleActionEffectWithWeaponLevelKind magic_records[];
 
 void battle_action_effect_with_weapon_level(short entry, short index, int mode, s8 value) {
     s16 level;
     int slot;
-    const Fn80068810Kind *kind;
+    const BattleActionEffectWithWeaponLevelKind *kind;
 
     switch (mode) {
     case 1:

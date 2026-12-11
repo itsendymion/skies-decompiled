@@ -97,7 +97,7 @@ struct Object {
  * them from the unit's shared .rodata base (lbl_802B0FD0), so the images of
  * the unit's other functions precede them.
  */
-typedef struct Fn800A6F30Constants {
+typedef struct ModelEffectPlaceParticleConstants {
     u8 pad_000[0x9C];
     Vec3 motion_9C;
     Vec3 scale_A8;
@@ -106,9 +106,9 @@ typedef struct Fn800A6F30Constants {
     Vec3s32 anim_rotation_CC;
     Vec3 anim_scale_D8;
     Vec3 forward_E4;
-} Fn800A6F30Constants;
+} ModelEffectPlaceParticleConstants;
 
-extern Fn800A6F30Constants lbl_802B0FD0;
+extern ModelEffectPlaceParticleConstants lbl_802B0FD0;
 extern f32 camera_view[3];
 
 extern void point_push_from_origin(Vec3 *point, Vec3 *origin, f32 distance);
@@ -132,7 +132,7 @@ static inline s32 UsesDirectPath(Object *object, Work *work)
 
 void model_effect_place_particle(Object *object, Work *work)
 {
-    Fn800A6F30Constants *constants = &lbl_802B0FD0;
+    ModelEffectPlaceParticleConstants *constants = &lbl_802B0FD0;
     f32 matrix[0x10];
     Vec3 motion = constants->motion_9C;
     Vec3 origin;

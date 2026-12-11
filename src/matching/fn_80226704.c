@@ -1,10 +1,10 @@
 typedef signed int s32;
 typedef unsigned char u8;
 
-typedef struct Fn80226704Task {
+typedef struct TaskCreatePayloadAfterParentTask {
     void *callback_00;
-    struct Fn80226704Task *next_04;
-    struct Fn80226704Task *parent_08;
+    struct TaskCreatePayloadAfterParentTask *next_04;
+    struct TaskCreatePayloadAfterParentTask *parent_08;
     void *field_0c;
     s32 size_10;
     s32 index_14;
@@ -13,23 +13,23 @@ typedef struct Fn80226704Task {
     u8 child_count_1b;
     u8 pad_1c[0x04];
     float value_20;
-} Fn80226704Task;
+} TaskCreatePayloadAfterParentTask;
 
 extern char task_scheduler_root[];
 extern float lbl_8034C5B8;
 
-extern Fn80226704Task *arena_allocate_counted_flagged_list0(s32 count, s32 size);
+extern TaskCreatePayloadAfterParentTask *arena_allocate_counted_flagged_list0(s32 count, s32 size);
 
 /*
  * Creates a child task with `size` extra payload bytes, linked right after
  * parent; if parent is the current task (task_scheduler_root word 4), the child
  * becomes current.
  */
-Fn80226704Task *task_create_payload_after_parent(Fn80226704Task *parent, void *callback, s32 size) {
-    Fn80226704Task *task = arena_allocate_counted_flagged_list0(1, size + 0x40);
+TaskCreatePayloadAfterParentTask *task_create_payload_after_parent(TaskCreatePayloadAfterParentTask *parent, void *callback, s32 size) {
+    TaskCreatePayloadAfterParentTask *task = arena_allocate_counted_flagged_list0(1, size + 0x40);
 
     if (task != 0) {
-        Fn80226704Task *head = (Fn80226704Task *)task_scheduler_root;
+        TaskCreatePayloadAfterParentTask *head = (TaskCreatePayloadAfterParentTask *)task_scheduler_root;
         u8 zero = 0;
 
         task->value_20 = lbl_8034C5B8;

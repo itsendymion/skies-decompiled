@@ -2,48 +2,48 @@ typedef signed char s8;
 typedef signed short s16;
 typedef signed int s32;
 
-typedef struct Fn80080278State Fn80080278State;
-typedef struct Fn80080278Object Fn80080278Object;
+typedef struct BattlePieceTaskStartCommandState BattlePieceTaskStartCommandState;
+typedef struct BattlePieceTaskStartCommandObject BattlePieceTaskStartCommandObject;
 
-typedef struct Fn80080278WorkEntry {
+typedef struct BattlePieceTaskStartCommandWorkEntry {
     s8 index;
     char pad_01[3];
     s32 value;
     char pad_08[4];
-} Fn80080278WorkEntry;
+} BattlePieceTaskStartCommandWorkEntry;
 
-struct Fn80080278State {
+struct BattlePieceTaskStartCommandState {
     s16 index;
     char pad_02[0x0E];
     void (*callback_10)(void);
 };
 
-struct Fn80080278Object {
+struct BattlePieceTaskStartCommandObject {
     void (*callback)(void);
     char pad_04[0x15];
     s8 slot_state;
     char pad_1A[0x0A];
-    Fn80080278State *state;
+    BattlePieceTaskStartCommandState *state;
 };
 
-typedef struct Fn80080278Slot {
+typedef struct BattlePieceTaskStartCommandSlot {
     char pad_00[0x0D];
     s8 value_0D;
     char pad_0E[2];
-} Fn80080278Slot;
+} BattlePieceTaskStartCommandSlot;
 
-extern Fn80080278Object *battle_piece_tasks[];
-extern Fn80080278WorkEntry board_step_candidates[12];
-extern Fn80080278Slot battle_slots[];
+extern BattlePieceTaskStartCommandObject *battle_piece_tasks[];
+extern BattlePieceTaskStartCommandWorkEntry board_step_candidates[12];
+extern BattlePieceTaskStartCommandSlot battle_slots[];
 
 extern void battle_piece_task_wait_then_callback(void);
 extern int battle_slot_readiness_filter(s16 index, int mode);
-extern void battle_board_collect_candidates(int index, Fn80080278WorkEntry *entries, int flags);
+extern void battle_board_collect_candidates(int index, BattlePieceTaskStartCommandWorkEntry *entries, int flags);
 extern void battle_slot_pick_idle_state(s16 index, int mode);
 
-int battle_piece_task_start_command(Fn80080278Object *object)
+int battle_piece_task_start_command(BattlePieceTaskStartCommandObject *object)
 {
-    Fn80080278State *state;
+    BattlePieceTaskStartCommandState *state;
     s16 index;
     int count;
     s32 value;

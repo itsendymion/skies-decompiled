@@ -1,22 +1,22 @@
 typedef unsigned char u8;
 typedef unsigned short u16;
 
-typedef struct Fn8006C9E4Node Fn8006C9E4Node;
+typedef struct BattleNinjaTreeFindNumberedNodeNode BattleNinjaTreeFindNumberedNodeNode;
 
-struct Fn8006C9E4Node {
+struct BattleNinjaTreeFindNumberedNodeNode {
     u8 pad_00[0x2C];
     /* +0x2C first child, +0x30 next sibling */
-    Fn8006C9E4Node *child;
-    Fn8006C9E4Node *next;
+    BattleNinjaTreeFindNumberedNodeNode *child;
+    BattleNinjaTreeFindNumberedNodeNode *next;
 };
 
 /* Recursive preorder walker for ninja_tree_nth_node_preorder: counts nodes in *index and
    records the node reached when *index equals target. */
 void battle_ninja_tree_find_numbered_node(
-    Fn8006C9E4Node *node,
+    BattleNinjaTreeFindNumberedNodeNode *node,
     u16 target,
     u16 *index,
-    Fn8006C9E4Node **out
+    BattleNinjaTreeFindNumberedNodeNode **out
 ) {
     if (target == *index) {
         if (*out == 0) {

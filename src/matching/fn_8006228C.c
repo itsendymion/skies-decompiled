@@ -1,22 +1,22 @@
 typedef unsigned char u8;
 typedef float f32;
 
-typedef struct Fn8006228CTask {
+typedef struct BattleCommandTaskSharedCountdownTask {
     u8 pad_00[0x18];
     u8 flags_18;
     u8 state_19;
     u8 pad_1A[0x0A];
-} Fn8006228CTask;
+} BattleCommandTaskSharedCountdownTask;
 
-typedef struct Fn8006228CSharedState {
+typedef struct BattleCommandTaskSharedCountdownSharedState {
     u8 pad_00[0x28];
     f32 value_28;
-} Fn8006228CSharedState;
+} BattleCommandTaskSharedCountdownSharedState;
 
-extern Fn8006228CSharedState *battle_cut_record;
+extern BattleCommandTaskSharedCountdownSharedState *battle_cut_record;
 extern const f32 lbl_80348900;
 
-void battle_command_task_shared_countdown(Fn8006228CTask *task)
+void battle_command_task_shared_countdown(BattleCommandTaskSharedCountdownTask *task)
 {
     switch (task->state_19) {
     case 0:

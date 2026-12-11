@@ -2,29 +2,29 @@ typedef unsigned char u8;
 typedef unsigned int u32;
 typedef signed int s32;
 
-typedef struct Fn801F7500Pair {
+typedef struct ScriptCameraPathFreePair {
     void *first;
     void *second;
-} Fn801F7500Pair;
+} ScriptCameraPathFreePair;
 
-typedef struct Fn801F7500Object {
+typedef struct ScriptCameraPathFreeObject {
     u32 count;
     void *field_04;
     void *field_08;
     void **field_0C;
-    Fn801F7500Pair *field_10;
+    ScriptCameraPathFreePair *field_10;
     void **field_14;
-    Fn801F7500Pair *field_18;
+    ScriptCameraPathFreePair *field_18;
     void *field_1C;
-} Fn801F7500Object;
+} ScriptCameraPathFreeObject;
 
 extern u8 field_script_state[];
 extern void arena_free_list0(void *resource);
 
 void script_camera_path_free(void)
 {
-    Fn801F7500Object *object =
-        *(Fn801F7500Object **)(field_script_state + 0x1914);
+    ScriptCameraPathFreeObject *object =
+        *(ScriptCameraPathFreeObject **)(field_script_state + 0x1914);
     u32 index;
 
     if (object != 0) {
@@ -88,9 +88,9 @@ void script_camera_path_free(void)
             arena_free_list0(object->field_08);
             object->field_08 = 0;
         }
-        if (*(Fn801F7500Object **)(field_script_state + 0x1914) != 0) {
-            arena_free_list0(*(Fn801F7500Object **)(field_script_state + 0x1914));
-            *(Fn801F7500Object **)(field_script_state + 0x1914) = 0;
+        if (*(ScriptCameraPathFreeObject **)(field_script_state + 0x1914) != 0) {
+            arena_free_list0(*(ScriptCameraPathFreeObject **)(field_script_state + 0x1914));
+            *(ScriptCameraPathFreeObject **)(field_script_state + 0x1914) = 0;
         }
         *(s32 *)(field_script_state + 0x15CC) = 0;
     }

@@ -3,31 +3,31 @@ typedef signed int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn8011FFF0Vec3 {
+typedef struct BeamQuadBuildVec3 {
     f32 x;
     f32 y;
     f32 z;
-} Fn8011FFF0Vec3;
+} BeamQuadBuildVec3;
 
-typedef struct Fn8011FFF0Vertex {
+typedef struct BeamQuadBuildVertex {
     f32 x;
     f32 y;
     f32 z;
     u32 color;
-} Fn8011FFF0Vertex;
+} BeamQuadBuildVertex;
 
-typedef struct Fn8011FFF0Palette {
+typedef struct BeamQuadBuildPalette {
     u32 colors[4];
-} Fn8011FFF0Palette;
+} BeamQuadBuildPalette;
 
-extern const Fn8011FFF0Palette lbl_802B325C;
+extern const BeamQuadBuildPalette lbl_802B325C;
 
 extern f32 math_signed_sqrt(double value);
 extern u32 fn_8025A1A4(f32 value);
 
-void beam_quad_build(f32 alpha, const Fn8011FFF0Vec3 *start, const Fn8011FFF0Vec3 *end, Fn8011FFF0Vertex *vertices, const Fn8011FFF0Palette *palette)
+void beam_quad_build(f32 alpha, const BeamQuadBuildVec3 *start, const BeamQuadBuildVec3 *end, BeamQuadBuildVertex *vertices, const BeamQuadBuildPalette *palette)
 {
-    Fn8011FFF0Palette colors;
+    BeamQuadBuildPalette colors;
     f32 dx;
     f32 dy;
     f32 dz;

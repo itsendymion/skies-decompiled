@@ -1,20 +1,20 @@
 typedef float f32;
 
-typedef struct Fn801C59F8Vector {
+typedef struct PointsDistanceVector {
     f32 x;
     f32 y;
     f32 z;
-} Fn801C59F8Vector;
+} PointsDistanceVector;
 
 extern const f32 lbl_8034BBE0;
-extern f32 vector_length(Fn801C59F8Vector *value);
+extern f32 vector_length(PointsDistanceVector *value);
 
-f32 points_distance(const Fn801C59F8Vector *left,
-                const Fn801C59F8Vector *right) {
+f32 points_distance(const PointsDistanceVector *left,
+                const PointsDistanceVector *right) {
     f32 result = lbl_8034BBE0;
 
     if (left != 0 && right != 0) {
-        Fn801C59F8Vector difference;
+        PointsDistanceVector difference;
 
         difference.x = left->x - right->x;
         difference.y = left->y - right->y;

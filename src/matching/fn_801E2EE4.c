@@ -3,7 +3,7 @@ typedef signed int s32;
 typedef unsigned short u16;
 typedef float f32;
 
-typedef struct Fn801E2EE4Header {
+typedef struct TextQueueAtPositionHeader {
     s32 field_00;
     f32 field_04;
     f32 field_08;
@@ -14,24 +14,24 @@ typedef struct Fn801E2EE4Header {
     f32 field_1C;
     f32 field_20;
     f32 field_24;
-} Fn801E2EE4Header;
+} TextQueueAtPositionHeader;
 
-typedef struct Fn801E2EE4Node {
-    Fn801E2EE4Header header;
+typedef struct TextQueueAtPositionNode {
+    TextQueueAtPositionHeader header;
     s32 state;
-    struct Fn801E2EE4Node *next;
+    struct TextQueueAtPositionNode *next;
     u16 length;
     u16 text[1];
-} Fn801E2EE4Node;
+} TextQueueAtPositionNode;
 
-extern Fn801E2EE4Node *text_allocate_record_for_string(const char *text);
-extern Fn801E2EE4Header text_style;
+extern TextQueueAtPositionNode *text_allocate_record_for_string(const char *text);
+extern TextQueueAtPositionHeader text_style;
 extern s32 text_queue_count;
-extern Fn801E2EE4Node *text_queue_tail;
-extern Fn801E2EE4Node *text_queue_head;
+extern TextQueueAtPositionNode *text_queue_tail;
+extern TextQueueAtPositionNode *text_queue_head;
 
-Fn801E2EE4Node *text_queue_at_position(s32 x, s32 y, const char *text) {
-    Fn801E2EE4Node *node;
+TextQueueAtPositionNode *text_queue_at_position(s32 x, s32 y, const char *text) {
+    TextQueueAtPositionNode *node;
 
     if (text == 0) {
         return 0;

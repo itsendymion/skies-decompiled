@@ -4,49 +4,49 @@ typedef unsigned int u32;
 typedef signed short s16;
 typedef signed int s32;
 
-typedef struct Fn8002EEFCInner {
+typedef struct BattleObjectCollectRespondersInner {
     u8 kind_00;
     u8 pad_01[3];
     u8 target_04;
-} Fn8002EEFCInner;
+} BattleObjectCollectRespondersInner;
 
-typedef struct Fn8002EEFCState {
+typedef struct BattleObjectCollectRespondersState {
     u8 pad_00[0x4C];
-    Fn8002EEFCInner *inner_4C;
-} Fn8002EEFCState;
+    BattleObjectCollectRespondersInner *inner_4C;
+} BattleObjectCollectRespondersState;
 
-typedef struct Fn8002EEFCObject {
+typedef struct BattleObjectCollectRespondersObject {
     u8 pad_00[0x24];
-    Fn8002EEFCState *state_24;
-} Fn8002EEFCObject;
+    BattleObjectCollectRespondersState *state_24;
+} BattleObjectCollectRespondersObject;
 
-typedef struct Fn8002EEFCPair {
+typedef struct BattleObjectCollectRespondersPair {
     u32 flags_00;
     s32 kind_04;
-} Fn8002EEFCPair;
+} BattleObjectCollectRespondersPair;
 
-extern Fn8002EEFCObject *battle_character_tasks[12];
+extern BattleObjectCollectRespondersObject *battle_character_tasks[12];
 
-extern void battle_actor_effective_mode(Fn8002EEFCObject *object, s16 *type, s16 *subtype);
-extern s32 battle_characters_on_opposite_sides(u8 kind, Fn8002EEFCObject *object);
-extern void *battle_character_resolve_partner(Fn8002EEFCObject *object);
+extern void battle_actor_effective_mode(BattleObjectCollectRespondersObject *object, s16 *type, s16 *subtype);
+extern s32 battle_characters_on_opposite_sides(u8 kind, BattleObjectCollectRespondersObject *object);
+extern void *battle_character_resolve_partner(BattleObjectCollectRespondersObject *object);
 extern void battle_actor_collect_flags(void *record, u32 *flags);
-extern s32 battle_actor_state_not_10_17_1d(Fn8002EEFCObject *object);
+extern s32 battle_actor_state_not_10_17_1d(BattleObjectCollectRespondersObject *object);
 
-s32 battle_object_collect_responders(Fn8002EEFCObject *object, u32 *flags_out)
+s32 battle_object_collect_responders(BattleObjectCollectRespondersObject *object, u32 *flags_out)
 {
     s16 type;
     s16 value;
     u32 flags;
-    Fn8002EEFCPair pairs[14];
-    Fn8002EEFCPair *base;
-    Fn8002EEFCInner *inner;
+    BattleObjectCollectRespondersPair pairs[14];
+    BattleObjectCollectRespondersPair *base;
+    BattleObjectCollectRespondersInner *inner;
     s16 i;
     s16 count;
     u32 combined;
     s8 mode;
     s32 matched;
-    Fn8002EEFCInner *other;
+    BattleObjectCollectRespondersInner *other;
     s32 result;
 
     count = 0;

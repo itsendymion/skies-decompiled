@@ -6,22 +6,22 @@ typedef signed int s32;
 typedef unsigned char u8;
 typedef unsigned int u32;
 
-typedef struct Fn8002F80CState {
+typedef struct BattleQueueCharacterModelsState {
     s16 mode_00;
     s16 value_02;
-} Fn8002F80CState;
+} BattleQueueCharacterModelsState;
 
-typedef struct Fn8002F80CEntry {
+typedef struct BattleQueueCharacterModelsEntry {
     u8 pad_00[0x24];
-    Fn8002F80CState *state_24;
-} Fn8002F80CEntry;
+    BattleQueueCharacterModelsState *state_24;
+} BattleQueueCharacterModelsEntry;
 
-typedef struct Fn8002F80COwner {
+typedef struct BattleQueueCharacterModelsOwner {
     u8 pad_00[0x24];
     s32 *list_24;
-} Fn8002F80COwner;
+} BattleQueueCharacterModelsOwner;
 
-extern Fn8002F80CEntry *battle_piece_tasks[12];
+extern BattleQueueCharacterModelsEntry *battle_piece_tasks[12];
 extern void *battle_resource_registry;
 
 extern void battle_resource_entries_clear(void);
@@ -74,18 +74,18 @@ static inline s32 needs_load(s32 *list, s32 resolved)
     return 1;
 }
 
-s32 battle_queue_character_models(s8 kind, Fn8002F80COwner *owner)
+s32 battle_queue_character_models(s8 kind, BattleQueueCharacterModelsOwner *owner)
 {
     s32 count;
     s32 resolved;
     char temp[0x20];
     char path[0x20];
     char name[0x24];
-    Fn8002F80CEntry *entry;
+    BattleQueueCharacterModelsEntry *entry;
     s8 start;
     s8 end;
     s16 i;
-    Fn8002F80CState *state;
+    BattleQueueCharacterModelsState *state;
 
     count = 0;
     battle_resource_entries_clear();

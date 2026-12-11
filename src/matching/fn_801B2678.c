@@ -4,13 +4,13 @@ typedef unsigned int u32;
 typedef signed int s32;
 typedef float f32;
 
-typedef struct Fn801B2678Task Fn801B2678Task;
+typedef struct ShopPricePanelCreateTask ShopPricePanelCreateTask;
 
-typedef struct Fn801B2678Payload24 {
+typedef struct ShopPricePanelCreatePayload24 {
     u8 mode;
-} Fn801B2678Payload24;
+} ShopPricePanelCreatePayload24;
 
-typedef struct Fn801B2678Payload28 {
+typedef struct ShopPricePanelCreatePayload28 {
     f32 field_00;
     f32 field_04;
     f32 field_08;
@@ -23,12 +23,12 @@ typedef struct Fn801B2678Payload28 {
     void *field_4c;
     u8 pad_50[0x04];
     u16 field_54;
-} Fn801B2678Payload28;
+} ShopPricePanelCreatePayload28;
 
-struct Fn801B2678Task {
+struct ShopPricePanelCreateTask {
     u8 pad_00[0x24];
-    Fn801B2678Payload24 *payload24;
-    Fn801B2678Payload28 *payload28;
+    ShopPricePanelCreatePayload24 *payload24;
+    ShopPricePanelCreatePayload28 *payload28;
     void *field_2c;
 };
 
@@ -38,16 +38,16 @@ extern const f32 lbl_8034B9C8;
 extern const f32 lbl_8034B9CC;
 extern void *lbl_802EC04C[];
 
-extern Fn801B2678Task *task_create_after_parent(
-    Fn801B2678Task *parent,
-    void (*callback)(Fn801B2678Task *)
+extern ShopPricePanelCreateTask *task_create_after_parent(
+    ShopPricePanelCreateTask *parent,
+    void (*callback)(ShopPricePanelCreateTask *)
 );
 extern void *arena_allocate_counted_flagged_list0(s32 count, s32 size);
-extern void shop_draw_price_panel(Fn801B2678Task *task);
-extern void panel_record_reset_to_lower(Fn801B2678Payload28 *payload);
+extern void shop_draw_price_panel(ShopPricePanelCreateTask *task);
+extern void panel_record_reset_to_lower(ShopPricePanelCreatePayload28 *payload);
 
-Fn801B2678Task *shop_price_panel_create(Fn801B2678Task *parent, u16 selector) {
-    Fn801B2678Task *task;
+ShopPricePanelCreateTask *shop_price_panel_create(ShopPricePanelCreateTask *parent, u16 selector) {
+    ShopPricePanelCreateTask *task;
 
     task = task_create_after_parent(parent, shop_draw_price_panel);
     task->payload24 = arena_allocate_counted_flagged_list0(1, 0x58);

@@ -2,15 +2,15 @@ typedef unsigned short u16;
 typedef unsigned char u8;
 typedef signed int s32;
 
-typedef struct Fn801DFA9CRecord {
+typedef struct VertexSetWriteBackRecord {
     u8 *destination;
     float *source;
     s32 count;
-} Fn801DFA9CRecord;
+} VertexSetWriteBackRecord;
 
 extern s32 ninja_vertex_stride_words(u8 type);
 
-s32 vertex_set_write_back(Fn801DFA9CRecord *records, s32 count) {
+s32 vertex_set_write_back(VertexSetWriteBackRecord *records, s32 count) {
     s32 type;
     s32 advance;
     s32 element_count;

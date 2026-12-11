@@ -4,15 +4,15 @@ typedef signed int s32;
 typedef unsigned char u8;
 typedef unsigned int u32;
 
-typedef struct Fn8013841CInput {
+typedef struct ShipPartyGridCursorStepInput {
     u32 current_00;
     u32 previous_04;
     u32 pressed_08;
     u32 repeat_0C;
     u8 pad_10[0x14];
-} Fn8013841CInput;
+} ShipPartyGridCursorStepInput;
 
-typedef struct Fn8013841CCursor {
+typedef struct ShipPartyGridCursorStepCursor {
     u8 pad_00[2];
     s8 member_02;
     u8 pad_03[2];
@@ -24,9 +24,9 @@ typedef struct Fn8013841CCursor {
     u8 pad_0B[5];
     s8 slots_10[6];
     s16 value_16;
-} Fn8013841CCursor;
+} ShipPartyGridCursorStepCursor;
 
-extern Fn8013841CInput lbl_8030A6D4[];
+extern ShipPartyGridCursorStepInput lbl_8030A6D4[];
 extern s32 active_pad_index;
 
 extern u8 *ship_party_record(void);
@@ -47,7 +47,7 @@ static inline s8 *member_mask(s32 member)
     return mask;
 }
 
-static inline void move_column(Fn8013841CCursor *cursor, u32 repeat)
+static inline void move_column(ShipPartyGridCursorStepCursor *cursor, u32 repeat)
 {
     s32 column_step;
     s32 column;
@@ -148,7 +148,7 @@ static inline void move_column(Fn8013841CCursor *cursor, u32 repeat)
     sound_effect_play(0xF, 1, 0);
 }
 
-void ship_party_grid_cursor_step(Fn8013841CCursor *cursor, s32 unused, s32 arg2)
+void ship_party_grid_cursor_step(ShipPartyGridCursorStepCursor *cursor, s32 unused, s32 arg2)
 {
     s32 found;
     s32 t;

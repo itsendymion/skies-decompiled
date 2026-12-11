@@ -4,12 +4,12 @@ typedef signed int s32;
 typedef unsigned char u8;
 typedef unsigned int u32;
 
-typedef struct Fn80078D24Actor {
+typedef struct BattleSlotPartyScreenIndexActor {
     u8 pad_00[0x1C];
     u32 flags_1C;
-} Fn80078D24Actor;
+} BattleSlotPartyScreenIndexActor;
 
-extern Fn80078D24Actor *battle_members[];
+extern BattleSlotPartyScreenIndexActor *battle_members[];
 extern s8 battle_item_targets[4];
 
 extern s8 battle_slot_command_resource_byte(s16 index);

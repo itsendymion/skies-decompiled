@@ -5,14 +5,14 @@ typedef struct {
     u8 state_19;
     u8 pad_1A[0xA];
     void *handle_24;
-} Fn80129560State;
+} ShipObjectLifecycleStepState;
 
-extern void actor_script_state_create(Fn80129560State *state);
+extern void actor_script_state_create(ShipObjectLifecycleStepState *state);
 extern void script_actor_step(void *handle);
 extern void actor_script_state_free(void *handle);
-extern void route_task_release(Fn80129560State *state);
+extern void route_task_release(ShipObjectLifecycleStepState *state);
 
-void ship_object_lifecycle_step(Fn80129560State *state)
+void ship_object_lifecycle_step(ShipObjectLifecycleStepState *state)
 {
     switch (state->state_19) {
     case 0:

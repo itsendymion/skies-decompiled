@@ -1,15 +1,15 @@
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn801DBCD4Vertex {
+typedef struct BootSetDepthStateAndQuadVertex {
     f32 x;
     f32 y;
     f32 z;
     u32 color;
-} Fn801DBCD4Vertex;
+} BootSetDepthStateAndQuadVertex;
 
 extern f32 projection_state[];
-extern Fn801DBCD4Vertex coloured_strip_vertices[4];
+extern BootSetDepthStateAndQuadVertex coloured_strip_vertices[4];
 extern const f32 lbl_8034BEA8;
 
 extern void fn_80251AAC(int update_enable);

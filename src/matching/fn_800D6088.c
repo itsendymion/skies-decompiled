@@ -1,7 +1,7 @@
 typedef unsigned short u16;
 typedef unsigned char u8;
 
-typedef struct Fn800D6088Allocation {
+typedef struct OverlayAllocateQuadAllocation {
     void* first_00;
     void* second_04;
     u16* values_08;
@@ -9,20 +9,20 @@ typedef struct Fn800D6088Allocation {
     float floats_10[8];
     u16 second_30[8];
     u16 values_40[8];
-} Fn800D6088Allocation;
+} OverlayAllocateQuadAllocation;
 
-typedef struct Fn800D6088Owner {
+typedef struct OverlayAllocateQuadOwner {
     char pad_00[0x268];
-    Fn800D6088Allocation* allocation_268;
-} Fn800D6088Owner;
+    OverlayAllocateQuadAllocation* allocation_268;
+} OverlayAllocateQuadOwner;
 
 extern void* arena_allocate_list0(int size);
 extern const float lbl_803494C8;
 extern const float lbl_803494E8;
 extern const float lbl_803494EC;
 
-void overlay_allocate_quad(Fn800D6088Owner* owner) {
-    Fn800D6088Allocation* allocation = arena_allocate_list0(0x50);
+void overlay_allocate_quad(OverlayAllocateQuadOwner* owner) {
+    OverlayAllocateQuadAllocation* allocation = arena_allocate_list0(0x50);
 
     owner->allocation_268 = allocation;
     if (allocation != 0) {

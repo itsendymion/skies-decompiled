@@ -1,19 +1,19 @@
 typedef signed short s16;
 typedef unsigned int u32;
 
-typedef struct Fn80015C30Entry {
+typedef struct BattleTextureFindByPrefixEntry {
     signed char *text;
     char pad_04[8];
-} Fn80015C30Entry;
+} BattleTextureFindByPrefixEntry;
 
-typedef struct Fn80015C30Table {
-    Fn80015C30Entry *entries;
+typedef struct BattleTextureFindByPrefixTable {
+    BattleTextureFindByPrefixEntry *entries;
     u32 count;
-} Fn80015C30Table;
+} BattleTextureFindByPrefixTable;
 
 extern unsigned int strlen(const signed char *text);
 
-s16 battle_texture_find_by_prefix(Fn80015C30Table *table, signed char *text)
+s16 battle_texture_find_by_prefix(BattleTextureFindByPrefixTable *table, signed char *text)
 {
     s16 text_index;
     s16 text_length;

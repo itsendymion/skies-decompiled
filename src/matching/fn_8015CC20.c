@@ -4,35 +4,35 @@ typedef unsigned char u8;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn8015CC20Inner {
+typedef struct ScriptCmdTweenNodeAnglesInner {
     u8 pad_000[0x168];
     s16 state_168;
-} Fn8015CC20Inner;
+} ScriptCmdTweenNodeAnglesInner;
 
-typedef struct Fn8015CC20Outer {
+typedef struct ScriptCmdTweenNodeAnglesOuter {
     u8 pad_00[8];
-    Fn8015CC20Inner *inner_08;
+    ScriptCmdTweenNodeAnglesInner *inner_08;
     u8 pad_0C[0x54];
     s32 x_60;
     s32 y_64;
     s32 z_68;
-} Fn8015CC20Outer;
+} ScriptCmdTweenNodeAnglesOuter;
 
-typedef struct Fn8015CC20Self {
+typedef struct ScriptCmdTweenNodeAnglesSelf {
     u8 pad_000[0x1D8];
-    Fn8015CC20Outer *outer_1D8;
-} Fn8015CC20Self;
+    ScriptCmdTweenNodeAnglesOuter *outer_1D8;
+} ScriptCmdTweenNodeAnglesSelf;
 
-typedef struct Fn8015CC20Target {
+typedef struct ScriptCmdTweenNodeAnglesTarget {
     u8 pad_00[0x14];
     s32 x_14;
     s32 y_18;
     s32 z_1C;
     u8 pad_20[0x0C];
-    struct Fn8015CC20Target *child_2C;
-} Fn8015CC20Target;
+    struct ScriptCmdTweenNodeAnglesTarget *child_2C;
+} ScriptCmdTweenNodeAnglesTarget;
 
-typedef struct Fn8015CC20Arg {
+typedef struct ScriptCmdTweenNodeAnglesArg {
     u8 pad_00[0x1C];
     u32 mode_1C;
     f32 dx_20;
@@ -44,21 +44,21 @@ typedef struct Fn8015CC20Arg {
     s32 ease_38;
     u32 count_3C;
     u32 step_40;
-} Fn8015CC20Arg;
+} ScriptCmdTweenNodeAnglesArg;
 
 extern const f32 lbl_8034AA20;
 extern const f32 lbl_8034AA30;
 
-extern Fn8015CC20Target *actor_node_pose_sample_at(Fn8015CC20Inner *inner, s32 mode, f32 *first, s32 first_mode, f32 *second,
+extern ScriptCmdTweenNodeAnglesTarget *actor_node_pose_sample_at(ScriptCmdTweenNodeAnglesInner *inner, s32 mode, f32 *first, s32 first_mode, f32 *second,
                                      s32 second_mode, s32 flag);
 extern f32 easing_ratio(f32 value, f32 duration, s32 mode);
 
 #pragma fp_contract on
-s32 script_cmd_tween_node_angles(Fn8015CC20Self *self, Fn8015CC20Arg *arg)
+s32 script_cmd_tween_node_angles(ScriptCmdTweenNodeAnglesSelf *self, ScriptCmdTweenNodeAnglesArg *arg)
 {
-    Fn8015CC20Outer *outer;
-    Fn8015CC20Inner *inner;
-    Fn8015CC20Target *target;
+    ScriptCmdTweenNodeAnglesOuter *outer;
+    ScriptCmdTweenNodeAnglesInner *inner;
+    ScriptCmdTweenNodeAnglesTarget *target;
     f32 t;
     f32 dx;
     f32 dy;

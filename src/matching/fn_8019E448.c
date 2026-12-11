@@ -3,31 +3,31 @@ typedef unsigned short u16;
 typedef signed short s16;
 typedef float f32;
 
-typedef struct Fn8019E448Value {
+typedef struct CardMenuStartDisplayMovesValue {
     u8 pad_00[0x28];
     void *value_28;
-} Fn8019E448Value;
+} CardMenuStartDisplayMovesValue;
 
-typedef struct Fn8019E448Resource {
+typedef struct CardMenuStartDisplayMovesResource {
     u8 pad_00[0x28];
-    Fn8019E448Value *value_28;
-} Fn8019E448Resource;
+    CardMenuStartDisplayMovesValue *value_28;
+} CardMenuStartDisplayMovesResource;
 
-typedef struct Fn8019E448Payload {
+typedef struct CardMenuStartDisplayMovesPayload {
     u8 pad_00[0x20C];
-    Fn8019E448Resource *resources[16];
-} Fn8019E448Payload;
+    CardMenuStartDisplayMovesResource *resources[16];
+} CardMenuStartDisplayMovesPayload;
 
-typedef struct Fn8019E448Object {
+typedef struct CardMenuStartDisplayMovesObject {
     u8 pad_00[0x19];
     u8 state_19;
     u8 pad_1A[0x0A];
-    Fn8019E448Payload *payload_24;
-} Fn8019E448Object;
+    CardMenuStartDisplayMovesPayload *payload_24;
+} CardMenuStartDisplayMovesObject;
 
-typedef struct DisplayLoopState8019E448 {
+typedef struct CardMenuStartDisplayMovesDisplayLoopState {
     int index;
-} DisplayLoopState8019E448;
+} CardMenuStartDisplayMovesDisplayLoopState;
 
 extern const f32 lbl_8034B63C;
 extern const f32 lbl_8034B640;
@@ -35,7 +35,7 @@ extern const f32 lbl_8034B644;
 extern const f32 lbl_8034B648;
 extern const u8 lbl_802B494C[7][6];
 
-extern int card_menu_any_display_animating(Fn8019E448Object *object);
+extern int card_menu_any_display_animating(CardMenuStartDisplayMovesObject *object);
 extern void panel_record_set_animation_state(void *target, u16 value, s16 arg2);
 extern void panel_record_start_two_axis(void *record, u16 duration, u16 field_48,
                         f32 field_0c, f32 field_10);
@@ -44,9 +44,9 @@ extern int panel_record_start_if_target_changed(void *interpolator, u16 duration
 extern void panel_record_start_transition(void *interpolator, u16 duration, s16 target_id,
                         f32 target);
 
-void card_menu_start_display_moves(Fn8019E448Object *object) {
+void card_menu_start_display_moves(CardMenuStartDisplayMovesObject *object) {
     if (card_menu_any_display_animating(object) == 0) {
-        DisplayLoopState8019E448 display;
+        CardMenuStartDisplayMovesDisplayLoopState display;
         const u8 (*table)[6];
 
         panel_record_start_two_axis(object->payload_24->resources[0]->value_28, 6, 5,

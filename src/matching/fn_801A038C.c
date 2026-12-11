@@ -64,9 +64,9 @@ typedef struct Controller {
     u32 flags;
 } Controller;
 
-typedef struct DisplayLoopState801A038C {
+typedef struct CardMenuProbeThenSlotChoiceDisplayLoopState {
     int index;
-} DisplayLoopState801A038C;
+} CardMenuProbeThenSlotChoiceDisplayLoopState;
 
 extern Controller *pad_record_table[];
 extern SavedSelection lbl_80308198;
@@ -93,7 +93,7 @@ extern int play_time_read(void);
 
 #define REMOVE_EXTRA_RESOURCES() \
     do { \
-        DisplayLoopState801A038C remove; \
+        CardMenuProbeThenSlotChoiceDisplayLoopState remove; \
         remove.index = 0; \
         for (; remove.index < 7; remove.index++) { \
             int resource_index = remove.index + 7; \
@@ -106,7 +106,7 @@ extern int play_time_read(void);
 
 #define ANIMATE_TABLE(skip_selected) \
     do { \
-        DisplayLoopState801A038C display; \
+        CardMenuProbeThenSlotChoiceDisplayLoopState display; \
         const u8 (*table)[6]; \
         display.index = 0; \
         table = lbl_802B494C; \

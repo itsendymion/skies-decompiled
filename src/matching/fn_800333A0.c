@@ -8,7 +8,7 @@ typedef struct {
     f32 u;
     f32 v;
     u32 color;
-} Fn800333A0Vertex;
+} BattleDrawTexturedPacketAtDepthVertex;
 
 typedef struct {
     f32 x0;
@@ -33,16 +33,16 @@ typedef struct {
     f32 v2;
     f32 u3;
     f32 v3;
-} Fn800333A0Source;
+} BattleDrawTexturedPacketAtDepthSource;
 
 extern char default_texture_list;
 extern void render_texture_select_list(void *resource);
 extern void render_texture_bind_by_key(void *arg0);
 extern f32 screen_depth_map_range(f32 value);
-extern void primitive_textured_strip_2d(Fn800333A0Vertex *vertices, int count, int mode);
+extern void primitive_textured_strip_2d(BattleDrawTexturedPacketAtDepthVertex *vertices, int count, int mode);
 
-void battle_draw_textured_packet_at_depth(Fn800333A0Source *source, f32 depth) {
-    Fn800333A0Vertex vertices[4];
+void battle_draw_textured_packet_at_depth(BattleDrawTexturedPacketAtDepthSource *source, f32 depth) {
+    BattleDrawTexturedPacketAtDepthVertex vertices[4];
 
     render_texture_select_list(&default_texture_list);
     render_texture_bind_by_key((void *)0x1869E);

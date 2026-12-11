@@ -3,12 +3,12 @@ typedef unsigned int u32;
 typedef unsigned char u8;
 typedef float f32;
 
-typedef struct Fn801F570CState {
+typedef struct ScriptCmdWaitTicksState {
     char pad_0[0x4];
     s32 field_04;
     char pad_8[0x14];
     u32 cursor;
-} Fn801F570CState;
+} ScriptCmdWaitTicksState;
 
 extern f32 lbl_8034C168;
 extern s32 script_wait_tick_count;
@@ -22,7 +22,7 @@ extern f32 script_eval_expression(u8 **cursor);
  * Waits N ticks: stores N in script_wait_tick_count and clears the record flags
  * (blocking); each tick counts script_wait_tick_elapsed up and finishes at N.
  */
-s32 script_cmd_wait_ticks(u32 flags, Fn801F570CState *state) {
+s32 script_cmd_wait_ticks(u32 flags, ScriptCmdWaitTicksState *state) {
     u32 local_flags;
     u8 *cursor;
     s32 count;

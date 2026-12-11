@@ -3,16 +3,16 @@ typedef int s32;
 
 typedef void (*Fn80130378Callback)(void);
 
-typedef struct Fn80130378State {
+typedef struct ShipRankPanelCreateTaskState {
     u8 pad[0x24];
     u8 *bytes;
-} Fn80130378State;
+} ShipRankPanelCreateTaskState;
 
 extern void *task_layer4;
-extern Fn80130378State *ship_rank_panel;
+extern ShipRankPanelCreateTaskState *ship_rank_panel;
 extern void ship_rank_panel_task(void);
 
-extern Fn80130378State *task_set_task(void *, Fn80130378Callback);
+extern ShipRankPanelCreateTaskState *task_set_task(void *, Fn80130378Callback);
 extern u8 *arena_allocate_tracked(s32);
 
 /* Create the panel task (callback ship_rank_panel_task) under the root task and

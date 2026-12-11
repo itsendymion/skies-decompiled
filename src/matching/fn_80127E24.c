@@ -1,7 +1,7 @@
 typedef unsigned int u32;
 typedef unsigned char u8;
 
-typedef struct Fn80127E24State {
+typedef struct ShipSelectorRecordSettleState {
     u8 pad_00[0x24];
     u32 flags_24;
     u8 pad_28[0x10];
@@ -14,13 +14,13 @@ typedef struct Fn80127E24State {
     u32 value_60;
     u32 value_64;
     u32 value_68;
-} Fn80127E24State;
+} ShipSelectorRecordSettleState;
 
 extern void ship_path_sample_forward(float *output, int mode, float angle);
 extern int ship_positions_within_10_then_sample(void *unused, float first_angle, float second_angle);
 
-void ship_selector_record_settle(Fn80127E24State *state,
-                 Fn80127E24State *nested,
+void ship_selector_record_settle(ShipSelectorRecordSettleState *state,
+                 ShipSelectorRecordSettleState *nested,
                  u32 mask) {
     ship_path_sample_forward(state->transform_38, 1, 0.0f);
 

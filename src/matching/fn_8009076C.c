@@ -4,17 +4,17 @@ typedef signed short s16;
 typedef signed int s32;
 typedef float f32;
 
-typedef struct Fn8009076CPosition {
+typedef struct EffectQuadDrawPosition {
     f32 x;
     f32 y;
     f32 z;
-} Fn8009076CPosition;
+} EffectQuadDrawPosition;
 
 /* The 4-vertex quad object initialised by effect_quad_init. */
-typedef struct Fn8009076CRender {
+typedef struct EffectQuadDrawRender {
     void *texture_00;
     u8 pad_04[0x50];
-    Fn8009076CPosition *positions_54;
+    EffectQuadDrawPosition *positions_54;
     u32 *colors_58;
     s16 *coords_5C;
     s32 count_60;
@@ -27,16 +27,16 @@ typedef struct Fn8009076CRender {
     f32 scale_x_7C;
     f32 scale_y_80;
     f32 scale_z_84;
-} Fn8009076CRender;
+} EffectQuadDrawRender;
 
-typedef struct Fn8009076CVertex {
+typedef struct EffectQuadDrawVertex {
     f32 x;
     f32 y;
     f32 z;
     f32 s;
     f32 t;
     u32 color;
-} Fn8009076CVertex;
+} EffectQuadDrawVertex;
 
 extern const f32 lbl_80348B4C;
 
@@ -58,12 +58,12 @@ extern void render_matrix_pop(void);
    camera_face_matrix_all(0, 0, 0, 0) (mode 0) or render_matrix_rotate_zyx with the render's two
    words, and the scale, then
    draws the four vertices. */
-void effect_quad_draw(s32 mode, Fn8009076CRender *render)
+void effect_quad_draw(s32 mode, EffectQuadDrawRender *render)
 {
     u32 order[4] = {0, 3, 1, 2};
-    Fn8009076CVertex vertices[4];
+    EffectQuadDrawVertex vertices[4];
     s32 i;
-    Fn8009076CVertex *vertex;
+    EffectQuadDrawVertex *vertex;
 
     vertex = vertices;
     for (i = 0; i < 4; i++) {

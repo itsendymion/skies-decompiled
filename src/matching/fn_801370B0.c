@@ -4,13 +4,13 @@ typedef signed int s32;
 typedef unsigned char u8;
 typedef unsigned int u32;
 
-typedef struct Fn801370B0Record {
+typedef struct ShipOptionMenuNavigateRecord {
     u8 pad_00[0x0C];
     u32 buttons_0C;
     u8 pad_10[0x14];
-} Fn801370B0Record;
+} ShipOptionMenuNavigateRecord;
 
-typedef struct Fn801370B0Menu {
+typedef struct ShipOptionMenuNavigateMenu {
     u8 pad_00[6];
     s8 page_06;
     s8 cursor_07;
@@ -19,14 +19,14 @@ typedef struct Fn801370B0Menu {
     u8 pad_0B[5];
     s8 slots_10[6];
     s16 value_16;
-} Fn801370B0Menu;
+} ShipOptionMenuNavigateMenu;
 
-typedef struct Fn801370B0Query {
+typedef struct ShipOptionMenuNavigateQuery {
     u8 *state;
     s32 enabled;
-} Fn801370B0Query;
+} ShipOptionMenuNavigateQuery;
 
-extern Fn801370B0Record lbl_8030A6D4[];
+extern ShipOptionMenuNavigateRecord lbl_8030A6D4[];
 extern s32 active_pad_index;
 
 extern void ship_battle_list_set_highlighted_row(s8 cursor);
@@ -38,7 +38,7 @@ extern u8 *sound_effect_play(s32 priority, s8 index, s8 variant);
 
 static inline s32 fn_801370B0_item_enabled(s32 index)
 {
-    Fn801370B0Query query;
+    ShipOptionMenuNavigateQuery query;
     s32 valid;
 
     query.enabled = 0;
@@ -66,7 +66,7 @@ static inline s32 wrap_slot(s32 cursor)
     return cursor;
 }
 
-static inline s32 find_slot(Fn801370B0Menu *menu, s32 cursor, s32 step)
+static inline s32 find_slot(ShipOptionMenuNavigateMenu *menu, s32 cursor, s32 step)
 {
     s32 i;
 
@@ -79,7 +79,7 @@ static inline s32 find_slot(Fn801370B0Menu *menu, s32 cursor, s32 step)
     return cursor;
 }
 
-static inline s32 next_cursor(Fn801370B0Menu *menu)
+static inline s32 next_cursor(ShipOptionMenuNavigateMenu *menu)
 {
     s32 direction;
     s32 cursor;
@@ -102,7 +102,7 @@ static inline s32 next_cursor(Fn801370B0Menu *menu)
     return cursor;
 }
 
-static inline s32 next_page(Fn801370B0Menu *menu)
+static inline s32 next_page(ShipOptionMenuNavigateMenu *menu)
 {
     s32 direction;
     s32 current;
@@ -142,7 +142,7 @@ static inline s32 next_page(Fn801370B0Menu *menu)
     return page;
 }
 
-void ship_option_menu_navigate(Fn801370B0Menu *menu)
+void ship_option_menu_navigate(ShipOptionMenuNavigateMenu *menu)
 {
     s32 cursor;
     s32 page;

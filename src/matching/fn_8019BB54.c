@@ -5,24 +5,24 @@ typedef signed int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn8019BB54Object {
+typedef struct SequencePanelDrawCountersAltObject {
     u8 pad_00[0x2C];
     f32 x;
     f32 y;
     u8 pad_34[0x40];
     f32 scale;
-} Fn8019BB54Object;
+} SequencePanelDrawCountersAltObject;
 
-typedef struct Fn8019BB54Status {
+typedef struct SequencePanelDrawCountersAltStatus {
     u8 pad_00[0x25];
     u8 count_25;
     u8 pad_26[2];
     u32 value_28;
-} Fn8019BB54Status;
+} SequencePanelDrawCountersAltStatus;
 
 extern s16 lbl_802EBCC0[];
 extern const char *lbl_802EBCB0[];
-extern Fn8019BB54Status lbl_8030741C;
+extern SequencePanelDrawCountersAltStatus lbl_8030741C;
 extern f32 lbl_8034B578;
 __declspec(section ".sdata2") extern char lbl_8034B588[];
 __declspec(section ".sdata2") extern char lbl_8034B598[];
@@ -37,7 +37,7 @@ extern struct Fn801E2EE4Node *text_queue_at_position(s16 x, s16 y, const char *t
 struct Fn801E3010Node;
 extern struct Fn801E3010Node *text_add_debug_line(s16 x, s16 y, const char *format, ...);
 
-void sequence_panel_draw_counters_alt(Fn8019BB54Object *self) {
+void sequence_panel_draw_counters_alt(SequencePanelDrawCountersAltObject *self) {
     s32 pos_x;
     s32 pos_y;
     f32 saved;

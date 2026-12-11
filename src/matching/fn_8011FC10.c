@@ -3,7 +3,7 @@ typedef unsigned int u32;
 typedef unsigned char u8;
 typedef float f32;
 
-typedef struct Fn8011FC10Input {
+typedef struct DiscoveryParticlesSeedInput {
     f32 x;
     f32 y;
     f32 z;
@@ -24,9 +24,9 @@ typedef struct Fn8011FC10Input {
     u32 value_4C;
     f32 spread;
     u32 color_54;
-} Fn8011FC10Input;
+} DiscoveryParticlesSeedInput;
 
-typedef struct Fn8011FC10Vertex {
+typedef struct DiscoveryParticlesSeedVertex {
     f32 x0;
     f32 y0;
     f32 z0;
@@ -43,16 +43,16 @@ typedef struct Fn8011FC10Vertex {
     f32 y3;
     f32 z3;
     u32 color3;
-} Fn8011FC10Vertex;
+} DiscoveryParticlesSeedVertex;
 
-typedef struct Fn8011FC10State {
+typedef struct DiscoveryParticlesSeedState {
     u32 flags;
     s32 mode;
     u8 pad_08[0x14];
-    Fn8011FC10Vertex *vertices;
-    Fn8011FC10Input *inputs;
+    DiscoveryParticlesSeedVertex *vertices;
+    DiscoveryParticlesSeedInput *inputs;
     s32 count;
-} Fn8011FC10State;
+} DiscoveryParticlesSeedState;
 
 extern s32 game_rand(void);
 extern u32 lbl_8034A030;
@@ -60,14 +60,14 @@ static const f32 lbl_8034A038 = 0.0f;
 static const f32 lbl_8034A068 = 3.0517578125e-05f;
 static const f32 lbl_8034A070 = 2.0f;
 static const double lbl_8034A0A8 = 0.5;
-extern void discovery_particles_rotate(Fn8011FC10State *state);
+extern void discovery_particles_rotate(DiscoveryParticlesSeedState *state);
 
-void discovery_particles_seed(Fn8011FC10State *state)
+void discovery_particles_seed(DiscoveryParticlesSeedState *state)
 {
     s32 i;
-    Fn8011FC10Input *input;
-    Fn8011FC10Vertex *current;
-    Fn8011FC10Vertex *vertex;
+    DiscoveryParticlesSeedInput *input;
+    DiscoveryParticlesSeedVertex *current;
+    DiscoveryParticlesSeedVertex *vertex;
     u32 *randomValues;
     s32 j;
     s32 randomNumber;

@@ -3,15 +3,15 @@ typedef signed short s16;
 typedef signed int s32;
 typedef unsigned char u8;
 
-typedef struct Fn801BE608Row {
+typedef struct DiscoveryRankForLevelRow {
     char pad_00[0x0E];
     u8 upper_0E;
     u8 lower_0F;
     char pad_10[0x18];
-} Fn801BE608Row;
+} DiscoveryRankForLevelRow;
 
 extern u8 lbl_803473BE;
-extern Fn801BE608Row discovery_entries[];
+extern DiscoveryRankForLevelRow discovery_entries[];
 
 static inline s32 row_level_rank(s16 index)
 {

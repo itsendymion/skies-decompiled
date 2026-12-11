@@ -4,14 +4,14 @@ typedef signed int s32;
 typedef unsigned char u8;
 typedef unsigned int u32;
 
-typedef struct Fn8005C188Resource {
+typedef struct BattleCommandTokushutaikiTaskResource {
     u8 pad_00[0x10];
     u32 flags_10;
     s16 first_14;
     s16 second_16;
-} Fn8005C188Resource;
+} BattleCommandTokushutaikiTaskResource;
 
-typedef struct Fn8005C188State {
+typedef struct BattleCommandTokushutaikiTaskState {
     u8 index_00;
     u8 pad_01[0x05];
     s16 mode_06;
@@ -21,49 +21,49 @@ typedef struct Fn8005C188State {
     u32 flags_F0;
     u8 pad_F4[0x110];
     s16 alternate_204;
-} Fn8005C188State;
+} BattleCommandTokushutaikiTaskState;
 
-typedef struct Fn8005C188Middle {
+typedef struct BattleCommandTokushutaikiTaskMiddle {
     u8 pad_00[0x4C];
-    Fn8005C188State *state_4C;
-} Fn8005C188Middle;
+    BattleCommandTokushutaikiTaskState *state_4C;
+} BattleCommandTokushutaikiTaskMiddle;
 
-typedef struct Fn8005C188Owner {
+typedef struct BattleCommandTokushutaikiTaskOwner {
     u8 pad_00[0x24];
-    Fn8005C188Middle *middle_24;
-} Fn8005C188Owner;
+    BattleCommandTokushutaikiTaskMiddle *middle_24;
+} BattleCommandTokushutaikiTaskOwner;
 
-typedef struct Fn8005C188Payload {
+typedef struct BattleCommandTokushutaikiTaskPayload {
     u8 pad_00[0x04];
-    Fn8005C188Owner *owner_04;
+    BattleCommandTokushutaikiTaskOwner *owner_04;
     u8 pad_08[0x04];
-    Fn8005C188Resource *resource_0C;
-} Fn8005C188Payload;
+    BattleCommandTokushutaikiTaskResource *resource_0C;
+} BattleCommandTokushutaikiTaskPayload;
 
-typedef struct Fn8005C188Task {
+typedef struct BattleCommandTokushutaikiTaskTask {
     u8 pad_00[0x18];
     u8 flags_18;
     u8 state_19;
     u8 pad_1A[0x0A];
-    Fn8005C188Payload *payload_24;
-} Fn8005C188Task;
+    BattleCommandTokushutaikiTaskPayload *payload_24;
+} BattleCommandTokushutaikiTaskTask;
 
-typedef struct Fn8005C188Globals {
+typedef struct BattleCommandTokushutaikiTaskGlobals {
     u8 pad_00[0x1C4];
     s32 pending_1C4;
-} Fn8005C188Globals;
+} BattleCommandTokushutaikiTaskGlobals;
 
-extern Fn8005C188Globals battle_state;
+extern BattleCommandTokushutaikiTaskGlobals battle_state;
 extern s32 current_battle_phase;
 
-extern s32 battle_actor_find_record(Fn8005C188Middle *middle, s16 first, s16 second);
+extern s32 battle_actor_find_record(BattleCommandTokushutaikiTaskMiddle *middle, s16 first, s16 second);
 extern s32 battle_slot_status_bits(u8 index, u32 mask);
-extern s32 battle_character_restart_looping_motion(Fn8005C188Owner *owner);
+extern s32 battle_character_restart_looping_motion(BattleCommandTokushutaikiTaskOwner *owner);
 
-void battle_command_tokushutaiki_task(Fn8005C188Task *task) {
-    Fn8005C188Payload *payload = task->payload_24;
-    Fn8005C188Middle *middle = payload->owner_04->middle_24;
-    Fn8005C188State *state = middle->state_4C;
+void battle_command_tokushutaiki_task(BattleCommandTokushutaikiTaskTask *task) {
+    BattleCommandTokushutaikiTaskPayload *payload = task->payload_24;
+    BattleCommandTokushutaikiTaskMiddle *middle = payload->owner_04->middle_24;
+    BattleCommandTokushutaikiTaskState *state = middle->state_4C;
 
     switch (task->state_19) {
     case 0: {

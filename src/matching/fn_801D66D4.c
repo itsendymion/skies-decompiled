@@ -1,31 +1,31 @@
 typedef unsigned int u32;
 
-typedef struct Fn801D66D4InitData {
+typedef struct MenuSpriteModelLoadInitData {
     u32 field_00;
     u32 field_04;
     u32 field_08;
     u32 field_0C;
     u32 field_10;
-} Fn801D66D4InitData;
+} MenuSpriteModelLoadInitData;
 
-typedef struct Fn801D66D4Holder {
+typedef struct MenuSpriteModelLoadHolder {
     unsigned char pad_00[0x20];
     void *resource_20;
-} Fn801D66D4Holder;
+} MenuSpriteModelLoadHolder;
 
-typedef struct Fn801D66D4Owner {
+typedef struct MenuSpriteModelLoadOwner {
     unsigned char pad_00[4];
-    Fn801D66D4Holder *holder_04;
-} Fn801D66D4Owner;
+    MenuSpriteModelLoadHolder *holder_04;
+} MenuSpriteModelLoadOwner;
 
-extern Fn801D66D4InitData lbl_802C4478;
-extern Fn801D66D4Owner *model_load_with_textures(Fn801D66D4InitData *init);
-extern Fn801D66D4Owner *menu_sprite_model;
+extern MenuSpriteModelLoadInitData lbl_802C4478;
+extern MenuSpriteModelLoadOwner *model_load_with_textures(MenuSpriteModelLoadInitData *init);
+extern MenuSpriteModelLoadOwner *menu_sprite_model;
 extern void texture_cache_register_list(void *resource);
 
 void menu_sprite_model_load(void) {
-    Fn801D66D4InitData init;
-    Fn801D66D4InitData *init_ptr = &init;
+    MenuSpriteModelLoadInitData init;
+    MenuSpriteModelLoadInitData *init_ptr = &init;
 
     *init_ptr = lbl_802C4478;
     menu_sprite_model = model_load_with_textures(init_ptr);

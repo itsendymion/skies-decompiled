@@ -5,14 +5,14 @@ typedef unsigned short u16;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn801F8F7CBlock {
+typedef struct ScriptCmdPostType6Tag1aBlock {
     u32 field_00;
     u8 pad_04[0x14];
     u16 field_18;
     u16 field_1A;
-} Fn801F8F7CBlock;
+} ScriptCmdPostType6Tag1aBlock;
 
-typedef struct Fn801F8F7CState {
+typedef struct ScriptCmdPostType6Tag1aState {
     u8 pad_00[0x8];
     s32 field_08;
     u8 pad_0C[0x4];
@@ -23,30 +23,30 @@ typedef struct Fn801F8F7CState {
     void *field_24;
     void *field_28;
     void *field_2C;
-    Fn801F8F7CBlock *block_30;
-} Fn801F8F7CState;
+    ScriptCmdPostType6Tag1aBlock *block_30;
+} ScriptCmdPostType6Tag1aState;
 
-typedef struct Fn801F8F7CGlobal {
+typedef struct ScriptCmdPostType6Tag1aGlobal {
     u8 pad_00[0x8];
     s16 field_08;
-} Fn801F8F7CGlobal;
+} ScriptCmdPostType6Tag1aGlobal;
 
 __declspec(section ".sdata2") extern const f32 lbl_8034C1A0;
-extern Fn801F8F7CGlobal field_script_state;
+extern ScriptCmdPostType6Tag1aGlobal field_script_state;
 extern char lbl_802D4958[];
 extern char lbl_802D4978[];
 extern f32 script_eval_expression(u8 **cursor);
-extern Fn801F8F7CBlock *arena_allocate_counted_list0(s32 heap, u32 size);
+extern ScriptCmdPostType6Tag1aBlock *arena_allocate_counted_list0(s32 heap, u32 size);
 extern void debug_print_compiled_out(const char *format, ...);
 extern s32 field_message_post(void *arg0, void *arg1, void *arg2, void *arg3);
-extern void script_command_post_object(Fn801F8F7CState *state, u32 type, u32 identifier,
-                        u32 tag, u32 instance, Fn801F8F7CBlock *block);
+extern void script_command_post_object(ScriptCmdPostType6Tag1aState *state, u32 type, u32 identifier,
+                        u32 tag, u32 instance, ScriptCmdPostType6Tag1aBlock *block);
 
-s32 script_cmd_post_type6_tag1a(u32 flags, Fn801F8F7CState *state)
+s32 script_cmd_post_type6_tag1a(u32 flags, ScriptCmdPostType6Tag1aState *state)
 {
     u16 flag_bits;
     u8 *cursor;
-    Fn801F8F7CBlock *block;
+    ScriptCmdPostType6Tag1aBlock *block;
     s32 value;
 
     flag_bits = (u16)flags;

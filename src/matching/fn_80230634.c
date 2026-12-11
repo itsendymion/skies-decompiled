@@ -5,12 +5,12 @@ typedef unsigned short u16;
 typedef unsigned char u8;
 typedef float f32;
 
-typedef struct Fn80230634Input {
+typedef struct ChunkEditMeasureVertexDistancesInput {
     u8 pad_00[4];
     void *data_04;
-} Fn80230634Input;
+} ChunkEditMeasureVertexDistancesInput;
 
-typedef struct Fn80230634Path {
+typedef struct ChunkEditMeasureVertexDistancesPath {
     f32 x_00;
     f32 y_04;
     f32 z_08;
@@ -18,15 +18,15 @@ typedef struct Fn80230634Path {
     f32 *distances_14;
     u8 pad_18[0x0C];
     s8 mode_24;
-} Fn80230634Path;
+} ChunkEditMeasureVertexDistancesPath;
 
 extern u8 vertex_chunk_stride_words[];
 
-extern s32 chunk_edit_find_chunk(u8 kind, const Fn80230634Input *input, s16 **cursor);
+extern s32 chunk_edit_find_chunk(u8 kind, const ChunkEditMeasureVertexDistancesInput *input, s16 **cursor);
 extern void *arena_allocate_tracked(s32 size);
 extern f32 math_signed_sqrt(f32 value);
 
-s32 chunk_edit_measure_vertex_distances(const Fn80230634Input *input, Fn80230634Path *path) {
+s32 chunk_edit_measure_vertex_distances(const ChunkEditMeasureVertexDistancesInput *input, ChunkEditMeasureVertexDistancesPath *path) {
     u16 i;
     s16 count;
     s16 kind;

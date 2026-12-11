@@ -1,21 +1,21 @@
 typedef signed int s32;
 
-typedef struct Fn801558B0Input {
+typedef struct ShipScriptStoreAssociationInput {
     s32 index;
     s32 words[4];
-} Fn801558B0Input;
+} ShipScriptStoreAssociationInput;
 
-typedef struct Fn801558B0Entry {
+typedef struct ShipScriptStoreAssociationEntry {
     s32 active;
     s32 words[4];
-} Fn801558B0Entry;
+} ShipScriptStoreAssociationEntry;
 
-extern Fn801558B0Entry *ship_associations;
+extern ShipScriptStoreAssociationEntry *ship_associations;
 
 /* Script consumer (script_op_ship_association): stores four words into association record
  * input->index (unchecked, 32 records) and marks it active. */
-void ship_script_store_association(Fn801558B0Input *input) {
-    Fn801558B0Entry *entry = &ship_associations[input->index];
+void ship_script_store_association(ShipScriptStoreAssociationInput *input) {
+    ShipScriptStoreAssociationEntry *entry = &ship_associations[input->index];
 
     entry->words[0] = input->words[0];
     entry->words[1] = input->words[1];

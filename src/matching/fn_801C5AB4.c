@@ -1,11 +1,11 @@
 typedef signed int s32;
 typedef float f32;
 
-typedef struct Fn801C5AB4Vector {
+typedef struct ActorRecordRotationAnglesVector {
     s32 x;
     s32 y;
     s32 z;
-} Fn801C5AB4Vector;
+} ActorRecordRotationAnglesVector;
 
 #define INNER(object) (*(void **)((char *)(object) + 0x1C8))
 #define INNER_COMPONENT(object, offset) \
@@ -13,7 +13,7 @@ typedef struct Fn801C5AB4Vector {
 
 extern const f32 lbl_8034BBE4;
 
-void actor_record_rotation_angles(void *object, Fn801C5AB4Vector *output) {
+void actor_record_rotation_angles(void *object, ActorRecordRotationAnglesVector *output) {
     s32 valid = object != 0 && INNER(object) != 0;
 
     if (!valid) {

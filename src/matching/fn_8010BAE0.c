@@ -2,8 +2,8 @@ typedef signed short s16;
 typedef unsigned char u8;
 typedef unsigned short u16;
 
-typedef struct Fn8010BAE0Node {
-    struct Fn8010BAE0Node *next_00;
+typedef struct MessageWindowParseSpeakerNode {
+    struct MessageWindowParseSpeakerNode *next_00;
     void *field_04;
     unsigned int color_08;
     float field_0C;
@@ -12,28 +12,28 @@ typedef struct Fn8010BAE0Node {
     s16 field_16;
     s16 span_18;
     u8 text_1A[1];
-} Fn8010BAE0Node;
+} MessageWindowParseSpeakerNode;
 
-typedef struct Fn8010BAE0State {
+typedef struct MessageWindowParseSpeakerState {
     u8 pad_00[0x36];
     s16 field_36;
-} Fn8010BAE0State;
+} MessageWindowParseSpeakerState;
 
-typedef struct Fn8010BAE0Cursor {
+typedef struct MessageWindowParseSpeakerCursor {
     u8 *cursor_00;
-} Fn8010BAE0Cursor;
+} MessageWindowParseSpeakerCursor;
 
-extern u16 text_read_character_code(Fn8010BAE0Cursor *state);
-extern Fn8010BAE0Node *message_window_append_text_node(Fn8010BAE0State *state, int length);
+extern u16 text_read_character_code(MessageWindowParseSpeakerCursor *state);
+extern MessageWindowParseSpeakerNode *message_window_append_text_node(MessageWindowParseSpeakerState *state, int length);
 extern void *memcpy(void *destination, const void *source, unsigned int length);
 extern const float lbl_80349C8C;
 
-void message_window_parse_speaker(Fn8010BAE0State *state, Fn8010BAE0Cursor *cursor) {
+void message_window_parse_speaker(MessageWindowParseSpeakerState *state, MessageWindowParseSpeakerCursor *cursor) {
     u8 *saved;
     u16 code;
     int length;
     s16 count;
-    Fn8010BAE0Node *node;
+    MessageWindowParseSpeakerNode *node;
 
     saved = cursor->cursor_00;
     code = text_read_character_code(cursor);

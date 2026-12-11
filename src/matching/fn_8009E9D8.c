@@ -3,9 +3,9 @@ typedef signed int s32;
 typedef unsigned int u32;
 typedef unsigned char u8;
 
-typedef struct Fn8009E9D8Node Fn8009E9D8Node;
+typedef struct NinjaTreeFindNthNode NinjaTreeFindNthNode;
 
-struct Fn8009E9D8Node {
+struct NinjaTreeFindNthNode {
     u32 flags;
     u8 pad_04[0x4];
     f32 field_08;
@@ -17,14 +17,14 @@ struct Fn8009E9D8Node {
     f32 field_20;
     f32 field_24;
     f32 field_28;
-    Fn8009E9D8Node *field_2C;
-    Fn8009E9D8Node *field_30;
+    NinjaTreeFindNthNode *field_2C;
+    NinjaTreeFindNthNode *field_30;
 };
 
 extern u32 pose_sample_channels;
 extern u32 ninja_tree_node_counter;
 extern s32 pose_sample_rest_only;
-extern Fn8009E9D8Node *ninja_tree_found_node;
+extern NinjaTreeFindNthNode *ninja_tree_found_node;
 extern u8 ninja_tree_node_matrix[];
 extern u8 ninja_tree_rotation_matrix[];
 extern u8 lbl_802B0EDC[];
@@ -50,7 +50,7 @@ extern void render_matrix_copy_current_out(void *arg0);
  * ninja_tree_rotation_matrix (rotation only). The node whose pre-order number
  * (ninja_tree_node_counter) equals `arg2` is recorded with its world position and
  * rotation in arg3[0]/arg3[1]. */
-Fn8009E9D8Node *ninja_tree_find_nth(Fn8009E9D8Node *arg0, void *arg1, u32 arg2, u32 *arg3) {
+NinjaTreeFindNthNode *ninja_tree_find_nth(NinjaTreeFindNthNode *arg0, void *arg1, u32 arg2, u32 *arg3) {
     f32 position[3];
     f32 angles[3];
     u32 words[3];

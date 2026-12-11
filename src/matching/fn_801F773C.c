@@ -3,54 +3,54 @@ typedef unsigned int u32;
 typedef signed int s32;
 typedef float f32;
 
-typedef struct Fn801F773CVector {
+typedef struct ScriptCameraPathAdvanceVector {
     f32 x;
     f32 y;
     f32 z;
-} Fn801F773CVector;
+} ScriptCameraPathAdvanceVector;
 
-typedef struct Fn801F773CPair {
-    Fn801F773CVector *vectors[2];
-} Fn801F773CPair;
+typedef struct ScriptCameraPathAdvancePair {
+    ScriptCameraPathAdvanceVector *vectors[2];
+} ScriptCameraPathAdvancePair;
 
-typedef struct Fn801F773CState {
+typedef struct ScriptCameraPathAdvanceState {
     u32 count;
     u32 index;
     s32 *times;
-    Fn801F773CVector **first;
-    Fn801F773CPair *second;
-    Fn801F773CVector **third;
-    Fn801F773CPair *fourth;
+    ScriptCameraPathAdvanceVector **first;
+    ScriptCameraPathAdvancePair *second;
+    ScriptCameraPathAdvanceVector **third;
+    ScriptCameraPathAdvancePair *fourth;
     f32 *angles;
-} Fn801F773CState;
+} ScriptCameraPathAdvanceState;
 
-typedef struct Fn801F773CGlobal {
+typedef struct ScriptCameraPathAdvanceGlobal {
     u8 pad_0000[0x18FC];
-    Fn801F773CVector vector_18FC;
+    ScriptCameraPathAdvanceVector vector_18FC;
     s32 angles_1908[3];
-    Fn801F773CState *state_1914;
+    ScriptCameraPathAdvanceState *state_1914;
     s32 time_1918;
-} Fn801F773CGlobal;
+} ScriptCameraPathAdvanceGlobal;
 
-extern Fn801F773CGlobal field_script_state;
+extern ScriptCameraPathAdvanceGlobal field_script_state;
 extern const f32 lbl_8034C188;
 
 extern void bezier_cubic_evaluate(f32 first, f32 second,
-                        Fn801F773CVector *a,
-                        Fn801F773CVector *b,
-                        Fn801F773CVector *c,
-                        Fn801F773CVector *d,
-                        Fn801F773CVector *out);
-extern void points_to_rotation(Fn801F773CVector *first,
-                        Fn801F773CVector *second,
+                        ScriptCameraPathAdvanceVector *a,
+                        ScriptCameraPathAdvanceVector *b,
+                        ScriptCameraPathAdvanceVector *c,
+                        ScriptCameraPathAdvanceVector *d,
+                        ScriptCameraPathAdvanceVector *out);
+extern void points_to_rotation(ScriptCameraPathAdvanceVector *first,
+                        ScriptCameraPathAdvanceVector *second,
                         s32 *out);
 
 #pragma fp_contract on
 void script_camera_path_advance(void)
 {
-    Fn801F773CGlobal *global;
-    Fn801F773CState *state;
-    Fn801F773CVector local;
+    ScriptCameraPathAdvanceGlobal *global;
+    ScriptCameraPathAdvanceState *state;
+    ScriptCameraPathAdvanceVector local;
 
     global = &field_script_state;
     state = global->state_1914;

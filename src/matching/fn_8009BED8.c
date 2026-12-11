@@ -10,7 +10,7 @@ typedef struct Vec3 {
     f32 z;
 } Vec3;
 
-typedef struct Fn8009BED8Config {
+typedef struct SlidingObjectTaskConfig {
     u32 kind_00;
     u8 pad_04[0x20];
     u32 argument_24;
@@ -18,23 +18,23 @@ typedef struct Fn8009BED8Config {
     s32 y_2C;
     s32 z_30;
     u32 duration_34;
-} Fn8009BED8Config;
+} SlidingObjectTaskConfig;
 
-typedef struct Fn8009BED8Resource {
+typedef struct SlidingObjectTaskResource {
     u8 pad_00[0x10];
-    Fn8009BED8Config *config_10;
+    SlidingObjectTaskConfig *config_10;
     u8 pad_14[0x30];
     Vec3 base_44;
-} Fn8009BED8Resource;
+} SlidingObjectTaskResource;
 
-typedef struct Fn8009BED8Attach {
+typedef struct SlidingObjectTaskAttach {
     u8 pad_00[0x14];
     s16 field_14;
     u8 pad_16[2];
     Vec3 *target_18;
-} Fn8009BED8Attach;
+} SlidingObjectTaskAttach;
 
-typedef struct Fn8009BED8Object {
+typedef struct SlidingObjectTaskObject {
     u8 pad_000[0x38];
     Vec3 position_38;
     u32 rotation_44;
@@ -43,29 +43,29 @@ typedef struct Fn8009BED8Object {
     u8 pad_050[0x130];
     s32 timer_180;
     u8 pad_184[0x38];
-    Fn8009BED8Attach *attach_1BC;
+    SlidingObjectTaskAttach *attach_1BC;
     u8 pad_1C0[8];
-    Fn8009BED8Resource *resource_1C8;
-} Fn8009BED8Object;
+    SlidingObjectTaskResource *resource_1C8;
+} SlidingObjectTaskObject;
 
-typedef struct Fn8009BED8Task {
+typedef struct SlidingObjectTaskTask {
     u8 pad_00[0x19];
     u8 state_19;
     u8 pad_1A[0xA];
-    Fn8009BED8Object *object_24;
-} Fn8009BED8Task;
+    SlidingObjectTaskObject *object_24;
+} SlidingObjectTaskTask;
 
-typedef struct Fn8009BED8Record {
+typedef struct SlidingObjectTaskRecord {
     u8 pad_00[8];
     u32 state_08;
-} Fn8009BED8Record;
+} SlidingObjectTaskRecord;
 
-extern s32 route_object_shown(Fn8009BED8Object *object);
-extern Fn8009BED8Record *field_record_find_first(s32 kind, u32 argument);
-extern void object_textures_register(Fn8009BED8Object *object);
-extern void route_task_release_models(Fn8009BED8Task *task);
-extern void route_object_draw_plain_wrapped(Fn8009BED8Object *object);
-extern void collision_list_update_world(Fn8009BED8Attach *attach);
+extern s32 route_object_shown(SlidingObjectTaskObject *object);
+extern SlidingObjectTaskRecord *field_record_find_first(s32 kind, u32 argument);
+extern void object_textures_register(SlidingObjectTaskObject *object);
+extern void route_task_release_models(SlidingObjectTaskTask *task);
+extern void route_object_draw_plain_wrapped(SlidingObjectTaskObject *object);
+extern void collision_list_update_world(SlidingObjectTaskAttach *attach);
 extern void render_matrix_push(void);
 extern void light_bank1_to_view_space(void);
 extern void light_bank2_to_view_space(void);
@@ -74,7 +74,7 @@ extern void render_matrix_rotate_zyx(void *matrix, u32 x, u32 y, u32 z);
 extern void render_matrix_transform_point(void *matrix, Vec3 *in, Vec3 *out);
 extern void render_matrix_pop(void);
 
-static inline void place_object(Fn8009BED8Object *object, Vec3 *offset, Vec3 *rotated)
+static inline void place_object(SlidingObjectTaskObject *object, Vec3 *offset, Vec3 *rotated)
 {
     render_matrix_push();
     light_bank1_to_view_space();
@@ -88,7 +88,7 @@ static inline void place_object(Fn8009BED8Object *object, Vec3 *offset, Vec3 *ro
     object->position_38.z = object->resource_1C8->base_44.z + rotated->z;
 }
 
-static inline void sync_attach(Fn8009BED8Object *object)
+static inline void sync_attach(SlidingObjectTaskObject *object)
 {
     if (object->attach_1BC != 0) {
         object->attach_1BC->target_18->x = object->position_38.x;
@@ -99,11 +99,11 @@ static inline void sync_attach(Fn8009BED8Object *object)
     }
 }
 
-void sliding_object_task(Fn8009BED8Task *task)
+void sliding_object_task(SlidingObjectTaskTask *task)
 {
-    Fn8009BED8Object *object = task->object_24;
-    Fn8009BED8Config *config;
-    Fn8009BED8Record *record;
+    SlidingObjectTaskObject *object = task->object_24;
+    SlidingObjectTaskConfig *config;
+    SlidingObjectTaskRecord *record;
     Vec3 rotated;
     Vec3 offset;
     f32 total;

@@ -4,43 +4,43 @@ typedef unsigned int u32;
 typedef signed int s32;
 typedef float f32;
 
-typedef struct Fn801BECA8Resource {
+typedef struct ShopScreenFourChoiceMenuResource {
     u8 pad_00[0x40];
     u8 active_40;
-} Fn801BECA8Resource;
+} ShopScreenFourChoiceMenuResource;
 
-typedef struct Fn801BECA8ResourceWrap {
+typedef struct ShopScreenFourChoiceMenuResourceWrap {
     u8 pad_00[0x28];
-    Fn801BECA8Resource *resource_28;
-} Fn801BECA8ResourceWrap;
+    ShopScreenFourChoiceMenuResource *resource_28;
+} ShopScreenFourChoiceMenuResourceWrap;
 
-typedef struct Fn801BECA8Data {
+typedef struct ShopScreenFourChoiceMenuData {
     u8 field_00;
     u8 selection_01;
     u8 state_02;
     u8 field_03;
     u8 pad_04[0x1F4];
-    Fn801BECA8ResourceWrap *resource_1F8;
-    Fn801BECA8ResourceWrap *resource_1FC;
+    ShopScreenFourChoiceMenuResourceWrap *resource_1F8;
+    ShopScreenFourChoiceMenuResourceWrap *resource_1FC;
     u32 field_200;
-    Fn801BECA8ResourceWrap *resource_204;
-    Fn801BECA8ResourceWrap *resource_208;
-    Fn801BECA8ResourceWrap *resource_20C;
-    Fn801BECA8ResourceWrap *resource_210;
-} Fn801BECA8Data;
+    ShopScreenFourChoiceMenuResourceWrap *resource_204;
+    ShopScreenFourChoiceMenuResourceWrap *resource_208;
+    ShopScreenFourChoiceMenuResourceWrap *resource_20C;
+    ShopScreenFourChoiceMenuResourceWrap *resource_210;
+} ShopScreenFourChoiceMenuData;
 
-typedef struct Fn801BECA8Owner {
+typedef struct ShopScreenFourChoiceMenuOwner {
     u8 pad_00[0x19];
     u8 outer_state_19;
     u8 pad_1A[0x0A];
-    Fn801BECA8Data *data_24;
-} Fn801BECA8Owner;
+    ShopScreenFourChoiceMenuData *data_24;
+} ShopScreenFourChoiceMenuOwner;
 
-typedef struct Fn801BECA8Input {
+typedef struct ShopScreenFourChoiceMenuInput {
     u32 buttons_00;
     u32 field_04;
     u32 buttons_08;
-} Fn801BECA8Input;
+} ShopScreenFourChoiceMenuInput;
 
 extern const f32 lbl_8034BB88;
 extern const f32 lbl_8034BB8C;
@@ -49,24 +49,24 @@ extern const f32 lbl_8034BB94;
 extern const f32 lbl_8034BB98;
 extern const f32 lbl_8034BB9C;
 extern const f32 lbl_8034BBA0;
-extern Fn801BECA8Input *pad_record_table[];
+extern ShopScreenFourChoiceMenuInput *pad_record_table[];
 
-extern void panel_record_set_animation_state(Fn801BECA8Resource *resource, s32 command,
+extern void panel_record_set_animation_state(ShopScreenFourChoiceMenuResource *resource, s32 command,
                         s32 subcode);
-extern s32 panel_record_is_animating(Fn801BECA8Resource *resource);
-extern void panel_record_start_transition(Fn801BECA8Resource *resource, s32 command, f32 value,
+extern s32 panel_record_is_animating(ShopScreenFourChoiceMenuResource *resource);
+extern void panel_record_start_transition(ShopScreenFourChoiceMenuResource *resource, s32 command, f32 value,
                         s32 subcode);
-extern void panel_record_start_y_move(Fn801BECA8Resource *resource, s32 command, f32 value,
+extern void panel_record_start_y_move(ShopScreenFourChoiceMenuResource *resource, s32 command, f32 value,
                         s32 subcode);
 extern s32 menu_input_fires(s32 port, s32 button);
 extern void menu_sound_play(s32 value);
 extern void menu_sound_play_replacing(s32 value);
-extern void shop_release_child_visuals(Fn801BECA8Owner *owner);
+extern void shop_release_child_visuals(ShopScreenFourChoiceMenuOwner *owner);
 
 #define RESOURCE(data, member) ((data)->member->resource_28)
 #define data (owner->data_24)
 
-void shop_screen_four_choice_menu(Fn801BECA8Owner *owner)
+void shop_screen_four_choice_menu(ShopScreenFourChoiceMenuOwner *owner)
 {
     u16 command;
 

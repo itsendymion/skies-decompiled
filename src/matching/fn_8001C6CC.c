@@ -3,24 +3,24 @@ typedef signed short s16;
 typedef signed int s32;
 typedef unsigned char u8;
 
-typedef struct Fn8001C6CCHeader {
+typedef struct BattleCharacterActionArchiveNameHeader {
     u8 pad_00[0x10];
     char *name_10;
     u8 pad_14[0x38];
     s16 *record_4C;
-} Fn8001C6CCHeader;
+} BattleCharacterActionArchiveNameHeader;
 
-typedef struct Fn8001C6CCObject {
+typedef struct BattleCharacterActionArchiveNameObject {
     u8 pad_00[0x24];
-    Fn8001C6CCHeader *header_24;
-} Fn8001C6CCObject;
+    BattleCharacterActionArchiveNameHeader *header_24;
+} BattleCharacterActionArchiveNameObject;
 
 extern s8 battle_name_classify_six_pairs(char *name);
 extern s16 battle_action_id_range_group(s16 id);
 extern void fn_8025CB24(char *buffer, char *format, ...);
 extern void fn_8025F120(char *destination, char *source);
 
-void battle_character_action_archive_name(Fn8001C6CCObject *object, s16 kind, s16 variant, char *name)
+void battle_character_action_archive_name(BattleCharacterActionArchiveNameObject *object, s16 kind, s16 variant, char *name)
 {
     char letter;
     s16 *record;

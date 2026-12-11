@@ -1,38 +1,38 @@
 typedef signed int s32;
 typedef unsigned int u32;
 
-typedef struct Fn80226EFCNode {
+typedef struct CaptureReloadTextureNode {
     u32 id;
-} Fn80226EFCNode;
+} CaptureReloadTextureNode;
 
-typedef struct Fn80226EFCEntry {
+typedef struct CaptureReloadTextureEntry {
     char pad_00[0x0C];
-    Fn80226EFCNode *node;
-} Fn80226EFCEntry;
+    CaptureReloadTextureNode *node;
+} CaptureReloadTextureEntry;
 
-typedef struct Fn80226EFCState {
+typedef struct CaptureReloadTextureState {
     char pad_00[0x08];
-    Fn80226EFCEntry *entry;
-} Fn80226EFCState;
+    CaptureReloadTextureEntry *entry;
+} CaptureReloadTextureState;
 
-typedef struct Fn80226EFCManager {
-    Fn80226EFCState *state;
+typedef struct CaptureReloadTextureManager {
+    CaptureReloadTextureState *state;
     s32 active;
-} Fn80226EFCManager;
+} CaptureReloadTextureManager;
 
 extern void *capture_file_name;
-extern Fn80226EFCState capture_texture;
-extern Fn80226EFCManager default_texture_list;
-extern Fn80226EFCEntry *texture_cache_records;
+extern CaptureReloadTextureState capture_texture;
+extern CaptureReloadTextureManager default_texture_list;
+extern CaptureReloadTextureEntry *texture_cache_records;
 extern s32 texture_cache_found_index;
 
 extern void *file_load_whole(void *arg0);
 extern void arena_free_list0_clone(void *arg0);
-extern s32 texture_cache_register_gvr(Fn80226EFCState *state, u32 id, void *arg2);
-extern void render_texture_release_list(Fn80226EFCManager *manager);
+extern s32 texture_cache_register_gvr(CaptureReloadTextureState *state, u32 id, void *arg2);
+extern void render_texture_release_list(CaptureReloadTextureManager *manager);
 
 s32 capture_reload_texture(void) {
-    Fn80226EFCEntry *entry;
+    CaptureReloadTextureEntry *entry;
     void *handle;
     s32 index;
     s32 result = 0;
@@ -46,12 +46,12 @@ s32 capture_reload_texture(void) {
 
 #pragma unroll 4
         for (index = 0; index < 0x400; index++) {
-            Fn80226EFCNode *node = entry->node;
+            CaptureReloadTextureNode *node = entry->node;
             if (node != 0 && node->id == 0x1869E) {
                 texture_cache_found_index = index;
                 goto found;
             }
-            entry = (Fn80226EFCEntry *)((char *)entry + 0x18);
+            entry = (CaptureReloadTextureEntry *)((char *)entry + 0x18);
         }
         entry = 0;
 

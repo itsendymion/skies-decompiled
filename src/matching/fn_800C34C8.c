@@ -1,24 +1,24 @@
 typedef unsigned char u8;
 
-typedef struct Fn800C34C8Inner {
+typedef struct FieldObjectRegisterTexturesInner {
     u8 pad_00[0x04];
     void *field_04;
-} Fn800C34C8Inner;
+} FieldObjectRegisterTexturesInner;
 
-typedef struct Fn800C34C8Middle {
+typedef struct FieldObjectRegisterTexturesMiddle {
     u8 pad_00[0x20];
-    Fn800C34C8Inner *inner_20;
-} Fn800C34C8Middle;
+    FieldObjectRegisterTexturesInner *inner_20;
+} FieldObjectRegisterTexturesMiddle;
 
-typedef struct Fn800C34C8Outer {
+typedef struct FieldObjectRegisterTexturesOuter {
     u8 pad_000[0x1C8];
-    Fn800C34C8Middle *middle_1C8;
-} Fn800C34C8Outer;
+    FieldObjectRegisterTexturesMiddle *middle_1C8;
+} FieldObjectRegisterTexturesOuter;
 
-extern void texture_cache_register_list(Fn800C34C8Inner *inner);
+extern void texture_cache_register_list(FieldObjectRegisterTexturesInner *inner);
 
-int field_object_register_textures(Fn800C34C8Outer *outer) {
-    Fn800C34C8Middle *middle = outer->middle_1C8;
+int field_object_register_textures(FieldObjectRegisterTexturesOuter *outer) {
+    FieldObjectRegisterTexturesMiddle *middle = outer->middle_1C8;
 
     if (middle != 0 && middle->inner_20 != 0 &&
         middle->inner_20->field_04 != 0) {

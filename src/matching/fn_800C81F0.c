@@ -3,41 +3,41 @@ typedef signed int s32;
 typedef unsigned char u8;
 typedef unsigned int u32;
 
-typedef struct Fn800C81F0Resource {
+typedef struct MapCellLoaderTaskResource {
     s32 count_00;
-} Fn800C81F0Resource;
+} MapCellLoaderTaskResource;
 
-typedef struct Fn800C81F0Payload {
+typedef struct MapCellLoaderTaskPayload {
     u8 previous_00;
     u8 pad_01[3];
     s32 x_04;
     s32 y_08;
     s32 z_0C;
-    Fn800C81F0Resource *resource_10;
+    MapCellLoaderTaskResource *resource_10;
     void *handle_14;
     void *tasks_18;
     s32 stopping_1C;
     s32 word_20;
-} Fn800C81F0Payload;
+} MapCellLoaderTaskPayload;
 
-typedef struct Fn800C81F0Task {
+typedef struct MapCellLoaderTaskTask {
     u8 pad_00[0x18];
     u8 flags_18;
     u8 state_19;
     u8 pad_1A[0x0A];
-    Fn800C81F0Payload *payload_24;
-} Fn800C81F0Task;
+    MapCellLoaderTaskPayload *payload_24;
+} MapCellLoaderTaskTask;
 
-typedef struct Fn800C81F0Position {
+typedef struct MapCellLoaderTaskPosition {
     s32 x_00;
     s32 y_04;
     s32 z_08;
-} Fn800C81F0Position;
+} MapCellLoaderTaskPosition;
 
 /* The map-cell loader's private tables (6 rows x 7 columns), held together
  * in one section base by retail (translation-unit-local objects): the loaded
  * resource per cell, the cell's file name and the per-cell status character. */
-static Fn800C81F0Resource *world_cell_file_requests[6][7];
+static MapCellLoaderTaskResource *world_cell_file_requests[6][7];
 static char world_cell_file_names[6][7][0x10];
 static u8 world_cell_load_status[6][7];
 extern u8 *player_actor;
@@ -47,17 +47,17 @@ extern s32 world_cell_object_count;
 extern char *field_directory;
 __declspec(section ".sdata2") extern const char lbl_803491AC[];
 
-extern s8 map_cell_offset_classify(void *position, Fn800C81F0Position *state);
+extern s8 map_cell_offset_classify(void *position, MapCellLoaderTaskPosition *state);
 extern void *arena_allocate_counted_flagged_list0(s32 value, u32 size);
 extern int fn_8025CB24(char *destination, const char *format, ...);
-extern Fn800C81F0Resource *model_load_with_textures(char *name);
-extern s32 map_cell_spawn_batch(Fn800C81F0Task *task, u32 selector);
+extern MapCellLoaderTaskResource *model_load_with_textures(char *name);
+extern s32 map_cell_spawn_batch(MapCellLoaderTaskTask *task, u32 selector);
 extern void field_data_register_mode1(s32 first, void *second, void *third);
 extern s32 model_load_background_flag(void);
-extern void *model_load_start_background(Fn800C81F0Task *task, char *name);
+extern void *model_load_start_background(MapCellLoaderTaskTask *task, char *name);
 extern s32 model_load_background_status(void *handle);
-extern Fn800C81F0Resource *model_load_take_background(void *handle);
-extern s32 map_cell_run_objects(Fn800C81F0Payload *payload, s32 expire);
+extern MapCellLoaderTaskResource *model_load_take_background(void *handle);
+extern s32 map_cell_run_objects(MapCellLoaderTaskPayload *payload, s32 expire);
 extern void field_data_drop_node(void *resource);
 extern void arena_free_list0_clone(void *resource);
 extern void texture_cache_release_archive(void *resource, s32 flag);
@@ -67,7 +67,7 @@ extern void field_data_drop_node_twin(void *resource);
 /* Matching-only emission-order aids: the retail unit lays the resource table
  * and the name table out before the status bytes because earlier functions of
  * the unit touch them first; the selector drops these helpers' text. */
-Fn800C81F0Resource *(*fn_800C81F0_resources(void))[7]
+MapCellLoaderTaskResource *(*fn_800C81F0_resources(void))[7]
 {
     return world_cell_file_requests;
 }
@@ -77,12 +77,12 @@ char (*fn_800C81F0_names(void))[7][0x10]
     return world_cell_file_names;
 }
 
-void map_cell_loader_task(Fn800C81F0Task *task)
+void map_cell_loader_task(MapCellLoaderTaskTask *task)
 {
-    Fn800C81F0Payload *payload;
+    MapCellLoaderTaskPayload *payload;
     s8 result;
     u8 flag;
-    Fn800C81F0Position position;
+    MapCellLoaderTaskPosition position;
     char name[0x4C];
 
     if (player_actor == 0) {

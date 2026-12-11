@@ -3,15 +3,15 @@ typedef unsigned int u32;
 typedef signed short s16;
 typedef signed int s32;
 
-typedef struct Fn80209238Input {
+typedef struct ScriptCreateObjectsTag1dAllSlotsInput {
     u32 field_00;
     u32 field_04;
     u32 field_08;
     u32 field_0C;
     u32 field_10;
-} Fn80209238Input;
+} ScriptCreateObjectsTag1dAllSlotsInput;
 
-typedef struct Fn80209238Record {
+typedef struct ScriptCreateObjectsTag1dAllSlotsRecord {
     s32 active;
     u32 field_04;
     u32 field_08;
@@ -20,31 +20,31 @@ typedef struct Fn80209238Record {
     u16 field_12;
     u32 field_14;
     u32 field_18;
-    Fn80209238Input *cursor_1C;
+    ScriptCreateObjectsTag1dAllSlotsInput *cursor_1C;
     u32 field_20;
     u32 field_24;
     u32 field_28;
     u32 field_2C;
     u32 field_30;
-} Fn80209238Record;
+} ScriptCreateObjectsTag1dAllSlotsRecord;
 
-typedef struct Fn80209238Global {
+typedef struct ScriptCreateObjectsTag1dAllSlotsGlobal {
     u32 fields_00[6];
     struct {
         s32 active;
         u32 field_04;
     } entries[0x100];
-} Fn80209238Global;
+} ScriptCreateObjectsTag1dAllSlotsGlobal;
 
-extern Fn80209238Global field_script_state;
-extern Fn80209238Input lbl_802D4D40;
-extern s16 script_cmd_create_objects_tag1d(u32 flags, Fn80209238Record *record);
-extern int script_task_record_insert(Fn80209238Record *record);
+extern ScriptCreateObjectsTag1dAllSlotsGlobal field_script_state;
+extern ScriptCreateObjectsTag1dAllSlotsInput lbl_802D4D40;
+extern s16 script_cmd_create_objects_tag1d(u32 flags, ScriptCreateObjectsTag1dAllSlotsRecord *record);
+extern int script_task_record_insert(ScriptCreateObjectsTag1dAllSlotsRecord *record);
 
 void script_create_objects_tag1d_all_slots(u32 arg0, u32 arg1)
 {
-    Fn80209238Record record;
-    Fn80209238Input input;
+    ScriptCreateObjectsTag1dAllSlotsRecord record;
+    ScriptCreateObjectsTag1dAllSlotsInput input;
     s32 index;
 
     for (index = 0; index < 0x100; index++) {

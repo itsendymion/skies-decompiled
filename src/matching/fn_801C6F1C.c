@@ -2,7 +2,7 @@ typedef signed int s32;
 typedef unsigned char u8;
 typedef unsigned int u32;
 
-typedef struct Fn801C6F1CLoader {
+typedef struct AklzDecodeSliceLoader {
     s32 state_00;
     u8 pad_04[0x44];
     u8 *address_48;
@@ -22,9 +22,9 @@ typedef struct Fn801C6F1CLoader {
     u8 value_7E;
     u8 pad_7F;
     u32 flags_80;
-} Fn801C6F1CLoader;
+} AklzDecodeSliceLoader;
 
-static inline s32 fn_801C6F1C_read(Fn801C6F1CLoader *loader, u8 *out)
+static inline s32 fn_801C6F1C_read(AklzDecodeSliceLoader *loader, u8 *out)
 {
     if (loader->position_64 >= loader->length_60) {
         return 0;
@@ -35,7 +35,7 @@ static inline s32 fn_801C6F1C_read(Fn801C6F1CLoader *loader, u8 *out)
     return 1;
 }
 
-void aklz_decode_slice(Fn801C6F1CLoader *loader)
+void aklz_decode_slice(AklzDecodeSliceLoader *loader)
 {
     u8 value;
     u32 flags;

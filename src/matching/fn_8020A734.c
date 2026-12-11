@@ -5,13 +5,13 @@ typedef unsigned int u32;
 typedef unsigned char u8;
 typedef float f32;
 
-typedef struct Fn8020A734Block {
+typedef struct ScriptCmdPrintMesBlock {
     u32 field_00;
     s32 value_04;
     u8 *payload_08;
-} Fn8020A734Block;
+} ScriptCmdPrintMesBlock;
 
-typedef struct Fn8020A734State {
+typedef struct ScriptCmdPrintMesState {
     char pad_00[0x8];
     s32 field_08;
     char pad_0C[0x4];
@@ -22,34 +22,34 @@ typedef struct Fn8020A734State {
     void *field_24;
     void *field_28;
     void *field_2C;
-    Fn8020A734Block *block_30;
-} Fn8020A734State;
+    ScriptCmdPrintMesBlock *block_30;
+} ScriptCmdPrintMesState;
 
-typedef struct Fn8020A734Global {
+typedef struct ScriptCmdPrintMesGlobal {
     char pad_0000[0x8];
     s16 field_0008;
     char pad_000A[0x15BE];
     s32 field_15C8;
-} Fn8020A734Global;
+} ScriptCmdPrintMesGlobal;
 
 extern char lbl_802D4D40[];
 extern f32 lbl_8034C1E0;
-extern Fn8020A734Global field_script_state;
+extern ScriptCmdPrintMesGlobal field_script_state;
 
 extern f32 script_eval_expression(u8 **cursor);
 extern void debug_print_compiled_out(char *format, ...);
-extern Fn8020A734Block *arena_allocate_counted_list0(s32 heap, u32 size);
+extern ScriptCmdPrintMesBlock *arena_allocate_counted_list0(s32 heap, u32 size);
 extern s32 field_message_post(void *arg0, void *arg1, void *arg2, void *arg3);
-extern void script_command_post_object_unlinked(Fn8020A734State *state, s32 arg1, s32 arg2, s32 arg3, s16 arg4, Fn8020A734Block *block);
+extern void script_command_post_object_unlinked(ScriptCmdPrintMesState *state, s32 arg1, s32 arg2, s32 arg3, s16 arg4, ScriptCmdPrintMesBlock *block);
 extern u32 strlen(u8 *str);
 
 /* Script opcode 0x90 ("scptPRINT MES", script_opcode_table handler): post the text after
  * a 9 ... 0x1D label frame as a type-5 message with an optional value, then poll
  * until the message block reports state 2. */
-s32 script_cmd_print_mes(u32 flags, Fn8020A734State *state) {
+s32 script_cmd_print_mes(u32 flags, ScriptCmdPrintMesState *state) {
     u8 *cursor;
     u8 *record;
-    Fn8020A734Block *block;
+    ScriptCmdPrintMesBlock *block;
     s32 value;
     u8 *payload;
     char *message_base;

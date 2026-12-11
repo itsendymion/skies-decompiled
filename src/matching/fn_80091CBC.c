@@ -38,7 +38,7 @@ typedef struct CollisionResource {
     Vec3f *position;
 } CollisionResource;
 
-typedef struct Object80091CBC {
+typedef struct CameraProbeStepTowardObject {
     u8 pad_000[0xD0];
     f32 radius_D0;
     u8 pad_0D4[0x1C];
@@ -49,14 +49,14 @@ typedef struct Object80091CBC {
     CollisionResource *resource_128;
     u8 pad_12C[0x9C];
     Hit24 hits_1C8[6];
-} Object80091CBC;
+} CameraProbeStepTowardObject;
 
-typedef struct Global80091CBC {
+typedef struct CameraProbeStepTowardGlobal {
     u8 pad_00[0x10];
     void *field_10;
     u8 pad_14[8];
     void *field_1C;
-} Global80091CBC;
+} CameraProbeStepTowardGlobal;
 
 extern const f32 lbl_80348B58;
 extern const f64 lbl_80348B70;
@@ -66,7 +66,7 @@ extern const f32 lbl_80348B98;
 extern const f32 lbl_80348B9C;
 extern const f32 lbl_80348BA0;
 extern const f32 lbl_80348BA4;
-extern Global80091CBC collision_match_context;
+extern CameraProbeStepTowardGlobal collision_match_context;
 
 extern f32 math_signed_sqrt(f32 value);
 extern f64 fn_802629B0(f32 y, f64 x);
@@ -121,7 +121,7 @@ extern s32 camera_probe_wall_crossing(Vec3f *result, const Vec3f *start,
 
 #pragma fp_contract on
 f32 camera_probe_step_toward(s32 rotation[3], s32 yaw_delta, const Vec3f *target,
-                 Object80091CBC *object)
+                 CameraProbeStepTowardObject *object)
 {
     Hit24 probe[2];
     Segment18 segment_a;

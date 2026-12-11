@@ -4,7 +4,7 @@ typedef signed short s16;
 typedef signed int s32;
 typedef float f32;
 
-typedef struct Fn801F2A34Record {
+typedef struct PartyMemberSetExperienceRecord {
     u8 pad_00[0x0B];
     s8 level_0B;
     u8 pad_0C;
@@ -20,9 +20,9 @@ typedef struct Fn801F2A34Record {
     f32 mp_growth_28;
     u8 pad_2C[0x0E];
     s16 stats_3A[5];
-} Fn801F2A34Record;
+} PartyMemberSetExperienceRecord;
 
-typedef struct Fn801F2A34Growth {
+typedef struct PartyMemberSetExperienceGrowth {
     u8 pad_00[0x1E];
     s16 hp_1E;
     u8 pad_20[0x0C];
@@ -32,21 +32,21 @@ typedef struct Fn801F2A34Growth {
     u8 pad_6A[0x02];
     f32 rate_6C[5];
     u8 pad_80[0x18];
-} Fn801F2A34Growth;
+} PartyMemberSetExperienceGrowth;
 
-typedef struct Fn801F2A34State {
+typedef struct PartyMemberSetExperienceState {
     u8 pad_00[0x18];
     s32 next_18;
-} Fn801F2A34State;
+} PartyMemberSetExperienceState;
 
-typedef struct Fn801F2A34Table {
+typedef struct PartyMemberSetExperienceTable {
     s32 exp_00[0x63];
-} Fn801F2A34Table;
+} PartyMemberSetExperienceTable;
 
 extern u8 game_progress[];
 extern u8 party_derived_stats[];
-extern Fn801F2A34Table *growth_tables;
-extern Fn801F2A34Growth character_records[];
+extern PartyMemberSetExperienceTable *growth_tables;
+extern PartyMemberSetExperienceGrowth character_records[];
 extern s8 level_pairs[][2];
 
 extern const f32 lbl_8034C140;
@@ -67,9 +67,9 @@ s32 party_member_set_experience(s32 member, s32 exp)
     s32 old;
     s32 k;
     s32 gained;
-    Fn801F2A34State *state;
-    Fn801F2A34Record *record;
-    Fn801F2A34Growth *growth;
+    PartyMemberSetExperienceState *state;
+    PartyMemberSetExperienceRecord *record;
+    PartyMemberSetExperienceGrowth *growth;
     s32 *entry;
     f32 target;
     f32 part;
@@ -79,10 +79,10 @@ s32 party_member_set_experience(s32 member, s32 exp)
     s8 mp;
     s32 gain;
 
-    record = (Fn801F2A34Record *)(game_progress + member * 0x5C);
+    record = (PartyMemberSetExperienceRecord *)(game_progress + member * 0x5C);
     old = record->exp_24;
     entry = growth_tables[member].exp_00;
-    state = (Fn801F2A34State *)(party_derived_stats + member * 0x78);
+    state = (PartyMemberSetExperienceState *)(party_derived_stats + member * 0x78);
     growth = &character_records[member];
     if (exp > 99999999) {
         exp = 99999999;

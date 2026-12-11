@@ -1,11 +1,11 @@
 typedef unsigned int u32;
 
-typedef struct Fn801531DCState {
+typedef struct ShipAttachmentAttachResourceState {
     char pad0[0x4];
     void *handle;
     int timer;
     void *entry;
-} Fn801531DCState;
+} ShipAttachmentAttachResourceState;
 
 extern void *field_index_spawned_object(u32 id);
 extern void ship_resource_hook_missing_empty(u32 id);
@@ -16,7 +16,7 @@ extern void ship_record20_clear(void *self);
 
 /* Attaches the resource for `id` to an attachment sub-state for 120 frames,
  * releasing any previous one. Returns 0 only when the id does not resolve. */
-int ship_attachment_attach_resource(Fn801531DCState *self, u32 id) {
+int ship_attachment_attach_resource(ShipAttachmentAttachResourceState *self, u32 id) {
     void *entry;
 
     if (id != 0) {
@@ -43,7 +43,7 @@ int ship_attachment_attach_resource(Fn801531DCState *self, u32 id) {
 }
 
 /* Ends the current attachment, if any. */
-void ship_attachment_release(Fn801531DCState *self) {
+void ship_attachment_release(ShipAttachmentAttachResourceState *self) {
     if (self->entry != 0) {
         script_request_queue(self->handle);
         self->entry = 0;

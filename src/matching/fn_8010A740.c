@@ -3,17 +3,17 @@ typedef unsigned short u16;
 typedef unsigned char u8;
 typedef float f32;
 
-typedef struct RouteTask8010A740 RouteTask8010A740;
-typedef struct RouteRecord8010A740 RouteRecord8010A740;
+typedef struct ModifiHandlerTaskRouteTask ModifiHandlerTaskRouteTask;
+typedef struct ModifiHandlerTaskRouteRecord ModifiHandlerTaskRouteRecord;
 
-struct RouteTask8010A740 {
+struct ModifiHandlerTaskRouteTask {
     u8 pad_00[0x19];
     u8 state_19;
     u8 pad_1A[0x0A];
-    RouteRecord8010A740* record_24;
+    ModifiHandlerTaskRouteRecord* record_24;
 };
 
-struct RouteRecord8010A740 {
+struct ModifiHandlerTaskRouteRecord {
     u8 pad_000[0x170];
     u16 half_170;
     u16 half_172;
@@ -24,23 +24,23 @@ struct RouteRecord8010A740 {
 
 extern f32 lbl_80349C30;
 
-extern s32 modifi_callback13(RouteTask8010A740* task, RouteRecord8010A740* src);
-extern void actor_script_state_create(RouteTask8010A740* task);
-extern void script_handler_install(RouteRecord8010A740* record, s32 id, void* callback);
-extern void ship_route_select_pointer(RouteRecord8010A740* record, s32 id);
-extern s32 script_actor_step(RouteRecord8010A740* record);
-extern s32 fade_layer_object_shown(RouteRecord8010A740* record);
-extern void actor_apply_animation_offset(RouteRecord8010A740* record);
-extern void actor_script_state_free(RouteRecord8010A740* record);
-extern void route_task_release(RouteTask8010A740* task);
+extern s32 modifi_callback13(ModifiHandlerTaskRouteTask* task, ModifiHandlerTaskRouteRecord* src);
+extern void actor_script_state_create(ModifiHandlerTaskRouteTask* task);
+extern void script_handler_install(ModifiHandlerTaskRouteRecord* record, s32 id, void* callback);
+extern void ship_route_select_pointer(ModifiHandlerTaskRouteRecord* record, s32 id);
+extern s32 script_actor_step(ModifiHandlerTaskRouteRecord* record);
+extern s32 fade_layer_object_shown(ModifiHandlerTaskRouteRecord* record);
+extern void actor_apply_animation_offset(ModifiHandlerTaskRouteRecord* record);
+extern void actor_script_state_free(ModifiHandlerTaskRouteRecord* record);
+extern void route_task_release(ModifiHandlerTaskRouteTask* task);
 
 /*
  * "modifi" handler (lbl_802E2888): the "modifi2" setup and step without the
  * motion frame advance.
  */
-void modifi_handler_task(RouteTask8010A740* task) {
-    RouteRecord8010A740* record;
-    RouteRecord8010A740* initRecord;
+void modifi_handler_task(ModifiHandlerTaskRouteTask* task) {
+    ModifiHandlerTaskRouteRecord* record;
+    ModifiHandlerTaskRouteRecord* initRecord;
     s32 state;
     f32 zero;
 

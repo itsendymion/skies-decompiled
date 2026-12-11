@@ -2,22 +2,22 @@ typedef signed short s16;
 typedef signed int s32;
 typedef float f32;
 
-typedef struct Fn80028E28Stats {
+typedef struct BattleGaugeAnimateValueStats {
     char pad0[0x6];
     s16 field_06;
     s16 field_08;
     s16 field_0a;
-} Fn80028E28Stats;
+} BattleGaugeAnimateValueStats;
 
-typedef struct Fn80028E28State {
+typedef struct BattleGaugeAnimateValueState {
     s32 state;
     f32 field_04;
     f32 field_08;
     f32 field_0c;
     f32 field_10;
-} Fn80028E28State;
+} BattleGaugeAnimateValueState;
 
-extern Fn80028E28Stats *party_spirit;
+extern BattleGaugeAnimateValueStats *party_spirit;
 extern f32 battle_gauge_shown_value;
 extern f32 battle_gauge_value_step;
 extern f32 battle_gauge_target_value;
@@ -33,8 +33,8 @@ extern f32 lbl_803484A4;
  * (stats +0x8) and returns it. State 0 initialises, 1 tracks/animates over
  * about 39 calls per change, 2 settles immediately (set by battle_gauge_request_snap).
  */
-f32 battle_gauge_animate_value(Fn80028E28State *arg0) {
-    Fn80028E28Stats *stats;
+f32 battle_gauge_animate_value(BattleGaugeAnimateValueState *arg0) {
+    BattleGaugeAnimateValueStats *stats;
     f32 current;
     f32 step;
     f32 target;

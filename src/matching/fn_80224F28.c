@@ -4,40 +4,40 @@ typedef signed short s16;
 typedef signed int s32;
 typedef float f32;
 
-typedef struct Vec3f80224F28 {
+typedef struct GroundTestPositionVec3f {
     f32 x;
     f32 y;
     f32 z;
-} Vec3f80224F28;
+} GroundTestPositionVec3f;
 
-typedef struct Vec3i80224F28 {
+typedef struct GroundTestPositionVec3i {
     s32 x;
     s32 y;
     s32 z;
-} Vec3i80224F28;
+} GroundTestPositionVec3i;
 
-typedef struct Link80224F28 {
+typedef struct GroundTestPositionLink {
     void *value_00;
     s16 kind_04;
-} Link80224F28;
+} GroundTestPositionLink;
 
-typedef struct Resource80224F28 {
+typedef struct GroundTestPositionResource {
     u8 pad_00[8];
-    Link80224F28 *link_08;
+    GroundTestPositionLink *link_08;
     u8 pad_0C[0x10];
-    Vec3f80224F28 *position_1C;
-    Vec3f80224F28 *scale_20;
-    Vec3i80224F28 *rotation_24;
-    Vec3f80224F28 *position2_28;
-    Vec3i80224F28 *rotation2_2C;
-} Resource80224F28;
+    GroundTestPositionVec3f *position_1C;
+    GroundTestPositionVec3f *scale_20;
+    GroundTestPositionVec3i *rotation_24;
+    GroundTestPositionVec3f *position2_28;
+    GroundTestPositionVec3i *rotation2_2C;
+} GroundTestPositionResource;
 
-typedef struct State80224F28 {
+typedef struct GroundTestPositionState {
     u8 pad_00[0x24];
     u16 selector_24;
     u8 pad_26[0x0A];
     u16 flags_30;
-} State80224F28;
+} GroundTestPositionState;
 
 extern void render_matrix_push(void);
 extern void light_bank1_to_view_space(void);
@@ -54,10 +54,10 @@ extern s32 model_probe_triangle_at_or_below(void *arg0, void *value, void *state
 extern void render_matrix_pop(void);
 extern u16 ground_attribute_code_from_decimal(u16 value);
 
-s32 ground_test_position(Resource80224F28 *resource, void *arg1,
-                State80224F28 *state)
+s32 ground_test_position(GroundTestPositionResource *resource, void *arg1,
+                GroundTestPositionState *state)
 {
-    Link80224F28 *link;
+    GroundTestPositionLink *link;
     s32 result;
 
     link = resource->link_08;

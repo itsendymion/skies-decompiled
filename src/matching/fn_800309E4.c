@@ -1,23 +1,23 @@
 typedef signed int s32;
 typedef unsigned int u32;
 
-typedef struct Fn800309E4Node Fn800309E4Node;
+typedef struct BattleFrameRunTasksNode BattleFrameRunTasksNode;
 
-struct Fn800309E4Node {
+struct BattleFrameRunTasksNode {
     void (*callback)(void *);
     void *object;
     char pad_08[4];
-    Fn800309E4Node *next;
+    BattleFrameRunTasksNode *next;
 };
 
-typedef struct Fn800309E4Globals {
+typedef struct BattleFrameRunTasksGlobals {
     char pad_00[0x6C];
     u32 flags_6C;
     char pad_70[0x58];
-    Fn800309E4Node *head_C8;
-} Fn800309E4Globals;
+    BattleFrameRunTasksNode *head_C8;
+} BattleFrameRunTasksGlobals;
 
-extern Fn800309E4Globals battle_state;
+extern BattleFrameRunTasksGlobals battle_state;
 extern s32 current_battle_phase;
 
 extern void battle_actors_collect_flags_all(void);
@@ -28,7 +28,7 @@ extern void arena_free_list0_clone(void *value);
 extern void battle_deferred_queue_run(void);
 
 void battle_frame_run_tasks(void) {
-    Fn800309E4Node *node;
+    BattleFrameRunTasksNode *node;
 
     if (battle_state.flags_6C & 0x800) {
         battle_state.flags_6C &= ~0x800U;
@@ -57,7 +57,7 @@ void battle_frame_run_tasks(void) {
 
     node = battle_state.head_C8;
     while (node != 0) {
-        Fn800309E4Node *current = node;
+        BattleFrameRunTasksNode *current = node;
         node = node->next;
         arena_free_list0_clone(current);
     }

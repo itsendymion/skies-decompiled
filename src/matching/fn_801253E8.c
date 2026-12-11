@@ -5,26 +5,26 @@ typedef unsigned char u8;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn801253E8Basis {
+typedef struct ShipMapCursorStateStepBasis {
     f32 values[9];
-} Fn801253E8Basis;
+} ShipMapCursorStateStepBasis;
 
-typedef struct Fn801253E8Link {
+typedef struct ShipMapCursorStateStepLink {
     u8 pad_00[4];
     u32 count_04;
-} Fn801253E8Link;
+} ShipMapCursorStateStepLink;
 
-typedef struct Fn801253E8Object {
+typedef struct ShipMapCursorStateStepObject {
     u8 pad_00[0x38];
     f32 position_38[3];
     u8 pad_44[0xA4];
-    Fn801253E8Link *link_E8;
+    ShipMapCursorStateStepLink *link_E8;
     u8 pad_EC[0xA0];
     f32 limit_18C;
     f32 scale_190;
-} Fn801253E8Object;
+} ShipMapCursorStateStepObject;
 
-typedef struct Fn801253E8Record {
+typedef struct ShipMapCursorStateStepRecord {
     u8 pad_00[4];
     s8 kind_04;
     s8 active_05;
@@ -41,19 +41,19 @@ typedef struct Fn801253E8Record {
     f32 offset_130;
     u8 pad_134[4];
     s32 pending_138;
-} Fn801253E8Record;
+} ShipMapCursorStateStepRecord;
 
-typedef struct Fn801253E8State {
+typedef struct ShipMapCursorStateStepState {
     u8 pad_00[0xC0];
     u8 moved_C0;
-} Fn801253E8State;
+} ShipMapCursorStateStepState;
 
-extern Fn801253E8State script_byte_variables;
+extern ShipMapCursorStateStepState script_byte_variables;
 
-extern void ship_lane_table_sample(Fn801253E8Basis *out, s32 mode, f32 angle);
-extern void ship_object_copy_transform_state(Fn801253E8Object *object, Fn801253E8Record *record);
+extern void ship_lane_table_sample(ShipMapCursorStateStepBasis *out, s32 mode, f32 angle);
+extern void ship_object_copy_transform_state(ShipMapCursorStateStepObject *object, ShipMapCursorStateStepRecord *record);
 
-static inline s32 fn_801253E8_sync(Fn801253E8Object *object, Fn801253E8Record *record)
+static inline s32 fn_801253E8_sync(ShipMapCursorStateStepObject *object, ShipMapCursorStateStepRecord *record)
 {
     s16 i;
     s32 changed;
@@ -70,10 +70,10 @@ static inline s32 fn_801253E8_sync(Fn801253E8Object *object, Fn801253E8Record *r
     return changed;
 }
 
-void ship_map_cursor_state_step(Fn801253E8Object *object, Fn801253E8Record *record)
+void ship_map_cursor_state_step(ShipMapCursorStateStepObject *object, ShipMapCursorStateStepRecord *record)
 {
-    Fn801253E8Basis current;
-    Fn801253E8Basis next;
+    ShipMapCursorStateStepBasis current;
+    ShipMapCursorStateStepBasis next;
     s8 previous;
     s32 mode;
     s32 ready;

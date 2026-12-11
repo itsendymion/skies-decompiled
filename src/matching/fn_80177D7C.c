@@ -1,37 +1,37 @@
 typedef unsigned char u8;
 typedef unsigned int u32;
 
-typedef struct Fn80177D7CNode {
+typedef struct SelectionEditorMarkNodesReadyNode {
     u8 pad_00[0x24];
     u8 *payload_24;
-} Fn80177D7CNode;
+} SelectionEditorMarkNodesReadyNode;
 
-typedef struct Fn80177D7CRecord {
+typedef struct SelectionEditorMarkNodesReadyRecord {
     u8 pad_00[0x1C];
     u32 flags_1C;
-} Fn80177D7CRecord;
+} SelectionEditorMarkNodesReadyRecord;
 
-typedef struct Fn80177D7COwner {
+typedef struct SelectionEditorMarkNodesReadyOwner {
     u8 pad_00[0x24];
-    Fn80177D7CRecord **records_24;
-} Fn80177D7COwner;
+    SelectionEditorMarkNodesReadyRecord **records_24;
+} SelectionEditorMarkNodesReadyOwner;
 
-typedef struct Fn80177D7CConfig {
+typedef struct SelectionEditorMarkNodesReadyConfig {
     u8 pad_00[0x7C];
     u32 index_7C;
     u8 pad_80[0xEC];
     u32 index_16C;
-} Fn80177D7CConfig;
+} SelectionEditorMarkNodesReadyConfig;
 
-extern Fn80177D7CNode *menu_screen_table[];
-extern Fn80177D7CConfig menu_page_records;
-extern Fn80177D7COwner *field_menu_root;
+extern SelectionEditorMarkNodesReadyNode *menu_screen_table[];
+extern SelectionEditorMarkNodesReadyConfig menu_page_records;
+extern SelectionEditorMarkNodesReadyOwner *field_menu_root;
 
 extern void field_menu_release_node_boxes_and_modes(void);
 
 void selection_editor_mark_nodes_ready(void)
 {
-    Fn80177D7CRecord *state;
+    SelectionEditorMarkNodesReadyRecord *state;
     int i;
 
     state = field_menu_root->records_24[0];

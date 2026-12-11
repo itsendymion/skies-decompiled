@@ -8,13 +8,13 @@ typedef unsigned long long u64;
 typedef float f32;
 typedef double f64;
 
-typedef struct Fn801684E8Task Fn801684E8Task;
-typedef struct Fn801684E8Payload Fn801684E8Payload;
+typedef struct BoundSfxTaskRunTask BoundSfxTaskRunTask;
+typedef struct BoundSfxTaskRunPayload BoundSfxTaskRunPayload;
 
-struct Fn801684E8Task {
+struct BoundSfxTaskRunTask {
     void *callback_00;
-    Fn801684E8Task *next_04;
-    Fn801684E8Task *parent_08;
+    BoundSfxTaskRunTask *next_04;
+    BoundSfxTaskRunTask *parent_08;
     void *field_0c;
     s32 size_10;
     s32 index_14;
@@ -27,10 +27,10 @@ struct Fn801684E8Task {
     u8 field_1e;
     u8 field_1f;
     f32 value_20;
-    Fn801684E8Payload *payload_24;
+    BoundSfxTaskRunPayload *payload_24;
 };
 
-struct Fn801684E8Payload {
+struct BoundSfxTaskRunPayload {
     void *field_00;
     u32 sequence_04;
     s32 field_08;
@@ -46,29 +46,29 @@ struct Fn801684E8Payload {
     f32 value_20;
     f32 value_24;
     f32 value_28;
-    Fn801684E8Task *field_2c;
-    Fn801684E8Task *previous_30;
-    Fn801684E8Task *next_34;
+    BoundSfxTaskRunTask *field_2c;
+    BoundSfxTaskRunTask *previous_30;
+    BoundSfxTaskRunTask *next_34;
 };
 
-typedef struct Fn801684E8Manager {
+typedef struct BoundSfxTaskRunManager {
     u32 field_00;
     u32 field_04;
     u32 field_08;
     u32 field_0c;
     u32 field_10;
     u32 field_14;
-} Fn801684E8Manager;
+} BoundSfxTaskRunManager;
 
 extern s32 sfx_sequence_serial;
-extern Fn801684E8Task *sound_emitter_list;
+extern BoundSfxTaskRunTask *sound_emitter_list;
 extern u64 sound_emitter_pans;
-extern Fn801684E8Manager sfx_slot_table;
+extern BoundSfxTaskRunManager sfx_slot_table;
 extern const f32 lbl_8034AB4C;
 extern const f64 lbl_8034AB50;
 extern const f32 lbl_8034AB5C;
 
-extern s32 sfx_listener_volume_pan(Fn801684E8Payload *payload);
+extern s32 sfx_listener_volume_pan(BoundSfxTaskRunPayload *payload);
 extern void *sound_effect_play(s32 first, u8 second, u8 third);
 extern void sound_handle_set_volume(void *object, s32 value);
 extern s32 sound_handle_is_playing(void *object);
@@ -78,9 +78,9 @@ extern s32 ship_stats_table_update_stub(void *object);
 extern void bound_sfx_slots_service(void);
 extern f64 __fabs(f64 value);
 
-void bound_sfx_task_run(Fn801684E8Task *task)
+void bound_sfx_task_run(BoundSfxTaskRunTask *task)
 {
-    Fn801684E8Payload *payload;
+    BoundSfxTaskRunPayload *payload;
     s32 value;
     s32 end;
 

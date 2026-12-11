@@ -4,34 +4,34 @@ typedef unsigned int u32;
 typedef signed short s16;
 typedef signed int s32;
 
-typedef struct Fn801015ACStage {
+typedef struct StageHandlerFindStage {
     s32 kind_00;
     s32 number_04;
     s8 variant_08;
     u8 pad_09[0xB];
-} Fn801015ACStage;
+} StageHandlerFindStage;
 
-typedef struct Fn801015ACFlags {
+typedef struct StageHandlerFindFlags {
     u8 pad_00[0xC8];
     u32 flags_C8;
-} Fn801015ACFlags;
+} StageHandlerFindFlags;
 
-typedef struct Fn801015ACOptions {
+typedef struct StageHandlerFindOptions {
     u8 pad_00[6];
     u8 slot_06;
     u8 pad_07[0x11];
     s8 busy_18;
-} Fn801015ACOptions;
+} StageHandlerFindOptions;
 
-typedef struct Fn801015ACScript {
+typedef struct StageHandlerFindScript {
     s8 name_00[0x10];
     void (*handler_10)(void);
-} Fn801015ACScript;
+} StageHandlerFindScript;
 
-extern Fn801015ACStage party_route;
-extern Fn801015ACFlags event_flag_bits;
-extern Fn801015ACOptions script_byte_variables;
-extern Fn801015ACScript lbl_802E2888[];
+extern StageHandlerFindStage party_route;
+extern StageHandlerFindFlags event_flag_bits;
+extern StageHandlerFindOptions script_byte_variables;
+extern StageHandlerFindScript lbl_802E2888[];
 extern s8 stage_file_path[0x100];
 extern const char lbl_802B2440[];
 extern const char lbl_802B2374[];
@@ -72,7 +72,7 @@ extern void *arena_allocate_tracked(u32 size);
 /* Looks the stage script handler up by name (null when absent). */
 static inline void (*find_handler(const char *name))(void)
 {
-    Fn801015ACScript *script;
+    StageHandlerFindScript *script;
     s32 index;
 
     for (index = 0, script = lbl_802E2888; script->name_00[0] != 0; script++, index++) {

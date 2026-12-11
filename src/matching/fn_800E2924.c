@@ -1,44 +1,44 @@
 typedef unsigned char u8;
 typedef unsigned int u32;
 
-typedef struct Fn800E2924Resource {
+typedef struct MapDisplaySwitchShipResource {
     u32 pad_00;
     u32 state_04;
-} Fn800E2924Resource;
+} MapDisplaySwitchShipResource;
 
-typedef struct Fn800E2924Group {
+typedef struct MapDisplaySwitchShipGroup {
     u8 pad_00[0x20];
-    Fn800E2924Resource *resource_20;
-} Fn800E2924Group;
+    MapDisplaySwitchShipResource *resource_20;
+} MapDisplaySwitchShipGroup;
 
-typedef struct Fn800E2924Route {
+typedef struct MapDisplaySwitchShipRoute {
     u8 pad_000[0x1C8];
-    Fn800E2924Group *group_1C8;
+    MapDisplaySwitchShipGroup *group_1C8;
     u8 pad_1CC[0x40];
     u32 field_20C;
     u32 field_210;
     u8 pad_214[0x4C];
     void *callback_260;
-} Fn800E2924Route;
+} MapDisplaySwitchShipRoute;
 
-typedef struct Fn800E2924Ship {
+typedef struct MapDisplaySwitchShipShip {
     u8 pad_00[0x24];
-    Fn800E2924Route *route_24;
-} Fn800E2924Ship;
+    MapDisplaySwitchShipRoute *route_24;
+} MapDisplaySwitchShipShip;
 
 extern char lbl_802B19D4[];
 extern u32 minimap_dirty;
 extern short ship_map_shown;
 
-extern Fn800E2924Ship *field_record_spawned_object(u32 id);
+extern MapDisplaySwitchShipShip *field_record_spawned_object(u32 id);
 extern void debug_print_compiled_out(char *format, ...);
-extern void map_texture_copy_visited(Fn800E2924Route *route);
+extern void map_texture_copy_visited(MapDisplaySwitchShipRoute *route);
 extern void render_texture_select_list(void *resource);
 extern void render_texture_upload_part(int type, void *callback, u32 arg2, u32 arg3);
 
 void map_display_switch_ship(u32 id) {
-    Fn800E2924Ship *ship;
-    Fn800E2924Route *route;
+    MapDisplaySwitchShipShip *ship;
+    MapDisplaySwitchShipRoute *route;
 
     ship = field_record_spawned_object(id);
     if (ship == 0) {

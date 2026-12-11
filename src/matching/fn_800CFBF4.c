@@ -1,13 +1,13 @@
 typedef signed int s32;
 typedef float f32;
 
-typedef struct Fn800CFBF4Vector {
+typedef struct ShipForwardSpeedStepVector {
     f32 x;
     f32 y;
     f32 z;
-} Fn800CFBF4Vector;
+} ShipForwardSpeedStepVector;
 
-typedef struct Fn800CFBF4State {
+typedef struct ShipForwardSpeedStepState {
     unsigned char pad_000[0x44];
     s32 angle_044;
     s32 timer_048;
@@ -15,15 +15,15 @@ typedef struct Fn800CFBF4State {
     s32 angle_06C;
     unsigned char pad_070[0xF4];
     f32 value_164;
-} Fn800CFBF4State;
+} ShipForwardSpeedStepState;
 
-typedef struct Fn800CFBF4Packet {
+typedef struct ShipForwardSpeedStepPacket {
     unsigned char pad_000[0x08];
     f32 limit_008;
     f32 delta_00C;
     f32 angle_010;
     f32 value_014;
-} Fn800CFBF4Packet;
+} ShipForwardSpeedStepPacket;
 
 __declspec(section ".sdata2") extern const f32 lbl_80349310;
 __declspec(section ".sdata2") extern const f32 lbl_8034931C;
@@ -36,14 +36,14 @@ __declspec(section ".sdata2") extern const f32 lbl_80349364;
 extern double __fabs(double value);
 extern s32 angle_ease_toward(s32 target, s32 current, f32 step);
 extern s32 angle_difference_wrapped(s32 value, s32 offset);
-extern void rotation_length_vector(Fn800CFBF4Vector *output,
+extern void rotation_length_vector(ShipForwardSpeedStepVector *output,
                         const s32 rotation[3], f32 scale);
 
 #pragma fp_contract on
 
-f32 ship_forward_speed_step(Fn800CFBF4Vector *output,
-                Fn800CFBF4State *state,
-                Fn800CFBF4Packet *packet,
+f32 ship_forward_speed_step(ShipForwardSpeedStepVector *output,
+                ShipForwardSpeedStepState *state,
+                ShipForwardSpeedStepPacket *packet,
                 f32 rate) {
     f32 value;
     f32 adjustment;

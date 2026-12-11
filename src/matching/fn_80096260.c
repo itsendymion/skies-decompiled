@@ -12,7 +12,7 @@ typedef struct Vec3f {
     f32 z;
 } Vec3f;
 
-typedef struct Fn80096260Defaults {
+typedef struct CameraApplyViewRequestDefaults {
     u8 pad00[0x10];
     f32 x;
     f32 y;
@@ -20,9 +20,9 @@ typedef struct Fn80096260Defaults {
     u32 a;
     u32 b;
     u32 c;
-} Fn80096260Defaults;
+} CameraApplyViewRequestDefaults;
 
-typedef struct Fn80096260Input {
+typedef struct CameraApplyViewRequestInput {
     u8 kind;
     u8 flags;
     s16 options;
@@ -34,9 +34,9 @@ typedef struct Fn80096260Input {
     u32 field_38;
     u32 field_3C;
     s32 rotation[3];
-} Fn80096260Input;
+} CameraApplyViewRequestInput;
 
-typedef struct Fn80096260State {
+typedef struct CameraApplyViewRequestState {
     s16 kind;
     s16 flags;
     u8 pad04[0x4];
@@ -67,24 +67,24 @@ typedef struct Fn80096260State {
     f32 field_A8;
     u8 padB0[0x80];
     s16 field_12C;
-} Fn80096260State;
+} CameraApplyViewRequestState;
 
-extern Fn80096260Defaults live_camera;
+extern CameraApplyViewRequestDefaults live_camera;
 extern u8 party_route[];
 extern u8 *player_actor;
 extern const f32 lbl_80348B58;
 extern const f32 lbl_80348B6C;
 extern const f32 lbl_80348B80;
-extern void camera_basis_rebuild(Fn80096260State *state);
-extern void camera_basis_to_rotation(Fn80096260State *state);
+extern void camera_basis_rebuild(CameraApplyViewRequestState *state);
+extern void camera_basis_to_rotation(CameraApplyViewRequestState *state);
 extern void camera_actor_pose(void *state, Vec3f *position, Vec3f *rotation);
 extern void rotation_turn_fixed_pair(f32 *a, f32 *b, const s32 *rotation);
-extern void (*camera_kind_setup_handlers[])(Fn80096260State *, Fn80096260Input *);
+extern void (*camera_kind_setup_handlers[])(CameraApplyViewRequestState *, CameraApplyViewRequestInput *);
 
 /* Applies a pending view request (camera_request) to the camera state:
    resets from the live_camera defaults, copies the optional fields selected
    by the option bits, and runs the kind's setup handler. */
-void camera_apply_view_request(Fn80096260State *state, Fn80096260Input *input) {
+void camera_apply_view_request(CameraApplyViewRequestState *state, CameraApplyViewRequestInput *input) {
     Vec3f rotation;
     s16 zero = 0;
 

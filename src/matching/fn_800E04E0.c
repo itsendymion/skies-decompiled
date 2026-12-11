@@ -17,11 +17,11 @@ typedef struct {
     f32 field_190;
     char pad_194[0x4];
     u32 field_198;
-} Record800E04E0;
+} GateCallbackStartRecord;
 
 /* Route gate callback slot 2 "start": +0x18C = (f32)(+0xE8)->+4 - 1 or 0,
  * +0x190 = 0, sets the completion word. */
-void gate_callback_start(Record800E04E0 *arg0) {
+void gate_callback_start(GateCallbackStartRecord *arg0) {
     f32 value;
     InnerRecord *inner;
 

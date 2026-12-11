@@ -4,50 +4,50 @@ typedef unsigned int u32;
 typedef unsigned char u8;
 typedef float f32;
 
-typedef struct Fn8021E75CResource {
+typedef struct StatusWindowDrawItemIconResource {
     void *entries_00;
     u32 count_04;
-} Fn8021E75CResource;
+} StatusWindowDrawItemIconResource;
 
-typedef struct Fn8021E75CSource {
+typedef struct StatusWindowDrawItemIconSource {
     u32 color_00;
     u8 pad_04[0x16];
     s16 index_1A;
-} Fn8021E75CSource;
+} StatusWindowDrawItemIconSource;
 
-typedef struct Fn8021E75CContext {
+typedef struct StatusWindowDrawItemIconContext {
     u32 words[10];
-} Fn8021E75CContext;
+} StatusWindowDrawItemIconContext;
 
-typedef struct Fn8021E75CPacket {
+typedef struct StatusWindowDrawItemIconPacket {
     f32 x;
     f32 y;
     f32 depth;
     f32 u;
     f32 v;
     u32 color;
-} Fn8021E75CPacket;
+} StatusWindowDrawItemIconPacket;
 
 extern const char lbl_802D95B0[];
 extern const double lbl_8034C438;
 
-extern void draw_context_init_default(Fn8021E75CContext *context);
-extern int draw_context_push(const Fn8021E75CContext *context);
+extern void draw_context_init_default(StatusWindowDrawItemIconContext *context);
+extern int draw_context_push(const StatusWindowDrawItemIconContext *context);
 extern void draw_context_pop(int mode);
 extern void fn_8025CB24(char *destination, const char *format, ...);
 extern void render_texture_select_list(void *resource);
 extern int status_window_find_texture_by_prefix(void *resource, const signed char *name);
 extern void render_texture_bind_current_list(int index);
 extern f32 screen_depth_map_range(f32 depth);
-extern void primitive_textured_strip_2d(Fn8021E75CPacket *packet, int count, int mode);
+extern void primitive_textured_strip_2d(StatusWindowDrawItemIconPacket *packet, int count, int mode);
 
 void status_window_draw_item_icon(s16 x0, s16 y0, s16 x1, s16 y1,
-                 Fn8021E75CResource *resource, f32 depth,
-                 Fn8021E75CSource *source, int alternate)
+                 StatusWindowDrawItemIconResource *resource, f32 depth,
+                 StatusWindowDrawItemIconSource *source, int alternate)
 {
-    Fn8021E75CContext context;
+    StatusWindowDrawItemIconContext context;
     char name[0x10];
-    Fn8021E75CPacket packets[4];
+    StatusWindowDrawItemIconPacket packets[4];
     int i;
 
     draw_context_init_default(&context);

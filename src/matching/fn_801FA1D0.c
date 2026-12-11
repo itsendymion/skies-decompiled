@@ -4,10 +4,10 @@ typedef unsigned int u32;
 typedef unsigned short u16;
 typedef unsigned char u8;
 
-typedef struct Fn801FA1D0State {
+typedef struct ScriptCmdDispatchPrefixedState {
     u8 pad_00[0x1c];
     u32 cursor_1C;
-} Fn801FA1D0State;
+} ScriptCmdDispatchPrefixedState;
 
 extern char *sound_file_path_prefix;
 __declspec(section ".sdata2") extern const char lbl_8034C198[];
@@ -19,7 +19,7 @@ extern void sound_bank_load_and_wait(void *arg0);
 extern void fn_8025F0B0(char *dst, const char *src);
 extern void fn_8025F120(char *dst, const char *src);
 
-s32 script_cmd_dispatch_prefixed(u32 flags, Fn801FA1D0State *state)
+s32 script_cmd_dispatch_prefixed(u32 flags, ScriptCmdDispatchPrefixedState *state)
 {
     u16 masked_flags;
     u8 *base;

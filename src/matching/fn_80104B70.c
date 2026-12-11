@@ -2,21 +2,21 @@ typedef signed int s32;
 typedef unsigned char u8;
 typedef float f32;
 
-typedef struct RouteLink80104B70 RouteLink80104B70;
-typedef struct RouteSource80104B70 RouteSource80104B70;
-typedef struct RouteObject80104B70 RouteObject80104B70;
+typedef struct RisingParticleMoveDrawRouteLink RisingParticleMoveDrawRouteLink;
+typedef struct RisingParticleMoveDrawRouteSource RisingParticleMoveDrawRouteSource;
+typedef struct RisingParticleMoveDrawRouteObject RisingParticleMoveDrawRouteObject;
 
-struct RouteLink80104B70 {
+struct RisingParticleMoveDrawRouteLink {
     u8 pad_00[0x1C];
     f32 value_1C;
 };
 
-struct RouteSource80104B70 {
+struct RisingParticleMoveDrawRouteSource {
     u8 pad_00[0x24];
-    RouteLink80104B70 *link_24;
+    RisingParticleMoveDrawRouteLink *link_24;
 };
 
-struct RouteObject80104B70 {
+struct RisingParticleMoveDrawRouteObject {
     u8 pad_00[0x1C];
     f32 value_1C;
     u8 pad_20[0x18];
@@ -44,10 +44,10 @@ struct RouteObject80104B70 {
 };
 
 extern f32 fade_value_add_clamped(f32 value, f32 delta);
-extern s32 fade_layer_object_shown(RouteObject80104B70 *route);
-extern void route_object_draw_animated_model(RouteObject80104B70 *route, int arg1, int arg2);
+extern s32 fade_layer_object_shown(RisingParticleMoveDrawRouteObject *route);
+extern void route_object_draw_animated_model(RisingParticleMoveDrawRouteObject *route, int arg1, int arg2);
 
-void rising_particle_move_draw(RouteObject80104B70 *route, RouteSource80104B70 *source) {
+void rising_particle_move_draw(RisingParticleMoveDrawRouteObject *route, RisingParticleMoveDrawRouteSource *source) {
     f32 saved;
 
     if (route != 0) {

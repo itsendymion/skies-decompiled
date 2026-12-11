@@ -4,28 +4,28 @@ typedef signed int s32;
 typedef unsigned char u8;
 typedef unsigned int u32;
 
-typedef struct Fn80143734Block {
+typedef struct ShipEnemyFillPlayRecordBlock {
     u32 words_00[4];
-} Fn80143734Block;
+} ShipEnemyFillPlayRecordBlock;
 
-typedef struct Fn80143734Result {
+typedef struct ShipEnemyFillPlayRecordResult {
     s16 kind_00;
     s16 owner_02;
     s16 skill_04;
     s16 target_06;
-} Fn80143734Result;
+} ShipEnemyFillPlayRecordResult;
 
-typedef struct Fn80143734Game { u8 pad_00[0x24]; u8 *table_24; s8 count_28; } Fn80143734Game;
-extern Fn80143734Game *ship_battle_table;
+typedef struct ShipEnemyFillPlayRecordGame { u8 pad_00[0x24]; u8 *table_24; s8 count_28; } ShipEnemyFillPlayRecordGame;
+extern ShipEnemyFillPlayRecordGame *ship_battle_table;
 extern s32 ship_rule_turn;
 extern u8 magic_records[];
 
-extern Fn80143734Result *ship_ai_evaluate_rule(s32 index);
+extern ShipEnemyFillPlayRecordResult *ship_ai_evaluate_rule(s32 index);
 extern void words_clear_block(void *block, s32 size);
 
 void ship_enemy_fill_play_record(s8 *card, s32 slot)
 {
-    Fn80143734Result *result;
+    ShipEnemyFillPlayRecordResult *result;
     u8 *scores;
     s32 i;
     s32 count;
@@ -63,7 +63,7 @@ void ship_enemy_fill_play_record(s8 *card, s32 slot)
     dst = scores;
     for (i = 0; i < count; i++) {
         src = scores + (i + count) * 0x10;
-        *(Fn80143734Block *)(dst + 0x10) = *(Fn80143734Block *)(src + 0x10);
+        *(ShipEnemyFillPlayRecordBlock *)(dst + 0x10) = *(ShipEnemyFillPlayRecordBlock *)(src + 0x10);
         words_clear_block(src + 0x10, 0x10);
         dst += 0x10;
     }

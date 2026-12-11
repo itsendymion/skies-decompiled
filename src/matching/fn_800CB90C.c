@@ -5,30 +5,30 @@ typedef unsigned short u16;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn800CB90CSpec {
+typedef struct SpawnedFallingParticleTaskSpec {
     f32 base_00;
     f32 range_04;
     f32 x_08;
     f32 z_0C;
     s16 count_10;
     u16 id_12;
-} Fn800CB90CSpec;
+} SpawnedFallingParticleTaskSpec;
 
-typedef struct Fn800CB90CEntry {
+typedef struct SpawnedFallingParticleTaskEntry {
     u32 value_00;
-} Fn800CB90CEntry;
+} SpawnedFallingParticleTaskEntry;
 
-typedef struct Fn800CB90CList {
+typedef struct SpawnedFallingParticleTaskList {
     u32 count_00;
-    Fn800CB90CEntry *entries_04[1];
-} Fn800CB90CList;
+    SpawnedFallingParticleTaskEntry *entries_04[1];
+} SpawnedFallingParticleTaskList;
 
-typedef struct Fn800CB90CNode {
+typedef struct SpawnedFallingParticleTaskNode {
     u8 pad_00[0x14];
-    Fn800CB90CList *list_14;
-} Fn800CB90CNode;
+    SpawnedFallingParticleTaskList *list_14;
+} SpawnedFallingParticleTaskNode;
 
-typedef struct Fn800CB90CActor {
+typedef struct SpawnedFallingParticleTaskActor {
     u8 pad_000[0x1C];
     f32 timer_01C;
     u8 pad_020[0x18];
@@ -49,46 +49,46 @@ typedef struct Fn800CB90CActor {
     u8 pad_184[0x34];
     void *handle_1B8;
     u8 pad_1BC[0x0C];
-    Fn800CB90CNode *node_1C8;
+    SpawnedFallingParticleTaskNode *node_1C8;
     u8 pad_1CC[0x80];
     f32 value_24C;
     u8 pad_250[0x18];
-    Fn800CB90CSpec *spec_268;
-} Fn800CB90CActor;
+    SpawnedFallingParticleTaskSpec *spec_268;
+} SpawnedFallingParticleTaskActor;
 
-typedef struct Fn800CB90COwner {
+typedef struct SpawnedFallingParticleTaskOwner {
     u8 pad_000[0x202];
     s16 count_202;
     u8 pad_204[0x28];
     u16 flags_22C;
-} Fn800CB90COwner;
+} SpawnedFallingParticleTaskOwner;
 
-typedef struct Fn800CB90CParent {
+typedef struct SpawnedFallingParticleTaskParent {
     u8 pad_00[0x18];
     u8 flags_18;
     u8 pad_19[0x0B];
-    Fn800CB90COwner *owner_24;
-} Fn800CB90CParent;
+    SpawnedFallingParticleTaskOwner *owner_24;
+} SpawnedFallingParticleTaskParent;
 
-typedef struct Fn800CB90CTask {
+typedef struct SpawnedFallingParticleTaskTask {
     u8 pad_00[0x08];
-    Fn800CB90CParent *parent_08;
+    SpawnedFallingParticleTaskParent *parent_08;
     u8 pad_0C[0x0D];
     u8 state_19;
     u8 pad_1A[0x0A];
-    Fn800CB90CActor *actor_24;
-} Fn800CB90CTask;
+    SpawnedFallingParticleTaskActor *actor_24;
+} SpawnedFallingParticleTaskTask;
 
 extern f32 lbl_80349270;
 extern const f32 lbl_80349260;
 
 extern s32 game_rand(void);
 extern void *ground_probe_state_new(s32 arg0, s32 arg1, s32 arg2);
-extern void falling_particle_move(Fn800CB90CActor *actor);
-extern s32 fade_layer_object_shown(Fn800CB90CActor *actor);
-extern void route_object_draw_plain_wrapped(Fn800CB90CActor *actor);
+extern void falling_particle_move(SpawnedFallingParticleTaskActor *actor);
+extern s32 fade_layer_object_shown(SpawnedFallingParticleTaskActor *actor);
+extern void route_object_draw_plain_wrapped(SpawnedFallingParticleTaskActor *actor);
 extern void arena_free_list0_clone(void *resource);
-extern void route_task_release(Fn800CB90CTask *task);
+extern void route_task_release(SpawnedFallingParticleTaskTask *task);
 
 /* Matching-only literal ordering: place the signed-conversion bias before
  * the three float literals, as in the shared retail pool at 0x80349278.
@@ -102,13 +102,13 @@ static double order_sdata2(void)
 /* Task for spawn kind 2 (spawner_emit_particles): the actor is a copy of the spawner
  * and spec_268 its key-5 payload. State 0 sets up from the spec, 1 moves
  * for count frames, 2 fades the timer to -1, anything else releases. */
-void spawned_falling_particle_task(Fn800CB90CTask *task)
+void spawned_falling_particle_task(SpawnedFallingParticleTaskTask *task)
 {
-    Fn800CB90CActor *actor;
-    Fn800CB90CSpec *spec;
-    Fn800CB90COwner *owner;
-    Fn800CB90CList *list;
-    Fn800CB90CEntry *entry;
+    SpawnedFallingParticleTaskActor *actor;
+    SpawnedFallingParticleTaskSpec *spec;
+    SpawnedFallingParticleTaskOwner *owner;
+    SpawnedFallingParticleTaskList *list;
+    SpawnedFallingParticleTaskEntry *entry;
     s32 index;
 
     actor = task->actor_24;

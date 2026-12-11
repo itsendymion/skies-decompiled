@@ -3,16 +3,16 @@ typedef unsigned int u32;
 typedef unsigned char u8;
 typedef float f32;
 
-typedef struct Fn801FEE54State {
+typedef struct ScriptCmdRequestStreamState {
     char pad_0[0x1C];
     u32 cursor;
-} Fn801FEE54State;
+} ScriptCmdRequestStreamState;
 
 extern f32 lbl_8034C1E0;
 extern f32 script_eval_expression(u8 **cursor);
 extern void audio_stream_request_by_name(s32 value, u8 *target);
 
-s32 script_cmd_request_stream(u32 flags, Fn801FEE54State *state) {
+s32 script_cmd_request_stream(u32 flags, ScriptCmdRequestStreamState *state) {
     u8 *cursor;
     s32 value;
     u8 *target;

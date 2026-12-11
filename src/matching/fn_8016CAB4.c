@@ -4,30 +4,30 @@ typedef unsigned char u8;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn8016CAB4Sprite {
+typedef struct SailingPanelDrawSprite {
     u8 pad_00[0x14];
     u32 color_14;
-} Fn8016CAB4Sprite;
+} SailingPanelDrawSprite;
 
-typedef struct Fn8016CAB4Item {
+typedef struct SailingPanelDrawItem {
     u8 pad_00[4];
-    Fn8016CAB4Sprite *sprite_04;
+    SailingPanelDrawSprite *sprite_04;
     u8 pad_08[0x0C];
     f32 x_14;
     f32 y_18;
-} Fn8016CAB4Item;
+} SailingPanelDrawItem;
 
-typedef struct Fn8016CAB4Arg {
-    Fn8016CAB4Item *list;
+typedef struct SailingPanelDrawArg {
+    SailingPanelDrawItem *list;
     f32 x;
     f32 y;
     u32 flags;
     u32 mode;
     f32 scale_x;
     f32 scale_y;
-} Fn8016CAB4Arg;
+} SailingPanelDrawArg;
 
-typedef struct Fn8016CAB4Record {
+typedef struct SailingPanelDrawRecord {
     s8 visible_00;
     u8 pad_01[3];
     f32 x_04;
@@ -38,27 +38,27 @@ typedef struct Fn8016CAB4Record {
     f32 speed_2C;
     u8 pad_30[4];
     f32 level_34;
-} Fn8016CAB4Record;
+} SailingPanelDrawRecord;
 
-typedef struct Fn8016CAB4Owner {
+typedef struct SailingPanelDrawOwner {
     u8 pad_00[0x24];
-    Fn8016CAB4Record *record_24;
-    Fn8016CAB4Item **items_28;
-} Fn8016CAB4Owner;
+    SailingPanelDrawRecord *record_24;
+    SailingPanelDrawItem **items_28;
+} SailingPanelDrawOwner;
 
-extern Fn8016CAB4Owner *sailing_panel_node;
+extern SailingPanelDrawOwner *sailing_panel_node;
 extern const f32 lbl_8034AC40;
 extern const f32 lbl_8034AC44;
 extern const f32 lbl_8034AC48;
 extern const f32 lbl_8034AC4C;
 
-extern void sprite_group_draw_slot1(Fn8016CAB4Arg *arg);
+extern void sprite_group_draw_slot1(SailingPanelDrawArg *arg);
 
 void sailing_panel_draw(void)
 {
-    Fn8016CAB4Arg arg;
-    Fn8016CAB4Owner *owner;
-    Fn8016CAB4Sprite *sprite;
+    SailingPanelDrawArg arg;
+    SailingPanelDrawOwner *owner;
+    SailingPanelDrawSprite *sprite;
     f32 saved_x;
     f32 saved_y;
     s32 i;

@@ -3,10 +3,10 @@ typedef signed short s16;
 typedef signed int s32;
 typedef unsigned char u8;
 
-typedef struct Fn8014FB58Self {
+typedef struct ShipSideStatusBitsSelf {
     char pad_00[0x0E];
     s16 index;
-} Fn8014FB58Self;
+} ShipSideStatusBitsSelf;
 
 extern s32 ship_round_phase;
 extern s32 ship_rule_turn;
@@ -14,7 +14,7 @@ extern u8 *ship_channel_flags;
 extern s8 *ship_lane_table;
 extern s32 lbl_803472B8;
 
-s32 ship_side_status_bits(Fn8014FB58Self *self, s32 mode) {
+s32 ship_side_status_bits(ShipSideStatusBitsSelf *self, s32 mode) {
     s16 index;
     s32 result = 0;
     const u8 *first;

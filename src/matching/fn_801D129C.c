@@ -1,4 +1,4 @@
-typedef struct Fn801D129CEntry {
+typedef struct DeferredResetArenaEntry {
     void *field_00;
     void *field_04;
     int field_08;
@@ -11,7 +11,7 @@ typedef struct Fn801D129CEntry {
     void *field_24;
     int field_28;
     float field_2C;
-} Fn801D129CEntry;
+} DeferredResetArenaEntry;
 
 extern int deferred_depth_key_mode;
 extern int deferred_list_recorded;
@@ -21,7 +21,7 @@ extern void *deferred_arena_used;
 extern void *deferred_cursor;
 extern void *deferred_node_pool;
 extern void *deferred_arena_base;
-extern Fn801D129CEntry *deferred_list_heads[10];
+extern DeferredResetArenaEntry *deferred_list_heads[10];
 extern const float lbl_8034BD18;
 extern const float lbl_8034BD4C;
 extern const float lbl_8034BD50;
@@ -46,7 +46,7 @@ void deferred_reset_arena(void) {
     deferred_nodes_used = 0;
 
     for (i = 0; i < deferred_category_count; i++) {
-        deferred_list_heads[i] = (Fn801D129CEntry *)((char *)deferred_node_pool + (deferred_nodes_used << 4));
+        deferred_list_heads[i] = (DeferredResetArenaEntry *)((char *)deferred_node_pool + (deferred_nodes_used << 4));
         deferred_list_heads[i]->field_08 = 0;
         deferred_list_heads[i]->field_00 = 0;
         deferred_list_heads[i]->field_04 = (char *)deferred_list_heads[i] + 0x10;

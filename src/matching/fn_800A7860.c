@@ -75,13 +75,13 @@ extern void render_matrix_transform_point(void *matrix, Vec3 *input, Vec3 *outpu
  * declaration, as in the accepted twin model_effect_place_particle
  * (+0x9C) and putmodel_ex_step_pose. This unit does not own that data.
  */
-typedef struct Fn800A7860Constants {
+typedef struct GeometryEffectPlaceParticleConstants {
     u8 pad_00[0x78];
     Vec3 movement_78;
     Angles rotation_84;
     Vec3 translated_90;
-} Fn800A7860Constants;
-extern Fn800A7860Constants lbl_802B0FD0;
+} GeometryEffectPlaceParticleConstants;
+extern GeometryEffectPlaceParticleConstants lbl_802B0FD0;
 
 /*
  * Per-frame update of a geometry effect object that follows its source task's
@@ -90,7 +90,7 @@ extern Fn800A7860Constants lbl_802B0FD0;
  * frame animation and transforms the movement into world space.
  */
 void geometry_effect_place_particle(Object *object, State *state) {
-    Fn800A7860Constants *constants = &lbl_802B0FD0;
+    GeometryEffectPlaceParticleConstants *constants = &lbl_802B0FD0;
     Vec3 movement = constants->movement_78;
     Vec3 origin;
     Vec3 difference;

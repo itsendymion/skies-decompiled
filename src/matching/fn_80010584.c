@@ -5,18 +5,18 @@ typedef unsigned char u8;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn80010584EffectBytes {
+typedef struct BattleRollCrossSideStatusEffectBytes {
     s8 result;
     s8 coefficient;
     s8 threshold;
-} Fn80010584EffectBytes;
+} BattleRollCrossSideStatusEffectBytes;
 
-typedef struct Fn80010584Child {
+typedef struct BattleRollCrossSideStatusChild {
     u8 pad_00[0x58];
-    Fn80010584EffectBytes effect;
-} Fn80010584Child;
+    BattleRollCrossSideStatusEffectBytes effect;
+} BattleRollCrossSideStatusChild;
 
-typedef struct Fn80010584Record {
+typedef struct BattleRollCrossSideStatusRecord {
     u8 pad_00[0x14];
     s32 value_14;
     u8 pad_18[4];
@@ -28,37 +28,37 @@ typedef struct Fn80010584Record {
     u8 pad_98[0x1E];
     s16 value_B6;
     u8 pad_B8[0x58];
-    Fn80010584Child *child_110;
-} Fn80010584Record;
+    BattleRollCrossSideStatusChild *child_110;
+} BattleRollCrossSideStatusRecord;
 
-typedef struct Fn80010584Row {
+typedef struct BattleRollCrossSideStatusRow {
     u8 pad_00[9];
     s8 value_09;
     u8 pad_0A[0x16];
-} Fn80010584Row;
+} BattleRollCrossSideStatusRow;
 
-extern Fn80010584Record *battle_members[];
-extern Fn80010584Row battle_command_records[];
-typedef struct Fn80010584Item {
+extern BattleRollCrossSideStatusRecord *battle_members[];
+extern BattleRollCrossSideStatusRow battle_command_records[];
+typedef struct BattleRollCrossSideStatusItem {
     u8 pad_00[0x15];
     s8 effect_15;
     u8 pad_16[0xA];
-} Fn80010584Item;
+} BattleRollCrossSideStatusItem;
 
-typedef struct Fn80010584Effect {
+typedef struct BattleRollCrossSideStatusEffect {
     u8 pad_00[0x11];
-    Fn80010584EffectBytes effect;
-} Fn80010584Effect;
+    BattleRollCrossSideStatusEffectBytes effect;
+} BattleRollCrossSideStatusEffect;
 
-extern Fn80010584Item weapon_records[];
-extern Fn80010584Effect battle_status_effects[];
+extern BattleRollCrossSideStatusItem weapon_records[];
+extern BattleRollCrossSideStatusEffect battle_status_effects[];
 extern f32 lbl_80348188;
 extern u32 game_rand(void);
 
 static inline s32 exceeds(s16 amount, s8 limit) { return amount > limit ? 1 : 0; }
 
-static inline s32 effect_succeeds(Fn80010584Record *source, Fn80010584Record *target,
-                                  Fn80010584EffectBytes *effect)
+static inline s32 effect_succeeds(BattleRollCrossSideStatusRecord *source, BattleRollCrossSideStatusRecord *target,
+                                  BattleRollCrossSideStatusEffectBytes *effect)
 {
     s16 coefficient;
     s32 limit;
@@ -87,10 +87,10 @@ static inline s32 effect_succeeds(Fn80010584Record *source, Fn80010584Record *ta
 
 s8 battle_roll_cross_side_status(s16 index, s16 target_index, s32 unused_value)
 {
-    Fn80010584Record *source;
-    Fn80010584Record *target;
+    BattleRollCrossSideStatusRecord *source;
+    BattleRollCrossSideStatusRecord *target;
     s32 value;
-    Fn80010584Child *child;
+    BattleRollCrossSideStatusChild *child;
     s8 slot;
 
     value = -1;

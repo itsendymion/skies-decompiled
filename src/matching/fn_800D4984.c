@@ -4,23 +4,23 @@ typedef unsigned short u16;
 typedef unsigned char u8;
 typedef float f32;
 
-typedef struct Fn800D4984Vec {
+typedef struct SurfaceTrailSpawnerTaskVec {
     f32 x;
     f32 y;
     f32 z;
-} Fn800D4984Vec;
+} SurfaceTrailSpawnerTaskVec;
 
-typedef struct Fn800D4984TexCoord {
+typedef struct SurfaceTrailSpawnerTaskTexCoord {
     u16 s;
     u16 t;
-} Fn800D4984TexCoord;
+} SurfaceTrailSpawnerTaskTexCoord;
 
-typedef struct Fn800D4984Surface {
+typedef struct SurfaceTrailSpawnerTaskSurface {
     u8 pad_00[0x24];
     u16 flags_24;
-} Fn800D4984Surface;
+} SurfaceTrailSpawnerTaskSurface;
 
-typedef struct Fn800D4984Actor {
+typedef struct SurfaceTrailSpawnerTaskActor {
     u8 pad_00[0x38];
     f32 x_38;
     f32 y_3C;
@@ -34,10 +34,10 @@ typedef struct Fn800D4984Actor {
     u8 pad_110[4];
     s32 prev_angle_114;
     u8 pad_118[0xA0];
-    Fn800D4984Surface *surface_1B8;
-} Fn800D4984Actor;
+    SurfaceTrailSpawnerTaskSurface *surface_1B8;
+} SurfaceTrailSpawnerTaskActor;
 
-typedef struct Fn800D4984Params {
+typedef struct SurfaceTrailSpawnerTaskParams {
     u8 pad_00[4];
     f32 chance_04;
     f32 spread_08;
@@ -58,31 +58,31 @@ typedef struct Fn800D4984Params {
     s32 surface_kind_44;
     f32 max_y_48;
     f32 min_y_4C;
-} Fn800D4984Params;
+} SurfaceTrailSpawnerTaskParams;
 
-typedef struct Fn800D4984Group {
+typedef struct SurfaceTrailSpawnerTaskGroup {
     u8 pad_00[0x10];
-    Fn800D4984Params *params_10;
-} Fn800D4984Group;
+    SurfaceTrailSpawnerTaskParams *params_10;
+} SurfaceTrailSpawnerTaskGroup;
 
-typedef struct Fn800D4984Owner {
+typedef struct SurfaceTrailSpawnerTaskOwner {
     u8 pad_00[0x100];
     void *resource_100;
     u8 pad_104[0xC4];
-    Fn800D4984Group *group_1C8;
+    SurfaceTrailSpawnerTaskGroup *group_1C8;
     u8 pad_1CC[0x40];
     s32 live_count_20C;
-} Fn800D4984Owner;
+} SurfaceTrailSpawnerTaskOwner;
 
-typedef struct Fn800D4984Payload {
+typedef struct SurfaceTrailSpawnerTaskPayload {
     u8 pad_00[4];
     void *resource_04;
-    Fn800D4984Vec positions_08[4];
+    SurfaceTrailSpawnerTaskVec positions_08[4];
     u32 colors_38[4];
-    Fn800D4984TexCoord coords_48[4];
-    Fn800D4984Vec *positions_58;
+    SurfaceTrailSpawnerTaskTexCoord coords_48[4];
+    SurfaceTrailSpawnerTaskVec *positions_58;
     u32 *colors_5C;
-    Fn800D4984TexCoord *coords_60;
+    SurfaceTrailSpawnerTaskTexCoord *coords_60;
     s32 count_64;
     f32 x_68;
     f32 y_6C;
@@ -102,24 +102,24 @@ typedef struct Fn800D4984Payload {
     s32 end_A4;
     s32 alpha_A8;
     s32 *counter_AC;
-} Fn800D4984Payload;
+} SurfaceTrailSpawnerTaskPayload;
 
-typedef struct Fn800D4984Child {
+typedef struct SurfaceTrailSpawnerTaskChild {
     u8 pad_00[0x20];
     f32 value_20;
-    Fn800D4984Payload *payload_24;
+    SurfaceTrailSpawnerTaskPayload *payload_24;
     u8 pad_28[0x18];
-    Fn800D4984Payload payload_40;
-} Fn800D4984Child;
+    SurfaceTrailSpawnerTaskPayload payload_40;
+} SurfaceTrailSpawnerTaskChild;
 
-typedef struct Fn800D4984Task {
+typedef struct SurfaceTrailSpawnerTaskTask {
     u8 pad_00[0x19];
     u8 state_19;
     u8 pad_1A[0x0A];
-    Fn800D4984Owner *owner_24;
-} Fn800D4984Task;
+    SurfaceTrailSpawnerTaskOwner *owner_24;
+} SurfaceTrailSpawnerTaskTask;
 
-extern Fn800D4984Actor *player_actor;
+extern SurfaceTrailSpawnerTaskActor *player_actor;
 extern s32 player_ship_placed;
 
 extern u32 game_rand(void);
@@ -129,16 +129,16 @@ extern f32 math_signed_sqrt(double value);
 extern double fn_802629B0(double y, double x);
 extern s32 texture_cache_register_list(void *resource);
 extern void texture_cache_release_list(void *resource, s32 mode);
-extern void route_task_release(Fn800D4984Task *task);
+extern void route_task_release(SurfaceTrailSpawnerTaskTask *task);
 extern void footprint_quad_task(void *task);
-extern Fn800D4984Child *task_create_payload_after_parent(Fn800D4984Task *parent, void (*callback)(void *), s32 size);
+extern SurfaceTrailSpawnerTaskChild *task_create_payload_after_parent(SurfaceTrailSpawnerTaskTask *parent, void (*callback)(void *), s32 size);
 
-void surface_trail_spawner_task(Fn800D4984Task *task)
+void surface_trail_spawner_task(SurfaceTrailSpawnerTaskTask *task)
 {
-    Fn800D4984Payload *payload;
-    Fn800D4984Child *child;
-    Fn800D4984Params *params;
-    Fn800D4984Owner *owner;
+    SurfaceTrailSpawnerTaskPayload *payload;
+    SurfaceTrailSpawnerTaskChild *child;
+    SurfaceTrailSpawnerTaskParams *params;
+    SurfaceTrailSpawnerTaskOwner *owner;
     s32 angle;
     f32 dx;
     f32 dy;

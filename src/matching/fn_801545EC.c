@@ -2,44 +2,44 @@ typedef signed int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn801545ECNode {
+typedef struct ShipSideGatherBoundsNode {
     s32 type;
     char pad_004[0x44];
     u32 value_048;
     u32 value_04C;
-} Fn801545ECNode;
+} ShipSideGatherBoundsNode;
 
-typedef struct Fn801545ECState {
+typedef struct ShipSideGatherBoundsState {
     char pad_000[0x10];
-    Fn801545ECNode *node;
+    ShipSideGatherBoundsNode *node;
     char pad_014[0x30];
     f32 value_044;
     f32 value_048;
     f32 value_04C;
-} Fn801545ECState;
+} ShipSideGatherBoundsState;
 
-typedef struct Fn801545ECObject {
+typedef struct ShipSideGatherBoundsObject {
     char pad_000[0x1C8];
-    Fn801545ECState *state;
-} Fn801545ECObject;
+    ShipSideGatherBoundsState *state;
+} ShipSideGatherBoundsObject;
 
-typedef struct Fn801545ECRoot {
+typedef struct ShipSideGatherBoundsRoot {
     char pad_000[0x184];
-    Fn801545ECObject *object_184;
+    ShipSideGatherBoundsObject *object_184;
     char pad_188[0x14];
-    Fn801545ECObject *object_19C;
+    ShipSideGatherBoundsObject *object_19C;
     char pad_1A0[0x14];
-    Fn801545ECObject *object_1B4;
+    ShipSideGatherBoundsObject *object_1B4;
     char pad_1B8[0x14];
-    Fn801545ECObject *object_1CC;
+    ShipSideGatherBoundsObject *object_1CC;
     char pad_1D0[0x424];
     f32 value_5F4;
     f32 value_5F8;
     f32 value_5FC;
     s32 valid;
-} Fn801545ECRoot;
+} ShipSideGatherBoundsRoot;
 
-typedef struct Fn801545ECOutput {
+typedef struct ShipSideGatherBoundsOutput {
     f32 value_000;
     f32 value_004;
     f32 value_008;
@@ -61,17 +61,17 @@ typedef struct Fn801545ECOutput {
     f32 value_048;
     f32 value_04C;
     f32 value_050;
-} Fn801545ECOutput;
+} ShipSideGatherBoundsOutput;
 
-extern Fn801545ECRoot *route_owners[2];
+extern ShipSideGatherBoundsRoot *route_owners[2];
 extern const double lbl_8034A8D0;
 extern const f32 lbl_8034A8DC;
 extern const f32 lbl_8034A8F0;
 extern const f32 lbl_8034A8F4;
 
-void ship_side_gather_bounds(s32 side, Fn801545ECOutput *output)
+void ship_side_gather_bounds(s32 side, ShipSideGatherBoundsOutput *output)
 {
-    Fn801545ECRoot *root = route_owners[side];
+    ShipSideGatherBoundsRoot *root = route_owners[side];
     s32 type;
     u32 value;
 

@@ -2,7 +2,7 @@ typedef signed char s8;
 typedef signed short s16;
 typedef unsigned short u16;
 
-typedef struct Fn80158250Output {
+typedef struct ShipDisplayControlRunEmitterOutput {
     int field_00;
     int field_04;
     s16 flags_08;
@@ -10,51 +10,51 @@ typedef struct Fn80158250Output {
     s16 field_0c;
     s16 field_0e;
     int field_10;
-} Fn80158250Output;
+} ShipDisplayControlRunEmitterOutput;
 
-typedef struct Fn80158250Record {
+typedef struct ShipDisplayControlRunEmitterRecord {
     int field_00;
     int field_04;
     char pad_08[4];
     int field_0c;
     int field_10;
-} Fn80158250Record;
+} ShipDisplayControlRunEmitterRecord;
 
-typedef struct Fn80158250Nested {
+typedef struct ShipDisplayControlRunEmitterNested {
     char pad_000[0x1ef];
     s8 field_1ef;
     char pad_1f0[0x40];
     u16 field_230;
-} Fn80158250Nested;
+} ShipDisplayControlRunEmitterNested;
 
-typedef struct Fn80158250Owner {
+typedef struct ShipDisplayControlRunEmitterOwner {
     char pad_00[0x24];
-    Fn80158250Nested *nested;
-} Fn80158250Owner;
+    ShipDisplayControlRunEmitterNested *nested;
+} ShipDisplayControlRunEmitterOwner;
 
-typedef struct Fn80158250State {
+typedef struct ShipDisplayControlRunEmitterState {
     int active;
     s16 field_04;
     s16 field_06;
     int index;
     char *records;
-    Fn80158250Output *output;
+    ShipDisplayControlRunEmitterOutput *output;
     char pad_14[0x28];
     int field_3c;
     int field_40;
-    Fn80158250Owner *owner;
-} Fn80158250State;
+    ShipDisplayControlRunEmitterOwner *owner;
+} ShipDisplayControlRunEmitterState;
 
-void ship_display_control_run_emitter(Fn80158250State *state) {
-    Fn80158250Output *output = state->output;
-    Fn80158250Record *record;
+void ship_display_control_run_emitter(ShipDisplayControlRunEmitterState *state) {
+    ShipDisplayControlRunEmitterOutput *output = state->output;
+    ShipDisplayControlRunEmitterRecord *record;
 
     state->field_04 = 0;
     if (state->active == 0) {
         return;
     }
 
-    record = (Fn80158250Record *)(state->records + state->index * 0x1c + 0x14);
+    record = (ShipDisplayControlRunEmitterRecord *)(state->records + state->index * 0x1c + 0x14);
     if (record->field_10 == 0) {
         return;
     }

@@ -2,39 +2,39 @@ typedef unsigned char u8;
 typedef signed short s16;
 typedef float f32;
 
-typedef struct Fn800624FCPayload {
+typedef struct BattleCommandFpDamageTaskPayload {
     void *context_00;
     f32 value_04;
     f32 value_08;
     s16 value_0C;
     s16 value_0E;
     s16 value_10;
-} Fn800624FCPayload;
+} BattleCommandFpDamageTaskPayload;
 
-typedef struct Fn800624FCTask {
+typedef struct BattleCommandFpDamageTaskTask {
     u8 pad_00[0x18];
     u8 flags_18;
     u8 state_19;
     u8 pad_1A[0x0A];
-    Fn800624FCPayload *payload_24;
-} Fn800624FCTask;
+    BattleCommandFpDamageTaskPayload *payload_24;
+} BattleCommandFpDamageTaskTask;
 
-typedef struct Fn800624FCSharedState {
+typedef struct BattleCommandFpDamageTaskSharedState {
     u8 pad_00[0x0C];
     f32 value_0C;
     u8 pad_10[8];
     f32 value_18;
     u8 pad_1C[4];
     f32 value_20;
-} Fn800624FCSharedState;
+} BattleCommandFpDamageTaskSharedState;
 
-extern Fn800624FCSharedState *battle_cut_record;
+extern BattleCommandFpDamageTaskSharedState *battle_cut_record;
 extern const f32 lbl_803488F0;
 extern void battle_character_start_action_motion(void *context, int action, int slot);
 
-void battle_command_fp_damage_task(Fn800624FCTask *task)
+void battle_command_fp_damage_task(BattleCommandFpDamageTaskTask *task)
 {
-    Fn800624FCPayload *payload = task->payload_24;
+    BattleCommandFpDamageTaskPayload *payload = task->payload_24;
     void *context = payload->context_00;
 
     switch (task->state_19) {

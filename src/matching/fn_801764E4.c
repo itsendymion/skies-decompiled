@@ -1,22 +1,22 @@
 typedef unsigned char u8;
 
-typedef struct Fn801764E4Node {
+typedef struct SelectionScreenClosePageNode {
     u8 pad_00[0x24];
     u8 *payload_24;
-} Fn801764E4Node;
+} SelectionScreenClosePageNode;
 
-typedef struct Fn801764E4Global {
+typedef struct SelectionScreenClosePageGlobal {
     u8 pad_00[0x10];
-    Fn801764E4Node *entries[0x70];
-} Fn801764E4Global;
+    SelectionScreenClosePageNode *entries[0x70];
+} SelectionScreenClosePageGlobal;
 
-typedef struct Fn801764E4Config {
+typedef struct SelectionScreenClosePageConfig {
     u8 pad_00[0x3C4];
     int index_3C4;
-} Fn801764E4Config;
+} SelectionScreenClosePageConfig;
 
-extern Fn801764E4Global menu_screen_table;
-extern Fn801764E4Config menu_page_records;
+extern SelectionScreenClosePageGlobal menu_screen_table;
+extern SelectionScreenClosePageConfig menu_page_records;
 
 extern const float lbl_8034AEC8;
 extern const float lbl_8034AECC;

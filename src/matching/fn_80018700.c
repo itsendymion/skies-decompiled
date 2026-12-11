@@ -2,12 +2,12 @@ typedef signed char s8;
 typedef signed short s16;
 typedef unsigned char u8;
 
-typedef struct Fn80018700State {
+typedef struct BattleGrid9ClearValueState {
     u8 pad_00[0x14];
     s8 slots[9][9];
-} Fn80018700State;
+} BattleGrid9ClearValueState;
 
-extern Fn80018700State battle_state;
+extern BattleGrid9ClearValueState battle_state;
 
 void battle_grid9_clear_value(s8 value) {
     s16 row;

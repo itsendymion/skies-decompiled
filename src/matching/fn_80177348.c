@@ -2,7 +2,7 @@ typedef signed char s8;
 typedef unsigned char u8;
 typedef unsigned int u32;
 
-typedef struct Fn80177348Record {
+typedef struct SelectionEditorRunTwoModeRecord {
     u32 field_00;
     int field_04;
     int field_08;
@@ -17,9 +17,9 @@ typedef struct Fn80177348Record {
     int field_4C;
     u8 unknown_50[0x1C];
     int field_6C;
-} Fn80177348Record;
+} SelectionEditorRunTwoModeRecord;
 
-typedef struct Fn80177348QueryEntry {
+typedef struct SelectionEditorRunTwoModeQueryEntry {
     int field_00;
     int field_04;
     u8 field_08;
@@ -28,50 +28,50 @@ typedef struct Fn80177348QueryEntry {
     void *field_0C;
     s8 field_10;
     u8 unknown_11[3];
-} Fn80177348QueryEntry;
+} SelectionEditorRunTwoModeQueryEntry;
 
-typedef struct Fn80177348Payload {
+typedef struct SelectionEditorRunTwoModePayload {
     u32 field_00;
     u8 unknown_04[0x70];
     float field_74;
-} Fn80177348Payload;
+} SelectionEditorRunTwoModePayload;
 
-typedef struct Fn80177348Node {
+typedef struct SelectionEditorRunTwoModeNode {
     u8 unknown_00[0x24];
-    Fn80177348Payload *payload_24;
-} Fn80177348Node;
+    SelectionEditorRunTwoModePayload *payload_24;
+} SelectionEditorRunTwoModeNode;
 
-typedef struct Fn80177348Config {
+typedef struct SelectionEditorRunTwoModeConfig {
     u8 unknown_00[0x7C];
     int offset_7C;
-} Fn80177348Config;
+} SelectionEditorRunTwoModeConfig;
 
-typedef struct Fn80177348SelectorTable {
+typedef struct SelectionEditorRunTwoModeSelectorTable {
     u8 unknown_00[0x328];
     s8 entries[1];
-} Fn80177348SelectorTable;
+} SelectionEditorRunTwoModeSelectorTable;
 
-typedef struct Fn80177348RecordHolder {
-    Fn80177348Record *record_00;
-} Fn80177348RecordHolder;
+typedef struct SelectionEditorRunTwoModeRecordHolder {
+    SelectionEditorRunTwoModeRecord *record_00;
+} SelectionEditorRunTwoModeRecordHolder;
 
-typedef struct Fn80177348Owner {
+typedef struct SelectionEditorRunTwoModeOwner {
     u8 unknown_00[0x24];
-    Fn80177348RecordHolder *holder_24;
-} Fn80177348Owner;
+    SelectionEditorRunTwoModeRecordHolder *holder_24;
+} SelectionEditorRunTwoModeOwner;
 
-extern Fn80177348Node *menu_screen_table[];
+extern SelectionEditorRunTwoModeNode *menu_screen_table[];
 extern u8 menu_page_records[];
-extern Fn80177348SelectorTable game_progress;
+extern SelectionEditorRunTwoModeSelectorTable game_progress;
 extern u8 *field_menu_root;
 extern void *lbl_80347154;
 
 extern int inventory_query_row_count(s8 arg0, s8 arg1, int mode, s8 arg3);
 extern int inventory_query_page_count(s8 arg0, s8 arg1, int mode, s8 arg3);
-extern void inventory_query_run(Fn80177348QueryEntry *entry, s8 selector,
+extern void inventory_query_run(SelectionEditorRunTwoModeQueryEntry *entry, s8 selector,
                         int value, int flags, int mode);
 extern void field_menu_set_help_text(void *value);
-extern int field_menu_refresh_query(Fn80177348QueryEntry *entry);
+extern int field_menu_refresh_query(SelectionEditorRunTwoModeQueryEntry *entry);
 extern void menu_record_set_five_flags(u32 *flags, s8 arg1, s8 arg2, s8 arg3, s8 arg4,
                         s8 arg5);
 extern int menu_input_fires(void *manager, int slot);
@@ -87,13 +87,13 @@ int selection_editor_run_two_mode(void)
     const s8 *selectors;
     const u8 *config;
     int selector;
-    Fn80177348Record *record;
+    SelectionEditorRunTwoModeRecord *record;
     int field_04_limit;
     int field_44_limit;
-    Fn80177348QueryEntry entries[7];
+    SelectionEditorRunTwoModeQueryEntry entries[7];
 
     config = menu_page_records;
-    record = *(Fn80177348Record **)(*(u8 **)(field_menu_root + 0x24));
+    record = *(SelectionEditorRunTwoModeRecord **)(*(u8 **)(field_menu_root + 0x24));
     selectors = game_progress.entries;
     selector = selectors[*(int *)(config + 0x7C)];
     field_04_limit = inventory_query_row_count(
@@ -248,7 +248,7 @@ compare_field_44:
 
 compare_field_14:
     if (record->field_18 != record->field_14) {
-        Fn80177348Node **table;
+        SelectionEditorRunTwoModeNode **table;
         int index;
 
         field_menu_resolve_resource_slot(0);

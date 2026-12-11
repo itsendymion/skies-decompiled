@@ -2,7 +2,7 @@ typedef signed short s16;
 typedef signed int s32;
 typedef float f32;
 
-typedef struct Obj80029980 {
+typedef struct BattleStatusWindowAvoidOverlapObj {
     s32 flags;
     s32 active;
     s32 type;
@@ -16,9 +16,9 @@ typedef struct Obj80029980 {
     f32 value64;
     char pad68[8];
     s16 count70;
-} Obj80029980;
+} BattleStatusWindowAvoidOverlapObj;
 
-extern Obj80029980 *battle_status_windows[];
+extern BattleStatusWindowAvoidOverlapObj *battle_status_windows[];
 extern double fn_802623AC(f32 value);
 extern const f32 lbl_803484C8;
 extern const f32 lbl_803484CC;
@@ -26,7 +26,7 @@ extern const f32 lbl_803484D0;
 extern const f32 lbl_803484D4;
 extern const f32 lbl_803484D8;
 
-void battle_status_window_avoid_overlap(Obj80029980 *self) {
+void battle_status_window_avoid_overlap(BattleStatusWindowAvoidOverlapObj *self) {
     s32 i;
 
     if (self->state != 2 && self->active == 1) {

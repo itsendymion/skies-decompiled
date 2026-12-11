@@ -3,35 +3,35 @@ typedef unsigned int u32;
 typedef unsigned char u8;
 typedef float f32;
 
-typedef struct RouteTask8010A834 RouteTask8010A834;
-typedef struct RouteObject8010A834 RouteObject8010A834;
-typedef struct RouteGroup8010A834 RouteGroup8010A834;
-typedef struct MoonOption8010A834 MoonOption8010A834;
-typedef struct RouteGlobals8010A834 RouteGlobals8010A834;
-typedef struct MoonRender8010A834 MoonRender8010A834;
-typedef struct RenderContext8010A834 RenderContext8010A834;
+typedef struct FldMoon2TaskRouteTask FldMoon2TaskRouteTask;
+typedef struct FldMoon2TaskRouteObject FldMoon2TaskRouteObject;
+typedef struct FldMoon2TaskRouteGroup FldMoon2TaskRouteGroup;
+typedef struct FldMoon2TaskMoonOption FldMoon2TaskMoonOption;
+typedef struct FldMoon2TaskRouteGlobals FldMoon2TaskRouteGlobals;
+typedef struct FldMoon2TaskMoonRender FldMoon2TaskMoonRender;
+typedef struct FldMoon2TaskRenderContext FldMoon2TaskRenderContext;
 
-struct RouteTask8010A834 {
+struct FldMoon2TaskRouteTask {
     u8 pad_00[0x19];
     u8 state_19;
     u8 pad_1A[0x06];
     f32 value_20;
-    RouteObject8010A834* route_24;
+    FldMoon2TaskRouteObject* route_24;
 };
 
-struct RouteObject8010A834 {
+struct FldMoon2TaskRouteObject {
     u8 pad_000[0x1C8];
-    RouteGroup8010A834* group_1C8;
+    FldMoon2TaskRouteGroup* group_1C8;
 };
 
-struct RouteGroup8010A834 {
+struct FldMoon2TaskRouteGroup {
     u8 pad_00[0x10];
-    MoonOption8010A834* option_10;
+    FldMoon2TaskMoonOption* option_10;
     u8 pad_14[0x0C];
     void* model_20;
 };
 
-struct MoonOption8010A834 {
+struct FldMoon2TaskMoonOption {
     u32 option_00;
     f32 x_04;
     f32 z_08;
@@ -42,14 +42,14 @@ struct MoonOption8010A834 {
     u32 mode_1C;
 };
 
-struct RouteGlobals8010A834 {
+struct FldMoon2TaskRouteGlobals {
     u8 pad_00[0x38];
     f32 x_38;
     u8 pad_3C[0x04];
     f32 z_40;
 };
 
-struct MoonRender8010A834 {
+struct FldMoon2TaskMoonRender {
     void* model_00;
     u8 pad_04[0x54];
     u32* colors_58;
@@ -62,7 +62,7 @@ struct MoonRender8010A834 {
     f32 angle_80;
 };
 
-struct RenderContext8010A834 {
+struct FldMoon2TaskRenderContext {
     u8 pad_00[0x08];
     u32 flags_08;
     u8 pad_0C[0x10];
@@ -71,9 +71,9 @@ struct RenderContext8010A834 {
     u8 pad_24[0x04];
 };
 
-extern RouteGlobals8010A834* player_actor;
+extern FldMoon2TaskRouteGlobals* player_actor;
 extern s32 player_ship_placed;
-extern MoonRender8010A834 field_moon_render_state;
+extern FldMoon2TaskMoonRender field_moon_render_state;
 
 extern f32 lbl_80349C40;
 extern f32 lbl_80349C44;
@@ -92,31 +92,31 @@ extern char lbl_802B3058[];
 
 extern void debug_print_compiled_out(char* format, ...);
 extern void texture_cache_register_list(void* model);
-extern void effect_quad_init(MoonRender8010A834* render);
+extern void effect_quad_init(FldMoon2TaskMoonRender* render);
 extern f32 math_signed_sqrt(f32 value);
 extern f32 angle_sine_16bit(s32 angle);
 extern f32 angle_cosine_16bit(s32 angle);
 extern u32 fn_8025A1A4(f32 value);
 extern void clip_planes_push(void);
 extern void view_set_near_far(f32 arg0, f32 arg1);
-extern void draw_context_init_default(RenderContext8010A834* context);
-extern void draw_context_push(RenderContext8010A834* context);
+extern void draw_context_init_default(FldMoon2TaskRenderContext* context);
+extern void draw_context_push(FldMoon2TaskRenderContext* context);
 extern void render_set_depth_test(s32 arg0, s32 arg1, s32 arg2);
-extern void effect_quad_draw(s32 arg0, MoonRender8010A834* render);
+extern void effect_quad_draw(s32 arg0, FldMoon2TaskMoonRender* render);
 extern void draw_context_pop(s32 arg0);
 extern void clip_planes_pop(void);
 extern void texture_cache_release_list(void* model, s32 value);
-extern void route_task_release(RouteTask8010A834* task);
+extern void route_task_release(FldMoon2TaskRouteTask* task);
 
 /*
  * "fldMoon2" handler (lbl_802E2888): draw the shared quad field_moon_render_state as a moon
  * that rises and fades in as the player nears the option point.
  */
-void fld_moon2_task(RouteTask8010A834* task) {
-    RouteObject8010A834* route;
-    MoonRender8010A834* render;
-    MoonOption8010A834* option;
-    RenderContext8010A834 context;
+void fld_moon2_task(FldMoon2TaskRouteTask* task) {
+    FldMoon2TaskRouteObject* route;
+    FldMoon2TaskMoonRender* render;
+    FldMoon2TaskMoonOption* option;
+    FldMoon2TaskRenderContext context;
     f32 scaledDistance;
     f32 dx;
     f32 dz;

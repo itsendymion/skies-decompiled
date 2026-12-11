@@ -10,12 +10,12 @@ typedef struct Vec3f {
     f32 z;
 } Vec3f;
 
-typedef struct Fn8000AE08Global {
+typedef struct BattleStageEdgeApproachFactorGlobal {
     u16 id_00;
     u8 pad_02[0x2A];
-} Fn8000AE08Global;
+} BattleStageEdgeApproachFactorGlobal;
 
-extern Fn8000AE08Global battle_stage_state;
+extern BattleStageEdgeApproachFactorGlobal battle_stage_state;
 extern const f32 lbl_80348100;
 extern const f32 lbl_80348104;
 extern const f32 lbl_80348108;

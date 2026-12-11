@@ -2,14 +2,14 @@ typedef signed short s16;
 typedef unsigned char u8;
 typedef unsigned int u32;
 
-typedef struct Fn800C5B58Record {
+typedef struct MapObjectTakeTexturesRecord {
     s16 first;
     s16 second;
-} Fn800C5B58Record;
+} MapObjectTakeTexturesRecord;
 
 extern void texcoord_clear_tree_flags(void *object);
 
-void map_object_take_textures(u8 *object, Fn800C5B58Record *record)
+void map_object_take_textures(u8 *object, MapObjectTakeTexturesRecord *record)
 {
     if (*(void **)(object + 0x1B0) != 0) {
         return;

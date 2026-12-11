@@ -4,16 +4,16 @@ typedef unsigned char u8;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn800F13F0Header {
+typedef struct RouteActorMessageHandlerHeader {
     s16 count_00;
-} Fn800F13F0Header;
+} RouteActorMessageHandlerHeader;
 
-typedef struct Fn800F13F0Packet {
+typedef struct RouteActorMessageHandlerPacket {
     s32 count_00;
     u8 data_04[1];
-} Fn800F13F0Packet;
+} RouteActorMessageHandlerPacket;
 
-typedef struct Fn800F13F0Object {
+typedef struct RouteActorMessageHandlerObject {
     u8 pad_000[0x188];
     u32 flags_188;
     u8 pad_18C[0xC4];
@@ -21,7 +21,7 @@ typedef struct Fn800F13F0Object {
     u8 pad_254[8];
     void *path_25C;
     void *packet_260;
-} Fn800F13F0Object;
+} RouteActorMessageHandlerObject;
 
 extern void arena_free_list0_clone(void *resource);
 extern void *route_path_build_from_curve_record(void *packet, s32 mode);
@@ -29,9 +29,9 @@ extern void route_path_fill_scales(void *path, void *points, s32 count);
 extern void *arena_allocate_tracked(u32 size);
 extern void words_copy_block(void *destination, const void *source, u32 size);
 extern void route_path_fill_rotations(void *path, void *points, s32 count);
-extern s32 route_actor_setup_route(Fn800F13F0Object *object, Fn800F13F0Packet *packet, s16 size);
+extern s32 route_actor_setup_route(RouteActorMessageHandlerObject *object, RouteActorMessageHandlerPacket *packet, s16 size);
 
-s32 route_actor_message_handler(Fn800F13F0Object *object, s16 kind, s16 size, Fn800F13F0Packet *packet)
+s32 route_actor_message_handler(RouteActorMessageHandlerObject *object, s16 kind, s16 size, RouteActorMessageHandlerPacket *packet)
 {
     s32 result;
     s32 ret;
@@ -45,7 +45,7 @@ s32 route_actor_message_handler(Fn800F13F0Object *object, s16 kind, s16 size, Fn
         /* Retail leaves ret unassigned: kind 1 returns whatever r3 holds (the object). */
         break;
     case 4:
-        count = ((Fn800F13F0Header *)packet)->count_00;
+        count = ((RouteActorMessageHandlerHeader *)packet)->count_00;
         count = (count - 1) * 0x14 + 0x18;
         count /= 4;
         if (count != size) {

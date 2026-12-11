@@ -18,7 +18,7 @@ typedef struct Vec3i {
     s32 z;
 } Vec3i;
 
-typedef struct Fn801654BCSample {
+typedef struct ScriptCmdMoveKeyedTrackSample {
     Vec3f position_00;
     u8 pad_0C[0x10];
     u32 route_1C;
@@ -26,30 +26,30 @@ typedef struct Fn801654BCSample {
     f32 speed_24;
     u32 terrain_28;
     u32 flags_2C;
-} Fn801654BCSample;
+} ScriptCmdMoveKeyedTrackSample;
 
-typedef struct Fn801654BCTrack {
+typedef struct ScriptCmdMoveKeyedTrackTrack {
     u8 pad_00[0x14];
     s32 mode_14;
     u8 pad_18[4];
     s32 sample_count_1C;
-    Fn801654BCSample *samples_20;
+    ScriptCmdMoveKeyedTrackSample *samples_20;
     void *resource_24;
-} Fn801654BCTrack;
+} ScriptCmdMoveKeyedTrackTrack;
 
-typedef struct Fn801654BCAnimation {
+typedef struct ScriptCmdMoveKeyedTrackAnimation {
     u32 pad_00;
     u32 frame_count_04;
-} Fn801654BCAnimation;
+} ScriptCmdMoveKeyedTrackAnimation;
 
-typedef struct Fn801654BCOwner {
+typedef struct ScriptCmdMoveKeyedTrackOwner {
     u8 pad_000[0x38];
     Vec3f position_038;
     Vec3i rotation_044;
     u8 pad_050[0x98];
-    Fn801654BCAnimation *animation_E8;
+    ScriptCmdMoveKeyedTrackAnimation *animation_E8;
     void *resource_EC;
-    Fn801654BCAnimation *saved_animation_F0;
+    ScriptCmdMoveKeyedTrackAnimation *saved_animation_F0;
     void *saved_resource_F4;
     u8 pad_0F8[0x0C];
     Vec3f prior_position_104;
@@ -68,11 +68,11 @@ typedef struct Fn801654BCOwner {
     void *owned_context_1BC;
     u8 pad_1C0[0x8C];
     Vec3f saved_position_24C;
-} Fn801654BCOwner;
+} ScriptCmdMoveKeyedTrackOwner;
 
-typedef struct Fn801654BCChild {
+typedef struct ScriptCmdMoveKeyedTrackChild {
     u8 pad_000[8];
-    Fn801654BCOwner *owner_008;
+    ScriptCmdMoveKeyedTrackOwner *owner_008;
     u8 pad_00C[0x0E];
     s16 frame_01A;
     u16 sample_01C;
@@ -80,19 +80,19 @@ typedef struct Fn801654BCChild {
     void *fallback_animation_090;
     u8 pad_094[0xE4];
     s32 mode_178;
-} Fn801654BCChild;
+} ScriptCmdMoveKeyedTrackChild;
 
-typedef struct Fn801654BCRoot {
+typedef struct ScriptCmdMoveKeyedTrackRoot {
     u8 pad_000[0x1D8];
-    Fn801654BCChild *child_1D8;
-} Fn801654BCRoot;
+    ScriptCmdMoveKeyedTrackChild *child_1D8;
+} ScriptCmdMoveKeyedTrackRoot;
 
-typedef struct Fn801654BCGroundQuery {
+typedef struct ScriptCmdMoveKeyedTrackGroundQuery {
     Vec3f position;
     f32 height;
     s16 valid;
     u8 pad_12[6];
-} Fn801654BCGroundQuery;
+} ScriptCmdMoveKeyedTrackGroundQuery;
 
 __declspec(section ".sdata2") extern const f32 lbl_8034AA88;
 __declspec(section ".sdata2") extern const f64 lbl_8034AA90;
@@ -102,29 +102,29 @@ __declspec(section ".sdata2") extern const f32 lbl_8034AAAC;
 __declspec(section ".sdata2") extern const f32 lbl_8034AADC;
 
 extern s32 keyed_path_sample(void *resource, s32 frame, Vec3f *position);
-extern s32 actor_route_animation_if_new(s32 route, Fn801654BCOwner *owner, f32 speed);
-extern void *route_chain_list_word(Fn801654BCOwner *owner, s32 resource);
-extern void actor_snap_to_named_floor(Fn801654BCOwner *owner, u32 value);
+extern s32 actor_route_animation_if_new(s32 route, ScriptCmdMoveKeyedTrackOwner *owner, f32 speed);
+extern void *route_chain_list_word(ScriptCmdMoveKeyedTrackOwner *owner, s32 resource);
+extern void actor_snap_to_named_floor(ScriptCmdMoveKeyedTrackOwner *owner, u32 value);
 extern s32 ground_floor_position(Vec3f *position, void *context);
-extern s32 ground_heights_below(u32 mask, Fn801654BCGroundQuery *query, s32 count);
+extern s32 ground_heights_below(u32 mask, ScriptCmdMoveKeyedTrackGroundQuery *query, s32 count);
 extern void points_to_rotation(Vec3f *first, Vec3f *second, Vec3i *angles);
-extern void actor_sync_collision_list(Fn801654BCOwner *owner);
-extern void actor_switch_animation(void *field, Fn801654BCOwner *owner,
+extern void actor_sync_collision_list(ScriptCmdMoveKeyedTrackOwner *owner);
+extern void actor_switch_animation(void *field, ScriptCmdMoveKeyedTrackOwner *owner,
                        f32 current, f32 delta);
-extern void actor_copy_motion_state(Fn801654BCRoot *root, Fn801654BCOwner *owner);
+extern void actor_copy_motion_state(ScriptCmdMoveKeyedTrackRoot *root, ScriptCmdMoveKeyedTrackOwner *owner);
 extern void collision_list_update_world(void *context);
 
-static inline s32 fn_801654BC_child_busy(Fn801654BCChild *child)
+static inline s32 fn_801654BC_child_busy(ScriptCmdMoveKeyedTrackChild *child)
 {
     return (child->mode_178 == 1 || child->mode_178 == 3) != 0;
 }
 
-s32 script_cmd_move_keyed_track(Fn801654BCRoot *root, Fn801654BCTrack *track)
+s32 script_cmd_move_keyed_track(ScriptCmdMoveKeyedTrackRoot *root, ScriptCmdMoveKeyedTrackTrack *track)
 {
-    Fn801654BCOwner *owner;
-    Fn801654BCChild *child;
-    Fn801654BCGroundQuery current_query;
-    Fn801654BCGroundQuery target_query;
+    ScriptCmdMoveKeyedTrackOwner *owner;
+    ScriptCmdMoveKeyedTrackChild *child;
+    ScriptCmdMoveKeyedTrackGroundQuery current_query;
+    ScriptCmdMoveKeyedTrackGroundQuery target_query;
     Vec3i movement_angles;
     Vec3i target_angles;
     Vec3f target_position;

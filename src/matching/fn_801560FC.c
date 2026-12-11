@@ -1,10 +1,10 @@
 typedef unsigned int u32;
 typedef unsigned long size_t;
 
-typedef struct Fn801560FCEntry {
+typedef struct ShipRouteOwnersInitEntry {
     char pad_00[8];
     void *data_08;
-} Fn801560FCEntry;
+} ShipRouteOwnersInitEntry;
 
 extern void *route_owners[2];
 extern void *ship_channel_flags;
@@ -16,7 +16,7 @@ extern int ship_route_sources_applied;
 extern void *ship_route_applied_values[2];
 extern void *ship_route_pending_values[2];
 extern int ship_next_id_range;
-extern Fn801560FCEntry ship_live_route_table[32];
+extern ShipRouteOwnersInitEntry ship_live_route_table[32];
 
 extern void ship_roll_frame_effect_flags(void);
 extern void field_index_allocate(void);

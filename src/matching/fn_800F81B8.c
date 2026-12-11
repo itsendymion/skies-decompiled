@@ -4,19 +4,19 @@ typedef unsigned int u32;
 typedef signed int s32;
 typedef float f32;
 
-typedef struct RouteState800F81B8 {
+typedef struct RoutePickNextStateRouteState {
     u8 pad_00[0x28];
     u32 state_28;
     u8 pad_2C[0x04];
     u32 frames_30;
-} RouteState800F81B8;
+} RoutePickNextStateRouteState;
 
-typedef struct RouteController800F81B8 {
+typedef struct RoutePickNextStateRouteController {
     u8 pad_00[0x10];
-    RouteState800F81B8 *state_10;
-} RouteController800F81B8;
+    RoutePickNextStateRouteState *state_10;
+} RoutePickNextStateRouteController;
 
-typedef struct RouteObject800F81B8 {
+typedef struct RoutePickNextStateRouteObject {
     u8 pad_000[0x164];
     f32 value_164;
     u16 half_168;
@@ -24,18 +24,18 @@ typedef struct RouteObject800F81B8 {
     u16 half_170;
     u16 half_172;
     u8 pad_174[0x54];
-    RouteController800F81B8 *controller_1C8;
-} RouteObject800F81B8;
+    RoutePickNextStateRouteController *controller_1C8;
+} RoutePickNextStateRouteObject;
 
 extern f32 lbl_80349A28;
 extern f32 lbl_80349A54;
 
-extern s32 route_parameter_count_at_least(RouteObject800F81B8 *route, u32 threshold);
+extern s32 route_parameter_count_at_least(RoutePickNextStateRouteObject *route, u32 threshold);
 
 /* Picks the route's next state from its controller record mode (+0x28):
    0/default -> 2, 1..4 -> 3..6, 5/7 -> 7, 6/8 -> 8. Sets the rate +0x164
    and timer +0x172. Returns 10 without a valid record (npc_walker_task). */
-s32 route_pick_next_state(RouteObject800F81B8 *route) {
+s32 route_pick_next_state(RoutePickNextStateRouteObject *route) {
     s32 result = 10;
 
     if (route != 0) {

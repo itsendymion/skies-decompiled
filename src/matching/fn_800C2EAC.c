@@ -1,16 +1,16 @@
-typedef struct Inner800C2EAC {
+typedef struct DiscoveryArchiveReleaseInner {
     char pad_00[0x20];
     void *value_20;
-} Inner800C2EAC;
+} DiscoveryArchiveReleaseInner;
 
-typedef struct Object800C2EAC {
+typedef struct DiscoveryArchiveReleaseObject {
     char pad_00[4];
-    Inner800C2EAC *inner_04;
-} Object800C2EAC;
+    DiscoveryArchiveReleaseInner *inner_04;
+} DiscoveryArchiveReleaseObject;
 
 extern void *discovery_sprites_0;
 extern void *discovery_sprites_1;
-extern Object800C2EAC *menu_sprite_model;
+extern DiscoveryArchiveReleaseObject *menu_sprite_model;
 extern void *discovery_archive;
 extern void sprite_file_release_table(void *object);
 extern void texture_cache_release_list(void *value, int mode);

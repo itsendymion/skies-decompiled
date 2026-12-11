@@ -6,9 +6,9 @@ typedef struct {
     void *field_18;
     char field_1C[0x40];
     char field_5C[0x40];
-} State801566B4;
+} ShipOwnerBindMatricesState;
 
-State801566B4 *route_owners[2];
+ShipOwnerBindMatricesState *route_owners[2];
 
 extern void *memcpy(void *dest, const void *src, size_t count);
 
@@ -17,7 +17,7 @@ extern void *memcpy(void *dest, const void *src, size_t count);
  * matrices (or the new ones on first use) into the owner's copies at +0x1C/+0x5C.
  */
 void ship_owner_bind_matrices(int index, void *arg1, void *arg2) {
-    State801566B4 *state = route_owners[index];
+    ShipOwnerBindMatricesState *state = route_owners[index];
     void *old = state->field_14;
 
     if (old != 0) {

@@ -2,13 +2,13 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
 
-typedef struct Fn80122778Entry {
+typedef struct ShipPadVibrationPatternStepEntry {
     u8 unk0;
     u8 unk1;
     u16 duration;
-} Fn80122778Entry;
+} ShipPadVibrationPatternStepEntry;
 
-typedef struct Fn80122778State {
+typedef struct ShipPadVibrationPatternStepState {
     void *handle;
     u32 counter;
     u16 entry_index;
@@ -21,15 +21,15 @@ typedef struct Fn80122778State {
     u8 active1;
     u8 unk18;
     u8 pad19[3];
-    Fn80122778Entry entries[31]; /* zero duration = end sentinel */
-} Fn80122778State;
+    ShipPadVibrationPatternStepEntry entries[31]; /* zero duration = end sentinel */
+} ShipPadVibrationPatternStepState;
 
-typedef struct Fn80122778Obj {
+typedef struct ShipPadVibrationPatternStepObj {
     u8 pad0[0x18];
     u8 flags18;
     u8 pad19[0xB];
-    Fn80122778State *state;
-} Fn80122778Obj;
+    ShipPadVibrationPatternStepState *state;
+} ShipPadVibrationPatternStepObj;
 
 void rumble_apply_packet(void *handle, void *arg);
 void rumble_stop_and_clear(void *handle);
@@ -38,8 +38,8 @@ void arena_free_list0(void *resource);
 /* Per-frame step of a pad-vibration pattern task (created by ship_handle_sequence_task_create):
    re-sends the rumble packet, advances entries on duration boundaries, loops
    up to loop_limit times, then stops the motor and frees the state. */
-void ship_pad_vibration_pattern_step(Fn80122778Obj *obj) {
-    Fn80122778State *state = obj->state;
+void ship_pad_vibration_pattern_step(ShipPadVibrationPatternStepObj *obj) {
+    ShipPadVibrationPatternStepState *state = obj->state;
     u32 counter;
     u32 duration;
 

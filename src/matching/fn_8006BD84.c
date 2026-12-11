@@ -2,15 +2,15 @@ typedef signed short s16;
 typedef signed int s32;
 typedef unsigned char u8;
 
-typedef struct Fn8006BD84Slot {
+typedef struct BattleDescriptorRegistrySlotInitSlot {
     void *field_00;
     void *field_04;
     void *field_08;
     u8 field_0C;
     char pad_0D[3];
-} Fn8006BD84Slot;
+} BattleDescriptorRegistrySlotInitSlot;
 
-extern Fn8006BD84Slot battle_light_registry[];
+extern BattleDescriptorRegistrySlotInitSlot battle_light_registry[];
 
 void battle_descriptor_registry_slot_init(s32 index, void *field_00, void *field_04) {
     s32 slot_index = (s16)index;

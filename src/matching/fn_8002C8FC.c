@@ -1,17 +1,17 @@
 typedef signed short s16;
 typedef signed int s32;
 
-typedef struct Fn8002C8FCInput {
+typedef struct BattleEffectAddSpiritSetStatus1Input {
     char pad_0[8];
     s32 delta_8;
-} Fn8002C8FCInput;
+} BattleEffectAddSpiritSetStatus1Input;
 
-typedef struct Fn8002C8FCRecord {
+typedef struct BattleEffectAddSpiritSetStatus1Record {
     char pad_0[0x1C];
     s32 flags_1C;
-} Fn8002C8FCRecord;
+} BattleEffectAddSpiritSetStatus1Record;
 
-extern Fn8002C8FCRecord *battle_members[];
+extern BattleEffectAddSpiritSetStatus1Record *battle_members[];
 extern s16 * party_spirit;
 
 static inline s16 clamp_delta(s16 limit, s16 current, s32 delta) {
@@ -22,8 +22,8 @@ static inline s16 clamp_delta(s16 limit, s16 current, s32 delta) {
     return current;
 }
 
-void battle_effect_add_spirit_set_status_1(Fn8002C8FCInput *input, s16 index) {
-    Fn8002C8FCRecord *record = battle_members[index];
+void battle_effect_add_spirit_set_status_1(BattleEffectAddSpiritSetStatus1Input *input, s16 index) {
+    BattleEffectAddSpiritSetStatus1Record *record = battle_members[index];
     s16 *state;
     s16 result;
 

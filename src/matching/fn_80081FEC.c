@@ -3,15 +3,15 @@ typedef unsigned char u8;
 typedef signed short s16;
 typedef signed int s32;
 
-typedef struct Fn80081FECState {
+typedef struct BattleSlotCommandResourceByteState {
     s32 state;
     s8 selector;
     s8 pad_05;
     s16 value_06;
     char pad_08[0x18];
-} Fn80081FECState;
+} BattleSlotCommandResourceByteState;
 
-extern Fn80081FECState battle_command_records[];
+extern BattleSlotCommandResourceByteState battle_command_records[];
 extern s8 acting_battle_slot;
 extern u8 magic_records[];
 extern u8 enemy_moves[];

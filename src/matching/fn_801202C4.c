@@ -2,23 +2,23 @@ typedef signed int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn801202C4Particle {
+typedef struct DiscoveryParticlesMoveFadeParticle {
     f32 position_00[3];
     f32 acceleration_0C[3];
     f32 fade_18;
     f32 velocity_1C[3];
     s32 frame_28;
     unsigned char pad_2C[0x2C];
-} Fn801202C4Particle;
+} DiscoveryParticlesMoveFadeParticle;
 
-typedef struct Fn801202C4State {
+typedef struct DiscoveryParticlesMoveFadeState {
     u32 flags_00;
     unsigned char pad_04[0x14];
     s32 frame_18;
     void *vertices_1C;
-    Fn801202C4Particle *particles_20;
+    DiscoveryParticlesMoveFadeParticle *particles_20;
     u32 count_24;
-} Fn801202C4State;
+} DiscoveryParticlesMoveFadeState;
 
 #pragma fp_contract on
 
@@ -30,10 +30,10 @@ static inline f32 faded_velocity(f32 velocity, f32 fraction)
     return (f32)(-amount) * fraction + (f32)amount;
 }
 
-void discovery_particles_move_fade(Fn801202C4State *state)
+void discovery_particles_move_fade(DiscoveryParticlesMoveFadeState *state)
 {
     u32 count;
-    Fn801202C4Particle *particle;
+    DiscoveryParticlesMoveFadeParticle *particle;
     f32 fraction;
     s32 start;
     f32 *position;

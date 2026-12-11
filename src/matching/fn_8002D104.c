@@ -9,11 +9,11 @@ typedef struct {
     short field_a0[6];
     char padac[0x46];
     short field_f2[6];
-} Obj8002D104;
+} BattleEffectHandlerKind17Obj;
 
-extern Obj8002D104* battle_members[];
-extern void battle_record_zero_modifiers(Obj8002D104* obj);
-extern void battle_record_recompute_derived_stats(Obj8002D104* obj);
+extern BattleEffectHandlerKind17Obj* battle_members[];
+extern void battle_record_zero_modifiers(BattleEffectHandlerKind17Obj* obj);
+extern void battle_record_recompute_derived_stats(BattleEffectHandlerKind17Obj* obj);
 extern void battle_effect_damage_member(void* arg0, short index);
 
 /*
@@ -22,7 +22,7 @@ extern void battle_effect_damage_member(void* arg0, short index);
  * kind-26 penalty), then applies the kind-0 effect (battle_effect_damage_member).
  */
 void battle_effect_handler_kind_17(void* arg0, short index) {
-    Obj8002D104* obj;
+    BattleEffectHandlerKind17Obj* obj;
     unsigned int flags2;
     int delta;
 

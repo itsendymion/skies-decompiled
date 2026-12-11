@@ -2,26 +2,26 @@ typedef signed int s32;
 typedef unsigned char u8;
 typedef float f32;
 
-typedef struct Fn801B66F8Payload24 {
+typedef struct ShopDetailWindowTaskPayload24 {
     u8 mode;
-} Fn801B66F8Payload24;
+} ShopDetailWindowTaskPayload24;
 
-typedef struct Fn801B66F8Payload28 {
+typedef struct ShopDetailWindowTaskPayload28 {
     f32 field_00;
     f32 field_04;
     f32 field_08;
     char pad_0c[0x40];
     void *field_4c;
-} Fn801B66F8Payload28;
+} ShopDetailWindowTaskPayload28;
 
-typedef struct Fn801B66F8 {
+typedef struct ShopDetailWindowTaskRecord {
     char pad_00[0x18];
     u8 flags18;
     u8 state19;
     char pad_1a[0xa];
-    Fn801B66F8Payload24 *payload24;
-    Fn801B66F8Payload28 *payload28;
-} Fn801B66F8;
+    ShopDetailWindowTaskPayload24 *payload24;
+    ShopDetailWindowTaskPayload28 *payload28;
+} ShopDetailWindowTaskRecord;
 
 extern s32 reset_in_progress;
 extern char lbl_803082D0[];
@@ -30,7 +30,7 @@ extern const f32 lbl_8034B878;
 extern const f32 lbl_8034B890;
 extern const f32 lbl_8034B898;
 
-extern void panel_record_step(Fn801B66F8Payload28 *payload);
+extern void panel_record_step(ShopDetailWindowTaskPayload28 *payload);
 extern void menu_sprites_draw_run(
     void *arg0,
     void *arg1,
@@ -45,9 +45,9 @@ extern void text_style_set_colour(s32 arg0);
 extern void text_colour_stack_pop(s32 arg0);
 extern void text_colour_stack_push(void);
 extern void text_queue_at_position(s32 x, s32 y, void *data);
-extern void panel_record_empty_stub(Fn801B66F8 *self);
+extern void panel_record_empty_stub(ShopDetailWindowTaskRecord *self);
 
-void shop_detail_window_task(Fn801B66F8 *self) {
+void shop_detail_window_task(ShopDetailWindowTaskRecord *self) {
     f32 saved;
     s32 x;
     s32 y;

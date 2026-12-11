@@ -1,14 +1,14 @@
 typedef int s32;
 
-typedef struct Fn801C6248Entry {
+typedef struct LoaderStepAllEntry {
     s32 state;
     char pad_04[0x80];
-    struct Fn801C6248Entry *next_84;
-} Fn801C6248Entry;
+    struct LoaderStepAllEntry *next_84;
+} LoaderStepAllEntry;
 
-extern Fn801C6248Entry *loader_list;
+extern LoaderStepAllEntry *loader_list;
 
-void loader_step_aklz(Fn801C6248Entry *entry);
+void loader_step_aklz(LoaderStepAllEntry *entry);
 
 #pragma optimize_for_size on
 /*
@@ -16,9 +16,9 @@ void loader_step_aklz(Fn801C6248Entry *entry);
  * state 4 (done) from the list loader_list; the argument is unused.
  */
 void loader_step_all(s32 arg0) {
-    Fn801C6248Entry *entry;
-    Fn801C6248Entry *scan;
-    Fn801C6248Entry *next;
+    LoaderStepAllEntry *entry;
+    LoaderStepAllEntry *scan;
+    LoaderStepAllEntry *next;
 
     entry = loader_list;
     while (entry != 0) {

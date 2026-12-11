@@ -5,7 +5,7 @@ typedef unsigned int u32;
 typedef unsigned char u8;
 typedef float f32;
 
-typedef struct Fn801FC408Object {
+typedef struct ScriptCmdPostType6Tag0aObject {
     u32 state;
     u8 pad_04[0x14];
     u16 identifier;
@@ -17,9 +17,9 @@ typedef struct Fn801FC408Object {
     s32 field_2C;
     s32 field_30;
     f32 field_34;
-} Fn801FC408Object;
+} ScriptCmdPostType6Tag0aObject;
 
-typedef struct Fn801FC408State {
+typedef struct ScriptCmdPostType6Tag0aState {
     u8 pad_00[8];
     s32 handle;
     u8 pad_0C[4];
@@ -30,18 +30,18 @@ typedef struct Fn801FC408State {
     void *handle_arg1;
     void *handle_arg2;
     void *handle_arg3;
-    Fn801FC408Object *object;
-} Fn801FC408State;
+    ScriptCmdPostType6Tag0aObject *object;
+} ScriptCmdPostType6Tag0aState;
 
-typedef struct Fn801FC408Global {
+typedef struct ScriptCmdPostType6Tag0aGlobal {
     u8 pad_00[8];
     s16 next_id;
-} Fn801FC408Global;
+} ScriptCmdPostType6Tag0aGlobal;
 
 extern char lbl_802D4C58[];
 extern char lbl_802D4C74[];
 extern const f32 lbl_8034C1A0;
-extern Fn801FC408Global field_script_state;
+extern ScriptCmdPostType6Tag0aGlobal field_script_state;
 
 extern f32 script_eval_expression(u8 **cursor);
 extern void debug_print_compiled_out(char *format, ...);
@@ -49,12 +49,12 @@ extern void *arena_allocate_counted_list0(s32 heap, u32 size);
 extern void arena_free_list0(void *resource);
 extern void *field_record_find_first(u32 kind, u32 identifier);
 extern s32 field_message_post(void *arg0, void *arg1, void *arg2, void *arg3);
-extern void script_command_post_object(Fn801FC408State *state, s32 type, s32 identifier,
-                        s32 tag, s32 instance, Fn801FC408Object *object);
+extern void script_command_post_object(ScriptCmdPostType6Tag0aState *state, s32 type, s32 identifier,
+                        s32 tag, s32 instance, ScriptCmdPostType6Tag0aObject *object);
 
-s32 script_cmd_post_type6_tag0a(u32 flags, Fn801FC408State *state) {
+s32 script_cmd_post_type6_tag0a(u32 flags, ScriptCmdPostType6Tag0aState *state) {
     u16 flag_bits;
-    Fn801FC408Object *object;
+    ScriptCmdPostType6Tag0aObject *object;
     u8 *cursor;
     s32 value;
 
@@ -119,7 +119,7 @@ s32 script_cmd_post_type6_tag0a(u32 flags, Fn801FC408State *state) {
     }
 
     if (flag_bits & 2) {
-        Fn801FC408Object *current = state->object;
+        ScriptCmdPostType6Tag0aObject *current = state->object;
 
         if (state->handle == 0) {
             state->handle = field_message_post(state->handle_arg0, state->handle_arg1,

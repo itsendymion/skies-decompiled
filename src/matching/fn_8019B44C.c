@@ -1,25 +1,25 @@
 typedef unsigned char u8;
 typedef signed int s32;
 
-typedef struct Sub8019B44C {
+typedef struct SequencePanelRunNodeSub {
     s32 mode;
     u8 pad4[0x4];
     void* handle;
-} Sub8019B44C;
+} SequencePanelRunNodeSub;
 
-typedef struct Obj8019B44C {
+typedef struct SequencePanelRunNodeObj {
     s32 state;
     u8 pad4[0xB8];
-    Sub8019B44C* sub;
-} Obj8019B44C;
+    SequencePanelRunNodeSub* sub;
+} SequencePanelRunNodeObj;
 
-typedef struct State8019B44C {
+typedef struct SequencePanelRunNodeState {
     u8 pad0[0x18];
     u8 flags;
     u8 state;
     u8 pad1A[0xA];
-    Obj8019B44C* obj;
-} State8019B44C;
+    SequencePanelRunNodeObj* obj;
+} SequencePanelRunNodeState;
 
 extern int reset_in_progress;
 
@@ -27,16 +27,16 @@ extern void node_panel_record_step(void*);
 extern void panel_record_update_corners(void*);
 struct Fn80199BC4Menu;
 extern void menu_node_draw_sprite_layers(struct Fn80199BC4Menu *menu);
-extern void sequence_panel_draw_counters_alt(Obj8019B44C*);
-extern void sequence_panel_draw_counters(Obj8019B44C*);
-extern void sequence_panel_draw_item_page(Obj8019B44C*);
+extern void sequence_panel_draw_counters_alt(SequencePanelRunNodeObj*);
+extern void sequence_panel_draw_counters(SequencePanelRunNodeObj*);
+extern void sequence_panel_draw_item_page(SequencePanelRunNodeObj*);
 extern void arena_free_list0_clone(void*);
-extern void menu_node_free_record(Obj8019B44C*);
+extern void menu_node_free_record(SequencePanelRunNodeObj*);
 
-void sequence_panel_run_node(State8019B44C* state) {
-    Obj8019B44C* obj;
+void sequence_panel_run_node(SequencePanelRunNodeState* state) {
+    SequencePanelRunNodeObj* obj;
     void* base;
-    Sub8019B44C* sub;
+    SequencePanelRunNodeSub* sub;
 
     obj = state->obj;
     sub = obj->sub;

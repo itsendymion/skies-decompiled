@@ -1,12 +1,12 @@
 typedef signed int s32;
 typedef unsigned char u8;
 
-typedef struct Fn8008F084Nested {
+typedef struct BattleCommandStartAfterimageNested {
     u8 pad_000[0x154];
     s32 value_154;
-} Fn8008F084Nested;
+} BattleCommandStartAfterimageNested;
 
-typedef struct Fn8008F084Resource {
+typedef struct BattleCommandStartAfterimageResource {
     u8 pad_00[0x08];
     s32 value_08;
     u8 pad_0C[0x28];
@@ -14,21 +14,21 @@ typedef struct Fn8008F084Resource {
     u8 pad_40[0x04];
     u8 flag_44;
     u8 pad_45[0x07];
-    Fn8008F084Nested* nested_4C;
-} Fn8008F084Resource;
+    BattleCommandStartAfterimageNested* nested_4C;
+} BattleCommandStartAfterimageResource;
 
-typedef struct Fn8008F084Descriptor {
+typedef struct BattleCommandStartAfterimageDescriptor {
     u8 pad_00[0x24];
-    Fn8008F084Resource* resource_24;
-} Fn8008F084Descriptor;
+    BattleCommandStartAfterimageResource* resource_24;
+} BattleCommandStartAfterimageDescriptor;
 
-typedef struct Fn8008F084Owner {
+typedef struct BattleCommandStartAfterimageOwner {
     u8 pad_00[0x0C];
     void* value_0C;
-} Fn8008F084Owner;
+} BattleCommandStartAfterimageOwner;
 
-typedef struct Fn8008F084Payload {
-    Fn8008F084Descriptor* descriptor_00;
+typedef struct BattleCommandStartAfterimagePayload {
+    BattleCommandStartAfterimageDescriptor* descriptor_00;
     void* owner_value_04;
     s32 nested_value_08;
     u8 pad_0C[0x04];
@@ -37,25 +37,25 @@ typedef struct Fn8008F084Payload {
     float vector_3C[3];
     u8 pad_48[0x04];
     u8 flag_4C;
-} Fn8008F084Payload;
+} BattleCommandStartAfterimagePayload;
 
-typedef struct Fn8008F084Wrapper {
+typedef struct BattleCommandStartAfterimageWrapper {
     u8 pad_00[0x24];
-    Fn8008F084Payload* payload_24;
-} Fn8008F084Wrapper;
+    BattleCommandStartAfterimagePayload* payload_24;
+} BattleCommandStartAfterimageWrapper;
 
-extern s32 battle_command_params_apply_to_actor(void* owner_value, Fn8008F084Nested* nested);
-extern Fn8008F084Wrapper* battle_task_node_create_counted(void (*callback)(void));
-extern void arena_allocate_filled(Fn8008F084Payload** payload, s32 size, s32 mode);
+extern s32 battle_command_params_apply_to_actor(void* owner_value, BattleCommandStartAfterimageNested* nested);
+extern BattleCommandStartAfterimageWrapper* battle_task_node_create_counted(void (*callback)(void));
+extern void arena_allocate_filled(BattleCommandStartAfterimagePayload** payload, s32 size, s32 mode);
 extern void battle_afterimage_command_task(void);
 
-s32 battle_command_start_afterimage(Fn8008F084Owner* owner,
-                 Fn8008F084Descriptor* descriptor) {
-    Fn8008F084Resource* resource = descriptor->resource_24;
-    Fn8008F084Nested* nested = resource->nested_4C;
+s32 battle_command_start_afterimage(BattleCommandStartAfterimageOwner* owner,
+                 BattleCommandStartAfterimageDescriptor* descriptor) {
+    BattleCommandStartAfterimageResource* resource = descriptor->resource_24;
+    BattleCommandStartAfterimageNested* nested = resource->nested_4C;
     void* owner_value = owner->value_0C;
-    Fn8008F084Wrapper* wrapper;
-    Fn8008F084Payload* payload;
+    BattleCommandStartAfterimageWrapper* wrapper;
+    BattleCommandStartAfterimagePayload* payload;
 
     if (battle_command_params_apply_to_actor(owner_value, nested) != 0) {
         wrapper = battle_task_node_create_counted(battle_afterimage_command_task);

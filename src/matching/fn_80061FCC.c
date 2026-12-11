@@ -4,68 +4,68 @@ typedef unsigned char u8;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn80061FCCAction {
+typedef struct BattleCommandFpFadeTaskAction {
     char pad_00[0x10];
     s16 mode;
     s16 timer_limit;
     s16 duration;
-} Fn80061FCCAction;
+} BattleCommandFpFadeTaskAction;
 
-typedef struct Fn80061FCCWork {
+typedef struct BattleCommandFpFadeTaskWork {
     char pad_00[4];
-    Fn80061FCCAction *action;
+    BattleCommandFpFadeTaskAction *action;
     f32 step;
     s16 timer;
-} Fn80061FCCWork;
+} BattleCommandFpFadeTaskWork;
 
-typedef struct Fn80061FCCArg {
+typedef struct BattleCommandFpFadeTaskArg {
     char pad_00[0x18];
     u8 flags;
     u8 state;
     char pad_1A[0xA];
-    Fn80061FCCWork *work;
-} Fn80061FCCArg;
+    BattleCommandFpFadeTaskWork *work;
+} BattleCommandFpFadeTaskArg;
 
-typedef struct Fn80061FCCGlobalState {
+typedef struct BattleCommandFpFadeTaskGlobalState {
     char pad_00[0x6C];
     f32 field_6C;
     char pad_70[0x22];
     s16 index;
-} Fn80061FCCGlobalState;
+} BattleCommandFpFadeTaskGlobalState;
 
-typedef struct Fn80061FCCObjectFlags {
+typedef struct BattleCommandFpFadeTaskObjectFlags {
     char pad_00[0xF0];
     u32 flags;
-} Fn80061FCCObjectFlags;
+} BattleCommandFpFadeTaskObjectFlags;
 
-typedef struct Fn80061FCCObjectInner {
+typedef struct BattleCommandFpFadeTaskObjectInner {
     char pad_00[0x4C];
-    Fn80061FCCObjectFlags *flags;
-} Fn80061FCCObjectInner;
+    BattleCommandFpFadeTaskObjectFlags *flags;
+} BattleCommandFpFadeTaskObjectInner;
 
-typedef struct Fn80061FCCObject {
+typedef struct BattleCommandFpFadeTaskObject {
     char pad_00[0x24];
-    Fn80061FCCObjectInner *inner;
-} Fn80061FCCObject;
+    BattleCommandFpFadeTaskObjectInner *inner;
+} BattleCommandFpFadeTaskObject;
 
-typedef struct Fn80061FCCGlobals {
+typedef struct BattleCommandFpFadeTaskGlobals {
     char pad_000[0x1C4];
     int active_count;
     char pad_1C8[4];
     u32 input_flags;
-} Fn80061FCCGlobals;
+} BattleCommandFpFadeTaskGlobals;
 
-extern Fn80061FCCGlobalState *battle_cut_record;
-extern Fn80061FCCGlobals battle_state;
+extern BattleCommandFpFadeTaskGlobalState *battle_cut_record;
+extern BattleCommandFpFadeTaskGlobals battle_state;
 extern const f32 lbl_803488E8;
 extern const f32 lbl_803488EC;
 extern const f32 lbl_803488F0;
 
-extern Fn80061FCCObject *battle_character_find_by_id_or_first(s8 index);
+extern BattleCommandFpFadeTaskObject *battle_character_find_by_id_or_first(s8 index);
 
-void battle_command_fp_fade_task(Fn80061FCCArg *arg0) {
-    Fn80061FCCWork *work;
-    Fn80061FCCObjectFlags *flags;
+void battle_command_fp_fade_task(BattleCommandFpFadeTaskArg *arg0) {
+    BattleCommandFpFadeTaskWork *work;
+    BattleCommandFpFadeTaskObjectFlags *flags;
 
     if (battle_cut_record == 0) {
         arg0->state = 0xFA;

@@ -6,10 +6,10 @@ typedef unsigned int u32;
 typedef float f32;
 typedef double f64;
 
-typedef struct Fn801677D0State Fn801677D0State;
-typedef struct Fn801677D0Task Fn801677D0Task;
+typedef struct PositionalEmitterStartState PositionalEmitterStartState;
+typedef struct PositionalEmitterStartTask PositionalEmitterStartTask;
 
-struct Fn801677D0State {
+struct PositionalEmitterStartState {
     void *owner_00;
     u32 value_04;
     u32 state_08;
@@ -26,8 +26,8 @@ struct Fn801677D0State {
     f32 third_24;
     f32 fourth_28;
     void *context_2C;
-    Fn801677D0Task *previous_30;
-    Fn801677D0Task *next_34;
+    PositionalEmitterStartTask *previous_30;
+    PositionalEmitterStartTask *next_34;
     u32 count_38;
     f32 random_3C;
     f32 current_40;
@@ -35,10 +35,10 @@ struct Fn801677D0State {
     f32 elapsed_48;
 };
 
-struct Fn801677D0Task {
+struct PositionalEmitterStartTask {
     void (*callback_00)(void);
-    Fn801677D0Task *next_04;
-    Fn801677D0Task *parent_08;
+    PositionalEmitterStartTask *next_04;
+    PositionalEmitterStartTask *parent_08;
     void *context_0C;
     s32 size_10;
     s32 index_14;
@@ -48,24 +48,24 @@ struct Fn801677D0Task {
     u8 child_count_1B;
     u32 value_1C;
     f32 value_20;
-    Fn801677D0State *state_24;
+    PositionalEmitterStartState *state_24;
 };
 
 extern void *task_layer1;
-extern Fn801677D0Task *sound_emitter_list;
+extern PositionalEmitterStartTask *sound_emitter_list;
 extern const f32 lbl_8034AB08;
 extern const f64 lbl_8034AB10;
 
 extern void positional_emitter_task(void);
-extern Fn801677D0Task *task_create_after_parent(void *parent, void (*callback)(void));
-extern Fn801677D0State *arena_allocate_tracked(u32 size);
-extern s32 positional_sound_volume_pan(Fn801677D0State *state);
+extern PositionalEmitterStartTask *task_create_after_parent(void *parent, void (*callback)(void));
+extern PositionalEmitterStartState *arena_allocate_tracked(u32 size);
+extern s32 positional_sound_volume_pan(PositionalEmitterStartState *state);
 extern void sound_handle_set_volume(void *object, s32 value);
 
 void positional_emitter_start(void *owner, void *context, s8 kind, void *context2,
                  f32 first, f32 second, f32 third, f32 fourth)
 {
-    Fn801677D0Task *task;
+    PositionalEmitterStartTask *task;
 
     task = task_create_after_parent(task_layer1, positional_emitter_task);
     task->state_24 = arena_allocate_tracked(0x4C);

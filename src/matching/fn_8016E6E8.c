@@ -4,36 +4,36 @@ typedef signed short s16;
 typedef signed int s32;
 typedef float f32;
 
-typedef struct Fn8016E6E8Object {
+typedef struct LabelNodeDrawTwoLineEntryObject {
     u8 pad_00[0x2C];
     f32 x_2C;
     f32 y_30;
     u8 pad_34[0x40];
     f32 scale_74;
     u8 pad_78[0x44];
-    struct Fn8016E6E8Entry *entry_BC;
-} Fn8016E6E8Object;
+    struct LabelNodeDrawTwoLineEntryEntry *entry_BC;
+} LabelNodeDrawTwoLineEntryObject;
 
-typedef struct Fn8016E6E8Entry {
+typedef struct LabelNodeDrawTwoLineEntryEntry {
     const char *name_00;
     s32 value_04;
     const char *name_08;
     s32 value_0C;
     u8 pad_10[4];
     s8 locked_14;
-} Fn8016E6E8Entry;
+} LabelNodeDrawTwoLineEntryEntry;
 
-typedef struct Fn8016E6E8Context {
+typedef struct LabelNodeDrawTwoLineEntryContext {
     u8 pad_00[4];
     s32 selected_04;
-} Fn8016E6E8Context;
+} LabelNodeDrawTwoLineEntryContext;
 
-typedef struct Fn8016E6E8Global {
+typedef struct LabelNodeDrawTwoLineEntryGlobal {
     u8 pad_00[0x24];
-    Fn8016E6E8Context **context_24;
-} Fn8016E6E8Global;
+    LabelNodeDrawTwoLineEntryContext **context_24;
+} LabelNodeDrawTwoLineEntryGlobal;
 
-extern Fn8016E6E8Global *field_menu_root;
+extern LabelNodeDrawTwoLineEntryGlobal *field_menu_root;
 extern const f32 lbl_8034ACA0;
 extern const f32 lbl_8034ACB8;
 __declspec(section ".sdata2") extern const char lbl_8034ACBC[];
@@ -48,13 +48,13 @@ extern void text_add_debug_line(s16 x, s16 y, const char *format, ...);
 extern s32 moonberry_screen_next_special_art(void);
 extern s32 field_menu_selected_member_query_byte(void);
 
-void label_node_draw_two_line_entry(Fn8016E6E8Object *self)
+void label_node_draw_two_line_entry(LabelNodeDrawTwoLineEntryObject *self)
 {
     s32 left;
     s32 x;
     s32 y;
-    Fn8016E6E8Entry *entry;
-    Fn8016E6E8Context *context;
+    LabelNodeDrawTwoLineEntryEntry *entry;
+    LabelNodeDrawTwoLineEntryContext *context;
     f32 saved;
     s32 top;
     s32 right;

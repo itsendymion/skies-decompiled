@@ -1,35 +1,35 @@
 typedef unsigned char u8;
 typedef unsigned int u32;
 
-typedef struct Fn80166EC4Vec3 {
+typedef struct ActorStepAnglesPublishVec3 {
     float x;
     float y;
     float z;
-} Fn80166EC4Vec3;
+} ActorStepAnglesPublishVec3;
 
-typedef struct Fn80166EC4Child {
+typedef struct ActorStepAnglesPublishChild {
     u8 pad_00[0x18];
-    Fn80166EC4Vec3 *position_18;
+    ActorStepAnglesPublishVec3 *position_18;
     u8 pad_1C[4];
     u32 *values_20;
-} Fn80166EC4Child;
+} ActorStepAnglesPublishChild;
 
-typedef struct Fn80166EC4Owner {
+typedef struct ActorStepAnglesPublishOwner {
     u8 pad_00[0x38];
-    Fn80166EC4Vec3 position_38;
+    ActorStepAnglesPublishVec3 position_38;
     u32 value_44;
     u32 value_48;
     u32 value_4C;
     u8 pad_50[0x16C];
-    Fn80166EC4Child *child_1BC;
-} Fn80166EC4Owner;
+    ActorStepAnglesPublishChild *child_1BC;
+} ActorStepAnglesPublishOwner;
 
-extern void collision_list_update_world(Fn80166EC4Child *child);
+extern void collision_list_update_world(ActorStepAnglesPublishChild *child);
 
-static inline void publish_transform(Fn80166EC4Owner *owner)
+static inline void publish_transform(ActorStepAnglesPublishOwner *owner)
 {
-    Fn80166EC4Child *child;
-    Fn80166EC4Vec3 *position;
+    ActorStepAnglesPublishChild *child;
+    ActorStepAnglesPublishVec3 *position;
     float x;
     float y;
     float z;
@@ -81,7 +81,7 @@ int actor_step_angles_publish(u8 *state, float value) {
     int complete = 1;
     if (state != 0) {
         complete = update_angles(state);
-        publish_transform((Fn80166EC4Owner *)state);
+        publish_transform((ActorStepAnglesPublishOwner *)state);
         if (complete) *(float *)(state + 0x190) = value;
     }
     return complete;

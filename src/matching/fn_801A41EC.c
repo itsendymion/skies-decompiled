@@ -2,7 +2,7 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
 
-typedef struct Fn801A41ECState {
+typedef struct SaveBufferPrepareWriteState {
   void *allocation;
   char name[0x10];
   u32 mode;
@@ -10,7 +10,7 @@ typedef struct Fn801A41ECState {
   u32 reserved;
   u16 header_halfword;
   u8 header_bytes[6];
-} Fn801A41ECState;
+} SaveBufferPrepareWriteState;
 
 typedef struct SavedSelection {
   u16 first;
@@ -18,7 +18,7 @@ typedef struct SavedSelection {
   u8 trailing[4];
 } SavedSelection;
 extern SavedSelection lbl_80308198;
-extern Fn801A41ECState card_transfer_descriptor;
+extern SaveBufferPrepareWriteState card_transfer_descriptor;
 
 extern void fn_8025F120(void *destination, const void *source);
 extern void *arena_allocate_tracked(u32 size);
@@ -38,7 +38,7 @@ static inline u32 checksum_words(const void *buffer, u32 bytes) {
   return sum;
 }
 void *save_buffer_prepare_write(void *data, int channel, const char *path) {
-  Fn801A41ECState *state;
+  SaveBufferPrepareWriteState *state;
   u32 checksum;
 
   state = &card_transfer_descriptor;

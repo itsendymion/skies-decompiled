@@ -5,16 +5,16 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
 
-typedef struct Fn801E2944Buffer {
+typedef struct TextAllocateRecordForStringBuffer {
     char pad_00[0x30];
     u16 count_30;
     u16 codes_32[1];
-} Fn801E2944Buffer;
+} TextAllocateRecordForStringBuffer;
 
 extern void *text_heap;
 
 extern s32 strlen(const u8 *text);
-extern Fn801E2944Buffer *heap_allocate_zeroed(void *heap, s32 size);
+extern TextAllocateRecordForStringBuffer *heap_allocate_zeroed(void *heap, s32 size);
 
 static inline u32 fn_801E2944_next(u8 **cursor)
 {
@@ -56,7 +56,7 @@ static inline s32 fn_801E2944_count(u8 *text, s32 length)
     return count;
 }
 
-static inline void fn_801E2944_decode(Fn801E2944Buffer *buffer, u8 *text, s32 count)
+static inline void fn_801E2944_decode(TextAllocateRecordForStringBuffer *buffer, u8 *text, s32 count)
 {
     u8 *cursor;
     u16 *code;
@@ -70,11 +70,11 @@ static inline void fn_801E2944_decode(Fn801E2944Buffer *buffer, u8 *text, s32 co
     }
 }
 
-Fn801E2944Buffer *text_allocate_record_for_string(u8 *text)
+TextAllocateRecordForStringBuffer *text_allocate_record_for_string(u8 *text)
 {
     s32 length;
     s32 count;
-    Fn801E2944Buffer *buffer;
+    TextAllocateRecordForStringBuffer *buffer;
 
     if (text == 0) {
         return 0;

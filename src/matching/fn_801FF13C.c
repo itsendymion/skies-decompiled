@@ -3,12 +3,12 @@ typedef unsigned int u32;
 typedef unsigned short u16;
 typedef unsigned char u8;
 
-typedef struct Fn801FF13CState {
+typedef struct ScriptCmdRequestFileWaitState {
     char pad_0[0x1c];
     u32 cursor;
     char pad_20[0x10];
     void *route_handle;
-} Fn801FF13CState;
+} ScriptCmdRequestFileWaitState;
 
 extern s32 named_file_take_if_loaded(void *route_handle);
 extern void *named_file_request(char *route);
@@ -19,7 +19,7 @@ extern void *named_file_request(char *route);
  * Requests the file named by an inline self-relative string (named_file_request) and
  * blocks until named_file_take_if_loaded reports it loaded.
  */
-s32 script_cmd_request_file_wait(u32 flags, Fn801FF13CState *state) {
+s32 script_cmd_request_file_wait(u32 flags, ScriptCmdRequestFileWaitState *state) {
     u16 masked_flags;
     u8 *base;
     u8 *cursor;

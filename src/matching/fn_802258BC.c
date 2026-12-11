@@ -1,7 +1,7 @@
 typedef signed short s16;
 typedef unsigned char u8;
 
-typedef struct Fn802258BCRecord {
+typedef struct GroundProbeStateNewRecord {
     u8 pad_00[0x24];
     s16 field_24;
     s16 field_26;
@@ -10,12 +10,12 @@ typedef struct Fn802258BCRecord {
     s16 field_2C;
     s16 field_2E;
     s16 field_30;
-} Fn802258BCRecord;
+} GroundProbeStateNewRecord;
 
-extern Fn802258BCRecord* arena_allocate_tracked(int size);
+extern GroundProbeStateNewRecord* arena_allocate_tracked(int size);
 
-Fn802258BCRecord* ground_probe_state_new(int first, int second, int third) {
-    Fn802258BCRecord* record = arena_allocate_tracked(0x34);
+GroundProbeStateNewRecord* ground_probe_state_new(int first, int second, int third) {
+    GroundProbeStateNewRecord* record = arena_allocate_tracked(0x34);
 
     if (record != 0) {
         record->field_26 = 0;

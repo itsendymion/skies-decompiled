@@ -1,20 +1,20 @@
 typedef unsigned char u8;
 typedef signed int s32;
 
-typedef struct Fn801867B8Node {
+typedef struct ItemPanelRunType66NodeNode {
     char pad0[0x18];
     u8 flags18;
     u8 state19;
     char pad1A[0xA];
     void *payload24;
-} Fn801867B8Node;
+} ItemPanelRunType66NodeNode;
 
-typedef struct Fn801867B8Payload {
+typedef struct ItemPanelRunType66NodePayload {
     s32 mode;
     s32 type;
     char pad08[0x84];
     float value8C;
-} Fn801867B8Payload;
+} ItemPanelRunType66NodePayload;
 
 extern u8 menu_page_records[];
 extern u8 *field_menu_root;
@@ -28,12 +28,12 @@ extern void menu_node_free_record(void *payload);
 extern void panel_record_update_corners(void *payload);
 extern void field_menu_node_queue(const void *payload);
 
-void item_panel_run_type_66_node(Fn801867B8Node *arg0) {
+void item_panel_run_type_66_node(ItemPanelRunType66NodeNode *arg0) {
     float *record = (float *)((char *)arg0->payload24 + 8);
     s32 index;
     float value;
 
-    switch (((Fn801867B8Payload *)arg0->payload24)->type) {
+    switch (((ItemPanelRunType66NodePayload *)arg0->payload24)->type) {
     case 0x66:
         index = *(s32 *)(menu_page_records + 0x61C);
     }
@@ -49,11 +49,11 @@ void item_panel_run_type_66_node(Fn801867B8Node *arg0) {
     case 1:
         node_panel_record_step(record);
         panel_record_update_corners(record);
-        if (((Fn801867B8Payload *)arg0->payload24)->mode == 1) {
+        if (((ItemPanelRunType66NodePayload *)arg0->payload24)->mode == 1) {
             u8 *shared = *(u8 **)(field_menu_root + 0x24);
             float sharedValue = *(float *)(*(u8 **)shared + 0x74);
 
-            ((Fn801867B8Payload *)arg0->payload24)->value8C = sharedValue;
+            ((ItemPanelRunType66NodePayload *)arg0->payload24)->value8C = sharedValue;
             field_menu_node_queue(arg0->payload24);
         }
         break;

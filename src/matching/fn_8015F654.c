@@ -1,27 +1,27 @@
 typedef int s32;
 typedef unsigned short u16;
 
-typedef struct Fn8015F654Child {
+typedef struct PoseLinkEndChild {
     char pad_000[0x178];
     s32 state_178;
-} Fn8015F654Child;
+} PoseLinkEndChild;
 
-typedef struct Fn8015F654Root {
+typedef struct PoseLinkEndRoot {
     char pad_000[0x16C];
     u16 flag_16C;
     char pad_16E[0x6A];
-    Fn8015F654Child* child_1D8;
-} Fn8015F654Root;
+    PoseLinkEndChild* child_1D8;
+} PoseLinkEndRoot;
 
-extern void attached_actor_pose(Fn8015F654Root* root);
+extern void attached_actor_pose(PoseLinkEndRoot* root);
 
 /*
  * Ends the actor's pose link (record at +0x1D8, read by attached_actor_pose): an
  * active link (state 1 or 3) runs one pose update in state 2, then goes to
  * state 0 and clears the root's +0x16C flag.
  */
-void pose_link_end(Fn8015F654Root* root) {
-    Fn8015F654Child* child = root->child_1D8;
+void pose_link_end(PoseLinkEndRoot* root) {
+    PoseLinkEndChild* child = root->child_1D8;
 
     if (child != 0) {
         s32 state = child->state_178;

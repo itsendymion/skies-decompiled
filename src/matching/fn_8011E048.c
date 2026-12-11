@@ -3,12 +3,12 @@ typedef unsigned int u32;
 typedef int s32;
 typedef float f32;
 
-typedef struct Fn8011E048Vertex {
+typedef struct StreakLightFalloffVertex {
     u8 pad_00[0x0C];
     u32 color;
-} Fn8011E048Vertex;
+} StreakLightFalloffVertex;
 
-typedef struct Fn8011E048Light {
+typedef struct StreakLightFalloffLight {
     u32 flags;
     f32 x;
     f32 y;
@@ -16,16 +16,16 @@ typedef struct Fn8011E048Light {
     f32 inner_radius;
     f32 outer_radius;
     u8 pad_4C[0x40];
-    Fn8011E048Vertex vertices[4];
+    StreakLightFalloffVertex vertices[4];
     u8 pad_CC[4];
     s32 alpha;
     s32 alpha_min;
-} Fn8011E048Light;
+} StreakLightFalloffLight;
 
 extern double __fabs(double value);
 #include "msl_sqrtf.h"
 
-f32 streak_light_falloff(Fn8011E048Light *light, f32 x, f32 y)
+f32 streak_light_falloff(StreakLightFalloffLight *light, f32 x, f32 y)
 {
     f32 dx;
     f32 dy;

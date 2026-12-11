@@ -7,11 +7,11 @@ typedef struct Vec3f {
     f32 z;
 } Vec3f;
 
-typedef struct Unk80288C68 {
+typedef struct CullTestBoundingSphereUnk {
     char pad0[0x8];
     Vec3f pos;
     f32 radius;
-} Unk80288C68;
+} CullTestBoundingSphereUnk;
 
 extern s32 cull_sphere_own_range;
 extern f32 cull_sphere_own_distances[];
@@ -20,7 +20,7 @@ extern f32 projection_state[];
 
 extern void render_matrix_transform_point(s32 arg0, Vec3f* in, Vec3f* out);
 
-s32 cull_test_bounding_sphere(Unk80288C68* arg0) {
+s32 cull_test_bounding_sphere(CullTestBoundingSphereUnk* arg0) {
     Vec3f transformed;
     f32 depth;
     f32 radius;

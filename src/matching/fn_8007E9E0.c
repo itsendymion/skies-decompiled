@@ -3,7 +3,7 @@ typedef unsigned char u8;
 typedef signed int s32;
 typedef unsigned int u32;
 
-typedef struct Fn8007E9E0Entry {
+typedef struct BattleStageObjectCreateForRecordEntry {
     void *object_00;
     u8 pad_04[0x04];
     u32 *source_08;
@@ -13,42 +13,42 @@ typedef struct Fn8007E9E0Entry {
     u8 pad_1A[0x26];
     u32 handle_40;
     u8 pad_44[0x08];
-} Fn8007E9E0Entry;
+} BattleStageObjectCreateForRecordEntry;
 
-typedef struct Fn8007E9E0Payload {
-    Fn8007E9E0Entry entry_00;
+typedef struct BattleStageObjectCreateForRecordPayload {
+    BattleStageObjectCreateForRecordEntry entry_00;
     void *inner_4C;
-} Fn8007E9E0Payload;
+} BattleStageObjectCreateForRecordPayload;
 
-typedef struct Fn8007E9E0Node {
+typedef struct BattleStageObjectCreateForRecordNode {
     u8 pad_00[0x24];
-    Fn8007E9E0Payload *payload_24;
-} Fn8007E9E0Node;
+    BattleStageObjectCreateForRecordPayload *payload_24;
+} BattleStageObjectCreateForRecordNode;
 
-typedef struct Fn8007E9E0Descriptor {
+typedef struct BattleStageObjectCreateForRecordDescriptor {
     u8 pad_00[0x08];
     void *owner_08;
-} Fn8007E9E0Descriptor;
+} BattleStageObjectCreateForRecordDescriptor;
 
-typedef struct Fn8007E9E0TableEntry {
-    Fn8007E9E0Entry *records_00;
-    Fn8007E9E0Descriptor *descriptor_04;
+typedef struct BattleStageObjectCreateForRecordTableEntry {
+    BattleStageObjectCreateForRecordEntry *records_00;
+    BattleStageObjectCreateForRecordDescriptor *descriptor_04;
     u8 pad_08[0x0C];
-} Fn8007E9E0TableEntry;
+} BattleStageObjectCreateForRecordTableEntry;
 
-typedef struct Fn8007E9E0State {
+typedef struct BattleStageObjectCreateForRecordState {
     u8 pad_00[0x20];
     u32 table_index_20;
     u8 pad_24[4];
-    Fn8007E9E0TableEntry *table_28;
-} Fn8007E9E0State;
+    BattleStageObjectCreateForRecordTableEntry *table_28;
+} BattleStageObjectCreateForRecordState;
 
-extern Fn8007E9E0State battle_stage_state;
+extern BattleStageObjectCreateForRecordState battle_stage_state;
 extern void *task_layer4;
 
 extern void battle_model_record_first_chunk_item(void *owner, u32 **out, s32 id);
 extern void *battle_task_kind_callback(s32 kind);
-extern Fn8007E9E0Node *task_set_task(void *owner, void *callback);
+extern BattleStageObjectCreateForRecordNode *task_set_task(void *owner, void *callback);
 extern void arena_allocate_filled(void *out, s32 size, s32 value);
 struct ResourceTable;
 extern s32 texture_cache_register_list(struct ResourceTable *table);
@@ -56,10 +56,10 @@ extern void chunk_edit_set_flag_4000_file(void *object);
 extern void chunk_edit_write_material_file_forward(void *object, s32 arg1, s32 arg2);
 
 void battle_stage_object_create_for_record(u8 index) {
-    Fn8007E9E0State *state;
-    Fn8007E9E0Entry *record;
-    Fn8007E9E0Entry *entry;
-    Fn8007E9E0Node *node;
+    BattleStageObjectCreateForRecordState *state;
+    BattleStageObjectCreateForRecordEntry *record;
+    BattleStageObjectCreateForRecordEntry *entry;
+    BattleStageObjectCreateForRecordNode *node;
     u32 *source;
     s32 kind;
 
@@ -81,7 +81,7 @@ void battle_stage_object_create_for_record(u8 index) {
     entry->object_00 = (void *)*source;
     state->table_28[state->table_index_20].records_00[index] = *entry;
     if (kind != 0xFF) {
-        arena_allocate_filled(&((Fn8007E9E0Payload *)entry)->inner_4C, 0x54, 0);
+        arena_allocate_filled(&((BattleStageObjectCreateForRecordPayload *)entry)->inner_4C, 0x54, 0);
         chunk_edit_set_flag_4000_file(entry->object_00);
         chunk_edit_write_material_file_forward(entry->object_00, -1, 1);
     }

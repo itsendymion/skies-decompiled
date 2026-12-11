@@ -11,7 +11,7 @@ typedef struct Vec3 {
     f32 z;
 } Vec3;
 
-typedef struct Fn800B847CNode {
+typedef struct RibbonTrailAdvanceNode {
     Vec3 origin_00;
     Vec3 left_0C;
     Vec3 right_18;
@@ -23,10 +23,10 @@ typedef struct Fn800B847CNode {
     s16 phase_50;
     s16 field_52;
     u8 pad_54[4];
-    struct Fn800B847CNode *next_58;
-} Fn800B847CNode;
+    struct RibbonTrailAdvanceNode *next_58;
+} RibbonTrailAdvanceNode;
 
-typedef struct Fn800B847CConfig {
+typedef struct RibbonTrailAdvanceConfig {
     u8 pad_00[0x54];
     u32 loop_54;
     u8 pad_58[0x10];
@@ -36,16 +36,16 @@ typedef struct Fn800B847CConfig {
     u32 limit_84;
     u32 fade_88;
     u32 divisor_8C;
-} Fn800B847CConfig;
+} RibbonTrailAdvanceConfig;
 
-typedef struct Fn800B847CResource {
+typedef struct RibbonTrailAdvanceResource {
     u8 pad_00[0x10];
-    Fn800B847CConfig *config_10;
-} Fn800B847CResource;
+    RibbonTrailAdvanceConfig *config_10;
+} RibbonTrailAdvanceResource;
 
-typedef struct Fn800B847COwner {
+typedef struct RibbonTrailAdvanceOwner {
     u8 pad_000[0x1C8];
-    Fn800B847CResource *resource_1C8;
+    RibbonTrailAdvanceResource *resource_1C8;
     u8 pad_1CC[0x40];
     u32 rotation_20C;
     u32 rotation_210;
@@ -53,27 +53,27 @@ typedef struct Fn800B847COwner {
     u8 pad_218[0x34];
     Vec3 position_24C;
     u8 pad_258[4];
-    Fn800B847CNode *trail_25C;
-} Fn800B847COwner;
+    RibbonTrailAdvanceNode *trail_25C;
+} RibbonTrailAdvanceOwner;
 
 extern const f32 lbl_80348E70;
 extern const f32 lbl_80348E9C;
 
-extern Fn800B847CNode *arena_allocate_counted_list0(s32 heap, u32 size);
+extern RibbonTrailAdvanceNode *arena_allocate_counted_list0(s32 heap, u32 size);
 extern void arena_free_list0(void *block);
 extern void render_matrix_set_identity(void *matrix);
 extern void render_matrix_rotate_zyx(void *matrix, u32 x, u32 y, u32 z);
 extern void render_matrix_transform_point(void *matrix, Vec3 *in, Vec3 *out);
-extern s32 effect_param_pairs_count(Fn800B847COwner *owner, s32 kind);
-extern void *effect_parameter_address(Fn800B847COwner *owner, s32 kind);
+extern s32 effect_param_pairs_count(RibbonTrailAdvanceOwner *owner, s32 kind);
+extern void *effect_parameter_address(RibbonTrailAdvanceOwner *owner, s32 kind);
 extern s32 pair_table_second_word(void *table, s32 frame, s32 count);
 
-void ribbon_trail_advance(Fn800B847COwner *owner)
+void ribbon_trail_advance(RibbonTrailAdvanceOwner *owner)
 {
-    Fn800B847CNode *node;
-    Fn800B847CNode *head;
-    Fn800B847CNode *prev;
-    Fn800B847CConfig *config;
+    RibbonTrailAdvanceNode *node;
+    RibbonTrailAdvanceNode *head;
+    RibbonTrailAdvanceNode *prev;
+    RibbonTrailAdvanceConfig *config;
     u32 index;
     u32 count;
     u32 remaining;

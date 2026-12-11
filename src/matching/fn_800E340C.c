@@ -2,24 +2,24 @@ typedef signed int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn800E340CTypeData {
+typedef struct MinimapLayerDrawTypeData {
     s32 type;
     char pad_04[0x28];
     u32 value_2C;
     u32 value_30;
-} Fn800E340CTypeData;
+} MinimapLayerDrawTypeData;
 
-typedef struct Fn800E340CContainer {
+typedef struct MinimapLayerDrawContainer {
     char pad_00[0x10];
-    Fn800E340CTypeData *type_data;
+    MinimapLayerDrawTypeData *type_data;
     char pad_14[0x0C];
     void *resource;
-} Fn800E340CContainer;
+} MinimapLayerDrawContainer;
 
-typedef struct Fn800E340CState {
+typedef struct MinimapLayerDrawState {
     char pad_00[0x1C8];
-    Fn800E340CContainer *container;
-} Fn800E340CState;
+    MinimapLayerDrawContainer *container;
+} MinimapLayerDrawState;
 
 extern void route_object_push_draw_context(void *state);
 extern s32 render_texture_select_list(void *resource);
@@ -30,7 +30,7 @@ extern void sprite_rect_draw(f32 *values, f32 depth);
 extern void sprite_rect_empty_stub(void);
 extern s32 draw_context_pop(void *destination);
 
-void minimap_layer_draw(Fn800E340CState *state, f32 depth, s32 value) {
+void minimap_layer_draw(MinimapLayerDrawState *state, f32 depth, s32 value) {
     f32 values[8];
     u32 x;
     u32 y;

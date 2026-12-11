@@ -5,18 +5,18 @@ typedef unsigned short u16;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn8016FD10Node {
+typedef struct CharacterScreenInputStepNode {
     u8 pad_00[0x24];
     u8 *payload_24;
-} Fn8016FD10Node;
+} CharacterScreenInputStepNode;
 
 /* menu_screen_table: screen globals; node table at 0x10. */
-typedef struct Fn8016FD10Global {
+typedef struct CharacterScreenInputStepGlobal {
     u8 pad_00[0x10];
-    Fn8016FD10Node *entries[0x100];
-} Fn8016FD10Global;
+    CharacterScreenInputStepNode *entries[0x100];
+} CharacterScreenInputStepGlobal;
 
-typedef struct Fn8016FD10State {
+typedef struct CharacterScreenInputStepState {
     u32 unused_00;
     int selected_04;
     int previous_08;
@@ -31,9 +31,9 @@ typedef struct Fn8016FD10State {
     u32 category_mask_4C;
     u8 pad_50[0x1C];
     int phase_6C;
-} Fn8016FD10State;
+} CharacterScreenInputStepState;
 
-extern Fn8016FD10Global menu_screen_table;
+extern CharacterScreenInputStepGlobal menu_screen_table;
 extern u8 *field_menu_root;
 extern void *lbl_80347154;
 extern s8 game_progress[];
@@ -56,7 +56,7 @@ extern void field_menu_resolve_resource_slot(int sound);
    1 on confirm, -1 on cancel, 0 otherwise. */
 int character_screen_input_step(void)
 {
-    Fn8016FD10State *state = *(Fn8016FD10State **)(*(u8 **)(field_menu_root + 0x24));
+    CharacterScreenInputStepState *state = *(CharacterScreenInputStepState **)(*(u8 **)(field_menu_root + 0x24));
     int index;
     u8 *record;
     int hide2;

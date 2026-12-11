@@ -11,7 +11,7 @@ typedef struct Vec3f {
     f32 z;
 } Vec3f;
 
-typedef struct Fn80040DC4Config {
+typedef struct BattleHomingProjectileSpriteTaskConfig {
     char pad0[8];
     u32 resource;
     char pad0C[4];
@@ -36,9 +36,9 @@ typedef struct Fn80040DC4Config {
     char pad48[0xFE];
     s16 angleX;
     s16 angleY;
-} Fn80040DC4Config;
+} BattleHomingProjectileSpriteTaskConfig;
 
-typedef struct Fn80040DC4Payload {
+typedef struct BattleHomingProjectileSpriteTaskPayload {
     u32 field0;
     u32 field4;
     void *field8;
@@ -60,9 +60,9 @@ typedef struct Fn80040DC4Payload {
     u32 field50;
     s32 field54;
     f32 field58;
-} Fn80040DC4Payload;
+} BattleHomingProjectileSpriteTaskPayload;
 
-typedef struct Fn80040DC4Resource {
+typedef struct BattleHomingProjectileSpriteTaskResource {
     s16 current;
     s16 tick;
     void *handle;
@@ -74,23 +74,23 @@ typedef struct Fn80040DC4Resource {
     Vec3f position;
     Vec3f velocity;
     s16 value30;
-    Fn80040DC4Config *config;
-} Fn80040DC4Resource;
+    BattleHomingProjectileSpriteTaskConfig *config;
+} BattleHomingProjectileSpriteTaskResource;
 
-typedef struct Fn80040DC4Task {
+typedef struct BattleHomingProjectileSpriteTaskTask {
     char pad0[0x18];
     u8 flags;
     u8 state;
     char pad1A[0x0A];
-    Fn80040DC4Payload *payload;
-} Fn80040DC4Task;
+    BattleHomingProjectileSpriteTaskPayload *payload;
+} BattleHomingProjectileSpriteTaskTask;
 
-typedef struct Fn80040DC4Globals {
+typedef struct BattleHomingProjectileSpriteTaskGlobals {
     char pad0[0x1C4];
     s32 queued;
-} Fn80040DC4Globals;
+} BattleHomingProjectileSpriteTaskGlobals;
 
-extern Fn80040DC4Globals battle_state;
+extern BattleHomingProjectileSpriteTaskGlobals battle_state;
 extern const f32 lbl_80348638;
 extern const f32 lbl_80348648;
 
@@ -107,15 +107,15 @@ extern s16 battle_effect_keyframe_value(s16 angle, s16 *value, s16 min, s16 max)
 extern void battle_vector_copy(Vec3f *source, Vec3f *destination);
 
 extern int float_store_zero_return_one(f32 *vector, f32 x, f32 z);
-extern void battle_effect_draw_quad(int variant, Fn80040DC4Payload *source, s16 count, void *arg0,
+extern void battle_effect_draw_quad(int variant, BattleHomingProjectileSpriteTaskPayload *source, s16 count, void *arg0,
                         void *arg1, int arg2, f32 intensity);
 extern int game_rand(void);
 
 extern void arena_free_list0_clone(void *value);
 
-void battle_homing_projectile_sprite_task(Fn80040DC4Task *task) {
-    Fn80040DC4Payload *payload = task->payload;
-    Fn80040DC4Resource *resource = (Fn80040DC4Resource *)payload->resource;
+void battle_homing_projectile_sprite_task(BattleHomingProjectileSpriteTaskTask *task) {
+    BattleHomingProjectileSpriteTaskPayload *payload = task->payload;
+    BattleHomingProjectileSpriteTaskResource *resource = (BattleHomingProjectileSpriteTaskResource *)payload->resource;
     f32 result;
 
     switch (task->state) {

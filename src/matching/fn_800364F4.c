@@ -1,11 +1,11 @@
 typedef signed short s16;
 
-typedef struct Fn800364F4Entry {
+typedef struct Records16CountThroughSentinelEntry {
     s16 value;
     unsigned char payload[0xE];
-} Fn800364F4Entry;
+} Records16CountThroughSentinelEntry;
 
-s16 records16_count_through_sentinel(Fn800364F4Entry* entries)
+s16 records16_count_through_sentinel(Records16CountThroughSentinelEntry* entries)
 {
     s16 count = 0;
 

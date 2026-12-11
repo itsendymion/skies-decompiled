@@ -5,7 +5,7 @@ typedef unsigned char u8;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn80131254Payload {
+typedef struct ShipRankPanelPayloadInitPayload {
     u8 pad_00;
     u8 mode_01;
     u8 pad_02[2];
@@ -43,18 +43,18 @@ typedef struct Fn80131254Payload {
     f32 value_9C;
     f32 value_A0;
     s16 selection_A4;
-} Fn80131254Payload;
+} ShipRankPanelPayloadInitPayload;
 
-typedef struct Fn80131254State {
+typedef struct ShipRankPanelPayloadInitState {
     u8 pad_00[0x24];
-    Fn80131254Payload *payload_24;
+    ShipRankPanelPayloadInitPayload *payload_24;
     void **resources_28;
-} Fn80131254State;
+} ShipRankPanelPayloadInitState;
 
 extern u8 party_derived_stats[];
 extern void *ship_hud_sprites2;
 extern void *ship_hud_sprites3;
-extern Fn80131254State *ship_rank_panel;
+extern ShipRankPanelPayloadInitState *ship_rank_panel;
 extern void *sprite_file_find_group(void *, s32);
 extern const f32 lbl_8034A558;
 extern const f32 lbl_8034A55C;

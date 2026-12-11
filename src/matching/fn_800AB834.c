@@ -3,23 +3,23 @@ typedef signed short s16;
 typedef unsigned char u8;
 typedef unsigned short u16;
 
-typedef struct Fn800AB834Input {
+typedef struct SparkTrailChildAcquireInput {
     u8 pad_00[0x48];
     s32 count_48;
     u8 pad_4C[0x0C];
     s32 value_58;
-} Fn800AB834Input;
+} SparkTrailChildAcquireInput;
 
-typedef struct Fn800AB834Mid {
+typedef struct SparkTrailChildAcquireMid {
     u8 pad_00[0x10];
-    Fn800AB834Input *input_10;
-} Fn800AB834Mid;
+    SparkTrailChildAcquireInput *input_10;
+} SparkTrailChildAcquireMid;
 
-typedef struct Fn800AB834Owner {
+typedef struct SparkTrailChildAcquireOwner {
     u8 pad_000[0x178];
     u16 value_178;
     u8 pad_17A[0x1C8 - 0x17A];
-    Fn800AB834Mid *mid_1C8;
+    SparkTrailChildAcquireMid *mid_1C8;
     u8 pad_1CC[0x204 - 0x1CC];
     s16 value_204;
     u16 value_206;
@@ -30,33 +30,33 @@ typedef struct Fn800AB834Owner {
     u8 pad_23A[0x260 - 0x23A];
     void *storage_260;
     void *children_264;
-} Fn800AB834Owner;
+} SparkTrailChildAcquireOwner;
 
-typedef struct Fn800AB834Object {
+typedef struct SparkTrailChildAcquireObject {
     u8 pad_00[0x19];
     u8 state_19;
     u8 pad_1A[0x0A];
-    Fn800AB834Owner *owner_24;
-} Fn800AB834Object;
+    SparkTrailChildAcquireOwner *owner_24;
+} SparkTrailChildAcquireObject;
 
-typedef struct Fn800AB834Child {
+typedef struct SparkTrailChildAcquireChild {
     u8 pad_00[0x19];
     u8 state_19;
     u8 pad_1A[0x0A];
-    Fn800AB834Owner *owner_24;
-} Fn800AB834Child;
+    SparkTrailChildAcquireOwner *owner_24;
+} SparkTrailChildAcquireChild;
 
-extern Fn800AB834Child *slot_list_find_finished(void *children, s32 count);
-extern Fn800AB834Child *effect_child_spawn(Fn800AB834Object *self,
+extern SparkTrailChildAcquireChild *slot_list_find_finished(void *children, s32 count);
+extern SparkTrailChildAcquireChild *effect_child_spawn(SparkTrailChildAcquireObject *self,
                                     void (*callback)(void), u16 value,
-                                    Fn800AB834Mid *mid);
+                                    SparkTrailChildAcquireMid *mid);
 extern void *arena_allocate_counted_list0(s32 heap, s32 size);
-extern s32 slot_list_insert(void *children, Fn800AB834Child *child, u16 count);
+extern s32 slot_list_insert(void *children, SparkTrailChildAcquireChild *child, u16 count);
 extern void spark_trail_child_task(void);
 
-void spark_trail_child_acquire(Fn800AB834Object *self) {
-    Fn800AB834Child *child;
-    Fn800AB834Owner *owner;
+void spark_trail_child_acquire(SparkTrailChildAcquireObject *self) {
+    SparkTrailChildAcquireChild *child;
+    SparkTrailChildAcquireOwner *owner;
     s32 count;
     void *storage;
 

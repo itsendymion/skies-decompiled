@@ -8,18 +8,18 @@ typedef double f64;
 
 typedef struct Vec3f { f32 x, y, z; } Vec3f;
 
-typedef struct Fn800601C0TableEntry {
+typedef struct BattleCommandGatherRingTaskTableEntry {
     u8 pad_00[0x08];
     u32 flags_08;
     u8 pad_0C[0x0C];
-} Fn800601C0TableEntry;
+} BattleCommandGatherRingTaskTableEntry;
 
-typedef struct Fn800601C0State {
+typedef struct BattleCommandGatherRingTaskState {
     s8 index_00;
     u8 pad_01[0x13];
     f32 value_14;
     u8 pad_18[0xC4];
-    Fn800601C0TableEntry *table_DC;
+    BattleCommandGatherRingTaskTableEntry *table_DC;
     u8 pad_E0[0x04];
     s16 table_index_E4;
     u8 pad_E6[0x06];
@@ -27,59 +27,59 @@ typedef struct Fn800601C0State {
     s32 flags_F0;
     u8 pad_F4[0x70];
     f32 value_164;
-} Fn800601C0State;
+} BattleCommandGatherRingTaskState;
 
-typedef struct Fn800601C0Inner {
+typedef struct BattleCommandGatherRingTaskInner {
     u8 pad_00[0x1C];
     Vec3f position_1C;
     u8 pad_28[0x04];
     s32 rotation_2C;
     u8 pad_30[0x1C];
-    Fn800601C0State *state_4C;
-} Fn800601C0Inner;
+    BattleCommandGatherRingTaskState *state_4C;
+} BattleCommandGatherRingTaskInner;
 
-typedef struct Fn800601C0Object {
+typedef struct BattleCommandGatherRingTaskObject {
     u8 pad_00[0x24];
-    Fn800601C0Inner *inner_24;
-} Fn800601C0Object;
+    BattleCommandGatherRingTaskInner *inner_24;
+} BattleCommandGatherRingTaskObject;
 
-typedef struct Fn800601C0Resource {
+typedef struct BattleCommandGatherRingTaskResource {
     u8 pad_00[0x14];
     u32 flags_14;
     s16 threshold_18;
     s16 threshold_1A;
     f32 value_1C;
     f32 value_20;
-} Fn800601C0Resource;
+} BattleCommandGatherRingTaskResource;
 
-typedef struct Fn800601C0Payload {
+typedef struct BattleCommandGatherRingTaskPayload {
     s16 count_00;
     u8 pad_02[0x02];
-    Fn800601C0Object *target_04;
+    BattleCommandGatherRingTaskObject *target_04;
     s8 count_08;
     s8 indices_09[8];
     u8 pad_11[3];
     Vec3f positions_14[9];
     s32 rotations_80[8];
     u8 pad_A0[0x04];
-    Fn800601C0Resource *resource_A4;
-} Fn800601C0Payload;
+    BattleCommandGatherRingTaskResource *resource_A4;
+} BattleCommandGatherRingTaskPayload;
 
-typedef struct Fn800601C0Task {
+typedef struct BattleCommandGatherRingTaskTask {
     u8 pad_00[0x18];
     u8 flags_18;
     u8 state_19;
     u8 pad_1A[0x0A];
-    Fn800601C0Payload *payload_24;
-} Fn800601C0Task;
+    BattleCommandGatherRingTaskPayload *payload_24;
+} BattleCommandGatherRingTaskTask;
 
-typedef struct Fn800601C0Globals {
+typedef struct BattleCommandGatherRingTaskGlobals {
     u8 pad_00[0x1C4];
     s32 pending_1C4;
-} Fn800601C0Globals;
+} BattleCommandGatherRingTaskGlobals;
 
-extern Fn800601C0Globals battle_state;
-extern Fn800601C0Object *battle_character_tasks[12];
+extern BattleCommandGatherRingTaskGlobals battle_state;
+extern BattleCommandGatherRingTaskObject *battle_character_tasks[12];
 extern const u8 battle_gather_ring_start[12];
 extern const f32 lbl_8034886C;
 extern const f32 lbl_803488A0;
@@ -87,21 +87,21 @@ extern const f32 lbl_803488A4;
 
 extern s32 battle_mld_add_reference(s32 count);
 extern void battle_mld_file_id_release(s32 count);
-extern s32 battle_characters_on_opposite_sides(u8 index, Fn800601C0Object *target);
-extern Fn800601C0Object *battle_character_find_by_id_or_first(s8 index);
+extern s32 battle_characters_on_opposite_sides(u8 index, BattleCommandGatherRingTaskObject *target);
+extern BattleCommandGatherRingTaskObject *battle_character_find_by_id_or_first(s8 index);
 extern void battle_vector_copy(Vec3f *src, Vec3f *dst);
 extern void vector_z_rotate_by_mode(Vec3f *value, s8 mode, f32 x, f32 z, f32 y);
 extern f64 fn_802629B0(f32 y, f32 x);
-extern void battle_command_task_abort_check(Fn800601C0Resource *resource, u8 *state);
+extern void battle_command_task_abort_check(BattleCommandGatherRingTaskResource *resource, u8 *state);
 extern void *memset(void *dst, s32 value, u32 size);
 
-void battle_command_gather_ring_task(Fn800601C0Task *task) {
+void battle_command_gather_ring_task(BattleCommandGatherRingTaskTask *task) {
     Vec3f value;
-    Fn800601C0Payload *payload;
-    Fn800601C0Object *target;
-    Fn800601C0Inner *target_inner;
-    Fn800601C0State *target_state;
-    Fn800601C0State *candidate_state;
+    BattleCommandGatherRingTaskPayload *payload;
+    BattleCommandGatherRingTaskObject *target;
+    BattleCommandGatherRingTaskInner *target_inner;
+    BattleCommandGatherRingTaskState *target_state;
+    BattleCommandGatherRingTaskState *candidate_state;
     s16 selected = 0;
     s16 i;
 
@@ -123,7 +123,7 @@ void battle_command_gather_ring_task(Fn800601C0Task *task) {
         payload->indices_09[6] = -1;
         payload->indices_09[7] = -1;
         for (i = 0; i < 12; i++) {
-            Fn800601C0Object *object = battle_character_tasks[i];
+            BattleCommandGatherRingTaskObject *object = battle_character_tasks[i];
             if (object != 0) {
                 candidate_state = object->inner_24->state_4C;
                 if ((payload->resource_A4->flags_14 & 0x40000000) != 0) {
@@ -158,7 +158,7 @@ void battle_command_gather_ring_task(Fn800601C0Task *task) {
             }
             for (i = 0, position = 0; i < 8; i++) {
                 if (payload->indices_09[i] >= 0) {
-                    Fn800601C0Object *object = battle_character_find_by_id_or_first(payload->indices_09[i]);
+                    BattleCommandGatherRingTaskObject *object = battle_character_find_by_id_or_first(payload->indices_09[i]);
                     candidate_state = object->inner_24->state_4C;
                     battle_vector_copy(&object->inner_24->position_1C, &payload->positions_14[i]);
                     payload->rotations_80[selected] = object->inner_24->rotation_2C;
@@ -197,7 +197,7 @@ void battle_command_gather_ring_task(Fn800601C0Task *task) {
         if (payload->count_00 == payload->resource_A4->threshold_1A) {
             for (i = 0; i < 8; i++) {
                 if (payload->indices_09[i] >= 0) {
-                    Fn800601C0Object *object = battle_character_find_by_id_or_first(payload->indices_09[i]);
+                    BattleCommandGatherRingTaskObject *object = battle_character_find_by_id_or_first(payload->indices_09[i]);
                     candidate_state = object->inner_24->state_4C;
                     battle_vector_copy(&payload->positions_14[i], &object->inner_24->position_1C);
                     object->inner_24->rotation_2C = payload->rotations_80[i];

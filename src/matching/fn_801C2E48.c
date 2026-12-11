@@ -1,17 +1,17 @@
 typedef signed short s16;
 typedef signed int s32;
 
-typedef struct Fn801C2E48State {
+typedef struct ShopFillEquipmentStatsState {
     s16 id;
     s16 category;
     s16 value_4;
     s16 values[7];
-} Fn801C2E48State;
+} ShopFillEquipmentStatsState;
 
 extern s32 item_category(s32 value);
 extern s16 inventory_item_value_by_kind(s32 arg0, s32 arg1);
 
-int shop_fill_equipment_stats(Fn801C2E48State *state, s32 id) {
+int shop_fill_equipment_stats(ShopFillEquipmentStatsState *state, s32 id) {
     s32 category;
 
     if ((s16)id == -1) {

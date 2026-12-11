@@ -3,12 +3,12 @@ typedef signed char s8;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn8012E6ECOwner {
+typedef struct ShipListCursorPairDrawOwner {
     u8 pad[0x24];
     u8 *field_24;
-} Fn8012E6ECOwner;
+} ShipListCursorPairDrawOwner;
 
-typedef struct Fn8012E6ECEvent {
+typedef struct ShipListCursorPairDrawEvent {
     void *list;
     f32 field04;
     f32 field08;
@@ -16,9 +16,9 @@ typedef struct Fn8012E6ECEvent {
     u32 mode;
     f32 field14;
     f32 field18;
-} Fn8012E6ECEvent;
+} ShipListCursorPairDrawEvent;
 
-extern Fn8012E6ECOwner *ship_battle_list;
+extern ShipListCursorPairDrawOwner *ship_battle_list;
 extern void *ship_hud_sprites2;
 extern const f32 lbl_8034A4D0;
 extern const f32 lbl_8034A4D4;
@@ -27,7 +27,7 @@ extern const f32 lbl_8034A4DC;
 extern const f32 lbl_8034A4E0;
 
 extern void *sprite_file_find_group(void *, int);
-extern void ship_draw_sprite_group_context_f0(Fn8012E6ECEvent *);
+extern void ship_draw_sprite_group_context_f0(ShipListCursorPairDrawEvent *);
 
 void ship_list_cursor_pair_draw(void) {
     *(f32 *)(ship_battle_list->field_24 + 0x34) +=
@@ -53,7 +53,7 @@ void ship_list_cursor_pair_draw(void) {
 
         {
             for (i = 0; i < 2; i++) {
-                Fn8012E6ECEvent event;
+                ShipListCursorPairDrawEvent event;
                 int mode;
                 int offset;
                 f32 opacity;

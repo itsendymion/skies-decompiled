@@ -11,46 +11,46 @@ typedef struct Vec3 {
     f32 z;
 } Vec3;
 
-typedef struct Fn8015CFA0Inner {
+typedef struct ScriptCmdMovePartTimedInner {
     u8 pad_000[0x168];
     s16 state_168;
-} Fn8015CFA0Inner;
+} ScriptCmdMovePartTimedInner;
 
-typedef struct Fn8015CFA0Outer {
+typedef struct ScriptCmdMovePartTimedOuter {
     u8 pad_00[0x08];
-    Fn8015CFA0Inner *inner_08;
-} Fn8015CFA0Outer;
+    ScriptCmdMovePartTimedInner *inner_08;
+} ScriptCmdMovePartTimedOuter;
 
-typedef struct Fn8015CFA0Self {
+typedef struct ScriptCmdMovePartTimedSelf {
     u8 pad_000[0x17A];
     u16 id_17A;
     u8 pad_17C[0x5C];
-    Fn8015CFA0Outer *outer_1D8;
-} Fn8015CFA0Self;
+    ScriptCmdMovePartTimedOuter *outer_1D8;
+} ScriptCmdMovePartTimedSelf;
 
-typedef struct Fn8015CFA0Parts {
+typedef struct ScriptCmdMovePartTimedParts {
     u8 pad_00[0x20];
     Vec3 position_20;
-} Fn8015CFA0Parts;
+} ScriptCmdMovePartTimedParts;
 
-typedef struct Fn8015CFA0Arg {
+typedef struct ScriptCmdMovePartTimedArg {
     u8 pad_00[0x1A];
     u16 part_1A;
     Vec3 step_1C;
     u32 count_28;
-    Fn8015CFA0Parts *parts_2C;
-} Fn8015CFA0Arg;
+    ScriptCmdMovePartTimedParts *parts_2C;
+} ScriptCmdMovePartTimedArg;
 
 extern const f32 lbl_8034AA40;
 extern char lbl_802B42B0[];
 
-extern Fn8015CFA0Parts *actor_node_pose_sample_at(Fn8015CFA0Inner *inner, s32 mode, void *first,
+extern ScriptCmdMovePartTimedParts *actor_node_pose_sample_at(ScriptCmdMovePartTimedInner *inner, s32 mode, void *first,
                                     s32 first_mode, void *second, void *second_mode,
                                     u32 final_mode);
 extern void debug_print_compiled_out(const char *format, ...);
-s32 script_cmd_move_part_timed(Fn8015CFA0Self *self, Fn8015CFA0Arg *arg) {
-    Fn8015CFA0Inner *inner = self->outer_1D8->inner_08;
-    Fn8015CFA0Parts *parts;
+s32 script_cmd_move_part_timed(ScriptCmdMovePartTimedSelf *self, ScriptCmdMovePartTimedArg *arg) {
+    ScriptCmdMovePartTimedInner *inner = self->outer_1D8->inner_08;
+    ScriptCmdMovePartTimedParts *parts;
     f32 delta[3];
     s32 i;
     f32 scale;

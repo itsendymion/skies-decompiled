@@ -8,17 +8,17 @@ __declspec(section ".sdata2") extern const f32 lbl_80349B34;
 __declspec(section ".sdata2") extern const f32 lbl_80349B70;
 __declspec(section ".sdata2") extern const f32 lbl_80349B90;
 
-typedef struct Task80106EE0 {
+typedef struct RouteIdleWanderTaskShortTask {
     u8 pad_00[0x19];
     u8 state_19;
     u8 pad_1A[0x0A];
     void *route_24;
-} Task80106EE0;
+} RouteIdleWanderTaskShortTask;
 
-typedef struct RouteData80106EE0 RouteData80106EE0;
-typedef struct RouteRecord80106EE0 RouteRecord80106EE0;
+typedef struct RouteIdleWanderTaskShortRouteData RouteIdleWanderTaskShortRouteData;
+typedef struct RouteIdleWanderTaskShortRouteRecord RouteIdleWanderTaskShortRouteRecord;
 
-typedef struct Route80106EE0 {
+typedef struct RouteIdleWanderTaskShortRoute {
     u8 pad_000[0xEC];
     void *handle_EC;
     u8 pad_0F0[0x10];
@@ -36,10 +36,10 @@ typedef struct Route80106EE0 {
     void *allocation_1AC;
     void *animation_1B0;
     u8 pad_1B4[0x14];
-    RouteRecord80106EE0 *record_1C8;
-} Route80106EE0;
+    RouteIdleWanderTaskShortRouteRecord *record_1C8;
+} RouteIdleWanderTaskShortRoute;
 
-struct RouteData80106EE0 {
+struct RouteIdleWanderTaskShortRouteData {
     s32 value_00;
     u8 pad_04[0x28 - 0x04];
     s32 mode_28;
@@ -50,44 +50,44 @@ struct RouteData80106EE0 {
     s32 value_3C;
 };
 
-struct RouteRecord80106EE0 {
+struct RouteIdleWanderTaskShortRouteRecord {
     u8 pad_00[0x10];
-    RouteData80106EE0 *data_10;
+    RouteIdleWanderTaskShortRouteData *data_10;
     u8 pad_14[0x0C];
     void *value_20;
 };
 
-typedef struct Point80106EE0 {
+typedef struct RouteIdleWanderTaskShortPoint {
     s16 x;
     s16 y;
-} Point80106EE0;
+} RouteIdleWanderTaskShortPoint;
 
-extern s32 route_controller_record20_active(Route80106EE0 *route);
-extern s32 route_record100_active(Route80106EE0 *route);
-extern s32 route_parameter_count_above(Route80106EE0 *route, s32 value);
-extern s32 route_parameter_count_at_least(Route80106EE0 *route, s32 value);
+extern s32 route_controller_record20_active(RouteIdleWanderTaskShortRoute *route);
+extern s32 route_record100_active(RouteIdleWanderTaskShortRoute *route);
+extern s32 route_parameter_count_above(RouteIdleWanderTaskShortRoute *route, s32 value);
+extern s32 route_parameter_count_at_least(RouteIdleWanderTaskShortRoute *route, s32 value);
 extern void texture_cache_register_list(void *resource);
-extern s32 route_object_start_texture_animation(Route80106EE0 *route, Point80106EE0 *point,
+extern s32 route_object_start_texture_animation(RouteIdleWanderTaskShortRoute *route, RouteIdleWanderTaskShortPoint *point,
                        s32 frame, s32 step, void *table, void *other);
-extern void actor_script_state_create(Task80106EE0 *task);
-extern void ship_route_select_pointer(Route80106EE0 *route, s32 value);
-extern void *actor_record_motion_entry(Route80106EE0 *route, s32 value);
-extern f32 route_table_value_fraction_twin(Route80106EE0 *route, s32 value);
-extern void route_object_restart_frame_animation(Route80106EE0 *route, s32 value);
-extern s32 script_actor_step(Route80106EE0 *route);
+extern void actor_script_state_create(RouteIdleWanderTaskShortTask *task);
+extern void ship_route_select_pointer(RouteIdleWanderTaskShortRoute *route, s32 value);
+extern void *actor_record_motion_entry(RouteIdleWanderTaskShortRoute *route, s32 value);
+extern f32 route_table_value_fraction_twin(RouteIdleWanderTaskShortRoute *route, s32 value);
+extern void route_object_restart_frame_animation(RouteIdleWanderTaskShortRoute *route, s32 value);
+extern s32 script_actor_step(RouteIdleWanderTaskShortRoute *route);
 extern s32 game_rand(void);
-extern void route_update_detailed_draw_and_animate(Route80106EE0 *route);
-extern void actor_script_state_free(Route80106EE0 *route);
+extern void route_update_detailed_draw_and_animate(RouteIdleWanderTaskShortRoute *route);
+extern void actor_script_state_free(RouteIdleWanderTaskShortRoute *route);
 extern void texture_slot_free_allocation(void *allocation);
 extern void texture_slot_release(void *heap, void *allocation);
-extern void route_task_release(Task80106EE0 *task);
+extern void route_task_release(RouteIdleWanderTaskShortTask *task);
 extern void texture_cache_release_list(void *resource, s32 mode);
-extern void route_object_draw_plain_wrapped(Route80106EE0 *route);
+extern void route_object_draw_plain_wrapped(RouteIdleWanderTaskShortRoute *route);
 extern void *uv_manager;
 
-void route_idle_wander_task_short(Task80106EE0 *task) {
-    Route80106EE0 *route;
-    Point80106EE0 point;
+void route_idle_wander_task_short(RouteIdleWanderTaskShortTask *task) {
+    RouteIdleWanderTaskShortRoute *route;
+    RouteIdleWanderTaskShortPoint point;
     s32 parameter;
     s32 step;
     s32 table;
@@ -146,7 +146,7 @@ state_0:
             if (&point != 0) {
                 if (route_parameter_count_above(route, 0xB) != 0 &&
                 route_parameter_count_above(route, 0xC) != 0) {
-                    RouteData80106EE0 *point_data;
+                    RouteIdleWanderTaskShortRouteData *point_data;
 
                     point_data = route->record_1C8->data_10;
                     point.x = point_data->point_x_30;

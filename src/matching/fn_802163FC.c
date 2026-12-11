@@ -4,14 +4,14 @@ typedef signed int s32;
 typedef unsigned char u8;
 typedef unsigned int u32;
 
-typedef struct Fn802163FCStream Fn802163FCStream;
+typedef struct AudioStreamTransferCallbackStream AudioStreamTransferCallbackStream;
 
-struct Fn802163FCStream {
+struct AudioStreamTransferCallbackStream {
     u8 used_00;
     u8 pad_01[3];
     u32 id_04;
-    Fn802163FCStream *partner_08;
-    Fn802163FCStream *partner_0C;
+    AudioStreamTransferCallbackStream *partner_08;
+    AudioStreamTransferCallbackStream *partner_0C;
     void *owner_10;
     u8 first_14;
     u8 second_15;
@@ -26,31 +26,31 @@ struct Fn802163FCStream {
     s32 release_7C;
 };
 
-typedef struct Fn802163FCPool {
-    Fn802163FCStream slots_00[4];
+typedef struct AudioStreamTransferCallbackPool {
+    AudioStreamTransferCallbackStream slots_00[4];
     u32 next_200;
     u32 saved_interrupts_204;
     u32 lock_depth_208;
-} Fn802163FCPool;
+} AudioStreamTransferCallbackPool;
 
-extern Fn802163FCPool audio_stream_pool;
+extern AudioStreamTransferCallbackPool audio_stream_pool;
 
 extern u32 OSDisableInterrupts(void);
 extern void OSRestoreInterrupts(u32 enabled);
 extern s32 fn_8023CD10(void *file_info);
-extern void audio_stream_refill_half(Fn802163FCStream *stream);
+extern void audio_stream_refill_half(AudioStreamTransferCallbackStream *stream);
 extern void fn_802717C4(void *handle);
 extern void fn_8023A8E0(void *file_info);
 extern void fn_8026FED4(void *handle, u8 first, u8 second, s32 arg3, s32 arg4, s32 arg5);
 
-static inline void lock_pool(Fn802163FCPool *pool)
+static inline void lock_pool(AudioStreamTransferCallbackPool *pool)
 {
     if (pool->lock_depth_208++ == 0) {
         audio_stream_pool.saved_interrupts_204 = OSDisableInterrupts();
     }
 }
 
-static inline void unlock_pool(Fn802163FCPool *pool)
+static inline void unlock_pool(AudioStreamTransferCallbackPool *pool)
 {
     if (pool->lock_depth_208 != 0) {
         if (--pool->lock_depth_208 == 0) {
@@ -71,7 +71,7 @@ static inline u32 find_stream(u32 id)
     return 0xFFFFFFFF;
 }
 
-static inline void stop_stream(Fn802163FCStream *stream)
+static inline void stop_stream(AudioStreamTransferCallbackStream *stream)
 {
     if (stream->used_00 != 0 && stream->stopped_74 == 0) {
         fn_8026FED4(stream->handle_54, 0, stream->second_15, 0, 0, 0);
@@ -89,10 +89,10 @@ static inline void stop_stream(Fn802163FCStream *stream)
 u32 audio_stream_transfer_callback(void *first_buffer, u32 first_length,
                 void *second_buffer, u32 second_length, u32 user)
 {
-    Fn802163FCStream *stream = (Fn802163FCStream *)user;
+    AudioStreamTransferCallbackStream *stream = (AudioStreamTransferCallbackStream *)user;
     s32 status;
     u32 found;
-    Fn802163FCStream *slot;
+    AudioStreamTransferCallbackStream *slot;
 
     status = fn_8023CD10(stream->file_info_18);
     if (status != 0 && status != 1 && status != 2) {

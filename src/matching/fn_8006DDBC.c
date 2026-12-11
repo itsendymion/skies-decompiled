@@ -3,28 +3,28 @@ typedef int s32;
 typedef unsigned char u8;
 typedef unsigned int u32;
 
-typedef struct Fn8006DDBCEntry {
+typedef struct BattleLoaderReadRegistryFilesTaskEntry {
     s32 field_00;
     void *field_04;
     char field_08[0x10];
     void *field_18;
-} Fn8006DDBCEntry;
+} BattleLoaderReadRegistryFilesTaskEntry;
 
-typedef struct Fn8006DDBCWork {
+typedef struct BattleLoaderReadRegistryFilesTaskWork {
     char pad_00[0x4];
-    Fn8006DDBCEntry *entries_04;
+    BattleLoaderReadRegistryFilesTaskEntry *entries_04;
     void *owner_08;
     char path_0C[0x80];
     s16 index_8C;
-} Fn8006DDBCWork;
+} BattleLoaderReadRegistryFilesTaskWork;
 
-typedef struct Fn8006DDBCTask {
+typedef struct BattleLoaderReadRegistryFilesTaskTask {
     char pad_00[0x18];
     u8 flags_18;
     u8 state_19;
     char pad_1A[0xA];
-    Fn8006DDBCWork *work_24;
-} Fn8006DDBCTask;
+    BattleLoaderReadRegistryFilesTaskWork *work_24;
+} BattleLoaderReadRegistryFilesTaskTask;
 
 extern char battle_character_loader_prefix[];
 extern const char lbl_803489E8;
@@ -44,8 +44,8 @@ extern char *fn_8025F120(char *dst, const char *src);
 /* Loader task callback (battle_start_resource_table_loader): loads each table entry's file from
    /BCHARA/ or /BEFF/ in turn, publishing the first 12 in battle_state,
    then releases the loader claim and ends the task. */
-void battle_loader_read_registry_files_task(Fn8006DDBCTask *task) {
-    Fn8006DDBCWork *work;
+void battle_loader_read_registry_files_task(BattleLoaderReadRegistryFilesTaskTask *task) {
+    BattleLoaderReadRegistryFilesTaskWork *work;
 
     work = task->work_24;
     /* 0: start, 1: request next entry, 2: wait for read, 4: finish. */

@@ -5,29 +5,29 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef float f32;
 
-typedef struct Fn801AACB0Target {
+typedef struct ShopCheckFourMembersTarget {
     char pad_00[0x34];
     f32 scale_34;
-} Fn801AACB0Target;
+} ShopCheckFourMembersTarget;
 
-typedef struct Fn801AACB0Member {
+typedef struct ShopCheckFourMembersMember {
     char pad_00[0x28];
-    Fn801AACB0Target *target_28;
-} Fn801AACB0Member;
+    ShopCheckFourMembersTarget *target_28;
+} ShopCheckFourMembersMember;
 
-typedef struct Fn801AACB0Party {
+typedef struct ShopCheckFourMembersParty {
     char pad_00[0x06];
     u16 id_06;
     char pad_08[0x01];
     u8 forced_09;
     char pad_0A[0x226];
-    Fn801AACB0Member *members_230[4];
-} Fn801AACB0Party;
+    ShopCheckFourMembersMember *members_230[4];
+} ShopCheckFourMembersParty;
 
-typedef struct Fn801AACB0Object {
+typedef struct ShopCheckFourMembersObject {
     char pad_00[0x24];
-    Fn801AACB0Party *party_24;
-} Fn801AACB0Object;
+    ShopCheckFourMembersParty *party_24;
+} ShopCheckFourMembersObject;
 
 extern const f32 lbl_8034B7F4;
 extern const f32 lbl_8034B7F8;
@@ -35,7 +35,7 @@ extern const f32 lbl_8034B7F8;
 extern s32 item_category(s16 id);
 extern s32 shop_row_has_equipped(s16 id, s32 flag);
 
-s32 shop_check_four_members(Fn801AACB0Object *object)
+s32 shop_check_four_members(ShopCheckFourMembersObject *object)
 {
     s32 result = 0;
     u32 hits;

@@ -3,16 +3,16 @@ typedef unsigned char u8;
 typedef struct {
     const signed char *name_00;
     u8 pad_04[8];
-} Fn8021EE1CEntry;
+} StatusWindowFindTextureByPrefixEntry;
 
 typedef struct {
-    Fn8021EE1CEntry *entries_00;
+    StatusWindowFindTextureByPrefixEntry *entries_00;
     unsigned int count_04;
-} Fn8021EE1CTable;
+} StatusWindowFindTextureByPrefixTable;
 
 extern unsigned long strlen(const char *string);
 
-int status_window_find_texture_by_prefix(Fn8021EE1CTable *table, const signed char *name)
+int status_window_find_texture_by_prefix(StatusWindowFindTextureByPrefixTable *table, const signed char *name)
 {
     short character_index;
     short name_length;

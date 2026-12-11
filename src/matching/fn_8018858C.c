@@ -2,13 +2,13 @@ typedef signed int s32;
 typedef unsigned char u8;
 typedef float f32;
 
-typedef struct Fn8018858CNode {
+typedef struct CommandRowListCursorCallbackNode {
     u8 pad_00[0x18];
     u8 flags_18;
     u8 state_19;
     u8 pad_1A[0x0A];
     u8 *payload_24;
-} Fn8018858CNode;
+} CommandRowListCursorCallbackNode;
 
 extern u8 menu_page_records[];
 extern u8 *field_menu_root;
@@ -21,8 +21,8 @@ extern void panel_record_update_corners(void *payload);
 extern void menu_node_free_record(void *payload);
 extern void field_menu_node_queue(const void *payload);
 
-void command_row_list_cursor_callback(Fn8018858CNode *arg0) {
-    Fn8018858CNode *self = arg0;
+void command_row_list_cursor_callback(CommandRowListCursorCallbackNode *arg0) {
+    CommandRowListCursorCallbackNode *self = arg0;
     u8 *record = self->payload_24 + 8;
     f32 value;
     s32 index;

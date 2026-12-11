@@ -1,26 +1,26 @@
-typedef struct Fn801A64E0Resource {
+typedef struct CardMenuFinishAnimationsResource {
     char pad_00[0x28];
     void *inner_28;
-} Fn801A64E0Resource;
+} CardMenuFinishAnimationsResource;
 
-typedef struct Fn801A64E0Inner {
+typedef struct CardMenuFinishAnimationsInner {
     char pad_00[0x20C];
-    Fn801A64E0Resource *slots_20C[16];
-} Fn801A64E0Inner;
+    CardMenuFinishAnimationsResource *slots_20C[16];
+} CardMenuFinishAnimationsInner;
 
-typedef struct Fn801A64E0Owner {
+typedef struct CardMenuFinishAnimationsOwner {
     char pad_00[0x24];
-    Fn801A64E0Inner *inner_24;
-} Fn801A64E0Owner;
+    CardMenuFinishAnimationsInner *inner_24;
+} CardMenuFinishAnimationsOwner;
 
 extern void panel_record_finish_animation(void *inner);
 
-void card_menu_finish_animations(Fn801A64E0Owner *owner) {
+void card_menu_finish_animations(CardMenuFinishAnimationsOwner *owner) {
     int offset;
     int index;
 
     for (offset = 0, index = 0; index < 16; offset += 4, index++) {
-        Fn801A64E0Resource *resource = *(Fn801A64E0Resource **)(
+        CardMenuFinishAnimationsResource *resource = *(CardMenuFinishAnimationsResource **)(
             (char *)owner->inner_24 + 0x20C + offset);
 
         if (resource != 0 && resource->inner_28 != 0) {

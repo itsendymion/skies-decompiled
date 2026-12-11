@@ -4,23 +4,23 @@ typedef signed int s32;
 typedef unsigned char u8;
 typedef float f32;
 
-typedef struct Fn800CC4F0Entry {
+typedef struct SpawnerEmitParticlesEntry {
     s16 pad_00[2];
     s16 base_04;
     s16 range_06;
-} Fn800CC4F0Entry;
+} SpawnerEmitParticlesEntry;
 
-typedef struct Fn800CC4F0Config {
+typedef struct SpawnerEmitParticlesConfig {
     u8 pad_00[4];
-    Fn800CC4F0Entry entries_04[1];
-} Fn800CC4F0Config;
+    SpawnerEmitParticlesEntry entries_04[1];
+} SpawnerEmitParticlesConfig;
 
-typedef struct Fn800CC4F0Owner {
+typedef struct SpawnerEmitParticlesOwner {
     u8 pad_00[0x19];
     s8 state_19;
-} Fn800CC4F0Owner;
+} SpawnerEmitParticlesOwner;
 
-typedef struct Fn800CC4F0Object {
+typedef struct SpawnerEmitParticlesObject {
     u8 pad_000[0x180];
     s32 timer_180;
     u8 pad_184[0x69];
@@ -34,32 +34,32 @@ typedef struct Fn800CC4F0Object {
     s16 count_202;
     s16 limit_204;
     u8 pad_206[0x5A];
-    Fn800CC4F0Config *config_260;
-} Fn800CC4F0Object;
+    SpawnerEmitParticlesConfig *config_260;
+} SpawnerEmitParticlesObject;
 
-typedef struct Fn800CC4F0Slot {
+typedef struct SpawnerEmitParticlesSlot {
     u8 pad_00[0x24];
     void *data_24;
-} Fn800CC4F0Slot;
+} SpawnerEmitParticlesSlot;
 
 extern const f32 lbl_80349270;
 
 extern s32 game_rand(void);
-extern s32 fade_layer_object_shown(Fn800CC4F0Object *object);
-extern Fn800CC4F0Slot *route_actor_task_spawn(Fn800CC4F0Owner *owner, void *callback);
+extern s32 fade_layer_object_shown(SpawnerEmitParticlesObject *object);
+extern SpawnerEmitParticlesSlot *route_actor_task_spawn(SpawnerEmitParticlesOwner *owner, void *callback);
 extern void words_copy_block(void *destination, void *source, s32 size);
-extern void spawned_particle_randomize(Fn800CC4F0Object *object, void *output);
-extern s32 spawner_burst_advance(Fn800CC4F0Object *object, Fn800CC4F0Config *config);
+extern void spawned_particle_randomize(SpawnerEmitParticlesObject *object, void *output);
+extern s32 spawner_burst_advance(SpawnerEmitParticlesObject *object, SpawnerEmitParticlesConfig *config);
 extern void spawned_particle_grid_task(void);
 extern void spawned_particle_task(void);
 extern void spawned_falling_particle_task(void);
 
-void spawner_emit_particles(Fn800CC4F0Owner *owner, Fn800CC4F0Object *object)
+void spawner_emit_particles(SpawnerEmitParticlesOwner *owner, SpawnerEmitParticlesObject *object)
 {
     s32 count;
     s32 room;
-    Fn800CC4F0Slot *slot;
-    Fn800CC4F0Entry *entry;
+    SpawnerEmitParticlesSlot *slot;
+    SpawnerEmitParticlesEntry *entry;
 
     object->timer_180--;
     if (object->timer_180 > 0) {

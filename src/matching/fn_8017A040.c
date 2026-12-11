@@ -1,20 +1,20 @@
 typedef unsigned char u8;
 typedef unsigned int u32;
 
-typedef struct Fn8017A040Owner {
+typedef struct SettingsScreenRunPhasesOwner {
     u8 pad_00[0x24];
     u8 **slot_24;
-} Fn8017A040Owner;
+} SettingsScreenRunPhasesOwner;
 
-typedef struct Fn8017A040InitialEntry {
+typedef struct SettingsScreenRunPhasesInitialEntry {
     u8 pad_00[0x10];
     void *value_10;
-} Fn8017A040InitialEntry;
+} SettingsScreenRunPhasesInitialEntry;
 
 extern u8 *menu_screen_table[];
-extern Fn8017A040InitialEntry settings_options[];
+extern SettingsScreenRunPhasesInitialEntry settings_options[];
 extern void (*lbl_802E9428[])(void);
-extern Fn8017A040Owner *field_menu_root;
+extern SettingsScreenRunPhasesOwner *field_menu_root;
 extern u32 lbl_80347110;
 extern void *lbl_80347154;
 extern void *field_menu_sprites3;

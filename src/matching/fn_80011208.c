@@ -9,29 +9,29 @@ typedef struct Vec3f {
     f32 z;
 } Vec3f;
 
-typedef struct Fn80011208State {
+typedef struct BattleCameraFadeCharactersNearEyeState {
     s8 index_00;
     char pad_01[0xEB];
     u32 flags_EC;
     u32 flags_F0;
     char pad_F4[0x70];
     f32 value_164;
-} Fn80011208State;
+} BattleCameraFadeCharactersNearEyeState;
 
-typedef struct Fn80011208Middle {
+typedef struct BattleCameraFadeCharactersNearEyeMiddle {
     char pad_00[0x1C];
     Vec3f position_1C;
     char pad_28[0x24];
-    Fn80011208State *state_4C;
-} Fn80011208Middle;
+    BattleCameraFadeCharactersNearEyeState *state_4C;
+} BattleCameraFadeCharactersNearEyeMiddle;
 
-typedef struct Fn80011208Object {
+typedef struct BattleCameraFadeCharactersNearEyeObject {
     char pad_00[0x24];
-    Fn80011208Middle *middle_24;
-} Fn80011208Object;
+    BattleCameraFadeCharactersNearEyeMiddle *middle_24;
+} BattleCameraFadeCharactersNearEyeObject;
 
 extern f32 battle_camera_globals[];
-extern Fn80011208Object *battle_character_tasks[];
+extern BattleCameraFadeCharactersNearEyeObject *battle_character_tasks[];
 extern void battle_vector_copy(f32 *source, f32 *destination);
 extern f32 battle_distance_3d(f32 *first, f32 *second);
 extern f32 lbl_803481B8;
@@ -41,20 +41,20 @@ extern f32 lbl_803481C4;
 extern f32 lbl_803481C8;
 extern f32 lbl_803481CC;
 
-void battle_camera_proximity_speed_limit(s32 arg0, s32 arg1, s32 arg2)
+void battle_camera_fade_characters_near_eye(s32 arg0, s32 arg1, s32 arg2)
 {
     Vec3f position;
 
     battle_vector_copy(&battle_camera_globals[0x13], &position.x);
     {
-        Fn80011208Object **entries = battle_character_tasks;
+        BattleCameraFadeCharactersNearEyeObject **entries = battle_character_tasks;
         signed char mode = (s8)arg2;
         s8 i;
 
         for (i = 0; i < 13; i++) {
-            Fn80011208Object *object = entries[i];
-            Fn80011208Middle *middle;
-            Fn80011208State *state;
+            BattleCameraFadeCharactersNearEyeObject *object = entries[i];
+            BattleCameraFadeCharactersNearEyeMiddle *middle;
+            BattleCameraFadeCharactersNearEyeState *state;
             f32 distance;
             f32 radius;
             f32 proposed;

@@ -2,12 +2,12 @@ typedef unsigned char u8;
 typedef signed int s32;
 typedef unsigned int u32;
 
-typedef struct Fn80150A80Root {
+typedef struct ShipRouteResetProgressRoot {
     u8 pad_00[0x10];
     u8 *data_10;
-} Fn80150A80Root;
+} ShipRouteResetProgressRoot;
 
-typedef struct Fn80150A80State {
+typedef struct ShipRouteResetProgressState {
     s32 field_00;
     s32 field_04;
     u32 field_08;
@@ -29,12 +29,12 @@ typedef struct Fn80150A80State {
     u8 pad_58[0x0C];
     u32 field_64;
     u32 field_68;
-} Fn80150A80State;
+} ShipRouteResetProgressState;
 
-extern Fn80150A80Root *route_owners[2];
+extern ShipRouteResetProgressRoot *route_owners[2];
 extern void *memset(void *dest, int value, unsigned long size);
 
-void ship_route_reset_progress(Fn80150A80State *state)
+void ship_route_reset_progress(ShipRouteResetProgressState *state)
 {
     memset(state, 0, 0x6C);
 

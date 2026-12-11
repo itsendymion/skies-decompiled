@@ -4,30 +4,30 @@ typedef signed int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn80222128Vec3f {
+typedef struct CollisionListNewSphereVec3f {
     f32 x;
     f32 y;
     f32 z;
-} Fn80222128Vec3f;
+} CollisionListNewSphereVec3f;
 
-typedef struct Fn80222128Vec3u {
+typedef struct CollisionListNewSphereVec3u {
     u32 x;
     u32 y;
     u32 z;
-} Fn80222128Vec3u;
+} CollisionListNewSphereVec3u;
 
-typedef struct Fn80222128Pair {
+typedef struct CollisionListNewSpherePair {
     u32 first;
     u32 second;
-} Fn80222128Pair;
+} CollisionListNewSpherePair;
 
-typedef struct Fn80222128Input {
-    Fn80222128Pair field_00;
+typedef struct CollisionListNewSphereInput {
+    CollisionListNewSpherePair field_00;
     u32 field_08;
     f32 field_0c;
-} Fn80222128Input;
+} CollisionListNewSphereInput;
 
-typedef struct Fn80222128Object {
+typedef struct CollisionListNewSphereObject {
     u32 field_00;
     u32 field_04;
     u32 field_08;
@@ -35,38 +35,38 @@ typedef struct Fn80222128Object {
     u16 field_0e;
     u32 field_10;
     u32 field_14;
-    Fn80222128Vec3f *field_18;
-    Fn80222128Vec3f *field_1c;
-    Fn80222128Vec3u *field_20;
+    CollisionListNewSphereVec3f *field_18;
+    CollisionListNewSphereVec3f *field_1c;
+    CollisionListNewSphereVec3u *field_20;
     u32 field_24;
     u32 field_28;
     u32 field_2c;
     u32 field_30;
     u32 field_34;
-    Fn80222128Pair field_38;
+    CollisionListNewSpherePair field_38;
     u32 field_40;
     f32 field_44;
     u32 field_48;
     u32 field_4c;
     u32 field_50;
     u32 field_54;
-    Fn80222128Vec3f vector_58;
-    Fn80222128Vec3f vector_64;
-    Fn80222128Vec3u vector_70;
-} Fn80222128Object;
+    CollisionListNewSphereVec3f vector_58;
+    CollisionListNewSphereVec3f vector_64;
+    CollisionListNewSphereVec3u vector_70;
+} CollisionListNewSphereObject;
 
 extern const f32 lbl_8034C594;
 extern const f32 lbl_8034C5A4;
-extern Fn80222128Object *arena_allocate_counted_flagged_list0(s32 count, s32 size);
+extern CollisionListNewSphereObject *arena_allocate_counted_flagged_list0(s32 count, s32 size);
 
-Fn80222128Object *collision_list_new_sphere(Fn80222128Input *input)
+CollisionListNewSphereObject *collision_list_new_sphere(CollisionListNewSphereInput *input)
 {
-    Fn80222128Object *object = arena_allocate_counted_flagged_list0(1, 0x7c);
+    CollisionListNewSphereObject *object = arena_allocate_counted_flagged_list0(1, 0x7c);
 
     if (object != 0) {
         object->field_18 = &object->vector_58;
         object->field_1c = object->field_18 + 1;
-        object->field_20 = (Fn80222128Vec3u *)(object->field_1c + 1);
+        object->field_20 = (CollisionListNewSphereVec3u *)(object->field_1c + 1);
         object->field_24 = 0;
         object->field_28 = 0;
         object->field_18->z = lbl_8034C594;

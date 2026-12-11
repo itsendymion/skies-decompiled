@@ -3,11 +3,11 @@ typedef signed short s16;
 typedef struct {
     s16 value_00;
     s16 value_02;
-} Record800D51C0;
+} CommandRecordFindKeyRecord;
 
 /* Finds the command record with key `value` in a {length, key} stream;
  * stops at a zero key and returns null when not found. No length bound. */
-void *command_record_find_key(Record800D51C0 *record, s16 value) {
+void *command_record_find_key(CommandRecordFindKeyRecord *record, s16 value) {
     s16 target;
 
     if (record == 0) {
@@ -18,7 +18,7 @@ void *command_record_find_key(Record800D51C0 *record, s16 value) {
         if (target == record->value_02) {
             break;
         }
-        record = (Record800D51C0 *)((char *)record + ((record->value_00 + 1) << 2));
+        record = (CommandRecordFindKeyRecord *)((char *)record + ((record->value_00 + 1) << 2));
     }
     if ((s16)value == record->value_02) {
         return record;

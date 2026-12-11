@@ -2,7 +2,7 @@ typedef signed int s32;
 typedef unsigned short u16;
 typedef float f32;
 
-typedef struct Fn801DF988Object {
+typedef struct VertexSetBuildObject {
     u16 field_00;
     u16 field_02;
     f32 field_04;
@@ -24,7 +24,7 @@ typedef struct Fn801DF988Object {
     f32 field_44;
     void *field_48;
     void *field_4C;
-} Fn801DF988Object;
+} VertexSetBuildObject;
 
 static const f32 lbl_8034BF28 = 0.0f;
 static const f32 lbl_8034BF2C = -32768.0f;
@@ -41,7 +41,7 @@ void *vertex_set_build(void *arg0) {
     s32 index;
     s32 count;
     void *cursor;
-    Fn801DF988Object *object;
+    VertexSetBuildObject *object;
 
     count = 0;
     index = 0;
@@ -51,7 +51,7 @@ void *vertex_set_build(void *arg0) {
         return 0;
     }
 
-    object = arena_allocate_tracked(sizeof(Fn801DF988Object) + index * 0xC + count * 0x1C);
+    object = arena_allocate_tracked(sizeof(VertexSetBuildObject) + index * 0xC + count * 0x1C);
     if (object != 0) {
         void *base;
         s32 temp;

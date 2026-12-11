@@ -5,19 +5,19 @@ typedef signed int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn80053F38Object {
+typedef struct BattleCameraActionStartTaskObject {
     char pad_00[0x24];
-    struct Fn80053F38Inner *inner_24;
-} Fn80053F38Object;
+    struct BattleCameraActionStartTaskInner *inner_24;
+} BattleCameraActionStartTaskObject;
 
-typedef struct Fn80053F38Inner {
+typedef struct BattleCameraActionStartTaskInner {
     char pad_00[0x1C];
     char vector_1C[0x10];
     char pad_2C[0x20];
-    struct Fn80053F38State *state_4C;
-} Fn80053F38Inner;
+    struct BattleCameraActionStartTaskState *state_4C;
+} BattleCameraActionStartTaskInner;
 
-typedef struct Fn80053F38State {
+typedef struct BattleCameraActionStartTaskState {
     char pad_00[0x6];
     s16 type_06;
     char pad_08[0xE4];
@@ -27,43 +27,43 @@ typedef struct Fn80053F38State {
     s16 value_110;
     char pad_112[0x1A];
     f32 value_12C;
-} Fn80053F38State;
+} BattleCameraActionStartTaskState;
 
-typedef struct Fn80053F38Command {
+typedef struct BattleCameraActionStartTaskCommand {
     char pad_00[0x1E];
     s16 value_1E;
     s16 value_20;
     s16 type_22;
-} Fn80053F38Command;
+} BattleCameraActionStartTaskCommand;
 
-typedef struct Fn80053F38TaskData {
+typedef struct BattleCameraActionStartTaskTaskData {
     char pad_00[0x6C];
     u32 flags_6C;
     char pad_70[0x4];
-    Fn80053F38Object *owner_74;
+    BattleCameraActionStartTaskObject *owner_74;
     char pad_78[0x100];
-    Fn80053F38Command *command_178;
-} Fn80053F38TaskData;
+    BattleCameraActionStartTaskCommand *command_178;
+} BattleCameraActionStartTaskTaskData;
 
-typedef struct Fn80053F38Task {
+typedef struct BattleCameraActionStartTaskTask {
     char pad_00[0x24];
-    Fn80053F38TaskData *data_24;
-} Fn80053F38Task;
+    BattleCameraActionStartTaskTaskData *data_24;
+} BattleCameraActionStartTaskTask;
 
-extern Fn80053F38Object *battle_character_find_by_id_or_first(s32 index);
+extern BattleCameraActionStartTaskObject *battle_character_find_by_id_or_first(s32 index);
 extern f32 battle_distance_3d(f32 *first, f32 *second);
 extern void arena_allocate_filled(void *result, s32 size, s32 alignment);
-extern Fn80053F38Task *battle_task_node_create_counted(void *handler);
+extern BattleCameraActionStartTaskTask *battle_task_node_create_counted(void *handler);
 extern void battle_command_system_camera_task(void);
 
 void battle_camera_action_start_task(s32 index, s8 force)
 {
-    Fn80053F38State *state;
-    Fn80053F38Inner *inner;
-    Fn80053F38Command *command;
-    Fn80053F38Task *task;
-    Fn80053F38TaskData *data;
-    Fn80053F38Object *object;
+    BattleCameraActionStartTaskState *state;
+    BattleCameraActionStartTaskInner *inner;
+    BattleCameraActionStartTaskCommand *command;
+    BattleCameraActionStartTaskTask *task;
+    BattleCameraActionStartTaskTaskData *data;
+    BattleCameraActionStartTaskObject *object;
     s32 type;
     s16 value = 1;
     u32 sign;

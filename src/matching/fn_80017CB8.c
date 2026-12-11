@@ -8,14 +8,14 @@ typedef struct {
     char pad04[8];
     f32 field_0c;
     char pad10[0x18];
-} Fn80017CB8Context;
+} BattleCharacterDrawForRecordContext;
 
 typedef struct {
     char pad0[0x8];
     u32 flags_08;
     char pad0c[8];
     f32 field_14;
-} Fn80017CB8Entry;
+} BattleCharacterDrawForRecordEntry;
 
 typedef struct {
     char pad0[0x5c];
@@ -26,7 +26,7 @@ typedef struct {
     char pad6c[4];
     int flag_70;
     char pad74[0x68];
-    Fn80017CB8Entry *entries_dc;
+    BattleCharacterDrawForRecordEntry *entries_dc;
     char pade0[8];
     s16 previous_e8;
     s16 current_ea;
@@ -35,7 +35,7 @@ typedef struct {
     void *field_154;
     char pad158[0xc];
     f32 field_164;
-} State80017CB8;
+} BattleCharacterDrawForRecordState;
 
 typedef struct {
     char pad0[8];
@@ -51,13 +51,13 @@ typedef struct {
     char pad40[4];
     u8 field_44;
     char pad45[7];
-    State80017CB8 *state;
-} Inner80017CB8;
+    BattleCharacterDrawForRecordState *state;
+} BattleCharacterDrawForRecordInner;
 
 typedef struct {
     char pad0[0x24];
-    Inner80017CB8 *inner;
-} Obj80017CB8;
+    BattleCharacterDrawForRecordInner *inner;
+} BattleCharacterDrawForRecordObj;
 
 extern f32 lbl_80348288;
 extern f32 lbl_8034828C;
@@ -81,23 +81,23 @@ extern void battle_model_dispatch_animation(void *arg0, void *arg1, f32 arg2, in
 extern void battle_model_dispatch_op2_scalar_alt(void *arg0, void *arg1, f32 arg2, int arg3);
 extern void battle_model_dispatch_op1(void *arg0, int arg1);
 extern void battle_actor_apply_record_selection(void *arg0, int arg1);
-extern void draw_context_init_default(Fn80017CB8Context *context);
+extern void draw_context_init_default(BattleCharacterDrawForRecordContext *context);
 extern void battle_state_set_bit_800(void *arg0, u32 *arg1);
-extern int draw_context_push(Fn80017CB8Context *context);
-extern void draw_context_pop(Fn80017CB8Context *context);
+extern int draw_context_push(BattleCharacterDrawForRecordContext *context);
+extern void draw_context_pop(BattleCharacterDrawForRecordContext *context);
 extern int float_store_zero_return_one(f32 *arg0, f32 arg1, f32 arg2);
 extern void fog_turn_off(void);
 extern void render_matrix_pop(void);
-extern void battle_character_restart_looping_motion(Obj80017CB8 *obj);
+extern void battle_character_restart_looping_motion(BattleCharacterDrawForRecordObj *obj);
 
 /* Draws an actor for action record `index` and advances its animation
    frame (a reduced form of battle_character_draw_and_advance): pushes the draw context, applies
    translate/rotate/scale, draws through the clip/blend helpers plus an
    optional shadow pass, snaps the height and sets flag_70 when done. */
-void battle_character_draw_for_record(Obj80017CB8 *obj, s16 index) {
-    Fn80017CB8Context context;
-    Inner80017CB8 *inner = obj->inner;
-    State80017CB8 *state = inner->state;
+void battle_character_draw_for_record(BattleCharacterDrawForRecordObj *obj, s16 index) {
+    BattleCharacterDrawForRecordContext context;
+    BattleCharacterDrawForRecordInner *inner = obj->inner;
+    BattleCharacterDrawForRecordState *state = inner->state;
     f32 saved;
     u32 flags;
 

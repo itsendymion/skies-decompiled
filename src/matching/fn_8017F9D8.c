@@ -4,24 +4,24 @@ typedef signed int s32;
 typedef unsigned char u8;
 typedef unsigned int u32;
 
-typedef struct Fn8017F9D8Payload {
+typedef struct MoonberryScreenInputPayload {
     s32 flag_00;
     u8 pad_04[4];
     u8 record_08[0xB4];
     void *text_BC;
-} Fn8017F9D8Payload;
+} MoonberryScreenInputPayload;
 
-typedef struct Fn8017F9D8Node {
+typedef struct MoonberryScreenInputNode {
     u8 pad_00[0x24];
-    Fn8017F9D8Payload *payload_24;
-} Fn8017F9D8Node;
+    MoonberryScreenInputPayload *payload_24;
+} MoonberryScreenInputNode;
 
-typedef struct Fn8017F9D8Owner {
+typedef struct MoonberryScreenInputOwner {
     u8 pad_00[0x24];
     u8 *holder_24;
-} Fn8017F9D8Owner;
+} MoonberryScreenInputOwner;
 
-typedef struct Fn8017F9D8State {
+typedef struct MoonberryScreenInputState {
     u8 pad_00[4];
     s32 slot_04;
     s32 previous_08;
@@ -34,53 +34,53 @@ typedef struct Fn8017F9D8State {
     u32 mask_2C;
     u8 pad_30[0x3C];
     s32 mode_6C;
-} Fn8017F9D8State;
+} MoonberryScreenInputState;
 
-typedef struct Fn8017F9D8Config {
+typedef struct MoonberryScreenInputConfig {
     u8 pad_00[0x7C];
     s32 index_7C;
-} Fn8017F9D8Config;
+} MoonberryScreenInputConfig;
 
-typedef struct Fn8017F9D8Row {
+typedef struct MoonberryScreenInputRow {
     s8 present_00;
     u8 pad_01[0x0F];
     s32 value_10;
-} Fn8017F9D8Row;
+} MoonberryScreenInputRow;
 
-typedef struct Fn8017F9D8Entry {
+typedef struct MoonberryScreenInputEntry {
     u8 pad_00[0x0B];
     s8 field_0B;
     s32 field_0C;
-    Fn8017F9D8Row rows_10[6];
-} Fn8017F9D8Entry;
+    MoonberryScreenInputRow rows_10[6];
+} MoonberryScreenInputEntry;
 
-typedef struct Fn8017F9D8Text {
+typedef struct MoonberryScreenInputText {
     const char *label_00;
     s32 value_04;
     const char *caption_08;
     s32 field_0C;
     u8 pad_10[4];
     u8 flag_14;
-} Fn8017F9D8Text;
+} MoonberryScreenInputText;
 
-typedef struct Fn8017F9D8Table {
+typedef struct MoonberryScreenInputTable {
     u8 pad_00[0x10];
-    Fn8017F9D8Node *nodes_10[0xA0];
-} Fn8017F9D8Table;
+    MoonberryScreenInputNode *nodes_10[0xA0];
+} MoonberryScreenInputTable;
 
-typedef struct Fn8017F9D8Kind {
+typedef struct MoonberryScreenInputKind {
     u8 pad_00[0x16];
     s16 stock_16;
     u8 pad_18[0x44];
-} Fn8017F9D8Kind;
+} MoonberryScreenInputKind;
 
-extern Fn8017F9D8Table menu_screen_table;
-extern Fn8017F9D8Config menu_page_records;
-extern Fn8017F9D8Kind game_progress[];
-extern Fn8017F9D8Owner *field_menu_root;
+extern MoonberryScreenInputTable menu_screen_table;
+extern MoonberryScreenInputConfig menu_page_records;
+extern MoonberryScreenInputKind game_progress[];
+extern MoonberryScreenInputOwner *field_menu_root;
 extern void *lbl_80347154;
 
-extern void inventory_query_run(Fn8017F9D8Entry *entry, int kind, s32 arg2, s32 arg3, s32 mode);
+extern void inventory_query_run(MoonberryScreenInputEntry *entry, int kind, s32 arg2, s32 arg3, s32 mode);
 extern void field_menu_set_help_text(s32 value);
 extern s32 menu_input_fires(void *manager, s32 slot);
 extern s32 menu_mask_next_enabled(u32 mask, s32 step, s32 value, s32 minimum, s32 maximum);
@@ -107,33 +107,33 @@ static const char *fn_8017F9D8_pool(s32 index)
     return "Berries Needed";
 }
 
-static inline void add_stock(Fn8017F9D8Kind *item, s32 count)
+static inline void add_stock(MoonberryScreenInputKind *item, s32 count)
 {
     item->stock_16 += count;
 }
 
-static inline Fn8017F9D8State *menu_state(void)
+static inline MoonberryScreenInputState *menu_state(void)
 {
-    return *(Fn8017F9D8State **)field_menu_root->holder_24;
+    return *(MoonberryScreenInputState **)field_menu_root->holder_24;
 }
 
 s32 moonberry_screen_input(void)
 {
-    Fn8017F9D8Entry entry;
-    Fn8017F9D8Entry current;
-    Fn8017F9D8Entry check;
-    Fn8017F9D8Entry price;
-    Fn8017F9D8Entry sold;
-    Fn8017F9D8Entry bought;
-    Fn8017F9D8Table *table;
+    MoonberryScreenInputEntry entry;
+    MoonberryScreenInputEntry current;
+    MoonberryScreenInputEntry check;
+    MoonberryScreenInputEntry price;
+    MoonberryScreenInputEntry sold;
+    MoonberryScreenInputEntry bought;
+    MoonberryScreenInputTable *table;
     s32 count;
     u8 *selectors;
     s32 kind;
-    Fn8017F9D8State *state;
+    MoonberryScreenInputState *state;
     s32 index;
-    Fn8017F9D8State *current_state;
+    MoonberryScreenInputState *current_state;
 
-    state = *(Fn8017F9D8State **)field_menu_root->holder_24;
+    state = *(MoonberryScreenInputState **)field_menu_root->holder_24;
     selectors = (u8 *)game_progress + 0x328;
     kind = *(s8 *)&selectors[menu_page_records.index_7C];
     inventory_query_run(&entry, kind, 0, 0, 2);
@@ -238,8 +238,8 @@ handle_input:
             if (have <= moonberry_owned_count()) {
                 state->mode_6C = 3;
                 {
-                    Fn8017F9D8Entry needed;
-                    Fn8017F9D8Text *text;
+                    MoonberryScreenInputEntry needed;
+                    MoonberryScreenInputText *text;
 
                     text = menu_screen_table.nodes_10[0x6A]->payload_24->text_BC;
                     text->label_00 = "Moonberries";
@@ -250,8 +250,8 @@ handle_input:
                     text->flag_14 = 0;
                 }
                 {
-                    Fn8017F9D8Entry left;
-                    Fn8017F9D8Text *text;
+                    MoonberryScreenInputEntry left;
+                    MoonberryScreenInputText *text;
                     s32 left_count;
 
                     text = menu_screen_table.nodes_10[0x6B]->payload_24->text_BC;
@@ -293,8 +293,8 @@ update_first:
 
 buy:
     {
-        Fn8017F9D8Entry needed;
-        Fn8017F9D8Text *text;
+        MoonberryScreenInputEntry needed;
+        MoonberryScreenInputText *text;
 
         inventory_query_run(&sold, (s8)selectors[menu_page_records.index_7C], 0, 0, 2);
         moonberry_remove((s8)sold.field_0B);

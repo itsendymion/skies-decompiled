@@ -8,21 +8,21 @@ typedef struct {
     u16 field_24;
     u16 field_26;
     u16 field_28;
-} Fn8029D010State;
+} MaterialApplyBlendChunkState;
 
 typedef struct {
     u32 values[12];
-} Fn8029D010Table;
+} MaterialApplyBlendChunkTable;
 
-extern Fn8029D010Table lbl_802DAD78;
+extern MaterialApplyBlendChunkTable lbl_802DAD78;
 extern u32 material_blend_override;
 extern u32 chunk_draw_flags;
-extern Fn8029D010State render_state_current;
+extern MaterialApplyBlendChunkState render_state_current;
 
 extern void fn_80251A58(u16 arg0, u16 arg1, u16 arg2, u16 arg3);
 
 void material_apply_blend_chunk(u32 value) {
-    Fn8029D010Table table;
+    MaterialApplyBlendChunkTable table;
     u32 selected0;
     u32 selected1;
 

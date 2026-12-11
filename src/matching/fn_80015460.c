@@ -1,12 +1,12 @@
 typedef signed char s8;
 typedef signed short s16;
 
-typedef struct Fn80015460Entry {
+typedef struct BattleItemMappedValueEntry {
     int key;
     int value;
-} Fn80015460Entry;
+} BattleItemMappedValueEntry;
 
-extern const Fn80015460Entry battle_route_key_values[];
+extern const BattleItemMappedValueEntry battle_route_key_values[];
 
 /* Scans the {key, value} table battle_route_key_values (negative key terminates) for
    key - 0xF0 == value and returns the entry value as s16, or 0 when absent. */

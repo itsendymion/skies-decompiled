@@ -4,46 +4,46 @@ typedef unsigned int u32;
 typedef signed int s32;
 typedef float f32;
 
-typedef struct Fn801E0AC0Vec {
+typedef struct VertexSetProjectionWalkVec {
     f32 x;
     f32 y;
     f32 z;
-} Fn801E0AC0Vec;
+} VertexSetProjectionWalkVec;
 
-typedef struct Fn801E0AC0Plane {
-    Fn801E0AC0Vec point;
-    Fn801E0AC0Vec normal;
-} Fn801E0AC0Plane;
+typedef struct VertexSetProjectionWalkPlane {
+    VertexSetProjectionWalkVec point;
+    VertexSetProjectionWalkVec normal;
+} VertexSetProjectionWalkPlane;
 
-typedef struct Fn801E0AC0Result {
+typedef struct VertexSetProjectionWalkResult {
     f32 distance;
-    Fn801E0AC0Vec position;
-    Fn801E0AC0Vec direction;
-} Fn801E0AC0Result;
+    VertexSetProjectionWalkVec position;
+    VertexSetProjectionWalkVec direction;
+} VertexSetProjectionWalkResult;
 
-typedef struct Fn801E0AC0Bounds {
-    Fn801E0AC0Vec min;
-    Fn801E0AC0Vec max;
+typedef struct VertexSetProjectionWalkBounds {
+    VertexSetProjectionWalkVec min;
+    VertexSetProjectionWalkVec max;
     f32 scale;
-} Fn801E0AC0Bounds;
+} VertexSetProjectionWalkBounds;
 
-typedef struct Fn801E0AC0Node {
+typedef struct VertexSetProjectionWalkNode {
     u32 flags;
     void **data;
-    Fn801E0AC0Vec translation;
+    VertexSetProjectionWalkVec translation;
     s32 rotation_x;
     s32 rotation_y;
     s32 rotation_z;
-    Fn801E0AC0Vec scale;
-    struct Fn801E0AC0Node *child;
-    struct Fn801E0AC0Node *sibling;
-} Fn801E0AC0Node;
+    VertexSetProjectionWalkVec scale;
+    struct VertexSetProjectionWalkNode *child;
+    struct VertexSetProjectionWalkNode *sibling;
+} VertexSetProjectionWalkNode;
 
-typedef struct Fn801E0AC0Output {
+typedef struct VertexSetProjectionWalkOutput {
     u8 *commands;
-    Fn801E0AC0Result *results;
+    VertexSetProjectionWalkResult *results;
     s32 count;
-} Fn801E0AC0Output;
+} VertexSetProjectionWalkOutput;
 
 extern void render_matrix_push(void);
 extern void light_bank1_to_view_space(void);
@@ -56,17 +56,17 @@ extern void render_matrix_copy_current_out(f32 matrix[4][4]);
 extern s32 render_matrix_invert(f32 matrix[4][4]);
 extern u8 *ninja_find_first_vertex_chunk(void *encoded);
 extern s32 ninja_vertex_stride_words(s32 type);
-extern void vertex_set_move_toward_plane(Fn801E0AC0Result *result, Fn801E0AC0Plane *plane, void *matrix, Fn801E0AC0Bounds *bounds);
+extern void vertex_set_move_toward_plane(VertexSetProjectionWalkResult *result, VertexSetProjectionWalkPlane *plane, void *matrix, VertexSetProjectionWalkBounds *bounds);
 
-Fn801E0AC0Output *vertex_set_projection_walk(Fn801E0AC0Plane *plane, Fn801E0AC0Node *node, Fn801E0AC0Output *output,
-                                 Fn801E0AC0Bounds *bounds)
+VertexSetProjectionWalkOutput *vertex_set_projection_walk(VertexSetProjectionWalkPlane *plane, VertexSetProjectionWalkNode *node, VertexSetProjectionWalkOutput *output,
+                                 VertexSetProjectionWalkBounds *bounds)
 {
     s32 length;
     f32 matrix[4][4];
-    Fn801E0AC0Plane local;
+    VertexSetProjectionWalkPlane local;
     u8 *command;
     s32 count;
-    Fn801E0AC0Result *result;
+    VertexSetProjectionWalkResult *result;
     u8 *payload;
     s32 type;
     s32 stride;

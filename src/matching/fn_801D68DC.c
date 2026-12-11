@@ -1,15 +1,15 @@
 typedef unsigned char u8;
 
-typedef struct Fn801D68DCState {
+typedef struct SpriteFileReleaseState {
     u8 pad_00[8];
     void *status_08;
     void *optional_0C;
     void *resource_10;
-} Fn801D68DCState;
+} SpriteFileReleaseState;
 
 extern void arena_free_list0_clone(void *resource);
 
-void sprite_file_release(Fn801D68DCState *state) {
+void sprite_file_release(SpriteFileReleaseState *state) {
     if (state != 0) {
         if (state->status_08 != 0) {
             state->status_08 = 0;

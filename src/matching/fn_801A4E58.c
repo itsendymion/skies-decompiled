@@ -1,31 +1,31 @@
 typedef unsigned char u8;
 typedef float f32;
 
-typedef struct Fn801A4E58ParentPayload {
+typedef struct SaveDisplayFadeTaskParentPayload {
     u8 pad_00[0x18];
     f32 field_18;
-} Fn801A4E58ParentPayload;
+} SaveDisplayFadeTaskParentPayload;
 
-typedef struct Fn801A4E58Parent {
+typedef struct SaveDisplayFadeTaskParent {
     u8 pad_00[0x24];
-    Fn801A4E58ParentPayload *payload_24;
-} Fn801A4E58Parent;
+    SaveDisplayFadeTaskParentPayload *payload_24;
+} SaveDisplayFadeTaskParent;
 
-typedef struct Fn801A4E58Object {
+typedef struct SaveDisplayFadeTaskObject {
     u8 pad_00[0x08];
-    Fn801A4E58Parent *parent_08;
+    SaveDisplayFadeTaskParent *parent_08;
     u8 pad_0c[0x0c];
     u8 flags_18;
     u8 state_19;
     u8 pad_1a[0x0a];
     f32 *value_24;
-} Fn801A4E58Object;
+} SaveDisplayFadeTaskObject;
 
 extern const f32 lbl_8034B6B4;
 extern const f32 lbl_8034B6DC;
 
-void save_display_fade_task(Fn801A4E58Object *self) {
-    Fn801A4E58Parent *parent = self->parent_08;
+void save_display_fade_task(SaveDisplayFadeTaskObject *self) {
+    SaveDisplayFadeTaskParent *parent = self->parent_08;
 
     if (parent == 0) {
         self->state_19 = 0xff;

@@ -2,35 +2,35 @@ typedef signed short s16;
 typedef unsigned char u8;
 typedef unsigned int u32;
 
-typedef struct Fn800858B8Record {
+typedef struct BattleCommandRunRecord {
     char pad_00[0x1C];
     u32 flags_1C;
-} Fn800858B8Record;
+} BattleCommandRunRecord;
 
-typedef struct Fn800858B8Work {
+typedef struct BattleCommandRunWork {
     s16 index_00;
     char pad_02[2];
     u32 flags_04;
-} Fn800858B8Work;
+} BattleCommandRunWork;
 
-typedef struct Fn800858B8Object {
+typedef struct BattleCommandRunObject {
     void (*callback)(void);
     char pad_04[0x15];
     u8 state_19;
     char pad_1A[0x0A];
-    Fn800858B8Work* work_24;
-} Fn800858B8Object;
+    BattleCommandRunWork* work_24;
+} BattleCommandRunObject;
 
-typedef struct Fn800858B8Slot {
+typedef struct BattleCommandRunSlot {
     char pad_00[8];
     u8 state_08;
     char pad_09[7];
-} Fn800858B8Slot;
+} BattleCommandRunSlot;
 
-extern Fn800858B8Record* battle_members[];
+extern BattleCommandRunRecord* battle_members[];
 extern s16 battle_slot_characters[];
-extern Fn800858B8Slot battle_slots[];
-extern Fn800858B8Object* battle_piece_tasks[];
+extern BattleCommandRunSlot battle_slots[];
+extern BattleCommandRunObject* battle_piece_tasks[];
 
 extern void battle_slot_state_change(s16 index, int mode);
 extern int battle_slot_random_progress_test(s16 index);
@@ -39,11 +39,11 @@ extern void battle_slot_pick_idle_state(s16 index, int mode);
 extern int battle_slot_is_able(signed char index);
 extern void battle_piece_task_idle_forward(void);
 
-void battle_command_run(Fn800858B8Object* object)
+void battle_command_run(BattleCommandRunObject* object)
 {
     s16 index;
-    Fn800858B8Work* work;
-    Fn800858B8Record* record;
+    BattleCommandRunWork* work;
+    BattleCommandRunRecord* record;
 
     work = object->work_24;
     index = work->index_00;

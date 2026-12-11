@@ -1,7 +1,7 @@
 typedef float f32;
 typedef unsigned int u32;
 
-typedef struct Fn800AD588State {
+typedef struct ParticleBurstStateCopyJitteredState {
     u32 field_00;
     u32 field_04;
     u32 field_08;
@@ -27,12 +27,12 @@ typedef struct Fn800AD588State {
     u32 field_70;
     f32 field_74;
     f32 field_78;
-} Fn800AD588State;
+} ParticleBurstStateCopyJitteredState;
 
 extern int game_rand(void);
 extern float lbl_80348E14;
 
-void particle_burst_state_copy_jittered(Fn800AD588State *src, Fn800AD588State *dst) {
+void particle_burst_state_copy_jittered(ParticleBurstStateCopyJitteredState *src, ParticleBurstStateCopyJitteredState *dst) {
     dst->field_24 = src->field_24;
     dst->field_28 = src->field_28;
     dst->field_2c = src->field_2c;

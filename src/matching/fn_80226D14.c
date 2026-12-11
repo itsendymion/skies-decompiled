@@ -3,7 +3,7 @@ typedef unsigned short u16;
 typedef signed int s32;
 typedef unsigned int u32;
 
-typedef struct Image80226D14 {
+typedef struct CaptureCopyFrameImage {
     u8 pad_00[0x04];
     u32 format_04;
     u8 pad_08[0x08];
@@ -11,19 +11,19 @@ typedef struct Image80226D14 {
     u32 height_14;
     u8 pad_18[0x08];
     void *pixels_20;
-} Image80226D14;
+} CaptureCopyFrameImage;
 
-typedef struct ImageLink80226D14 {
+typedef struct CaptureCopyFrameImageLink {
     u8 pad_00[0x0C];
-    Image80226D14 *image_0C;
-} ImageLink80226D14;
+    CaptureCopyFrameImage *image_0C;
+} CaptureCopyFrameImageLink;
 
-typedef struct Resource80226D14 {
+typedef struct CaptureCopyFrameResource {
     u8 pad_00[0x08];
-    ImageLink80226D14 *link_08;
-} Resource80226D14;
+    CaptureCopyFrameImageLink *link_08;
+} CaptureCopyFrameResource;
 
-extern Resource80226D14 *default_texture_list;
+extern CaptureCopyFrameResource *default_texture_list;
 extern s32 screen_height_pixels;
 extern s32 screen_width_pixels;
 

@@ -2,12 +2,12 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef float f32;
 
-typedef struct Fn80175520Node {
+typedef struct ThreeSlotPagePlaceWindowsNode {
     u8 pad_00[0x24];
     u8 *payload_24;
-} Fn80175520Node;
+} ThreeSlotPagePlaceWindowsNode;
 
-extern Fn80175520Node *menu_screen_table[];
+extern ThreeSlotPagePlaceWindowsNode *menu_screen_table[];
 
 extern const f32 lbl_8034AE94;
 extern const f32 lbl_8034AEAC;

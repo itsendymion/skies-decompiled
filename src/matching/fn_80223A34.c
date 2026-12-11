@@ -4,34 +4,34 @@ typedef signed short s16;
 typedef signed int s32;
 typedef unsigned int u32;
 
-typedef struct CollisionResource80223A34 {
+typedef struct GroundResourceSetLinksCollisionResource {
     u8 pad_00[0x6C];
     s16 links_6C[0x10];
     s16 link_count_8C;
     u16 selector_8E;
-} CollisionResource80223A34;
+} GroundResourceSetLinksCollisionResource;
 
-typedef struct CollisionPoolEntry80223A34 {
-    CollisionResource80223A34 *resources_00;
+typedef struct GroundResourceSetLinksCollisionPoolEntry {
+    GroundResourceSetLinksCollisionResource *resources_00;
     u8 pad_04[4];
     u16 selector_08;
     s16 count_0A;
     u8 pad_0C[4];
-} CollisionPoolEntry80223A34;
+} GroundResourceSetLinksCollisionPoolEntry;
 
-typedef struct CollisionSpec80223A34 {
+typedef struct GroundResourceSetLinksCollisionSpec {
     u16 selector_00;
     s16 link_count_02;
     u16 links_04[1];
-} CollisionSpec80223A34;
+} GroundResourceSetLinksCollisionSpec;
 
 extern s16 collision_pool_count;
-extern CollisionPoolEntry80223A34 *collision_pool_table;
+extern GroundResourceSetLinksCollisionPoolEntry *collision_pool_table;
 
-extern s16 collision_pool_find(CollisionPoolEntry80223A34 *entries, s32 count, u32 selector);
+extern s16 collision_pool_find(GroundResourceSetLinksCollisionPoolEntry *entries, s32 count, u32 selector);
 extern void debug_print_compiled_out(char *format, ...);
 
-static inline s16 fn_80223A34_find_ground(CollisionResource80223A34 *resource, s32 count, CollisionSpec80223A34 *spec)
+static inline s16 fn_80223A34_find_ground(GroundResourceSetLinksCollisionResource *resource, s32 count, GroundResourceSetLinksCollisionSpec *spec)
 {
     s32 slot;
     u16 ground;
@@ -45,7 +45,7 @@ static inline s16 fn_80223A34_find_ground(CollisionResource80223A34 *resource, s
     return -1;
 }
 
-static inline s16 fn_80223A34_find_link(CollisionResource80223A34 *resource, s32 count, CollisionSpec80223A34 *spec, s32 index)
+static inline s16 fn_80223A34_find_link(GroundResourceSetLinksCollisionResource *resource, s32 count, GroundResourceSetLinksCollisionSpec *spec, s32 index)
 {
     u16 link;
     s32 slot;
@@ -59,11 +59,11 @@ static inline s16 fn_80223A34_find_link(CollisionResource80223A34 *resource, s32
     return -1;
 }
 
-CollisionResource80223A34 *ground_resource_set_links(u32 pool_selector, CollisionSpec80223A34 *spec)
+GroundResourceSetLinksCollisionResource *ground_resource_set_links(u32 pool_selector, GroundResourceSetLinksCollisionSpec *spec)
 {
-    CollisionPoolEntry80223A34 *entry;
+    GroundResourceSetLinksCollisionPoolEntry *entry;
     s32 i;
-    CollisionResource80223A34 *resource;
+    GroundResourceSetLinksCollisionResource *resource;
     s32 slot;
     s16 link;
 

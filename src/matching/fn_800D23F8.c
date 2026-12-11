@@ -1,7 +1,7 @@
 typedef unsigned short u16;
 typedef signed int s32;
 
-typedef struct Fn800D23F8State {
+typedef struct FadeWaveSecondaryStartState {
     u16 pad_00;
     u16 mode_02;
     char pad_04[0x18];
@@ -10,10 +10,10 @@ typedef struct Fn800D23F8State {
     char pad_24[8];
     s32 step_2C;
     s32 value_30;
-} Fn800D23F8State;
+} FadeWaveSecondaryStartState;
 
 extern float lbl_803493C8;
-extern Fn800D23F8State fade_waves;
+extern FadeWaveSecondaryStartState fade_waves;
 
 void fade_wave_secondary_start(s32 value, s32 count, float start, float end) {
     fade_waves.mode_02 = 1;

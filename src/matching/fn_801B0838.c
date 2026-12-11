@@ -5,7 +5,7 @@ typedef unsigned short u16;
 typedef signed int s32;
 typedef float f32;
 
-typedef struct Fn801B0838Payload28 {
+typedef struct ShopDrawMemberLevelHpMpPayload28 {
     u8 pad_00[0x24];
     f32 x_24;
     f32 y_28;
@@ -14,14 +14,14 @@ typedef struct Fn801B0838Payload28 {
     u8 pad_50[4];
     u16 kind_54;
     u16 member_56;
-} Fn801B0838Payload28;
+} ShopDrawMemberLevelHpMpPayload28;
 
-typedef struct Fn801B0838Task {
+typedef struct ShopDrawMemberLevelHpMpTask {
     u8 pad_00[0x28];
-    Fn801B0838Payload28 *payload28;
-} Fn801B0838Task;
+    ShopDrawMemberLevelHpMpPayload28 *payload28;
+} ShopDrawMemberLevelHpMpTask;
 
-typedef struct Fn801B0838Member {
+typedef struct ShopDrawMemberLevelHpMpMember {
     u8 pad_00;
     s8 level_01;
     s8 hp_02;
@@ -30,19 +30,19 @@ typedef struct Fn801B0838Member {
     s16 hp_max_0C;
     s16 mp_max_0E;
     u8 pad_10[0x14];
-} Fn801B0838Member;
+} ShopDrawMemberLevelHpMpMember;
 
-typedef struct Fn801B0838RootData {
+typedef struct ShopDrawMemberLevelHpMpRootData {
     u8 pad_00[0x3C];
-    Fn801B0838Member members_3C[1];
-} Fn801B0838RootData;
+    ShopDrawMemberLevelHpMpMember members_3C[1];
+} ShopDrawMemberLevelHpMpRootData;
 
-typedef struct Fn801B0838Root {
+typedef struct ShopDrawMemberLevelHpMpRoot {
     u8 pad_00[0x24];
-    Fn801B0838RootData *field_24;
-} Fn801B0838Root;
+    ShopDrawMemberLevelHpMpRootData *field_24;
+} ShopDrawMemberLevelHpMpRoot;
 
-extern Fn801B0838Root *shop_screen_task;
+extern ShopDrawMemberLevelHpMpRoot *shop_screen_task;
 __declspec(section ".sdata2") extern char lbl_8034B944[];
 __declspec(section ".sdata2") extern char lbl_8034B94C[];
 __declspec(section ".sdata2") extern char lbl_8034B954[];
@@ -51,7 +51,7 @@ extern void text_style_set_colour(s32 color);
 extern void text_queue_at_position(s32 x, s32 y, void *text);
 extern void text_queue_number(s32 x, s32 y, s32 value, s32 format);
 
-void shop_draw_member_level_hp_mp(Fn801B0838Task *self) {
+void shop_draw_member_level_hp_mp(ShopDrawMemberLevelHpMpTask *self) {
     text_style_set_colour(0xff201008);
     text_queue_at_position((s32)(86.0f + self->payload28->x_24), (s32)(6.0f + self->payload28->y_28),
                 self->payload28->name_4c);

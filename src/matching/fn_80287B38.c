@@ -1,18 +1,18 @@
 typedef unsigned int u32;
 
-typedef struct Fn80287B38State {
+typedef struct ChunkCpuDrawTreeEffectState {
     u32 flags;
-} Fn80287B38State;
+} ChunkCpuDrawTreeEffectState;
 
 extern int draw_pass;
 extern int motion_tree_scan_enabled;
 
-void chunk_cpu_walk_tree_without_motion(Fn80287B38State* arg0, void (*arg1)(void));
+void chunk_cpu_walk_tree_without_motion(ChunkCpuDrawTreeEffectState* arg0, void (*arg1)(void));
 void chunk_cpu_draw_model_effect(void);
 void chunk_gpu_draw_model_simple_light2(void);
 void chunk_scan_note_tree_features(void *state);
 
-void chunk_cpu_draw_tree_effect(Fn80287B38State* arg0) {
+void chunk_cpu_draw_tree_effect(ChunkCpuDrawTreeEffectState* arg0) {
     u32 flags;
 
     if (motion_tree_scan_enabled != 0 && !(arg0->flags & 0x10000)) {

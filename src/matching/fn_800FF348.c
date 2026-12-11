@@ -3,23 +3,23 @@ typedef unsigned char u8;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn800FF348Entry {
+typedef struct FieldSpriteGroupQueueEntry {
     u8 payload[0x1C];
     f32 first;
     f32 second;
     f32 third;
     s32 value;
-} Fn800FF348Entry;
+} FieldSpriteGroupQueueEntry;
 
 extern s32 reset_in_progress;
 extern s32 field_queued_sprite_group_count;
-extern Fn800FF348Entry *field_queued_sprite_groups;
+extern FieldSpriteGroupQueueEntry *field_queued_sprite_groups;
 extern void *memcpy(void *destination, const void *source, u32 size);
 
 void field_sprite_group_queue(const void *source, s32 value,
                  f32 first, f32 second, f32 third)
 {
-    Fn800FF348Entry *entry;
+    FieldSpriteGroupQueueEntry *entry;
 
     if (reset_in_progress == 0 && field_queued_sprite_groups != 0) {
         entry = &field_queued_sprite_groups[field_queued_sprite_group_count];

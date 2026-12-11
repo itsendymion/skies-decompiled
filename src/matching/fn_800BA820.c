@@ -12,9 +12,9 @@ typedef struct Vec3f {
     f32 z;
 } Vec3f;
 
-typedef struct Fn800BA820Node Fn800BA820Node;
+typedef struct PutmodelExDrawSpriteNode PutmodelExDrawSpriteNode;
 
-struct Fn800BA820Node {
+struct PutmodelExDrawSpriteNode {
     Vec3f position_00;
     Vec3f rotation_0C;
     Vec3f scale_18;
@@ -23,15 +23,15 @@ struct Fn800BA820Node {
     s16 value_2C;
     s16 value_2E;
     f32 timer_30;
-    Fn800BA820Node *next_34;
+    PutmodelExDrawSpriteNode *next_34;
 };
 
-typedef struct Fn800BA820Record {
+typedef struct PutmodelExDrawSpriteRecord {
     u8 pad_00[4];
     u32 count_04;
-} Fn800BA820Record;
+} PutmodelExDrawSpriteRecord;
 
-typedef struct Fn800BA820Owner {
+typedef struct PutmodelExDrawSpriteOwner {
     u8 pad_000[0x1C];
     f32 value_01C;
     u8 pad_020[0x18];
@@ -42,7 +42,7 @@ typedef struct Fn800BA820Owner {
     f32 factor_060;
     u8 pad_064[4];
     u8 matrix_068[0x80];
-    Fn800BA820Record *record_0E8;
+    PutmodelExDrawSpriteRecord *record_0E8;
     u8 pad_0EC[0xA0];
     f32 timer_18C;
     f32 step_190;
@@ -55,10 +55,10 @@ typedef struct Fn800BA820Owner {
     s16 offset_20A;
     Vec3f vector_20C;
     u8 pad_218[0x48];
-    Fn800BA820Node *nodes_260;
-} Fn800BA820Owner;
+    PutmodelExDrawSpriteNode *nodes_260;
+} PutmodelExDrawSpriteOwner;
 
-typedef struct Fn800BA820Output {
+typedef struct PutmodelExDrawSpriteOutput {
     f32 x_00;
     f32 y_04;
     s16 value_08;
@@ -67,9 +67,9 @@ typedef struct Fn800BA820Output {
     u8 pad_15[3];
     s16 offset_18;
     s16 offset_1A;
-} Fn800BA820Output;
+} PutmodelExDrawSpriteOutput;
 
-typedef struct Fn800BA820Context {
+typedef struct PutmodelExDrawSpriteContext {
     u32 flags_000;
     s32 value_004;
     u32 value_008;
@@ -79,7 +79,7 @@ typedef struct Fn800BA820Context {
     u8 pad_018[0x1C];
     Vec3f vector_034;
     u8 pad_040[0x30];
-    Fn800BA820Output output_070;
+    PutmodelExDrawSpriteOutput output_070;
     u8 pad_08C[4];
     u8 record_090[0x68];
     s8 kind_0F8;
@@ -91,7 +91,7 @@ typedef struct Fn800BA820Context {
     s16 interval_116;
     u8 pad_118[8];
     f32 factor_120;
-} Fn800BA820Context;
+} PutmodelExDrawSpriteContext;
 
 __declspec(section ".sdata2") extern const f32 lbl_80348F80;
 
@@ -99,8 +99,8 @@ extern s16 pair_table_first_word(u32 a, u32 b, s32 c);
 extern void matrix_rotation_angles_yxz(s32 mode, Vec3f *rotation);
 extern void matrix_rotation_angles_zyx(s32 mode, void *matrix);
 extern void camera_angles_copy_masked(Vec3f *position, Vec3f *rotation, s32 mode);
-extern void effect_quad_draw_offset(Fn800BA820Output *output, Vec3f *position, Vec3f *rotation);
-extern void putmodel_ex_draw_sprite_afterimages(Fn800BA820Owner *owner, Fn800BA820Context *context);
+extern void effect_quad_draw_offset(PutmodelExDrawSpriteOutput *output, Vec3f *position, Vec3f *rotation);
+extern void putmodel_ex_draw_sprite_afterimages(PutmodelExDrawSpriteOwner *owner, PutmodelExDrawSpriteContext *context);
 extern s32 draw_context_push(void *record);
 extern void draw_context_pop(void *record);
 extern void debug_print_compiled_out(const char *format, ...);
@@ -113,11 +113,11 @@ extern void render_matrix_push(void);
 extern void render_matrix_current_rotate_euler(Vec3f *vector, s32 mode);
 extern void render_set_clamped_wrap(s32 mode);
 
-void putmodel_ex_draw_sprite(Fn800BA820Owner *owner, Fn800BA820Context *context)
+void putmodel_ex_draw_sprite(PutmodelExDrawSpriteOwner *owner, PutmodelExDrawSpriteContext *context)
 {
-    Fn800BA820Output *output;
+    PutmodelExDrawSpriteOutput *output;
     void *record;
-    Fn800BA820Node *node;
+    PutmodelExDrawSpriteNode *node;
     f32 amount;
 
     output = &context->output_070;
@@ -191,7 +191,7 @@ void putmodel_ex_draw_sprite(Fn800BA820Owner *owner, Fn800BA820Context *context)
         putmodel_ex_draw_sprite_afterimages(owner, context);
         if ((context->flags_000 & 0x1000) || (context->flags_000 & 0x2000)) {
             if (context->counter_114 == 0) {
-                node = arena_allocate_counted_list0(1, sizeof(Fn800BA820Node));
+                node = arena_allocate_counted_list0(1, sizeof(PutmodelExDrawSpriteNode));
                 if (node == 0) {
                     debug_print_compiled_out("eff_putmodelEx: Can't allocate memory.");
                 }

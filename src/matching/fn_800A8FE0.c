@@ -18,47 +18,47 @@ typedef struct Vec3s32 {
     s32 z;
 } Vec3s32;
 
-typedef struct Fn800A8FE0Model {
+typedef struct Smoke2ChildParticleTaskModel {
     u32 pad_00;
     u32 value_04;
     u32 flag_08;
-} Fn800A8FE0Model;
+} Smoke2ChildParticleTaskModel;
 
-typedef struct Fn800A8FE0ModelRef {
-    Fn800A8FE0Model *model_00;
+typedef struct Smoke2ChildParticleTaskModelRef {
+    Smoke2ChildParticleTaskModel *model_00;
     void *resource_04;
-} Fn800A8FE0ModelRef;
+} Smoke2ChildParticleTaskModelRef;
 
-typedef struct Fn800A8FE0Payload {
+typedef struct Smoke2ChildParticleTaskPayload {
     u8 pad_000[0x1A0];
     s32 active_1A0;
-} Fn800A8FE0Payload;
+} Smoke2ChildParticleTaskPayload;
 
 typedef struct Metadata { u8 pad_00[0x44]; s32 tracking_44; } Metadata;
 typedef struct Node { u8 pad_00[0x10]; Metadata *metadata_10; } Node;
-typedef struct Fn800A8FE0Parent {
+typedef struct Smoke2ChildParticleTaskParent {
     u8 pad_000[0x50];
     Vec3 color_050;
     u8 pad_05C[0x1C8 - 0x5C];
     Node *node_1C8;
     u8 pad_1CC[0xC];
-    Fn800A8FE0Payload *payload_1D8;
+    Smoke2ChildParticleTaskPayload *payload_1D8;
     u8 pad_1DC[0x30];
     Vec3s32 rotation_20C;
     u8 pad_218[0x34];
     Vec3 origin_24C;
     u8 pad_258[0xC];
     void *field_264;
-} Fn800A8FE0Parent;
+} Smoke2ChildParticleTaskParent;
 
-typedef struct Fn800A8FE0Owner {
+typedef struct Smoke2ChildParticleTaskOwner {
     u8 pad_00[0x18];
     u8 flags_18;
     u8 pad_19[0x24 - 0x19];
-    Fn800A8FE0Parent *parent_24;
-} Fn800A8FE0Owner;
+    Smoke2ChildParticleTaskParent *parent_24;
+} Smoke2ChildParticleTaskOwner;
 
-typedef struct Fn800A8FE0Work {
+typedef struct Smoke2ChildParticleTaskWork {
     u16 *reference_00;
     Vec3 *origin_04;
     Vec3s32 *rotation_08;
@@ -78,15 +78,15 @@ typedef struct Fn800A8FE0Work {
     s32 fade_out_50;
     f32 scale_factor_54;
     s32 loop_58;
-    Fn800A8FE0ModelRef *cached_5C;
+    Smoke2ChildParticleTaskModelRef *cached_5C;
     s32 frame_count_60;
     void *frames_64;
     s32 frame_68;
     s32 delay_6C;
     s32 frame_index_70;
-} Fn800A8FE0Work;
+} Smoke2ChildParticleTaskWork;
 
-typedef struct Fn800A8FE0Object {
+typedef struct Smoke2ChildParticleTaskObject {
     u8 pad_000[0x18];
     u32 flags_018;
     f32 scale_01C;
@@ -97,7 +97,7 @@ typedef struct Fn800A8FE0Object {
     u8 pad_05C[0x88];
     void *field_0E4;
     u8 pad_0E8[0x18];
-    Fn800A8FE0ModelRef *model_100;
+    Smoke2ChildParticleTaskModelRef *model_100;
     u8 pad_104[0x6A];
     u16 mode_16E;
     u8 pad_170[6];
@@ -112,13 +112,13 @@ typedef struct Fn800A8FE0Object {
     Vec3 origin_24C;
     u8 pad_258[4];
     s32 field_25C;
-    Fn800A8FE0Work *work_260;
+    Smoke2ChildParticleTaskWork *work_260;
     s32 field_264;
-} Fn800A8FE0Object;
+} Smoke2ChildParticleTaskObject;
 
-typedef struct Fn800A8FE0Task {
+typedef struct Smoke2ChildParticleTaskTask {
     u8 pad_00[8];
-    Fn800A8FE0Owner *owner_08;
+    Smoke2ChildParticleTaskOwner *owner_08;
     u8 pad_0C[0x18 - 0x0C];
     u8 flags_18;
     u8 state_19;
@@ -126,14 +126,14 @@ typedef struct Fn800A8FE0Task {
     u8 kind_1B;
     u8 pad_1C[4];
     f32 depth_20;
-    Fn800A8FE0Object *object_24;
-} Fn800A8FE0Task;
+    Smoke2ChildParticleTaskObject *object_24;
+} Smoke2ChildParticleTaskTask;
 
 typedef struct Vec2 { f32 x, y; } Vec2;
 extern const char lbl_802B10FC[];
 extern const f32 lbl_80348DE8, lbl_80348DEC, lbl_80348E3C;
 extern Vec3 lbl_802B103C;
-extern void fade_layer_object_shown(Fn800A8FE0Parent *);
+extern void fade_layer_object_shown(Smoke2ChildParticleTaskParent *);
 extern void slot_list_clear_slot(void *, u16);
 extern void *model_chunk_skip_known_header(void *);
 extern f32 model_extent_scaled(s32, void *, Vec3 *);
@@ -146,23 +146,23 @@ extern const f32 lbl_80348DF0;
 extern const f32 lbl_80348E18;
 extern const f32 lbl_80348E34;
 
-extern void effect_task_clear_callback(Fn800A8FE0Task *task);
+extern void effect_task_clear_callback(Smoke2ChildParticleTaskTask *task);
 extern u32 pair_table_second_word(void *frames, s32 index, s32 count);
 extern void *pair_table_first_word(void *frames, s32 index, s32 count);
 extern void point_push_from_origin(Vec3 *point, Vec3 *origin, f32 distance);
 extern void camera_angles_copy_masked(Vec3 *position, Vec3 *previous, s32 flags);
-extern Fn800A8FE0ModelRef *object_texture_list(Fn800A8FE0Object *object);
-extern void arena_free_list0(Fn800A8FE0Work *work);
-extern void route_object_draw_animated_model(Fn800A8FE0Object *object, void *frame, void *resource);
-extern void texture_cache_release_list(Fn800A8FE0ModelRef *model, s32 value);
-extern void texture_cache_register_list(Fn800A8FE0ModelRef *model);
+extern Smoke2ChildParticleTaskModelRef *object_texture_list(Smoke2ChildParticleTaskObject *object);
+extern void arena_free_list0(Smoke2ChildParticleTaskWork *work);
+extern void route_object_draw_animated_model(Smoke2ChildParticleTaskObject *object, void *frame, void *resource);
+extern void texture_cache_release_list(Smoke2ChildParticleTaskModelRef *model, s32 value);
+extern void texture_cache_register_list(Smoke2ChildParticleTaskModelRef *model);
 extern f32 angle_cosine_16bit(s32 angle);
 extern f32 angle_sine_16bit(s32 angle);
 extern void render_matrix_transform_point(void *matrix, Vec3 *in, Vec3 *out);
 extern void render_matrix_rotate_zyx(void *matrix, s32 x, s32 y, s32 z);
 extern void render_matrix_set_identity(void *matrix);
 extern void render_texture_bind_current_list(void *frame);
-extern void render_texture_select_list(Fn800A8FE0ModelRef *model);
+extern void render_texture_select_list(Smoke2ChildParticleTaskModelRef *model);
 
 /* Matching-only literal ordering for the shared retail pool at 80348DF0.
  * These helper bodies and the duplicate pool are discarded by the relinker.
@@ -176,12 +176,12 @@ static double order_unsigned_bias(void) { return 4503599627370496.0; }
  * transform, fades its scale in and out, draws it when on screen, moves it
  * (radial push, vertical wave, orbit), animates texture frames and releases
  * itself when its lifetime ends. */
-void smoke2_child_particle_task(Fn800A8FE0Task *task)
+void smoke2_child_particle_task(Smoke2ChildParticleTaskTask *task)
 {
-    Fn800A8FE0Object *object = task->object_24;
-    Fn800A8FE0Parent *parent;
-    Fn800A8FE0Work *work = object->work_260;
-    Fn800A8FE0Owner *owner = task->owner_08;
+    Smoke2ChildParticleTaskObject *object = task->object_24;
+    Smoke2ChildParticleTaskParent *parent;
+    Smoke2ChildParticleTaskWork *work = object->work_260;
+    Smoke2ChildParticleTaskOwner *owner = task->owner_08;
     f32 matrix[0x10];
     Vec3 transformed;
     Vec3 origin;

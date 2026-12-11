@@ -5,9 +5,9 @@ typedef struct {
     char pad_00[0x6];
     s16 value_06;
     s16 value_08;
-} Record8008B4D0;
+} BattleAiSpiritIsFullRecord;
 
-extern Record8008B4D0 *party_spirit;
+extern BattleAiSpiritIsFullRecord *party_spirit;
 
 /* AI condition (ai_tests[18]): party_spirit value_06 == value_08
  * (both differences non-negative).

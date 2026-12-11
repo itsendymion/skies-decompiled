@@ -3,19 +3,19 @@ typedef signed int s32;
 typedef unsigned char u8;
 typedef unsigned int u32;
 
-typedef struct Fn80009FD8Node {
+typedef struct BattleTeardownNode {
     u8 pad0[0x4];
-    struct Fn80009FD8Node* next;
+    struct BattleTeardownNode* next;
     u8 pad8[0x10];
     u8 flags;
-} Fn80009FD8Node;
+} BattleTeardownNode;
 
-typedef struct Fn80009FD8State {
+typedef struct BattleTeardownState {
     u8 pad0[0x18];
     u8 flag;
-} Fn80009FD8State;
+} BattleTeardownState;
 
-extern Fn80009FD8Node* battle_task;
+extern BattleTeardownNode* battle_task;
 extern s32 game_over_prompt_state;
 extern u32 battle_win_music;
 extern s16 battle_exit_route;
@@ -23,7 +23,7 @@ extern s32 debug_battle_mode;
 extern s32 battle_mode_state;
 extern s32 field_stage_requested;
 extern s32 lbl_80347704;
-extern Fn80009FD8State script_byte_variables;
+extern BattleTeardownState script_byte_variables;
 extern char battle_teardown_stage_name[];
 
 extern void battle_gauge_request_shutdown(void);
@@ -42,7 +42,7 @@ extern void warp_request_stage(char*);
    subsystems, flags every task after the anchor, resets the battle
    state and routes the exit by the outcome in battle_exit_route. */
 void battle_teardown(void) {
-    Fn80009FD8Node* node;
+    BattleTeardownNode* node;
 
     battle_gauge_request_shutdown();
     battle_sprites_release();

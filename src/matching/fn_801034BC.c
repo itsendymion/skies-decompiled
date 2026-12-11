@@ -4,12 +4,12 @@ typedef unsigned short u16;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn801034BCRoute Fn801034BCRoute;
-typedef struct Fn801034BCOwnerRoute Fn801034BCOwnerRoute;
-typedef struct Fn801034BCOwner Fn801034BCOwner;
-typedef struct Fn801034BCTask Fn801034BCTask;
+typedef struct RouteFallingChildTaskRoute RouteFallingChildTaskRoute;
+typedef struct RouteFallingChildTaskOwnerRoute RouteFallingChildTaskOwnerRoute;
+typedef struct RouteFallingChildTaskOwner RouteFallingChildTaskOwner;
+typedef struct RouteFallingChildTaskTask RouteFallingChildTaskTask;
 
-struct Fn801034BCRoute {
+struct RouteFallingChildTaskRoute {
     u8 pad_00[0x38];
     f32 value_38;
     f32 value_3C;
@@ -26,34 +26,34 @@ struct Fn801034BCRoute {
     f32 limit_24C;
 };
 
-struct Fn801034BCOwnerRoute {
+struct RouteFallingChildTaskOwnerRoute {
     u8 pad_00[0x25C];
     u32 *slots_25C;
 };
 
-struct Fn801034BCOwner {
+struct RouteFallingChildTaskOwner {
     u8 pad_00[0x24];
-    Fn801034BCOwnerRoute *route_24;
+    RouteFallingChildTaskOwnerRoute *route_24;
 };
 
-struct Fn801034BCTask {
+struct RouteFallingChildTaskTask {
     u8 pad_00[0x8];
-    Fn801034BCOwner *owner_08;
+    RouteFallingChildTaskOwner *owner_08;
     u8 pad_0C[0xD];
     u8 state_19;
     u8 pad_1A[0xA];
-    Fn801034BCRoute *route_24;
+    RouteFallingChildTaskRoute *route_24;
 };
 
-extern s32 route_record100_active(Fn801034BCRoute *route);
+extern s32 route_record100_active(RouteFallingChildTaskRoute *route);
 extern void texture_cache_register_list(void *resource);
-extern void route_object_draw_plain_wrapped(Fn801034BCRoute *route);
+extern void route_object_draw_plain_wrapped(RouteFallingChildTaskRoute *route);
 extern void texture_cache_release_list(void *resource, s32 value);
-extern void route_task_release(Fn801034BCTask *task);
+extern void route_task_release(RouteFallingChildTaskTask *task);
 
-void route_falling_child_task(Fn801034BCTask *task) {
-    Fn801034BCRoute *route;
-    Fn801034BCOwnerRoute *owner_route;
+void route_falling_child_task(RouteFallingChildTaskTask *task) {
+    RouteFallingChildTaskRoute *route;
+    RouteFallingChildTaskOwnerRoute *owner_route;
     u32 *slots;
     s32 state;
 

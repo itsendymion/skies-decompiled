@@ -2,11 +2,11 @@ typedef signed short s16;
 typedef signed int s32;
 typedef float f32;
 
-typedef struct Fn80015A58Vec3 {
+typedef struct KeyframeRingSampleByAngleVec3 {
     f32 x;
     f32 y;
     f32 z;
-} Fn80015A58Vec3;
+} KeyframeRingSampleByAngleVec3;
 
 extern const f32 lbl_80348240;
 extern const f32 lbl_80348244;
@@ -14,13 +14,13 @@ extern const f32 lbl_80348248;
 extern const f32 lbl_8034824C;
 extern const f32 lbl_80348250;
 
-extern void battle_vector_copy(Fn80015A58Vec3 *source, Fn80015A58Vec3 *destination);
-extern void curve_catmull_rom(Fn80015A58Vec3 *samples, Fn80015A58Vec3 *out, Fn80015A58Vec3 *scratch, f32 t);
+extern void battle_vector_copy(KeyframeRingSampleByAngleVec3 *source, KeyframeRingSampleByAngleVec3 *destination);
+extern void curve_catmull_rom(KeyframeRingSampleByAngleVec3 *samples, KeyframeRingSampleByAngleVec3 *out, KeyframeRingSampleByAngleVec3 *scratch, f32 t);
 
-void keyframe_ring_sample_by_angle(Fn80015A58Vec3 *keys, s16 count, Fn80015A58Vec3 *out, f32 angle)
+void keyframe_ring_sample_by_angle(KeyframeRingSampleByAngleVec3 *keys, s16 count, KeyframeRingSampleByAngleVec3 *out, f32 angle)
 {
-    Fn80015A58Vec3 scratch;
-    Fn80015A58Vec3 samples[4];
+    KeyframeRingSampleByAngleVec3 scratch;
+    KeyframeRingSampleByAngleVec3 samples[4];
     s32 step;
     s16 position;
     s16 remainder;

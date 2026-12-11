@@ -4,36 +4,36 @@ typedef signed int s32;
 typedef unsigned char u8;
 typedef unsigned int u32;
 
-typedef struct Fn80195410Row {
+typedef struct FieldMenuApplyQueryRowToStatsRow {
     s16 value_00;
     u8 pad_02[0x12];
-} Fn80195410Row;
+} FieldMenuApplyQueryRowToStatsRow;
 
-typedef struct Fn80195410Request {
+typedef struct FieldMenuApplyQueryRowToStatsRequest {
     s32 member_00;
     s32 level_04;
     u8 flag_08;
     u8 pad_09[0x0D];
-    Fn80195410Row rows_16[5];
+    FieldMenuApplyQueryRowToStatsRow rows_16[5];
     u8 pad_7A[0x0A];
-} Fn80195410Request;
+} FieldMenuApplyQueryRowToStatsRequest;
 
-typedef struct Fn80195410Owner {
+typedef struct FieldMenuApplyQueryRowToStatsOwner {
     u8 pad_00[0x24];
     u8 **slot_24;
-} Fn80195410Owner;
+} FieldMenuApplyQueryRowToStatsOwner;
 
 extern u8 menu_page_records[];
 extern s8 game_progress[];
-extern Fn80195410Owner *field_menu_root;
+extern FieldMenuApplyQueryRowToStatsOwner *field_menu_root;
 
-extern void inventory_query_equipment(Fn80195410Request *request);
+extern void inventory_query_equipment(FieldMenuApplyQueryRowToStatsRequest *request);
 extern void field_menu_fill_stat_row(s8 slot, s32 value, s8 state);
 
 void field_menu_apply_query_row_to_stats(void)
 {
     s32 flag;
-    Fn80195410Request request;
+    FieldMenuApplyQueryRowToStatsRequest request;
     u8 *global = menu_page_records;
     u8 *state = field_menu_root->slot_24[0];
     s8 rank;

@@ -4,7 +4,7 @@ typedef signed int s32;
 typedef float f32;
 typedef double f64;
 
-typedef struct Fn8016B9C8State {
+typedef struct CameraAnglePanelStepState {
     u8 pad_00;
     s8 done_01;
     s8 kind_02;
@@ -22,14 +22,14 @@ typedef struct Fn8016B9C8State {
     s32 acceleration_44;
     s32 limit_48;
     s32 velocity_4C;
-} Fn8016B9C8State;
+} CameraAnglePanelStepState;
 
-typedef struct Fn8016B9C8Node {
+typedef struct CameraAnglePanelStepNode {
     u8 pad_00[0x24];
-    Fn8016B9C8State *state_24;
-} Fn8016B9C8Node;
+    CameraAnglePanelStepState *state_24;
+} CameraAnglePanelStepNode;
 
-extern Fn8016B9C8Node *camera_angle_panel_node;
+extern CameraAnglePanelStepNode *camera_angle_panel_node;
 extern s32 camera_angle_panel_spin_angle;
 extern s32 camera_angle_panel_spin_step;
 
@@ -38,14 +38,14 @@ extern s32 interpolation_step_two_axis(f32 *interpolation);
 extern void camera_angle_panel_display(void);
 extern f64 __fabs(f64 value);
 
-static inline void set_current(Fn8016B9C8Node *node, s32 value)
+static inline void set_current(CameraAnglePanelStepNode *node, s32 value)
 {
     if (node != 0) {
         node->state_24->current_24 = value;
     }
 }
 
-static inline void set_target(Fn8016B9C8Node *node, s32 value)
+static inline void set_target(CameraAnglePanelStepNode *node, s32 value)
 {
     if (node != 0) {
         node->state_24->target_20 = value;
@@ -54,8 +54,8 @@ static inline void set_target(Fn8016B9C8Node *node, s32 value)
 
 s32 camera_angle_panel_step(void)
 {
-    Fn8016B9C8Node *node;
-    Fn8016B9C8State *state;
+    CameraAnglePanelStepNode *node;
+    CameraAnglePanelStepState *state;
     s32 result;
     s8 direction;
 

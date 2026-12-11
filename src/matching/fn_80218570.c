@@ -2,16 +2,16 @@ typedef unsigned char u8;
 typedef signed int s32;
 typedef unsigned int u32;
 
-typedef struct Fn80218570Request {
+typedef struct MusicQueueRequestRequest {
     s32 field_00;
     s32 count_04;
     u8 kind_08;
     u8 mode_09;
     u8 pad_0a[0x1e];
-} Fn80218570Request;
+} MusicQueueRequestRequest;
 
-extern Fn80218570Request music_request_pending;
-extern Fn80218570Request music_request_current;
+extern MusicQueueRequestRequest music_request_pending;
+extern MusicQueueRequestRequest music_request_current;
 extern u32 music_sequence_handle;
 
 void *memset(void *destination, s32 value, u32 length);
@@ -21,7 +21,7 @@ extern void fn_8026DBD4(u32 handle);
 extern void fn_8026DCE4(s32 arg0, s32 arg1, u32 handle, s32 arg3);
 
 s32 music_queue_request(s32 owner, u8 kind, u8 mode) {
-    Fn80218570Request request;
+    MusicQueueRequestRequest request;
     u32 handle;
 
     memset(&request, 0, 0x28);

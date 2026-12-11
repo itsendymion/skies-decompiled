@@ -4,31 +4,31 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
 
-typedef struct Fn800DE664Lookup {
+typedef struct RouteLoaderNextStateLookup {
     u8 pad_00[0x24];
     u32 id_24;
-} Fn800DE664Lookup;
+} RouteLoaderNextStateLookup;
 
-typedef struct Fn800DE664Controller {
+typedef struct RouteLoaderNextStateController {
     u8 pad_00[0x10];
-    Fn800DE664Lookup *lookup_10;
-} Fn800DE664Controller;
+    RouteLoaderNextStateLookup *lookup_10;
+} RouteLoaderNextStateController;
 
-typedef struct Fn800DE664Payload {
+typedef struct RouteLoaderNextStatePayload {
     s32 mode_00;
-} Fn800DE664Payload;
+} RouteLoaderNextStatePayload;
 
-typedef struct Fn800DE664Record {
+typedef struct RouteLoaderNextStateRecord {
     u8 pad_00[0x08];
     u32 packed_08;
-    Fn800DE664Payload *payload_0C;
-} Fn800DE664Record;
+    RouteLoaderNextStatePayload *payload_0C;
+} RouteLoaderNextStateRecord;
 
-typedef struct Fn800DE664Root {
+typedef struct RouteLoaderNextStateRoot {
     u8 pad_00[0x168];
     s16 result_168;
     u8 pad_16A[0x1C8 - 0x16A];
-    Fn800DE664Controller *controller_1C8;
+    RouteLoaderNextStateController *controller_1C8;
     u8 pad_1CC[0x1EC - 0x1CC];
     u8 value_1EC;
     u8 value_1ED;
@@ -36,14 +36,14 @@ typedef struct Fn800DE664Root {
     u8 pad_1EF[0x260 - 0x1EF];
     void *state_260;
     void *state_264;
-    Fn800DE664Payload *payload_268;
-} Fn800DE664Root;
+    RouteLoaderNextStatePayload *payload_268;
+} RouteLoaderNextStateRoot;
 
-extern s32 route_parameter_count_at_least(Fn800DE664Root *root, u32 threshold);
-extern Fn800DE664Record *field_record_find_lowest(s32 kind, u32 id);
-extern void gate_record_decode(Fn800DE664Record *record, u8 *value0, u8 *value1, u8 *value2);
+extern s32 route_parameter_count_at_least(RouteLoaderNextStateRoot *root, u32 threshold);
+extern RouteLoaderNextStateRecord *field_record_find_lowest(s32 kind, u32 id);
+extern void gate_record_decode(RouteLoaderNextStateRecord *record, u8 *value0, u8 *value1, u8 *value2);
 
-static inline void fn_800DE664_set_payload(Fn800DE664Root *root, Fn800DE664Payload *payload) {
+static inline void fn_800DE664_set_payload(RouteLoaderNextStateRoot *root, RouteLoaderNextStatePayload *payload) {
     if (root != 0) {
         root->payload_268 = payload;
         if (payload != 0) {
@@ -59,7 +59,7 @@ static inline void fn_800DE664_set_payload(Fn800DE664Root *root, Fn800DE664Paylo
     }
 }
 
-static inline void fn_800DE664_clear_payload(Fn800DE664Root *root, Fn800DE664Payload *payload) {
+static inline void fn_800DE664_clear_payload(RouteLoaderNextStateRoot *root, RouteLoaderNextStatePayload *payload) {
     if (root != 0) {
         root->payload_268 = 0;
     }
@@ -68,7 +68,7 @@ static inline void fn_800DE664_clear_payload(Fn800DE664Root *root, Fn800DE664Pay
     }
 }
 
-static inline void fn_800DE664_update_values(Fn800DE664Root *root, Fn800DE664Record *record) {
+static inline void fn_800DE664_update_values(RouteLoaderNextStateRoot *root, RouteLoaderNextStateRecord *record) {
     if (root != 0) {
         if (record != 0) {
             gate_record_decode(record, &root->value_1EC, &root->value_1ED, &root->value_1EE);
@@ -79,9 +79,9 @@ static inline void fn_800DE664_update_values(Fn800DE664Root *root, Fn800DE664Rec
 /* Maps the route's kind-7 record (field_record_find_lowest) to the next state of the
  * route loader route_loader_machine, attaching or detaching the record payload at
  * +0x268 and decoding its values into +0x1EC..+0x1EE by record type. */
-u16 route_loader_next_state(Fn800DE664Root *root) {
+u16 route_loader_next_state(RouteLoaderNextStateRoot *root) {
     u16 result = 1;
-    Fn800DE664Record *record;
+    RouteLoaderNextStateRecord *record;
 
     if (root != 0) {
         result = root->result_168;
@@ -92,7 +92,7 @@ u16 route_loader_next_state(Fn800DE664Root *root) {
         }
 
         if (record != 0) {
-            Fn800DE664Payload *payload = record->payload_0C;
+            RouteLoaderNextStatePayload *payload = record->payload_0C;
             u32 type = record->packed_08 >> 16;
 
             if (payload != 0) {

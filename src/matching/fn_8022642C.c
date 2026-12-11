@@ -1,10 +1,10 @@
 typedef signed int s32;
 typedef unsigned char u8;
 
-typedef struct Fn8022642CTask {
+typedef struct TaskRunSchedulerPassTask {
     void *callback_00;
-    struct Fn8022642CTask *next_04;
-    struct Fn8022642CTask *parent_08;
+    struct TaskRunSchedulerPassTask *next_04;
+    struct TaskRunSchedulerPassTask *parent_08;
     void *field_0c;
     void *field_10;
     s32 index_14;
@@ -13,19 +13,19 @@ typedef struct Fn8022642CTask {
     u8 child_count_1b;
     u8 pad_1c[0x04];
     float value_20;
-    struct Fn8022642CTask *children_24[6];
-} Fn8022642CTask;
+    struct TaskRunSchedulerPassTask *children_24[6];
+} TaskRunSchedulerPassTask;
 
 extern char task_scheduler_root[];
-extern Fn8022642CTask *task_deferred_queue[];
+extern TaskRunSchedulerPassTask *task_deferred_queue[];
 extern s32 task_deferred_count;
 extern s32 task_index_limit;
 extern float lbl_8034C5B8;
 
-extern void arena_free_list0_clone(Fn8022642CTask *task);
+extern void arena_free_list0_clone(TaskRunSchedulerPassTask *task);
 extern void task_run_deferred_queue(void);
 
-typedef void (*Fn8022642CCallback)(Fn8022642CTask *);
+typedef void (*Fn8022642CCallback)(TaskRunSchedulerPassTask *);
 
 /*
  * One scheduler pass. task_scheduler_root: word 0 = anchor (previous visited task),
@@ -34,14 +34,14 @@ typedef void (*Fn8022642CCallback)(Fn8022642CTask *);
  * and freed.
  */
 void task_run_scheduler_pass(void) {
-    Fn8022642CTask *head = (Fn8022642CTask *)task_scheduler_root;
-    Fn8022642CTask *cursor = (Fn8022642CTask *)(task_scheduler_root + 8);
+    TaskRunSchedulerPassTask *head = (TaskRunSchedulerPassTask *)task_scheduler_root;
+    TaskRunSchedulerPassTask *cursor = (TaskRunSchedulerPassTask *)(task_scheduler_root + 8);
 
     task_deferred_count = 0;
     head->callback_00 = cursor;
 
     while ((cursor = cursor->next_04) != 0) {
-        Fn8022642CTask *parent = cursor->parent_08;
+        TaskRunSchedulerPassTask *parent = cursor->parent_08;
 
         /* Flag 0x20 is inherited from the parent. */
         if (parent != 0 && (parent->flags_18 & 0x20)) {
@@ -80,7 +80,7 @@ void task_run_scheduler_pass(void) {
                     ((Fn8022642CCallback)cursor->callback_00)(cursor);
                 }
             }
-            *(Fn8022642CTask **)task_scheduler_root = cursor;
+            *(TaskRunSchedulerPassTask **)task_scheduler_root = cursor;
         } else if (cursor->flags_18 & 0x10) {
             /*
              * 0x10 postpones the kill by one pass. The anchor is not advanced here, so
@@ -90,11 +90,11 @@ void task_run_scheduler_pass(void) {
         } else {
             /* Tasks without extra payload own up to six allocations at +0x24. */
             if (cursor->field_10 == 0) {
-                Fn8022642CTask **child = cursor->children_24;
+                TaskRunSchedulerPassTask **child = cursor->children_24;
                 s32 count = 6;
 
                 do {
-                    Fn8022642CTask *task = *child;
+                    TaskRunSchedulerPassTask *task = *child;
 
                     if (task != 0) {
                         arena_free_list0_clone(task);
@@ -105,12 +105,12 @@ void task_run_scheduler_pass(void) {
             }
 
             {
-                Fn8022642CTask *saved_head = (Fn8022642CTask *)task_scheduler_root;
-                Fn8022642CTask *prev = saved_head->callback_00;
+                TaskRunSchedulerPassTask *saved_head = (TaskRunSchedulerPassTask *)task_scheduler_root;
+                TaskRunSchedulerPassTask *prev = saved_head->callback_00;
 
                 prev->next_04 = cursor->next_04;
                 arena_free_list0_clone(cursor);
-                cursor = ((Fn8022642CTask *)task_scheduler_root)->callback_00;
+                cursor = ((TaskRunSchedulerPassTask *)task_scheduler_root)->callback_00;
             }
         }
     }

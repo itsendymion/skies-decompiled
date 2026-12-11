@@ -3,7 +3,7 @@ typedef signed short s16;
 typedef unsigned char u8;
 typedef unsigned int u32;
 
-typedef struct State80020B8C {
+typedef struct BattleObjectPrepareUpdateState {
     s8 id_00;
     u8 pad_01[3];
     s8 key_04;
@@ -17,27 +17,27 @@ typedef struct State80020B8C {
     s8 alternate_key_5A;
     u8 pad_5B[0x91];
     u32 flags_EC;
-} State80020B8C;
+} BattleObjectPrepareUpdateState;
 
-typedef struct Inner80020B8C {
+typedef struct BattleObjectPrepareUpdateInner {
     u8 pad_00[0x4C];
-    State80020B8C *state_4C;
-} Inner80020B8C;
+    BattleObjectPrepareUpdateState *state_4C;
+} BattleObjectPrepareUpdateInner;
 
-typedef struct Outer80020B8C {
+typedef struct BattleObjectPrepareUpdateOuter {
     u8 pad_00[0x24];
-    Inner80020B8C *inner_24;
-} Outer80020B8C;
+    BattleObjectPrepareUpdateInner *inner_24;
+} BattleObjectPrepareUpdateOuter;
 
-extern Outer80020B8C *battle_character_tasks[14];
-extern void battle_actor_run_action_step(Outer80020B8C *object);
+extern BattleObjectPrepareUpdateOuter *battle_character_tasks[14];
+extern void battle_actor_run_action_step(BattleObjectPrepareUpdateOuter *object);
 
-static inline Outer80020B8C *find_object(s8 id)
+static inline BattleObjectPrepareUpdateOuter *find_object(s8 id)
 {
     s8 index;
 
     for (index = 0; index < 14; index++) {
-        Outer80020B8C *candidate = battle_character_tasks[index];
+        BattleObjectPrepareUpdateOuter *candidate = battle_character_tasks[index];
 
         if (candidate != 0 && candidate->inner_24->state_4C->id_00 == id) {
             return battle_character_tasks[index];
@@ -46,16 +46,16 @@ static inline Outer80020B8C *find_object(s8 id)
     return 0;
 }
 
-static inline Outer80020B8C *find_object_or_default(s8 id)
+static inline BattleObjectPrepareUpdateOuter *find_object_or_default(s8 id)
 {
-    Outer80020B8C *selected = find_object(id);
+    BattleObjectPrepareUpdateOuter *selected = find_object(id);
 
     return selected != 0 ? selected : find_object(0);
 }
 
-static inline void normalize_coordinates(Outer80020B8C *object)
+static inline void normalize_coordinates(BattleObjectPrepareUpdateOuter *object)
 {
-    State80020B8C *state = object->inner_24->state_4C;
+    BattleObjectPrepareUpdateState *state = object->inner_24->state_4C;
     u32 flags = state->flags_EC;
 
     if (flags & 0x00008000u) {
@@ -65,13 +65,13 @@ static inline void normalize_coordinates(Outer80020B8C *object)
     }
 }
 
-void battle_object_prepare_update(Outer80020B8C *object, s16 x, s16 y, int select_sibling)
+void battle_object_prepare_update(BattleObjectPrepareUpdateOuter *object, s16 x, s16 y, int select_sibling)
 {
-    State80020B8C *state = object->inner_24->state_4C;
+    BattleObjectPrepareUpdateState *state = object->inner_24->state_4C;
 
     if (select_sibling != 0) {
         s8 key = state->key_04;
-        Outer80020B8C *selected;
+        BattleObjectPrepareUpdateOuter *selected;
 
         if (state->flags_EC & 0x00000080u) {
             key = state->alternate_key_5A;

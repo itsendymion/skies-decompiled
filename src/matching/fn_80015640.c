@@ -1,35 +1,35 @@
 typedef unsigned char u8;
 typedef unsigned int u32;
 
-typedef struct Fn80015640Inner {
+typedef struct BattleCameraMode11TaskInner {
     char pad_0[0xEC];
     u32 flags;
-} Fn80015640Inner;
+} BattleCameraMode11TaskInner;
 
-typedef struct Fn80015640Middle {
+typedef struct BattleCameraMode11TaskMiddle {
     char pad_0[0x4C];
-    Fn80015640Inner *inner;
-} Fn80015640Middle;
+    BattleCameraMode11TaskInner *inner;
+} BattleCameraMode11TaskMiddle;
 
-typedef struct Fn80015640Entry {
+typedef struct BattleCameraMode11TaskEntry {
     char pad_0[0x24];
-    Fn80015640Middle *middle;
-} Fn80015640Entry;
+    BattleCameraMode11TaskMiddle *middle;
+} BattleCameraMode11TaskEntry;
 
-typedef struct Fn80015640Task {
+typedef struct BattleCameraMode11TaskTask {
     char pad_0[0x18];
     u8 flags;
     u8 state;
-} Fn80015640Task;
+} BattleCameraMode11TaskTask;
 
-extern Fn80015640Entry *battle_character_tasks[];
+extern BattleCameraMode11TaskEntry *battle_character_tasks[];
 
-void battle_character_start_queued_action(Fn80015640Entry *);
+void battle_character_start_queued_action(BattleCameraMode11TaskEntry *);
 
 /* Task callback spawned by battle_camera_request_mode11. State 1 clears pending flags
    0x00100000/0x8 on the first 12 registry entries and advances each flagged
    entry with battle_character_start_queued_action, then falls into state 2, which finishes the task. */
-void battle_camera_mode11_task(Fn80015640Task *task) {
+void battle_camera_mode11_task(BattleCameraMode11TaskTask *task) {
     switch (task->state) {
     case 0:
         /* +0x19: task state; the first frame only advances */
@@ -40,12 +40,12 @@ void battle_camera_mode11_task(Fn80015640Task *task) {
         signed char i;
 
         for (i = 0; i < 12; i++) {
-            Fn80015640Entry *entry = battle_character_tasks[i];
+            BattleCameraMode11TaskEntry *entry = battle_character_tasks[i];
 
             if (entry != 0) {
-                Fn80015640Middle *middle = entry->middle;
+                BattleCameraMode11TaskMiddle *middle = entry->middle;
                 u32 flags;
-                Fn80015640Inner *inner;
+                BattleCameraMode11TaskInner *inner;
 
                 inner = middle->inner;
                 flags = inner->flags;

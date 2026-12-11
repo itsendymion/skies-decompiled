@@ -4,18 +4,18 @@ typedef unsigned int u32;
 typedef signed int s32;
 typedef float f32;
 
-typedef struct Fn8011D958Vector {
+typedef struct LensFxRecordRefreshVector {
     u32 x;
     u32 y;
     u32 z;
-} Fn8011D958Vector;
+} LensFxRecordRefreshVector;
 
-typedef struct Fn8011D958Config {
+typedef struct LensFxRecordRefreshConfig {
     u8 pad_00[0x24];
     u32 value_24;
     void *owner_28;
-    Fn8011D958Vector position_2C;
-    Fn8011D958Vector rotation_38;
+    LensFxRecordRefreshVector position_2C;
+    LensFxRecordRefreshVector rotation_38;
     u32 value_44;
     u32 value_48;
     u32 value_4C;
@@ -60,36 +60,36 @@ typedef struct Fn8011D958Config {
     u32 value_E8;
     u32 value_EC;
     f32 value_F0;
-} Fn8011D958Config;
+} LensFxRecordRefreshConfig;
 
-typedef struct Fn8011D958ChainValue {
+typedef struct LensFxRecordRefreshChainValue {
     u32 value_00;
-} Fn8011D958ChainValue;
+} LensFxRecordRefreshChainValue;
 
-typedef struct Fn8011D958ChainNode {
-    struct Fn8011D958ChainNode *value_00;
+typedef struct LensFxRecordRefreshChainNode {
+    struct LensFxRecordRefreshChainNode *value_00;
     u8 pad_04[0x04];
-    struct Fn8011D958ChainNode *value_08;
-    Fn8011D958ChainValue *value_0C;
-} Fn8011D958ChainNode;
+    struct LensFxRecordRefreshChainNode *value_08;
+    LensFxRecordRefreshChainValue *value_0C;
+} LensFxRecordRefreshChainNode;
 
-typedef struct Fn8011D958InnerObject {
+typedef struct LensFxRecordRefreshInnerObject {
     u8 pad_00[0x10];
-    Fn8011D958Config *config;
+    LensFxRecordRefreshConfig *config;
     u8 pad_14[0x0C];
-    Fn8011D958ChainNode *value_20;
-} Fn8011D958InnerObject;
+    LensFxRecordRefreshChainNode *value_20;
+} LensFxRecordRefreshInnerObject;
 
-typedef struct Fn8011D958Inner {
+typedef struct LensFxRecordRefreshInner {
     u8 pad_00[0x17A];
     u16 value_17A;
     u8 pad_17C[0x4C];
-    Fn8011D958InnerObject *object_1C8;
+    LensFxRecordRefreshInnerObject *object_1C8;
     u8 pad_1CC[0x10];
     u32 value_1DC;
-} Fn8011D958Inner;
+} LensFxRecordRefreshInner;
 
-typedef struct Fn8011D958Data {
+typedef struct LensFxRecordRefreshData {
     u32 flags;
     f32 value_04;
     f32 value_08;
@@ -153,14 +153,14 @@ typedef struct Fn8011D958Data {
     f32 value_CC;
     u32 value_D0;
     u32 value_D4;
-} Fn8011D958Data;
+} LensFxRecordRefreshData;
 
-typedef union Fn8011D958Packed {
+typedef union LensFxRecordRefreshPacked {
     u32 value;
     u8 bytes[4];
-} Fn8011D958Packed;
+} LensFxRecordRefreshPacked;
 
-extern Fn8011D958Data *arena_allocate_counted_list0(s32 heap, u32 size);
+extern LensFxRecordRefreshData *arena_allocate_counted_list0(s32 heap, u32 size);
 extern s32 script_object_queue_tag19(u32 value, void *owner, u32 identifier,
                        const void *position, const void *rotation);
 extern const f32 lbl_80349FC8;
@@ -175,12 +175,12 @@ extern const f32 lbl_80349FE8;
 extern const f32 lbl_80349FEC;
 extern const double lbl_80349FF0;
 
-s32 lens_fx_record_refresh(Fn8011D958Inner *inner, Fn8011D958Data *data, s32 mode) {
-    Fn8011D958Config *config;
-    Fn8011D958ChainNode *nested;
+s32 lens_fx_record_refresh(LensFxRecordRefreshInner *inner, LensFxRecordRefreshData *data, s32 mode) {
+    LensFxRecordRefreshConfig *config;
+    LensFxRecordRefreshChainNode *nested;
     const void *position;
     void *allocation;
-    Fn8011D958Packed packed;
+    LensFxRecordRefreshPacked packed;
     u8 *packed_cursor;
     u32 nested_value;
     f32 color_value;

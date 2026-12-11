@@ -2,13 +2,13 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
 
-typedef struct Fn801C09F8Controller {
+typedef struct MenuInputFiresController {
     u32 pressed;
     u8 pad_04[4];
     u32 held;
-} Fn801C09F8Controller;
+} MenuInputFiresController;
 
-extern Fn801C09F8Controller *pad_record_table[];
+extern MenuInputFiresController *pad_record_table[];
 extern u32 lbl_802C3A68[18];
 extern u16 lbl_8030A2F4[18];
 

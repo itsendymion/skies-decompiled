@@ -5,131 +5,131 @@ typedef signed int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn800E23B0Object Fn800E23B0Object;
-typedef struct Fn800E23B0Owner Fn800E23B0Owner;
+typedef struct MinimapTaskObject MinimapTaskObject;
+typedef struct MinimapTaskOwner MinimapTaskOwner;
 
-typedef struct Fn800E23B0Pixels {
+typedef struct MinimapTaskPixels {
     u8 pad_00[0x0C];
     u32 width_0C;
     u32 height_10;
-} Fn800E23B0Pixels;
+} MinimapTaskPixels;
 
-typedef struct Fn800E23B0Image {
+typedef struct MinimapTaskImage {
     u32 header_00;
-    Fn800E23B0Pixels pixels_04;
-} Fn800E23B0Image;
+    MinimapTaskPixels pixels_04;
+} MinimapTaskImage;
 
-typedef struct Fn800E23B0Header {
+typedef struct MinimapTaskHeader {
     u8 pad_00[0x0C];
-    Fn800E23B0Image *image_0C;
-} Fn800E23B0Header;
+    MinimapTaskImage *image_0C;
+} MinimapTaskHeader;
 
-typedef struct Fn800E23B0Buffer {
+typedef struct MinimapTaskBuffer {
     u8 pad_00[0x0C];
     u32 *words_0C;
-} Fn800E23B0Buffer;
+} MinimapTaskBuffer;
 
-typedef struct Fn800E23B0Payload {
+typedef struct MinimapTaskPayload {
     u8 pad_00[0x18];
     u32 size_18;
-} Fn800E23B0Payload;
+} MinimapTaskPayload;
 
-typedef struct Fn800E23B0Slot {
+typedef struct MinimapTaskSlot {
     u8 pad_00[0x0C];
-    Fn800E23B0Payload *payload_0C;
-} Fn800E23B0Slot;
+    MinimapTaskPayload *payload_0C;
+} MinimapTaskSlot;
 
-typedef struct Fn800E23B0Resource {
+typedef struct MinimapTaskResource {
     u8 pad_00[0x08];
-    Fn800E23B0Header *header_08;
+    MinimapTaskHeader *header_08;
     u8 pad_0C[0x08];
-    Fn800E23B0Slot *slot_14;
-} Fn800E23B0Resource;
+    MinimapTaskSlot *slot_14;
+} MinimapTaskResource;
 
-typedef struct Fn800E23B0Table {
-    Fn800E23B0Resource *resource_00;
+typedef struct MinimapTaskTable {
+    MinimapTaskResource *resource_00;
     u32 state_04;
-} Fn800E23B0Table;
+} MinimapTaskTable;
 
-typedef struct Fn800E23B0Input {
+typedef struct MinimapTaskInput {
     u32 frame_00;
     u8 pad_04[0x34];
     s32 value_38;
-} Fn800E23B0Input;
+} MinimapTaskInput;
 
-typedef struct Fn800E23B0Mid {
+typedef struct MinimapTaskMid {
     u8 pad_00[0x10];
-    Fn800E23B0Input *input_10;
+    MinimapTaskInput *input_10;
     u8 pad_14[0x0C];
-    Fn800E23B0Table *table_20;
-} Fn800E23B0Mid;
+    MinimapTaskTable *table_20;
+} MinimapTaskMid;
 
-struct Fn800E23B0Owner {
+struct MinimapTaskOwner {
     u8 pad_000[0x17A];
     u16 id_17A;
     u8 pad_17C[0x4C];
-    Fn800E23B0Mid *mid_1C8;
+    MinimapTaskMid *mid_1C8;
     u8 pad_1CC[0x40];
     u32 width_20C;
     u32 size_210;
     u8 pad_214[0x28];
-    Fn800E23B0Pixels *pixels_23C;
+    MinimapTaskPixels *pixels_23C;
     u8 pad_240[0x1C];
     void *field_25C;
     u32 *front_260;
     u32 *back_264;
 };
 
-struct Fn800E23B0Object {
+struct MinimapTaskObject {
     u8 pad_00[0x19];
     u8 state_19;
     u8 pad_1A[6];
     f32 priority_20;
-    Fn800E23B0Owner *owner_24;
+    MinimapTaskOwner *owner_24;
 };
 
-typedef struct Fn800E23B0Global {
+typedef struct MinimapTaskGlobal {
     u8 pad_00[0x88];
     u32 flags_88;
-} Fn800E23B0Global;
+} MinimapTaskGlobal;
 
-typedef struct Fn800E23B0Vec3 {
+typedef struct MinimapTaskVec3 {
     f32 x;
     f32 y;
     f32 z;
-} Fn800E23B0Vec3;
+} MinimapTaskVec3;
 
-extern Fn800E23B0Owner *minimap_slots[10];
-extern Fn800E23B0Vec3 minimap_destination;
-extern Fn800E23B0Global event_flag_bits;
+extern MinimapTaskOwner *minimap_slots[10];
+extern MinimapTaskVec3 minimap_destination;
+extern MinimapTaskGlobal event_flag_bits;
 extern s32 minimap_registered_count;
 extern s32 minimap_destination_colour;
-extern Fn800E23B0Object *minimap_active_task;
+extern MinimapTaskObject *minimap_active_task;
 extern u16 ship_map_shown;
 extern void *player_actor;
 extern s32 minimap_hidden;
 
-extern s32 texture_cache_register_list(Fn800E23B0Table *table);
+extern s32 texture_cache_register_list(MinimapTaskTable *table);
 extern void *arena_allocate_tracked(u32 size);
 extern s32 render_texture_select_list(void *resource);
 extern void render_texture_copy_image_out(s32 index, void *buffer);
 extern void *words_copy_block(void *destination, void *source, u32 count);
-extern void map_texture_copy_visited(Fn800E23B0Owner *owner);
+extern void map_texture_copy_visited(MinimapTaskOwner *owner);
 extern s32 render_texture_upload_part(s32 index, void *source, u32 width, u32 size);
 extern void debug_print_compiled_out(char *format, ...);
 extern s32 message_window_is_showing(void);
-extern s32 map_cells_mark_visited(Fn800E23B0Owner *owner);
-extern void minimap_layer_draw(Fn800E23B0Owner *owner, f32 depth, s32 value);
-extern void map_marker_draw_oriented(Fn800E23B0Owner *owner, f32 depth);
-extern void minimap_point_from_world(f32 x, f32 y, f32 z, s32 mode, Fn800E23B0Owner *owner, f32 *out_x, f32 *out_y);
+extern s32 map_cells_mark_visited(MinimapTaskOwner *owner);
+extern void minimap_layer_draw(MinimapTaskOwner *owner, f32 depth, s32 value);
+extern void map_marker_draw_oriented(MinimapTaskOwner *owner, f32 depth);
+extern void minimap_point_from_world(f32 x, f32 y, f32 z, s32 mode, MinimapTaskOwner *owner, f32 *out_x, f32 *out_y);
 extern void screen_rect_draw_flat(u32 arg0, s32 left, s32 top, s32 right, s32 bottom, f32 depth);
-extern s32 texture_cache_release_list(Fn800E23B0Table *table, s32 force);
+extern s32 texture_cache_release_list(MinimapTaskTable *table, s32 force);
 extern void arena_free_list0_clone(void *value);
-extern void route_task_release(Fn800E23B0Object *self);
+extern void route_task_release(MinimapTaskObject *self);
 
-void minimap_task(Fn800E23B0Object *self)
+void minimap_task(MinimapTaskObject *self)
 {
-    Fn800E23B0Owner *owner = self->owner_24;
+    MinimapTaskOwner *owner = self->owner_24;
     s32 size;
     f32 out_y;
     f32 out_x;
@@ -139,8 +139,8 @@ void minimap_task(Fn800E23B0Object *self)
     case 0xFE:
         self->priority_20 = -1.0799999f;
         if (owner->mid_1C8->table_20 != 0) {
-            Fn800E23B0Table *table;
-            Fn800E23B0Pixels *pixels;
+            MinimapTaskTable *table;
+            MinimapTaskPixels *pixels;
             texture_cache_register_list(owner->mid_1C8->table_20);
             pixels = &owner->mid_1C8->table_20->resource_00->header_08->image_0C->pixels_04;
             owner->pixels_23C = pixels;
@@ -173,7 +173,7 @@ void minimap_task(Fn800E23B0Object *self)
                     render_texture_upload_part(1, owner->front_260, owner->width_20C, owner->size_210);
                 }
                 {
-                    Fn800E23B0Owner **slot = minimap_slots;
+                    MinimapTaskOwner **slot = minimap_slots;
                     s32 i;
                     for (i = 0; i < 10; slot++, i++) {
                         if (*slot == 0) {
@@ -233,7 +233,7 @@ void minimap_task(Fn800E23B0Object *self)
             texture_cache_release_list(owner->mid_1C8->table_20, 0);
         }
         if (owner->mid_1C8->table_20->state_04 > 2 && owner->front_260 != 0) {
-            Fn800E23B0Owner **slot = minimap_slots;
+            MinimapTaskOwner **slot = minimap_slots;
             s32 i;
             for (i = 0; i < 10; slot++, i++) {
                 if (*slot == owner) {

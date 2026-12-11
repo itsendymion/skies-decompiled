@@ -5,23 +5,23 @@ typedef signed int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn80169608Vec3 {
+typedef struct FldSfilterTaskVec3 {
     f32 x;
     f32 y;
     f32 z;
-} Fn80169608Vec3;
+} FldSfilterTaskVec3;
 
-typedef struct Fn80169608Vertex {
+typedef struct FldSfilterTaskVertex {
     f32 x;
     f32 y;
     f32 z;
     f32 u;
     f32 v;
     u32 color;
-} Fn80169608Vertex;
+} FldSfilterTaskVertex;
 
-typedef struct Fn80169608Buffer {
-    Fn80169608Vertex vertices[0x1E2];
+typedef struct FldSfilterTaskBuffer {
+    FldSfilterTaskVertex vertices[0x1E2];
     u32 state_2D30;
     u32 frames_2D34;
     u32 alpha_2D38;
@@ -30,9 +30,9 @@ typedef struct Fn80169608Buffer {
     u32 target_2D44;
     s32 hidden_2D48;
     s32 locked_2D4C;
-} Fn80169608Buffer;
+} FldSfilterTaskBuffer;
 
-typedef struct Fn80169608Params {
+typedef struct FldSfilterTaskParams {
     f32 max_00;
     f32 min_04;
     s32 wave_scale_08;
@@ -51,37 +51,37 @@ typedef struct Fn80169608Params {
     f32 upper_3C;
     f32 range_40[4];
     f32 lower_50;
-} Fn80169608Params;
+} FldSfilterTaskParams;
 
-typedef struct Fn80169608Config {
+typedef struct FldSfilterTaskConfig {
     u32 field_00;
-    Fn80169608Params params;
-} Fn80169608Config;
+    FldSfilterTaskParams params;
+} FldSfilterTaskConfig;
 
-typedef struct Fn80169608Entry {
+typedef struct FldSfilterTaskEntry {
     u8 pad_00[0x0C];
     u32 *textures_0C;
-} Fn80169608Entry;
+} FldSfilterTaskEntry;
 
-typedef struct Fn80169608Model {
+typedef struct FldSfilterTaskModel {
     u8 pad_00[0x08];
-    Fn80169608Entry *entry_08;
-} Fn80169608Model;
+    FldSfilterTaskEntry *entry_08;
+} FldSfilterTaskModel;
 
-typedef struct Fn80169608Resource {
-    Fn80169608Model *model_00;
-} Fn80169608Resource;
+typedef struct FldSfilterTaskResource {
+    FldSfilterTaskModel *model_00;
+} FldSfilterTaskResource;
 
-typedef struct Fn80169608Controller {
+typedef struct FldSfilterTaskController {
     u8 pad_00[0x10];
-    Fn80169608Config *config_10;
+    FldSfilterTaskConfig *config_10;
     u8 pad_14[0x0C];
-    Fn80169608Resource *resource_20;
-} Fn80169608Controller;
+    FldSfilterTaskResource *resource_20;
+} FldSfilterTaskController;
 
-typedef struct Fn80169608Route {
+typedef struct FldSfilterTaskRoute {
     u8 pad_00[0x1C8];
-    Fn80169608Controller *controller_1C8;
+    FldSfilterTaskController *controller_1C8;
     u8 pad_1CC[0x20];
     s8 loaded_1EC;
     u8 pad_1ED[0x1F];
@@ -93,33 +93,33 @@ typedef struct Fn80169608Route {
     f32 scroll_u_24C;
     f32 scroll_v_250;
     u8 pad_254[0x08];
-    Fn80169608Buffer *buffer_25C;
-} Fn80169608Route;
+    FldSfilterTaskBuffer *buffer_25C;
+} FldSfilterTaskRoute;
 
-typedef struct Fn80169608Task {
+typedef struct FldSfilterTaskTask {
     u8 pad_00[0x19];
     u8 state_19;
     u8 pad_1A[0x06];
     f32 depth_20;
-    Fn80169608Route *route_24;
-} Fn80169608Task;
+    FldSfilterTaskRoute *route_24;
+} FldSfilterTaskTask;
 
-typedef struct Fn80169608Zone {
+typedef struct FldSfilterTaskZone {
     u8 pad_00[0x24];
     u16 area_24;
     u8 pad_26[0x0E];
-} Fn80169608Zone;
+} FldSfilterTaskZone;
 
-typedef struct Fn80169608Camera {
+typedef struct FldSfilterTaskCamera {
     u8 pad_00[0x38];
-    Fn80169608Vec3 position_38;
+    FldSfilterTaskVec3 position_38;
     u8 pad_44[0x04];
     s32 angle_48;
     u8 pad_4C[0x16C];
-    Fn80169608Zone *zone_1B8;
-} Fn80169608Camera;
+    FldSfilterTaskZone *zone_1B8;
+} FldSfilterTaskCamera;
 
-typedef struct Fn80169608Context {
+typedef struct FldSfilterTaskContext {
     u32 a;
     u32 b;
     u32 flags;
@@ -127,39 +127,39 @@ typedef struct Fn80169608Context {
     u32 mode;
     u32 operation;
     u32 other;
-} Fn80169608Context;
+} FldSfilterTaskContext;
 
-extern Fn80169608Camera *player_actor;
+extern FldSfilterTaskCamera *player_actor;
 extern s32 worldmap_camera_view;
 extern u32 upper_mist_colour;
 
 extern void *memcpy(void *destination, const void *source, u32 size);
-extern void actor_script_state_create(Fn80169608Task *task);
+extern void actor_script_state_create(FldSfilterTaskTask *task);
 extern void texture_cache_register_list(void *resource);
 extern void *arena_allocate_counted_list0(s32 heap, u32 size);
 extern f32 screen_depth_map_range(f32 depth);
-extern u32 panel_value_fade_by_time(s32 value, u32 target, Fn80169608Params *params);
+extern u32 panel_value_fade_by_time(s32 value, u32 target, FldSfilterTaskParams *params);
 extern u32 fn_8025A1A4(f32 value);
 extern f32 angle_cosine_16bit(s32 angle);
 extern f32 angle_sine_16bit(s32 angle);
-extern s32 ground_floor_position(Fn80169608Vec3 *position, Fn80169608Zone *zone);
+extern s32 ground_floor_position(FldSfilterTaskVec3 *position, FldSfilterTaskZone *zone);
 extern void render_set_clamped_wrap(s32 value);
 extern void render_set_mirrored_wrap(s32 value);
-extern void draw_context_init_default(Fn80169608Context *context);
-extern void draw_context_push(Fn80169608Context *context);
+extern void draw_context_init_default(FldSfilterTaskContext *context);
+extern void draw_context_push(FldSfilterTaskContext *context);
 extern void draw_context_pop(s32 value);
 extern void render_set_depth_test(s32 a, s32 b, s32 enabled);
 extern void render_texture_bind_by_key(u32 texture);
 extern void primitive_textured_strip_2d(void *vertices, u32 count, u32 mode);
 extern void arena_free_list0(void *resource);
 extern void texture_cache_release_list(void *resource, s32 mode);
-extern void actor_script_state_free(Fn80169608Route *route);
-extern void route_task_release(Fn80169608Task *task);
-extern s32 actor_poll_sync_record(Fn80169608Route *route);
+extern void actor_script_state_free(FldSfilterTaskRoute *route);
+extern void route_task_release(FldSfilterTaskTask *task);
+extern s32 actor_poll_sync_record(FldSfilterTaskRoute *route);
 
-static inline s32 fn_80169608_InHeightRange(Fn80169608Route *route)
+static inline s32 fn_80169608_InHeightRange(FldSfilterTaskRoute *route)
 {
-    Fn80169608Config *config = route->controller_1C8->config_10;
+    FldSfilterTaskConfig *config = route->controller_1C8->config_10;
 
     if (player_actor == 0) {
         return 0;
@@ -171,9 +171,9 @@ static inline s32 fn_80169608_InHeightRange(Fn80169608Route *route)
     return 0;
 }
 
-static inline s32 fn_80169608_InArea(Fn80169608Route *route, s32 area)
+static inline s32 fn_80169608_InArea(FldSfilterTaskRoute *route, s32 area)
 {
-    Fn80169608Config *config = route->controller_1C8->config_10;
+    FldSfilterTaskConfig *config = route->controller_1C8->config_10;
     u16 flags;
     s32 id;
 
@@ -195,16 +195,16 @@ static inline s32 fn_80169608_InArea(Fn80169608Route *route, s32 area)
     return 0;
 }
 
-void fld_sfilter_task(Fn80169608Task *task)
+void fld_sfilter_task(FldSfilterTaskTask *task)
 {
-    Fn80169608Route *route = task->route_24;
-    Fn80169608Params *params;
-    Fn80169608Buffer *buffer;
-    Fn80169608Zone zone;
-    Fn80169608Context context;
-    Fn80169608Vec3 position;
+    FldSfilterTaskRoute *route = task->route_24;
+    FldSfilterTaskParams *params;
+    FldSfilterTaskBuffer *buffer;
+    FldSfilterTaskZone zone;
+    FldSfilterTaskContext context;
+    FldSfilterTaskVec3 position;
     s32 i;
-    Fn80169608Vertex *vertex;
+    FldSfilterTaskVertex *vertex;
     s32 delta;
     u32 color;
     u32 alpha;
@@ -224,7 +224,7 @@ void fld_sfilter_task(Fn80169608Task *task)
         actor_script_state_create(task);
         texture_cache_register_list(route->controller_1C8->resource_20);
         route->texture_23C = route->controller_1C8->resource_20->model_00->entry_08->textures_0C[0];
-        route->buffer_25C = arena_allocate_counted_list0(1, sizeof(Fn80169608Buffer));
+        route->buffer_25C = arena_allocate_counted_list0(1, sizeof(FldSfilterTaskBuffer));
         buffer = route->buffer_25C;
         if (params->vertical_34 != 0) {
             for (i = 0, vertex = buffer->vertices; i < 0x1E2; i += 2, vertex += 2) {

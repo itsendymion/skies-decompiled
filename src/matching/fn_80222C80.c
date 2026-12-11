@@ -4,21 +4,21 @@ typedef signed short s16;
 typedef signed int s32;
 typedef unsigned int u32;
 
-typedef struct Fn80222C80Node Fn80222C80Node;
+typedef struct CollisionListBuildAttachNode CollisionListBuildAttachNode;
 
-struct Fn80222C80Node {
+struct CollisionListBuildAttachNode {
     u32 flags_00;
     u8 pad_04[0x28];
-    Fn80222C80Node *child_2C;
-    Fn80222C80Node *next_30;
+    CollisionListBuildAttachNode *child_2C;
+    CollisionListBuildAttachNode *next_30;
 };
 
-typedef struct Fn80222C80Model {
+typedef struct CollisionListBuildAttachModel {
     u8 pad_00[0x08];
-    Fn80222C80Node root_08;
-} Fn80222C80Model;
+    CollisionListBuildAttachNode root_08;
+} CollisionListBuildAttachModel;
 
-typedef struct Fn80222C80Resource {
+typedef struct CollisionListBuildAttachResource {
     u8 pad_00[0x04];
     void *owner_04;
     u32 id_08;
@@ -28,51 +28,51 @@ typedef struct Fn80222C80Resource {
     void *position_18;
     void *scale_1C;
     void *rotation_20;
-} Fn80222C80Resource;
+} CollisionListBuildAttachResource;
 
-typedef struct Fn80222C80Bridge {
+typedef struct CollisionListBuildAttachBridge {
     void *object_00;
     void *tag_04;
-} Fn80222C80Bridge;
+} CollisionListBuildAttachBridge;
 
-typedef struct Fn80222C80Source {
+typedef struct CollisionListBuildAttachSource {
     u8 pad_00[0x04];
     u32 id_04;
     u8 pad_08[0x0C];
-    Fn80222C80Bridge *bridge_14;
+    CollisionListBuildAttachBridge *bridge_14;
     u8 pad_18[0x0C];
     s8 name_24[0x20];
     u8 position_44[0x18];
     u8 rotation_5C[0x0C];
-} Fn80222C80Source;
+} CollisionListBuildAttachSource;
 
-typedef struct Fn80222C80Owner {
+typedef struct CollisionListBuildAttachOwner {
     u8 pad_000[0x38];
     u8 position_38[0x0C];
     u8 rotation_44[0x0C];
     u8 scale_50[0x94];
-    Fn80222C80Model *model_E4;
+    CollisionListBuildAttachModel *model_E4;
     u8 pad_0E8[0xD4];
-    Fn80222C80Resource *resource_1BC;
-} Fn80222C80Owner;
+    CollisionListBuildAttachResource *resource_1BC;
+} CollisionListBuildAttachOwner;
 
 extern u32 model_chunk_find_name(s8 *name);
-extern Fn80222C80Model *model_file_chunk_kind_and_word4(void *tag);
-extern Fn80222C80Resource *collision_list_from_tree(Fn80222C80Node *root);
-extern void collision_list_update_world(Fn80222C80Resource *resource);
-extern void collision_sorted_node_insert(Fn80222C80Resource *resource);
+extern CollisionListBuildAttachModel *model_file_chunk_kind_and_word4(void *tag);
+extern CollisionListBuildAttachResource *collision_list_from_tree(CollisionListBuildAttachNode *root);
+extern void collision_list_update_world(CollisionListBuildAttachResource *resource);
+extern void collision_sorted_node_insert(CollisionListBuildAttachResource *resource);
 
-static inline void set_node_flags(Fn80222C80Node *n, u32 clear, u32 set) {
+static inline void set_node_flags(CollisionListBuildAttachNode *n, u32 clear, u32 set) {
     n->flags_00 &= ~clear;
     n->flags_00 |= set;
 }
 
-Fn80222C80Resource *collision_list_build_attach(Fn80222C80Source *source, Fn80222C80Owner *owner) {
+CollisionListBuildAttachResource *collision_list_build_attach(CollisionListBuildAttachSource *source, CollisionListBuildAttachOwner *owner) {
     u32 key;
-    Fn80222C80Resource *resource;
-    Fn80222C80Model *model;
+    CollisionListBuildAttachResource *resource;
+    CollisionListBuildAttachModel *model;
     s32 depth;
-    Fn80222C80Node *node;
+    CollisionListBuildAttachNode *node;
 
     if (owner != 0) {
         owner->resource_1BC = 0;

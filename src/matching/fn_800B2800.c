@@ -6,31 +6,31 @@ typedef unsigned short u16;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn800B2800Step {
+typedef struct TimelineStepDispatchStep {
     s32 index_00;
     s32 frame_04;
     u32 weight_08;
     s32 mode_0C;
     s32 value_10;
-} Fn800B2800Step;
+} TimelineStepDispatchStep;
 
-typedef struct Fn800B2800Spec {
+typedef struct TimelineStepDispatchSpec {
     u32 count_00;
     u32 id_04;
     u32 length_08;
     void *loop_0C;
     u8 pad_10[0x14];
-    Fn800B2800Step steps_24[1];
-} Fn800B2800Spec;
+    TimelineStepDispatchStep steps_24[1];
+} TimelineStepDispatchSpec;
 
-typedef struct Fn800B2800Node {
+typedef struct TimelineStepDispatchNode {
     u8 pad_00[0x10];
-    Fn800B2800Spec *spec_10;
-} Fn800B2800Node;
+    TimelineStepDispatchSpec *spec_10;
+} TimelineStepDispatchNode;
 
-typedef struct Fn800B2800Route {
+typedef struct TimelineStepDispatchRoute {
     u8 pad_000[0x1C8];
-    Fn800B2800Node *node_1C8;
+    TimelineStepDispatchNode *node_1C8;
     u8 pad_1CC[0x2E];
     s8 pending_1FA;
     u8 pad_1FB[0x33];
@@ -38,22 +38,22 @@ typedef struct Fn800B2800Route {
     u16 length_230;
     u8 pad_232[0x36];
     void *owner_268;
-} Fn800B2800Route;
+} TimelineStepDispatchRoute;
 
-typedef struct Fn800B2800Task {
+typedef struct TimelineStepDispatchTask {
     u8 pad_00[0x19];
     u8 state_19;
-} Fn800B2800Task;
+} TimelineStepDispatchTask;
 
-extern s32 script_actor_step(Fn800B2800Route *route);
+extern s32 script_actor_step(TimelineStepDispatchRoute *route);
 extern void *actor_find_by_id(u16 identifier);
 extern void radial_mesh_node_start_change(void *owner, s32 index, s32 amount, s32 value, f32 weight);
 extern void radial_mesh_node_reset(void *owner, s32 index, s32 value, f32 weight);
 
-void timeline_step_dispatch(Fn800B2800Task *task, Fn800B2800Route *route)
+void timeline_step_dispatch(TimelineStepDispatchTask *task, TimelineStepDispatchRoute *route)
 {
-    Fn800B2800Spec *spec;
-    Fn800B2800Step *step;
+    TimelineStepDispatchSpec *spec;
+    TimelineStepDispatchStep *step;
     u32 limit;
     s32 i;
     f32 weight;

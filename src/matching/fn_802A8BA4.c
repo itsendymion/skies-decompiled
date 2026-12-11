@@ -2,16 +2,16 @@ typedef signed int s32;
 typedef unsigned int u32;
 typedef unsigned char u8;
 
-typedef struct Fn802A8BA4Buffer {
+typedef struct DisplayListCloseRecordingBuffer {
     u8 *base_00;
     u32 offset_04;
-} Fn802A8BA4Buffer;
+} DisplayListCloseRecordingBuffer;
 
-typedef struct Fn802A8BA4Header {
+typedef struct DisplayListCloseRecordingHeader {
     u8 pad_00[8];
     u32 offset_08;
     u32 offset_0C;
-} Fn802A8BA4Header;
+} DisplayListCloseRecordingHeader;
 
 typedef struct CacheState {
     unsigned char pad_00[0x48];
@@ -24,8 +24,8 @@ extern s32 loaded_projection;
 extern s32 loaded_position_matrix;
 extern u8 *display_list_memory;
 extern u8 *display_list_open_block;
-extern Fn802A8BA4Buffer *display_list_open_span;
-extern Fn802A8BA4Header *display_list_header;
+extern DisplayListCloseRecordingBuffer *display_list_open_span;
+extern DisplayListCloseRecordingHeader *display_list_header;
 extern s32 display_list_drawn;
 extern CacheState render_state_current;
 

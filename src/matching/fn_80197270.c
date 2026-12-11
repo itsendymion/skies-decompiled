@@ -4,13 +4,13 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef float f32;
 
-typedef struct Fn80197270Node {
+typedef struct FieldMenuBuildPartyPanelGridNode {
     u8 pad_00[0x24];
     u8 *payload_24;
-} Fn80197270Node;
+} FieldMenuBuildPartyPanelGridNode;
 
 extern u8 *field_menu_root;
-extern Fn80197270Node *menu_screen_table[];
+extern FieldMenuBuildPartyPanelGridNode *menu_screen_table[];
 extern const f32 lbl_8034B484;
 extern const f32 lbl_8034B4A0;
 extern const f32 lbl_8034B50C;
@@ -20,16 +20,16 @@ extern void status_panel_node_task(void);
 extern void status_panel_fill_member_record(void *inner, void *owner, s8 row, s8 column, s8 mode);
 extern void status_panel_setup_state_by_group(void *payload, s8 group, s8 slot, f32 value);
 extern void *arena_allocate_tracked(s32 size);
-extern Fn80197270Node *task_set_task(void *owner, void (*callback)(void));
+extern FieldMenuBuildPartyPanelGridNode *task_set_task(void *owner, void (*callback)(void));
 
 void field_menu_build_party_panel_grid(void *owner)
 {
-    Fn80197270Node *node;
+    FieldMenuBuildPartyPanelGridNode *node;
     s32 offset;
-    Fn80197270Node **slot;
+    FieldMenuBuildPartyPanelGridNode **slot;
     s32 column;
     s32 row;
-    Fn80197270Node **base;
+    FieldMenuBuildPartyPanelGridNode **base;
     u8 *payload;
     u8 *inner;
     f32 y;

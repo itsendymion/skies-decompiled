@@ -3,7 +3,7 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
 
-typedef struct Fn801A4070State {
+typedef struct MemoryCardStartReadState {
     u8 pad_00[4];
     u8 channel_04;
     u8 pad_05[2];
@@ -12,30 +12,30 @@ typedef struct Fn801A4070State {
     void *descriptor_258;
     u8 pad_25C[8];
     s32 transferred_264;
-} Fn801A4070State;
+} MemoryCardStartReadState;
 
-typedef struct Fn801A4070Object {
+typedef struct MemoryCardStartReadObject {
     u8 pad_00[0x24];
-    Fn801A4070State *state_24;
-} Fn801A4070Object;
+    MemoryCardStartReadState *state_24;
+} MemoryCardStartReadObject;
 
-typedef struct Fn801A4070FileInfo {
+typedef struct MemoryCardStartReadFileInfo {
     s32 channel;
     s32 file_number;
     u8 pad_08[0x0C];
-} Fn801A4070FileInfo;
+} MemoryCardStartReadFileInfo;
 
-typedef struct Fn801A4070Descriptor {
+typedef struct MemoryCardStartReadDescriptor {
     void *buffer_00;
     char name_04[0x10];
     s32 mode_14;
     s32 channel_18;
     u8 pad_1C[0x0C];
-} Fn801A4070Descriptor;
+} MemoryCardStartReadDescriptor;
 
-typedef struct Fn801A4070Progress {
+typedef struct MemoryCardStartReadProgress {
     u8 pad_00[0x50];
-} Fn801A4070Progress;
+} MemoryCardStartReadProgress;
 
 __declspec(section ".sdata2") extern const char lbl_8034B6A0[];
 extern const char lbl_802B4978[];
@@ -45,20 +45,20 @@ extern void fn_8025F120(char *destination, const char *source);
 extern void fn_8025F0B0(char *destination, const char *source);
 extern void *arena_allocate_tracked(s32 size);
 extern s32 memory_card_mount_and_check(u8 channel, s32 *status);
-extern s32 fn_80249B18(u8 channel, char *path, Fn801A4070FileInfo *file_info);
+extern s32 fn_80249B18(u8 channel, char *path, MemoryCardStartReadFileInfo *file_info);
 extern s32 fn_802470A8(u8 channel);
-extern s32 fn_8024A324(Fn801A4070FileInfo *file_info, void *buffer, s32 length, s32 offset,
+extern s32 fn_8024A324(MemoryCardStartReadFileInfo *file_info, void *buffer, s32 length, s32 offset,
                        s32 callback);
 
 /* The memory-card module's private state (owned by the memory_card_private_state unit);
  * addressing it from one section base needs the objects to be
  * translation-unit-local here as in retail. */
 static u8 lbl_803080F8[0x6C];
-static Fn801A4070FileInfo lbl_80308164;
+static MemoryCardStartReadFileInfo lbl_80308164;
 static char lbl_80308178[0x20];
 static u16 lbl_80308198[6];
-static Fn801A4070Descriptor card_transfer_descriptor;
-static Fn801A4070Progress lbl_803081CC[2];
+static MemoryCardStartReadDescriptor card_transfer_descriptor;
+static MemoryCardStartReadProgress lbl_803081CC[2];
 
 /* Matching-only emission-order aid: the unit's earlier functions touch these
  * objects in address order; the function selector drops this helper's text. */
@@ -80,7 +80,7 @@ void *fn_801A4070_state(s32 which)
     }
 }
 
-s32 memory_card_start_read(Fn801A4070Object *object)
+s32 memory_card_start_read(MemoryCardStartReadObject *object)
 {
     s32 status;
     char suffix[12];

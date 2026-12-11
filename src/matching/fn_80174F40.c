@@ -1,23 +1,23 @@
 typedef signed char s8;
 typedef unsigned char u8;
 
-typedef struct Fn80174F40Node {
+typedef struct ThreeSlotPageSlideMemberWindowNode {
     u8 pad_00[0x24];
     u8 *payload_24;
-} Fn80174F40Node;
+} ThreeSlotPageSlideMemberWindowNode;
 
-typedef struct Fn80174F40Global {
+typedef struct ThreeSlotPageSlideMemberWindowGlobal {
     u8 pad_00[0x10];
-    Fn80174F40Node *entries[0x68];
-} Fn80174F40Global;
+    ThreeSlotPageSlideMemberWindowNode *entries[0x68];
+} ThreeSlotPageSlideMemberWindowGlobal;
 
-typedef struct Fn80174F40StateHolder {
+typedef struct ThreeSlotPageSlideMemberWindowStateHolder {
     u8 pad_00[0x24];
     u8 **slot_24;
-} Fn80174F40StateHolder;
+} ThreeSlotPageSlideMemberWindowStateHolder;
 
-extern Fn80174F40Global menu_screen_table;
-extern Fn80174F40StateHolder *field_menu_root;
+extern ThreeSlotPageSlideMemberWindowGlobal menu_screen_table;
+extern ThreeSlotPageSlideMemberWindowStateHolder *field_menu_root;
 
 extern const float lbl_8034AE84;
 extern const float lbl_8034AE94;
@@ -47,7 +47,7 @@ void three_slot_page_slide_member_window(s8 value, s8 mode)
     float fifth;
     float sixth;
     float *record;
-    Fn80174F40Global *global;
+    ThreeSlotPageSlideMemberWindowGlobal *global;
 
     state = *field_menu_root->slot_24;
 

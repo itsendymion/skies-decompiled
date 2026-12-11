@@ -1,51 +1,51 @@
 typedef signed int s32;
 typedef signed short s16;
 
-typedef struct Fn801DE5F8Resource {
+typedef struct TextureSlotDrawModelResource {
     char pad_00[4];
     s32 count_04;
-} Fn801DE5F8Resource;
+} TextureSlotDrawModelResource;
 
-typedef struct Fn801DE5F8Entry {
+typedef struct TextureSlotDrawModelEntry {
     s16 x_00;
     s16 y_02;
     s32 record_04;
-} Fn801DE5F8Entry;
+} TextureSlotDrawModelEntry;
 
-typedef struct Fn801DE5F8Table {
+typedef struct TextureSlotDrawModelTable {
     void *base_00;
-} Fn801DE5F8Table;
+} TextureSlotDrawModelTable;
 
-typedef struct Fn801DE5F8Slot {
+typedef struct TextureSlotDrawModelSlot {
     void *handle_00;
     void *key_04;
-    Fn801DE5F8Resource *resource_08;
+    TextureSlotDrawModelResource *resource_08;
     void *field_0C;
-    Fn801DE5F8Table *table_10;
-    Fn801DE5F8Entry *entries_14;
+    TextureSlotDrawModelTable *table_10;
+    TextureSlotDrawModelEntry *entries_14;
     s16 field_18;
     s16 field_1A;
     s16 field_1C;
     s16 field_1E;
-} Fn801DE5F8Slot;
+} TextureSlotDrawModelSlot;
 
-typedef struct Fn801DE5F8CacheValue {
+typedef struct TextureSlotDrawModelCacheValue {
     void *pointer_00;
     s32 count_04;
-} Fn801DE5F8CacheValue;
+} TextureSlotDrawModelCacheValue;
 
 extern void texcoord_table_apply(void *handle, s32 x, s32 y);
 extern void fn_8024DA8C(void);
 extern void render_texture_select_list(void *resource);
 extern void model_draw_with_staged_command(s32 kind, void *handle);
 
-void texture_slot_draw_model(s32 kind, Fn801DE5F8Slot *slot, s16 index)
+void texture_slot_draw_model(s32 kind, TextureSlotDrawModelSlot *slot, s16 index)
 {
     void *handle;
-    Fn801DE5F8Resource *resource;
-    Fn801DE5F8Table *table;
-    Fn801DE5F8Entry *entry;
-    Fn801DE5F8CacheValue cache;
+    TextureSlotDrawModelResource *resource;
+    TextureSlotDrawModelTable *table;
+    TextureSlotDrawModelEntry *entry;
+    TextureSlotDrawModelCacheValue cache;
     s32 record;
 
     if (index >= 0) {

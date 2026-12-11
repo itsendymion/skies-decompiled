@@ -10,7 +10,7 @@ typedef struct Vec3f {
     f32 z;
 } Vec3f;
 
-typedef struct Fn800C3C78Camera {
+typedef struct CameraKind9UpdateCamera {
     u8 pad_00[0x0C];
     Vec3f transform_0C;
     u8 pad_18[0x24 - 0x18];
@@ -23,11 +23,11 @@ typedef struct Fn800C3C78Camera {
     Vec3f side_94;
     Vec3f forward_A0;
     Vec3f base_AC;
-} Fn800C3C78Camera;
+} CameraKind9UpdateCamera;
 
-typedef struct Fn800C3C78State {
+typedef struct CameraKind9UpdateState {
     u32 words[12];
-} Fn800C3C78State;
+} CameraKind9UpdateState;
 
 extern Vec3f lbl_802B13D0;
 extern const f32 lbl_80349054;
@@ -38,8 +38,8 @@ extern const f32 lbl_8034906C;
 extern void camera_tracked_actor_pose(Vec3f *position, Vec3f *rotation);
 extern void camera_basis_from_player(Vec3f *side, Vec3f *forward);
 extern void camera_follower_ease_toward(Vec3f *target, Vec3f *base);
-extern void ground_probe_state_init(s32 first, s32 second, Fn800C3C78State *state);
-extern s32 ground_probe_segment(Vec3f *from, Vec3f *to, Vec3f *result, Fn800C3C78State *state);
+extern void ground_probe_state_init(s32 first, s32 second, CameraKind9UpdateState *state);
+extern s32 ground_probe_segment(Vec3f *from, Vec3f *to, Vec3f *result, CameraKind9UpdateState *state);
 extern f32 math_signed_sqrt(double value);
 extern void geometry_three_point_normal(Vec3f *a, Vec3f *b, Vec3f *c, Vec3f *normal);
 extern void angle_pitch_and_yaw_of_vector(s32 rotation[3], Vec3f *vector);
@@ -48,9 +48,9 @@ extern s32 angle_difference_wrapped(s32 first, s32 second);
 extern s32 angle_step_toward_scaled(s32 value, s32 current, s32 minimum, s32 maximum);
 extern void rotation_scaled_fixed_vector(Vec3f *destination, s32 rotation[3], s32 z, f32 scale);
 
-void camera_kind9_update(Fn800C3C78Camera *camera)
+void camera_kind9_update(CameraKind9UpdateCamera *camera)
 {
-    Fn800C3C78State state;
+    CameraKind9UpdateState state;
     Vec3f eye_delta;
     Vec3f target_delta;
     Vec3f normal;

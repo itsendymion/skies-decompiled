@@ -1,6 +1,6 @@
 typedef signed short s16;
 
-typedef struct Fn80158DB4State {
+typedef struct ShipGaugeSlotValueStepState {
     char pad_00[0x04];
     int field_04;
     char pad_08[0x0A];
@@ -19,12 +19,12 @@ typedef struct Fn80158DB4State {
     float field_1E4;
     char pad_1E8[0x06];
     s16 field_1EE;
-} Fn80158DB4State;
+} ShipGaugeSlotValueStepState;
 
-typedef struct Fn80158DB4Object {
+typedef struct ShipGaugeSlotValueStepObject {
     char pad_00[0x24];
-    Fn80158DB4State *state;
-} Fn80158DB4Object;
+    ShipGaugeSlotValueStepState *state;
+} ShipGaugeSlotValueStepObject;
 
 extern double lbl_8034A938;
 extern const float lbl_8034A950;
@@ -32,9 +32,9 @@ __declspec(section ".sdata2") extern const char lbl_8034A954[];
 __declspec(section ".sdata2") extern const char lbl_8034A958[];
 extern int fn_8025CB24(char *destination, const char *format, ...);
 
-void ship_gauge_slot_value_step(Fn80158DB4Object *object)
+void ship_gauge_slot_value_step(ShipGaugeSlotValueStepObject *object)
 {
-    Fn80158DB4State *state = object->state;
+    ShipGaugeSlotValueStepState *state = object->state;
 
     if (state->field_28 != state->field_34) {
         if (state->field_18 == 0) {

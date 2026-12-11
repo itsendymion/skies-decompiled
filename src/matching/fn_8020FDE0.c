@@ -5,7 +5,7 @@ typedef unsigned short u16;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn8020FDE0Object {
+typedef struct ScriptObjectQueueTag13Object {
     u32 state;
     u8 unknown_04[0x14];
     u16 identifier;
@@ -14,13 +14,13 @@ typedef struct Fn8020FDE0Object {
     u32 field_20;
     f32 amount;
     u8 unknown_28[0x1C];
-} Fn8020FDE0Object;
+} ScriptObjectQueueTag13Object;
 
-typedef struct Fn8020FDE0Record {
+typedef struct ScriptObjectQueueTag13Record {
     s32 active;
     u32 field_04;
     void *handle;
-    Fn8020FDE0Object *object_0C;
+    ScriptObjectQueueTag13Object *object_0C;
     u16 field_10;
     u16 field_12;
     u32 field_14;
@@ -29,54 +29,54 @@ typedef struct Fn8020FDE0Record {
     u32 type;
     u32 identifier;
     u32 taggedId;
-    Fn8020FDE0Object *object_2C;
-    Fn8020FDE0Object *object_30;
-} Fn8020FDE0Record;
+    ScriptObjectQueueTag13Object *object_2C;
+    ScriptObjectQueueTag13Object *object_30;
+} ScriptObjectQueueTag13Record;
 
-typedef struct Fn8020FDE0EntityState {
+typedef struct ScriptObjectQueueTag13EntityState {
     u32 field_00;
     u32 field_04;
     void *activeObject;
-} Fn8020FDE0EntityState;
+} ScriptObjectQueueTag13EntityState;
 
-typedef struct Fn8020FDE0Entity {
+typedef struct ScriptObjectQueueTag13Entity {
     u8 unknown_000[0x1D8];
-    Fn8020FDE0EntityState *state;
-} Fn8020FDE0Entity;
+    ScriptObjectQueueTag13EntityState *state;
+} ScriptObjectQueueTag13Entity;
 
-typedef struct Fn8020FDE0Lookup {
+typedef struct ScriptObjectQueueTag13Lookup {
     u8 unknown_00[0x24];
-    Fn8020FDE0Entity *entity;
-} Fn8020FDE0Lookup;
+    ScriptObjectQueueTag13Entity *entity;
+} ScriptObjectQueueTag13Lookup;
 
-typedef struct Fn8020FDE0Global {
+typedef struct ScriptObjectQueueTag13Global {
     u8 unknown_00[8];
     s16 nextId;
-} Fn8020FDE0Global;
+} ScriptObjectQueueTag13Global;
 
-extern Fn8020FDE0Global field_script_state;
-extern Fn8020FDE0Entity *player_actor;
+extern ScriptObjectQueueTag13Global field_script_state;
+extern ScriptObjectQueueTag13Entity *player_actor;
 extern const f32 lbl_8034C2C4;
 
-extern Fn8020FDE0Lookup *field_index_spawned_object(u32 identifier);
-extern void *script_slot_object_post(Fn8020FDE0Record *record, u16 identifier);
-extern Fn8020FDE0Object *arena_allocate_counted_list0(u32 count, u32 size);
-extern void script_command_post_object(Fn8020FDE0Record *record, u32 type,
+extern ScriptObjectQueueTag13Lookup *field_index_spawned_object(u32 identifier);
+extern void *script_slot_object_post(ScriptObjectQueueTag13Record *record, u16 identifier);
+extern ScriptObjectQueueTag13Object *arena_allocate_counted_list0(u32 count, u32 size);
+extern void script_command_post_object(ScriptObjectQueueTag13Record *record, u32 type,
                         u32 identifier, u32 tag, u32 instance,
-                        Fn8020FDE0Object *object);
-extern void script_task_record_insert(Fn8020FDE0Record *record);
+                        ScriptObjectQueueTag13Object *object);
+extern void script_task_record_insert(ScriptObjectQueueTag13Record *record);
 
 s32 script_object_queue_tag13(u32 identifier, u32 field_1C, u32 field_20, s32 amount)
 {
-    Fn8020FDE0Record record;
-    Fn8020FDE0Record prerequisite;
-    Fn8020FDE0Object *object;
-    Fn8020FDE0Entity *entity;
+    ScriptObjectQueueTag13Record record;
+    ScriptObjectQueueTag13Record prerequisite;
+    ScriptObjectQueueTag13Object *object;
+    ScriptObjectQueueTag13Entity *entity;
 
     if ((u16)identifier == 0xFFFF) {
         entity = player_actor;
     } else {
-        Fn8020FDE0Lookup *lookup = field_index_spawned_object(identifier);
+        ScriptObjectQueueTag13Lookup *lookup = field_index_spawned_object(identifier);
 
         if (lookup == 0) {
             goto create_object;
@@ -95,7 +95,7 @@ s32 script_object_queue_tag13(u32 identifier, u32 field_1C, u32 field_20, s32 am
     }
 
 create_object:
-    object = arena_allocate_counted_list0(1, sizeof(Fn8020FDE0Object));
+    object = arena_allocate_counted_list0(1, sizeof(ScriptObjectQueueTag13Object));
     if (object == 0) {
         return 0;
     }

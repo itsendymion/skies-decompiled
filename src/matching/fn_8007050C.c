@@ -4,7 +4,7 @@ typedef signed int s32;
 typedef unsigned char u8;
 typedef unsigned int u32;
 
-typedef struct Fn8007050CSlot {
+typedef struct BattlePhaseAfterActionSlot {
     u8 pad_00[4];
     u8 field_04;
     u8 pad_05[3];
@@ -12,33 +12,33 @@ typedef struct Fn8007050CSlot {
     u8 pad_09[4];
     u8 field_0D;
     u8 pad_0E[2];
-} Fn8007050CSlot;
+} BattlePhaseAfterActionSlot;
 
-typedef struct Fn8007050CState {
+typedef struct BattlePhaseAfterActionState {
     u8 pad_00[8];
     s8 field_08;
     u8 pad_09[0x17];
-} Fn8007050CState;
+} BattlePhaseAfterActionState;
 
-typedef struct Fn8007050CRecord {
+typedef struct BattlePhaseAfterActionRecord {
     u8 pad_00[0x1C];
     u32 flags_1C;
     u8 pad_20[0xDE];
     u8 field_FE;
     u8 field_FF;
-} Fn8007050CRecord;
+} BattlePhaseAfterActionRecord;
 
-typedef struct Fn8007050CInner {
+typedef struct BattlePhaseAfterActionInner {
     u8 pad_00[4];
     u32 flags_04;
-} Fn8007050CInner;
+} BattlePhaseAfterActionInner;
 
-typedef struct Fn8007050CObject {
+typedef struct BattlePhaseAfterActionObject {
     u8 pad_00[0x18];
     u8 flags_18;
     u8 pad_19[0xB];
-    Fn8007050CInner *inner_24;
-} Fn8007050CObject;
+    BattlePhaseAfterActionInner *inner_24;
+} BattlePhaseAfterActionObject;
 
 extern s32 current_battle_phase_step;
 extern s32 current_battle_phase;
@@ -48,10 +48,10 @@ extern s16 battle_turn_wait_bits;
 extern s16 lbl_80347376;
 extern s16 battle_slot_wait_bits;
 extern u8 battle_turn_order[];
-extern Fn8007050CState battle_command_records[];
-extern Fn8007050CObject *battle_piece_tasks[];
-extern Fn8007050CSlot battle_slots[];
-extern Fn8007050CRecord *battle_members[];
+extern BattlePhaseAfterActionState battle_command_records[];
+extern BattlePhaseAfterActionObject *battle_piece_tasks[];
+extern BattlePhaseAfterActionSlot battle_slots[];
+extern BattlePhaseAfterActionRecord *battle_members[];
 
 extern s32 battle_resources_ready(void);
 extern s32 battle_resources_finish_cleanup(void);
@@ -63,8 +63,8 @@ extern void battle_board_restore_footprint(s32 index);
 void battle_phase_after_action(void) {
     s32 i;
     s32 active;
-    Fn8007050CRecord *record;
-    Fn8007050CObject *object;
+    BattlePhaseAfterActionRecord *record;
+    BattlePhaseAfterActionObject *object;
     u8 value;
 
     switch (current_battle_phase_step) {

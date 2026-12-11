@@ -1,12 +1,12 @@
 typedef unsigned char u8;
 typedef unsigned int u32;
 
-typedef struct Fn8017E174Node {
+typedef struct TransitionScreenShowState0RecordsNode {
     u8 pad_00[0x24];
     u8 *payload_24;
-} Fn8017E174Node;
+} TransitionScreenShowState0RecordsNode;
 
-extern Fn8017E174Node *menu_screen_table[];
+extern TransitionScreenShowState0RecordsNode *menu_screen_table[];
 extern u8 menu_page_records[];
 extern const float lbl_8034B100;
 

@@ -4,14 +4,14 @@ typedef unsigned int u32;
 typedef float f32;
 typedef double f64;
 
-typedef struct Fn800D2140Color {
+typedef struct FadeLayerApplyFogColor {
     u8 red;
     u8 green;
     u8 blue;
     u8 alpha;
-} Fn800D2140Color;
+} FadeLayerApplyFogColor;
 
-typedef struct Fn800D2140Layer {
+typedef struct FadeLayerApplyFogLayer {
     u8 pad_00[0x10];
     u32 color_10;
     u8 pad_14[4];
@@ -19,9 +19,9 @@ typedef struct Fn800D2140Layer {
     f32 start_1C;
     f32 width_20;
     f32 end_24;
-} Fn800D2140Layer;
+} FadeLayerApplyFogLayer;
 
-extern Fn800D2140Layer fade_layer_current;
+extern FadeLayerApplyFogLayer fade_layer_current;
 extern const f32 lbl_803493C8;
 extern const f32 lbl_803493D0;
 extern const f32 lbl_803493D4;
@@ -40,7 +40,7 @@ extern int fdlibm_huge_value[];
 
 extern double __frsqrte(double value);
 extern s32 stage_is_open_sky(void);
-extern void fn_802517A8(s32 mode, Fn800D2140Color color, f32 first, f32 second, f32 third, f32 fourth);
+extern void fn_802517A8(s32 mode, FadeLayerApplyFogColor color, f32 first, f32 second, f32 third, f32 fourth);
 extern void render_forget_loaded_state(void);
 
 static inline double fn_800D2140_sqrt(double value)
@@ -63,7 +63,7 @@ static inline double fn_800D2140_sqrt(double value)
 
 void fade_layer_apply_fog(void)
 {
-    Fn800D2140Color color;
+    FadeLayerApplyFogColor color;
     f32 start;
     f32 end;
     f32 span;

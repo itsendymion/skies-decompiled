@@ -1,9 +1,9 @@
 typedef signed short s16;
 
-typedef struct fn_8010CEF8_obj {
+typedef struct MessageWindowCreateTaskObj {
     char pad[0x24];
     void* field_24;
-} fn_8010CEF8_obj;
+} MessageWindowCreateTaskObj;
 
 extern void* message_window_to_draw;
 extern s16 dialog_window_state;
@@ -11,16 +11,16 @@ extern void* window_task_layer;
 
 extern void* arena_allocate_tracked(int size);
 extern void arena_free_list0_clone(void* handle);
-extern fn_8010CEF8_obj* task_create_after_parent(void* arg0, void (*arg1)(void));
-extern void task_call_callback(fn_8010CEF8_obj* arg0);
+extern MessageWindowCreateTaskObj* task_create_after_parent(void* arg0, void (*arg1)(void));
+extern void task_call_callback(MessageWindowCreateTaskObj* arg0);
 extern void message_window_task_step(void);
 
 /*
  * Create the dialog window task: a 0xB8-byte dialog block on a task in
  * window_task_layer stepped by message_window_task_step, then run its first step.
  */
-fn_8010CEF8_obj* message_window_create_task(void) {
-    fn_8010CEF8_obj* node;
+MessageWindowCreateTaskObj* message_window_create_task(void) {
+    MessageWindowCreateTaskObj* node;
     void* payload;
 
     message_window_to_draw = 0;

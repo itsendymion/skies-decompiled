@@ -3,15 +3,15 @@ typedef unsigned short u16;
 typedef signed int s32;
 typedef float f32;
 
-typedef struct Fn801AFAA4Task Fn801AFAA4Task;
+typedef struct ShopDrawTitledModeBoxTask ShopDrawTitledModeBoxTask;
 
-typedef struct Fn801AFAA4Payload24 {
+typedef struct ShopDrawTitledModeBoxPayload24 {
     u8 mode;
     char pad_01[0x47];
-    void (*callback)(Fn801AFAA4Task *);
-} Fn801AFAA4Payload24;
+    void (*callback)(ShopDrawTitledModeBoxTask *);
+} ShopDrawTitledModeBoxPayload24;
 
-typedef struct Fn801AFAA4Payload28 {
+typedef struct ShopDrawTitledModeBoxPayload28 {
     f32 field_00;
     char pad_04[0x20];
     f32 field_24;
@@ -21,29 +21,29 @@ typedef struct Fn801AFAA4Payload28 {
     f32 field_34;
     char pad_38[0x1c];
     u16 field_54;
-} Fn801AFAA4Payload28;
+} ShopDrawTitledModeBoxPayload28;
 
-struct Fn801AFAA4Task {
+struct ShopDrawTitledModeBoxTask {
     char pad_00[0x18];
     u8 flags18;
     u8 state19;
     char pad_1a[0xa];
-    Fn801AFAA4Payload24 *payload24;
-    Fn801AFAA4Payload28 *payload28;
+    ShopDrawTitledModeBoxPayload24 *payload24;
+    ShopDrawTitledModeBoxPayload28 *payload28;
 };
 
-typedef struct Fn801AFAA4TableEntry {
+typedef struct ShopDrawTitledModeBoxTableEntry {
     void *field_00;
     void *field_04;
-} Fn801AFAA4TableEntry;
+} ShopDrawTitledModeBoxTableEntry;
 
 extern char lbl_803082D0[];
 extern char lbl_802B77AC[];
-extern Fn801AFAA4TableEntry lbl_802B79E4[];
+extern ShopDrawTitledModeBoxTableEntry lbl_802B79E4[];
 extern const f32 lbl_8034B878;
 
-extern void panel_record_step(Fn801AFAA4Payload28 *payload);
-extern void panel_record_update_corners(Fn801AFAA4Payload28 *payload);
+extern void panel_record_step(ShopDrawTitledModeBoxPayload28 *payload);
+extern void panel_record_update_corners(ShopDrawTitledModeBoxPayload28 *payload);
 extern void menu_sprites_draw_run(
     void *arg0,
     void *arg1,
@@ -58,8 +58,8 @@ extern void text_style_set_depth(f32 value);
 extern void text_colour_stack_pop(s32 amount);
 extern void text_colour_stack_push(void);
 
-void shop_draw_titled_mode_box(Fn801AFAA4Task *self) {
-    void (*callback)(Fn801AFAA4Task *);
+void shop_draw_titled_mode_box(ShopDrawTitledModeBoxTask *self) {
+    void (*callback)(ShopDrawTitledModeBoxTask *);
     f32 saved;
 
     switch (self->state19) {

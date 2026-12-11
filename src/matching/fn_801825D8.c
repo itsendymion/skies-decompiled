@@ -3,41 +3,41 @@ typedef signed short s16;
 typedef unsigned char u8;
 typedef unsigned short u16;
 
-typedef struct Fn801825D8Row {
+typedef struct ItemUseScreenSlideTargetsInRow {
     u8 pad_00[4];
     s16 kind;
     s16 value;
     u8 pad_08[12];
-} Fn801825D8Row;
+} ItemUseScreenSlideTargetsInRow;
 
-typedef struct Fn801825D8Query {
+typedef struct ItemUseScreenSlideTargetsInQuery {
     u8 header[16];
-    Fn801825D8Row rows[6];
-} Fn801825D8Query;
+    ItemUseScreenSlideTargetsInRow rows[6];
+} ItemUseScreenSlideTargetsInQuery;
 
-typedef struct Fn801825D8Item {
+typedef struct ItemUseScreenSlideTargetsInItem {
     s16 value;
     u8 pad[0x12];
-} Fn801825D8Item;
+} ItemUseScreenSlideTargetsInItem;
 
-typedef struct Fn801825D8Category {
+typedef struct ItemUseScreenSlideTargetsInCategory {
     u8 pad[0x12];
     s8 value;
     u8 tail[0x11];
-} Fn801825D8Category;
+} ItemUseScreenSlideTargetsInCategory;
 
 extern u8 *field_menu_root;
-extern void *field_menu_build_current_query(Fn801825D8Query *);
+extern void *field_menu_build_current_query(ItemUseScreenSlideTargetsInQuery *);
 extern u8 menu_screen_table[];
 extern u8 menu_page_records[];
 extern u8 game_progress[];
-extern Fn801825D8Category item_records[];
+extern ItemUseScreenSlideTargetsInCategory item_records[];
 extern const float lbl_8034B1DC;
 extern const float lbl_8034B1D0;
 extern const float lbl_8034B1D4;
 extern const float lbl_8034B1E0;
 
-extern void inventory_query_run(Fn801825D8Query *entry, s8 selector, int value,
+extern void inventory_query_run(ItemUseScreenSlideTargetsInQuery *entry, s8 selector, int value,
                         int flags, int mode);
 extern int field_menu_ship_target_available(void);
 extern void panel_record_start_two_axis(void *record, int duration, int mode,
@@ -46,8 +46,8 @@ extern void panel_record_set_animation_state(void *record, int field_42, u16 fie
 
 void item_use_screen_slide_targets_in(void)
 {
-    Fn801825D8Query selected;
-    Fn801825D8Query entry;
+    ItemUseScreenSlideTargetsInQuery selected;
+    ItemUseScreenSlideTargetsInQuery entry;
     u8 *selection;
     u8 *query_record;
     int mode;
@@ -74,7 +74,7 @@ void item_use_screen_slide_targets_in(void)
                 *(int *)(menu_page_records + 0x35C),
                 *(int *)(menu_page_records + 0x38C), 0);
             item_value =
-                ((Fn801825D8Item *)((u8 *)&entry + 0x16))
+                ((ItemUseScreenSlideTargetsInItem *)((u8 *)&entry + 0x16))
                     [*(int *)(menu_page_records + 0x34C)]
                         .value;
             category_index = item_value - 0xF0;

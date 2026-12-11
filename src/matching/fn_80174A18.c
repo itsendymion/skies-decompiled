@@ -4,25 +4,25 @@ typedef signed int s32;
 typedef unsigned char u8;
 typedef unsigned int u32;
 
-typedef struct Fn80174A18Owner {
+typedef struct ThreeSlotPageInputOwner {
     u8 pad_00[0x24];
     u8 **slot_24;
-} Fn80174A18Owner;
+} ThreeSlotPageInputOwner;
 
-typedef struct Fn80174A18Node {
+typedef struct ThreeSlotPageInputNode {
     u8 pad_00[0x24];
     u8 *payload_24;
-} Fn80174A18Node;
+} ThreeSlotPageInputNode;
 
-typedef struct Fn80174A18Global {
+typedef struct ThreeSlotPageInputGlobal {
     u8 pad_00[0x10];
-    Fn80174A18Node *entries[0x100];
-} Fn80174A18Global;
+    ThreeSlotPageInputNode *entries[0x100];
+} ThreeSlotPageInputGlobal;
 
-extern Fn80174A18Global menu_screen_table;
+extern ThreeSlotPageInputGlobal menu_screen_table;
 extern u8 menu_page_records[];
 extern s8 game_progress[];
-extern Fn80174A18Owner *field_menu_root;
+extern ThreeSlotPageInputOwner *field_menu_root;
 extern void *lbl_80347154;
 
 extern void field_menu_set_status_panel_selection(s8 value);

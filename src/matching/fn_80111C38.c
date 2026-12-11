@@ -3,22 +3,22 @@ typedef unsigned short u16;
 typedef signed int s32;
 typedef float f32;
 
-typedef struct Fn80111C38Vector {
+typedef struct PlayerBarsBackStepVector {
     f32 x;
     f32 y;
     f32 z;
-} Fn80111C38Vector;
+} PlayerBarsBackStepVector;
 
-typedef struct Fn80111C38State {
+typedef struct PlayerBarsBackStepState {
     u8 pad_000[0x38];
-    Fn80111C38Vector position_38;
+    PlayerBarsBackStepVector position_38;
     s32 rotation_44;
     s32 rotation_48;
     s32 rotation_4C;
     u8 pad_050[0x98];
     void *animation_E8;
     u8 pad_EC[0x18];
-    Fn80111C38Vector position_104;
+    PlayerBarsBackStepVector position_104;
     s32 field_110;
     s32 field_114;
     s32 field_118;
@@ -31,35 +31,35 @@ typedef struct Fn80111C38State {
     u8 pad_194[4];
     s32 field_198;
     s32 field_19C;
-} Fn80111C38State;
+} PlayerBarsBackStepState;
 
-typedef struct Fn80111C38Output {
-    Fn80111C38Vector position;
+typedef struct PlayerBarsBackStepOutput {
+    PlayerBarsBackStepVector position;
     s32 rotation[3];
     u8 pad_18[0x0C];
-} Fn80111C38Output;
+} PlayerBarsBackStepOutput;
 
-typedef struct Fn80111C38Global {
+typedef struct PlayerBarsBackStepGlobal {
     u8 pad_00[0x20];
     s32 field_20;
-} Fn80111C38Global;
+} PlayerBarsBackStepGlobal;
 
 extern const f32 lbl_80349D40;
 extern s32 player_climbing_flag;
-extern Fn80111C38Global live_camera;
+extern PlayerBarsBackStepGlobal live_camera;
 
 extern void words_copy_block(void *destination, const void *source, s32 size);
-extern void follower_place_beside_ship(Fn80111C38State *state);
-extern void follower_sample_offset(Fn80111C38Output *output,
-                        Fn80111C38State *state,
+extern void follower_place_beside_ship(PlayerBarsBackStepState *state);
+extern void follower_sample_offset(PlayerBarsBackStepOutput *output,
+                        PlayerBarsBackStepState *state,
                         void *animation,
                         f32 frame);
-extern void player_object_draw(Fn80111C38State *state);
-extern s32 stick_sector_relative_to_actor(Fn80111C38State *state, s32 value);
-extern void actor_note_selected_change(s32 event, Fn80111C38State *state);
+extern void player_object_draw(PlayerBarsBackStepState *state);
+extern s32 stick_sector_relative_to_actor(PlayerBarsBackStepState *state, s32 value);
+extern void actor_note_selected_change(s32 event, PlayerBarsBackStepState *state);
 
-void player_bars_back_step(Fn80111C38State *state) {
-    Fn80111C38Output output;
+void player_bars_back_step(PlayerBarsBackStepState *state) {
+    PlayerBarsBackStepOutput output;
     u8 saved[0x24];
     s32 result;
     s32 current;

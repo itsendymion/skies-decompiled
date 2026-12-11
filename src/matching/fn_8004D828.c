@@ -5,7 +5,7 @@ typedef signed short s16;
 typedef signed int s32;
 typedef float f32;
 
-typedef struct Fn8004D828Owner {
+typedef struct BattleCommandCharaColorTaskOwner {
     u8 pad_00[0x06];
     s16 flags_06;
     u8 pad_08[0x08];
@@ -21,42 +21,42 @@ typedef struct Fn8004D828Owner {
     s16 in_end_26;
     s16 out_start_28;
     s16 out_end_2A;
-} Fn8004D828Owner;
+} BattleCommandCharaColorTaskOwner;
 
-typedef struct Fn8004D828Target {
+typedef struct BattleCommandCharaColorTaskTarget {
     u8 pad_000[0x164];
     f32 scale_164;
     u8 pad_168[0x2C];
     s32 active_194;
     u32 colour_198;
     f32 value_19C;
-} Fn8004D828Target;
+} BattleCommandCharaColorTaskTarget;
 
-typedef struct Fn8004D828Holder {
+typedef struct BattleCommandCharaColorTaskHolder {
     u8 pad_00[0x4C];
-    Fn8004D828Target *target_4C;
-} Fn8004D828Holder;
+    BattleCommandCharaColorTaskTarget *target_4C;
+} BattleCommandCharaColorTaskHolder;
 
-typedef struct Fn8004D828Object {
+typedef struct BattleCommandCharaColorTaskObject {
     u8 pad_00[0x24];
-    Fn8004D828Holder *payload_24;
-} Fn8004D828Object;
+    BattleCommandCharaColorTaskHolder *payload_24;
+} BattleCommandCharaColorTaskObject;
 
-typedef struct Fn8004D828Payload {
+typedef struct BattleCommandCharaColorTaskPayload {
     u16 frame_00;
     s16 mode_02;
     s32 flags_04;
-    Fn8004D828Object *object_08;
-    Fn8004D828Owner *owner_0C;
-} Fn8004D828Payload;
+    BattleCommandCharaColorTaskObject *object_08;
+    BattleCommandCharaColorTaskOwner *owner_0C;
+} BattleCommandCharaColorTaskPayload;
 
-typedef struct Fn8004D828Node {
+typedef struct BattleCommandCharaColorTaskNode {
     u8 pad_00[0x18];
     u8 flags_18;
     u8 state_19;
     u8 pad_1A[0x0A];
-    Fn8004D828Payload *payload_24;
-} Fn8004D828Node;
+    BattleCommandCharaColorTaskPayload *payload_24;
+} BattleCommandCharaColorTaskNode;
 
 typedef struct {
     u8 pad_00[0x6C];
@@ -65,19 +65,19 @@ typedef struct {
     u32 colour_188;
     u8 pad_18C[0x38];
     s32 pending_1C4;
-} Fn8004D828Globals;
+} BattleCommandCharaColorTaskGlobals;
 
-extern Fn8004D828Globals battle_state;
+extern BattleCommandCharaColorTaskGlobals battle_state;
 
 extern void battle_mld_add_reference(s32 kind);
 extern void battle_mld_file_id_release(s32 kind);
 extern void battle_command_task_abort_check(void *owner, u8 *state);
 
-void battle_command_chara_color_task(Fn8004D828Node *node)
+void battle_command_chara_color_task(BattleCommandCharaColorTaskNode *node)
 {
-    Fn8004D828Payload *payload = node->payload_24;
-    Fn8004D828Target *target = payload->object_08->payload_24->target_4C;
-    Fn8004D828Owner *owner;
+    BattleCommandCharaColorTaskPayload *payload = node->payload_24;
+    BattleCommandCharaColorTaskTarget *target = payload->object_08->payload_24->target_4C;
+    BattleCommandCharaColorTaskOwner *owner;
     s32 in_start;
     s32 out_start;
     u32 colour;

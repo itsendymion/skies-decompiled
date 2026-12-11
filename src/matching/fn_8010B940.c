@@ -2,13 +2,13 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
 
-typedef struct Fn8010B940Cursor {
+typedef struct MessageWindowParseColourCursor {
     u8 *cursor_00;
-} Fn8010B940Cursor;
+} MessageWindowParseColourCursor;
 
-extern u16 text_read_character_code(Fn8010B940Cursor *state);
+extern u16 text_read_character_code(MessageWindowParseColourCursor *state);
 
-u32 message_window_parse_colour(Fn8010B940Cursor *state) {
+u32 message_window_parse_colour(MessageWindowParseColourCursor *state) {
     u8 *saved;
     u16 code;
     u32 color;

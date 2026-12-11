@@ -3,11 +3,11 @@ typedef unsigned int u32;
 typedef unsigned char u8;
 typedef float f32;
 
-typedef struct Fn800D4F00Global Fn800D4F00Global;
-typedef struct Fn800D4F00Payload Fn800D4F00Payload;
-typedef struct Fn800D4F00Task Fn800D4F00Task;
+typedef struct FootprintQuadTaskGlobal FootprintQuadTaskGlobal;
+typedef struct FootprintQuadTaskPayload FootprintQuadTaskPayload;
+typedef struct FootprintQuadTaskTask FootprintQuadTaskTask;
 
-struct Fn800D4F00Global {
+struct FootprintQuadTaskGlobal {
     u8 pad_00[0x38];
     f32 x_38;
     u8 pad_3C[4];
@@ -18,7 +18,7 @@ struct Fn800D4F00Global {
     f32 z_10C;
 };
 
-struct Fn800D4F00Payload {
+struct FootprintQuadTaskPayload {
     u8 render_00[0x5C];
     u32 *color_5C;
     u8 pad_60[0x08];
@@ -37,7 +37,7 @@ struct Fn800D4F00Payload {
     u32 *counter_AC;
 };
 
-struct Fn800D4F00Task {
+struct FootprintQuadTaskTask {
     u8 pad_00[0x08];
     void *owner_08;
     u8 pad_0C[0x0C];
@@ -45,10 +45,10 @@ struct Fn800D4F00Task {
     u8 state_19;
     u8 pad_1A[0x06];
     f32 value_20;
-    Fn800D4F00Payload *payload_24;
+    FootprintQuadTaskPayload *payload_24;
 };
 
-extern Fn800D4F00Global *player_actor;
+extern FootprintQuadTaskGlobal *player_actor;
 extern f32 view_near;
 extern f32 fog_near;
 extern f32 fog_far;
@@ -68,8 +68,8 @@ extern void view_set_near_far(f32 x, f32 z);
 extern void render_set_depth_test(s32 enabled, s32 mode, s32 update);
 extern void effect_quad_draw(s32 mode, void *render);
 
-void footprint_quad_task(Fn800D4F00Task *task) {
-    Fn800D4F00Payload *payload;
+void footprint_quad_task(FootprintQuadTaskTask *task) {
+    FootprintQuadTaskPayload *payload;
     f32 output[3];
     s32 alpha;
     u32 color;

@@ -2,67 +2,67 @@ typedef signed short s16;
 typedef unsigned char u8;
 typedef unsigned int u32;
 
-typedef struct Fn8006065CResource {
+typedef struct BattleCommandFreezeNodeChannelsTaskResource {
     u8 pad_00[0x14];
     s16 threshold_14;
     s16 threshold_16;
     s16 index_18;
-} Fn8006065CResource;
+} BattleCommandFreezeNodeChannelsTaskResource;
 
-typedef struct Fn8006065CInner {
+typedef struct BattleCommandFreezeNodeChannelsTaskInner {
     u8 pad_00[0x4C];
-    struct Fn8006065COwner *owner_4C;
-} Fn8006065CInner;
+    struct BattleCommandFreezeNodeChannelsTaskOwner *owner_4C;
+} BattleCommandFreezeNodeChannelsTaskInner;
 
-typedef struct Fn8006065CArg1 {
+typedef struct BattleCommandFreezeNodeChannelsTaskArg1 {
     u8 pad_00[0x24];
-    Fn8006065CInner *inner_24;
-} Fn8006065CArg1;
+    BattleCommandFreezeNodeChannelsTaskInner *inner_24;
+} BattleCommandFreezeNodeChannelsTaskArg1;
 
-typedef struct Fn8006065COwner {
+typedef struct BattleCommandFreezeNodeChannelsTaskOwner {
     u8 pad_00[0x154];
-    struct Fn8006065CEntry *table_154;
-} Fn8006065COwner;
+    struct BattleCommandFreezeNodeChannelsTaskEntry *table_154;
+} BattleCommandFreezeNodeChannelsTaskOwner;
 
-typedef struct Fn8006065CEntry {
+typedef struct BattleCommandFreezeNodeChannelsTaskEntry {
     u8 pad_00[0x34];
-} Fn8006065CEntry;
+} BattleCommandFreezeNodeChannelsTaskEntry;
 
-typedef struct Fn8006065CPayload {
+typedef struct BattleCommandFreezeNodeChannelsTaskPayload {
     s16 count_00;
     u8 pad_02[0x02];
-    Fn8006065CArg1 *arg1_04;
+    BattleCommandFreezeNodeChannelsTaskArg1 *arg1_04;
     void *data_08;
     s16 count_0C;
     s16 count_0E;
-    Fn8006065CResource *resource_10;
-} Fn8006065CPayload;
+    BattleCommandFreezeNodeChannelsTaskResource *resource_10;
+} BattleCommandFreezeNodeChannelsTaskPayload;
 
-typedef struct Fn8006065CTask {
+typedef struct BattleCommandFreezeNodeChannelsTaskTask {
     u8 pad_00[0x18];
     u8 flags_18;
     u8 state_19;
     u8 pad_1A[0x0A];
-    Fn8006065CPayload *payload_24;
-} Fn8006065CTask;
+    BattleCommandFreezeNodeChannelsTaskPayload *payload_24;
+} BattleCommandFreezeNodeChannelsTaskTask;
 
-typedef struct Fn8006065CGlobals {
+typedef struct BattleCommandFreezeNodeChannelsTaskGlobals {
     u8 pad_00[0x1C4];
     int pending_1C4;
-} Fn8006065CGlobals;
+} BattleCommandFreezeNodeChannelsTaskGlobals;
 
-extern Fn8006065CGlobals battle_state;
-extern s16 chunk_edit_material_words_count_save_restore(Fn8006065CEntry *entry, void *buffer, int channel, int mode);
-extern void chunk_edit_write_material_words(Fn8006065CEntry *entry, int value, int channel, int mode,
+extern BattleCommandFreezeNodeChannelsTaskGlobals battle_state;
+extern s16 chunk_edit_material_words_count_save_restore(BattleCommandFreezeNodeChannelsTaskEntry *entry, void *buffer, int channel, int mode);
+extern void chunk_edit_write_material_words(BattleCommandFreezeNodeChannelsTaskEntry *entry, int value, int channel, int mode,
                         int layer, int unused);
-extern void chunk_edit_strip_header_bits(Fn8006065CEntry *entry, int value, u8 mode);
+extern void chunk_edit_strip_header_bits(BattleCommandFreezeNodeChannelsTaskEntry *entry, int value, u8 mode);
 extern int arena_allocate_filled(void **out, int size, u8 value);
-extern void battle_command_task_abort_check(Fn8006065CResource *resource, u8 *state);
+extern void battle_command_task_abort_check(BattleCommandFreezeNodeChannelsTaskResource *resource, u8 *state);
 extern void arena_free_list0_clone(void *value);
 
-void battle_command_freeze_node_channels_task(Fn8006065CTask *task) {
-    Fn8006065CPayload *payload = task->payload_24;
-    Fn8006065CEntry *entry = payload->arg1_04->inner_24->owner_4C->table_154 +
+void battle_command_freeze_node_channels_task(BattleCommandFreezeNodeChannelsTaskTask *task) {
+    BattleCommandFreezeNodeChannelsTaskPayload *payload = task->payload_24;
+    BattleCommandFreezeNodeChannelsTaskEntry *entry = payload->arg1_04->inner_24->owner_4C->table_154 +
                              payload->resource_10->index_18;
 
     switch (task->state_19) {

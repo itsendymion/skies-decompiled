@@ -4,7 +4,7 @@ typedef signed int s32;
 typedef unsigned char u8;
 typedef float f32;
 
-typedef struct Fn80124A7CState {
+typedef struct ShipSelectorEventBobStepState {
     u8 pad_00[0x50];
     f32 field_50;
     u8 pad_54[0x04];
@@ -13,21 +13,21 @@ typedef struct Fn80124A7CState {
     f32 field_B8;
     u8 pad_BC[0xD0];
     f32 field_18C;
-} Fn80124A7CState;
+} ShipSelectorEventBobStepState;
 
-typedef struct Fn80124A7CEvent {
+typedef struct ShipSelectorEventBobStepEvent {
     u8 pad_00[0x05];
     s8 state_05;
     u8 pad_06[0x2A];
     s16 count_30;
-} Fn80124A7CEvent;
+} ShipSelectorEventBobStepEvent;
 
 extern const f32 lbl_8034A19C;
 extern const f32 lbl_8034A1B0;
 extern const f32 lbl_8034A1B4;
 extern const f32 lbl_8034A1B8;
 
-void ship_selector_event_bob_step(Fn80124A7CState *state, Fn80124A7CEvent *event, s32 mode) {
+void ship_selector_event_bob_step(ShipSelectorEventBobStepState *state, ShipSelectorEventBobStepEvent *event, s32 mode) {
     s16 period;
     f32 value;
 

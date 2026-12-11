@@ -1,13 +1,13 @@
-typedef struct Fn801481D0State {
+typedef struct ShipPartyMenuEnterOnceState {
     char pad_000[0x102];
     unsigned char flag_102;
-} Fn801481D0State;
+} ShipPartyMenuEnterOnceState;
 
 extern void *ship_party_menu_caller;
 extern int lbl_80347290;
 extern int lbl_8034728C;
 extern char ship_party_menu_handle;
-extern Fn801481D0State script_byte_variables;
+extern ShipPartyMenuEnterOnceState script_byte_variables;
 
 extern void ship_party_menu_open(void *);
 

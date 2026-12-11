@@ -9,7 +9,7 @@ typedef struct Vec3f {
     f32 z;
 } Vec3f;
 
-typedef struct Fn8011F8A8Input {
+typedef struct DiscoveryParticlesBuildQuadsInput {
     Vec3f position;
     f32 speed_0C;
     f32 speed_10;
@@ -20,37 +20,37 @@ typedef struct Fn8011F8A8Input {
     s32 angle_40;
     u8 pad_44[0x10];
     u32 color_54;
-} Fn8011F8A8Input;
+} DiscoveryParticlesBuildQuadsInput;
 
-typedef struct Fn8011F8A8Corner {
+typedef struct DiscoveryParticlesBuildQuadsCorner {
     Vec3f position;
     u32 color;
-} Fn8011F8A8Corner;
+} DiscoveryParticlesBuildQuadsCorner;
 
-typedef struct Fn8011F8A8Vertex {
-    Fn8011F8A8Corner corners[4];
-} Fn8011F8A8Vertex;
+typedef struct DiscoveryParticlesBuildQuadsVertex {
+    DiscoveryParticlesBuildQuadsCorner corners[4];
+} DiscoveryParticlesBuildQuadsVertex;
 
-typedef struct Fn8011F8A8State {
+typedef struct DiscoveryParticlesBuildQuadsState {
     u32 flags_00;
     s32 mode_04;
     u8 pad_08[0x10];
     s32 timer_18;
-    Fn8011F8A8Vertex *vertices_1C;
-    Fn8011F8A8Input *inputs_20;
+    DiscoveryParticlesBuildQuadsVertex *vertices_1C;
+    DiscoveryParticlesBuildQuadsInput *inputs_20;
     s32 count_24;
-} Fn8011F8A8State;
+} DiscoveryParticlesBuildQuadsState;
 
 extern f32 angle_cosine_16bit(s32 angle);
 extern u32 fn_8025A1A4(f32 value);
-extern void discovery_particles_rotate(Fn8011F8A8State *state);
+extern void discovery_particles_rotate(DiscoveryParticlesBuildQuadsState *state);
 
 extern const u32 lbl_8034A030;
 extern const f32 lbl_802B3284[3];
 
 #pragma fp_contract on
 
-static inline u32 fn_8011F8A8_fade(Fn8011F8A8State *state, const u32 *source) {
+static inline u32 fn_8011F8A8_fade(DiscoveryParticlesBuildQuadsState *state, const u32 *source) {
     f32 factor;
     u32 color;
     u32 alpha;
@@ -65,11 +65,11 @@ static inline u32 fn_8011F8A8_fade(Fn8011F8A8State *state, const u32 *source) {
     return alpha | (color & 0x00FFFFFF);
 }
 
-void discovery_particles_build_quads(Fn8011F8A8State *state) {
+void discovery_particles_build_quads(DiscoveryParticlesBuildQuadsState *state) {
     s32 count;
-    Fn8011F8A8Input *input;
-    Fn8011F8A8Vertex *current;
-    Fn8011F8A8Vertex *vertex;
+    DiscoveryParticlesBuildQuadsInput *input;
+    DiscoveryParticlesBuildQuadsVertex *current;
+    DiscoveryParticlesBuildQuadsVertex *vertex;
     const f32 *offset;
     u32 color;
     f32 ten;

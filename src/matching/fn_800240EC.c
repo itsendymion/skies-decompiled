@@ -4,7 +4,7 @@ typedef signed short s16;
 typedef unsigned short u16;
 typedef signed int s32;
 
-typedef struct Fn800240ECConfig {
+typedef struct BattleMenuDisplayTaskConfig {
     s8 value_00;
     s8 type_01;
     u8 value_02;
@@ -12,17 +12,17 @@ typedef struct Fn800240ECConfig {
     u8 value_04[2];
     s8 mode_06;
     u8 flags_07;
-} Fn800240ECConfig;
+} BattleMenuDisplayTaskConfig;
 
-typedef struct Fn800240ECTask {
+typedef struct BattleMenuDisplayTaskTask {
     u8 pad_00[0x18];
     u8 flags_18;
     u8 state_19;
     u8 pad_1A[6];
     float value_20;
-    Fn800240ECConfig **config_24;
+    BattleMenuDisplayTaskConfig **config_24;
     void **resources_28;
-} Fn800240ECTask;
+} BattleMenuDisplayTaskTask;
 
 extern s8 battle_menu_resource_count;
 extern s32 battle_menu_window_frames;
@@ -51,10 +51,10 @@ extern void *sprite_file_find_group(void *resource, s32 index);
 extern void *sprite_copy_draw_context_head(void *resource);
 extern void *arena_allocate_tracked(s32 size);
 extern void sprite_arena_release(void *resource);
-extern void battle_menu_draw_window(Fn800240ECTask *task);
+extern void battle_menu_draw_window(BattleMenuDisplayTaskTask *task);
 
-void battle_menu_display_task(Fn800240ECTask *task) {
-    Fn800240ECConfig *config;
+void battle_menu_display_task(BattleMenuDisplayTaskTask *task) {
+    BattleMenuDisplayTaskConfig *config;
     s32 type;
     s32 state = task->state_19;
 

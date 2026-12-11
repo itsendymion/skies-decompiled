@@ -54,10 +54,10 @@ typedef struct Payload {
     DisplayState *state_BC;
 } Payload;
 
-typedef enum Bool80186F58 {
+typedef enum ItemPanelDrawBool {
     FALSE_80186F58,
     TRUE_80186F58
-} Bool80186F58;
+} ItemPanelDrawBool;
 
 extern void *field_menu_sprites2;
 extern void *field_menu_sprites3;
@@ -87,7 +87,7 @@ void item_panel_draw(Payload *payload)
     Resource *icon;
     Resource *frame;
     s16 member;
-    Bool80186F58 found;
+    ItemPanelDrawBool found;
     Member *record;
     s16 x = payload->x_2C;
     s16 y = payload->y_30;

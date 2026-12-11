@@ -5,42 +5,42 @@ typedef signed int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn800F0200Table {
+typedef struct MapScreenIconColumnDrawTable {
     s16 entries[17];
-} Fn800F0200Table;
+} MapScreenIconColumnDrawTable;
 
-typedef struct Fn800F0200Tween {
+typedef struct MapScreenIconColumnDrawTween {
     u8 pad_00[0x34];
-} Fn800F0200Tween;
+} MapScreenIconColumnDrawTween;
 
-typedef struct Fn800F0200State {
+typedef struct MapScreenIconColumnDrawState {
     u8 pad_000[0x1C];
     s32 index_01C;
     u8 pad_020[0x14];
     s16 current_034;
     s16 previous_036;
     u8 pad_038[0xD64];
-    Fn800F0200Tween tween_D9C;
+    MapScreenIconColumnDrawTween tween_D9C;
     f32 height_DD0;
     u8 pad_DD4[0x0C];
     s32 count_DE0;
     u8 pad_DE4[0x14];
     void *fade_data_DF8;
-} Fn800F0200State;
+} MapScreenIconColumnDrawState;
 
-extern const Fn800F0200Table lbl_802B1E58;
-extern const Fn800F0200Table lbl_802B1E7C;
+extern const MapScreenIconColumnDrawTable lbl_802B1E58;
+extern const MapScreenIconColumnDrawTable lbl_802B1E7C;
 
-extern Fn800F0200State *worldmap_screen_state;
+extern MapScreenIconColumnDrawState *worldmap_screen_state;
 
 extern void *sprite_file_find_group(void *table, s32 index);
 extern f32 text_object_draw(f32 x, f32 y, f32 left, f32 width, f32 height, u16 flags, void *object, u32 style, u32 mode);
-extern void stepped_values_start_one(Fn800F0200Tween *tween, u32 duration, s32 delay, f32 first, f32 second);
+extern void stepped_values_start_one(MapScreenIconColumnDrawTween *tween, u32 duration, s32 delay, f32 first, f32 second);
 
 s32 map_screen_icon_column_draw(void)
 {
-    Fn800F0200Table rows;
-    Fn800F0200Table columns;
+    MapScreenIconColumnDrawTable rows;
+    MapScreenIconColumnDrawTable columns;
     void *object;
     f32 left;
 

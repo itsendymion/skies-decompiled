@@ -1,45 +1,45 @@
 typedef signed short s16;
 typedef unsigned char u8;
 
-typedef struct Fn8008C98CRecord {
+typedef struct BattleSlotTaskTwoStateStepRecord {
     char pad_00[0xAE];
     s16 flags_AE;
-} Fn8008C98CRecord;
+} BattleSlotTaskTwoStateStepRecord;
 
-typedef struct Fn8008C98CData {
+typedef struct BattleSlotTaskTwoStateStepData {
     s16 index;
     char pad_02[6];
-    Fn8008C98CRecord *record;
+    BattleSlotTaskTwoStateStepRecord *record;
     char pad_0C[0x40];
     int value_4C;
-} Fn8008C98CData;
+} BattleSlotTaskTwoStateStepData;
 
-typedef struct Fn8008C98CObject {
+typedef struct BattleSlotTaskTwoStateStepObject {
     char pad_00[0x19];
     u8 state;
     char pad_1A[0xA];
-    Fn8008C98CData *data;
-} Fn8008C98CObject;
+    BattleSlotTaskTwoStateStepData *data;
+} BattleSlotTaskTwoStateStepObject;
 
-typedef struct Fn8008C98CCallbackObject {
+typedef struct BattleSlotTaskTwoStateStepCallbackObject {
     void (*callback)(void);
     char pad_04[0x15];
     u8 state;
-} Fn8008C98CCallbackObject;
+} BattleSlotTaskTwoStateStepCallbackObject;
 
 extern u8 battle_slots[];
-extern Fn8008C98CCallbackObject *battle_piece_tasks[];
+extern BattleSlotTaskTwoStateStepCallbackObject *battle_piece_tasks[];
 
 extern int battle_slot_readiness_filter(s16 index, int mode);
 extern int battle_board_pick_first_candidate(s16 index, int mode);
 extern void battle_slot_pick_idle_state(s16 index, int mode);
 extern void battle_piece_task_reapply_then_release(void);
 
-void battle_slot_task_two_state_step(Fn8008C98CObject *object)
+void battle_slot_task_two_state_step(BattleSlotTaskTwoStateStepObject *object)
 {
     s16 index;
-    Fn8008C98CData *data;
-    Fn8008C98CRecord *record;
+    BattleSlotTaskTwoStateStepData *data;
+    BattleSlotTaskTwoStateStepRecord *record;
 
     data = object->data;
     record = data->record;

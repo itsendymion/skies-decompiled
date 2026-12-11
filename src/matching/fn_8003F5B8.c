@@ -2,40 +2,40 @@ typedef signed char s8;
 typedef signed short s16;
 typedef unsigned int u32;
 
-typedef struct Fn8003F5B8State {
+typedef struct BattleActorRequestVoiceForModeState {
     char pad_00_50[0x50];
     u32 flags_50;
     char pad_54[0x9C];
     u32 flags_F0;
-} Fn8003F5B8State;
+} BattleActorRequestVoiceForModeState;
 
-typedef struct Fn8003F5B8Inner {
+typedef struct BattleActorRequestVoiceForModeInner {
     char pad_00[0x4C];
-    Fn8003F5B8State *state_4C;
-} Fn8003F5B8Inner;
+    BattleActorRequestVoiceForModeState *state_4C;
+} BattleActorRequestVoiceForModeInner;
 
-typedef struct Fn8003F5B8Object {
+typedef struct BattleActorRequestVoiceForModeObject {
     char pad_00[0x24];
-    Fn8003F5B8Inner *inner_24;
-} Fn8003F5B8Object;
+    BattleActorRequestVoiceForModeInner *inner_24;
+} BattleActorRequestVoiceForModeObject;
 
-typedef struct Fn8003F5B8Global {
+typedef struct BattleActorRequestVoiceForModeGlobal {
     char pad_00[0x72];
     s8 value_72;
     char pad_73[9];
     u32 value_7C;
-} Fn8003F5B8Global;
+} BattleActorRequestVoiceForModeGlobal;
 
-extern Fn8003F5B8Global battle_state;
+extern BattleActorRequestVoiceForModeGlobal battle_state;
 
 extern s8 battle_voice_open_stream(s16 first, s16 second, s8 variant,
-                      Fn8003F5B8Object *object);
+                      BattleActorRequestVoiceForModeObject *object);
 extern void battle_stv_load_task_create_for_crew(void);
 extern int battle_route_key_classify(s16 selector, s16 value);
 
-s8 battle_actor_request_voice_for_mode(Fn8003F5B8Object *object, s16 mode, s16 value,
+s8 battle_actor_request_voice_for_mode(BattleActorRequestVoiceForModeObject *object, s16 mode, s16 value,
                 s16 first, s16 second) {
-    Fn8003F5B8State *state = object->inner_24->state_4C;
+    BattleActorRequestVoiceForModeState *state = object->inner_24->state_4C;
     u32 flags = state->flags_F0;
     s8 first_result;
     s8 result;

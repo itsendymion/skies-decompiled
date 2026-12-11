@@ -6,82 +6,82 @@ typedef signed int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn800F5064Vec {
+typedef struct RoamingActorChooseMoveVec {
     f32 x;
     f32 y;
     f32 z;
-} Fn800F5064Vec;
+} RoamingActorChooseMoveVec;
 
-typedef struct Fn800F5064Angles {
+typedef struct RoamingActorChooseMoveAngles {
     s32 x;
     s32 y;
     s32 z;
-} Fn800F5064Angles;
+} RoamingActorChooseMoveAngles;
 
-typedef struct Fn800F5064RouteTable {
+typedef struct RoamingActorChooseMoveRouteTable {
     u32 count_00;
     void *routes_04[1];
-} Fn800F5064RouteTable;
+} RoamingActorChooseMoveRouteTable;
 
-typedef struct Fn800F5064Settings {
+typedef struct RoamingActorChooseMoveSettings {
     u8 pad_00[0x2C];
     u32 radius_2C;
-} Fn800F5064Settings;
+} RoamingActorChooseMoveSettings;
 
-typedef struct Fn800F5064Controller {
+typedef struct RoamingActorChooseMoveController {
     u8 pad_00[0x10];
-    Fn800F5064Settings *settings_10;
+    RoamingActorChooseMoveSettings *settings_10;
     u8 pad_14[8];
-    Fn800F5064RouteTable *table_1C;
+    RoamingActorChooseMoveRouteTable *table_1C;
     u8 pad_20[0x24];
-    Fn800F5064Vec target_44;
-} Fn800F5064Controller;
+    RoamingActorChooseMoveVec target_44;
+} RoamingActorChooseMoveController;
 
-typedef struct Fn800F5064Owner {
+typedef struct RoamingActorChooseMoveOwner {
     u8 pad_000[0x38];
-    Fn800F5064Vec position_38;
+    RoamingActorChooseMoveVec position_38;
     u8 pad_044[0x18];
     f32 velocity_x_5C;
     f32 velocity_y_60;
     f32 velocity_z_64;
     u8 pad_068[0x9C];
-    Fn800F5064Vec previous_104;
+    RoamingActorChooseMoveVec previous_104;
     u8 pad_110[0x54];
     f32 radius_164;
     s16 state_168;
     u8 pad_16A[6];
     u16 route_170;
     u8 pad_172[0x56];
-    Fn800F5064Controller *controller_1C8;
+    RoamingActorChooseMoveController *controller_1C8;
     u8 pad_1CC[0x32];
     s16 wait_1FE;
     u8 pad_200[0x18];
     s32 heading_218;
     u8 pad_21C;
     u8 turn_21D;
-} Fn800F5064Owner;
+} RoamingActorChooseMoveOwner;
 
-extern f32 points_distance(Fn800F5064Vec *from, Fn800F5064Vec *to);
-extern s32 points_within_xz_distance(Fn800F5064Vec *position, Fn800F5064Vec *target, f32 radius);
-extern s32 route_actor_probe_move(Fn800F5064Owner *owner, Fn800F5064Angles *angles, Fn800F5064Vec *extent);
-extern Fn800F5064Vec roaming_actor_probe_step;
-extern s32 controller_table_nonempty(Fn800F5064Owner *owner);
-extern s32 route_parameter_count_at_least(Fn800F5064Owner *owner, u32 threshold);
-extern void record_rotation_between_points(Fn800F5064Vec *from, Fn800F5064Vec *to, Fn800F5064Angles *angles);
-extern void actor_record_rotation_angles(Fn800F5064Owner *owner, Fn800F5064Angles *angles);
-extern void actor_record_motion_restart(Fn800F5064Owner *owner, u16 route);
+extern f32 points_distance(RoamingActorChooseMoveVec *from, RoamingActorChooseMoveVec *to);
+extern s32 points_within_xz_distance(RoamingActorChooseMoveVec *position, RoamingActorChooseMoveVec *target, f32 radius);
+extern s32 route_actor_probe_move(RoamingActorChooseMoveOwner *owner, RoamingActorChooseMoveAngles *angles, RoamingActorChooseMoveVec *extent);
+extern RoamingActorChooseMoveVec roaming_actor_probe_step;
+extern s32 controller_table_nonempty(RoamingActorChooseMoveOwner *owner);
+extern s32 route_parameter_count_at_least(RoamingActorChooseMoveOwner *owner, u32 threshold);
+extern void record_rotation_between_points(RoamingActorChooseMoveVec *from, RoamingActorChooseMoveVec *to, RoamingActorChooseMoveAngles *angles);
+extern void actor_record_rotation_angles(RoamingActorChooseMoveOwner *owner, RoamingActorChooseMoveAngles *angles);
+extern void actor_record_motion_restart(RoamingActorChooseMoveOwner *owner, u16 route);
 extern s32 game_rand(void);
 extern s32 fn_8025A1A4(f32 value);
-extern s32 route_actor_pick_open_direction(Fn800F5064Owner *owner, s32 sector, s32 mode);
-extern s32 route_actor_pick_open_direction_adjacent(Fn800F5064Owner *owner, u8 sector);
+extern s32 route_actor_pick_open_direction(RoamingActorChooseMoveOwner *owner, s32 sector, s32 mode);
+extern s32 route_actor_pick_open_direction_adjacent(RoamingActorChooseMoveOwner *owner, u8 sector);
 
-static inline void fn_800F5064_collect_routes(Fn800F5064Owner *owner, u8 *routes, u32 *count)
+static inline void fn_800F5064_collect_routes(RoamingActorChooseMoveOwner *owner, u8 *routes, u32 *count)
 {
     s32 limit;
     s32 available;
     u8 index;
     s32 last;
-    Fn800F5064Controller *controller;
+    RoamingActorChooseMoveController *controller;
     u8 *cursor;
     u32 found;
 
@@ -103,7 +103,7 @@ static inline void fn_800F5064_collect_routes(Fn800F5064Owner *owner, u8 *routes
     *count = found;
 }
 
-static inline u8 fn_800F5064_random_route(Fn800F5064Owner *owner)
+static inline u8 fn_800F5064_random_route(RoamingActorChooseMoveOwner *owner)
 {
     u8 routes[8];
     u32 count;
@@ -119,7 +119,7 @@ static inline u8 fn_800F5064_random_route(Fn800F5064Owner *owner)
     return route;
 }
 
-static inline void fn_800F5064_store_route(Fn800F5064Owner *owner, u16 route)
+static inline void fn_800F5064_store_route(RoamingActorChooseMoveOwner *owner, u16 route)
 {
     if (owner != 0) {
         owner->route_170 = route;
@@ -127,14 +127,14 @@ static inline void fn_800F5064_store_route(Fn800F5064Owner *owner, u16 route)
     }
 }
 
-static inline void fn_800F5064_set_route(Fn800F5064Owner *owner, s32 route)
+static inline void fn_800F5064_set_route(RoamingActorChooseMoveOwner *owner, s32 route)
 {
     if (owner != 0 && route != owner->route_170) {
         fn_800F5064_store_route(owner, route);
     }
 }
 
-static inline void fn_800F5064_restart(Fn800F5064Owner *owner, u16 route)
+static inline void fn_800F5064_restart(RoamingActorChooseMoveOwner *owner, u16 route)
 {
     if (owner != 0) {
         owner->velocity_x_5C = 0.0f;
@@ -147,7 +147,7 @@ static inline void fn_800F5064_restart(Fn800F5064Owner *owner, u16 route)
     }
 }
 
-static inline s32 fn_800F5064_outside(Fn800F5064Owner *owner)
+static inline s32 fn_800F5064_outside(RoamingActorChooseMoveOwner *owner)
 {
     struct RouteLimitQuery {
         s32 ready;
@@ -173,9 +173,9 @@ static inline s32 fn_800F5064_outside(Fn800F5064Owner *owner)
     return query.chase;
 }
 
-static inline u8 fn_800F5064_sector(Fn800F5064Owner *owner, s32 angle)
+static inline u8 fn_800F5064_sector(RoamingActorChooseMoveOwner *owner, s32 angle)
 {
-    Fn800F5064Angles angles;
+    RoamingActorChooseMoveAngles angles;
     s32 sector;
     u8 result;
 
@@ -191,17 +191,17 @@ static inline u8 fn_800F5064_sector(Fn800F5064Owner *owner, s32 angle)
     return result;
 }
 
-static inline void fn_800F5064_direction(Fn800F5064Owner *owner, Fn800F5064Controller *controller,
-                                         Fn800F5064Angles *angles)
+static inline void fn_800F5064_direction(RoamingActorChooseMoveOwner *owner, RoamingActorChooseMoveController *controller,
+                                         RoamingActorChooseMoveAngles *angles)
 {
     if (owner != 0 && controller != 0 && angles != 0) {
         record_rotation_between_points(&owner->position_38, &controller->target_44, angles);
     }
 }
 
-static inline u8 fn_800F5064_target_sector(Fn800F5064Owner *owner, Fn800F5064Controller *controller)
+static inline u8 fn_800F5064_target_sector(RoamingActorChooseMoveOwner *owner, RoamingActorChooseMoveController *controller)
 {
-    Fn800F5064Angles angles;
+    RoamingActorChooseMoveAngles angles;
     s32 angle;
     u8 result;
 
@@ -214,9 +214,9 @@ static inline u8 fn_800F5064_target_sector(Fn800F5064Owner *owner, Fn800F5064Con
     return result;
 }
 
-static inline s32 fn_800F5064_sector_angle(Fn800F5064Owner *owner, u8 sector)
+static inline s32 fn_800F5064_sector_angle(RoamingActorChooseMoveOwner *owner, u8 sector)
 {
-    Fn800F5064Angles angles;
+    RoamingActorChooseMoveAngles angles;
     s32 result;
 
     result = 0;
@@ -228,7 +228,7 @@ static inline s32 fn_800F5064_sector_angle(Fn800F5064Owner *owner, u8 sector)
     return result;
 }
 
-static inline u16 fn_800F5064_turn(Fn800F5064Owner *owner, s32 choice, u8 mode)
+static inline u16 fn_800F5064_turn(RoamingActorChooseMoveOwner *owner, s32 choice, u8 mode)
 {
     struct TurnState {
         u16 state;
@@ -251,14 +251,14 @@ static inline u16 fn_800F5064_turn(Fn800F5064Owner *owner, s32 choice, u8 mode)
     return turn.state;
 }
 
-static inline void fn_800F5064_look(Fn800F5064Owner *owner, Fn800F5064Angles *angles)
+static inline void fn_800F5064_look(RoamingActorChooseMoveOwner *owner, RoamingActorChooseMoveAngles *angles)
 {
     if (owner != 0 && owner->controller_1C8 != 0 && angles != 0) {
         record_rotation_between_points(&owner->position_38, &owner->controller_1C8->target_44, angles);
     }
 }
 
-static inline s32 fn_800F5064_chase_target(Fn800F5064Owner *owner)
+static inline s32 fn_800F5064_chase_target(RoamingActorChooseMoveOwner *owner)
 {
     s32 result;
 
@@ -269,7 +269,7 @@ static inline s32 fn_800F5064_chase_target(Fn800F5064Owner *owner)
     return result;
 }
 
-static inline s32 fn_800F5064_retreat_target(Fn800F5064Owner *owner)
+static inline s32 fn_800F5064_retreat_target(RoamingActorChooseMoveOwner *owner)
 {
     extern s32 route_actor_pick_open_direction_adjacent();
     s32 result;
@@ -281,7 +281,7 @@ static inline s32 fn_800F5064_retreat_target(Fn800F5064Owner *owner)
     return result;
 }
 
-static inline u8 fn_800F5064_wander(Fn800F5064Owner *owner)
+static inline u8 fn_800F5064_wander(RoamingActorChooseMoveOwner *owner)
 {
     u8 route;
 
@@ -292,10 +292,10 @@ static inline u8 fn_800F5064_wander(Fn800F5064Owner *owner)
     return route;
 }
 
-u16 roaming_actor_choose_move(Fn800F5064Owner *owner, s32 force)
+u16 roaming_actor_choose_move(RoamingActorChooseMoveOwner *owner, s32 force)
 {
     f32 distance;
-    Fn800F5064Angles angles;
+    RoamingActorChooseMoveAngles angles;
     u8 route;
     s32 chase;
     u16 result;

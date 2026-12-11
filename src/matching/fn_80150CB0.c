@@ -1,7 +1,7 @@
 typedef signed short s16;
 typedef signed int s32;
 
-typedef struct Record80150CB0 {
+typedef struct ShipCameraTableEntryConfigureRecord {
     s16 field_00;
     s16 field_02;
     s16 field_04;
@@ -27,9 +27,9 @@ typedef struct Record80150CB0 {
     s16 field_2C;
     s16 field_2E;
     s16 field_30;
-} Record80150CB0;
+} ShipCameraTableEntryConfigureRecord;
 
-typedef struct Input80150CB0 {
+typedef struct ShipCameraTableEntryConfigureInput {
     s32 index_0;
     s32 index_1;
     s32 index_2;
@@ -55,11 +55,11 @@ typedef struct Input80150CB0 {
     s32 value_18;
     s32 value_19;
     s32 value_20;
-} Input80150CB0;
+} ShipCameraTableEntryConfigureInput;
 
-void ship_camera_table_entry_configure(Record80150CB0 *base, Input80150CB0 *input)
+void ship_camera_table_entry_configure(ShipCameraTableEntryConfigureRecord *base, ShipCameraTableEntryConfigureInput *input)
 {
-    Record80150CB0 *record = (Record80150CB0 *)((char *)base
+    ShipCameraTableEntryConfigureRecord *record = (ShipCameraTableEntryConfigureRecord *)((char *)base
         + input->index_0 * 0xC80
         + input->index_1 * 0x320
         + input->index_2 * 0x190

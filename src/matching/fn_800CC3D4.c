@@ -4,32 +4,32 @@ typedef signed short s16;
 typedef signed int s32;
 typedef float f32;
 
-typedef struct Fn800CC3D4Entry {
+typedef struct SpawnerBurstAdvanceEntry {
     u16 value_00;
     u16 duration_02;
     u8 pad_04[4];
-} Fn800CC3D4Entry;
+} SpawnerBurstAdvanceEntry;
 
-typedef struct Fn800CC3D4Sequence {
+typedef struct SpawnerBurstAdvanceSequence {
     s16 count_00;
     s16 mode_02;
-    Fn800CC3D4Entry entries_04[1];
-} Fn800CC3D4Sequence;
+    SpawnerBurstAdvanceEntry entries_04[1];
+} SpawnerBurstAdvanceSequence;
 
-typedef struct Fn800CC3D4Owner {
+typedef struct SpawnerBurstAdvanceOwner {
     u8 pad_000[0x180];
     s32 field_180;
     u8 pad_184[0x78];
     s16 field_1FC;
-} Fn800CC3D4Owner;
+} SpawnerBurstAdvanceOwner;
 
 extern s32 game_rand(void);
 extern f32 lbl_80349270;
 
-s32 spawner_burst_advance(Fn800CC3D4Owner *owner, Fn800CC3D4Sequence *sequence) {
+s32 spawner_burst_advance(SpawnerBurstAdvanceOwner *owner, SpawnerBurstAdvanceSequence *sequence) {
     s32 result = 1;
     s16 index;
-    Fn800CC3D4Entry *entry;
+    SpawnerBurstAdvanceEntry *entry;
 
     owner->field_1FC++;
     index = owner->field_1FC;

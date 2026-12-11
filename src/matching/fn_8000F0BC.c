@@ -1,18 +1,18 @@
 typedef unsigned short u16;
 typedef unsigned int u32;
 
-typedef struct Fn8000F0BCState {
+typedef struct BattleRenderModeFromSceneState {
     u16 mode;
     char pad2[0x2a];
-} Fn8000F0BCState;
+} BattleRenderModeFromSceneState;
 
-extern Fn8000F0BCState battle_stage_state;
+extern BattleRenderModeFromSceneState battle_stage_state;
 extern void battle_render_set_secondary_mode(u32 flags);
 
 /* Selects the global mode word for battle_render_set_secondary_mode from the u16 mode at
    battle_stage_state + 0x0. */
 void battle_render_mode_from_scene(void) {
-    Fn8000F0BCState *state = &battle_stage_state;
+    BattleRenderModeFromSceneState *state = &battle_stage_state;
     u16 value = state->mode;
 
     if (value == 0xf || value == 0x10 || value == 0x1f) {

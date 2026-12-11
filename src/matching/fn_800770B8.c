@@ -4,7 +4,7 @@ typedef unsigned int u32;
 typedef signed int s32;
 typedef float f32;
 
-typedef struct Fn800770B8Config {
+typedef struct BattleMemberInitEnemyConfig {
     u8 pad_00[0x15];
     u8 kind_15;
     u8 element_16;
@@ -19,9 +19,9 @@ typedef struct Fn800770B8Config {
     u8 pad_58[0x04];
     s16 stats_5C[5];
     s16 extras_66[6];
-} Fn800770B8Config;
+} BattleMemberInitEnemyConfig;
 
-typedef struct Fn800770B8Member {
+typedef struct BattleMemberInitEnemyMember {
     s16 state_00;
     s16 timer_02;
     u8 flag_04;
@@ -62,10 +62,10 @@ typedef struct Fn800770B8Member {
     s16 field_10A;
     s16 field_10C;
     u8 pad_10E[0x02];
-    Fn800770B8Config *config_110;
-} Fn800770B8Member;
+    BattleMemberInitEnemyConfig *config_110;
+} BattleMemberInitEnemyMember;
 
-void battle_member_init_enemy(Fn800770B8Member *member, Fn800770B8Config *config)
+void battle_member_init_enemy(BattleMemberInitEnemyMember *member, BattleMemberInitEnemyConfig *config)
 {
     s32 i;
 

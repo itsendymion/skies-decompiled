@@ -4,7 +4,7 @@ typedef signed short s16;
 typedef signed int s32;
 typedef float f32;
 
-typedef struct Fn8004CF14Particle {
+typedef struct BattleShatterTaskParticle {
     u8 pad_00[0x18];
     f32 x_18;
     f32 y_1C;
@@ -15,9 +15,9 @@ typedef struct Fn8004CF14Particle {
     f32 rx_30;
     f32 ry_34;
     f32 rz_38;
-} Fn8004CF14Particle;
+} BattleShatterTaskParticle;
 
-typedef struct Fn8004CF14Emitter {
+typedef struct BattleShatterTaskEmitter {
     s16 counter_00;
     u8 pad_02[0x02];
     u8 vector_04[0x0C];
@@ -27,14 +27,14 @@ typedef struct Fn8004CF14Emitter {
     f32 value_18;
     f32 step_1C;
     u32 count_20;
-    Fn8004CF14Particle *particles_24;
+    BattleShatterTaskParticle *particles_24;
     void *field_28;
     void *resource_2C;
     s32 mode_30;
     u8 record_34[0x04];
-} Fn8004CF14Emitter;
+} BattleShatterTaskEmitter;
 
-typedef struct Fn8004CF14Payload {
+typedef struct BattleShatterTaskPayload {
     void *object_00;
     u8 pad_04[0x04];
     void *context_08;
@@ -44,25 +44,25 @@ typedef struct Fn8004CF14Payload {
     s32 angle_2C;
     s32 angle_30;
     u8 vector_34[0x18];
-    Fn8004CF14Emitter *emitter_4C;
+    BattleShatterTaskEmitter *emitter_4C;
     void *resource_50;
     s32 marker_54;
-} Fn8004CF14Payload;
+} BattleShatterTaskPayload;
 
-typedef struct Fn8004CF14Node {
+typedef struct BattleShatterTaskNode {
     u8 pad_00[0x18];
     u8 flags_18;
     u8 state_19;
     u8 pad_1A[0x0A];
-    Fn8004CF14Payload *payload_24;
-} Fn8004CF14Node;
+    BattleShatterTaskPayload *payload_24;
+} BattleShatterTaskNode;
 
 typedef struct {
     u8 pad_00[0x1C4];
     s32 pending_1C4;
-} Fn8004CF14Globals;
+} BattleShatterTaskGlobals;
 
-extern Fn8004CF14Globals battle_state;
+extern BattleShatterTaskGlobals battle_state;
 
 extern void battle_mld_add_reference(void *resource);
 extern void battle_mld_file_id_release(void *resource);
@@ -70,7 +70,7 @@ extern void battle_fragments_build_from_model(void *counts, void *object, void *
 extern void battle_fragments_set_scatter_directions(void *counts, void *transform, void *vector, void *field);
 extern void arena_free_list0_clone(void *resource);
 extern s32 game_rand(void);
-extern void battle_fragment_spawn_falling_piece(Fn8004CF14Node *node, s16 index, s32 mode, void *record);
+extern void battle_fragment_spawn_falling_piece(BattleShatterTaskNode *node, s16 index, s32 mode, void *record);
 extern void render_texture_select_list(void *context);
 extern void draw_context_init_default(void *context);
 extern s32 draw_context_push(void *context);
@@ -79,14 +79,14 @@ extern void battle_character_pop_draw_context(void);
 extern void battle_fragments_free(void *counts);
 extern void battle_command_task_abort_check(void *record, u8 *state);
 
-void battle_shatter_task(Fn8004CF14Node *node)
+void battle_shatter_task(BattleShatterTaskNode *node)
 {
-    Fn8004CF14Payload *payload = node->payload_24;
-    Fn8004CF14Emitter *emitter = payload->emitter_4C;
+    BattleShatterTaskPayload *payload = node->payload_24;
+    BattleShatterTaskEmitter *emitter = payload->emitter_4C;
     s32 angles[3];
     s16 index;
     u32 i;
-    Fn8004CF14Particle *particle;
+    BattleShatterTaskParticle *particle;
     f32 rate;
 
     switch (node->state_19) {

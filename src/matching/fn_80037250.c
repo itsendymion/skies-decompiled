@@ -1,43 +1,43 @@
-typedef struct Fn80037250Resource {
+typedef struct BattleCommandSampleStartResource {
     char pad_00[0x0C];
     void *value_0C;
-} Fn80037250Resource;
+} BattleCommandSampleStartResource;
 
-typedef struct Fn80037250Inner {
+typedef struct BattleCommandSampleStartInner {
     char pad_00[0x4C];
     void *value_4C;
-} Fn80037250Inner;
+} BattleCommandSampleStartInner;
 
-typedef struct Fn80037250Context {
+typedef struct BattleCommandSampleStartContext {
     char pad_00[0x24];
-    Fn80037250Inner *inner_24;
-} Fn80037250Context;
+    BattleCommandSampleStartInner *inner_24;
+} BattleCommandSampleStartContext;
 
-typedef struct Fn80037250Payload {
+typedef struct BattleCommandSampleStartPayload {
     char pad_00[0x74];
-    Fn80037250Context *context_74;
+    BattleCommandSampleStartContext *context_74;
     char pad_78[0x100];
     void *resource_178;
-} Fn80037250Payload;
+} BattleCommandSampleStartPayload;
 
-typedef struct Fn80037250Node {
+typedef struct BattleCommandSampleStartNode {
     char pad_00[0x24];
-    Fn80037250Payload *payload_24;
-} Fn80037250Node;
+    BattleCommandSampleStartPayload *payload_24;
+} BattleCommandSampleStartNode;
 
 extern void battle_command_system_camera_task(void);
 extern int battle_command_params_apply_to_actor(void *resource, void *value);
-extern Fn80037250Node *battle_task_node_create_counted(void (*callback)(void));
+extern BattleCommandSampleStartNode *battle_task_node_create_counted(void (*callback)(void));
 extern void arena_allocate_filled(void *out, int size, int value);
 
-int battle_command_sample_start(Fn80037250Resource *resource,
-                 Fn80037250Context *context)
+int battle_command_sample_start(BattleCommandSampleStartResource *resource,
+                 BattleCommandSampleStartContext *context)
 {
     void *resource_value = resource->value_0C;
 
     if (battle_command_params_apply_to_actor(resource_value, context->inner_24->value_4C) != 0) {
-        Fn80037250Node *node = battle_task_node_create_counted(battle_command_system_camera_task);
-        Fn80037250Payload *payload;
+        BattleCommandSampleStartNode *node = battle_task_node_create_counted(battle_command_system_camera_task);
+        BattleCommandSampleStartPayload *payload;
 
         arena_allocate_filled(&node->payload_24, 0x17C, 0);
         payload = node->payload_24;

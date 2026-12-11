@@ -2,25 +2,25 @@ typedef signed char s8;
 typedef signed short s16;
 typedef int s32;
 
-typedef struct Fn800783A8State {
+typedef struct BattleSlotCommandClassState {
     s32 state;
     char pad_04[0x1C];
-} Fn800783A8State;
+} BattleSlotCommandClassState;
 
-typedef struct Fn800783A8Child {
+typedef struct BattleSlotCommandClassChild {
     char pad_00[0x58];
     s8 field_58;
-} Fn800783A8Child;
+} BattleSlotCommandClassChild;
 
-typedef struct Fn800783A8Record {
+typedef struct BattleSlotCommandClassRecord {
     char pad_00[0xB6];
     s16 field_B6;
     char pad_B8[0x58];
-    Fn800783A8Child* child_110;
-} Fn800783A8Record;
+    BattleSlotCommandClassChild* child_110;
+} BattleSlotCommandClassRecord;
 
-extern Fn800783A8State battle_command_records[];
-extern Fn800783A8Record* battle_members[];
+extern BattleSlotCommandClassState battle_command_records[];
+extern BattleSlotCommandClassRecord* battle_members[];
 extern s8 weapon_records[];
 extern s8 battle_status_effects[];
 

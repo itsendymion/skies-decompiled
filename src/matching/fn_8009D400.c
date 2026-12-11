@@ -2,26 +2,26 @@ typedef signed short s16;
 typedef signed int s32;
 typedef unsigned int u32;
 
-typedef struct Fn8009D294Sequence {
+typedef struct NinjaTreeCountUvsSequence {
     u32 value_00;
     s16 *data_04;
-} Fn8009D294Sequence;
+} NinjaTreeCountUvsSequence;
 
-typedef struct Fn8009D294Object Fn8009D294Object;
+typedef struct NinjaTreeCountUvsObject NinjaTreeCountUvsObject;
 
-struct Fn8009D294Object {
+struct NinjaTreeCountUvsObject {
     u32 flags_00;
-    Fn8009D294Sequence *sequence_04;
+    NinjaTreeCountUvsSequence *sequence_04;
     char pad_08[0x24];
-    Fn8009D294Object *child_2c;
-    Fn8009D294Object *child_30;
+    NinjaTreeCountUvsObject *child_2c;
+    NinjaTreeCountUvsObject *child_30;
 };
 
 extern s32 ninja_chunk_length_words(s32 code);
 
 typedef struct Record { s32 count; s16 *source; s16 *offsets; } Record;
 
-void ninja_tree_record_uvs(Fn8009D294Object *object, Record **records, s16 **offsets) {
+void ninja_tree_record_uvs(NinjaTreeCountUvsObject *object, Record **records, s16 **offsets) {
     s32 opcode;
     s32 blockCount;
     s32 stride;

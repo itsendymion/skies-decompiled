@@ -1,34 +1,34 @@
 typedef unsigned int u32;
 
-typedef struct Fn80047EDCVector {
+typedef struct BattleFragmentsFreeVector {
     float x;
     float y;
     float z;
-} Fn80047EDCVector;
+} BattleFragmentsFreeVector;
 
-typedef struct Fn80047EDCEntry {
+typedef struct BattleFragmentsFreeEntry {
     void *position_data;
     unsigned char *index_data;
     void *attribute_data;
     u32 count;
     void *render_data;
     u32 mode;
-    Fn80047EDCVector origin;
-    Fn80047EDCVector delta;
-    Fn80047EDCVector color;
-} Fn80047EDCEntry;
+    BattleFragmentsFreeVector origin;
+    BattleFragmentsFreeVector delta;
+    BattleFragmentsFreeVector color;
+} BattleFragmentsFreeEntry;
 
-typedef struct Fn80047EDCContainer {
+typedef struct BattleFragmentsFreeContainer {
     u32 count;
-    Fn80047EDCEntry *entries;
-} Fn80047EDCContainer;
+    BattleFragmentsFreeEntry *entries;
+} BattleFragmentsFreeContainer;
 
 extern void *memset(void *destination, int value, unsigned long size);
 extern void arena_free_list0_clone(void *resource);
 
-void battle_fragments_free(Fn80047EDCContainer *container)
+void battle_fragments_free(BattleFragmentsFreeContainer *container)
 {
-    Fn80047EDCEntry *entry;
+    BattleFragmentsFreeEntry *entry;
     u32 i;
 
     if (container != 0) {

@@ -6,27 +6,27 @@ typedef unsigned short u16;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Vec3f801EB01C {
+typedef struct FieldPuzzlePointerTaskVec3f {
     f32 x;
     f32 y;
     f32 z;
-} Vec3f801EB01C;
+} FieldPuzzlePointerTaskVec3f;
 
-typedef struct RouteRecord801EB01C {
+typedef struct FieldPuzzlePointerTaskRouteRecord {
     u8 pad_00[0x24];
     u32 count_24;
     u8 pad_28[8];
     u32 value_30;
-} RouteRecord801EB01C;
+} FieldPuzzlePointerTaskRouteRecord;
 
-typedef struct RouteController801EB01C {
+typedef struct FieldPuzzlePointerTaskRouteController {
     u8 pad_00[0x10];
-    RouteRecord801EB01C *record_10;
-} RouteController801EB01C;
+    FieldPuzzlePointerTaskRouteRecord *record_10;
+} FieldPuzzlePointerTaskRouteController;
 
-typedef struct RouteState801EB01C {
+typedef struct FieldPuzzlePointerTaskRouteState {
     u8 pad_000[0x50];
-    Vec3f801EB01C position_050;
+    FieldPuzzlePointerTaskVec3f position_050;
     u8 pad_05c[0x108];
     f32 value_164;
     u8 pad_168[0xA];
@@ -34,37 +34,37 @@ typedef struct RouteState801EB01C {
     u8 pad_174[0x10];
     s32 enabled_184;
     u8 pad_188[0x40];
-    RouteController801EB01C *controller_1c8;
+    FieldPuzzlePointerTaskRouteController *controller_1c8;
     u8 pad_1cc[0x66];
     u16 index_232;
     u8 pad_234[0x18];
-    Vec3f801EB01C target_24c;
-} RouteState801EB01C;
+    FieldPuzzlePointerTaskVec3f target_24c;
+} FieldPuzzlePointerTaskRouteState;
 
-typedef struct CallbackSource801EB01C {
+typedef struct FieldPuzzlePointerTaskCallbackSource {
     u8 pad_00[0x18];
     u8 flags_18;
-} CallbackSource801EB01C;
+} FieldPuzzlePointerTaskCallbackSource;
 
-typedef struct CallbackTask801EB01C {
+typedef struct FieldPuzzlePointerTaskCallbackTask {
     u8 pad_00[8];
-    CallbackSource801EB01C *source_08;
+    FieldPuzzlePointerTaskCallbackSource *source_08;
     u8 pad_0c[0xC];
     u8 flags_18;
     u8 pad_19[0xB];
-    RouteState801EB01C *route_24;
-} CallbackTask801EB01C;
+    FieldPuzzlePointerTaskRouteState *route_24;
+} FieldPuzzlePointerTaskCallbackTask;
 
-typedef struct RouteGlobal801EB01C {
+typedef struct FieldPuzzlePointerTaskRouteGlobal {
     u8 pad_00[0x38];
-    Vec3f801EB01C position_38;
-} RouteGlobal801EB01C;
+    FieldPuzzlePointerTaskVec3f position_38;
+} FieldPuzzlePointerTaskRouteGlobal;
 
-typedef struct RouteDescriptor801EB01C {
+typedef struct FieldPuzzlePointerTaskRouteDescriptor {
     u32 field_00;
     s32 field_04;
     u32 field_08;
-} RouteDescriptor801EB01C;
+} FieldPuzzlePointerTaskRouteDescriptor;
 
 /*
  * Translation-unit statics at field_puzzle_statics (addressed through the .bss section base).
@@ -72,13 +72,13 @@ typedef struct RouteDescriptor801EB01C {
  * to field_puzzle_controller_task and other functions of the same retail unit.
  */
 static f32 s_tint[3];
-static Vec3f801EB01C s_camera_previous;
-static Vec3f801EB01C s_camera_current;
-static Vec3f801EB01C s_color_24;
-static Vec3f801EB01C s_color_30;
-static RouteDescriptor801EB01C s_descriptors[30];
-static Vec3f801EB01C s_positions[30];
-extern RouteGlobal801EB01C *player_actor;
+static FieldPuzzlePointerTaskVec3f s_camera_previous;
+static FieldPuzzlePointerTaskVec3f s_camera_current;
+static FieldPuzzlePointerTaskVec3f s_color_24;
+static FieldPuzzlePointerTaskVec3f s_color_30;
+static FieldPuzzlePointerTaskRouteDescriptor s_descriptors[30];
+static FieldPuzzlePointerTaskVec3f s_positions[30];
+extern FieldPuzzlePointerTaskRouteGlobal *player_actor;
 extern s32 encounter_gate;
 extern s32 field_puzzle_mode;
 extern s32 field_puzzle_search_held;
@@ -86,13 +86,13 @@ extern s32 field_puzzle_alert_state;
 extern s32 field_puzzle_marker_grown;
 extern s32 field_puzzle_miss_timer;
 
-extern f32 geometry_points_distance(Vec3f801EB01C *first, Vec3f801EB01C *second);
-extern void field_puzzle_lead_motion_machine(RouteState801EB01C *route);
-extern void actor_model_draw(RouteState801EB01C *route,
-                        Vec3f801EB01C *position, s32 descriptor);
-extern s32 field_puzzle_cursor_steer(RouteState801EB01C *route, f32 distance);
-extern s32 route_parameter_count_at_least(RouteState801EB01C *route, u32 threshold);
-extern void field_puzzle_target_path_step(RouteState801EB01C *route, s32 reached);
+extern f32 geometry_points_distance(FieldPuzzlePointerTaskVec3f *first, FieldPuzzlePointerTaskVec3f *second);
+extern void field_puzzle_lead_motion_machine(FieldPuzzlePointerTaskRouteState *route);
+extern void actor_model_draw(FieldPuzzlePointerTaskRouteState *route,
+                        FieldPuzzlePointerTaskVec3f *position, s32 descriptor);
+extern s32 field_puzzle_cursor_steer(FieldPuzzlePointerTaskRouteState *route, f32 distance);
+extern s32 route_parameter_count_at_least(FieldPuzzlePointerTaskRouteState *route, u32 threshold);
+extern void field_puzzle_target_path_step(FieldPuzzlePointerTaskRouteState *route, s32 reached);
 
 /*
  * Matching-only layout aid: GC/1.3.2 lays out .bss statics in first-use order, so this
@@ -121,11 +121,11 @@ void *fn_801EB01C_statics(s32 index)
     return s_positions;
 }
 
-void field_puzzle_pointer_task(CallbackTask801EB01C *task)
+void field_puzzle_pointer_task(FieldPuzzlePointerTaskCallbackTask *task)
 {
-    RouteState801EB01C *route;
-    Vec3f801EB01C global_position;
-    Vec3f801EB01C route_position;
+    FieldPuzzlePointerTaskRouteState *route;
+    FieldPuzzlePointerTaskVec3f global_position;
+    FieldPuzzlePointerTaskVec3f route_position;
     f32 distance;
     s32 reached;
 

@@ -3,76 +3,76 @@ typedef unsigned int u32;
 typedef signed char s8;
 typedef unsigned char u8;
 
-typedef struct Fn8011CC74Task Fn8011CC74Task;
-typedef struct Fn8011CC74Owner Fn8011CC74Owner;
-typedef struct Fn8011CC74ClockHolder Fn8011CC74ClockHolder;
-typedef struct Fn8011CC74Clock Fn8011CC74Clock;
-typedef struct Fn8011CC74Data Fn8011CC74Data;
-typedef struct Fn8011CC74Node Fn8011CC74Node;
-typedef struct Fn8011CC74Sub Fn8011CC74Sub;
+typedef struct ScreenFx1HandlerTask ScreenFx1HandlerTask;
+typedef struct ScreenFx1HandlerOwner ScreenFx1HandlerOwner;
+typedef struct ScreenFx1HandlerClockHolder ScreenFx1HandlerClockHolder;
+typedef struct ScreenFx1HandlerClock ScreenFx1HandlerClock;
+typedef struct ScreenFx1HandlerData ScreenFx1HandlerData;
+typedef struct ScreenFx1HandlerNode ScreenFx1HandlerNode;
+typedef struct ScreenFx1HandlerSub ScreenFx1HandlerSub;
 
-struct Fn8011CC74Task {
+struct ScreenFx1HandlerTask {
     u8 pad_00[0x18];
     u8 flags_18;
     u8 state_19;
     u8 pad_1A;
     u8 timer_1B;
     u8 pad_1C[0x24 - 0x1C];
-    Fn8011CC74Owner *owner_24;
+    ScreenFx1HandlerOwner *owner_24;
 };
 
-struct Fn8011CC74Clock {
+struct ScreenFx1HandlerClock {
     u32 frame_00;
 };
 
-struct Fn8011CC74ClockHolder {
+struct ScreenFx1HandlerClockHolder {
     u8 pad_00[0x10];
-    Fn8011CC74Clock *clock_10;
+    ScreenFx1HandlerClock *clock_10;
 };
 
-struct Fn8011CC74Sub {
+struct ScreenFx1HandlerSub {
     u8 pad_000[0x1A0];
     u32 field_1A0;
 };
 
-struct Fn8011CC74Owner {
+struct ScreenFx1HandlerOwner {
     u8 pad_000[0x1C8];
-    Fn8011CC74ClockHolder *clock_holder_1C8;
+    ScreenFx1HandlerClockHolder *clock_holder_1C8;
     u8 pad_1CC[0x1D8 - 0x1CC];
-    Fn8011CC74Sub *sub_1D8;
+    ScreenFx1HandlerSub *sub_1D8;
     u8 pad_1DC[0x1FA - 0x1DC];
     s8 byte_1FA;
     u8 pad_1FB[0x25C - 0x1FB];
-    Fn8011CC74Data *data_25C;
+    ScreenFx1HandlerData *data_25C;
     u8 pad_260[0x264 - 0x260];
-    Fn8011CC74Node *node_264;
+    ScreenFx1HandlerNode *node_264;
     u8 pad_268[0x26C - 0x268];
     u8 byte_26C;
 };
 
-struct Fn8011CC74Data {
+struct ScreenFx1HandlerData {
     u32 field_00;
     u32 field_04;
     u8 pad_08[0x90 - 0x08];
 };
 
-struct Fn8011CC74Node {
+struct ScreenFx1HandlerNode {
     u8 pad_00[0x24];
-    Fn8011CC74Data *data_24;
-    Fn8011CC74Owner *owner_28;
-    Fn8011CC74Task *task_2C;
+    ScreenFx1HandlerData *data_24;
+    ScreenFx1HandlerOwner *owner_28;
+    ScreenFx1HandlerTask *task_2C;
 };
 
 extern void *task_layer6;
 
-extern Fn8011CC74Data *arena_allocate_counted_list0(s32 heap, u32 size);
+extern ScreenFx1HandlerData *arena_allocate_counted_list0(s32 heap, u32 size);
 extern void arena_free_list0(void *resource);
-extern void actor_script_state_create(Fn8011CC74Task *task);
-extern void script_handler_install(Fn8011CC74Owner *owner, s32 id, void *callback);
-extern void script_actor_step(Fn8011CC74Owner *owner);
-extern void actor_script_state_free(Fn8011CC74Owner *owner);
-extern void screen_effect_snapshot_params(Fn8011CC74Owner *owner, Fn8011CC74Data *data);
-extern Fn8011CC74Node *task_create_payload_after_parent(void *allocator, void *callback, s32 size);
+extern void actor_script_state_create(ScreenFx1HandlerTask *task);
+extern void script_handler_install(ScreenFx1HandlerOwner *owner, s32 id, void *callback);
+extern void script_actor_step(ScreenFx1HandlerOwner *owner);
+extern void actor_script_state_free(ScreenFx1HandlerOwner *owner);
+extern void screen_effect_snapshot_params(ScreenFx1HandlerOwner *owner, ScreenFx1HandlerData *data);
+extern ScreenFx1HandlerNode *task_create_payload_after_parent(void *allocator, void *callback, s32 size);
 extern s32 screen_fx1_callback0_stub(void);
 extern s32 screen_fx1_callback13_stub(void);
 extern s32 screen_fx1_overlay_step(void);
@@ -81,10 +81,10 @@ extern s32 screen_fx1_overlay_step(void);
    waits for owner clock frame 0x17, allocates the 0x90-byte render record,
    starts the full-screen overlay draw task screen_fx1_overlay_step when the owner's
    latch is set, and frees everything in state 0xFF. */
-void screen_fx1_handler(Fn8011CC74Task *task) {
-    Fn8011CC74Owner *owner;
-    Fn8011CC74Data *data;
-    Fn8011CC74Node *node;
+void screen_fx1_handler(ScreenFx1HandlerTask *task) {
+    ScreenFx1HandlerOwner *owner;
+    ScreenFx1HandlerData *data;
+    ScreenFx1HandlerNode *node;
     s32 state;
 
     owner = task->owner_24;

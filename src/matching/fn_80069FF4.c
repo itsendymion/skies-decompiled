@@ -4,25 +4,25 @@ typedef signed short s16;
 typedef signed int s32;
 typedef unsigned int u32;
 
-typedef struct Fn80069FF4Inner {
+typedef struct BattleActionEffect1eOrStatusRollInner {
     u8 pad_00[0x1C];
     u32 flags_1C;
-} Fn80069FF4Inner;
+} BattleActionEffect1eOrStatusRollInner;
 
-typedef struct Fn80069FF4Object {
+typedef struct BattleActionEffect1eOrStatusRollObject {
     u8 pad_00[0x3C];
     s32 field_3C;
     u8 pad_40[4];
     s16 field_44;
-} Fn80069FF4Object;
+} BattleActionEffect1eOrStatusRollObject;
 
-typedef struct Fn80069FF4Owner {
+typedef struct BattleActionEffect1eOrStatusRollOwner {
     u8 pad_00[0x24];
-    Fn80069FF4Object *object_24;
-} Fn80069FF4Owner;
+    BattleActionEffect1eOrStatusRollObject *object_24;
+} BattleActionEffect1eOrStatusRollOwner;
 
-extern Fn80069FF4Owner *battle_piece_tasks[];
-extern Fn80069FF4Inner *battle_members[];
+extern BattleActionEffect1eOrStatusRollOwner *battle_piece_tasks[];
+extern BattleActionEffect1eOrStatusRollInner *battle_members[];
 extern void battle_action_status_roll(u32 arg0, s16 index, u32 arg2, s8 code);
 
 void battle_action_effect_1e_or_status_roll(u32 arg0, s16 index, u32 arg2, s8 code)

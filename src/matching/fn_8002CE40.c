@@ -7,9 +7,9 @@ typedef struct {
     short value_y;
     char pad3[0x50];
     short delta_y;
-} Obj8002CE40;
+} BattleEffectHandlerKind24Obj;
 
-extern Obj8002CE40* battle_members[];
+extern BattleEffectHandlerKind24Obj* battle_members[];
 
 /*
  * Effect handler for kind 24 of battle_effect_handlers, called by
@@ -17,7 +17,7 @@ extern Obj8002CE40* battle_members[];
  * six-entry stats (modifier +0xA2, derived +0x96).
  */
 void battle_effect_handler_kind_24(void* unused, short index) {
-    Obj8002CE40* obj;
+    BattleEffectHandlerKind24Obj* obj;
     int delta;
 
     (void)unused;

@@ -3,29 +3,29 @@ typedef unsigned short u16;
 typedef signed short s16;
 typedef signed int s32;
 
-typedef struct Fn801B571CPayload24 {
+typedef struct ShopStatComparisonSetItemPayload24 {
     u8 pad_00[0x10];
     s32 field_10;
-} Fn801B571CPayload24;
+} ShopStatComparisonSetItemPayload24;
 
-typedef struct Fn801B571CPayload28 {
+typedef struct ShopStatComparisonSetItemPayload28 {
     u8 pad_00[0x52];
     u16 field_52;
     u8 pad_54[2];
     u16 field_56;
-} Fn801B571CPayload28;
+} ShopStatComparisonSetItemPayload28;
 
-typedef struct Fn801B571CState {
+typedef struct ShopStatComparisonSetItemState {
     u8 pad_00[0x24];
-    Fn801B571CPayload24 *payload24;
-    Fn801B571CPayload28 *payload28;
-} Fn801B571CState;
+    ShopStatComparisonSetItemPayload24 *payload24;
+    ShopStatComparisonSetItemPayload28 *payload28;
+} ShopStatComparisonSetItemState;
 
-extern s32 panel_record_is_animating(Fn801B571CPayload28 *payload);
-extern void panel_record_finish_animation(Fn801B571CPayload28 *payload);
+extern s32 panel_record_is_animating(ShopStatComparisonSetItemPayload28 *payload);
+extern void panel_record_finish_animation(ShopStatComparisonSetItemPayload28 *payload);
 extern s16 item_category(s16 value);
 
-void shop_stat_comparison_set_item(Fn801B571CState *self, u16 value) {
+void shop_stat_comparison_set_item(ShopStatComparisonSetItemState *self, u16 value) {
     u8 category;
 
     if (panel_record_is_animating(self->payload28) != 0) {

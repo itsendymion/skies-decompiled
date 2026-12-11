@@ -4,16 +4,16 @@ typedef signed short s16;
 typedef signed int s32;
 typedef float f32;
 
-typedef struct Vec3f80224D08 {
+typedef struct GroundProbeSegmentVec3f {
     f32 x, y, z;
-} Vec3f80224D08;
+} GroundProbeSegmentVec3f;
 
-typedef struct Vec3Pair80224D08 {
-    Vec3f80224D08 first;
-    Vec3f80224D08 second;
-} Vec3Pair80224D08;
+typedef struct GroundProbeSegmentVec3Pair {
+    GroundProbeSegmentVec3f first;
+    GroundProbeSegmentVec3f second;
+} GroundProbeSegmentVec3Pair;
 
-typedef struct CollisionState80224D08 {
+typedef struct GroundProbeSegmentCollisionState {
     u8 pad_00[0x28];
     u16 pool_selector_28;
     u16 resource_selector_2A;
@@ -21,31 +21,31 @@ typedef struct CollisionState80224D08 {
     s16 resource_index_2E;
     u16 flags_30;
     u16 pad_32;
-} CollisionState80224D08;
+} GroundProbeSegmentCollisionState;
 
-typedef struct CollisionPoolEntry80224D08 {
+typedef struct GroundProbeSegmentCollisionPoolEntry {
     void *allocation_00;
     u8 pad_04[4];
     u16 selector_08;
     u8 pad_0A[6];
-} CollisionPoolEntry80224D08;
+} GroundProbeSegmentCollisionPoolEntry;
 
-typedef struct CollisionPoolScan80224D08 {
-    CollisionPoolEntry80224D08 *entry;
+typedef struct GroundProbeSegmentCollisionPoolScan {
+    GroundProbeSegmentCollisionPoolEntry *entry;
     s32 active;
-} CollisionPoolScan80224D08;
+} GroundProbeSegmentCollisionPoolScan;
 
 extern s16 collision_pools_registered;
-extern CollisionPoolEntry80224D08 *collision_pool_table;
-extern s32 ground_probe_pool_state(void *, CollisionState80224D08 *, Vec3f80224D08 *,
-                       CollisionPoolEntry80224D08 *);
+extern GroundProbeSegmentCollisionPoolEntry *collision_pool_table;
+extern s32 ground_probe_pool_state(void *, GroundProbeSegmentCollisionState *, GroundProbeSegmentVec3f *,
+                       GroundProbeSegmentCollisionPoolEntry *);
 
-s32 ground_probe_segment(void *context, Vec3f80224D08 *first,
-                Vec3f80224D08 *second, CollisionState80224D08 *state)
+s32 ground_probe_segment(void *context, GroundProbeSegmentVec3f *first,
+                GroundProbeSegmentVec3f *second, GroundProbeSegmentCollisionState *state)
 {
-    CollisionState80224D08 local;
-    Vec3Pair80224D08 positions;
-    CollisionPoolScan80224D08 scan;
+    GroundProbeSegmentCollisionState local;
+    GroundProbeSegmentVec3Pair positions;
+    GroundProbeSegmentCollisionPoolScan scan;
     s32 index;
     s16 invalid;
     s32 result;

@@ -4,33 +4,33 @@ typedef signed int s32;
 typedef unsigned char u8;
 typedef unsigned int u32;
 
-typedef struct Fn8012A26CSlot {
+typedef struct ShipRouteSegmentEndSlot {
     char pad_00[0x08];
     void *payload_08;
-} Fn8012A26CSlot;
+} ShipRouteSegmentEndSlot;
 
-typedef struct Fn8012A26CRow {
+typedef struct ShipRouteSegmentEndRow {
     char pad_00[0x2E];
     s16 state_2E;
     char pad_30[0x0E];
-} Fn8012A26CRow;
+} ShipRouteSegmentEndRow;
 
-typedef struct Fn8012A26CScreen {
+typedef struct ShipRouteSegmentEndScreen {
     char pad_00[0xC5C];
     s32 pending_C5C;
-} Fn8012A26CScreen;
+} ShipRouteSegmentEndScreen;
 
 extern u8 party_route[];
 extern s32 field_after_ship_battle;
 extern s32 ship_route_entries_pending;
-extern Fn8012A26CSlot ship_route_table[];
+extern ShipRouteSegmentEndSlot ship_route_table[];
 extern s32 ship_route_entry_count;
 extern void *ship_scene_camera;
 extern s32 player_control_locked;
 extern s32 field_menu_allowed;
 extern s32 ship_route_entry_index;
-extern Fn8012A26CRow *ship_battle_table;
-extern Fn8012A26CScreen field_script_state;
+extern ShipRouteSegmentEndRow *ship_battle_table;
+extern ShipRouteSegmentEndScreen field_script_state;
 
 extern void ship_gauge_windows_shutdown(void);
 extern void ship_battle_distribute_results(void);

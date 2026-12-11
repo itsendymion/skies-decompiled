@@ -4,36 +4,36 @@ typedef unsigned char u8;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn800CD56CTask Fn800CD56CTask;
-typedef struct Fn800CD56CState Fn800CD56CState;
-typedef struct Fn800CD56CRoute Fn800CD56CRoute;
-typedef struct Fn800CD56CResource Fn800CD56CResource;
-typedef struct Fn800CD56CAnimation Fn800CD56CAnimation;
+typedef struct LobbedFragmentTaskTask LobbedFragmentTaskTask;
+typedef struct LobbedFragmentTaskState LobbedFragmentTaskState;
+typedef struct LobbedFragmentTaskRoute LobbedFragmentTaskRoute;
+typedef struct LobbedFragmentTaskResource LobbedFragmentTaskResource;
+typedef struct LobbedFragmentTaskAnimation LobbedFragmentTaskAnimation;
 
-struct Fn800CD56CTask {
+struct LobbedFragmentTaskTask {
     u8 pad_00[0x08];
-    Fn800CD56CState *state_08;
+    LobbedFragmentTaskState *state_08;
     u8 pad_0C[0x0D];
     u8 status_19;
     u8 pad_1A[0x0A];
-    Fn800CD56CRoute *route_24;
+    LobbedFragmentTaskRoute *route_24;
 };
 
-struct Fn800CD56CState {
+struct LobbedFragmentTaskState {
     u8 pad_00[0x18];
     u8 flags_18;
 };
 
-struct Fn800CD56CResource {
+struct LobbedFragmentTaskResource {
     u8 pad_00[0x18];
     s16 frame_count_18;
 };
 
-struct Fn800CD56CAnimation {
+struct LobbedFragmentTaskAnimation {
     s16 frame;
 };
 
-struct Fn800CD56CRoute {
+struct LobbedFragmentTaskRoute {
     u8 pad_000[0x1C];
     f32 field_01C;
     u8 pad_020[0x18];
@@ -63,18 +63,18 @@ struct Fn800CD56CRoute {
     s32 field_180;
     u8 pad_184[0x28];
     void *field_1AC;
-    Fn800CD56CAnimation *field_1B0;
+    LobbedFragmentTaskAnimation *field_1B0;
 };
 
-extern void route_task_release_models(Fn800CD56CTask *task);
-extern void lobbed_fragment_setup(Fn800CD56CRoute *route);
-extern int route_update_simple_draw_and_animate(Fn800CD56CRoute *route);
-extern int route_object_draw_plain_wrapped(Fn800CD56CRoute *route);
+extern void route_task_release_models(LobbedFragmentTaskTask *task);
+extern void lobbed_fragment_setup(LobbedFragmentTaskRoute *route);
+extern int route_update_simple_draw_and_animate(LobbedFragmentTaskRoute *route);
+extern int route_object_draw_plain_wrapped(LobbedFragmentTaskRoute *route);
 extern const f32 lbl_803492E8;
 
-void lobbed_fragment_task(Fn800CD56CTask *task) {
-    Fn800CD56CState *state = task->state_08;
-    Fn800CD56CRoute *route = task->route_24;
+void lobbed_fragment_task(LobbedFragmentTaskTask *task) {
+    LobbedFragmentTaskState *state = task->state_08;
+    LobbedFragmentTaskRoute *route = task->route_24;
 
     if ((state->flags_18 & 0x40) != 0) {
         task->status_19 = 0xFF;
@@ -91,7 +91,7 @@ void lobbed_fragment_task(Fn800CD56CTask *task) {
             route_update_simple_draw_and_animate(route);
             route->field_1B0->frame++;
             if (route->field_1B0->frame >=
-                ((Fn800CD56CResource *)route->field_1AC)->frame_count_18) {
+                ((LobbedFragmentTaskResource *)route->field_1AC)->frame_count_18) {
                 route->field_1B0->frame = 0;
             }
         } else {

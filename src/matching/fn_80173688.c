@@ -1,34 +1,34 @@
 typedef unsigned char u8;
 typedef unsigned int u32;
 
-typedef struct Fn80173688Record {
+typedef struct ConfirmScreenStepSelectionRecord {
     u32 field_00;
     u32 field_04;
     u32 field_08;
     u32 field_0C;
-} Fn80173688Record;
+} ConfirmScreenStepSelectionRecord;
 
-typedef struct Fn80173688Owner {
+typedef struct ConfirmScreenStepSelectionOwner {
     u8 pad_00[0x24];
-    Fn80173688Record **slot_24;
-} Fn80173688Owner;
+    ConfirmScreenStepSelectionRecord **slot_24;
+} ConfirmScreenStepSelectionOwner;
 
-typedef struct Fn80173688Payload {
+typedef struct ConfirmScreenStepSelectionPayload {
     u32 state_00;
-} Fn80173688Payload;
+} ConfirmScreenStepSelectionPayload;
 
-typedef struct Fn80173688Task {
+typedef struct ConfirmScreenStepSelectionTask {
     u8 pad_00[0x24];
-    Fn80173688Payload *payload_24;
-} Fn80173688Task;
+    ConfirmScreenStepSelectionPayload *payload_24;
+} ConfirmScreenStepSelectionTask;
 
-typedef struct Fn80173688Global {
+typedef struct ConfirmScreenStepSelectionGlobal {
     u8 pad_000[0x1A8];
-    Fn80173688Task *task_1A8;
-} Fn80173688Global;
+    ConfirmScreenStepSelectionTask *task_1A8;
+} ConfirmScreenStepSelectionGlobal;
 
-extern Fn80173688Global menu_screen_table;
-extern Fn80173688Owner *field_menu_root;
+extern ConfirmScreenStepSelectionGlobal menu_screen_table;
+extern ConfirmScreenStepSelectionOwner *field_menu_root;
 extern void *lbl_80347154;
 
 extern int menu_input_fires(void *manager, int slot);
@@ -36,7 +36,7 @@ extern int menu_mask_next_enabled(u32 mask, int step, int value, int minimum, in
 extern void *field_menu_resolve_resource_slot(int slot);
 
 int confirm_screen_step_selection(void) {
-    Fn80173688Record *record = field_menu_root->slot_24[0];
+    ConfirmScreenStepSelectionRecord *record = field_menu_root->slot_24[0];
 
     menu_screen_table.task_1A8->payload_24->state_00 = 1;
 

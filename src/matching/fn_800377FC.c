@@ -3,17 +3,17 @@ typedef signed int s32;
 typedef unsigned int u32;
 typedef unsigned char u8;
 
-typedef struct Fn800377FC {
+typedef struct BattleCommandAllocatePayloadSecondRecord {
     s16 field_00;
     s16 field_02;
     char pad_04[4];
     s32 size_08;
     void* payload_0C;
-} Fn800377FC;
+} BattleCommandAllocatePayloadSecondRecord;
 
 extern int arena_allocate_filled(void**, int, u8);
 
-s32 battle_command_allocate_payload_second(Fn800377FC* self) {
+s32 battle_command_allocate_payload_second(BattleCommandAllocatePayloadSecondRecord* self) {
     u32 key = ((u32)self->field_02 << 16) | (u32)self->field_00;
     s32 size;
 

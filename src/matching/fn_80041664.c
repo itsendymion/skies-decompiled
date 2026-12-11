@@ -9,18 +9,18 @@ typedef struct {
     float z;
 } Vec3;
 
-typedef struct Fn80041664State Fn80041664State;
+typedef struct BattleModelProjectileTaskState BattleModelProjectileTaskState;
 
 typedef struct {
     u32 pad_00;
     u32 count_04;
-} Fn80041664Auxiliary;
+} BattleModelProjectileTaskAuxiliary;
 
 typedef struct {
     void *object_00;
     void *context_04;
     void *value_08;
-    Fn80041664Auxiliary *auxiliary_0C;
+    BattleModelProjectileTaskAuxiliary *auxiliary_0C;
     void *nested_10;
     u8 pad_14[2];
     s16 value_16;
@@ -31,20 +31,20 @@ typedef struct {
     u8 pad_40[4];
     u8 output_44;
     u8 pad_45[7];
-    Fn80041664State *state_4C;
+    BattleModelProjectileTaskState *state_4C;
     void *resource_50;
     int marker_54;
-} Fn80041664Payload;
+} BattleModelProjectileTaskPayload;
 
 typedef struct {
     u8 pad_00[0x18];
     u8 flags_18;
     u8 state_19;
     u8 pad_1A[0x0A];
-    Fn80041664Payload *payload_24;
-} Fn80041664Task;
+    BattleModelProjectileTaskPayload *payload_24;
+} BattleModelProjectileTaskTask;
 
-struct Fn80041664State {
+struct BattleModelProjectileTaskState {
     s16 frame_00;
     s16 count_02;
     void *context_04;
@@ -86,13 +86,13 @@ struct Fn80041664State {
 typedef struct {
     u8 pad_00[0x1C4];
     int pending_1C4;
-} Fn80041664Globals;
+} BattleModelProjectileTaskGlobals;
 
 typedef struct {
     u32 words[10];
 } RenderContext;
 
-extern Fn80041664Globals battle_state;
+extern BattleModelProjectileTaskGlobals battle_state;
 extern float lbl_80348638;
 extern float lbl_80348648;
 extern double lbl_80348650;
@@ -119,18 +119,18 @@ extern void draw_context_init_default(RenderContext *context);
 extern void battle_effect_render_context_init(RenderContext *context, float progress, u32 flags, u8 *output);
 extern int draw_context_push(RenderContext *context);
 extern void render_texture_select_list(void *value);
-extern void battle_model_reference_draw_blended(Fn80041664Payload *, int, void *, void *, void *, float);
-extern void battle_model_reference_draw_with_motion(Fn80041664Payload *, int, void *, void *, void *, float);
+extern void battle_model_reference_draw_blended(BattleModelProjectileTaskPayload *, int, void *, void *, void *, float);
+extern void battle_model_reference_draw_with_motion(BattleModelProjectileTaskPayload *, int, void *, void *, void *, float);
 extern void draw_context_pop(int value);
-extern void battle_trail_task_spawn_from_record(Fn80041664Task *task);
+extern void battle_trail_task_spawn_from_record(BattleModelProjectileTaskTask *task);
 extern void battle_motion_matrix_remove_by_node(void *object, void *resource, u16 value);
 extern void arena_free_list0_clone(void *value);
 extern void battle_command_task_abort_check(void *callback, u8 *state);
 
-void battle_model_projectile_task(Fn80041664Task *task)
+void battle_model_projectile_task(BattleModelProjectileTaskTask *task)
 {
-    Fn80041664Payload *payload = task->payload_24;
-    Fn80041664State *state = payload->state_4C;
+    BattleModelProjectileTaskPayload *payload = task->payload_24;
+    BattleModelProjectileTaskState *state = payload->state_4C;
 
     switch (task->state_19) {
     case 0:

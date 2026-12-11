@@ -4,23 +4,23 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef float f32;
 
-typedef struct Fn801D3360Vec3 {
+typedef struct ModelProbeTriangleUnderVec3 {
     f32 x;
     f32 y;
     f32 z;
-} Fn801D3360Vec3;
+} ModelProbeTriangleUnderVec3;
 
-typedef struct Fn801D3360Vec2 {
+typedef struct ModelProbeTriangleUnderVec2 {
     f32 x;
     f32 y;
-} Fn801D3360Vec2;
+} ModelProbeTriangleUnderVec2;
 
-typedef struct Fn801D3360Corner {
+typedef struct ModelProbeTriangleUnderCorner {
     u16 index;
     s16 flag;
-} Fn801D3360Corner;
+} ModelProbeTriangleUnderCorner;
 
-typedef struct Fn801D3360Mesh {
+typedef struct ModelProbeTriangleUnderMesh {
     f32 x_00;
     f32 y_04;
     f32 z_08;
@@ -29,53 +29,53 @@ typedef struct Fn801D3360Mesh {
     s32 strip_count_14;
     u8 pad_18[0x40];
     u16 strips_58[1];
-} Fn801D3360Mesh;
+} ModelProbeTriangleUnderMesh;
 
-typedef struct Fn801D3360Hit {
-    Fn801D3360Vec3 first_00;
-    Fn801D3360Vec3 second_0C;
-    Fn801D3360Vec3 third_18;
+typedef struct ModelProbeTriangleUnderHit {
+    ModelProbeTriangleUnderVec3 first_00;
+    ModelProbeTriangleUnderVec3 second_0C;
+    ModelProbeTriangleUnderVec3 third_18;
     u16 flag_24;
     u8 pad_26[0xC];
     s16 selector_32;
-} Fn801D3360Hit;
+} ModelProbeTriangleUnderHit;
 
-typedef struct Fn801D3360Node Fn801D3360Node;
+typedef struct ModelProbeTriangleUnderNode ModelProbeTriangleUnderNode;
 
-struct Fn801D3360Node {
-    Fn801D3360Mesh *mesh_00;
+struct ModelProbeTriangleUnderNode {
+    ModelProbeTriangleUnderMesh *mesh_00;
     s16 field_04;
     s16 selector_06;
-    Fn801D3360Vec3 position_08;
+    ModelProbeTriangleUnderVec3 position_08;
     s32 rotation_14[3];
-    Fn801D3360Vec3 scale_20;
-    Fn801D3360Node *child_2C;
-    Fn801D3360Node *next_30;
+    ModelProbeTriangleUnderVec3 scale_20;
+    ModelProbeTriangleUnderNode *child_2C;
+    ModelProbeTriangleUnderNode *next_30;
 };
 
 extern void render_matrix_push(void);
 extern void light_bank1_to_view_space(void);
 extern void light_bank2_to_view_space(void);
-extern void render_matrix_current_translate(Fn801D3360Vec3 *position);
+extern void render_matrix_current_translate(ModelProbeTriangleUnderVec3 *position);
 extern void render_matrix_current_rotate_euler(s32 *rotation, s32 repeat_z);
-extern void render_matrix_current_scale(Fn801D3360Vec3 *scale);
+extern void render_matrix_current_scale(ModelProbeTriangleUnderVec3 *scale);
 extern s32 render_matrix_invert(void *matrix);
-extern void render_matrix_transform_point(s32 matrix, Fn801D3360Vec3 *input, Fn801D3360Vec3 *output);
+extern void render_matrix_transform_point(s32 matrix, ModelProbeTriangleUnderVec3 *input, ModelProbeTriangleUnderVec3 *output);
 extern void render_matrix_pop(void);
-extern s32 triangle_contains_xz(Fn801D3360Vec2 *point, Fn801D3360Vec3 *first, Fn801D3360Vec3 *second, Fn801D3360Vec3 *third);
+extern s32 triangle_contains_xz(ModelProbeTriangleUnderVec2 *point, ModelProbeTriangleUnderVec3 *first, ModelProbeTriangleUnderVec3 *second, ModelProbeTriangleUnderVec3 *third);
 
-s32 model_probe_triangle_under(Fn801D3360Vec3 *input, Fn801D3360Node *node, Fn801D3360Hit *hit)
+s32 model_probe_triangle_under(ModelProbeTriangleUnderVec3 *input, ModelProbeTriangleUnderNode *node, ModelProbeTriangleUnderHit *hit)
 {
-    Fn801D3360Vec3 transformed;
-    Fn801D3360Vec2 point;
+    ModelProbeTriangleUnderVec3 transformed;
+    ModelProbeTriangleUnderVec2 point;
     s32 strips;
     u16 *p;
-    Fn801D3360Mesh *mesh;
+    ModelProbeTriangleUnderMesh *mesh;
     f32 *vertices;
     s32 triangles;
-    Fn801D3360Vec3 *first;
-    Fn801D3360Vec3 *second;
-    Fn801D3360Vec3 *third;
+    ModelProbeTriangleUnderVec3 *first;
+    ModelProbeTriangleUnderVec3 *second;
+    ModelProbeTriangleUnderVec3 *third;
     s32 found;
     s32 a;
     s32 b;
@@ -114,13 +114,13 @@ s32 model_probe_triangle_under(Fn801D3360Vec3 *input, Fn801D3360Node *node, Fn80
                         b = p[2];
                         c = p[4];
                         flag = *(s16 *)(p + 5);
-                        second = (Fn801D3360Vec3 *)&vertices[b];
+                        second = (ModelProbeTriangleUnderVec3 *)&vertices[b];
                         if (flag < 0) {
-                            first = (Fn801D3360Vec3 *)&vertices[c];
-                            third = (Fn801D3360Vec3 *)&vertices[a];
+                            first = (ModelProbeTriangleUnderVec3 *)&vertices[c];
+                            third = (ModelProbeTriangleUnderVec3 *)&vertices[a];
                         } else {
-                            first = (Fn801D3360Vec3 *)&vertices[a];
-                            third = (Fn801D3360Vec3 *)&vertices[c];
+                            first = (ModelProbeTriangleUnderVec3 *)&vertices[a];
+                            third = (ModelProbeTriangleUnderVec3 *)&vertices[c];
                         }
                         found = triangle_contains_xz(&point, first, second, third);
                         if (found != 0) {

@@ -4,17 +4,17 @@ typedef unsigned short u16;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn800C7230Task Fn800C7230Task;
-typedef struct Fn800C7230Route Fn800C7230Route;
+typedef struct PlayerCentredObjectTaskTask PlayerCentredObjectTaskTask;
+typedef struct PlayerCentredObjectTaskRoute PlayerCentredObjectTaskRoute;
 
-struct Fn800C7230Task {
+struct PlayerCentredObjectTaskTask {
     u8 pad_00[0x19];
     u8 state_19;
     u8 pad_1A[0xA];
-    Fn800C7230Route *route_24;
+    PlayerCentredObjectTaskRoute *route_24;
 };
 
-struct Fn800C7230Route {
+struct PlayerCentredObjectTaskRoute {
     u8 pad_000[0x8];
     u32 field_008;
     u8 pad_00C[0x0C];
@@ -31,36 +31,36 @@ struct Fn800C7230Route {
     u16 field_176;
 };
 
-typedef struct Fn800C7230Global {
+typedef struct PlayerCentredObjectTaskGlobal {
     u8 pad_00[0x38];
     f32 field_038;
     f32 field_03C;
     f32 field_040;
-} Fn800C7230Global;
+} PlayerCentredObjectTaskGlobal;
 
 extern const f32 lbl_8034917C;
 extern const f32 lbl_803491A4;
 extern const f32 lbl_803491A8;
 extern f32 fog_near;
 extern f32 fog_far;
-extern Fn800C7230Global *player_actor;
+extern PlayerCentredObjectTaskGlobal *player_actor;
 extern u8 scene_lights[];
 
-extern void clip_planes_push(Fn800C7230Task *task);
+extern void clip_planes_push(PlayerCentredObjectTaskTask *task);
 extern void clip_planes_set(f32 x, f32 y);
 extern void clip_planes_pop(void);
 extern void scene_light_restore_set(void);
 extern void scene_light_save_set(void);
 extern void scene_light_set_ambient(f32 x, f32 y, f32 z);
-extern void route_object_draw_plain_wrapped(Fn800C7230Route *route);
-extern void route_task_release(Fn800C7230Task *task);
+extern void route_object_draw_plain_wrapped(PlayerCentredObjectTaskRoute *route);
+extern void route_task_release(PlayerCentredObjectTaskTask *task);
 extern void texture_cache_release_list(void *resource, s32 mode);
 extern void texture_cache_register_list(void *resource);
 extern void view_set_near_far(f32 x, f32 y);
 
-void player_centred_object_task(Fn800C7230Task *task)
+void player_centred_object_task(PlayerCentredObjectTaskTask *task)
 {
-    Fn800C7230Route *route;
+    PlayerCentredObjectTaskRoute *route;
 
     clip_planes_push(task);
     fog_near = lbl_803491A4;

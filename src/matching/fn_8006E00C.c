@@ -3,28 +3,28 @@ typedef int s32;
 typedef unsigned char u8;
 typedef unsigned int u32;
 
-typedef struct Fn8006E00CEntry {
+typedef struct BattleLoaderFetchCharacterFilesTaskEntry {
     s32 field_00;
     void *field_04;
     char field_08[0x10];
     void *field_18;
-} Fn8006E00CEntry;
+} BattleLoaderFetchCharacterFilesTaskEntry;
 
-typedef struct Fn8006E00CWork {
+typedef struct BattleLoaderFetchCharacterFilesTaskWork {
     char pad_00[0x4];
-    Fn8006E00CEntry *entries_04;
+    BattleLoaderFetchCharacterFilesTaskEntry *entries_04;
     void *owner_08;
     char path_0C[0x80];
     s16 index_8C;
-} Fn8006E00CWork;
+} BattleLoaderFetchCharacterFilesTaskWork;
 
-typedef struct Fn8006E00CTask {
+typedef struct BattleLoaderFetchCharacterFilesTaskTask {
     char pad_00[0x18];
     u8 flags_18;
     u8 state_19;
     char pad_1A[0xA];
-    Fn8006E00CWork *work_24;
-} Fn8006E00CTask;
+    BattleLoaderFetchCharacterFilesTaskWork *work_24;
+} BattleLoaderFetchCharacterFilesTaskTask;
 
 extern char battle_character_loader_prefix[];
 extern const char lbl_803489E8;
@@ -44,8 +44,8 @@ extern char *fn_8025F120(char *dst, const char *src);
 /* Loader task callback (battle_start_character_file_loader): like battle_loader_read_registry_files_task, but takes an entry
    from the ARAM resource table when present and does not publish to the
    battle_state arrays. */
-void battle_loader_fetch_character_files_task(Fn8006E00CTask *task) {
-    Fn8006E00CWork *work;
+void battle_loader_fetch_character_files_task(BattleLoaderFetchCharacterFilesTaskTask *task) {
+    BattleLoaderFetchCharacterFilesTaskWork *work;
 
     work = task->work_24;
     switch (task->state_19) {

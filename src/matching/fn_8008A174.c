@@ -1,19 +1,19 @@
 typedef signed char s8;
 typedef unsigned int u32;
 
-typedef struct Fn8008A174Record {
+typedef struct BattleEnemySlotChooseTargetRecord {
     char pad_00[0x1C];
     u32 flags;
-} Fn8008A174Record;
+} BattleEnemySlotChooseTargetRecord;
 
-typedef struct Fn8008A174State {
+typedef struct BattleEnemySlotChooseTargetState {
     int state;
     s8 value;
     char pad_05[0x1B];
-} Fn8008A174State;
+} BattleEnemySlotChooseTargetState;
 
-extern Fn8008A174Record* battle_members[];
-extern Fn8008A174State battle_command_records[];
+extern BattleEnemySlotChooseTargetRecord* battle_members[];
+extern BattleEnemySlotChooseTargetState battle_command_records[];
 
 extern int battle_board_pick_first_valid_candidate(int index, int mode);
 extern int battle_piece_validate_candidate(int index, int value);

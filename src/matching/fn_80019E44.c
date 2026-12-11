@@ -1,51 +1,51 @@
 typedef signed short s16;
 
-typedef struct Fn80019E44State {
+typedef struct BattleCharacterHandlerBootstrapDrawBState {
     char pad_00[0x2];
     s16 field_02;
     char pad_04[0x0E];
     s16 state_12;
     char pad_14[0xD4];
     s16 field_E8;
-} Fn80019E44State;
+} BattleCharacterHandlerBootstrapDrawBState;
 
-typedef struct Fn80019E44Inner {
+typedef struct BattleCharacterHandlerBootstrapDrawBInner {
     char pad_00[0x4C];
-    Fn80019E44State *state_4C;
-} Fn80019E44Inner;
+    BattleCharacterHandlerBootstrapDrawBState *state_4C;
+} BattleCharacterHandlerBootstrapDrawBInner;
 
-typedef struct Fn80019E44Object {
+typedef struct BattleCharacterHandlerBootstrapDrawBObject {
     char pad_00[0x24];
-    Fn80019E44Inner *inner_24;
-} Fn80019E44Object;
+    BattleCharacterHandlerBootstrapDrawBInner *inner_24;
+} BattleCharacterHandlerBootstrapDrawBObject;
 
-typedef struct Fn80019E44Payload {
+typedef struct BattleCharacterHandlerBootstrapDrawBPayload {
     char pad_00[0x4];
-    Fn80019E44Object *object_04;
-    Fn80019E44Object *object_08;
+    BattleCharacterHandlerBootstrapDrawBObject *object_04;
+    BattleCharacterHandlerBootstrapDrawBObject *object_08;
     s16 field_0C;
     s16 field_0E;
-} Fn80019E44Payload;
+} BattleCharacterHandlerBootstrapDrawBPayload;
 
-typedef struct Fn80019E44Task {
+typedef struct BattleCharacterHandlerBootstrapDrawBTask {
     char pad_00[0x24];
-    Fn80019E44Payload *payload_24;
-} Fn80019E44Task;
+    BattleCharacterHandlerBootstrapDrawBPayload *payload_24;
+} BattleCharacterHandlerBootstrapDrawBTask;
 
 extern void *task_layer4;
 
 extern void battle_character_motion_sequence_task(void);
-extern Fn80019E44Task *task_set_task(void *owner, void (*callback)(void));
+extern BattleCharacterHandlerBootstrapDrawBTask *task_set_task(void *owner, void (*callback)(void));
 extern int arena_allocate_filled(void * *out, int size, unsigned char value);
-extern void battle_character_draw_and_advance(Fn80019E44Object *object, s16 field_E8, int arg2,
+extern void battle_character_draw_and_advance(BattleCharacterHandlerBootstrapDrawBObject *object, s16 field_E8, int arg2,
                        int arg3, s16 field_02);
 
-void battle_character_handler_bootstrap_draw_b(Fn80019E44Object *object) {
-    Fn80019E44State *state = object->inner_24->state_4C;
+void battle_character_handler_bootstrap_draw_b(BattleCharacterHandlerBootstrapDrawBObject *object) {
+    BattleCharacterHandlerBootstrapDrawBState *state = object->inner_24->state_4C;
 
     switch (state->state_12) {
     case 0: {
-        Fn80019E44Task *task;
+        BattleCharacterHandlerBootstrapDrawBTask *task;
 
         task = task_set_task(task_layer4, battle_character_motion_sequence_task);
         arena_allocate_filled((void * *)&task->payload_24, 0x18, 0);

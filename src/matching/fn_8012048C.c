@@ -3,24 +3,24 @@ typedef unsigned int u32;
 typedef unsigned char u8;
 typedef float f32;
 
-typedef struct Fn8012048CVec3 {
+typedef struct DiscoveryParticlesSegmentsVec3 {
     f32 x;
     f32 y;
     f32 z;
-} Fn8012048CVec3;
+} DiscoveryParticlesSegmentsVec3;
 
-typedef struct Fn8012048CVertex {
+typedef struct DiscoveryParticlesSegmentsVertex {
     f32 x;
     f32 y;
     f32 z;
     u32 color;
-} Fn8012048CVertex;
+} DiscoveryParticlesSegmentsVertex;
 
-typedef struct Fn8012048CPalette {
+typedef struct DiscoveryParticlesSegmentsPalette {
     u32 colors[4];
-} Fn8012048CPalette;
+} DiscoveryParticlesSegmentsPalette;
 
-typedef struct Fn8012048CParticle {
+typedef struct DiscoveryParticlesSegmentsParticle {
     f32 position_00[3];
     f32 acceleration_0C[3];
     f32 fade_18;
@@ -28,36 +28,36 @@ typedef struct Fn8012048CParticle {
     s32 frame_28;
     u8 pad_2C[0x28];
     u8 rgba_54[4];
-} Fn8012048CParticle;
+} DiscoveryParticlesSegmentsParticle;
 
-typedef struct Fn8012048CState {
+typedef struct DiscoveryParticlesSegmentsState {
     u32 flags_00;
     u8 pad_04[0x14];
     s32 frame_18;
-    Fn8012048CVertex *vertices_1C;
-    Fn8012048CParticle *particles_20;
+    DiscoveryParticlesSegmentsVertex *vertices_1C;
+    DiscoveryParticlesSegmentsParticle *particles_20;
     s32 count_24;
-} Fn8012048CState;
+} DiscoveryParticlesSegmentsState;
 
 extern const f32 lbl_8034A03C;
 extern const f32 lbl_8034A074;
 extern const f32 lbl_8034A098;
 
-extern void beam_quad_build(f32 alpha, const Fn8012048CVec3 *start, const Fn8012048CVec3 *end, Fn8012048CVertex *vertices, const Fn8012048CPalette *palette);
+extern void beam_quad_build(f32 alpha, const DiscoveryParticlesSegmentsVec3 *start, const DiscoveryParticlesSegmentsVec3 *end, DiscoveryParticlesSegmentsVertex *vertices, const DiscoveryParticlesSegmentsPalette *palette);
 
 #pragma fp_contract on
 
-void discovery_particles_segments(Fn8012048CState *state)
+void discovery_particles_segments(DiscoveryParticlesSegmentsState *state)
 {
     s32 count = state->count_24;
-    Fn8012048CParticle *particle = state->particles_20;
-    Fn8012048CVertex *vertices = state->vertices_1C;
+    DiscoveryParticlesSegmentsParticle *particle = state->particles_20;
+    DiscoveryParticlesSegmentsVertex *vertices = state->vertices_1C;
     f32 end[3];
     u32 flags;
     s32 delta;
     s32 distance;
     f32 alpha;
-    const Fn8012048CPalette *palette;
+    const DiscoveryParticlesSegmentsPalette *palette;
     f32 *position;
     f32 *velocity;
     f32 *dst;
@@ -79,7 +79,7 @@ void discovery_particles_segments(Fn8012048CState *state)
             alpha = lbl_8034A03C - particle->fade_18;
         }
         if (flags & 0x1000000) {
-            palette = (const Fn8012048CPalette *)particle->rgba_54;
+            palette = (const DiscoveryParticlesSegmentsPalette *)particle->rgba_54;
         } else {
             palette = 0;
         }
@@ -104,7 +104,7 @@ void discovery_particles_segments(Fn8012048CState *state)
         velocity[0] += particle->acceleration_0C[0];
         velocity[1] += particle->acceleration_0C[1];
         velocity[2] += particle->acceleration_0C[2];
-        beam_quad_build(alpha, (Fn8012048CVec3 *)position, (Fn8012048CVec3 *)end, vertices, palette);
+        beam_quad_build(alpha, (DiscoveryParticlesSegmentsVec3 *)position, (DiscoveryParticlesSegmentsVec3 *)end, vertices, palette);
         vertices += 4;
         particle++;
     } while (--count != 0);

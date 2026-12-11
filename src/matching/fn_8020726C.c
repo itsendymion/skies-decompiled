@@ -4,36 +4,36 @@ typedef unsigned int u32;
 typedef signed int s32;
 typedef float f32;
 
-typedef struct Fn8020726CContext {
+typedef struct ScriptCmdCameraPoseFromLiveContext {
     u8 pad_00[0x1C];
     u8 *cursor_1C;
-} Fn8020726CContext;
+} ScriptCmdCameraPoseFromLiveContext;
 
-typedef struct Fn8020726CSnapshot {
+typedef struct ScriptCmdCameraPoseFromLiveSnapshot {
     f32 first;
     f32 second;
     f32 third;
     s32 fourth;
     s32 fifth;
     s32 sixth;
-} Fn8020726CSnapshot;
+} ScriptCmdCameraPoseFromLiveSnapshot;
 
-typedef struct Fn8020726CSourceState {
+typedef struct ScriptCmdCameraPoseFromLiveSourceState {
     u8 unknown_00[0x10];
-    Fn8020726CSnapshot snapshot;
-} Fn8020726CSourceState;
+    ScriptCmdCameraPoseFromLiveSnapshot snapshot;
+} ScriptCmdCameraPoseFromLiveSourceState;
 
-typedef struct Fn8020726CGlobalState {
+typedef struct ScriptCmdCameraPoseFromLiveGlobalState {
     u8 unknown_0000[0x18FC];
-    Fn8020726CSnapshot snapshot;
-} Fn8020726CGlobalState;
+    ScriptCmdCameraPoseFromLiveSnapshot snapshot;
+} ScriptCmdCameraPoseFromLiveGlobalState;
 
-extern Fn8020726CSourceState live_camera;
-extern Fn8020726CGlobalState field_script_state;
+extern ScriptCmdCameraPoseFromLiveSourceState live_camera;
+extern ScriptCmdCameraPoseFromLiveGlobalState field_script_state;
 extern void script_camera_path_free(void);
 extern void camera_view_request_start(s32 value);
 
-s32 script_cmd_camera_pose_from_live(u32 flags, Fn8020726CContext *context) {
+s32 script_cmd_camera_pose_from_live(u32 flags, ScriptCmdCameraPoseFromLiveContext *context) {
     u16 options = flags;
 
     if ((flags & 1) != 0) {

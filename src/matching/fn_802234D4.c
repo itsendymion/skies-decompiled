@@ -2,37 +2,37 @@ typedef float f32;
 typedef signed short s16;
 typedef signed int s32;
 
-typedef struct Vec3f802234D4 {
+typedef struct PoolResourceMovedVec3f {
     f32 x;
     f32 y;
     f32 z;
-} Vec3f802234D4;
+} PoolResourceMovedVec3f;
 
-typedef struct Vec3i802234D4 {
+typedef struct PoolResourceMovedVec3i {
     s32 x;
     s32 y;
     s32 z;
-} Vec3i802234D4;
+} PoolResourceMovedVec3i;
 
-typedef struct Link802234D4 {
+typedef struct PoolResourceMovedLink {
     void *value_00;
     s16 kind_04;
-} Link802234D4;
+} PoolResourceMovedLink;
 
-typedef struct Object802234D4 {
+typedef struct PoolResourceMovedObject {
     unsigned char pad_00[6];
     unsigned short flags_06;
-    Link802234D4 *link_08;
+    PoolResourceMovedLink *link_08;
     unsigned char pad_0C[0x10];
-    Vec3f802234D4 *position_1C;
-    Vec3f802234D4 *scale_20;
-    Vec3i802234D4 *rotation_24;
-    Vec3f802234D4 *position2_28;
-    Vec3i802234D4 *rotation2_2C;
+    PoolResourceMovedVec3f *position_1C;
+    PoolResourceMovedVec3f *scale_20;
+    PoolResourceMovedVec3i *rotation_24;
+    PoolResourceMovedVec3f *position2_28;
+    PoolResourceMovedVec3i *rotation2_2C;
     unsigned char pad_30[0x24];
-    Vec3f802234D4 cached_position_54;
-    Vec3i802234D4 cached_rotation_60;
-} Object802234D4;
+    PoolResourceMovedVec3f cached_position_54;
+    PoolResourceMovedVec3i cached_rotation_60;
+} PoolResourceMovedObject;
 
 extern void render_matrix_push(void);
 extern void light_bank1_to_view_space(void);
@@ -43,11 +43,11 @@ extern void render_matrix_rotate_yxz(void *matrix, s32 x, s32 y, s32 z);
 extern void render_matrix_scale(void *matrix, f32 x, f32 y, f32 z);
 extern void model_probe_store_matrices(void *value);
 extern void render_matrix_pop(void);
-extern void pool_resource_snapshot_pose(Object802234D4 *object);
+extern void pool_resource_snapshot_pose(PoolResourceMovedObject *object);
 
-void pool_resource_moved(Object802234D4 *object)
+void pool_resource_moved(PoolResourceMovedObject *object)
 {
-    Link802234D4 *link;
+    PoolResourceMovedLink *link;
 
     if (object->flags_06 == 0) {
         return;
@@ -79,14 +79,14 @@ void pool_resource_moved(Object802234D4 *object)
 
     if ((object->flags_06 & 2) != 0) {
         {
-            Vec3f802234D4 *source = object->position2_28;
+            PoolResourceMovedVec3f *source = object->position2_28;
 
             object->cached_position_54.x = source->x;
             object->cached_position_54.y = source->y;
             object->cached_position_54.z = source->z;
         }
         {
-            Vec3i802234D4 *source = object->rotation2_2C;
+            PoolResourceMovedVec3i *source = object->rotation2_2C;
 
             object->cached_rotation_60.x = source->x;
             object->cached_rotation_60.y = source->y;

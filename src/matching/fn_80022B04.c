@@ -3,39 +3,39 @@ typedef signed char s8;
 typedef int s32;
 typedef float f32;
 
-typedef struct Fn80022B04Sprite {
+typedef struct BattleMenuIconTaskSprite {
     u8 pad_00[0x14];
     f32 x_14;
-} Fn80022B04Sprite;
+} BattleMenuIconTaskSprite;
 
-typedef struct Fn80022B04Menu {
+typedef struct BattleMenuIconTaskMenu {
     u8 pad_00;
     s8 selected_01;
     s8 enabled_02;
-} Fn80022B04Menu;
+} BattleMenuIconTaskMenu;
 
-typedef struct Fn80022B04State {
+typedef struct BattleMenuIconTaskState {
     u8 pad_00[0x18];
     u8 flags_18;
     u8 state;
     u8 pad_1A[0x6];
     f32 depth_20;
-    Fn80022B04Menu **menu_24;
-    Fn80022B04Sprite **sprites;
-} Fn80022B04State;
+    BattleMenuIconTaskMenu **menu_24;
+    BattleMenuIconTaskSprite **sprites;
+} BattleMenuIconTaskState;
 
 extern void *lbl_80347628;
 extern f32 battle_menu_icon_blink;
 extern s8 battle_menu_icon_blink_direction;
 
-Fn80022B04Sprite *sprite_file_find_group(void *table, s32 index);
-Fn80022B04Sprite *sprite_copy_draw_context_head(Fn80022B04Sprite *source);
-void sprite_arena_release(Fn80022B04Sprite *sprite);
-void sprite_group_emit_battle_menu(Fn80022B04Sprite *sprite, s32 arg5, s32 arg6, f32 depth, f32 arg2, f32 scale, f32 alpha);
+BattleMenuIconTaskSprite *sprite_file_find_group(void *table, s32 index);
+BattleMenuIconTaskSprite *sprite_copy_draw_context_head(BattleMenuIconTaskSprite *source);
+void sprite_arena_release(BattleMenuIconTaskSprite *sprite);
+void sprite_group_emit_battle_menu(BattleMenuIconTaskSprite *sprite, s32 arg5, s32 arg6, f32 depth, f32 arg2, f32 scale, f32 alpha);
 void *arena_allocate_tracked(s32 size);
 
-void battle_menu_icon_task(Fn80022B04State *state) {
-    Fn80022B04Sprite *resource;
+void battle_menu_icon_task(BattleMenuIconTaskState *state) {
+    BattleMenuIconTaskSprite *resource;
     f32 y;
     s32 i;
     s8 bits;

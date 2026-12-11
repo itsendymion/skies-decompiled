@@ -4,32 +4,32 @@ typedef signed short s16;
 typedef signed int s32;
 typedef unsigned int u32;
 
-typedef struct CollisionResource80225CAC {
+typedef struct CollisionResourceSelectEntryCollisionResource {
     s32 base_00;
     s16 index_04;
     u8 pad_06[2];
     void *cursor_08;
     u8 pad_0C[0x82];
     u16 selector_8E;
-} CollisionResource80225CAC;
+} CollisionResourceSelectEntryCollisionResource;
 
-typedef struct CollisionPoolEntry80225CAC {
-    CollisionResource80225CAC *resources_00;
+typedef struct CollisionResourceSelectEntryCollisionPoolEntry {
+    CollisionResourceSelectEntryCollisionResource *resources_00;
     u8 *data_04;
     u16 selector_08;
     s16 count_0A;
     s16 limit_0C;
     u8 pad_0E[2];
-} CollisionPoolEntry80225CAC;
+} CollisionResourceSelectEntryCollisionPoolEntry;
 
 extern s16 collision_pool_count;
-extern CollisionPoolEntry80225CAC *collision_pool_table;
+extern CollisionResourceSelectEntryCollisionPoolEntry *collision_pool_table;
 
-extern s16 collision_pool_find(CollisionPoolEntry80225CAC *entries, s32 count, u32 selector);
+extern s16 collision_pool_find(CollisionResourceSelectEntryCollisionPoolEntry *entries, s32 count, u32 selector);
 
-static inline s16 fn_80225CAC_find(CollisionPoolEntry80225CAC *entry, u16 selector)
+static inline s16 fn_80225CAC_find(CollisionResourceSelectEntryCollisionPoolEntry *entry, u16 selector)
 {
-    CollisionResource80225CAC *resource;
+    CollisionResourceSelectEntryCollisionResource *resource;
     s32 slot;
 
     resource = entry->resources_00;
@@ -41,10 +41,10 @@ static inline s16 fn_80225CAC_find(CollisionPoolEntry80225CAC *entry, u16 select
     return -1;
 }
 
-CollisionResource80225CAC *collision_resource_select_entry(u32 pool_selector, u16 resource_selector, s16 offset)
+CollisionResourceSelectEntryCollisionResource *collision_resource_select_entry(u32 pool_selector, u16 resource_selector, s16 offset)
 {
-    CollisionPoolEntry80225CAC *entry = collision_pool_table;
-    CollisionResource80225CAC *resource = 0;
+    CollisionResourceSelectEntryCollisionPoolEntry *entry = collision_pool_table;
+    CollisionResourceSelectEntryCollisionResource *resource = 0;
     s32 slot;
     s32 i;
     s32 index;

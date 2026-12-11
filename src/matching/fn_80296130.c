@@ -1,7 +1,7 @@
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn80296130Node {
+typedef struct VertexStreamDrawTreeNode {
     u32 flags;
     void *field_4;
     u32 field_8;
@@ -13,22 +13,22 @@ typedef struct Fn80296130Node {
     u32 field_20;
     u32 field_24;
     u32 field_28;
-    struct Fn80296130Node *child;
-    struct Fn80296130Node *next;
+    struct VertexStreamDrawTreeNode *child;
+    struct VertexStreamDrawTreeNode *next;
     f32 value;
-} Fn80296130Node;
+} VertexStreamDrawTreeNode;
 
-typedef struct Fn80296130CallbackTable {
+typedef struct VertexStreamDrawTreeCallbackTable {
     u32 field_0;
     u32 field_4;
     u32 field_8;
     void (*callback)(void *);
-} Fn80296130CallbackTable;
+} VertexStreamDrawTreeCallbackTable;
 
 extern int motion_has_visibility;
 extern void *motion_tree_motion;
-extern void (*node_draw_hook)(Fn80296130Node *);
-extern Fn80296130CallbackTable *node_render_dispatch;
+extern void (*node_draw_hook)(VertexStreamDrawTreeNode *);
+extern VertexStreamDrawTreeCallbackTable *node_render_dispatch;
 extern void **vertex_stream_active;
 
 extern int render_matrix_push(void);
@@ -37,13 +37,13 @@ extern void render_matrix_current_translate(void *arg0);
 extern void render_matrix_current_rotate_axis_angle(void *arg0, f32 arg1);
 extern void render_matrix_current_rotate_euler(void *arg0, u32 arg1);
 extern void render_matrix_current_scale(void *arg0);
-extern void motion_apply_node(Fn80296130Node *arg0);
+extern void motion_apply_node(VertexStreamDrawTreeNode *arg0);
 extern void motion_apply_visibility(u32 *flags);
 extern void vertex_stream_blend_chunks(void *arg0);
 extern void vertex_stream_step(void);
 
-void vertex_stream_draw_tree(Fn80296130Node *node) {
-    Fn80296130Node saved;
+void vertex_stream_draw_tree(VertexStreamDrawTreeNode *node) {
+    VertexStreamDrawTreeNode saved;
     void *field_4;
     u32 flags;
 

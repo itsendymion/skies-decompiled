@@ -1,12 +1,12 @@
-typedef struct Fn801316DCState {
+typedef struct ShipGridPanelCreateTaskState {
     unsigned char pad[0x24];
     unsigned char *field_24;
-} Fn801316DCState;
+} ShipGridPanelCreateTaskState;
 
 extern void *task_layer4;
-extern Fn801316DCState *ship_choice_grid;
+extern ShipGridPanelCreateTaskState *ship_choice_grid;
 
-Fn801316DCState *task_set_task(void *arg0, void (*arg1)(void *));
+ShipGridPanelCreateTaskState *task_set_task(void *arg0, void (*arg1)(void *));
 void *arena_allocate_tracked(int size);
 void ship_grid_panel_task(void *arg0);
 

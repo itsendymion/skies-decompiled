@@ -4,7 +4,7 @@ typedef signed int s32;
 typedef unsigned int u32;
 typedef unsigned char u8;
 
-typedef struct Fn80150800Entry {
+typedef struct ShipRouteAdvanceProgressEntry {
     s32 field_00;
     s32 field_04;
     s32 field_08;
@@ -12,40 +12,40 @@ typedef struct Fn80150800Entry {
     s32 field_10;
     s32 field_14;
     void *field_18;
-} Fn80150800Entry;
+} ShipRouteAdvanceProgressEntry;
 
-typedef struct Fn80150800State {
+typedef struct ShipRouteAdvanceProgressState {
     s32 field_00;
     s32 field_04;
     s32 field_08;
     s32 field_0C;
     u8 pad_10[0x0C];
     s32 field_1C;
-    Fn80150800Entry entries[2];
+    ShipRouteAdvanceProgressEntry entries[2];
     s32 field_58;
     s32 field_5C;
     s32 field_60;
     s32 field_64;
     u32 field_68;
-} Fn80150800State;
+} ShipRouteAdvanceProgressState;
 
-typedef struct Fn80150800Root {
+typedef struct ShipRouteAdvanceProgressRoot {
     u8 pad_00[0x10];
     void *data_10;
-} Fn80150800Root;
+} ShipRouteAdvanceProgressRoot;
 
 extern float ship_battle_clock;
 extern s32 ship_round_start_clock;
 extern s16 *ship_camera_step_codes;
 extern s32 lbl_803472B8;
-extern Fn80150800Root *route_owners[2];
+extern ShipRouteAdvanceProgressRoot *route_owners[2];
 extern void ship_record_mark_pending(void *object);
 extern void ship_record_release_on_mode_change(void *object);
-extern void ship_camera_arm_follow_up_shot(Fn80150800State *state, s32 index, s32 first,
+extern void ship_camera_arm_follow_up_shot(ShipRouteAdvanceProgressState *state, s32 index, s32 first,
                         s32 second);
 extern void ship_model_loader_release_path_twin(void);
 
-s32 ship_route_advance_progress(Fn80150800State *state)
+s32 ship_route_advance_progress(ShipRouteAdvanceProgressState *state)
 {
     s32 result = 0;
     s32 next;

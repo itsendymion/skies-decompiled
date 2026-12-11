@@ -7,18 +7,18 @@ typedef unsigned int u32;
 typedef float f32;
 typedef double f64;
 
-typedef struct Fn800631B0Vec {
+typedef struct BattleCutCarryActorTaskVec {
     f32 x;
     f32 y;
     f32 z;
-} Fn800631B0Vec;
+} BattleCutCarryActorTaskVec;
 
-typedef struct Fn800631B0Timing {
+typedef struct BattleCutCarryActorTaskTiming {
     u8 pad_00[0x04];
     u32 frames_04;
-} Fn800631B0Timing;
+} BattleCutCarryActorTaskTiming;
 
-typedef struct Fn800631B0Record {
+typedef struct BattleCutCarryActorTaskRecord {
     u8 id_00;
     u8 pad_01[0x03];
     u8 index_04;
@@ -26,7 +26,7 @@ typedef struct Fn800631B0Record {
     s16 anim_06;
     s16 anim_08;
     u8 pad_0a[0x52];
-    Fn800631B0Timing *timing_5c;
+    BattleCutCarryActorTaskTiming *timing_5c;
     u8 pad_60[0x8C];
     u32 flags_ec;
     u32 flags_f0;
@@ -36,24 +36,24 @@ typedef struct Fn800631B0Record {
     void *matrix_1fc;
     u8 pad_200[0x08];
     f32 height_208;
-} Fn800631B0Record;
+} BattleCutCarryActorTaskRecord;
 
-typedef struct Fn800631B0Actor {
+typedef struct BattleCutCarryActorTaskActor {
     u8 pad_00[0x1C];
     f32 position_1c[3];
     s32 rotation_28[3];
     f32 scale_34[3];
     u8 pad_40[0x0C];
-    Fn800631B0Record *record_4c;
-} Fn800631B0Actor;
+    BattleCutCarryActorTaskRecord *record_4c;
+} BattleCutCarryActorTaskActor;
 
-typedef struct Fn800631B0Context {
+typedef struct BattleCutCarryActorTaskContext {
     u8 pad_00[0x24];
-    Fn800631B0Actor *actor_24;
-} Fn800631B0Context;
+    BattleCutCarryActorTaskActor *actor_24;
+} BattleCutCarryActorTaskContext;
 
-typedef struct Fn800631B0Payload {
-    Fn800631B0Context *context_00;
+typedef struct BattleCutCarryActorTaskPayload {
+    BattleCutCarryActorTaskContext *context_00;
     f32 start_04[3];
     f32 target_10[3];
     f32 delta_1c[3];
@@ -78,23 +78,23 @@ typedef struct Fn800631B0Payload {
     s16 phase_9c;
     s16 timing_9e;
     s32 grounded_a0;
-} Fn800631B0Payload;
+} BattleCutCarryActorTaskPayload;
 
-typedef struct Fn800631B0Node {
+typedef struct BattleCutCarryActorTaskNode {
     u8 pad_00[0x18];
     u8 flags_18;
     u8 state_19;
     u8 pad_1a[0x0A];
-    Fn800631B0Payload *payload_24;
-} Fn800631B0Node;
+    BattleCutCarryActorTaskPayload *payload_24;
+} BattleCutCarryActorTaskNode;
 
-typedef struct Fn800631B0Shared {
+typedef struct BattleCutCarryActorTaskShared {
     u8 pad_00[0x04];
     s32 active_04;
-    Fn800631B0Vec camera_08;
+    BattleCutCarryActorTaskVec camera_08;
     u8 pad_14[0x0C];
     f32 value_20;
-    Fn800631B0Vec focus_24;
+    BattleCutCarryActorTaskVec focus_24;
     u8 pad_30[0x10];
     f32 value_40;
     u8 pad_44[0x0C];
@@ -112,9 +112,9 @@ typedef struct Fn800631B0Shared {
     s16 value_8c;
     s16 value_8e;
     s16 index_90;
-} Fn800631B0Shared;
+} BattleCutCarryActorTaskShared;
 
-extern Fn800631B0Shared *battle_cut_record;
+extern BattleCutCarryActorTaskShared *battle_cut_record;
 extern s16 battle_slot_wait_bits;
 extern const f32 lbl_803488E8;
 extern const f32 lbl_803488EC;
@@ -145,19 +145,19 @@ extern const f32 lbl_80348980;
 
 extern s32 battle_object_test_state_bit21(u8 index);
 extern f32 battle_character_height_above_position(u8 index, f32 *position);
-extern void battle_character_finish_history_entry(Fn800631B0Record *record);
+extern void battle_character_finish_history_entry(BattleCutCarryActorTaskRecord *record);
 extern void battle_character_last_node_position(void *object, f32 *out);
-extern void *battle_character_resolve_partner(Fn800631B0Context *source);
+extern void *battle_character_resolve_partner(BattleCutCarryActorTaskContext *source);
 extern s32 battle_character_face_character(u8 index, u8 action);
 extern void battle_object_prepare_update(void *owner, s16 anim_a, s16 anim_b, s32 flags);
 extern void *battle_character_find_by_id_or_first(s8 index);
 extern void matrix_translate_then_rotate(void *matrix, f32 *position, s32 *rotation, s32 mode);
 extern void vec3_scaled_gap_reduce(f32 *first, f32 *second, f32 *output);
-extern void battle_point_rotate_degrees(Fn800631B0Vec *input, f32 *output, s32 *rotation);
+extern void battle_point_rotate_degrees(BattleCutCarryActorTaskVec *input, f32 *output, s32 *rotation);
 extern s32 battle_heading_to_point(void *object, f32 x, f32 y);
 extern void battle_vector_copy(f32 *src, f32 *dst);
-extern f32 battle_distance_3d(Fn800631B0Vec *a, Fn800631B0Vec *b);
-extern void battle_character_start_action_motion(Fn800631B0Context *context, s32 action, s32 slot);
+extern f32 battle_distance_3d(BattleCutCarryActorTaskVec *a, BattleCutCarryActorTaskVec *b);
+extern void battle_character_start_action_motion(BattleCutCarryActorTaskContext *context, s32 action, s32 slot);
 extern void arena_free_list0_clone(void *matrix);
 extern void *arena_allocate_tracked(u32 size);
 extern f64 fn_80262990(f32 value);
@@ -166,19 +166,19 @@ extern void render_matrix_rotate_zyx(void *matrix, s32 x, s32 y, s32 z);
 extern void render_matrix_translate(void *matrix, f32 x, f32 y, f32 z);
 extern f64 __fabs(f64 value);
 
-void battle_cut_carry_actor_task(Fn800631B0Node *node)
+void battle_cut_carry_actor_task(BattleCutCarryActorTaskNode *node)
 {
-    Fn800631B0Actor *partner_actor;
-    Fn800631B0Payload *payload;
-    Fn800631B0Context *context;
+    BattleCutCarryActorTaskActor *partner_actor;
+    BattleCutCarryActorTaskPayload *payload;
+    BattleCutCarryActorTaskContext *context;
     void *partner;
-    Fn800631B0Context *leader_context;
-    Fn800631B0Record *record;
-    Fn800631B0Record *partner_record;
-    Fn800631B0Record *leader;
-    Fn800631B0Actor *actor;
-    Fn800631B0Vec near;
-    Fn800631B0Vec far;
+    BattleCutCarryActorTaskContext *leader_context;
+    BattleCutCarryActorTaskRecord *record;
+    BattleCutCarryActorTaskRecord *partner_record;
+    BattleCutCarryActorTaskRecord *leader;
+    BattleCutCarryActorTaskActor *actor;
+    BattleCutCarryActorTaskVec near;
+    BattleCutCarryActorTaskVec far;
     s32 offset[3];
     s32 i;
 
@@ -189,7 +189,7 @@ void battle_cut_carry_actor_task(Fn800631B0Node *node)
     leader_context = battle_character_find_by_id_or_first(battle_cut_record->index_90);
     leader = leader_context->actor_24->record_4c;
     partner = battle_character_resolve_partner(leader_context);
-    partner_actor = ((Fn800631B0Context *)partner)->actor_24;
+    partner_actor = ((BattleCutCarryActorTaskContext *)partner)->actor_24;
     partner_record = partner_actor->record_4c;
     battle_cut_record->flags_7c &= 0xFDFFFFFF;
     switch (node->state_19) {
@@ -507,8 +507,8 @@ void battle_cut_carry_actor_task(Fn800631B0Node *node)
                 actor->scale_34[2] += 0.2f;
             } else if (counter <= 0x36) {
                 if (counter == 0x12) {
-                    ((Fn800631B0Context *)partner)->actor_24->rotation_28[1] =
-                        battle_heading_to_point(((Fn800631B0Context *)partner)->actor_24, context->actor_24->position_1c[0],
+                    ((BattleCutCarryActorTaskContext *)partner)->actor_24->rotation_28[1] =
+                        battle_heading_to_point(((BattleCutCarryActorTaskContext *)partner)->actor_24, context->actor_24->position_1c[0],
                                     context->actor_24->position_1c[2]);
                 }
                 if (payload->grounded_a0 == 1) {

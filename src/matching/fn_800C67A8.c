@@ -1,24 +1,24 @@
 typedef unsigned char u8;
 
-typedef struct Fn800C67A8Route {
+typedef struct ToggleObjectTaskWhenOnRoute {
     u8 pad_00[0x100];
     void *resource_100;
-} Fn800C67A8Route;
+} ToggleObjectTaskWhenOnRoute;
 
-typedef struct Fn800C67A8Object {
+typedef struct ToggleObjectTaskWhenOnObject {
     u8 pad_00[0x19];
     u8 status_19;
     u8 pad_1A[0xA];
-    Fn800C67A8Route *route_24;
-} Fn800C67A8Object;
+    ToggleObjectTaskWhenOnRoute *route_24;
+} ToggleObjectTaskWhenOnObject;
 
 extern void *map_object_draw_toggle;
 extern void texture_cache_register_list(void *resource);
-extern void route_object_draw_plain_wrapped(Fn800C67A8Route *route);
+extern void route_object_draw_plain_wrapped(ToggleObjectTaskWhenOnRoute *route);
 
-void toggle_object_task_when_on(Fn800C67A8Object *object)
+void toggle_object_task_when_on(ToggleObjectTaskWhenOnObject *object)
 {
-    Fn800C67A8Route *route = object->route_24;
+    ToggleObjectTaskWhenOnRoute *route = object->route_24;
 
     switch (object->status_19) {
     case 0:

@@ -2,14 +2,14 @@ typedef signed char s8;
 typedef signed short s16;
 typedef unsigned char u8;
 
-typedef struct Fn8001DD00State {
+typedef struct BattleCharacterHistoryPushState {
     u8 pad_00[6];
     s16 kind_06;
     u8 pad_08[0x20];
     s8 slots_28[10];
-} Fn8001DD00State;
+} BattleCharacterHistoryPushState;
 
-void battle_character_history_push(Fn8001DD00State *state, s8 value) {
+void battle_character_history_push(BattleCharacterHistoryPushState *state, s8 value) {
     s8 i;
     s8 k;
     s8 entry;

@@ -2,38 +2,38 @@ typedef signed short s16;
 typedef unsigned int u32;
 typedef unsigned char u8;
 
-typedef struct Fn8015D234Inner {
+typedef struct ActorFadeProgressDownInner {
     u8 pad0[0x1c];
     float progress;
     u8 pad20[0x148];
     s16 state;
     u8 pad16A[0x52];
     void *resource;
-} Fn8015D234Inner;
+} ActorFadeProgressDownInner;
 
-typedef struct Fn8015D234Outer {
+typedef struct ActorFadeProgressDownOuter {
     u32 flags;
     u8 pad4[4];
-    Fn8015D234Inner *inner;
-} Fn8015D234Outer;
+    ActorFadeProgressDownInner *inner;
+} ActorFadeProgressDownOuter;
 
-typedef struct Fn8015D234Self {
+typedef struct ActorFadeProgressDownSelf {
     u8 pad0[0x1d8];
-    Fn8015D234Outer *outer;
-} Fn8015D234Self;
+    ActorFadeProgressDownOuter *outer;
+} ActorFadeProgressDownSelf;
 
-typedef struct Fn8015D234Arg {
+typedef struct ActorFadeProgressDownArg {
     u8 pad0[0x1c];
     u32 duration;
-} Fn8015D234Arg;
+} ActorFadeProgressDownArg;
 
 extern float lbl_8034AA40;
-extern void actor_angle_deltas_discard(Fn8015D234Self *self);
+extern void actor_angle_deltas_discard(ActorFadeProgressDownSelf *self);
 extern void collision_list_unlink(void *resource);
 
-int actor_fade_progress_down(Fn8015D234Self *self, Fn8015D234Arg *arg) {
-    Fn8015D234Outer *outer = self->outer;
-    Fn8015D234Inner *inner = outer->inner;
+int actor_fade_progress_down(ActorFadeProgressDownSelf *self, ActorFadeProgressDownArg *arg) {
+    ActorFadeProgressDownOuter *outer = self->outer;
+    ActorFadeProgressDownInner *inner = outer->inner;
     float amount;
     float limit;
 

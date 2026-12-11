@@ -3,46 +3,46 @@ typedef unsigned int u32;
 typedef unsigned short u16;
 typedef float f32;
 
-typedef struct Fn8015F6C0FloatVec {
+typedef struct PoseLinkStartFloatVec {
     f32 x;
     f32 y;
     f32 z;
-} Fn8015F6C0FloatVec;
+} PoseLinkStartFloatVec;
 
-typedef struct Fn8015F6C0IntVec {
+typedef struct PoseLinkStartIntVec {
     s32 x;
     s32 y;
     s32 z;
-} Fn8015F6C0IntVec;
+} PoseLinkStartIntVec;
 
-typedef struct Fn8015F6C0Child {
+typedef struct PoseLinkStartChild {
     char pad_000[0x178];
     s32 state_178;
     u32 value_17C;
     s32 value_180;
-    Fn8015F6C0FloatVec float_vec_184;
-    Fn8015F6C0IntVec int_vec_190;
-} Fn8015F6C0Child;
+    PoseLinkStartFloatVec float_vec_184;
+    PoseLinkStartIntVec int_vec_190;
+} PoseLinkStartChild;
 
-typedef struct Fn8015F6C0Root {
+typedef struct PoseLinkStartRoot {
     char pad_000[0x16C];
     u16 flag_16C;
     char pad_16E[0x6A];
-    Fn8015F6C0Child *child_1D8;
-} Fn8015F6C0Root;
+    PoseLinkStartChild *child_1D8;
+} PoseLinkStartRoot;
 
 extern f32 lbl_8034AA80;
-extern void attached_actor_pose(Fn8015F6C0Root *root);
+extern void attached_actor_pose(PoseLinkStartRoot *root);
 
 /*
  * Starts the actor's pose link: state 1, linked resource id +0x17C, mode
  * +0x180, offset position +0x184 and integer rotation +0x190 (null vectors
  * give zeros), then runs one pose update through attached_actor_pose.
  */
-void pose_link_start(Fn8015F6C0Root *root, u32 value_17C, s32 value_180,
-                 Fn8015F6C0FloatVec *float_vec,
-                 Fn8015F6C0IntVec *int_vec) {
-    Fn8015F6C0Child *child = root->child_1D8;
+void pose_link_start(PoseLinkStartRoot *root, u32 value_17C, s32 value_180,
+                 PoseLinkStartFloatVec *float_vec,
+                 PoseLinkStartIntVec *int_vec) {
+    PoseLinkStartChild *child = root->child_1D8;
 
     if (child != 0) {
         child->state_178 = 1;

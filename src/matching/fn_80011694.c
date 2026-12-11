@@ -8,26 +8,26 @@ typedef struct Vec3f {
     float z;
 } Vec3f;
 
-typedef struct Fn80011694State {
+typedef struct BattleCameraNearestCandidateRadiusState {
     s8 index_00;
     char pad_01[0xEB];
     u32 flags_EC;
     u32 flags_F0;
     char pad_F4[0x68];
     float radius_15C;
-} Fn80011694State;
+} BattleCameraNearestCandidateRadiusState;
 
-typedef struct Fn80011694Middle {
+typedef struct BattleCameraNearestCandidateRadiusMiddle {
     char pad_00[0x4C];
-    Fn80011694State *state_4C;
-} Fn80011694Middle;
+    BattleCameraNearestCandidateRadiusState *state_4C;
+} BattleCameraNearestCandidateRadiusMiddle;
 
-typedef struct Fn80011694Entry {
+typedef struct BattleCameraNearestCandidateRadiusEntry {
     char pad_00[0x24];
-    Fn80011694Middle *middle_24;
-} Fn80011694Entry;
+    BattleCameraNearestCandidateRadiusMiddle *middle_24;
+} BattleCameraNearestCandidateRadiusEntry;
 
-extern Fn80011694Entry *battle_character_tasks[12];
+extern BattleCameraNearestCandidateRadiusEntry *battle_character_tasks[12];
 extern float lbl_803481B8;
 extern float lbl_803481BC;
 extern float lbl_803481C0;
@@ -46,11 +46,11 @@ float battle_camera_nearest_candidate_radius(Vec3f *arg0, s16 arg1, Vec3f *arg2,
 
     *arg3 = -1;
     for (i = 0; i < 12; i++) {
-        Fn80011694Entry *entry = battle_character_tasks[i];
+        BattleCameraNearestCandidateRadiusEntry *entry = battle_character_tasks[i];
 
         if (entry != 0) {
-            Fn80011694Middle *middle = entry->middle_24;
-            Fn80011694State *state = middle->state_4C;
+            BattleCameraNearestCandidateRadiusMiddle *middle = entry->middle_24;
+            BattleCameraNearestCandidateRadiusState *state = middle->state_4C;
 
             if ((state->flags_F0 & 0x80000000u) == 0 &&
                 state->index_00 != arg1 &&

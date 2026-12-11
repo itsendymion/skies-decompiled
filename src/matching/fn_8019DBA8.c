@@ -1,12 +1,12 @@
 typedef signed short s16;
 typedef unsigned int u32;
 
-typedef struct Fn8019DBA8Object {
+typedef struct ShipWakeTrailBuildObject {
     float *vertices;
     u32 *codes;
     s16 *indices;
     u32 unknown_0c;
-} Fn8019DBA8Object;
+} ShipWakeTrailBuildObject;
 
 extern const float lbl_8034B5F8;
 extern const float lbl_8034B5E0;
@@ -28,9 +28,9 @@ extern void primitive_draw_textured_strip_3d(void *vertex, int mode);
 extern void primitive_end_textured_strip_3d(void);
 extern int heap_current_index;
 
-void ship_wake_trail_build(Fn8019DBA8Object *object, float *first, float *second,
+void ship_wake_trail_build(ShipWakeTrailBuildObject *object, float *first, float *second,
                  float *limit) {
-    Fn8019DBA8Object *obj = object;
+    ShipWakeTrailBuildObject *obj = object;
     float value;
     int i;
     void *memory;
@@ -81,7 +81,7 @@ void ship_wake_trail_build(Fn8019DBA8Object *object, float *first, float *second
             float t;
             u32 code;
         };
-        Fn8019DBA8Object *source;
+        ShipWakeTrailBuildObject *source;
         struct Output *out;
 
         out = (struct Output *)memory;

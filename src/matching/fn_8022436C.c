@@ -4,31 +4,31 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
 
-typedef struct Fn8022436CRecord {
+typedef struct GroundHeightsAboveBelowRecord {
     void *allocation_00;
     u8 pad_04[4];
     u16 selector_08;
     u8 pad_0A[6];
-} Fn8022436CRecord;
+} GroundHeightsAboveBelowRecord;
 
-typedef struct Fn8022436CResult {
+typedef struct GroundHeightsAboveBelowResult {
     u8 pad_00[0x14];
     s16 status_14;
     s16 status_16;
     u8 pad_18[0x0C];
-} Fn8022436CResult;
+} GroundHeightsAboveBelowResult;
 
 extern s16 collision_pools_registered;
-extern Fn8022436CRecord *collision_pool_table;
-extern void ground_pool_scan_heights(Fn8022436CRecord *record, Fn8022436CResult *result,
+extern GroundHeightsAboveBelowRecord *collision_pool_table;
+extern void ground_pool_scan_heights(GroundHeightsAboveBelowRecord *record, GroundHeightsAboveBelowResult *result,
                         s32 count);
 
-s32 ground_heights_above_below(u32 selector, Fn8022436CResult *result, s32 count)
+s32 ground_heights_above_below(u32 selector, GroundHeightsAboveBelowResult *result, s32 count)
 {
-    Fn8022436CRecord *record;
+    GroundHeightsAboveBelowRecord *record;
     s32 active;
     s32 found;
-    Fn8022436CResult *cursor;
+    GroundHeightsAboveBelowResult *cursor;
     s32 remaining;
 
     cursor = result;

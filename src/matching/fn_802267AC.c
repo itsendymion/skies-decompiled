@@ -1,10 +1,10 @@
 typedef signed int s32;
 typedef unsigned char u8;
 
-typedef struct Fn802267ACTask {
+typedef struct TaskCreateAfterParentTask {
     void *callback_00;
-    struct Fn802267ACTask *next_04;
-    struct Fn802267ACTask *parent_08;
+    struct TaskCreateAfterParentTask *next_04;
+    struct TaskCreateAfterParentTask *parent_08;
     void *field_0c;
     s32 size_10;
     s32 index_14;
@@ -13,22 +13,22 @@ typedef struct Fn802267ACTask {
     u8 child_count_1b;
     u8 pad_1c[0x04];
     float value_20;
-} Fn802267ACTask;
+} TaskCreateAfterParentTask;
 
 extern char task_scheduler_root[];
 extern float lbl_8034C5B8;
 
-extern Fn802267ACTask *arena_allocate_counted_flagged_list0(s32 count, s32 size);
+extern TaskCreateAfterParentTask *arena_allocate_counted_flagged_list0(s32 count, s32 size);
 
 /*
  * Creates a 0x40-byte child task linked right after parent; if parent is
  * the current task (task_scheduler_root word 4), the child becomes current.
  */
-Fn802267ACTask *task_create_after_parent(Fn802267ACTask *parent, void *callback) {
-    Fn802267ACTask *task = arena_allocate_counted_flagged_list0(1, 0x40);
+TaskCreateAfterParentTask *task_create_after_parent(TaskCreateAfterParentTask *parent, void *callback) {
+    TaskCreateAfterParentTask *task = arena_allocate_counted_flagged_list0(1, 0x40);
 
     if (task != 0) {
-        Fn802267ACTask *head = (Fn802267ACTask *)task_scheduler_root;
+        TaskCreateAfterParentTask *head = (TaskCreateAfterParentTask *)task_scheduler_root;
         u8 zero = 0;
 
         task->value_20 = lbl_8034C5B8;

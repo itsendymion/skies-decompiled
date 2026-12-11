@@ -5,86 +5,86 @@ typedef unsigned int u32;
 typedef signed int s32;
 typedef float f32;
 
-typedef struct Fn80108E30Vec3 {
+typedef struct MapExitRouteTaskVec3 {
     f32 x;
     f32 y;
     f32 z;
-} Fn80108E30Vec3;
+} MapExitRouteTaskVec3;
 
-typedef struct Fn80108E30Data {
+typedef struct MapExitRouteTaskData {
     s32 count_00;
     u8 pad_04[0x20];
     s32 id_24;
     s32 value_28;
-} Fn80108E30Data;
+} MapExitRouteTaskData;
 
-typedef struct Fn80108E30Entry {
+typedef struct MapExitRouteTaskEntry {
     u8 pad_00[4];
     u32 id_04;
     u8 pad_08[8];
-    Fn80108E30Data *data_10;
+    MapExitRouteTaskData *data_10;
     u8 pad_14[0x30];
-    Fn80108E30Vec3 position_44;
+    MapExitRouteTaskVec3 position_44;
     u8 pad_50[4];
     f32 angle_54;
     u8 pad_58[0x10];
-} Fn80108E30Entry;
+} MapExitRouteTaskEntry;
 
-typedef struct Fn80108E30Table {
+typedef struct MapExitRouteTaskTable {
     s32 count;
-    Fn80108E30Entry *entries;
-} Fn80108E30Table;
+    MapExitRouteTaskEntry *entries;
+} MapExitRouteTaskTable;
 
-typedef struct Fn80108E30Route {
+typedef struct MapExitRouteTaskRoute {
     u8 pad_00[0x1BC];
     void *list_1BC;
     u8 pad_1C0[8];
-    Fn80108E30Entry *entry_1C8;
-    Fn80108E30Table *table_1CC;
+    MapExitRouteTaskEntry *entry_1C8;
+    MapExitRouteTaskTable *table_1CC;
     u8 pad_1D0[0x8C];
-    Fn80108E30Entry *exit_25C;
-} Fn80108E30Route;
+    MapExitRouteTaskEntry *exit_25C;
+} MapExitRouteTaskRoute;
 
-typedef struct Fn80108E30Task {
+typedef struct MapExitRouteTaskTask {
     u8 pad_00[0x19];
     u8 state_19;
     u8 pad_1A[6];
     f32 timer_20;
-    Fn80108E30Route *route_24;
-} Fn80108E30Task;
+    MapExitRouteTaskRoute *route_24;
+} MapExitRouteTaskTask;
 
-typedef struct Fn80108E30Target {
+typedef struct MapExitRouteTaskTarget {
     u8 pad_00[0x2A];
     s16 id_2A;
     s16 value_2C;
     s16 value_2E;
-} Fn80108E30Target;
+} MapExitRouteTaskTarget;
 
-typedef struct Fn80108E30Global {
+typedef struct MapExitRouteTaskGlobal {
     u8 pad_00[0x38];
-    Fn80108E30Vec3 position_38;
+    MapExitRouteTaskVec3 position_38;
     u8 pad_44[4];
     u32 angle_48;
     u8 pad_4C[0x16C];
-    Fn80108E30Target *target_1B8;
+    MapExitRouteTaskTarget *target_1B8;
     void *list_1BC;
-} Fn80108E30Global;
+} MapExitRouteTaskGlobal;
 
-extern Fn80108E30Global *player_actor;
+extern MapExitRouteTaskGlobal *player_actor;
 extern char lbl_802B24B0[];
 extern const f32 lbl_80349BE4;
 extern const f32 lbl_80349BFC;
 
-extern void route_task_release(Fn80108E30Task *task);
+extern void route_task_release(MapExitRouteTaskTask *task);
 extern void debug_print_compiled_out(char *format, ...);
 extern s32 collision_lists_touch(void *left, void *right);
 extern void warp_entry_ids_set(s32 first, s32 second);
-extern void matrix_transform_point(Fn80108E30Vec3 *destination, const Fn80108E30Vec3 *source, s32 angle);
-extern void player_ship_route_place(Fn80108E30Vec3 *position, u32 *angle);
+extern void matrix_transform_point(MapExitRouteTaskVec3 *destination, const MapExitRouteTaskVec3 *source, s32 angle);
+extern void player_ship_route_place(MapExitRouteTaskVec3 *position, u32 *angle);
 
-static inline Fn80108E30Entry *find_entry(Fn80108E30Table *table, u16 key)
+static inline MapExitRouteTaskEntry *find_entry(MapExitRouteTaskTable *table, u16 key)
 {
-    Fn80108E30Entry *entry;
+    MapExitRouteTaskEntry *entry;
     s32 i;
 
     entry = table->entries;
@@ -96,13 +96,13 @@ static inline Fn80108E30Entry *find_entry(Fn80108E30Table *table, u16 key)
     return 0;
 }
 
-void map_exit_route_task(Fn80108E30Task *task)
+void map_exit_route_task(MapExitRouteTaskTask *task)
 {
-    Fn80108E30Route *route;
-    Fn80108E30Entry *entry;
-    Fn80108E30Entry *exit;
-    Fn80108E30Data *data;
-    Fn80108E30Vec3 offset;
+    MapExitRouteTaskRoute *route;
+    MapExitRouteTaskEntry *entry;
+    MapExitRouteTaskEntry *exit;
+    MapExitRouteTaskData *data;
+    MapExitRouteTaskVec3 offset;
     u32 angle;
     s32 base_angle;
     s32 exit_angle;

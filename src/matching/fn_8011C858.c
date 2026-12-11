@@ -4,38 +4,38 @@ typedef unsigned short u16;
 typedef signed char s8;
 typedef unsigned char u8;
 
-typedef struct Fn8011C858Task Fn8011C858Task;
-typedef struct Fn8011C858Owner Fn8011C858Owner;
-typedef struct Fn8011C858ClockHolder Fn8011C858ClockHolder;
-typedef struct Fn8011C858Clock Fn8011C858Clock;
-typedef struct Fn8011C858Sub Fn8011C858Sub;
-typedef struct Fn8011C858Data Fn8011C858Data;
+typedef struct LightLocusTaskTask LightLocusTaskTask;
+typedef struct LightLocusTaskOwner LightLocusTaskOwner;
+typedef struct LightLocusTaskClockHolder LightLocusTaskClockHolder;
+typedef struct LightLocusTaskClock LightLocusTaskClock;
+typedef struct LightLocusTaskSub LightLocusTaskSub;
+typedef struct LightLocusTaskData LightLocusTaskData;
 
-struct Fn8011C858Task {
+struct LightLocusTaskTask {
     u8 pad_00[0x18];
     u8 flags_18;
     u8 state_19;
     u8 pad_1A;
     u8 timer_1B;
     u8 pad_1C[0x24 - 0x1C];
-    Fn8011C858Owner *owner_24;
+    LightLocusTaskOwner *owner_24;
 };
 
-struct Fn8011C858Clock {
+struct LightLocusTaskClock {
     u32 frame_00;
 };
 
-struct Fn8011C858ClockHolder {
+struct LightLocusTaskClockHolder {
     u8 pad_00[0x10];
-    Fn8011C858Clock *clock_10;
+    LightLocusTaskClock *clock_10;
 };
 
-struct Fn8011C858Sub {
+struct LightLocusTaskSub {
     u8 pad_000[0x1A0];
     u32 field_1A0;
 };
 
-struct Fn8011C858Data {
+struct LightLocusTaskData {
     u32 flags_00;
     u16 value_04;
     u16 value_06;
@@ -55,32 +55,32 @@ struct Fn8011C858Data {
     void *field_28;
 };
 
-struct Fn8011C858Owner {
+struct LightLocusTaskOwner {
     u8 pad_000[0x1C8];
-    Fn8011C858ClockHolder *clock_holder_1C8;
+    LightLocusTaskClockHolder *clock_holder_1C8;
     u8 pad_1CC[0x1D8 - 0x1CC];
-    Fn8011C858Sub *sub_1D8;
+    LightLocusTaskSub *sub_1D8;
     u8 pad_1DC[0x1FA - 0x1DC];
     s8 byte_1FA;
     u8 pad_1FB[0x25C - 0x1FB];
-    Fn8011C858Data *data_25C;
+    LightLocusTaskData *data_25C;
     u8 pad_260[0x26C - 0x260];
     u8 byte_26C;
 };
 
-extern Fn8011C858Data *arena_allocate_counted_list0(s32 heap, u32 size);
+extern LightLocusTaskData *arena_allocate_counted_list0(s32 heap, u32 size);
 extern void arena_free_list0(void *resource);
-extern void actor_script_state_create(Fn8011C858Task *task);
-extern void script_handler_install(Fn8011C858Owner *owner, s32 id, void *callback);
-extern s32 script_actor_step(Fn8011C858Owner *owner);
-extern void actor_script_state_free(Fn8011C858Owner *owner);
-extern void light_locus_build_params(Fn8011C858Owner *owner, Fn8011C858Data *data);
-extern s32 light_locus_draw_trail(Fn8011C858Owner *owner, s32 arg1);
+extern void actor_script_state_create(LightLocusTaskTask *task);
+extern void script_handler_install(LightLocusTaskOwner *owner, s32 id, void *callback);
+extern s32 script_actor_step(LightLocusTaskOwner *owner);
+extern void actor_script_state_free(LightLocusTaskOwner *owner);
+extern void light_locus_build_params(LightLocusTaskOwner *owner, LightLocusTaskData *data);
+extern s32 light_locus_draw_trail(LightLocusTaskOwner *owner, s32 arg1);
 extern s32 light_locus_callback13_stub(void);
 
-void light_locus_task(Fn8011C858Task *task) {
-    Fn8011C858Owner *owner;
-    Fn8011C858Data *data;
+void light_locus_task(LightLocusTaskTask *task) {
+    LightLocusTaskOwner *owner;
+    LightLocusTaskData *data;
     s32 state;
 
     owner = task->owner_24;

@@ -4,30 +4,30 @@ typedef signed int s32;
 typedef signed short s16;
 typedef float f32;
 
-typedef struct Fn80062F70RecordValue {
+typedef struct BattleCutSweepCameraTaskRecordValue {
     u8 pad_00[4];
     s32 value_04;
-} Fn80062F70RecordValue;
+} BattleCutSweepCameraTaskRecordValue;
 
-typedef struct Fn80062F70Record {
+typedef struct BattleCutSweepCameraTaskRecord {
     u8 pad_00[6];
     s16 value_06;
     u8 pad_08[0x54];
-    Fn80062F70RecordValue *value_5C;
-} Fn80062F70Record;
+    BattleCutSweepCameraTaskRecordValue *value_5C;
+} BattleCutSweepCameraTaskRecord;
 
-typedef struct Fn80062F70Inner {
+typedef struct BattleCutSweepCameraTaskInner {
     u8 pad_00[0x4C];
-    Fn80062F70Record *value_4C;
-} Fn80062F70Inner;
+    BattleCutSweepCameraTaskRecord *value_4C;
+} BattleCutSweepCameraTaskInner;
 
-typedef struct Fn80062F70Context {
+typedef struct BattleCutSweepCameraTaskContext {
     u8 pad_00[0x24];
-    Fn80062F70Inner *inner_24;
-} Fn80062F70Context;
+    BattleCutSweepCameraTaskInner *inner_24;
+} BattleCutSweepCameraTaskContext;
 
-typedef struct Fn80062F70Payload {
-    Fn80062F70Context *context_00;
+typedef struct BattleCutSweepCameraTaskPayload {
+    BattleCutSweepCameraTaskContext *context_00;
     f32 value_04;
     f32 value_08;
     s16 value_0C;
@@ -35,17 +35,17 @@ typedef struct Fn80062F70Payload {
     s16 value_10;
     s16 value_12;
     s16 value_14;
-} Fn80062F70Payload;
+} BattleCutSweepCameraTaskPayload;
 
-typedef struct Fn80062F70Node {
+typedef struct BattleCutSweepCameraTaskNode {
     u8 pad_00[0x18];
     u8 flags_18;
     u8 state_19;
     u8 pad_1A[0x0A];
-    Fn80062F70Payload *payload_24;
-} Fn80062F70Node;
+    BattleCutSweepCameraTaskPayload *payload_24;
+} BattleCutSweepCameraTaskNode;
 
-typedef struct Fn80062F70SharedState {
+typedef struct BattleCutSweepCameraTaskSharedState {
     u8 pad_00[0x0C];
     f32 value_0C;
     u8 pad_10[8];
@@ -58,16 +58,16 @@ typedef struct Fn80062F70SharedState {
     s16 value_88;
     s16 value_8A;
     u16 value_8C;
-} Fn80062F70SharedState;
+} BattleCutSweepCameraTaskSharedState;
 
-extern Fn80062F70SharedState *battle_cut_record;
+extern BattleCutSweepCameraTaskSharedState *battle_cut_record;
 extern const f32 lbl_803488F0;
 extern const f32 lbl_80348938;
 
-void battle_cut_sweep_camera_task(Fn80062F70Node *node)
+void battle_cut_sweep_camera_task(BattleCutSweepCameraTaskNode *node)
 {
-    Fn80062F70Payload *payload = node->payload_24;
-    Fn80062F70Record *record = payload->context_00->inner_24->value_4C;
+    BattleCutSweepCameraTaskPayload *payload = node->payload_24;
+    BattleCutSweepCameraTaskRecord *record = payload->context_00->inner_24->value_4C;
 
     switch (node->state_19) {
     case 0:

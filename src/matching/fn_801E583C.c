@@ -13,23 +13,23 @@ typedef struct Resource {
     u32 words[3];
 } Resource;
 
-typedef struct Fn801E583CContext {
+typedef struct RouteObjectDrawAnimatedContext {
     Resource *resources;
     void *value;
-} Fn801E583CContext;
+} RouteObjectDrawAnimatedContext;
 
-typedef struct Fn801E583CLeaf {
+typedef struct RouteObjectDrawAnimatedLeaf {
     s32 count;
     char pad_04[0x10];
     u32 flags_14;
-} Fn801E583CLeaf;
+} RouteObjectDrawAnimatedLeaf;
 
-typedef struct Fn801E583CLink {
+typedef struct RouteObjectDrawAnimatedLink {
     char pad_00[0x10];
-    Fn801E583CLeaf *leaf_10;
-} Fn801E583CLink;
+    RouteObjectDrawAnimatedLeaf *leaf_10;
+} RouteObjectDrawAnimatedLink;
 
-typedef struct Fn801E583CState {
+typedef struct RouteObjectDrawAnimatedState {
     char pad_000[0x1C];
     f32 field_01C;
     char pad_020[0x18];
@@ -44,7 +44,7 @@ typedef struct Fn801E583CState {
     Animation *animation_0E8;
     void *secondary_0EC;
     char pad_0F0[0x10];
-    Fn801E583CContext *resource_100;
+    RouteObjectDrawAnimatedContext *resource_100;
     char pad_104[0x68];
     s16 field_16C;
     s16 field_16E;
@@ -58,8 +58,8 @@ typedef struct Fn801E583CState {
     char pad_194[4];
     s32 done_198;
     char pad_19C[0x2C];
-    Fn801E583CLink *link_1C8;
-} Fn801E583CState;
+    RouteObjectDrawAnimatedLink *link_1C8;
+} RouteObjectDrawAnimatedState;
 
 extern const f32 lbl_8034C000;
 extern const f32 lbl_8034BFF0;
@@ -80,10 +80,10 @@ extern void camera_face_matrix_y(s32 matrix, s32 x, s32 y, s32 z);
 extern void camera_face_matrix_z(s32 matrix, s32 x, s32 y, s32 z);
 extern void camera_rotate_matrix_with_angles(s32 matrix, s32 x, s32 y, s32 z);
 extern void render_set_depth_test(s32 arg0, s32 arg1, s32 arg2);
-extern void route_object_push_draw_context(Fn801E583CState *state);
+extern void route_object_push_draw_context(RouteObjectDrawAnimatedState *state);
 extern void model_draw_with_staged_command(u16 field, u32 handle);
-extern void draw_context_copy_current(Fn801E583CContext *context);
-extern void draw_context_push(Fn801E583CContext *context);
+extern void draw_context_copy_current(RouteObjectDrawAnimatedContext *context);
+extern void draw_context_push(RouteObjectDrawAnimatedContext *context);
 extern s32 model_chunk_skip_ninja_header(u32 *handle);
 extern void deferred_record_model(u32 handle, f32 *vector);
 extern void draw_context_pop(s32 arg0);
@@ -94,10 +94,10 @@ extern const f32 lbl_8034C004;
    this unit declares the float argument last, which sets the argument load order. */
 extern void model_draw_with_motions(s32 kind, u32 handle, void *animation, void *secondary, f32 frame);
 
-void route_object_draw_animated(Fn801E583CState *state, s32 index, void *value, u32 end_adjust)
+void route_object_draw_animated(RouteObjectDrawAnimatedState *state, s32 index, void *value, u32 end_adjust)
 {
-    Fn801E583CLink *link;
-    Fn801E583CLeaf *leaf;
+    RouteObjectDrawAnimatedLink *link;
+    RouteObjectDrawAnimatedLeaf *leaf;
 
     if (state->handle_0E4 == 0) {
         return;
@@ -126,7 +126,7 @@ void route_object_draw_animated(Fn801E583CState *state, s32 index, void *value, 
         return;
     }
     if (state->resource_100 != 0) {
-        Fn801E583CContext context;
+        RouteObjectDrawAnimatedContext context;
         context.value = value;
         context.resources = state->resource_100->resources + index;
         render_texture_select_list(&context);

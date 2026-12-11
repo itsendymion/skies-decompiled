@@ -2,7 +2,7 @@ typedef signed int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn80132128Arg {
+typedef struct ShipGridPanelDrawTwoEntriesArg {
     void *list;
     f32 field_04;
     f32 field_08;
@@ -10,22 +10,22 @@ typedef struct Fn80132128Arg {
     u32 mode;
     f32 field_14;
     f32 field_18;
-} Fn80132128Arg;
+} ShipGridPanelDrawTwoEntriesArg;
 
-typedef struct Fn80132128State {
+typedef struct ShipGridPanelDrawTwoEntriesState {
     unsigned char pad_00[0x28];
     void **resources_28;
-} Fn80132128State;
+} ShipGridPanelDrawTwoEntriesState;
 
-extern Fn80132128State *ship_choice_grid;
+extern ShipGridPanelDrawTwoEntriesState *ship_choice_grid;
 extern const f32 lbl_8034A580;
 extern const f32 lbl_8034A590;
 
-extern void ship_draw_sprite_group_context_f0(Fn80132128Arg *arg);
+extern void ship_draw_sprite_group_context_f0(ShipGridPanelDrawTwoEntriesArg *arg);
 
 void ship_grid_panel_draw_two_entries(void) {
     s32 i;
-    Fn80132128Arg arg;
+    ShipGridPanelDrawTwoEntriesArg arg;
 
     for (i = 0; i < 2; i++) {
         arg.list = ship_choice_grid->resources_28[i];

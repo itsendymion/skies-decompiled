@@ -12,7 +12,7 @@ typedef struct Vec3f {
     f32 z;
 } Vec3f;
 
-typedef struct Fn800AD6D8Input {
+typedef struct ParticleBurstEmitterSetupInput {
     u8 pad_00[0x24];
     f32 scale_24;
     u32 count_28;
@@ -33,20 +33,20 @@ typedef struct Fn800AD6D8Input {
     f32 value_64;
     u32 value_68;
     u32 value_6C;
-} Fn800AD6D8Input;
+} ParticleBurstEmitterSetupInput;
 
-typedef struct Fn800AD6D8Mid {
+typedef struct ParticleBurstEmitterSetupMid {
     u8 pad_00[0x10];
-    Fn800AD6D8Input *input_10;
-} Fn800AD6D8Mid;
+    ParticleBurstEmitterSetupInput *input_10;
+} ParticleBurstEmitterSetupMid;
 
-typedef struct Fn800AD6D8Entry {
+typedef struct ParticleBurstEmitterSetupEntry {
     u8 pad_00[0x10];
     s32 value_10;
     u8 pad_14[4];
-} Fn800AD6D8Entry;
+} ParticleBurstEmitterSetupEntry;
 
-typedef struct Fn800AD6D8Owner {
+typedef struct ParticleBurstEmitterSetupOwner {
     u8 pad_000[0x38];
     f32 x_38;
     f32 y_3C;
@@ -55,7 +55,7 @@ typedef struct Fn800AD6D8Owner {
     u32 value_48;
     u32 value_4C;
     u8 pad_050[0x1C8 - 0x50];
-    Fn800AD6D8Mid *mid_1C8;
+    ParticleBurstEmitterSetupMid *mid_1C8;
     u8 pad_1CC[0x1FA - 0x1CC];
     s8 pending_1FA;
     s8 active_1FB;
@@ -72,10 +72,10 @@ typedef struct Fn800AD6D8Owner {
     u8 pad_234[0x24C - 0x234];
     Vec3f position_24C;
     f32 value_258;
-    Fn800AD6D8Entry *entries_25C;
-} Fn800AD6D8Owner;
+    ParticleBurstEmitterSetupEntry *entries_25C;
+} ParticleBurstEmitterSetupOwner;
 
-typedef struct Fn800AD6D8Record {
+typedef struct ParticleBurstEmitterSetupRecord {
     u16 *counter_00;
     Vec3f *position_04;
     u32 *values_08;
@@ -101,21 +101,21 @@ typedef struct Fn800AD6D8Record {
     s32 field_70;
     f32 value_74;
     f32 value_78;
-} Fn800AD6D8Record;
+} ParticleBurstEmitterSetupRecord;
 
 extern Vec3f lbl_802B0FD0;
 
 extern void *arena_allocate_counted_list0(s32 heap, s32 size);
-extern void *object_texture_list(Fn800AD6D8Owner *owner);
-extern void *effect_param_pairs_count(Fn800AD6D8Owner *owner, s32 type);
-extern void *effect_parameter_address(Fn800AD6D8Owner *owner, s32 type);
+extern void *object_texture_list(ParticleBurstEmitterSetupOwner *owner);
+extern void *effect_param_pairs_count(ParticleBurstEmitterSetupOwner *owner, s32 type);
+extern void *effect_parameter_address(ParticleBurstEmitterSetupOwner *owner, s32 type);
 extern s32 pair_table_second_word(void *entry, s32 field, void *other);
 extern int game_rand(void);
-extern void point_on_horizontal_circle(Fn800AD6D8Entry *out, Vec3f *base, f32 scale, s32 angle);
+extern void point_on_horizontal_circle(ParticleBurstEmitterSetupEntry *out, Vec3f *base, f32 scale, s32 angle);
 
-void particle_burst_emitter_setup(Fn800AD6D8Owner *owner, Fn800AD6D8Record *record) {
+void particle_burst_emitter_setup(ParticleBurstEmitterSetupOwner *owner, ParticleBurstEmitterSetupRecord *record) {
     f32 scale = owner->mid_1C8->input_10->scale_24;
-    Fn800AD6D8Entry *entries;
+    ParticleBurstEmitterSetupEntry *entries;
     s32 mode;
     s32 i;
     s32 angle;

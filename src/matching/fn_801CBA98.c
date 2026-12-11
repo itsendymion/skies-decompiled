@@ -2,16 +2,16 @@ typedef signed int s32;
 typedef unsigned char u8;
 typedef float f32;
 
-typedef struct Fn801CBA98Entry {
+typedef struct FadeTaskEntry {
     f32 opacity_00;
     s32 color_04;
     f32 depth_08;
-} Fn801CBA98Entry;
+} FadeTaskEntry;
 
-typedef struct Fn801CBA98Object {
+typedef struct FadeTaskObject {
     char pad_00[0x18];
     u8 flags_18;
-} Fn801CBA98Object;
+} FadeTaskObject;
 
 extern f32 fade_steps;
 extern f32 fade_level;
@@ -21,13 +21,13 @@ extern s32 fade_overlay_shown;
 extern s32 fade_quad_count;
 extern s32 fade_colour; /* the u32 overlay colour (fade_queue_overlay_quad) */
 extern s32 fade_task_kill_requested;
-extern Fn801CBA98Entry fade_quads[4];
+extern FadeTaskEntry fade_quads[4];
 extern const f32 lbl_8034BCEC;
 extern const f32 lbl_8034BCE0;
 extern const f32 lbl_8034BCE4;
 extern const f32 lbl_8034BCF4;
 
-void fade_task(Fn801CBA98Object *object)
+void fade_task(FadeTaskObject *object)
 {
     f32 span = fade_steps - lbl_8034BCEC;
     f32 opacity;

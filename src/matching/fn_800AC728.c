@@ -6,13 +6,13 @@ typedef unsigned short u16;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn800AC728Vec3 {
+typedef struct SmokeEmitterSetupVec3 {
     f32 x;
     f32 y;
     f32 z;
-} Fn800AC728Vec3;
+} SmokeEmitterSetupVec3;
 
-typedef struct Fn800AC728Input {
+typedef struct SmokeEmitterSetupInput {
     u8 pad_00[0x2C];
     f32 x_2C;
     f32 y_30;
@@ -40,20 +40,20 @@ typedef struct Fn800AC728Input {
     f32 value_88;
     u32 value_8C;
     u32 delay_90;
-} Fn800AC728Input;
+} SmokeEmitterSetupInput;
 
-typedef struct Fn800AC728Mid {
+typedef struct SmokeEmitterSetupMid {
     u8 pad_00[0x10];
-    Fn800AC728Input *input_10;
-} Fn800AC728Mid;
+    SmokeEmitterSetupInput *input_10;
+} SmokeEmitterSetupMid;
 
-typedef struct Fn800AC728Entry {
+typedef struct SmokeEmitterSetupEntry {
     u8 pad_00[0x10];
     s32 value_10;
     u8 pad_14[4];
-} Fn800AC728Entry;
+} SmokeEmitterSetupEntry;
 
-typedef struct Fn800AC728Owner {
+typedef struct SmokeEmitterSetupOwner {
     u8 pad_000[0xB4];
     f32 x_B4;
     f32 y_B8;
@@ -66,7 +66,7 @@ typedef struct Fn800AC728Owner {
     u8 pad_104[0x68];
     u16 field_16C;
     u8 pad_16E[0x5A];
-    Fn800AC728Mid *mid_1C8;
+    SmokeEmitterSetupMid *mid_1C8;
     u8 pad_1CC[0x2E];
     s8 pending_1FA;
     s8 active_1FB;
@@ -81,16 +81,16 @@ typedef struct Fn800AC728Owner {
     u8 pad_234[2];
     u16 count_236;
     u8 pad_238[0x14];
-    Fn800AC728Vec3 position_24C;
+    SmokeEmitterSetupVec3 position_24C;
     f32 value_258;
-    Fn800AC728Entry *entries_25C;
+    SmokeEmitterSetupEntry *entries_25C;
     u8 pad_260[4];
     void *field_264;
-} Fn800AC728Owner;
+} SmokeEmitterSetupOwner;
 
-typedef struct Fn800AC728Record {
+typedef struct SmokeEmitterSetupRecord {
     u16 *counter_00;
-    Fn800AC728Vec3 *position_04;
+    SmokeEmitterSetupVec3 *position_04;
     u32 *values_08;
     u8 pad_0C[0x18];
     f32 x_24;
@@ -114,23 +114,23 @@ typedef struct Fn800AC728Record {
     s32 field_70;
     f32 value_74;
     f32 value_78;
-} Fn800AC728Record;
+} SmokeEmitterSetupRecord;
 
-extern Fn800AC728Vec3 lbl_802B0FF4;
+extern SmokeEmitterSetupVec3 lbl_802B0FF4;
 
 extern void *arena_allocate_counted_list0(s32 heap, s32 size);
-extern void *effect_param_pairs_count(Fn800AC728Owner *owner, s32 type);
-extern void *effect_parameter_address(Fn800AC728Owner *owner, s32 type);
+extern void *effect_param_pairs_count(SmokeEmitterSetupOwner *owner, s32 type);
+extern void *effect_parameter_address(SmokeEmitterSetupOwner *owner, s32 type);
 extern s32 pair_table_second_word(void *entry, s32 field, void *other);
 extern int game_rand(void);
-extern void point_on_horizontal_circle(Fn800AC728Entry *out, Fn800AC728Vec3 *base, f32 scale, s32 angle);
+extern void point_on_horizontal_circle(SmokeEmitterSetupEntry *out, SmokeEmitterSetupVec3 *base, f32 scale, s32 angle);
 extern double fn_8026216C(double value);
 extern void *slot_list_allocate(s32 count);
 
-void smoke_emitter_setup(Fn800AC728Owner *owner, Fn800AC728Record *record)
+void smoke_emitter_setup(SmokeEmitterSetupOwner *owner, SmokeEmitterSetupRecord *record)
 {
     f32 scale = owner->mid_1C8->input_10->scale_48;
-    Fn800AC728Entry *entry;
+    SmokeEmitterSetupEntry *entry;
     s32 mode;
     s32 i;
     s32 angle;
@@ -180,7 +180,7 @@ void smoke_emitter_setup(Fn800AC728Owner *owner, Fn800AC728Record *record)
     owner->active_1FB = 0;
     owner->pending_1FA = 0;
     for (i = 0, angle = 0; i < owner->count_22C; entry++, i++) {
-        Fn800AC728Vec3 base = lbl_802B0FF4;
+        SmokeEmitterSetupVec3 base = lbl_802B0FF4;
         if (i == 0) {
             entry->value_10 = 0;
         } else {

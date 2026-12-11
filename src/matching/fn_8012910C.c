@@ -11,33 +11,33 @@ typedef struct Vec3f {
     f32 z;
 } Vec3f;
 
-typedef struct Fn8012910CAnim {
+typedef struct ShipScriptedCameraAnim {
     void *tracks_00;
     u32 frame_count_04;
-} Fn8012910CAnim;
+} ShipScriptedCameraAnim;
 
-typedef struct Fn8012910CController {
+typedef struct ShipScriptedCameraController {
     u8 pad_00[0x44];
     Vec3f base_44;
-} Fn8012910CController;
+} ShipScriptedCameraController;
 
-typedef struct Fn8012910CData {
+typedef struct ShipScriptedCameraData {
     u8 pad_000[0x38];
     Vec3f offset_38;
     s32 rotation_44[3];
     u8 pad_050[0x98];
-    Fn8012910CAnim *anim_E8;
+    ShipScriptedCameraAnim *anim_E8;
     u8 pad_0EC[0xDC];
-    Fn8012910CController *controller_1C8;
-} Fn8012910CData;
+    ShipScriptedCameraController *controller_1C8;
+} ShipScriptedCameraData;
 
-typedef struct Fn8012910CObject {
+typedef struct ShipScriptedCameraObject {
     u8 pad_00[0x24];
-    Fn8012910CData *data_24;
-} Fn8012910CObject;
+    ShipScriptedCameraData *data_24;
+} ShipScriptedCameraObject;
 
-typedef struct Fn8012910CCamera {
-    Fn8012910CObject *anchor_00;
+typedef struct ShipScriptedCameraCamera {
+    ShipScriptedCameraObject *anchor_00;
     u8 pad_04[0x8];
     Vec3f eye_0C;
     s32 rotation_18[3];
@@ -55,33 +55,33 @@ typedef struct Fn8012910CCamera {
     s32 value_58;
     f32 fov_5C;
     u8 pad_60[0x10];
-} Fn8012910CCamera;
+} ShipScriptedCameraCamera;
 
-typedef struct Fn8012910CTask {
+typedef struct ShipScriptedCameraTask {
     u8 pad_00[0x18];
     u8 flags_18;
     u8 state_19;
     u8 pad_1A[0xA];
-    Fn8012910CCamera *camera_24;
-} Fn8012910CTask;
+    ShipScriptedCameraCamera *camera_24;
+} ShipScriptedCameraTask;
 
-typedef struct Fn8012910CScene {
+typedef struct ShipScriptedCameraScene {
     u8 pad_00[0x4];
-    Fn8012910CObject *actor_04;
+    ShipScriptedCameraObject *actor_04;
     s32 mode_08;
-} Fn8012910CScene;
+} ShipScriptedCameraScene;
 
-typedef struct Fn8012910CRoot {
+typedef struct ShipScriptedCameraRoot {
     u8 pad_00[0x24];
-    Fn8012910CScene *scene_24;
-} Fn8012910CRoot;
+    ShipScriptedCameraScene *scene_24;
+} ShipScriptedCameraRoot;
 
 extern u8 camera_default_request[0x40];
-extern Fn8012910CRoot *ship_scene_camera;
+extern ShipScriptedCameraRoot *ship_scene_camera;
 extern f32 ship_battle_clock;
 
 extern void words_copy_block(void *destination, const void *source, s32 size);
-extern u16 motion_sample_camera(Fn8012910CAnim *anim, f32 frame, Vec3f *eye, Vec3f *target, s32 *arg4, s32 *arg5);
+extern u16 motion_sample_camera(ShipScriptedCameraAnim *anim, f32 frame, Vec3f *eye, Vec3f *target, s32 *arg4, s32 *arg5);
 extern void render_matrix_set_identity(f32 matrix[4][4]);
 extern void render_matrix_rotate_yxz(f32 matrix[4][4], s32 x, s32 y, s32 z);
 extern void render_matrix_transform_point(f32 matrix[4][4], Vec3f *source, Vec3f *destination);
@@ -95,11 +95,11 @@ extern s32 camera_submit_request(Vec3f *position, void *context, const void *inp
    global clock wrapped into its frame count, places eye and target through
    the optional anchor's rotation and offset plus the actor controller base,
    and aims the camera. State 0xFF sets task flag 0x40. */
-void ship_scripted_camera(Fn8012910CTask *self)
+void ship_scripted_camera(ShipScriptedCameraTask *self)
 {
-    Fn8012910CScene *scene;
-    Fn8012910CAnim *anim;
-    Fn8012910CObject *actor;
+    ShipScriptedCameraScene *scene;
+    ShipScriptedCameraAnim *anim;
+    ShipScriptedCameraObject *actor;
     f32 phase;
     f32 matrix[4][4];
     Vec3f sampled_eye;
@@ -156,7 +156,7 @@ void ship_scripted_camera(Fn8012910CTask *self)
             self->camera_24->eye_0C.y += self->camera_24->anchor_00->data_24->offset_38.y;
             self->camera_24->eye_0C.z += self->camera_24->anchor_00->data_24->offset_38.z;
             {
-                Fn8012910CData *data = self->camera_24->anchor_00->data_24;
+                ShipScriptedCameraData *data = self->camera_24->anchor_00->data_24;
 
                 target.x += data->offset_38.x;
                 target.y += data->offset_38.y;
@@ -174,7 +174,7 @@ void ship_scripted_camera(Fn8012910CTask *self)
         self->camera_24->eye_0C.y += ship_scene_camera->scene_24->actor_04->data_24->controller_1C8->base_44.y;
         self->camera_24->eye_0C.z += ship_scene_camera->scene_24->actor_04->data_24->controller_1C8->base_44.z;
         {
-            Fn8012910CController *controller = ship_scene_camera->scene_24->actor_04->data_24->controller_1C8;
+            ShipScriptedCameraController *controller = ship_scene_camera->scene_24->actor_04->data_24->controller_1C8;
 
             target.x += controller->base_44.x;
             target.y += controller->base_44.y;

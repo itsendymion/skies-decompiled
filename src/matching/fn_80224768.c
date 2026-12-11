@@ -4,38 +4,38 @@ typedef signed short s16;
 typedef signed int s32;
 typedef float f32;
 
-typedef struct Vec3f80224768 {
+typedef struct GroundProbeNodeTreeVec3f {
     f32 x;
     f32 y;
     f32 z;
-} Vec3f80224768;
+} GroundProbeNodeTreeVec3f;
 
-typedef struct Vec3i80224768 {
+typedef struct GroundProbeNodeTreeVec3i {
     s32 x;
     s32 y;
     s32 z;
-} Vec3i80224768;
+} GroundProbeNodeTreeVec3i;
 
-typedef struct Link80224768 {
+typedef struct GroundProbeNodeTreeLink {
     void *value_00;
     s16 kind_04;
-} Link80224768;
+} GroundProbeNodeTreeLink;
 
-typedef struct Resource80224768 {
+typedef struct GroundProbeNodeTreeResource {
     u8 pad_00[8];
-    Link80224768 *link_08;
+    GroundProbeNodeTreeLink *link_08;
     u8 pad_0C[0x10];
-    Vec3f80224768 *position_1C;
-    Vec3f80224768 *scale_20;
-    Vec3i80224768 *rotation_24;
-    Vec3f80224768 *position2_28;
-    Vec3i80224768 *rotation2_2C;
-} Resource80224768;
+    GroundProbeNodeTreeVec3f *position_1C;
+    GroundProbeNodeTreeVec3f *scale_20;
+    GroundProbeNodeTreeVec3i *rotation_24;
+    GroundProbeNodeTreeVec3f *position2_28;
+    GroundProbeNodeTreeVec3i *rotation2_2C;
+} GroundProbeNodeTreeResource;
 
-typedef struct State80224768 {
+typedef struct GroundProbeNodeTreeState {
     u8 pad_00[0x24];
     u16 selector_24;
-} State80224768;
+} GroundProbeNodeTreeState;
 
 extern void render_matrix_push(void);
 extern void light_bank1_to_view_space(void);
@@ -48,10 +48,10 @@ extern s32 model_probe_segment(void *arg0, void *arg1, void *arg2, void *arg3);
 extern void render_matrix_pop(void);
 extern u16 ground_attribute_code_from_decimal(u16 value);
 
-s32 ground_probe_node_tree(void *arg0, State80224768 *state, void *arg2,
-                Resource80224768 *resource)
+s32 ground_probe_node_tree(void *arg0, GroundProbeNodeTreeState *state, void *arg2,
+                GroundProbeNodeTreeResource *resource)
 {
-    Link80224768 *link;
+    GroundProbeNodeTreeLink *link;
     s32 result;
 
     link = resource->link_08;

@@ -12,13 +12,13 @@ inline f64 fabs(f64 value)
     return __fabs(value);
 }
 
-typedef struct Fn80168A04Task Fn80168A04Task;
-typedef struct Fn80168A04Payload Fn80168A04Payload;
+typedef struct SfxTaskGiveSlotTask SfxTaskGiveSlotTask;
+typedef struct SfxTaskGiveSlotPayload SfxTaskGiveSlotPayload;
 
-struct Fn80168A04Task {
+struct SfxTaskGiveSlotTask {
     void *callback_00;
-    Fn80168A04Task *next_04;
-    Fn80168A04Task *parent_08;
+    SfxTaskGiveSlotTask *next_04;
+    SfxTaskGiveSlotTask *parent_08;
     void *field_0c;
     s32 size_10;
     s32 index_14;
@@ -31,10 +31,10 @@ struct Fn80168A04Task {
     u8 field_1e;
     u8 field_1f;
     float value_20;
-    Fn80168A04Payload *payload_24;
+    SfxTaskGiveSlotPayload *payload_24;
 };
 
-struct Fn80168A04Payload {
+struct SfxTaskGiveSlotPayload {
     u32 value_00;
     u32 sequence_04;
     s32 value_08;
@@ -50,22 +50,22 @@ struct Fn80168A04Payload {
     float value_20;
     float value_24;
     float value_28;
-    Fn80168A04Task *field_2c;
-    Fn80168A04Task *previous_30;
-    Fn80168A04Task *next_34;
+    SfxTaskGiveSlotTask *field_2c;
+    SfxTaskGiveSlotTask *previous_30;
+    SfxTaskGiveSlotTask *next_34;
 };
 
-typedef struct Fn80168A04Entry {
-    Fn80168A04Task *task;
+typedef struct SfxTaskGiveSlotEntry {
+    SfxTaskGiveSlotTask *task;
     s32 state;
-} Fn80168A04Entry;
+} SfxTaskGiveSlotEntry;
 
-extern Fn80168A04Entry sfx_slot_table[3];
+extern SfxTaskGiveSlotEntry sfx_slot_table[3];
 
 extern s32 sound_handle_is_playing(u32 value);
 extern void sound_request_stop_by_id(u32 value);
 
-s32 sfx_task_give_slot(Fn80168A04Task *task, s32 state)
+s32 sfx_task_give_slot(SfxTaskGiveSlotTask *task, s32 state)
 {
     s32 i;
 

@@ -1,22 +1,22 @@
 typedef signed int s32;
 typedef unsigned int u32;
 
-typedef struct Fn801E1DF8Node {
+typedef struct ArenaMoveToListNode {
     void *item_00;
     char pad_04[0x0C];
     u32 list_10;
-    struct Fn801E1DF8Node *previous_14;
-    struct Fn801E1DF8Node *next_18;
-} Fn801E1DF8Node;
+    struct ArenaMoveToListNode *previous_14;
+    struct ArenaMoveToListNode *next_18;
+} ArenaMoveToListNode;
 
-extern Fn801E1DF8Node *arena_list_heads[3];
+extern ArenaMoveToListNode *arena_list_heads[3];
 extern s32 arena_list2_live_count;
 
 void arena_move_to_list(u32 list, void *item)
 {
     u32 i;
-    Fn801E1DF8Node *node;
-    Fn801E1DF8Node **head;
+    ArenaMoveToListNode *node;
+    ArenaMoveToListNode **head;
 
     for (i = 0; i < 3; i++) {
         if (list == i) {

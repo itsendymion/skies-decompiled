@@ -1,12 +1,12 @@
-typedef struct Fn800255CCState {
+typedef struct BattleWheelMenuCreateTaskState {
     unsigned char pad[0x24];
     void* field_24;
-} Fn800255CCState;
+} BattleWheelMenuCreateTaskState;
 
 extern void* task_layer4;
-extern Fn800255CCState* battle_wheel_menu_task_ptr;
+extern BattleWheelMenuCreateTaskState* battle_wheel_menu_task_ptr;
 
-Fn800255CCState* task_set_task(void* arg0, void (*arg1)(void*));
+BattleWheelMenuCreateTaskState* task_set_task(void* arg0, void (*arg1)(void*));
 void* arena_allocate_tracked(int size);
 void battle_wheel_menu_task(void* arg0);
 

@@ -5,27 +5,27 @@ typedef unsigned char u8;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef union Fn80130FB4StateByte {
+typedef union ShipRankPanelDrawRowMarkersStateByte {
     u8 raw;
     s8 signed_value;
-} Fn80130FB4StateByte;
+} ShipRankPanelDrawRowMarkersStateByte;
 
-typedef struct Fn80130FB4Child {
+typedef struct ShipRankPanelDrawRowMarkersChild {
     u8 pad_00[0x14];
     u32 color_14;
-} Fn80130FB4Child;
+} ShipRankPanelDrawRowMarkersChild;
 
-typedef struct Fn80130FB4Resource {
+typedef struct ShipRankPanelDrawRowMarkersResource {
     u8 pad_00[4];
-    Fn80130FB4Child *child_04;
+    ShipRankPanelDrawRowMarkersChild *child_04;
     u8 pad_08[0xC];
     f32 x_14;
     f32 y_18;
-} Fn80130FB4Resource;
+} ShipRankPanelDrawRowMarkersResource;
 
-typedef struct Fn80130FB4Payload {
+typedef struct ShipRankPanelDrawRowMarkersPayload {
     u8 pad_00;
-    Fn80130FB4StateByte state_01;
+    ShipRankPanelDrawRowMarkersStateByte state_01;
     u8 pad_02[6];
     s8 mask_08;
     u8 pad_09[0x23];
@@ -37,40 +37,40 @@ typedef struct Fn80130FB4Payload {
     s8 count_94;
     u8 pad_95[0x13];
     s32 kinds_A8[8];
-} Fn80130FB4Payload;
+} ShipRankPanelDrawRowMarkersPayload;
 
-typedef struct Fn80130FB4State {
+typedef struct ShipRankPanelDrawRowMarkersState {
     u8 pad_00[0x24];
-    Fn80130FB4Payload *payload_24;
-    Fn80130FB4Resource **resources_28;
-} Fn80130FB4State;
+    ShipRankPanelDrawRowMarkersPayload *payload_24;
+    ShipRankPanelDrawRowMarkersResource **resources_28;
+} ShipRankPanelDrawRowMarkersState;
 
-typedef struct Fn80130FB4DrawArg {
-    Fn80130FB4Resource *resource_00;
+typedef struct ShipRankPanelDrawRowMarkersDrawArg {
+    ShipRankPanelDrawRowMarkersResource *resource_00;
     f32 x_04;
     f32 y_08;
     u32 flags_0C;
     u32 mode_10;
     f32 scale_x_14;
     f32 scale_y_18;
-} Fn80130FB4DrawArg;
+} ShipRankPanelDrawRowMarkersDrawArg;
 
-extern Fn80130FB4State *ship_rank_panel;
+extern ShipRankPanelDrawRowMarkersState *ship_rank_panel;
 extern void *ship_hud_sprites2;
 extern const f32 lbl_8034A564;
 extern const f32 lbl_8034A578;
 extern const f32 lbl_8034A57C;
 
-extern Fn80130FB4Resource *sprite_file_find_group(void *table, s32 index);
-extern void ship_draw_sprite_group_context_f0(Fn80130FB4DrawArg *arg);
+extern ShipRankPanelDrawRowMarkersResource *sprite_file_find_group(void *table, s32 index);
+extern void ship_draw_sprite_group_context_f0(ShipRankPanelDrawRowMarkersDrawArg *arg);
 
 void ship_rank_panel_draw_row_markers(void)
 {
-    Fn80130FB4DrawArg arg;
+    ShipRankPanelDrawRowMarkersDrawArg arg;
     s32 i;
     s32 base_y;
     s32 x;
-    Fn80130FB4Payload *payload;
+    ShipRankPanelDrawRowMarkersPayload *payload;
     f32 scale_y;
     f32 scale_x;
 

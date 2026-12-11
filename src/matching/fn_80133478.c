@@ -1,14 +1,14 @@
 typedef signed char s8;
 typedef unsigned int u32;
 
-typedef struct Fn80133478State {
+typedef struct ShipResultsPanelSwapHeadersState {
     s8 pad00[0x24];
     s8 *field24;
     void ****field28;
-} Fn80133478State;
+} ShipResultsPanelSwapHeadersState;
 
 extern void *ship_hud_sprites0;
-extern Fn80133478State *ship_menu_panel;
+extern ShipResultsPanelSwapHeadersState *ship_menu_panel;
 extern void *sprite_file_find_group(void *table, u32 index);
 
 void ship_results_panel_swap_headers(void) {

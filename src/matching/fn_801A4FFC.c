@@ -4,21 +4,21 @@ typedef unsigned int u32;
 typedef signed int s32;
 typedef float f32;
 
-typedef struct Fn801A4FFCParentPayload {
+typedef struct SaveDisplayFrameTaskParentPayload {
     u8 pad_00[0x1c];
     f32 field_1c;
-} Fn801A4FFCParentPayload;
+} SaveDisplayFrameTaskParentPayload;
 
-typedef struct Fn801A4FFCParent {
+typedef struct SaveDisplayFrameTaskParent {
     u8 pad_00[0x24];
-    Fn801A4FFCParentPayload *payload_24;
-} Fn801A4FFCParent;
+    SaveDisplayFrameTaskParentPayload *payload_24;
+} SaveDisplayFrameTaskParent;
 
-typedef struct Fn801A4FFCPayload24 {
+typedef struct SaveDisplayFrameTaskPayload24 {
     u8 mode;
-} Fn801A4FFCPayload24;
+} SaveDisplayFrameTaskPayload24;
 
-typedef struct Fn801A4FFCPayload28 {
+typedef struct SaveDisplayFrameTaskPayload28 {
     f32 field_00;
     f32 field_04;
     f32 field_08;
@@ -31,25 +31,25 @@ typedef struct Fn801A4FFCPayload28 {
     f32 field_34;
     u8 pad_38[0x1c];
     u16 field_54;
-} Fn801A4FFCPayload28;
+} SaveDisplayFrameTaskPayload28;
 
-typedef struct Fn801A4FFCObject {
+typedef struct SaveDisplayFrameTaskObject {
     u8 pad_00[0x08];
-    Fn801A4FFCParent *parent_08;
+    SaveDisplayFrameTaskParent *parent_08;
     u8 pad_0c[0x0c];
     u8 flags_18;
     u8 state_19;
     u8 pad_1a[0x0a];
-    Fn801A4FFCPayload24 *payload_24;
-    Fn801A4FFCPayload28 *payload_28;
-} Fn801A4FFCObject;
+    SaveDisplayFrameTaskPayload24 *payload_24;
+    SaveDisplayFrameTaskPayload28 *payload_28;
+} SaveDisplayFrameTaskObject;
 
-typedef struct Fn801A4FFCResourceEntry {
+typedef struct SaveDisplayFrameTaskResourceEntry {
     void *field_00;
     void *field_04;
-} Fn801A4FFCResourceEntry;
+} SaveDisplayFrameTaskResourceEntry;
 
-typedef struct Fn801A4FFCEvent {
+typedef struct SaveDisplayFrameTaskEvent {
     void *resource;
     void *owner;
     u32 field_08;
@@ -62,24 +62,24 @@ typedef struct Fn801A4FFCEvent {
     f32 field_24;
     u16 field_28;
     u16 field_2a;
-} Fn801A4FFCEvent;
+} SaveDisplayFrameTaskEvent;
 
-typedef struct Fn801A4FFCRoot {
+typedef struct SaveDisplayFrameTaskRoot {
     u8 pad_00[0x08];
     void *field_08;
     u8 pad_0c[0x14];
     void *resource_20;
-} Fn801A4FFCRoot;
+} SaveDisplayFrameTaskRoot;
 
-extern Fn801A4FFCRoot lbl_803082D0;
-extern Fn801A4FFCResourceEntry lbl_802B4DB8[];
+extern SaveDisplayFrameTaskRoot lbl_803082D0;
+extern SaveDisplayFrameTaskResourceEntry lbl_802B4DB8[];
 static const f32 lbl_8034B6B4 = 1.0f;
 static const f32 lbl_8034B6F0 = 30.0f;
 static const f32 lbl_8034B6F4 = 52.0f;
 static const f32 lbl_8034B6F8 = 19.0f;
 static const f32 lbl_8034B6FC = -32.5f;
 
-extern void panel_record_step(Fn801A4FFCPayload28 *payload);
+extern void panel_record_step(SaveDisplayFrameTaskPayload28 *payload);
 extern void menu_sprites_draw_run(
     void *arg0,
     void *arg1,
@@ -89,11 +89,11 @@ extern void menu_sprites_draw_run(
     f32 arg5,
     void *arg6);
 extern void *sprite_file_find_group(void *table, u32 index);
-extern void menu_sprites_draw_list_scaled_rotated(Fn801A4FFCEvent *event);
+extern void menu_sprites_draw_list_scaled_rotated(SaveDisplayFrameTaskEvent *event);
 
-void save_display_frame_task(Fn801A4FFCObject *self) {
-    Fn801A4FFCParent *parent = self->parent_08;
-    Fn801A4FFCEvent event;
+void save_display_frame_task(SaveDisplayFrameTaskObject *self) {
+    SaveDisplayFrameTaskParent *parent = self->parent_08;
+    SaveDisplayFrameTaskEvent event;
 
     switch (self->state_19) {
     case 0:

@@ -1,27 +1,27 @@
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn801C5DECF32Vector {
+typedef struct ActorPublishCollisionTransformF32Vector {
     f32 x;
     f32 y;
     f32 z;
-} Fn801C5DECF32Vector;
+} ActorPublishCollisionTransformF32Vector;
 
-typedef struct Fn801C5DECU32Vector {
+typedef struct ActorPublishCollisionTransformU32Vector {
     u32 x;
     u32 y;
     u32 z;
-} Fn801C5DECU32Vector;
+} ActorPublishCollisionTransformU32Vector;
 
 #define PUBLISHER(route) (*(void **)((char *)(route) + 0x1BC))
 #define ROUTE_F32_VECTOR(route) \
-    ((Fn801C5DECF32Vector *)((char *)(route) + 0x38))
+    ((ActorPublishCollisionTransformF32Vector *)((char *)(route) + 0x38))
 #define ROUTE_U32_VECTOR(route) \
-    ((Fn801C5DECU32Vector *)((char *)(route) + 0x44))
+    ((ActorPublishCollisionTransformU32Vector *)((char *)(route) + 0x44))
 #define PUBLISHED_F32_VECTOR(route) \
-    (*(Fn801C5DECF32Vector **)((char *)PUBLISHER(route) + 0x18))
+    (*(ActorPublishCollisionTransformF32Vector **)((char *)PUBLISHER(route) + 0x18))
 #define PUBLISHED_U32_VECTOR(route) \
-    (*(Fn801C5DECU32Vector **)((char *)PUBLISHER(route) + 0x20))
+    (*(ActorPublishCollisionTransformU32Vector **)((char *)PUBLISHER(route) + 0x20))
 
 extern void collision_list_update_world(void *publisher);
 

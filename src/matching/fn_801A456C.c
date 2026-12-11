@@ -5,7 +5,7 @@ typedef signed int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn801A456CResource {
+typedef struct SaveBuildImageFromGameResource {
     u8 pad_00[0x10];
     u8 field_10[0x16A0];
     u32 field_16B0;
@@ -29,15 +29,15 @@ typedef struct Fn801A456CResource {
     u8 field_30C8[0x120];
     u8 pad_31E8[0x02];
     s16 field_31EA;
-} Fn801A456CResource;
+} SaveBuildImageFromGameResource;
 
-typedef struct Fn801A456CRouteState {
+typedef struct SaveBuildImageFromGameRouteState {
     u8 pad_00[0x04];
     u32 field_04;
     u8 field_08;
-} Fn801A456CRouteState;
+} SaveBuildImageFromGameRouteState;
 
-typedef struct Fn801A456CTransform {
+typedef struct SaveBuildImageFromGameTransform {
     u8 pad_00[0x38];
     f32 field_38;
     f32 field_3C;
@@ -52,20 +52,20 @@ typedef struct Fn801A456CTransform {
     u32 field_60;
     u32 field_64;
     u32 field_68;
-} Fn801A456CTransform;
+} SaveBuildImageFromGameTransform;
 
 extern u8 lbl_802EBDD0[];
 extern u8 game_progress[];
-extern Fn801A456CTransform field_persistent_state;
-extern Fn801A456CRouteState party_route;
+extern SaveBuildImageFromGameTransform field_persistent_state;
+extern SaveBuildImageFromGameRouteState party_route;
 extern s8 script_byte_variables[];
 extern u8 event_flag_bits[];
 
 extern void *arena_allocate_counted_flagged_list0(u32 count, u32 size);
 extern void words_copy_block(void *destination, const void *source, s32 size);
 
-Fn801A456CResource *save_build_image_from_game(void) {
-    Fn801A456CResource *resource;
+SaveBuildImageFromGameResource *save_build_image_from_game(void) {
+    SaveBuildImageFromGameResource *resource;
 
     resource = arena_allocate_counted_flagged_list0(1, 0x3200);
     words_copy_block(resource, lbl_802EBDD0, 0x10);

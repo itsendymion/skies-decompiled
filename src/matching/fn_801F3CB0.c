@@ -2,12 +2,12 @@
 
 extern u32 event_flag_bits[];
 extern u8 party_route[];
-typedef struct Fn801F3CB0Entry {
+typedef struct PartyAddMemberEntry {
     u32 first_00;
     u32 values_04[6];
-} Fn801F3CB0Entry;
+} PartyAddMemberEntry;
 
-extern Fn801F3CB0Entry party_catch_up_table[];
+extern PartyAddMemberEntry party_catch_up_table[];
 
 extern void inventory_add_category1(s16 value);
 extern void inventory_add_category2(s16 value);

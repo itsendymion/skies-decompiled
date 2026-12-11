@@ -3,15 +3,15 @@ typedef signed short s16;
 typedef signed int s32;
 typedef unsigned char u8;
 
-typedef struct Fn8021A11CEntry {
+typedef struct ShipStatsOptionValueEntry {
     u8 pad_00[0x12];
     s8 kind_12;
     u8 pad_13;
     s16 value_14;
     u8 pad_16[0x0E];
-} Fn8021A11CEntry;
+} ShipStatsOptionValueEntry;
 
-extern Fn8021A11CEntry crew_records[];
+extern ShipStatsOptionValueEntry crew_records[];
 
 static inline s32 index_ok(s32 index)
 {

@@ -1,19 +1,19 @@
 typedef int s32;
 
-typedef struct Fn80186348Inner {
+typedef struct MuralScreenReleaseResourcesInner {
     char pad_0[0x20];
     void *field_20;
-} Fn80186348Inner;
+} MuralScreenReleaseResourcesInner;
 
-typedef struct Fn80186348Outer {
+typedef struct MuralScreenReleaseResourcesOuter {
     char pad_0[4];
-    Fn80186348Inner *field_4;
-} Fn80186348Outer;
+    MuralScreenReleaseResourcesInner *field_4;
+} MuralScreenReleaseResourcesOuter;
 
 extern void *lbl_803470D8;
 extern void *lbl_803470DC;
 extern void *lbl_803470E0;
-extern Fn80186348Outer *lbl_803470E4;
+extern MuralScreenReleaseResourcesOuter *lbl_803470E4;
 
 void sprite_file_release_table(void *arg0);
 void arena_free_list0_clone(void *arg0);

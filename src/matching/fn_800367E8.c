@@ -3,19 +3,19 @@ typedef signed short s16;
 
 typedef int (*Fn800367E8Callback)(int first, int second);
 
-typedef struct Fn800367E8Entry {
+typedef struct BattleMatchDispatchGroup3HandlerEntry {
     s16 field_00;
     s16 field_02;
     char pad_04[0x24];
     Fn800367E8Callback callback_28;
-} Fn800367E8Entry;
+} BattleMatchDispatchGroup3HandlerEntry;
 
-extern Fn800367E8Entry effect_commands_group3[];
+extern BattleMatchDispatchGroup3HandlerEntry effect_commands_group3[];
 
-static inline Fn800367E8Callback find_callback(u32 key, Fn800367E8Entry *entries, s16 terminator)
+static inline Fn800367E8Callback find_callback(u32 key, BattleMatchDispatchGroup3HandlerEntry *entries, s16 terminator)
 {
     s16 first;
-    Fn800367E8Entry *current;
+    BattleMatchDispatchGroup3HandlerEntry *current;
     int index;
 
     current = entries;

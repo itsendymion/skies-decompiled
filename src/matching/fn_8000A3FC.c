@@ -12,61 +12,61 @@ typedef struct Vec3f {
     f32 z;
 } Vec3f;
 
-typedef struct Fn8000A3FCAnimation {
+typedef struct BattlePortraitTaskAnimation {
     u8 pad_00[0x4];
     u32 length_04;
-} Fn8000A3FCAnimation;
+} BattlePortraitTaskAnimation;
 
-typedef struct Fn8000A3FCEntry {
+typedef struct BattlePortraitTaskEntry {
     void *model_00;
-    Fn8000A3FCAnimation *animation_04;
+    BattlePortraitTaskAnimation *animation_04;
     void *handle_08;
     Vec3f position_0C;
     Vec3f rotation_18;
     Vec3f scale_24;
     u32 flag_30;
-} Fn8000A3FCEntry;
+} BattlePortraitTaskEntry;
 
-typedef struct Fn8000A3FCSlot {
+typedef struct BattlePortraitTaskSlot {
     u8 pad_00[0x4];
     void **data_04;
-} Fn8000A3FCSlot;
+} BattlePortraitTaskSlot;
 
-typedef struct Fn8000A3FCNode {
+typedef struct BattlePortraitTaskNode {
     u8 pad_00[0x14];
-    Fn8000A3FCSlot *model_14;
+    BattlePortraitTaskSlot *model_14;
     u8 pad_18[0x4];
-    Fn8000A3FCSlot *animation_1C;
+    BattlePortraitTaskSlot *animation_1C;
     void *extra_20;
-} Fn8000A3FCNode;
+} BattlePortraitTaskNode;
 
-typedef struct Fn8000A3FCRoot {
+typedef struct BattlePortraitTaskRoot {
     u8 pad_00[0x4];
-    Fn8000A3FCNode *node_04;
-} Fn8000A3FCRoot;
+    BattlePortraitTaskNode *node_04;
+} BattlePortraitTaskRoot;
 
-typedef struct Fn8000A3FCOwner {
-    Fn8000A3FCRoot *root_00;
-    Fn8000A3FCEntry *entry_04;
+typedef struct BattlePortraitTaskOwner {
+    BattlePortraitTaskRoot *root_00;
+    BattlePortraitTaskEntry *entry_04;
     f32 time_08;
-} Fn8000A3FCOwner;
+} BattlePortraitTaskOwner;
 
-typedef struct Fn8000A3FCTask {
+typedef struct BattlePortraitTaskTask {
     u8 pad_00[0x18];
     u8 flags_18;
     u8 state_19;
     u8 pad_1A[0xA];
-    Fn8000A3FCOwner *owner_24;
-} Fn8000A3FCTask;
+    BattlePortraitTaskOwner *owner_24;
+} BattlePortraitTaskTask;
 
-typedef struct Fn8000A3FCActor {
+typedef struct BattlePortraitTaskActor {
     u8 pad_00[0xAC];
     s8 width_AC;
     s8 height_AD;
-} Fn8000A3FCActor;
+} BattlePortraitTaskActor;
 
-extern Fn8000A3FCActor *battle_members[];
-extern Fn8000A3FCRoot *portrait_model_file;
+extern BattlePortraitTaskActor *battle_members[];
+extern BattlePortraitTaskRoot *portrait_model_file;
 extern u32 portrait_task;
 extern s32 battle_previous_selected_slot;
 extern s32 battle_selected_slot;
@@ -91,7 +91,7 @@ extern void texture_slot_draw_model_with_motion(u16 field_176, void *field_1AC, 
 extern void render_matrix_pop(void);
 extern void arena_free_list0_clone(void *resource);
 
-static inline void fn_8000A3FC_place(Fn8000A3FCTask *task, s32 index, Vec3f *point) {
+static inline void fn_8000A3FC_place(BattlePortraitTaskTask *task, s32 index, Vec3f *point) {
     task->owner_24->entry_04->flag_30 = 1;
     battle_character_local_position_to_world(point, (s8)index);
     task->owner_24->entry_04->position_0C.x = point->x;
@@ -106,9 +106,9 @@ static inline void fn_8000A3FC_place(Fn8000A3FCTask *task, s32 index, Vec3f *poi
     task->owner_24->entry_04->scale_24.z = (f32)battle_members[index]->height_AD;
 }
 
-static inline void fn_8000A3FC_draw_current(Fn8000A3FCTask *task) {
+static inline void fn_8000A3FC_draw_current(BattlePortraitTaskTask *task) {
     f32 frame;
-    Fn8000A3FCEntry *entry;
+    BattlePortraitTaskEntry *entry;
     s32 z;
     s32 y;
     s32 x;
@@ -130,13 +130,13 @@ static inline void fn_8000A3FC_draw_current(Fn8000A3FCTask *task) {
     render_matrix_pop();
 }
 
-static inline void fn_8000A3FC_draw_previous(Fn8000A3FCTask *task, s16 mode) {
+static inline void fn_8000A3FC_draw_previous(BattlePortraitTaskTask *task, s16 mode) {
     f32 frame;
     void *handle;
     s32 z;
     s32 y;
     s32 x;
-    Fn8000A3FCEntry *entry;
+    BattlePortraitTaskEntry *entry;
 
     entry = task->owner_24->entry_04;
     frame = task->owner_24->time_08;
@@ -154,7 +154,7 @@ static inline void fn_8000A3FC_draw_previous(Fn8000A3FCTask *task, s16 mode) {
     render_matrix_pop();
 }
 
-void battle_portrait_task(Fn8000A3FCTask *task) {
+void battle_portrait_task(BattlePortraitTaskTask *task) {
     Vec3f point;
     s32 current;
     s32 previous;
@@ -163,10 +163,10 @@ void battle_portrait_task(Fn8000A3FCTask *task) {
     switch (task->state_19) {
     case 0:
     case 0xFE:
-        task->owner_24->entry_04 = arena_allocate_tracked(sizeof(Fn8000A3FCEntry));
+        task->owner_24->entry_04 = arena_allocate_tracked(sizeof(BattlePortraitTaskEntry));
         task->owner_24->entry_04->handle_08 = arena_allocate_tracked(0x20);
         task->owner_24->entry_04->model_00 = *task->owner_24->root_00->node_04->model_14->data_04;
-        task->owner_24->entry_04->animation_04 = (Fn8000A3FCAnimation *)task->owner_24->root_00->node_04->animation_1C->data_04;
+        task->owner_24->entry_04->animation_04 = (BattlePortraitTaskAnimation *)task->owner_24->root_00->node_04->animation_1C->data_04;
         task->owner_24->entry_04->flag_30 = 0;
         task->owner_24->entry_04->position_0C.x = lbl_803480E0;
         task->owner_24->entry_04->position_0C.y = lbl_803480E0;

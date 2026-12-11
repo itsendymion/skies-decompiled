@@ -5,30 +5,30 @@ typedef unsigned int u32;
 typedef unsigned char u8;
 typedef float f32;
 
-typedef struct Fn8020AAA8Payload {
+typedef struct ScriptCmdMessagePanelSlidePayload {
     u32 field_00;
     s32 value_04;
     u8 *text_08;
-} Fn8020AAA8Payload;
+} ScriptCmdMessagePanelSlidePayload;
 
-typedef struct Fn8020AAA8Block {
+typedef struct ScriptCmdMessagePanelSlideBlock {
     f32 x_00;
     f32 y_04;
     s32 state_08;
-    Fn8020AAA8Payload *payload_0C;
+    ScriptCmdMessagePanelSlidePayload *payload_0C;
     s16 field_10;
     s16 field_12;
     s16 field_14;
     s16 field_16;
     s16 field_18;
-} Fn8020AAA8Block;
+} ScriptCmdMessagePanelSlideBlock;
 
-typedef struct Fn8020AAA8ParsedValues {
+typedef struct ScriptCmdMessagePanelSlideParsedValues {
     s32 first;
     s32 second;
-} Fn8020AAA8ParsedValues;
+} ScriptCmdMessagePanelSlideParsedValues;
 
-typedef struct Fn8020AAA8State {
+typedef struct ScriptCmdMessagePanelSlideState {
     char pad_00[0x8];
     s32 field_08;
     char pad_0C[0x4];
@@ -39,16 +39,16 @@ typedef struct Fn8020AAA8State {
     void *field_24;
     void *field_28;
     void *field_2C;
-    Fn8020AAA8Block *block_30;
-} Fn8020AAA8State;
+    ScriptCmdMessagePanelSlideBlock *block_30;
+} ScriptCmdMessagePanelSlideState;
 
-typedef struct Fn8020AAA8Global {
+typedef struct ScriptCmdMessagePanelSlideGlobal {
     char pad_0000[0x8];
     s16 field_0008;
     char pad_000A[0x153A];
     s32 table_1544[0x21];
     s32 field_15C8;
-} Fn8020AAA8Global;
+} ScriptCmdMessagePanelSlideGlobal;
 
 extern char lbl_802D5648[];
 extern s16 quest_log_entries[];
@@ -58,27 +58,27 @@ extern const f32 lbl_8034C250;
 extern const f32 lbl_8034C254;
 extern const f32 lbl_8034C258;
 extern const f32 lbl_8034C25C;
-extern Fn8020AAA8Global field_script_state;
+extern ScriptCmdMessagePanelSlideGlobal field_script_state;
 extern s32 lbl_803477B0;
-extern Fn8020AAA8Payload *message_panel_slide_payload;
+extern ScriptCmdMessagePanelSlidePayload *message_panel_slide_payload;
 
 extern f32 script_eval_expression(u8 **cursor);
 extern void debug_print_compiled_out(char *format, ...);
-extern Fn8020AAA8Block *arena_allocate_counted_list0(s32 heap, u32 size);
+extern ScriptCmdMessagePanelSlideBlock *arena_allocate_counted_list0(s32 heap, u32 size);
 extern void *arena_allocate_tracked(s32 size);
 extern void arena_free_list0_clone(void *block);
 extern s32 field_message_post(void *arg0, void *arg1, void *arg2, void *arg3);
-extern void script_command_post_object_unlinked(Fn8020AAA8State *state, s32 arg1, s32 arg2,
-                        s32 arg3, s16 arg4, Fn8020AAA8Payload *payload);
+extern void script_command_post_object_unlinked(ScriptCmdMessagePanelSlideState *state, s32 arg1, s32 arg2,
+                        s32 arg3, s16 arg4, ScriptCmdMessagePanelSlidePayload *payload);
 extern void route_archive_load(void);
 extern void resource_strip_draw_shifted(f32 x, f32 y);
 extern void route_archive_release(void);
-extern void quest_log_layout_lines(Fn8020AAA8Block *block);
+extern void quest_log_layout_lines(ScriptCmdMessagePanelSlideBlock *block);
 extern u32 strlen(u8 *str);
 
-s32 script_cmd_message_panel_slide(u32 flags, Fn8020AAA8State *state) {
+s32 script_cmd_message_panel_slide(u32 flags, ScriptCmdMessagePanelSlideState *state) {
     u8 *cursor;
-    Fn8020AAA8Block *block;
+    ScriptCmdMessagePanelSlideBlock *block;
     s32 first;
     u16 flag_bits;
     u8 *payload;

@@ -2,19 +2,19 @@ typedef signed short s16;
 typedef signed int s32;
 typedef unsigned int u32;
 
-typedef struct Fn801E81ACSequence {
+typedef struct TexcoordRecordNinjaTreeSequence {
     u32 value_00;
     s16 *data_04;
-} Fn801E81ACSequence;
+} TexcoordRecordNinjaTreeSequence;
 
-typedef struct Fn801E81ACObject Fn801E81ACObject;
+typedef struct TexcoordRecordNinjaTreeObject TexcoordRecordNinjaTreeObject;
 
-struct Fn801E81ACObject {
+struct TexcoordRecordNinjaTreeObject {
     u32 flags_00;
-    Fn801E81ACSequence *sequence_04;
+    TexcoordRecordNinjaTreeSequence *sequence_04;
     char pad_08[0x24];
-    Fn801E81ACObject *child_2c;
-    Fn801E81ACObject *child_30;
+    TexcoordRecordNinjaTreeObject *child_2c;
+    TexcoordRecordNinjaTreeObject *child_30;
 };
 
 extern s32 ninja_chunk_length_words(s32 code);
@@ -25,7 +25,7 @@ typedef struct OffsetRecord {
     s16 *offsets;
 } OffsetRecord;
 
-void texcoord_record_ninja_tree(Fn801E81ACObject *object, OffsetRecord **record, s16 **offsets) {
+void texcoord_record_ninja_tree(TexcoordRecordNinjaTreeObject *object, OffsetRecord **record, s16 **offsets) {
     s32 opcode;
     s32 stride;
     s16 *command;

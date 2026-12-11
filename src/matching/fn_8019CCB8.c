@@ -4,13 +4,13 @@ typedef unsigned short u16;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn8019CCB8Vec3 {
+typedef struct PlayerWakeSpritesVec3 {
     f32 x;
     f32 y;
     f32 z;
-} Fn8019CCB8Vec3;
+} PlayerWakeSpritesVec3;
 
-typedef struct Fn8019CCB8Spec {
+typedef struct PlayerWakeSpritesSpec {
     f32 chance_00;
     f32 distance_04;
     f32 band_08;
@@ -23,48 +23,48 @@ typedef struct Fn8019CCB8Spec {
     f32 scale_x_24;
     f32 scale_y_28;
     f32 fade_2C;
-} Fn8019CCB8Spec;
+} PlayerWakeSpritesSpec;
 
-typedef struct Fn8019CCB8Parameters {
+typedef struct PlayerWakeSpritesParameters {
     u32 option_count_00;
-    Fn8019CCB8Spec spec_04;
-} Fn8019CCB8Parameters;
+    PlayerWakeSpritesSpec spec_04;
+} PlayerWakeSpritesParameters;
 
-typedef struct Fn8019CCB8Controller {
+typedef struct PlayerWakeSpritesController {
     u8 pad_00[0x10];
-    Fn8019CCB8Parameters *parameters_10;
-} Fn8019CCB8Controller;
+    PlayerWakeSpritesParameters *parameters_10;
+} PlayerWakeSpritesController;
 
-typedef struct Fn8019CCB8Route {
+typedef struct PlayerWakeSpritesRoute {
     u8 pad_00[0xE4];
     void *model_E4;
     u8 pad_E8[0x18];
     void *resource_100;
     u8 pad_104[0xC4];
-    Fn8019CCB8Controller *controller_1C8;
+    PlayerWakeSpritesController *controller_1C8;
     u8 pad_1CC[0x40];
     s32 sound_20C;
     u8 pad_210[0x2C];
     u32 handle_23C;
-} Fn8019CCB8Route;
+} PlayerWakeSpritesRoute;
 
-typedef struct Fn8019CCB8Collision {
+typedef struct PlayerWakeSpritesCollision {
     u8 pad_00[0x24];
     u16 flags_24;
-} Fn8019CCB8Collision;
+} PlayerWakeSpritesCollision;
 
-typedef struct Fn8019CCB8Entity {
+typedef struct PlayerWakeSpritesEntity {
     u8 pad_00[0x38];
-    Fn8019CCB8Vec3 position_38;
+    PlayerWakeSpritesVec3 position_38;
     u8 pad_44[4];
     s32 angle_48;
     u8 pad_4C[0xB8];
-    Fn8019CCB8Vec3 target_104;
+    PlayerWakeSpritesVec3 target_104;
     u8 pad_110[0xA8];
-    Fn8019CCB8Collision *collision_1B8;
-} Fn8019CCB8Entity;
+    PlayerWakeSpritesCollision *collision_1B8;
+} PlayerWakeSpritesEntity;
 
-typedef struct Fn8019CCB8Effect {
+typedef struct PlayerWakeSpritesEffect {
     void *resource_00;
     void *model_04;
     f32 x_08;
@@ -83,19 +83,19 @@ typedef struct Fn8019CCB8Effect {
     s32 life_48;
     s32 *sound_4C;
     s32 side_50;
-} Fn8019CCB8Effect;
+} PlayerWakeSpritesEffect;
 
-typedef struct Fn8019CCB8Task {
+typedef struct PlayerWakeSpritesTask {
     u8 pad_00[0x19];
     u8 state_19;
     u8 pad_1A[6];
     f32 depth_20;
     void *record_24;
     u8 pad_28[0x18];
-    Fn8019CCB8Effect effect_40;
-} Fn8019CCB8Task;
+    PlayerWakeSpritesEffect effect_40;
+} PlayerWakeSpritesTask;
 
-extern Fn8019CCB8Entity *player_actor;
+extern PlayerWakeSpritesEntity *player_actor;
 extern const f32 lbl_8034B5E0;
 extern const f32 lbl_8034B5E4;
 extern const f32 lbl_8034B5E8;
@@ -106,24 +106,24 @@ extern void debug_print_compiled_out(const char *format, ...);
 extern f32 math_signed_sqrt(f32 value);
 extern s32 game_rand(void);
 extern void *memcpy(void *destination, const void *source, u32 size);
-extern s32 ground_floor_position(Fn8019CCB8Vec3 *position, Fn8019CCB8Collision *collision);
-extern Fn8019CCB8Task *task_create_payload_after_parent(Fn8019CCB8Task *parent, void *callback, s32 payload_size);
+extern s32 ground_floor_position(PlayerWakeSpritesVec3 *position, PlayerWakeSpritesCollision *collision);
+extern PlayerWakeSpritesTask *task_create_payload_after_parent(PlayerWakeSpritesTask *parent, void *callback, s32 payload_size);
 extern void swinging_sprite_step(void);
 extern f32 angle_cosine_16bit(s32 angle);
 extern f32 angle_sine_16bit(s32 angle);
 extern void *model_chunk_skip_known_header(void *model);
 extern void texture_cache_release_list(void *resource, s32 mode);
 extern void sound_request_stop_by_id(s32 handle);
-extern void route_task_release(Fn8019CCB8Task *task);
+extern void route_task_release(PlayerWakeSpritesTask *task);
 extern s32 sound_effect_play(s32 first, s32 second, s32 third);
 
-void player_wake_sprites(Fn8019CCB8Task *task)
+void player_wake_sprites(PlayerWakeSpritesTask *task)
 {
-    Fn8019CCB8Spec *spec;
-    Fn8019CCB8Route *route = task->record_24;
-    Fn8019CCB8Task *child;
-    Fn8019CCB8Effect *effect;
-    Fn8019CCB8Vec3 position;
+    PlayerWakeSpritesSpec *spec;
+    PlayerWakeSpritesRoute *route = task->record_24;
+    PlayerWakeSpritesTask *child;
+    PlayerWakeSpritesEffect *effect;
+    PlayerWakeSpritesVec3 position;
     f32 distance;
     f32 dx;
     f32 dy;

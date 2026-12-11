@@ -1,11 +1,11 @@
 typedef unsigned long size_t;
 
-typedef struct Fn801CC1B4Owner {
+typedef struct FileRequestQueueReadOwner {
     char *path_00;
     void *field_04;
-} Fn801CC1B4Owner;
+} FileRequestQueueReadOwner;
 
-typedef struct Fn801CC1B4Node {
+typedef struct FileRequestQueueReadNode {
     void *field_00;
     void *field_04;
     void *field_08;
@@ -15,15 +15,15 @@ typedef struct Fn801CC1B4Node {
     void *field_18;
     void *field_1C;
     void *field_20;
-    Fn801CC1B4Owner *owner_24;
+    FileRequestQueueReadOwner *owner_24;
     void *field_28;
     void *field_2C;
-    struct Fn801CC1B4Node *next_30;
-} Fn801CC1B4Node;
+    struct FileRequestQueueReadNode *next_30;
+} FileRequestQueueReadNode;
 
 extern const char lbl_802C4180[];
 extern const char lbl_802C41A8[];
-extern Fn801CC1B4Node *file_request_queue;
+extern FileRequestQueueReadNode *file_request_queue;
 
 extern size_t strlen(const char *str);
 extern void *arena_allocate_list2(unsigned long size);
@@ -36,11 +36,11 @@ extern char *fn_8025F120(char *dst, const char *src);
  * file_request_queue, and returns the owner. Allocation failures are not handled.
  */
 #pragma optimize_for_size on
-Fn801CC1B4Owner *file_request_queue_read(const char *path) {
-    Fn801CC1B4Owner *owner;
-    Fn801CC1B4Node *node;
-    Fn801CC1B4Node *cursor;
-    Fn801CC1B4Node *next;
+FileRequestQueueReadOwner *file_request_queue_read(const char *path) {
+    FileRequestQueueReadOwner *owner;
+    FileRequestQueueReadNode *node;
+    FileRequestQueueReadNode *cursor;
+    FileRequestQueueReadNode *next;
 
     /* 8-byte owner header, then the path and its terminator. */
     owner = arena_allocate_list2(strlen(path) + 9);
@@ -72,15 +72,15 @@ Fn801CC1B4Owner *file_request_queue_read(const char *path) {
     node->next_30 = 0;
 
     /* Append at the tail: the head slot is treated as a node's next field. */
-    cursor = (Fn801CC1B4Node *)&file_request_queue;
+    cursor = (FileRequestQueueReadNode *)&file_request_queue;
     for (;;) {
-        next = *(Fn801CC1B4Node **)cursor;
+        next = *(FileRequestQueueReadNode **)cursor;
         if (next == 0) {
             break;
         }
-        cursor = (Fn801CC1B4Node *)&next->next_30;
+        cursor = (FileRequestQueueReadNode *)&next->next_30;
     }
-    *(Fn801CC1B4Node **)cursor = node;
+    *(FileRequestQueueReadNode **)cursor = node;
 
     return owner;
 }

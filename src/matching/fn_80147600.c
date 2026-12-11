@@ -4,44 +4,44 @@ typedef signed int s32;
 typedef unsigned char u8;
 typedef unsigned int u32;
 
-typedef struct Fn80147600Card {
+typedef struct ShipCardApplyPoolDoublingCard {
     s8 kind_00;
     s8 side_01;
     u8 pad_02[5];
     u8 playable_07;
     s16 id_08;
-} Fn80147600Card;
+} ShipCardApplyPoolDoublingCard;
 
-typedef struct Fn80147600Player {
+typedef struct ShipCardApplyPoolDoublingPlayer {
     u8 pad_00[0x24];
     s16 pool_24;
     s16 reserve_26;
     u8 pad_28[0x2A];
     s16 last_52;
     s16 blocked_54;
-} Fn80147600Player;
+} ShipCardApplyPoolDoublingPlayer;
 
-typedef struct Fn80147600Table {
+typedef struct ShipCardApplyPoolDoublingTable {
     s16 flags_00;
     s16 flags_02;
     u8 pad_04[0x1C];
-    Fn80147600Player *first_20;
-    Fn80147600Player *second_24;
-} Fn80147600Table;
+    ShipCardApplyPoolDoublingPlayer *first_20;
+    ShipCardApplyPoolDoublingPlayer *second_24;
+} ShipCardApplyPoolDoublingTable;
 
-typedef struct Fn80147600Spell {
+typedef struct ShipCardApplyPoolDoublingSpell {
     u8 pad_00[0x13];
     s8 cost_13;
     u8 pad_14[0x10];
-} Fn80147600Spell;
+} ShipCardApplyPoolDoublingSpell;
 
-extern Fn80147600Table *ship_battle_table;
+extern ShipCardApplyPoolDoublingTable *ship_battle_table;
 extern u8 magic_records[];
-extern Fn80147600Spell ship_item_records[];
+extern ShipCardApplyPoolDoublingSpell ship_item_records[];
 
-void ship_card_apply_pool_doubling(Fn80147600Card *card)
+void ship_card_apply_pool_doubling(ShipCardApplyPoolDoublingCard *card)
 {
-    Fn80147600Player *player;
+    ShipCardApplyPoolDoublingPlayer *player;
     s16 *flags;
     s32 index;
 

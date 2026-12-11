@@ -4,24 +4,24 @@ typedef signed int s32;
 typedef unsigned int u32;
 typedef unsigned char u8;
 
-typedef struct Fn8009ED04Node Fn8009ED04Node;
+typedef struct NinjaTreeFindMarkerColourNode NinjaTreeFindMarkerColourNode;
 
-typedef struct Fn8009ED04Owner {
+typedef struct NinjaTreeFindMarkerColourOwner {
     u8 pad_00[0x4];
     void *field_04;
-} Fn8009ED04Owner;
+} NinjaTreeFindMarkerColourOwner;
 
-typedef struct Fn8009ED04Record {
+typedef struct NinjaTreeFindMarkerColourRecord {
     s16 type;
     u8 pad_02[0x2];
     u32 field_04;
     u32 field_08;
     u32 field_0C;
-} Fn8009ED04Record;
+} NinjaTreeFindMarkerColourRecord;
 
-struct Fn8009ED04Node {
+struct NinjaTreeFindMarkerColourNode {
     u32 flags;
-    Fn8009ED04Owner *field_04;
+    NinjaTreeFindMarkerColourOwner *field_04;
     f32 field_08;
     f32 field_0C;
     f32 field_10;
@@ -31,13 +31,13 @@ struct Fn8009ED04Node {
     f32 field_20;
     f32 field_24;
     f32 field_28;
-    Fn8009ED04Node *field_2C;
-    Fn8009ED04Node *field_30;
+    NinjaTreeFindMarkerColourNode *field_2C;
+    NinjaTreeFindMarkerColourNode *field_30;
 };
 
 extern u32 pose_sample_channels;
 extern s32 pose_sample_rest_only;
-extern Fn8009ED04Node *ninja_tree_found_node;
+extern NinjaTreeFindMarkerColourNode *ninja_tree_found_node;
 extern u8 ninja_tree_node_matrix[];
 extern u8 ninja_tree_rotation_matrix[];
 extern u8 lbl_802B0ED0[];
@@ -53,7 +53,7 @@ extern void render_matrix_translate(void *arg0, f32 arg1, f32 arg2, f32 arg3);
 extern void render_matrix_rotate_zyx(void *arg0, u32 arg1, u32 arg2, u32 arg3);
 extern void render_matrix_scale(void *arg0, f32 arg1, f32 arg2, f32 arg3);
 extern void motion_sampler_next_node(void);
-extern Fn8009ED04Record *ninja_find_chunk_in_range(void *arg0, s32 arg1, s32 arg2);
+extern NinjaTreeFindMarkerColourRecord *ninja_find_chunk_in_range(void *arg0, s32 arg1, s32 arg2);
 extern void render_matrix_transform_point(void *arg0, void *arg1, u32 arg2);
 extern void matrix_rotation_angles_zyx(void *arg0, u32 arg1);
 extern void render_matrix_pop(void);
@@ -67,12 +67,12 @@ extern void render_matrix_copy_current_out(void *arg0);
  * record (opcode 0x14..0x17) carries the 24-bit marker colour `arg2`
  * (0xFF0000/0xFF00/0xFF from actor_node_pose_sample) and outputs its world position and
  * rotation, including its first child's local transform. */
-Fn8009ED04Node *ninja_tree_find_marker_colour(Fn8009ED04Node *arg0, void *arg1, u32 arg2, u32 *arg3) {
+NinjaTreeFindMarkerColourNode *ninja_tree_find_marker_colour(NinjaTreeFindMarkerColourNode *arg0, void *arg1, u32 arg2, u32 *arg3) {
     f32 position[3];
     u32 words[3];
     f32 angles[3];
-    Fn8009ED04Node *child;
-    Fn8009ED04Record *record;
+    NinjaTreeFindMarkerColourNode *child;
+    NinjaTreeFindMarkerColourRecord *record;
     u32 color;
 
     if (arg0 != 0) {

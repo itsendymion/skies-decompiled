@@ -5,7 +5,7 @@ typedef unsigned int u32;
 typedef unsigned char u8;
 typedef float f32;
 
-typedef struct Fn801FB664Object {
+typedef struct ScriptCmdRoutePathCObject {
     u32 state;
     u8 pad_04[0x14];
     u16 identifier;
@@ -13,31 +13,31 @@ typedef struct Fn801FB664Object {
     u32 count;
     u8 *entries;
     void *path_24;
-} Fn801FB664Object;
+} ScriptCmdRoutePathCObject;
 
-typedef struct Fn801FB664Target {
+typedef struct ScriptCmdRoutePathCTarget {
     u8 pad_00[0x38];
     f32 x_38;
     f32 y_3C;
     f32 z_40;
-} Fn801FB664Target;
+} ScriptCmdRoutePathCTarget;
 
-typedef struct Fn801FB664Node {
+typedef struct ScriptCmdRoutePathCNode {
     u8 pad_00[8];
-    Fn801FB664Target *target_08;
-} Fn801FB664Node;
+    ScriptCmdRoutePathCTarget *target_08;
+} ScriptCmdRoutePathCNode;
 
-typedef struct Fn801FB664Actor {
+typedef struct ScriptCmdRoutePathCActor {
     u8 pad_00[0x1D8];
-    Fn801FB664Node *node_1D8;
-} Fn801FB664Actor;
+    ScriptCmdRoutePathCNode *node_1D8;
+} ScriptCmdRoutePathCActor;
 
-typedef struct Fn801FB664Record {
+typedef struct ScriptCmdRoutePathCRecord {
     u8 pad_00[0x24];
-    Fn801FB664Actor *actor_24;
-} Fn801FB664Record;
+    ScriptCmdRoutePathCActor *actor_24;
+} ScriptCmdRoutePathCRecord;
 
-typedef struct Fn801FB664State {
+typedef struct ScriptCmdRoutePathCState {
     u8 pad_00[8];
     s32 handle;
     u8 pad_0C[4];
@@ -48,20 +48,20 @@ typedef struct Fn801FB664State {
     void *handle_arg1;
     void *handle_arg2;
     void *handle_arg3;
-    Fn801FB664Object *object;
-} Fn801FB664State;
+    ScriptCmdRoutePathCObject *object;
+} ScriptCmdRoutePathCState;
 
-typedef struct Fn801FB664Global {
+typedef struct ScriptCmdRoutePathCGlobal {
     u8 pad_00[8];
     s16 next_id;
-} Fn801FB664Global;
+} ScriptCmdRoutePathCGlobal;
 
 extern char lbl_802D4838[];
 extern const f32 lbl_8034C1A0;
 extern const f32 lbl_8034C1B0;
 extern const f32 lbl_8034C1DC;
-extern Fn801FB664Global field_script_state;
-extern Fn801FB664Actor *player_actor;
+extern ScriptCmdRoutePathCGlobal field_script_state;
+extern ScriptCmdRoutePathCActor *player_actor;
 
 extern f32 script_eval_expression(u8 **cursor);
 extern void debug_print_compiled_out(char *format, ...);
@@ -69,28 +69,28 @@ extern void *arena_allocate_counted_list0(s32 heap, u32 size);
 extern void arena_free_list0(void *resource);
 extern void *field_record_find_first(u32 kind, u32 identifier);
 extern s32 field_message_post(void *arg0, void *arg1, void *arg2, void *arg3);
-extern Fn801FB664Record *field_index_spawned_object(u32 key);
-extern void script_path_snap_ground(s32 count, void *records, Fn801FB664Target *target);
+extern ScriptCmdRoutePathCRecord *field_index_spawned_object(u32 key);
+extern void script_path_snap_ground(s32 count, void *records, ScriptCmdRoutePathCTarget *target);
 extern void *spline_path_build(s32 count, void *records, f32 *initial);
 extern void spline_path_free(void *path);
-extern void script_command_post_object(Fn801FB664State *state, s32 type, s32 identifier,
-                        s32 tag, s32 instance, Fn801FB664Object *object);
+extern void script_command_post_object(ScriptCmdRoutePathCState *state, s32 type, s32 identifier,
+                        s32 tag, s32 instance, ScriptCmdRoutePathCObject *object);
 
-s32 script_cmd_route_path_c(u32 flags, Fn801FB664State *state) {
+s32 script_cmd_route_path_c(u32 flags, ScriptCmdRoutePathCState *state) {
     u32 offset;
     u16 flag_bits;
-    Fn801FB664Object *object;
+    ScriptCmdRoutePathCObject *object;
     u8 *entries;
     u32 i;
     char *messages;
     u8 *cursor;
     s32 value;
-    Fn801FB664Record *lookup;
-    Fn801FB664Node *node;
-    Fn801FB664Actor *actor;
+    ScriptCmdRoutePathCRecord *lookup;
+    ScriptCmdRoutePathCNode *node;
+    ScriptCmdRoutePathCActor *actor;
     s32 k;
     f32 *heights;
-    Fn801FB664Target *target;
+    ScriptCmdRoutePathCTarget *target;
     f32 saved_x;
     f32 saved_y;
     f32 saved_z;
@@ -188,7 +188,7 @@ s32 script_cmd_route_path_c(u32 flags, Fn801FB664State *state) {
         if (node != 0) {
             target = node->target_08;
             if (target == 0) {
-                target = (Fn801FB664Target *)actor;
+                target = (ScriptCmdRoutePathCTarget *)actor;
             }
             saved_x = target->x_38;
             saved_y = target->y_3C;
@@ -223,7 +223,7 @@ s32 script_cmd_route_path_c(u32 flags, Fn801FB664State *state) {
     }
 
     if (flag_bits & 2) {
-        Fn801FB664Object *current = state->object;
+        ScriptCmdRoutePathCObject *current = state->object;
 
         if (state->handle == 0) {
             state->handle = field_message_post(state->handle_arg0, state->handle_arg1,
@@ -243,7 +243,7 @@ s32 script_cmd_route_path_c(u32 flags, Fn801FB664State *state) {
     }
 
     if (flag_bits & 8) {
-        Fn801FB664Object *current = state->object;
+        ScriptCmdRoutePathCObject *current = state->object;
 
         if (current->path_24 != 0) {
             spline_path_free(current->path_24);

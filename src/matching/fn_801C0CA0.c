@@ -4,12 +4,12 @@ typedef signed short s16;
 typedef signed int s32;
 typedef unsigned int u32;
 
-typedef struct Fn801C0CA0Root {
+typedef struct ShopCountRowsAbleToEquipRoot {
     u8 pad_00[0x24];
     u8 *entries;
-} Fn801C0CA0Root;
+} ShopCountRowsAbleToEquipRoot;
 
-extern Fn801C0CA0Root *shop_screen_task;
+extern ShopCountRowsAbleToEquipRoot *shop_screen_task;
 
 extern s32 equipment_check_usable(s32 index, s16 id);
 

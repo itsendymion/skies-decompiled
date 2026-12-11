@@ -3,16 +3,16 @@ typedef signed short s16;
 typedef signed int s32;
 typedef unsigned int u32;
 
-typedef struct Fn80210F74Object {
+typedef struct ScriptTaskRecordInsertObject {
     u32 field_00;
     u32 recordIndex;
-} Fn80210F74Object;
+} ScriptTaskRecordInsertObject;
 
-typedef struct Fn80210F74Record {
+typedef struct ScriptTaskRecordInsertRecord {
     s32 active;
     u32 field_04;
     u32 field_08;
-    Fn80210F74Object *object;
+    ScriptTaskRecordInsertObject *object;
     u32 field_10;
     u32 recordIndex;
     u32 field_18;
@@ -22,18 +22,18 @@ typedef struct Fn80210F74Record {
     u32 field_28;
     u32 field_2C;
     u32 field_30;
-} Fn80210F74Record;
+} ScriptTaskRecordInsertRecord;
 
-typedef struct Fn80210F74Global {
+typedef struct ScriptTaskRecordInsertGlobal {
     u8 pad_00[0x0A];
     s16 activeCount;
     u8 pad_0C[4];
-    Fn80210F74Record *records;
-} Fn80210F74Global;
+    ScriptTaskRecordInsertRecord *records;
+} ScriptTaskRecordInsertGlobal;
 
-extern Fn80210F74Global field_script_state;
+extern ScriptTaskRecordInsertGlobal field_script_state;
 
-int script_task_record_insert(Fn80210F74Record *source)
+int script_task_record_insert(ScriptTaskRecordInsertRecord *source)
 {
     s32 index;
 

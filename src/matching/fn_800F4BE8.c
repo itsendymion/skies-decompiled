@@ -3,35 +3,35 @@ typedef unsigned char u8;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn800F4BE8Vector {
+typedef struct RouteActorPickOpenDirectionVector {
     s32 x;
     s32 y;
     s32 z;
-} Fn800F4BE8Vector;
+} RouteActorPickOpenDirectionVector;
 
-typedef struct Fn800F4BE8Entity {
+typedef struct RouteActorPickOpenDirectionEntity {
     u8 pad_000[0x164];
     f32 field_164;
     u8 pad_168[0x1C8 - 0x168];
     void *inner_1C8;
-} Fn800F4BE8Entity;
+} RouteActorPickOpenDirectionEntity;
 
-typedef struct Fn800F4BE8Vec3f {
+typedef struct RouteActorPickOpenDirectionVec3f {
     f32 x;
     f32 y;
     f32 z;
-} Fn800F4BE8Vec3f;
+} RouteActorPickOpenDirectionVec3f;
 
 extern const f32 lbl_80349A50;
 
 extern s32 game_rand(void);
 extern u32 fn_8025A1A4(f32 value);
-extern void actor_record_rotation_angles(Fn800F4BE8Entity *entity, Fn800F4BE8Vector *output);
+extern void actor_record_rotation_angles(RouteActorPickOpenDirectionEntity *entity, RouteActorPickOpenDirectionVector *output);
 
-extern s32 route_actor_probe_move(Fn800F4BE8Entity *entity, Fn800F4BE8Vector *angles, Fn800F4BE8Vec3f *direction);
-extern Fn800F4BE8Vec3f route_actor_move_probe_step;
+extern s32 route_actor_probe_move(RouteActorPickOpenDirectionEntity *entity, RouteActorPickOpenDirectionVector *angles, RouteActorPickOpenDirectionVec3f *direction);
+extern RouteActorPickOpenDirectionVec3f route_actor_move_probe_step;
 
-static inline s32 fn_800F4BE8_probe(Fn800F4BE8Entity *entity, Fn800F4BE8Vector *angles, f32 value)
+static inline s32 fn_800F4BE8_probe(RouteActorPickOpenDirectionEntity *entity, RouteActorPickOpenDirectionVector *angles, f32 value)
 {
     s32 ok = 0;
 
@@ -100,10 +100,10 @@ static inline u8 fn_800F4BE8_choose(u8 index, u8 tolerance)
     return picked;
 }
 
-static inline s32 fn_800F4BE8_face(Fn800F4BE8Entity *entity, u8 octant)
+static inline s32 fn_800F4BE8_face(RouteActorPickOpenDirectionEntity *entity, u8 octant)
 {
     s32 ok = 0;
-    Fn800F4BE8Vector angles;
+    RouteActorPickOpenDirectionVector angles;
 
     if (entity != 0 && entity->inner_1C8 != 0) {
         actor_record_rotation_angles(entity, &angles);
@@ -115,7 +115,7 @@ static inline s32 fn_800F4BE8_face(Fn800F4BE8Entity *entity, u8 octant)
     return ok;
 }
 
-u8 route_actor_pick_open_direction(Fn800F4BE8Entity *entity, u8 index, u8 tolerance)
+u8 route_actor_pick_open_direction(RouteActorPickOpenDirectionEntity *entity, u8 index, u8 tolerance)
 {
     u8 picked;
     u8 result = 8;

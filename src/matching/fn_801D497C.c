@@ -1,6 +1,6 @@
 typedef unsigned int u32;
 
-typedef struct Fn801D497CRecord {
+typedef struct SpriteCopyDrawContextHeadRecord {
     u32 field_00;
     u32 field_04;
     u32 field_08;
@@ -8,13 +8,13 @@ typedef struct Fn801D497CRecord {
     float field_10;
     float field_14;
     float field_18;
-} Fn801D497CRecord;
+} SpriteCopyDrawContextHeadRecord;
 
 extern void *arena_allocate_tracked(unsigned int size);
 
-Fn801D497CRecord *sprite_copy_draw_context_head(const Fn801D497CRecord *source)
+SpriteCopyDrawContextHeadRecord *sprite_copy_draw_context_head(const SpriteCopyDrawContextHeadRecord *source)
 {
-    Fn801D497CRecord *result = arena_allocate_tracked(sizeof(Fn801D497CRecord));
+    SpriteCopyDrawContextHeadRecord *result = arena_allocate_tracked(sizeof(SpriteCopyDrawContextHeadRecord));
 
     result->field_00 = source->field_00;
     result->field_04 = source->field_04;

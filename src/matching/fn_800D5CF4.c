@@ -3,22 +3,22 @@ typedef unsigned short u16;
 typedef signed short s16;
 typedef signed int s32;
 
-typedef struct Fn800D5CF4Entry {
+typedef struct OverlayStepColourTableEntry {
     u8 pad_00;
     u8 x;
     u8 y;
     u8 z;
     s32 frame;
-} Fn800D5CF4Entry;
+} OverlayStepColourTableEntry;
 
-typedef struct Fn800D5CF4Table {
+typedef struct OverlayStepColourTableTable {
     u8 pad_00[4];
     u16 mode;
     s16 count;
-    Fn800D5CF4Entry entries[1];
-} Fn800D5CF4Table;
+    OverlayStepColourTableEntry entries[1];
+} OverlayStepColourTableTable;
 
-typedef struct Fn800D5CF4State {
+typedef struct OverlayStepColourTableState {
     u8 pad_00[0x20];
     float current_x_20;
     float current_y_24;
@@ -31,11 +31,11 @@ typedef struct Fn800D5CF4State {
     float target_y_254;
     float target_z_258;
     u8 pad_25C[8];
-    Fn800D5CF4Table* table_264;
-} Fn800D5CF4State;
+    OverlayStepColourTableTable* table_264;
+} OverlayStepColourTableState;
 
-u8 overlay_step_colour_table(Fn800D5CF4State* state) {
-    Fn800D5CF4Entry* entry;
+u8 overlay_step_colour_table(OverlayStepColourTableState* state) {
+    OverlayStepColourTableEntry* entry;
     u8 result = 0;
 
     if (state->frame_206 <= 1) {

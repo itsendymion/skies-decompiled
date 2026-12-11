@@ -1,12 +1,12 @@
-typedef struct Fn80132400State {
+typedef struct ShipThirdPanelCreateTaskState {
     unsigned char pad[0x24];
     unsigned char *field_24;
-} Fn80132400State;
+} ShipThirdPanelCreateTaskState;
 
 extern void *task_layer4;
-extern Fn80132400State *ship_third_panel;
+extern ShipThirdPanelCreateTaskState *ship_third_panel;
 
-Fn80132400State *task_set_task(void *arg0, void (*arg1)(void *));
+ShipThirdPanelCreateTaskState *task_set_task(void *arg0, void (*arg1)(void *));
 void *arena_allocate_tracked(int size);
 void ship_third_panel_task(void *arg0);
 

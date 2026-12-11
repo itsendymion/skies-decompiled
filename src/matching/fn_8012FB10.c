@@ -30,19 +30,19 @@ typedef struct TextArg {
     u32 color;
 } TextArg;
 
-typedef struct Fn8012FB10Info {
+typedef struct ShipPartySlotMarkerDrawInfo {
     u8 pad_00[0x0A];
     s8 category_0A[8];
     u8 pad_12[0x02];
     s32 value_14[8];
-} Fn8012FB10Info;
+} ShipPartySlotMarkerDrawInfo;
 
-typedef struct Fn8012FB10Global {
+typedef struct ShipPartySlotMarkerDrawGlobal {
     u8 pad_00[0x24];
-    Fn8012FB10Info *info_24;
-} Fn8012FB10Global;
+    ShipPartySlotMarkerDrawInfo *info_24;
+} ShipPartySlotMarkerDrawGlobal;
 
-extern Fn8012FB10Global *ship_party_panel;
+extern ShipPartySlotMarkerDrawGlobal *ship_party_panel;
 extern void *ship_hud_sprites0;
 
 extern void *sprite_file_find_group(void *, s32);

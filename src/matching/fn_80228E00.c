@@ -4,37 +4,37 @@ typedef unsigned char u8;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn80228E00Resource {
+typedef struct TitleMovieStateRunMenuResource {
     u8 pad_00[0x20];
     void *field_20;
-} Fn80228E00Resource;
+} TitleMovieStateRunMenuResource;
 
-typedef struct Fn80228E00Holder {
+typedef struct TitleMovieStateRunMenuHolder {
     u8 pad_00[4];
-    Fn80228E00Resource *resource;
-} Fn80228E00Holder;
+    TitleMovieStateRunMenuResource *resource;
+} TitleMovieStateRunMenuHolder;
 
-typedef struct Fn80228E00Slot {
+typedef struct TitleMovieStateRunMenuSlot {
     u8 pad_00[0x34];
     f32 value_34;
     u8 pad_38[0x18];
-} Fn80228E00Slot;
+} TitleMovieStateRunMenuSlot;
 
-typedef struct Fn80228E00Root {
+typedef struct TitleMovieStateRunMenuRoot {
     u8 pad_00[0x18];
     s8 result_18;
     u8 pad_19[0xF3];
     u32 field_10C;
     u8 pad_110[0x18];
-    Fn80228E00Slot slots_128[5];
+    TitleMovieStateRunMenuSlot slots_128[5];
     u8 pad_2B8[0xA4];
-    Fn80228E00Holder *holder;
-} Fn80228E00Root;
+    TitleMovieStateRunMenuHolder *holder;
+} TitleMovieStateRunMenuRoot;
 
-typedef struct Fn80228E00State {
+typedef struct TitleMovieStateRunMenuState {
     u8 pad_00[0x0C];
     s32 state_0C;
-} Fn80228E00State;
+} TitleMovieStateRunMenuState;
 
 extern u8 title_sprite_data[];
 extern u8 lbl_802D96D8[];
@@ -44,8 +44,8 @@ extern const f32 lbl_8034C648;
 extern const f32 lbl_8034C64C;
 extern const f32 lbl_8034C650;
 extern const f32 lbl_8034C654;
-extern Fn80228E00Root *lbl_8034784C;
-extern Fn80228E00State main_mode_states;
+extern TitleMovieStateRunMenuRoot *lbl_8034784C;
+extern TitleMovieStateRunMenuState main_mode_states;
 extern void *title_stream_handle;
 extern u32 lbl_80347838;
 extern s32 lbl_8034783C;
@@ -61,7 +61,7 @@ extern void sprite_group_emit_to_ring_logo(void *list, f32 x, f32 y, f32 width, 
                         s32 flags, s32 mode, f32 depth, f32 alpha, void *model);
 extern void title_menu_request_end(void);
 extern s32 title_menu_choice(void);
-extern void stepped_values_advance_four(Fn80228E00Slot *slot);
+extern void stepped_values_advance_four(TitleMovieStateRunMenuSlot *slot);
 extern void *audio_stream_request_mode1(u32 arg0, u32 arg1, u32 arg2, u32 arg3, u32 arg4,
                          u32 arg5, u32 arg6, u32 arg7);
 extern void audio_stream_start_by_handle(u32 object);
@@ -80,7 +80,7 @@ static inline void update_items(void) {
 
 static inline void draw_panels(void) {
     u8 *base;
-    Fn80228E00Slot *slots;
+    TitleMovieStateRunMenuSlot *slots;
 
     base = title_sprite_data;
     title_draw_cycle_scene();

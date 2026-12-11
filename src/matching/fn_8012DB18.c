@@ -8,24 +8,24 @@ typedef struct Vec3f {
 } Vec3f;
 typedef f32 Mtx44[4][4];
 
-typedef struct Fn8012DB18Entity {
+typedef struct ShipCommandWheelLayoutEntity {
     u8 pad_00[0x14];
     f32 x_14;
     f32 y_18;
-} Fn8012DB18Entity;
+} ShipCommandWheelLayoutEntity;
 
-typedef struct Fn8012DB18Record {
+typedef struct ShipCommandWheelLayoutRecord {
     u8 pad_00[0x10];
     f32 angles_10[8];
-} Fn8012DB18Record;
+} ShipCommandWheelLayoutRecord;
 
-typedef struct Fn8012DB18Owner {
+typedef struct ShipCommandWheelLayoutOwner {
     u8 pad_00[0x24];
-    Fn8012DB18Record *record_24;
-    Fn8012DB18Entity **entities_28;
-} Fn8012DB18Owner;
+    ShipCommandWheelLayoutRecord *record_24;
+    ShipCommandWheelLayoutEntity **entities_28;
+} ShipCommandWheelLayoutOwner;
 
-extern Fn8012DB18Owner *ship_command_wheel;
+extern ShipCommandWheelLayoutOwner *ship_command_wheel;
 
 extern void render_matrix_set_identity(Mtx44 matrix);
 extern void render_matrix_rotate_about_axis(Mtx44 matrix, Vec3f *axis, s32 angle);
@@ -50,7 +50,7 @@ void ship_command_wheel_layout(void)
     Vec3f result;
     Vec3f axis;
     s32 i;
-    Fn8012DB18Entity *entity;
+    ShipCommandWheelLayoutEntity *entity;
     s32 step;
     s32 k;
     f32 turn;

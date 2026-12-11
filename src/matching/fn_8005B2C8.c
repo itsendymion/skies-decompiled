@@ -5,18 +5,18 @@ typedef unsigned char u8;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn8005B2C8Vec3 {
+typedef struct BattleCommandCopyTextureTaskVec3 {
     f32 x;
     f32 y;
     f32 z;
-} Fn8005B2C8Vec3;
+} BattleCommandCopyTextureTaskVec3;
 
-typedef struct Fn8005B2C8Table {
-    Fn8005B2C8Vec3 *entries_00;
+typedef struct BattleCommandCopyTextureTaskTable {
+    BattleCommandCopyTextureTaskVec3 *entries_00;
     u32 count_04;
-} Fn8005B2C8Table;
+} BattleCommandCopyTextureTaskTable;
 
-typedef struct Fn8005B2C8State {
+typedef struct BattleCommandCopyTextureTaskState {
     s8 kind_00;
     u8 pad_01[5];
     s16 variant_06;
@@ -30,30 +30,30 @@ typedef struct Fn8005B2C8State {
     u8 pad_15C[4];
     f32 blend_160;
     u8 pad_164[0x90];
-    Fn8005B2C8Table *table_1F4;
-} Fn8005B2C8State;
+    BattleCommandCopyTextureTaskTable *table_1F4;
+} BattleCommandCopyTextureTaskState;
 
-typedef struct Fn8005B2C8Model {
+typedef struct BattleCommandCopyTextureTaskModel {
     u8 pad_00[0x2C];
     u8 *records_2C;
-} Fn8005B2C8Model;
+} BattleCommandCopyTextureTaskModel;
 
-typedef struct Fn8005B2C8Actor {
+typedef struct BattleCommandCopyTextureTaskActor {
     u8 pad_00[8];
-    Fn8005B2C8Table *table_08;
+    BattleCommandCopyTextureTaskTable *table_08;
     u8 pad_0C[4];
-    Fn8005B2C8Model *model_10;
+    BattleCommandCopyTextureTaskModel *model_10;
     s16 count_14;
     u8 pad_16[0x36];
-    Fn8005B2C8State *state_4C;
-} Fn8005B2C8Actor;
+    BattleCommandCopyTextureTaskState *state_4C;
+} BattleCommandCopyTextureTaskActor;
 
-typedef struct Fn8005B2C8Owner {
+typedef struct BattleCommandCopyTextureTaskOwner {
     u8 pad_00[0x24];
-    Fn8005B2C8Actor *actor_24;
-} Fn8005B2C8Owner;
+    BattleCommandCopyTextureTaskActor *actor_24;
+} BattleCommandCopyTextureTaskOwner;
 
-typedef struct Fn8005B2C8Source {
+typedef struct BattleCommandCopyTextureTaskSource {
     u8 pad_00[8];
     s32 resource_08;
     u8 pad_0C[4];
@@ -65,34 +65,34 @@ typedef struct Fn8005B2C8Source {
     u32 selection_2C[8];
     u8 pad_4C[2];
     s16 length_4E;
-} Fn8005B2C8Source;
+} BattleCommandCopyTextureTaskSource;
 
-typedef struct Fn8005B2C8Payload {
+typedef struct BattleCommandCopyTextureTaskPayload {
     s16 frame_00;
     u8 pad_02[2];
-    Fn8005B2C8Owner *owner_04;
+    BattleCommandCopyTextureTaskOwner *owner_04;
     f32 value_08;
     f32 rate_0C;
     u8 pad_10[0xC];
-    Fn8005B2C8Vec3 **vector_1C;
+    BattleCommandCopyTextureTaskVec3 **vector_1C;
     u8 pad_20[0x40];
-    Fn8005B2C8Source *source_60;
-} Fn8005B2C8Payload;
+    BattleCommandCopyTextureTaskSource *source_60;
+} BattleCommandCopyTextureTaskPayload;
 
-typedef struct Fn8005B2C8Task {
+typedef struct BattleCommandCopyTextureTaskTask {
     u8 pad_00[0x18];
     u8 flags_18;
     u8 state_19;
     u8 pad_1A[0xA];
-    Fn8005B2C8Payload *payload_24;
-} Fn8005B2C8Task;
+    BattleCommandCopyTextureTaskPayload *payload_24;
+} BattleCommandCopyTextureTaskTask;
 
-typedef struct Fn8005B2C8Globals {
+typedef struct BattleCommandCopyTextureTaskGlobals {
     u8 pad_00[0x1C4];
     s32 pending_1C4;
-} Fn8005B2C8Globals;
+} BattleCommandCopyTextureTaskGlobals;
 
-extern Fn8005B2C8Globals battle_state;
+extern BattleCommandCopyTextureTaskGlobals battle_state;
 extern s32 current_battle_phase;
 extern const f32 lbl_80348820;
 extern const f32 lbl_8034883C;
@@ -108,13 +108,13 @@ extern s32 fade_value_step_toward_zero(f32 *value, s16 steps);
 extern s32 battle_mld_file_id_is_special(s32 resource);
 extern void battle_mld_file_id_release(s32 resource);
 extern u32 battle_slot_status_bits(s8 kind, u32 mask);
-extern void battle_actor_release_vertex_table(Fn8005B2C8Owner *owner);
+extern void battle_actor_release_vertex_table(BattleCommandCopyTextureTaskOwner *owner);
 
-void battle_command_copy_texture_task(Fn8005B2C8Task *task)
+void battle_command_copy_texture_task(BattleCommandCopyTextureTaskTask *task)
 {
-    Fn8005B2C8Actor *actor;
-    Fn8005B2C8Payload *payload;
-    Fn8005B2C8State *state;
+    BattleCommandCopyTextureTaskActor *actor;
+    BattleCommandCopyTextureTaskPayload *payload;
+    BattleCommandCopyTextureTaskState *state;
     s16 i;
 
     payload = task->payload_24;

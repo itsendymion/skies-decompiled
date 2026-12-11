@@ -11,34 +11,34 @@ typedef struct Vec3f {
     f32 z;
 } Vec3f;
 
-typedef struct Fn80052ECCState {
+typedef struct BattleCameraActionOrbitThenCutState {
     char pad_00[0x18];
     s16 start_18;
     char pad_1A[2];
     s16 field_1C;
     s16 field_1E;
     s16 field_20;
-} Fn80052ECCState;
+} BattleCameraActionOrbitThenCutState;
 
-typedef struct Fn80052ECCSourceState {
+typedef struct BattleCameraActionOrbitThenCutSourceState {
     s8 first_00;
     char pad_01[3];
     s8 second_04;
     char pad_05[0x17];
     s16 kind_1C;
-} Fn80052ECCSourceState;
+} BattleCameraActionOrbitThenCutSourceState;
 
-typedef struct Fn80052ECCSourceOwner {
+typedef struct BattleCameraActionOrbitThenCutSourceOwner {
     char pad_00[0x4C];
-    Fn80052ECCSourceState *state_4C;
-} Fn80052ECCSourceOwner;
+    BattleCameraActionOrbitThenCutSourceState *state_4C;
+} BattleCameraActionOrbitThenCutSourceOwner;
 
-typedef struct Fn80052ECCSource {
+typedef struct BattleCameraActionOrbitThenCutSource {
     char pad_00[0x24];
-    Fn80052ECCSourceOwner *owner_24;
-} Fn80052ECCSource;
+    BattleCameraActionOrbitThenCutSourceOwner *owner_24;
+} BattleCameraActionOrbitThenCutSource;
 
-typedef struct Fn80052ECCObject {
+typedef struct BattleCameraActionOrbitThenCutObject {
     char pad_00[0x20];
     Vec3f field_20;
     Vec3f field_2C;
@@ -48,7 +48,7 @@ typedef struct Fn80052ECCObject {
     u32 field_6C;
     s16 field_70;
     u16 pad_72;
-    Fn80052ECCSource *source_74;
+    BattleCameraActionOrbitThenCutSource *source_74;
     char pad_78[0x10];
     f32 field_88;
     Vec3f field_8C;
@@ -69,8 +69,8 @@ typedef struct Fn80052ECCObject {
     s8 first_174;
     s8 second_175;
     char pad_176[2];
-    Fn80052ECCState *state_178;
-} Fn80052ECCObject;
+    BattleCameraActionOrbitThenCutState *state_178;
+} BattleCameraActionOrbitThenCutObject;
 
 extern const f32 lbl_80348748;
 extern const f32 lbl_8034874C;
@@ -96,16 +96,16 @@ extern void battle_camera_copy_target(Vec3f *vector);
 extern void battle_vector_subtract(Vec3f *first, Vec3f *second, Vec3f *difference);
 extern void battle_character_scaled_position(Vec3f *current, int kind, f32 value, f32 scale);
 extern void battle_character_last_node_position(void *source, Vec3f *previous);
-extern void battle_actors_limit_speed_overwrite(s8 first, s8 second);
-extern void battle_actor_stop(int id, int value);
-extern void battle_actors_stop_all(int value);
+extern void battle_characters_set_fade_near_eye(s8 first, s8 second);
+extern void battle_character_unfade(int id, int value);
+extern void battle_characters_unfade_all(int value);
 extern void battle_status_window_show_or_hide_gated(s8 id, int value);
 extern void battle_status_window_set_step_gated(s8 id, int value);
 extern void battle_vector_add(f32 *delta, Vec3f *value);
 
 #pragma fp_contract on
-void battle_camera_action_orbit_then_cut(Fn80052ECCObject *object) {
-    Fn80052ECCSourceState *source_state = object->source_74->owner_24->state_4C;
+void battle_camera_action_orbit_then_cut(BattleCameraActionOrbitThenCutObject *object) {
+    BattleCameraActionOrbitThenCutSourceState *source_state = object->source_74->owner_24->state_4C;
 
     battle_character_resolve_partner(object->source_74);
 
@@ -160,7 +160,7 @@ void battle_camera_action_orbit_then_cut(Fn80052ECCObject *object) {
             object->field_10C = object->state_178->field_1E;
             goto state1_setup;
         } else {
-            Fn80052ECCSource *source = object->source_74;
+            BattleCameraActionOrbitThenCutSource *source = object->source_74;
             battle_character_scaled_position(&object->field_20, source->owner_24->state_4C->first_00,
                         lbl_80348748, lbl_80348748);
             battle_character_last_node_position(source, &object->field_38);
@@ -182,33 +182,33 @@ void battle_camera_action_orbit_then_cut(Fn80052ECCObject *object) {
         }
 
     state1_setup:
-        battle_actors_limit_speed_overwrite(source_state->first_00, -1);
+        battle_characters_set_fade_near_eye(source_state->first_00, -1);
         object->state_10E = 1;
     case 1:
         if (object->field_10C != 0) {
             object->field_10C--;
-            battle_actors_limit_speed_overwrite(source_state->first_00, -1);
-            battle_actor_stop(source_state->first_00, 0);
+            battle_characters_set_fade_near_eye(source_state->first_00, -1);
+            battle_character_unfade(source_state->first_00, 0);
             battle_status_window_show_or_hide_gated(source_state->first_00, 0);
             goto function_end;
         }
         object->field_10C = object->state_178->field_20;
-        battle_actors_limit_speed_overwrite(source_state->first_00, source_state->second_04);
-        battle_actor_stop(source_state->first_00, 0);
-        battle_actor_stop(source_state->second_04, 0);
+        battle_characters_set_fade_near_eye(source_state->first_00, source_state->second_04);
+        battle_character_unfade(source_state->first_00, 0);
+        battle_character_unfade(source_state->second_04, 0);
         object->state_10E = 2;
         battle_status_window_show_or_hide_gated(source_state->first_00, 1);
         battle_status_window_set_step_gated(source_state->first_00, 1);
         goto function_end;
     case 2:
         if (object->field_10C != 0) {
-            battle_actors_limit_speed_overwrite(source_state->first_00, source_state->second_04);
+            battle_characters_set_fade_near_eye(source_state->first_00, source_state->second_04);
             battle_vector_add(&object->field_A4.x, &object->field_20);
             battle_vector_add(&object->field_B0.x, &object->field_38);
             direction_angles_from_a_to_b(&object->field_2C, &object->field_38, &object->field_20);
             object->field_10C--;
         } else {
-            battle_actors_limit_speed_overwrite(source_state->first_00, source_state->second_04);
+            battle_characters_set_fade_near_eye(source_state->first_00, source_state->second_04);
             battle_status_window_show_or_hide_gated(source_state->second_04, 1);
         }
         goto state2_done;
@@ -219,8 +219,8 @@ void battle_camera_action_orbit_then_cut(Fn80052ECCObject *object) {
     }
 
 state2_done:
-    battle_actor_stop((int)source_state->first_00, 0);
-    battle_actor_stop((int)source_state->second_04, 0);
+    battle_character_unfade((int)source_state->first_00, 0);
+    battle_character_unfade((int)source_state->second_04, 0);
 
 function_end:;
 }

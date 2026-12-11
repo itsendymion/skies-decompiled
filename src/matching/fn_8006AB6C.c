@@ -3,42 +3,42 @@ typedef signed short s16;
 typedef signed int s32;
 typedef unsigned int u32;
 
-typedef struct State8006AB6C {
+typedef struct BattleActionLinkedEffectOrDamageState {
     unsigned char pad_00[0x46];
     s16 value;
-} State8006AB6C;
+} BattleActionLinkedEffectOrDamageState;
 
-typedef struct Object8006AB6C {
+typedef struct BattleActionLinkedEffectOrDamageObject {
     unsigned char pad_00[0x24];
-    State8006AB6C *state;
-} Object8006AB6C;
+    BattleActionLinkedEffectOrDamageState *state;
+} BattleActionLinkedEffectOrDamageObject;
 
-typedef struct Source8006AB6C {
+typedef struct BattleActionLinkedEffectOrDamageSource {
     unsigned char pad_00[0x1C];
     u32 flags;
     unsigned char pad_20[0x22];
     s16 linkedValue;
-} Source8006AB6C;
+} BattleActionLinkedEffectOrDamageSource;
 
-typedef struct Status8006AB6C {
+typedef struct BattleActionLinkedEffectOrDamageStatus {
     unsigned char pad_00[8];
     s8 value;
     unsigned char pad_09[7];
-} Status8006AB6C;
+} BattleActionLinkedEffectOrDamageStatus;
 
-extern Object8006AB6C *battle_piece_tasks[];
-extern Source8006AB6C *battle_members[];
-extern Status8006AB6C battle_slots[];
+extern BattleActionLinkedEffectOrDamageObject *battle_piece_tasks[];
+extern BattleActionLinkedEffectOrDamageSource *battle_members[];
+extern BattleActionLinkedEffectOrDamageStatus battle_slots[];
 
 extern void battle_action_damage(s32 arg0, s16 index, s32 arg2, s32 arg3);
 
 void battle_action_linked_effect_or_damage(s32 arg0, s16 index, s32 arg2, s8 value)
 {
-    Source8006AB6C *source;
+    BattleActionLinkedEffectOrDamageSource *source;
     s32 slot = index;
-    Object8006AB6C **objects = battle_piece_tasks;
-    Source8006AB6C **sources = battle_members;
-    State8006AB6C *state = objects[slot]->state;
+    BattleActionLinkedEffectOrDamageObject **objects = battle_piece_tasks;
+    BattleActionLinkedEffectOrDamageSource **sources = battle_members;
+    BattleActionLinkedEffectOrDamageState *state = objects[slot]->state;
     source = sources[slot];
 
     if (source->linkedValue != 0 && !(source->flags & 0x40)) {

@@ -5,15 +5,15 @@ typedef signed int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn8020D488Object {
+typedef struct ScriptCmdCreateType8Tag2Object {
     u32 state;
     u8 pad_04[0x14];
     u16 value_18;
     u8 pad_1A[2];
     s32 field_1C;
-} Fn8020D488Object;
+} ScriptCmdCreateType8Tag2Object;
 
-typedef struct Fn8020D488State {
+typedef struct ScriptCmdCreateType8Tag2State {
     s32 active;
     u32 field_04;
     s32 handle;
@@ -25,35 +25,35 @@ typedef struct Fn8020D488State {
     void *field_24;
     void *field_28;
     void *field_2C;
-    Fn8020D488Object *object_30;
-} Fn8020D488State;
+    ScriptCmdCreateType8Tag2Object *object_30;
+} ScriptCmdCreateType8Tag2State;
 
-typedef struct Fn8020D488Global {
+typedef struct ScriptCmdCreateType8Tag2Global {
     u8 pad_00[8];
     s16 next_id;
-} Fn8020D488Global;
+} ScriptCmdCreateType8Tag2Global;
 
 extern f32 lbl_8034C248;
-extern Fn8020D488Global field_script_state;
+extern ScriptCmdCreateType8Tag2Global field_script_state;
 extern char lbl_802D6514[];
 extern char lbl_802D6530[];
 extern void *arena_allocate_counted_list0(s32 heap, u32 size);
 extern f32 script_eval_expression(u8 **cursor);
 extern void debug_print_compiled_out(char *message, ...);
-extern void script_command_post_object_unlinked(Fn8020D488State *state, u32 type,
+extern void script_command_post_object_unlinked(ScriptCmdCreateType8Tag2State *state, u32 type,
                         u32 identifier, u32 tag, u32 instance,
-                        Fn8020D488Object *object);
-extern void script_task_record_insert(Fn8020D488State *state);
+                        ScriptCmdCreateType8Tag2Object *object);
+extern void script_task_record_insert(ScriptCmdCreateType8Tag2State *state);
 extern s32 field_message_post(void *type, void *identifier, void *tagged_id,
-                       Fn8020D488Object *object);
+                       ScriptCmdCreateType8Tag2Object *object);
 
-s32 script_cmd_create_type8_tag2(u16 flags, Fn8020D488State *state)
+s32 script_cmd_create_type8_tag2(u16 flags, ScriptCmdCreateType8Tag2State *state)
 {
     u16 masked_flags;
     u8 *cursor;
     u8 *values;
     s32 value;
-    Fn8020D488Object *object;
+    ScriptCmdCreateType8Tag2Object *object;
     s32 count;
     s32 index;
     s32 first_value;
@@ -104,7 +104,7 @@ s32 script_cmd_create_type8_tag2(u16 flags, Fn8020D488State *state)
     }
 
     if (masked_flags & 2) {
-        Fn8020D488Object *completion_object;
+        ScriptCmdCreateType8Tag2Object *completion_object;
 
         completion_object = state->object_30;
         if (state->handle == 0) {

@@ -4,7 +4,7 @@ typedef signed short s16;
 typedef signed int s32;
 typedef unsigned int u32;
 
-typedef struct Fn8018DABCMember {
+typedef struct StatusPanelFillMemberRecordMember {
     u8 pad_00[0x0B];
     u8 level_0B;
     u8 pad_0C[0x02];
@@ -22,15 +22,15 @@ typedef struct Fn8018DABCMember {
     u8 pad_28[0x0C];
     s8 stats_34[6];
     u8 pad_3A[0x22];
-} Fn8018DABCMember;
+} StatusPanelFillMemberRecordMember;
 
-typedef struct Fn8018DABCParty {
-    Fn8018DABCMember members_00[9];
+typedef struct StatusPanelFillMemberRecordParty {
+    StatusPanelFillMemberRecordMember members_00[9];
     u8 pad_33C[0x0C];
     s16 title_counter_348;
-} Fn8018DABCParty;
+} StatusPanelFillMemberRecordParty;
 
-typedef struct Fn8018DABCCharacter {
+typedef struct StatusPanelFillMemberRecordCharacter {
     u8 pad_00[0x48];
     s16 value_48;
     s16 value_4A;
@@ -43,9 +43,9 @@ typedef struct Fn8018DABCCharacter {
     s16 value_58;
     s16 value_5A;
     u8 pad_5C[0x1C];
-} Fn8018DABCCharacter;
+} StatusPanelFillMemberRecordCharacter;
 
-typedef struct Fn8018DABCPanel {
+typedef struct StatusPanelFillMemberRecordPanel {
     u8 kind_00;
     u8 flag_01;
     u8 flag_02;
@@ -84,10 +84,10 @@ typedef struct Fn8018DABCPanel {
     s32 title_name_7C;
     s32 stats_80[6];
     s32 magic_98[6];
-} Fn8018DABCPanel;
+} StatusPanelFillMemberRecordPanel;
 
-extern Fn8018DABCParty game_progress;
-extern Fn8018DABCCharacter party_derived_stats[];
+extern StatusPanelFillMemberRecordParty game_progress;
+extern StatusPanelFillMemberRecordCharacter party_derived_stats[];
 extern u8 armor_records[];
 extern u8 accessory_records[];
 
@@ -98,10 +98,10 @@ extern s32 party_member_exp_to_next_level(s32 index);
 extern s32 party_title_name_record(s32 id);
 extern s32 party_member_magic_exp_to_next(s32 index, s32 kind);
 
-void status_panel_fill_member_record(Fn8018DABCPanel *panel, s8 index, u8 flag_a, u8 flag_b, u8 kind) {
-    Fn8018DABCParty *party = &game_progress;
-    Fn8018DABCMember *member = &party->members_00[index];
-    Fn8018DABCCharacter *character = &party_derived_stats[index];
+void status_panel_fill_member_record(StatusPanelFillMemberRecordPanel *panel, s8 index, u8 flag_a, u8 flag_b, u8 kind) {
+    StatusPanelFillMemberRecordParty *party = &game_progress;
+    StatusPanelFillMemberRecordMember *member = &party->members_00[index];
+    StatusPanelFillMemberRecordCharacter *character = &party_derived_stats[index];
 
     panel->kind_00 = kind;
     panel->flag_01 = flag_a;

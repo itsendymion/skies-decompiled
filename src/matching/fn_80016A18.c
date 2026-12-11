@@ -1,29 +1,29 @@
 typedef signed char s8;
 typedef signed int s32;
 
-typedef struct Fn80016A18Record {
+typedef struct BattleSlotsAnyStateAboveReferenceRecord {
     char pad_00[0x1C];
     s32 field_1C;
-} Fn80016A18Record;
+} BattleSlotsAnyStateAboveReferenceRecord;
 
-typedef struct Fn80016A18State {
+typedef struct BattleSlotsAnyStateAboveReferenceState {
     s8 index_00;
     char pad_01[0x43];
     s32 flags_44;
-} Fn80016A18State;
+} BattleSlotsAnyStateAboveReferenceState;
 
-typedef struct Fn80016A18Middle {
+typedef struct BattleSlotsAnyStateAboveReferenceMiddle {
     char pad_00[0x4C];
-    Fn80016A18State *state_4C;
-} Fn80016A18Middle;
+    BattleSlotsAnyStateAboveReferenceState *state_4C;
+} BattleSlotsAnyStateAboveReferenceMiddle;
 
-typedef struct Fn80016A18Root {
+typedef struct BattleSlotsAnyStateAboveReferenceRoot {
     char pad_00[0x24];
-    Fn80016A18Middle *middle_24;
-} Fn80016A18Root;
+    BattleSlotsAnyStateAboveReferenceMiddle *middle_24;
+} BattleSlotsAnyStateAboveReferenceRoot;
 
-extern Fn80016A18Record *battle_members[];
-extern Fn80016A18Root *battle_character_find_by_id(s32 index);
+extern BattleSlotsAnyStateAboveReferenceRecord *battle_members[];
+extern BattleSlotsAnyStateAboveReferenceRoot *battle_character_find_by_id(s32 index);
 
 s32 battle_slots_any_state_above_reference(s8 mode)
 {
@@ -53,10 +53,10 @@ s32 battle_slots_any_state_above_reference(s8 mode)
     end = end_temp;
 
     for (; (s8)start < end; start++) {
-        Fn80016A18Root *root = battle_character_find_by_id(start);
+        BattleSlotsAnyStateAboveReferenceRoot *root = battle_character_find_by_id(start);
 
         if (root != 0) {
-            Fn80016A18State *state = root->middle_24->state_4C;
+            BattleSlotsAnyStateAboveReferenceState *state = root->middle_24->state_4C;
 
             if ((state->flags_44 & 0x00044E80) >
                 (battle_members[state->index_00]->field_1C & 0x00044E80)) {

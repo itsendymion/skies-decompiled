@@ -3,24 +3,24 @@ typedef signed int s32;
 typedef unsigned char u8;
 typedef unsigned int u32;
 
-typedef struct Fn80131658Command {
+typedef struct ShipChoiceGridSetSlotAndRowCommand {
     s8 row;
     s8 column;
     s8 slot;
     s8 value;
     s8 row_value;
-} Fn80131658Command;
+} ShipChoiceGridSetSlotAndRowCommand;
 
 extern u8 *ship_party_record(void);
-extern void ship_choice_grid_set_slot_and_row(Fn80131658Command *command);
+extern void ship_choice_grid_set_slot_and_row(ShipChoiceGridSetSlotAndRowCommand *command);
 extern void ship_command_column_replay(int index, int mode);
 extern void *sound_effect_play(int first, int second, int third);
-typedef struct Fn801365D8Controller {
+typedef struct ShipPartyRowCursorStepController {
     u8 pad_00[8];
     u32 flags_08;
-} Fn801365D8Controller;
+} ShipPartyRowCursorStepController;
 
-extern Fn801365D8Controller *pad_record_table[];
+extern ShipPartyRowCursorStepController *pad_record_table[];
 
 static inline s32 party_count(void)
 {
@@ -98,9 +98,9 @@ static inline int input_direction(void)
 
 int ship_party_row_cursor_step(int current, int column, int kind, int member, int marker)
 {
-    Fn80131658Command mark_result;
-    Fn80131658Command clear_first;
-    Fn80131658Command clear_last;
+    ShipChoiceGridSetSlotAndRowCommand mark_result;
+    ShipChoiceGridSetSlotAndRowCommand clear_first;
+    ShipChoiceGridSetSlotAndRowCommand clear_last;
     int result;
     int count;
 

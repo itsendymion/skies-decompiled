@@ -1,4 +1,4 @@
-typedef struct Fn801DDE5CSlot {
+typedef struct TextureSlotFreeBuffersSlot {
     void *handle_00;
     void *key_04;
     void *resource_08;
@@ -9,7 +9,7 @@ typedef struct Fn801DDE5CSlot {
     signed short field_1A;
     signed short field_1C;
     signed short field_1E;
-} Fn801DDE5CSlot;
+} TextureSlotFreeBuffersSlot;
 
 extern void arena_free_list0_clone(void *arg0);
 extern void texcoord_table_free(void *arg0);
@@ -20,7 +20,7 @@ extern void *texture_slot_sample_grid(unsigned short *arg0, void *arg1, signed s
  * Frees the handle and buffers behind a public slot handle (slot + 4)
  * without touching the reference count.
  */
-void texture_slot_free_buffers(Fn801DDE5CSlot *slot) {
+void texture_slot_free_buffers(TextureSlotFreeBuffersSlot *slot) {
     if (slot->handle_00 != 0) {
         texcoord_table_free(slot->handle_00);
         slot->handle_00 = 0;
@@ -41,7 +41,7 @@ void texture_slot_free_buffers(Fn801DDE5CSlot *slot) {
  * Re-initialises a slot through its public handle, rebuilding the handle
  * and sample grid from the stored position.
  */
-void texture_slot_init_buffers(Fn801DDE5CSlot *slot, void *key, void *resource, void *arg3) {
+void texture_slot_init_buffers(TextureSlotFreeBuffersSlot *slot, void *key, void *resource, void *arg3) {
     slot->handle_00 = 0;
     slot->key_04 = key;
     slot->resource_08 = resource;

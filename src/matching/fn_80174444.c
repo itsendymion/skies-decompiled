@@ -1,9 +1,9 @@
-typedef struct Fn80174444Node {
+typedef struct SearchSlotScreenPlaceWindowsNode {
     unsigned char pad_00[0x24];
     unsigned char *payload_24;
-} Fn80174444Node;
+} SearchSlotScreenPlaceWindowsNode;
 
-extern Fn80174444Node *menu_screen_table[];
+extern SearchSlotScreenPlaceWindowsNode *menu_screen_table[];
 
 extern int field_menu_list_node_87_or_88(void);
 extern int field_menu_list_node_8d_or_8f(void);
@@ -18,7 +18,7 @@ extern const float lbl_8034AE78;
 
 void search_slot_screen_place_windows(void)
 {
-    Fn80174444Node *node;
+    SearchSlotScreenPlaceWindowsNode *node;
     float *payload;
 
     node = menu_screen_table[field_menu_list_node_87_or_88() + 4];

@@ -3,7 +3,7 @@ typedef unsigned short u16;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn800C7058Route {
+typedef struct ScrollingFloorFollowerTaskRoute {
     u8 pad_000[0x2C];
     u32 field_02C;
     u8 pad_030[8];
@@ -21,16 +21,16 @@ typedef struct Fn800C7058Route {
     u8 pad_178[0xD4];
     f32 field_24C;
     f32 field_250;
-} Fn800C7058Route;
+} ScrollingFloorFollowerTaskRoute;
 
-typedef struct Fn800C7058Task {
+typedef struct ScrollingFloorFollowerTaskTask {
     u8 pad_00[0x19];
     u8 state_19;
     u8 pad_1A[0xA];
-    Fn800C7058Route *route_24;
-} Fn800C7058Task;
+    ScrollingFloorFollowerTaskRoute *route_24;
+} ScrollingFloorFollowerTaskTask;
 
-typedef struct Fn800C7058Global {
+typedef struct ScrollingFloorFollowerTaskGlobal {
     u8 pad_000[0x38];
     f32 field_038;
     u8 pad_03C[4];
@@ -39,28 +39,28 @@ typedef struct Fn800C7058Global {
     f32 field_104;
     u8 pad_108[4];
     f32 field_10C;
-} Fn800C7058Global;
+} ScrollingFloorFollowerTaskGlobal;
 
 extern f32 view_near;
 extern const f32 lbl_80349154;
 extern const f32 lbl_80349174;
 extern f32 fog_near;
 extern f32 fog_far;
-extern Fn800C7058Global *player_actor;
+extern ScrollingFloorFollowerTaskGlobal *player_actor;
 
-extern void clip_planes_push(Fn800C7058Task *task);
+extern void clip_planes_push(ScrollingFloorFollowerTaskTask *task);
 extern void clip_planes_pop(void);
-extern void route_object_draw_plain_wrapped(Fn800C7058Route *route);
+extern void route_object_draw_plain_wrapped(ScrollingFloorFollowerTaskRoute *route);
 extern void texcoord_translate_tree(void *object, int first, int second, int mode);
-extern void route_task_release(Fn800C7058Task *task);
+extern void route_task_release(ScrollingFloorFollowerTaskTask *task);
 extern void texture_cache_release_list(void *resource, int mode);
 extern void texture_cache_register_list(void *resource);
 extern f32 math_round_toward_zero(f32 value);
 extern void view_set_near_far(f32 first, f32 second);
 
-void scrolling_floor_follower_task(Fn800C7058Task *task)
+void scrolling_floor_follower_task(ScrollingFloorFollowerTaskTask *task)
 {
-    Fn800C7058Route *route;
+    ScrollingFloorFollowerTaskRoute *route;
     f32 first;
     f32 second;
     int direction;

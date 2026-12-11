@@ -6,12 +6,12 @@ typedef signed int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Task80123CBC {
+typedef struct ShipFieldToBattleTransitionTaskTask {
     u8 pad_00[0x14];
     u32 handle_14;
     u8 flags_18;
     u8 state_19;
-} Task80123CBC;
+} ShipFieldToBattleTransitionTaskTask;
 
 extern s32 save_at_world_map;
 extern s32 save_requested;
@@ -33,7 +33,7 @@ extern void card_menu_open_to_save(void *target, s32 value);
 extern void task_set_index_limit(s32 value);
 extern void sound_sequences_apply_levels(void);
 
-void ship_field_to_battle_transition_task(Task80123CBC *task)
+void ship_field_to_battle_transition_task(ShipFieldToBattleTransitionTaskTask *task)
 {
     s32 handle;
     s32 result;

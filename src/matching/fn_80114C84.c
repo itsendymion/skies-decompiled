@@ -5,46 +5,46 @@ typedef signed int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn80114C84Vec3 {
+typedef struct CollisionPushScanCoreVec3 {
     f32 x;
     f32 y;
     f32 z;
-} Fn80114C84Vec3;
+} CollisionPushScanCoreVec3;
 
-typedef struct Fn80114C84Triangle {
-    Fn80114C84Vec3 points[3];
-} Fn80114C84Triangle;
+typedef struct CollisionPushScanCoreTriangle {
+    CollisionPushScanCoreVec3 points[3];
+} CollisionPushScanCoreTriangle;
 
-typedef struct Fn80114C84State {
-    Fn80114C84Triangle triangle_00;
+typedef struct CollisionPushScanCoreState {
+    CollisionPushScanCoreTriangle triangle_00;
     u8 pad_24[4];
     u32 key_28;
     s16 pool_index_2C;
     s16 resource_index_2E;
     u16 flags_30;
     u16 pad_32;
-} Fn80114C84State;
+} CollisionPushScanCoreState;
 
-typedef s32 (*Fn80114C84Callback)(s32 hit, Fn80114C84Vec3 *probe, f32 y, Fn80114C84State *state);
+typedef s32 (*Fn80114C84Callback)(s32 hit, CollisionPushScanCoreVec3 *probe, f32 y, CollisionPushScanCoreState *state);
 
 extern f32 math_signed_sqrt(f32 value);
-extern s32 ground_floor_position(Fn80114C84Vec3 *position, Fn80114C84State *state);
-extern s32 triangle_move_crossed_edge(Fn80114C84Vec3 *result, Fn80114C84Vec3 *start, Fn80114C84Vec3 *end, Fn80114C84Vec3 points[3]);
-extern void triangle_edge_segment(Fn80114C84State *state, s32 index, Fn80114C84Vec3 *points);
+extern s32 ground_floor_position(CollisionPushScanCoreVec3 *position, CollisionPushScanCoreState *state);
+extern s32 triangle_move_crossed_edge(CollisionPushScanCoreVec3 *result, CollisionPushScanCoreVec3 *start, CollisionPushScanCoreVec3 *end, CollisionPushScanCoreVec3 points[3]);
+extern void triangle_edge_segment(CollisionPushScanCoreState *state, s32 index, CollisionPushScanCoreVec3 *points);
 
-static inline void fn_80114C84_copy(Fn80114C84Vec3 *to, Fn80114C84Vec3 *from)
+static inline void fn_80114C84_copy(CollisionPushScanCoreVec3 *to, CollisionPushScanCoreVec3 *from)
 {
     to->x = from->x;
     to->y = from->y;
     to->z = from->z;
 }
 
-s32 collision_push_scan_core(Fn80114C84Vec3 *out, Fn80114C84Vec3 *start, Fn80114C84Vec3 *end, Fn80114C84State *record,
+s32 collision_push_scan_core(CollisionPushScanCoreVec3 *out, CollisionPushScanCoreVec3 *start, CollisionPushScanCoreVec3 *end, CollisionPushScanCoreState *record,
                 Fn80114C84Callback accept, Fn80114C84Callback accept_back)
 {
-    Fn80114C84Vec3 probe;
-    Fn80114C84Vec3 position;
-    Fn80114C84State state;
+    CollisionPushScanCoreVec3 probe;
+    CollisionPushScanCoreVec3 position;
+    CollisionPushScanCoreState state;
     s32 hit;
     s32 count;
     s32 index;

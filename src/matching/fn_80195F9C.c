@@ -5,65 +5,65 @@ typedef unsigned int u32;
 typedef unsigned char u8;
 typedef float f32;
 
-typedef struct Fn80195F9CColors {
+typedef struct FieldMenuDrawBackdropColors {
     u8 pad_00[0x14];
     u32 color_14;
     u8 pad_18[0x30];
     u32 color_48;
-} Fn80195F9CColors;
+} FieldMenuDrawBackdropColors;
 
-typedef struct Fn80195F9CResource {
+typedef struct FieldMenuDrawBackdropResource {
     u8 pad_00[0x4];
-    Fn80195F9CColors *colors_04;
+    FieldMenuDrawBackdropColors *colors_04;
     u8 pad_08[0xC];
     f32 x_14;
     f32 y_18;
-} Fn80195F9CResource;
+} FieldMenuDrawBackdropResource;
 
-typedef struct Fn80195F9CModel {
+typedef struct FieldMenuDrawBackdropModel {
     u8 pad_00[0x74];
     f32 alpha_74;
-} Fn80195F9CModel;
+} FieldMenuDrawBackdropModel;
 
-typedef struct Fn80195F9CScene {
+typedef struct FieldMenuDrawBackdropScene {
     u8 pad_00[0x24];
-    Fn80195F9CModel **models_24;
-} Fn80195F9CScene;
+    FieldMenuDrawBackdropModel **models_24;
+} FieldMenuDrawBackdropScene;
 
-typedef struct Fn80195F9CState {
+typedef struct FieldMenuDrawBackdropState {
     u8 pad_00[0x34C];
     f32 fade_34C;
     f32 fade_350;
     f32 fade_354;
     f32 fade_358;
-} Fn80195F9CState;
+} FieldMenuDrawBackdropState;
 
-typedef struct Fn80195F9CGame {
+typedef struct FieldMenuDrawBackdropGame {
     u8 pad_00[0x34C];
     s32 value_34C;
-} Fn80195F9CGame;
+} FieldMenuDrawBackdropGame;
 
-typedef struct Fn80195F9CParty {
+typedef struct FieldMenuDrawBackdropParty {
     u8 pad_00[0x2D0];
     s16 value_2D0;
-} Fn80195F9CParty;
+} FieldMenuDrawBackdropParty;
 
-extern Fn80195F9CState menu_screen_table;
-extern Fn80195F9CGame game_progress;
-extern Fn80195F9CParty party_derived_stats;
+extern FieldMenuDrawBackdropState menu_screen_table;
+extern FieldMenuDrawBackdropGame game_progress;
+extern FieldMenuDrawBackdropParty party_derived_stats;
 extern void *field_menu_sprites0;
 extern void *lbl_803470EC;
 extern void *field_menu_sprites2;
 extern void *field_menu_sprites3;
-extern Fn80195F9CScene *field_menu_root;
+extern FieldMenuDrawBackdropScene *field_menu_root;
 extern f32 lbl_80347118;
 extern s8 lbl_803467C8;
 extern s8 lbl_803467C9;
 
-extern Fn80195F9CResource *sprite_file_find_group(void *table, u32 index);
-extern void sprite_group_draw_quads_state2_default(Fn80195F9CResource *resource, f32 depth, f32 z, f32 scale_x, f32 scale_y,
+extern FieldMenuDrawBackdropResource *sprite_file_find_group(void *table, u32 index);
+extern void sprite_group_draw_quads_state2_default(FieldMenuDrawBackdropResource *resource, f32 depth, f32 z, f32 scale_x, f32 scale_y,
                         void *arg0, void *arg1, s32 flag);
-extern void sprite_group_emit_menu_fourth(Fn80195F9CResource *resource, f32 depth, f32 z, f32 scale_x, f32 scale_y,
+extern void sprite_group_emit_menu_fourth(FieldMenuDrawBackdropResource *resource, f32 depth, f32 z, f32 scale_x, f32 scale_y,
                         void *arg0, void *arg1);
 extern void menu_draw_eight_digit_number(s32 value, u32 color, s8 style, f32 x, f32 y, f32 depth);
 extern s32 play_time_read(void);
@@ -74,8 +74,8 @@ void field_menu_draw_backdrop(void)
         s8 seconds;
         s16 minutes;
     } clock;
-    Fn80195F9CGame *game = &game_progress;
-    Fn80195F9CParty *party = &party_derived_stats;
+    FieldMenuDrawBackdropGame *game = &game_progress;
+    FieldMenuDrawBackdropParty *party = &party_derived_stats;
     s32 value;
     s32 time;
     s32 total;

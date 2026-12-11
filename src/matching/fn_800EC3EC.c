@@ -1,25 +1,25 @@
 typedef signed short s16;
 typedef float f32;
 
-typedef struct Fn800EC3ECInput {
+typedef struct SonarMapCursorFromPositionInput {
     char pad_00[0x38];
     f32 horizontal_38;
     char pad_3C[0x4];
     f32 vertical_40;
-} Fn800EC3ECInput;
+} SonarMapCursorFromPositionInput;
 
-typedef struct Fn800EC3ECSelection {
+typedef struct SonarMapCursorFromPositionSelection {
     char pad_00[0x4];
     s16 horizontal_04;
     s16 vertical_06;
     char pad_08[0x70];
-} Fn800EC3ECSelection;
+} SonarMapCursorFromPositionSelection;
 
 extern const f32 sonar_map_column_edges[8];
 extern const f32 sonar_map_row_bounds[9];
-extern Fn800EC3ECSelection sonar_map_grid;
+extern SonarMapCursorFromPositionSelection sonar_map_grid;
 
-s16 sonar_map_cursor_from_position(Fn800EC3ECInput *input)
+s16 sonar_map_cursor_from_position(SonarMapCursorFromPositionInput *input)
 {
     s16 horizontal;
     s16 vertical;

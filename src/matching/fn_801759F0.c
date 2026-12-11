@@ -2,36 +2,36 @@ typedef signed char s8;
 typedef unsigned char u8;
 typedef unsigned int u32;
 
-typedef struct Fn801759F0Owner {
+typedef struct SelectionScreenRunPhasesOwner {
     u8 pad_00[0x24];
     u8 **records_24;
-} Fn801759F0Owner;
+} SelectionScreenRunPhasesOwner;
 
-typedef struct Fn801759F0Config {
+typedef struct SelectionScreenRunPhasesConfig {
     u8 pad_000[0x7C];
     int selector_07C;
     u8 pad_080[0xEC];
     int selector_16C;
     u8 pad_170[0x254];
     int index_3C4;
-} Fn801759F0Config;
+} SelectionScreenRunPhasesConfig;
 
-typedef struct Fn801759F0SelectorTable {
+typedef struct SelectionScreenRunPhasesSelectorTable {
     u8 pad_000[0x328];
     s8 selectors_328[1];
-} Fn801759F0SelectorTable;
+} SelectionScreenRunPhasesSelectorTable;
 
-typedef struct Fn801759F0Payload {
+typedef struct SelectionScreenRunPhasesPayload {
     u8 pad_00[0xBC];
     void *field_BC;
-} Fn801759F0Payload;
+} SelectionScreenRunPhasesPayload;
 
-typedef struct Fn801759F0Node {
+typedef struct SelectionScreenRunPhasesNode {
     u8 pad_00[0x24];
-    Fn801759F0Payload *payload_24;
-} Fn801759F0Node;
+    SelectionScreenRunPhasesPayload *payload_24;
+} SelectionScreenRunPhasesNode;
 
-typedef struct Fn801759F0QueryRow {
+typedef struct SelectionScreenRunPhasesQueryRow {
     u8 field_00;
     u8 field_01;
     u8 field_02;
@@ -45,9 +45,9 @@ typedef struct Fn801759F0QueryRow {
     u8 field_0B;
     u32 field_0C;
     void *value_10;
-} Fn801759F0QueryRow;
+} SelectionScreenRunPhasesQueryRow;
 
-typedef struct Fn801759F0Query {
+typedef struct SelectionScreenRunPhasesQuery {
     int field_00;
     int field_04;
     u8 field_08;
@@ -55,13 +55,13 @@ typedef struct Fn801759F0Query {
     u8 field_0A;
     u8 field_0B;
     u32 field_0C;
-    Fn801759F0QueryRow rows[6];
-} Fn801759F0Query;
+    SelectionScreenRunPhasesQueryRow rows[6];
+} SelectionScreenRunPhasesQuery;
 
-extern Fn801759F0Node *menu_screen_table[];
-extern Fn801759F0Config menu_page_records;
-extern Fn801759F0SelectorTable game_progress;
-extern Fn801759F0Owner *field_menu_root;
+extern SelectionScreenRunPhasesNode *menu_screen_table[];
+extern SelectionScreenRunPhasesConfig menu_page_records;
+extern SelectionScreenRunPhasesSelectorTable game_progress;
+extern SelectionScreenRunPhasesOwner *field_menu_root;
 extern void *lbl_80347154;
 extern int lbl_80347110;
 
@@ -73,7 +73,7 @@ extern void selection_screen_setup_six_entry_display(void);
 extern void selection_screen_mark_nodes_ready(void);
 extern void command_list_entry_init(void *, s8, s8, s8, s8);
 extern void command_row_bind_selection_record(void *, void *);
-extern void inventory_query_run(Fn801759F0Query *, s8, int, int, int);
+extern void inventory_query_run(SelectionScreenRunPhasesQuery *, s8, int, int, int);
 extern void field_menu_set_help_text(void *);
 extern void field_menu_apply_query_row_to_stats(void);
 extern int inventory_query_row_count(s8, s8, int, int);
@@ -98,7 +98,7 @@ static inline u8 *Fn801759F0Entry(u32 index, u32 offset)
 int selection_screen_run_phases(void)
 {
     u8 *record = field_menu_root->records_24[0];
-    Fn801759F0Config *settings = &menu_page_records;
+    SelectionScreenRunPhasesConfig *settings = &menu_page_records;
     u8 *global = (u8 *)menu_screen_table;
     int result;
 
@@ -106,7 +106,7 @@ int selection_screen_run_phases(void)
     case 0:
     case 1:
     {
-        Fn801759F0Query query;
+        SelectionScreenRunPhasesQuery query;
         int value;
         const s8 *table;
         int index;

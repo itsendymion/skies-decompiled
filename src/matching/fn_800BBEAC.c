@@ -2,66 +2,66 @@ typedef unsigned char u8;
 typedef unsigned int u32;
 typedef signed int s32;
 
-typedef struct Fn800BBEACTask Fn800BBEACTask;
-typedef struct Fn800BBEACOwner Fn800BBEACOwner;
-typedef struct Fn800BBEACData100 Fn800BBEACData100;
-typedef struct Fn800BBEACData100Inner Fn800BBEACData100Inner;
-typedef struct Fn800BBEACResource Fn800BBEACResource;
-typedef struct Fn800BBEACClockHolder Fn800BBEACClockHolder;
-typedef struct Fn800BBEACClock Fn800BBEACClock;
+typedef struct PutmodelExTaskTask PutmodelExTaskTask;
+typedef struct PutmodelExTaskOwner PutmodelExTaskOwner;
+typedef struct PutmodelExTaskData100 PutmodelExTaskData100;
+typedef struct PutmodelExTaskData100Inner PutmodelExTaskData100Inner;
+typedef struct PutmodelExTaskResource PutmodelExTaskResource;
+typedef struct PutmodelExTaskClockHolder PutmodelExTaskClockHolder;
+typedef struct PutmodelExTaskClock PutmodelExTaskClock;
 
-struct Fn800BBEACTask {
+struct PutmodelExTaskTask {
     u8 pad_00[0x18];
     u8 flags_18;
     u8 state_19;
     u8 pad_1a;
     u8 pad_1b[0x24 - 0x1b];
-    Fn800BBEACOwner *owner_24;
+    PutmodelExTaskOwner *owner_24;
 };
 
-struct Fn800BBEACData100Inner {
+struct PutmodelExTaskData100Inner {
     u8 pad_00[8];
     void *field_08;
 };
 
-struct Fn800BBEACData100 {
-    Fn800BBEACData100Inner *inner_00;
+struct PutmodelExTaskData100 {
+    PutmodelExTaskData100Inner *inner_00;
 };
 
-struct Fn800BBEACResource {
+struct PutmodelExTaskResource {
     u8 pad_00[0x34];
-    Fn800BBEACResource *next_34;
+    PutmodelExTaskResource *next_34;
 };
 
-struct Fn800BBEACClock {
+struct PutmodelExTaskClock {
     u32 frame_00;
 };
 
-struct Fn800BBEACClockHolder {
+struct PutmodelExTaskClockHolder {
     u8 pad_00[0x10];
-    Fn800BBEACClock *clock_10;
+    PutmodelExTaskClock *clock_10;
 };
 
-struct Fn800BBEACOwner {
+struct PutmodelExTaskOwner {
     u8 pad_000[0x100];
-    Fn800BBEACData100 *data_100;
+    PutmodelExTaskData100 *data_100;
     u8 pad_104[0xc4];
-    Fn800BBEACClockHolder *clock_holder_1c8;
+    PutmodelExTaskClockHolder *clock_holder_1c8;
     u8 pad_1cc[0x2e];
     u8 byte_1fa;
     u8 byte_1fb;
     u8 pad_1fc[0x60];
     void *data_25c;
-    Fn800BBEACResource *data_260;
+    PutmodelExTaskResource *data_260;
     void *data_264;
     void *data_268;
 };
 
-extern void putmodel_ex_run_frame(Fn800BBEACTask *task, Fn800BBEACOwner *owner);
-extern void putmodel_ex_wait_trigger(Fn800BBEACTask *task, Fn800BBEACOwner *owner);
-extern void putmodel_ex_setup(Fn800BBEACTask *task, Fn800BBEACOwner *owner);
-extern void route_task_release(Fn800BBEACTask *task);
-extern void actor_script_state_free(Fn800BBEACOwner *owner);
+extern void putmodel_ex_run_frame(PutmodelExTaskTask *task, PutmodelExTaskOwner *owner);
+extern void putmodel_ex_wait_trigger(PutmodelExTaskTask *task, PutmodelExTaskOwner *owner);
+extern void putmodel_ex_setup(PutmodelExTaskTask *task, PutmodelExTaskOwner *owner);
+extern void route_task_release(PutmodelExTaskTask *task);
+extern void actor_script_state_free(PutmodelExTaskOwner *owner);
 extern void arena_free_list0(void *resource);
 extern void texcoord_table_free(void *resource);
 extern void texture_cache_release_list(void *resource, u32 mode);
@@ -70,10 +70,10 @@ extern void texture_cache_release_list(void *resource, u32 mode);
  * handler table lbl_802E2888): states 0/1/2 delegate to putmodel_ex_setup,
  * putmodel_ex_wait_trigger and putmodel_ex_run_frame; states 3/0xFF free everything; state 4 waits
  * for input clock 60. The second parameter is unused. */
-void putmodel_ex_task(Fn800BBEACTask *task, Fn800BBEACOwner *owner) {
-    Fn800BBEACResource *next;
-    Fn800BBEACResource *resource;
-    Fn800BBEACOwner *task_owner;
+void putmodel_ex_task(PutmodelExTaskTask *task, PutmodelExTaskOwner *owner) {
+    PutmodelExTaskResource *next;
+    PutmodelExTaskResource *resource;
+    PutmodelExTaskOwner *task_owner;
     s32 state;
 
     task_owner = task->owner_24;

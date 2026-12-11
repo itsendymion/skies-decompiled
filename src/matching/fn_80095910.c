@@ -5,52 +5,52 @@ typedef signed int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn80095910Vec3 {
+typedef struct CameraFollowStepVec3 {
     f32 x;
     f32 y;
     f32 z;
-} Fn80095910Vec3;
+} CameraFollowStepVec3;
 
-typedef struct Fn80095910Query {
-    Fn80095910Vec3 position;
+typedef struct CameraFollowStepQuery {
+    CameraFollowStepVec3 position;
     f32 height;
     s16 valid;
     u16 flags;
-} Fn80095910Query;
+} CameraFollowStepQuery;
 
-typedef struct Fn80095910Target {
+typedef struct CameraFollowStepTarget {
     u8 pad_00[0x14];
     s16 flags_14;
-} Fn80095910Target;
+} CameraFollowStepTarget;
 
-typedef struct Fn80095910Owner {
+typedef struct CameraFollowStepOwner {
     u8 pad_000[0x1B8];
-    struct Fn80095910Anchor *anchor_1B8;
-} Fn80095910Owner;
+    struct CameraFollowStepAnchor *anchor_1B8;
+} CameraFollowStepOwner;
 
-typedef struct Fn80095910Anchor {
+typedef struct CameraFollowStepAnchor {
     u8 pad_00[0x24];
     u16 flags_24;
-} Fn80095910Anchor;
+} CameraFollowStepAnchor;
 
-typedef struct Fn80095910Camera {
+typedef struct CameraFollowStepCamera {
     u8 pad_000[2];
     s16 flags_02;
     s16 field_04;
     s16 field_06;
     s16 mode_08;
     u8 pad_00A[2];
-    Fn80095910Vec3 position_0C;
-    Fn80095910Vec3 previous_18;
-    Fn80095910Vec3 view_24;
+    CameraFollowStepVec3 position_0C;
+    CameraFollowStepVec3 previous_18;
+    CameraFollowStepVec3 view_24;
     u8 pad_030[4];
     f32 height_34;
     u8 pad_038[4];
     s32 yaw_3C;
     u8 pad_040[0xC];
-    Fn80095910Vec3 eye_4C;
+    CameraFollowStepVec3 eye_4C;
     u8 pad_058[0xC];
-    Fn80095910Vec3 focus_64;
+    CameraFollowStepVec3 focus_64;
     s32 rotation_70[3];
     f32 x_7C;
     f32 y_80;
@@ -59,7 +59,7 @@ typedef struct Fn80095910Camera {
     u32 value_8C;
     u32 value_90;
     u8 pad_094[0x18];
-    Fn80095910Vec3 follow_AC;
+    CameraFollowStepVec3 follow_AC;
     f32 follow_limit_B8;
     u8 pad_0BC[0x18];
     f32 distance_D4;
@@ -68,14 +68,14 @@ typedef struct Fn80095910Camera {
     u32 value_E0;
     s16 value_E4;
     u8 pad_0E6[0xA];
-    Fn80095910Vec3 base_F0;
+    CameraFollowStepVec3 base_F0;
     f32 lift_FC;
     u8 pad_100[8];
-    Fn80095910Target *target_108;
+    CameraFollowStepTarget *target_108;
     void *handle_10C;
-} Fn80095910Camera;
+} CameraFollowStepCamera;
 
-typedef struct Fn80095910Defaults {
+typedef struct CameraFollowStepDefaults {
     u8 pad_00[0x10];
     f32 x_10;
     f32 y_14;
@@ -83,26 +83,26 @@ typedef struct Fn80095910Defaults {
     u32 value_1C;
     u32 value_20;
     u32 value_24;
-} Fn80095910Defaults;
+} CameraFollowStepDefaults;
 
-extern Fn80095910Owner *player_actor;
-extern Fn80095910Defaults live_camera;
+extern CameraFollowStepOwner *player_actor;
+extern CameraFollowStepDefaults live_camera;
 
-extern s32 actor_has_script_target(Fn80095910Owner *owner);
+extern s32 actor_has_script_target(CameraFollowStepOwner *owner);
 extern void *camera_input_step(s32 mode);
-extern void camera_actor_pose(Fn80095910Owner *owner, Fn80095910Vec3 *position, s32 *rotation);
-extern void camera_follow_dispatch(Fn80095910Camera *camera);
-extern void camera_follower_ease_toward(Fn80095910Vec3 *position, Fn80095910Vec3 *eye);
-extern void camera_follow_heading_step(Fn80095910Camera *camera);
-extern void rotation_length_vector(Fn80095910Vec3 *destination, const s32 rotation[3], f32 scale);
+extern void camera_actor_pose(CameraFollowStepOwner *owner, CameraFollowStepVec3 *position, s32 *rotation);
+extern void camera_follow_dispatch(CameraFollowStepCamera *camera);
+extern void camera_follower_ease_toward(CameraFollowStepVec3 *position, CameraFollowStepVec3 *eye);
+extern void camera_follow_heading_step(CameraFollowStepCamera *camera);
+extern void rotation_length_vector(CameraFollowStepVec3 *destination, const s32 rotation[3], f32 scale);
 extern f32 math_signed_sqrt(double value);
-extern s32 ground_heights_below(s32 selector, Fn80095910Query *query, s32 count);
-extern void collision_list_update_world(Fn80095910Target *target);
-extern void camera_input_step_ground(Fn80095910Camera *camera);
+extern s32 ground_heights_below(s32 selector, CameraFollowStepQuery *query, s32 count);
+extern void collision_list_update_world(CameraFollowStepTarget *target);
+extern void camera_input_step_ground(CameraFollowStepCamera *camera);
 extern f32 angle_sine_16bit(s32 angle);
 
 /* Follows the tracked object and returns the squared distance the camera target moved. */
-static inline f32 fn_80095910_track(Fn80095910Camera *camera, s32 *rotation)
+static inline f32 fn_80095910_track(CameraFollowStepCamera *camera, s32 *rotation)
 {
     f32 dy;
     f32 dx;
@@ -120,7 +120,7 @@ static inline f32 fn_80095910_track(Fn80095910Camera *camera, s32 *rotation)
 }
 
 /* Keeps a point at least 12 units from the tracked object horizontally by raising it. */
-static inline void fn_80095910_lift(Fn80095910Camera *camera, Fn80095910Vec3 *point)
+static inline void fn_80095910_lift(CameraFollowStepCamera *camera, CameraFollowStepVec3 *point)
 {
     f32 dy;
     f32 dx;
@@ -142,11 +142,11 @@ static inline void fn_80095910_lift(Fn80095910Camera *camera, Fn80095910Vec3 *po
     }
 }
 
-void camera_follow_step(Fn80095910Camera *camera)
+void camera_follow_step(CameraFollowStepCamera *camera)
 {
     s32 rotation[3];
-    Fn80095910Vec3 offset;
-    Fn80095910Query query;
+    CameraFollowStepVec3 offset;
+    CameraFollowStepQuery query;
     s32 reset;
     f32 dx;
     f32 dz;

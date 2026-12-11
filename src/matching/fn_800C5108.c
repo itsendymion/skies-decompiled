@@ -1,34 +1,34 @@
 typedef unsigned int u32;
 
-typedef struct Vec3f800C5108 {
+typedef struct CameraKind3UpdateVec3f {
     float x;
     float y;
     float z;
-} Vec3f800C5108;
+} CameraKind3UpdateVec3f;
 
-typedef struct Fn800C5108Object {
+typedef struct CameraKind3UpdateObject {
     u32 type_00;
     u32 flags_04;
     u32 owner_08;
-    Vec3f800C5108 position_0C;
-    Vec3f800C5108 rotation_18;
-    Vec3f800C5108 world_position_24;
-    Vec3f800C5108 position_offset_30;
+    CameraKind3UpdateVec3f position_0C;
+    CameraKind3UpdateVec3f rotation_18;
+    CameraKind3UpdateVec3f world_position_24;
+    CameraKind3UpdateVec3f position_offset_30;
     u32 transform_flags_3C;
-    Vec3f800C5108 transform_input_40;
-    Vec3f800C5108 transform_output_4C;
-    Vec3f800C5108 camera_offset_58;
+    CameraKind3UpdateVec3f transform_input_40;
+    CameraKind3UpdateVec3f transform_output_4C;
+    CameraKind3UpdateVec3f camera_offset_58;
     u32 state_64[15];
-    Vec3f800C5108 transform_result_A0;
-    Vec3f800C5108 world_offset_AC;
-} Fn800C5108Object;
+    CameraKind3UpdateVec3f transform_result_A0;
+    CameraKind3UpdateVec3f world_offset_AC;
+} CameraKind3UpdateObject;
 
-extern void camera_tracked_actor_pose(Vec3f800C5108 *position, void *rotation);
-extern void camera_follower_ease_toward(Vec3f800C5108 *position, Vec3f800C5108 *offset);
-extern void camera_rotation_from_basis(void *transform, Vec3f800C5108 *position,
+extern void camera_tracked_actor_pose(CameraKind3UpdateVec3f *position, void *rotation);
+extern void camera_follower_ease_toward(CameraKind3UpdateVec3f *position, CameraKind3UpdateVec3f *offset);
+extern void camera_rotation_from_basis(void *transform, CameraKind3UpdateVec3f *position,
                         void *basis, void *output);
 
-void camera_kind3_update(Fn800C5108Object *object)
+void camera_kind3_update(CameraKind3UpdateObject *object)
 {
     camera_tracked_actor_pose(&object->position_0C, 0);
     camera_follower_ease_toward(&object->position_0C, &object->world_offset_AC);

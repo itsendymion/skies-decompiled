@@ -1,13 +1,13 @@
 typedef float f32;
 typedef unsigned int u32;
 
-typedef struct fn_802A210CPosition {
+typedef struct SimpleLight1SetDirectionPosition {
     f32 x;
     f32 y;
     f32 z;
-} fn_802A210CPosition;
+} SimpleLight1SetDirectionPosition;
 
-extern fn_802A210CPosition simple_light1_drawer;
+extern SimpleLight1SetDirectionPosition simple_light1_drawer;
 extern u32 simple_light1_gx_light1[];
 extern u32 simple_light1_gx_light0[];
 extern const f32 lbl_8034D380;

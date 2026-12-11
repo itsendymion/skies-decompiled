@@ -2,7 +2,7 @@ typedef signed char s8;
 typedef unsigned char u8;
 typedef unsigned int u32;
 
-typedef struct Fn8017439CTarget {
+typedef struct SearchSlotScreenResetTarget {
     u32 flags_00;
     u32 field_04;
     u32 pad_08;
@@ -13,14 +13,14 @@ typedef struct Fn8017439CTarget {
     u32 field_4C;
     u8 pad_50[0x1C];
     u32 field_6C;
-} Fn8017439CTarget;
+} SearchSlotScreenResetTarget;
 
-typedef struct Fn8017439COwner {
+typedef struct SearchSlotScreenResetOwner {
     u8 pad_00[0x24];
-    Fn8017439CTarget **slot_24;
-} Fn8017439COwner;
+    SearchSlotScreenResetTarget **slot_24;
+} SearchSlotScreenResetOwner;
 
-extern Fn8017439COwner *field_menu_root;
+extern SearchSlotScreenResetOwner *field_menu_root;
 
 extern int field_menu_two_state_mode_word(void);
 extern void menu_record_set_five_flags(u32 *target, s8 arg1, s8 arg2, s8 arg3, s8 arg4,
@@ -29,7 +29,7 @@ extern void menu_record_set_five_flags(u32 *target, s8 arg1, s8 arg2, s8 arg3, s
 void search_slot_screen_reset(void) {
     u32 field_0C;
     u32 field_4C;
-    Fn8017439CTarget *target = field_menu_root->slot_24[0];
+    SearchSlotScreenResetTarget *target = field_menu_root->slot_24[0];
 
     switch (field_menu_two_state_mode_word()) {
     case 0:

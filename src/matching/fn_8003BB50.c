@@ -6,42 +6,42 @@ typedef struct {
     short end;
     char pad18[0x36];
     short divisor;
-} Fn8003BB50Resource;
-typedef struct { char pad0[0xC]; Fn8003BB50Resource *unkC; } Fn8003BB50Arg0;
-typedef struct { char pad0[0x4C]; void *unk4C; } Fn8003BB50Inner;
-typedef struct { char pad0[0x24]; Fn8003BB50Inner *unk24; } Fn8003BB50Arg1;
-typedef struct { char pad0[0x1C4]; int unk1C4; } Fn8003BB50Globals;
+} BattleCommandPutcopymodelStartResource;
+typedef struct { char pad0[0xC]; BattleCommandPutcopymodelStartResource *unkC; } BattleCommandPutcopymodelStartArg0;
+typedef struct { char pad0[0x4C]; void *unk4C; } BattleCommandPutcopymodelStartInner;
+typedef struct { char pad0[0x24]; BattleCommandPutcopymodelStartInner *unk24; } BattleCommandPutcopymodelStartArg1;
+typedef struct { char pad0[0x1C4]; int unk1C4; } BattleCommandPutcopymodelStartGlobals;
 typedef struct {
     char pad0[0x4];
-    Fn8003BB50Arg1 *unk4;
+    BattleCommandPutcopymodelStartArg1 *unk4;
     char pad8[0x8];
     short index;
     short next;
     char pad14[0x4C];
-    Fn8003BB50Resource *resource;
-} Fn8003BB50Payload;
-typedef struct { char pad0[0x24]; Fn8003BB50Payload *unk24; } Fn8003BB50Node;
+    BattleCommandPutcopymodelStartResource *resource;
+} BattleCommandPutcopymodelStartPayload;
+typedef struct { char pad0[0x24]; BattleCommandPutcopymodelStartPayload *unk24; } BattleCommandPutcopymodelStartNode;
 
 extern void *task_layer4;
-extern Fn8003BB50Globals battle_state;
+extern BattleCommandPutcopymodelStartGlobals battle_state;
 extern char battle_task_null_message[];
 extern char battle_task_misaligned_message[];
 extern int battle_command_params_apply_to_actor(void *arg0, void *arg1);
 extern void battle_character_colour_flash_task(void);
-extern Fn8003BB50Node *task_set_task(void *arg0, void (*arg1)(void));
+extern BattleCommandPutcopymodelStartNode *task_set_task(void *arg0, void (*arg1)(void));
 extern void debug_print_compiled_out(char *fmt, ...);
 extern void arena_allocate_filled(void *arg0, int arg1, int arg2);
 
-int battle_command_putcopymodel_start(Fn8003BB50Arg0 *arg0, Fn8003BB50Arg1 *arg1) {
+int battle_command_putcopymodel_start(BattleCommandPutcopymodelStartArg0 *arg0, BattleCommandPutcopymodelStartArg1 *arg1) {
     short index;
     void *unk4C = arg1->unk24->unk4C;
-    Fn8003BB50Resource *unkC = arg0->unkC;
+    BattleCommandPutcopymodelStartResource *unkC = arg0->unkC;
 
     if (battle_command_params_apply_to_actor(unkC, unk4C) != 0) {
         for (index = unkC->start; index < unkC->end; index++) {
             if ((index % unkC->divisor) == 0) {
-                Fn8003BB50Node *node = task_set_task(task_layer4, battle_character_colour_flash_task);
-                Fn8003BB50Payload *payload;
+                BattleCommandPutcopymodelStartNode *node = task_set_task(task_layer4, battle_character_colour_flash_task);
+                BattleCommandPutcopymodelStartPayload *payload;
 
                 if (node == 0) {
                     debug_print_compiled_out(battle_task_null_message);

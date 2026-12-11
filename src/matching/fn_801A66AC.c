@@ -2,35 +2,35 @@ typedef unsigned int u32;
 typedef unsigned char u8;
 typedef float f32;
 
-typedef struct Fn801A66ACVertex {
+typedef struct SaveDisplayDrawBlinkingCursorVertex {
     f32 x;
     f32 y;
     f32 z;
     u32 color;
-} Fn801A66ACVertex;
+} SaveDisplayDrawBlinkingCursorVertex;
 
-typedef struct Fn801A66ACTriangle {
-    Fn801A66ACVertex vertices[3];
-} Fn801A66ACTriangle;
+typedef struct SaveDisplayDrawBlinkingCursorTriangle {
+    SaveDisplayDrawBlinkingCursorVertex vertices[3];
+} SaveDisplayDrawBlinkingCursorTriangle;
 
-typedef struct Fn801A66ACInner {
+typedef struct SaveDisplayDrawBlinkingCursorInner {
     u8 pad_00[0x44];
     u32 ticks_44;
-} Fn801A66ACInner;
+} SaveDisplayDrawBlinkingCursorInner;
 
-typedef struct Fn801A66ACPosition {
+typedef struct SaveDisplayDrawBlinkingCursorPosition {
     f32 field_00;
     f32 x_04;
     f32 y_08;
-} Fn801A66ACPosition;
+} SaveDisplayDrawBlinkingCursorPosition;
 
-typedef struct Fn801A66ACObject {
+typedef struct SaveDisplayDrawBlinkingCursorObject {
     u8 pad_00[0x24];
-    Fn801A66ACInner *inner_24;
-    Fn801A66ACPosition *position_28;
-} Fn801A66ACObject;
+    SaveDisplayDrawBlinkingCursorInner *inner_24;
+    SaveDisplayDrawBlinkingCursorPosition *position_28;
+} SaveDisplayDrawBlinkingCursorObject;
 
-extern const Fn801A66ACTriangle lbl_802B68DC;
+extern const SaveDisplayDrawBlinkingCursorTriangle lbl_802B68DC;
 extern const f32 lbl_8034B7A0;
 extern const f32 lbl_8034B710;
 extern const f32 lbl_8034B7A4;
@@ -38,16 +38,16 @@ extern const f32 lbl_8034B7A8;
 extern const f32 lbl_8034B7AC;
 
 extern f32 screen_depth_map_range(f32 depth);
-extern void primitive_coloured_strip_2d(Fn801A66ACVertex *vertices, u32 count, u32 mode);
+extern void primitive_coloured_strip_2d(SaveDisplayDrawBlinkingCursorVertex *vertices, u32 count, u32 mode);
 
-void save_display_draw_blinking_cursor(Fn801A66ACObject *object)
+void save_display_draw_blinking_cursor(SaveDisplayDrawBlinkingCursorObject *object)
 {
-    Fn801A66ACTriangle triangle = lbl_802B68DC;
+    SaveDisplayDrawBlinkingCursorTriangle triangle = lbl_802B68DC;
 
     if (object != 0) {
         if ((++object->inner_24->ticks_44 & 8) == 0) {
             u32 i;
-            Fn801A66ACVertex *vertex;
+            SaveDisplayDrawBlinkingCursorVertex *vertex;
             f32 sum;
 
             vertex = triangle.vertices;

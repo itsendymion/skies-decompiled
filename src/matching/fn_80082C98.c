@@ -3,18 +3,18 @@ typedef signed char s8;
 typedef signed short s16;
 typedef signed int s32;
 
-typedef struct Fn80082C98Object {
+typedef struct BattleBoardRecordFormationCellObject {
     u8 pad_00[0x24];
     void *payload_24;
-} Fn80082C98Object;
+} BattleBoardRecordFormationCellObject;
 
 typedef struct {
     s8 x;
     s8 y;
-} Fn80082C98Cell;
+} BattleBoardRecordFormationCellCell;
 
-extern Fn80082C98Object *battle_piece_tasks[];
-extern Fn80082C98Cell battle_board_cells[];
+extern BattleBoardRecordFormationCellObject *battle_piece_tasks[];
+extern BattleBoardRecordFormationCellCell battle_board_cells[];
 extern s16 battle_board_cell_count;
 
 extern s32 battle_board_formation_fits(s8 x, s8 y, u8 *grid, s32 first);

@@ -2,18 +2,18 @@ typedef unsigned int u32;
 typedef float f32;
 typedef unsigned char u8;
 
-typedef struct Fn801D5210Holder {
+typedef struct SpriteGroupEmitMenuHolder {
     u8 pad_00[0x20];
     void *resource_20;
-} Fn801D5210Holder;
+} SpriteGroupEmitMenuHolder;
 
-typedef struct Fn801D5210Owner {
+typedef struct SpriteGroupEmitMenuOwner {
     u8 pad_00[4];
-    Fn801D5210Holder *holder_04;
-} Fn801D5210Owner;
+    SpriteGroupEmitMenuHolder *holder_04;
+} SpriteGroupEmitMenuOwner;
 
 extern const f32 lbl_8034BDC0;
-extern Fn801D5210Owner *menu_sprite_model;
+extern SpriteGroupEmitMenuOwner *menu_sprite_model;
 
 extern void sprite_group_emit_to_ring(void *arg0, u32 arg1, u32 arg2,
                          f32 value0, f32 value1, f32 value2,

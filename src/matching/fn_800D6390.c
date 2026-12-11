@@ -1,12 +1,12 @@
 typedef unsigned char u8;
 typedef unsigned int u32;
 
-typedef struct Fn800D6390ResourceEntry {
+typedef struct OverlayActorTaskResourceEntry {
     u8 pad_00[0x20];
     void *field_20;
-} Fn800D6390ResourceEntry;
+} OverlayActorTaskResourceEntry;
 
-typedef struct Fn800D6390State {
+typedef struct OverlayActorTaskState {
     u8 pad_000[0x1C];
     float value_01C;
     float value_020;
@@ -17,37 +17,37 @@ typedef struct Fn800D6390State {
     u8 pad_104[0x84];
     u32 flags_188;
     u8 pad_18C[0x3C];
-    Fn800D6390ResourceEntry *entry_1C8;
+    OverlayActorTaskResourceEntry *entry_1C8;
     u8 pad_1CC[0x9C];
     void *allocation_268;
-} Fn800D6390State;
+} OverlayActorTaskState;
 
-typedef struct Fn800D6390Object {
+typedef struct OverlayActorTaskObject {
     u8 pad_00[0x19];
     u8 status_19;
     u8 pad_1A[6];
     float value_020;
-    Fn800D6390State *state_24;
-} Fn800D6390Object;
+    OverlayActorTaskState *state_24;
+} OverlayActorTaskObject;
 
 extern float lbl_803494CC;
 extern float lbl_803494F0;
-extern int object_textures_register(Fn800D6390State *state);
-extern void overlay_allocate_quad(Fn800D6390State *state);
-extern int actor_poll_sync_record(Fn800D6390State *state);
-extern void object_commands_dispatch(Fn800D6390Object *object, void *resource, int mode);
-extern void overlay_actor_draw_quad(Fn800D6390State *state);
-extern int overlay_step_texture_table(Fn800D6390State *state);
-extern int overlay_step_alpha_table(Fn800D6390State *state);
-extern int overlay_step_colour_table(Fn800D6390State *state);
+extern int object_textures_register(OverlayActorTaskState *state);
+extern void overlay_allocate_quad(OverlayActorTaskState *state);
+extern int actor_poll_sync_record(OverlayActorTaskState *state);
+extern void object_commands_dispatch(OverlayActorTaskObject *object, void *resource, int mode);
+extern void overlay_actor_draw_quad(OverlayActorTaskState *state);
+extern int overlay_step_texture_table(OverlayActorTaskState *state);
+extern int overlay_step_alpha_table(OverlayActorTaskState *state);
+extern int overlay_step_colour_table(OverlayActorTaskState *state);
 extern void arena_free_list0(void *allocation);
-extern void route_task_release_models(Fn800D6390Object *object);
+extern void route_task_release_models(OverlayActorTaskObject *object);
 extern char overlay_actor_commands[];
 
-void overlay_actor_task(Fn800D6390Object *object) {
+void overlay_actor_task(OverlayActorTaskObject *object) {
     int active;
-    Fn800D6390State *state;
-    Fn800D6390State *task;
+    OverlayActorTaskState *state;
+    OverlayActorTaskState *task;
     int result;
     float initial_value;
 

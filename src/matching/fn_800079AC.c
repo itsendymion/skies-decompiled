@@ -3,44 +3,44 @@ typedef unsigned int u32;
 typedef unsigned char u8;
 typedef unsigned short u16;
 
-typedef struct Unk800079ACEntry {
+typedef struct TextureListLoadGvrUnkEntry {
     void* field_0;
     u32 field_4;
     void* field_8;
-} Unk800079ACEntry;
+} TextureListLoadGvrUnkEntry;
 
-typedef struct Unk800079AC {
-    Unk800079ACEntry* entries;
+typedef struct TextureListLoadGvrUnk {
+    TextureListLoadGvrUnkEntry* entries;
     u32 count;
-} Unk800079AC;
+} TextureListLoadGvrUnk;
 
-typedef struct Unk800079ACInfo {
+typedef struct TextureListLoadGvrUnkInfo {
     u32 field_0;
     u16 field_4;
     u16 field_6;
-} Unk800079ACInfo;
+} TextureListLoadGvrUnkInfo;
 
-typedef struct Unk800079ACCacheResource {
+typedef struct TextureListLoadGvrUnkCacheResource {
     u8 pad_0[0x18];
     void* field_18;
     u8 pad_1C[4];
     void* field_20;
-} Unk800079ACCacheResource;
+} TextureListLoadGvrUnkCacheResource;
 
-typedef struct Unk800079ACCacheEntry {
+typedef struct TextureListLoadGvrUnkCacheEntry {
     u8 pad_0[0xC];
-    Unk800079ACCacheResource* field_C;
+    TextureListLoadGvrUnkCacheResource* field_C;
     u8 pad_10[8];
-} Unk800079ACCacheEntry;
+} TextureListLoadGvrUnkCacheEntry;
 
 extern s32 texture_cache_error[];
-extern Unk800079ACCacheEntry* texture_record_table;
+extern TextureListLoadGvrUnkCacheEntry* texture_record_table;
 extern char texture_file_directory[];
 extern const char lbl_80348060[5];
 extern const char lbl_80348068[5];
 
-extern void render_texture_clear_error(Unk800079AC* arg0);
-extern s32 render_texture_resolve_shared_entry(Unk800079AC* arg0, u32 arg1, void** arg2, u32* arg3);
+extern void render_texture_clear_error(TextureListLoadGvrUnk* arg0);
+extern s32 render_texture_resolve_shared_entry(TextureListLoadGvrUnk* arg0, u32 arg1, void** arg2, u32* arg3);
 extern char* render_texture_file_name(char* dst, void* resource, const char* suffix);
 extern char* fn_8025F120(char* dst, const char* src);
 extern char* fn_8025F0B0(char* dst, const char* src);
@@ -49,11 +49,11 @@ extern s32 stream_file_length(u32* out_value);
 extern void texture_load_stream_buffer(s32* out_a4, s32* out_a0);
 extern s32 stream_file_read_waiting(void* arg0, u32 arg1);
 extern void stream_file_close(void);
-extern void* render_texture_walk_to_header(Unk800079ACInfo* arg0, void** arg1, void* arg2);
-extern s32 render_texture_bind_record_to_entry(Unk800079AC* arg0, u32 arg1, void* arg2, u32 arg3, Unk800079ACInfo* arg4, s32* arg5);
+extern void* render_texture_walk_to_header(TextureListLoadGvrUnkInfo* arg0, void** arg1, void* arg2);
+extern s32 render_texture_bind_record_to_entry(TextureListLoadGvrUnk* arg0, u32 arg1, void* arg2, u32 arg3, TextureListLoadGvrUnkInfo* arg4, s32* arg5);
 extern void render_texture_release_record_by_index(s32 arg0);
 
-s32 texture_list_load_gvr(Unk800079AC* arg0, u32 arg1) {
+s32 texture_list_load_gvr(TextureListLoadGvrUnk* arg0, u32 arg1) {
     u32 local20;
     void* local1C;
     void* local18;
@@ -61,10 +61,10 @@ s32 texture_list_load_gvr(Unk800079AC* arg0, u32 arg1) {
     s32 local10;
     void* localC;
     s32 local8;
-    Unk800079ACInfo local24;
+    TextureListLoadGvrUnkInfo local24;
     char path_b[0x100];
     char path_a[0x100];
-    Unk800079ACCacheResource* resource;
+    TextureListLoadGvrUnkCacheResource* resource;
     s32 result;
 
     render_texture_clear_error(arg0);

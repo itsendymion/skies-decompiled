@@ -4,9 +4,9 @@ typedef void (*Fn801A2500Callback)(void);
 
 typedef struct {
   void *slot[2];
-} Fn801A2500ResourceTable;
+} MemoryCardMountAndCheckResourceTable;
 
-extern Fn801A2500ResourceTable lbl_8034718C;
+extern MemoryCardMountAndCheckResourceTable lbl_8034718C;
 extern s32 lbl_80347184[2];
 
 extern void *arena_allocate_tracked(s32 size);

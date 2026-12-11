@@ -1,12 +1,12 @@
 typedef signed int s32;
 
-typedef struct Fn801D6C3CState {
+typedef struct RumbleStopAndClearState {
     s32 available_00;
     s32 motor_on_04;
     s32 fields_08[5];
-} Fn801D6C3CState;
+} RumbleStopAndClearState;
 
-extern Fn801D6C3CState rumble_state;
+extern RumbleStopAndClearState rumble_state;
 extern void fn_80240BF8(void *channel, s32 command);
 
 /* Stops the pad-0 rumble motor if it is running and clears the rumble

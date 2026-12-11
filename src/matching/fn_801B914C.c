@@ -2,12 +2,12 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
 
-typedef struct Fn801B914CGlobal {
+typedef struct ShopStepItemCategoryGlobal {
     u8 pad_00[0x30];
     u32 *values;
-} Fn801B914CGlobal;
+} ShopStepItemCategoryGlobal;
 
-extern Fn801B914CGlobal *shop_screen_task;
+extern ShopStepItemCategoryGlobal *shop_screen_task;
 
 void shop_step_item_category(u8 *object, u32 arg)
 {

@@ -3,29 +3,29 @@ typedef signed int s32;
 typedef unsigned short u16;
 typedef unsigned int u32;
 
-typedef struct Fn8010D12CController {
+typedef struct MessageWindowStateWaitController {
     char pad_00[0x08];
     u32 flags_08;
-} Fn8010D12CController;
+} MessageWindowStateWaitController;
 
-typedef struct Fn8010D12CRuntime {
+typedef struct MessageWindowStateWaitRuntime {
     char pad_00[0x84];
     u32 flags_84;
-} Fn8010D12CRuntime;
+} MessageWindowStateWaitRuntime;
 
-typedef struct Fn8010D12CObject {
+typedef struct MessageWindowStateWaitObject {
     u16 flags_00;
     char pad_02[0x18];
     s16 field_1A;
     char pad_1C[0x1C];
     s16 field_38;
-} Fn8010D12CObject;
+} MessageWindowStateWaitObject;
 
-extern Fn8010D12CController *pad_record_table[];
-extern Fn8010D12CRuntime event_flag_bits;
-extern Fn8010D12CObject *message_window_to_draw;
+extern MessageWindowStateWaitController *pad_record_table[];
+extern MessageWindowStateWaitRuntime event_flag_bits;
+extern MessageWindowStateWaitObject *message_window_to_draw;
 extern s32 active_pad_index;
-extern void message_window_show_up_to(Fn8010D12CObject *object, s16 value);
+extern void message_window_show_up_to(MessageWindowStateWaitObject *object, s16 value);
 extern void sound_effect_play(s32 arg0, s32 arg1, s32 arg2);
 
 /*
@@ -33,7 +33,7 @@ extern void sound_effect_play(s32 arg0, s32 arg1, s32 arg2);
  * the next dialog state (4 = stay, 5 = next lines, 7 = close, 8 = missing end
  * code); always records the dialog in message_window_to_draw.
  */
-s32 message_window_state_wait(Fn8010D12CObject *object)
+s32 message_window_state_wait(MessageWindowStateWaitObject *object)
 {
     s32 result = 4;
 

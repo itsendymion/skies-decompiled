@@ -1,22 +1,22 @@
 typedef unsigned int u32;
 
-typedef struct Fn80133030Vec {
+typedef struct ShipMenuPanelStoreItemCodesVec {
     u32 x;
     u32 y;
     u32 z;
-} Fn80133030Vec;
+} ShipMenuPanelStoreItemCodesVec;
 
-typedef struct Fn80133030State {
+typedef struct ShipMenuPanelStoreItemCodesState {
     char pad_0[0x24];
     u32 *values;
-} Fn80133030State;
+} ShipMenuPanelStoreItemCodesState;
 
-extern Fn80133030State *ship_menu_panel;
+extern ShipMenuPanelStoreItemCodesState *ship_menu_panel;
 
 /* Store three item-slot codes in the menu-panel payload words 7..9
    (+0x1C..+0x24). */
-void ship_menu_panel_store_item_codes(Fn80133030Vec *src) {
-    Fn80133030State *state = ship_menu_panel;
+void ship_menu_panel_store_item_codes(ShipMenuPanelStoreItemCodesVec *src) {
+    ShipMenuPanelStoreItemCodesState *state = ship_menu_panel;
 
     if (state == 0) {
         return;

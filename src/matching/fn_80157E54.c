@@ -1,13 +1,13 @@
 typedef unsigned int size_t;
 typedef unsigned char u8;
 
-typedef struct Fn80157E54TableEntry {
+typedef struct ShipTableRecordCopyToLiveTableEntry {
     char pad_00[8];
     u8 *data;
-} Fn80157E54TableEntry;
+} ShipTableRecordCopyToLiveTableEntry;
 
-extern Fn80157E54TableEntry ship_live_route_table[];
-extern Fn80157E54TableEntry ship_route_table[];
+extern ShipTableRecordCopyToLiveTableEntry ship_live_route_table[];
+extern ShipTableRecordCopyToLiveTableEntry ship_route_table[];
 extern void *memcpy(void *dest, const void *src, size_t count);
 
 /*

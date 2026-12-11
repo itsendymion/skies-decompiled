@@ -4,7 +4,7 @@ typedef signed int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn801E6438Anim {
+typedef struct RouteObjectDrawScrollSlotAnim {
     s16 value_00;
     s16 count_02;
     int *table_04;
@@ -13,9 +13,9 @@ typedef struct Fn801E6438Anim {
     s16 timer_0E;
     s16 period_10;
     s16 step_12;
-} Fn801E6438Anim;
+} RouteObjectDrawScrollSlotAnim;
 
-typedef struct Fn801E6438State {
+typedef struct RouteObjectDrawScrollSlotState {
     char pad_000[0x1C];
     f32 field_01C;
     char pad_020[0x18];
@@ -34,8 +34,8 @@ typedef struct Fn801E6438State {
     s32 field_184;
     char pad_188[0x24];
     void *resource_1AC;
-    Fn801E6438Anim *anim_1B0;
-} Fn801E6438State;
+    RouteObjectDrawScrollSlotAnim *anim_1B0;
+} RouteObjectDrawScrollSlotState;
 
 extern f32 lbl_8034C000;
 
@@ -50,12 +50,12 @@ extern void camera_face_matrix_x(s32 matrix, s32 x, s32 y, s32 z);
 extern void camera_face_matrix_y(s32 matrix, s32 x, s32 y, s32 z);
 extern void camera_face_matrix_z(s32 matrix, s32 x, s32 y, s32 z);
 extern void camera_rotate_matrix_with_angles(s32 matrix, s32 x, s32 y, s32 z);
-extern void route_object_push_draw_context(Fn801E6438State *state);
+extern void route_object_push_draw_context(RouteObjectDrawScrollSlotState *state);
 extern void texture_slot_draw_model(u16 field, void *resource, s16 value);
 extern void draw_context_pop(s32 arg0);
 extern void render_matrix_pop(void);
 
-void route_object_draw_scroll_slot(Fn801E6438State *state) {
+void route_object_draw_scroll_slot(RouteObjectDrawScrollSlotState *state) {
     if (state->resource_1AC == 0) {
         return;
     }

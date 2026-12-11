@@ -5,7 +5,7 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
 
-typedef struct Fn801F224CEntry {
+typedef struct InventoryQueryArtsEntry {
     u8 pad_00[0x11];
     s8 category_11;
     s16 value_12;
@@ -13,9 +13,9 @@ typedef struct Fn801F224CEntry {
     s8 level_15;
     u8 cost_16;
     u8 pad_17[0x19];
-} Fn801F224CEntry;
+} InventoryQueryArtsEntry;
 
-typedef struct Fn801F224CResult {
+typedef struct InventoryQueryArtsResult {
     u8 enabled_00;
     s8 kind_01;
     u8 pad_02[2];
@@ -23,22 +23,22 @@ typedef struct Fn801F224CResult {
     s16 selector_06;
     s16 level_08;
     s16 value_0A;
-    const Fn801F224CEntry *entry_0C;
+    const InventoryQueryArtsEntry *entry_0C;
     u32 metadata_10;
-} Fn801F224CResult;
+} InventoryQueryArtsResult;
 
-typedef struct Fn801F224CMenu {
+typedef struct InventoryQueryArtsMenu {
     s32 member_00;
     s32 category_04;
     u8 pad_08;
     u8 active_09;
     u8 count_0A;
     u8 pad_0B[5];
-    Fn801F224CResult results_10[6];
-} Fn801F224CMenu;
+    InventoryQueryArtsResult results_10[6];
+} InventoryQueryArtsMenu;
 
 extern u8 game_progress[];
-extern const Fn801F224CEntry magic_records[];
+extern const InventoryQueryArtsEntry magic_records[];
 extern u32 magic_descriptions[];
 
 extern void game_qsort(void *base, u32 count, u32 size, s32 (*compare)(const void *, const void *));
@@ -66,7 +66,7 @@ static inline s32 fn_801F224C_has_category(u8 *record, s32 category)
     return 0;
 }
 
-void inventory_query_arts(Fn801F224CMenu *menu)
+void inventory_query_arts(InventoryQueryArtsMenu *menu)
 {
     s32 kind;
     s32 category;
@@ -75,7 +75,7 @@ void inventory_query_arts(Fn801F224CMenu *menu)
     s32 k;
     s32 count;
     u8 *record;
-    Fn801F224CResult *result;
+    InventoryQueryArtsResult *result;
 
     menu->count_0A = 0;
     category = menu->category_04;

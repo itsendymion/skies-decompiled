@@ -12,21 +12,21 @@ typedef struct Vec3f {
 /* 0x58-byte particle node: values_2C[0..2] are the per-axis amplitudes written
    back by the mode switch, values_2C[3..8] are three (angle, angle) pairs that
    drift by a random step every update. */
-typedef struct Fn8011F560Node {
+typedef struct DiscoveryParticlesAngleWalkNode {
     u8 pad_00[0x0C];
     Vec3f scale_0C;
     u8 pad_18[0x2C - 0x18];
     s32 values_2C[9];
     u8 pad_50[0x58 - 0x50];
-} Fn8011F560Node;
+} DiscoveryParticlesAngleWalkNode;
 
-typedef struct Fn8011F560Owner {
+typedef struct DiscoveryParticlesAngleWalkOwner {
     u8 pad_00[4];
     s32 mode_04;
     u8 pad_08[0x20 - 0x08];
-    Fn8011F560Node *nodes_20;
+    DiscoveryParticlesAngleWalkNode *nodes_20;
     s32 count_24;
-} Fn8011F560Owner;
+} DiscoveryParticlesAngleWalkOwner;
 
 extern const f32 lbl_802B3278[3];
 
@@ -36,12 +36,12 @@ extern f32 angle_sine_16bit(s32 angle);
 
 #pragma fp_contract on
 
-void discovery_particles_angle_walk(Fn8011F560Owner *owner)
+void discovery_particles_angle_walk(DiscoveryParticlesAngleWalkOwner *owner)
 {
     s32 sums[3];
     s32 *sum_base = sums;
     s32 count = owner->count_24;
-    Fn8011F560Node *node = owner->nodes_20;
+    DiscoveryParticlesAngleWalkNode *node = owner->nodes_20;
     s32 *values;
     const f32 *axis = lbl_802B3278;
     s32 *value;

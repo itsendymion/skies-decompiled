@@ -4,24 +4,24 @@ typedef unsigned char u8;
 typedef signed int s32;
 typedef unsigned int u32;
 
-typedef struct Fn8006EB88Entry {
+typedef struct BattleModelLoadByPathEntry {
     s32 key;
     void *payload;
     char name[0x14];
-} Fn8006EB88Entry;
+} BattleModelLoadByPathEntry;
 
-typedef struct Fn8006EB88State {
+typedef struct BattleModelLoadByPathState {
     u32 fields[2];
     void *model;
-} Fn8006EB88State;
+} BattleModelLoadByPathState;
 
-typedef struct Fn8006EB88Shared {
+typedef struct BattleModelLoadByPathShared {
     u8 pad_00[0xF8];
     void *pending_F8;
-} Fn8006EB88Shared;
+} BattleModelLoadByPathShared;
 
-extern Fn8006EB88Entry *battle_resource_registry;
-extern Fn8006EB88Shared battle_state;
+extern BattleModelLoadByPathEntry *battle_resource_registry;
+extern BattleModelLoadByPathShared battle_state;
 __declspec(section ".sdata2") extern char lbl_80348A08[];
 __declspec(section ".sdata2") extern char lbl_803489F0[];
 __declspec(section ".sdata2") extern char lbl_80348A0C[];
@@ -35,7 +35,7 @@ extern void *model_load_register_textures(void *payload);
 extern void *model_load_with_textures(char *path);
 extern void debug_print_compiled_out(const char *format, ...);
 extern void battle_parse_save_command_name(const char *name, void **key);
-extern void battle_model_skip_chunk_headers(Fn8006EB88State *state);
+extern void battle_model_skip_chunk_headers(BattleModelLoadByPathState *state);
 
 static inline void *lookup_model_name(char *name) {
     s32 offset;
@@ -44,13 +44,13 @@ static inline void *lookup_model_name(char *name) {
 
     index = 0;
     offset = 0;
-    while ((key = ((Fn8006EB88Entry *)((char *)battle_resource_registry + offset))->key) > 0) {
-        Fn8006EB88Entry *entry = (Fn8006EB88Entry *)((char *)battle_resource_registry + offset);
+    while ((key = ((BattleModelLoadByPathEntry *)((char *)battle_resource_registry + offset))->key) > 0) {
+        BattleModelLoadByPathEntry *entry = (BattleModelLoadByPathEntry *)((char *)battle_resource_registry + offset);
 
         if (key == 9999999 && fn_8025EF88(name, entry->name) == 0) {
             return battle_resource_registry[index].payload;
         }
-        offset += sizeof(Fn8006EB88Entry);
+        offset += sizeof(BattleModelLoadByPathEntry);
         index++;
     }
     return 0;
@@ -65,7 +65,7 @@ static inline s32 is_crew_model_name(const char *name) {
     return 0;
 }
 
-void battle_model_load_by_path(const char *path, const char *name, Fn8006EB88State *state) {
+void battle_model_load_by_path(const char *path, const char *name, BattleModelLoadByPathState *state) {
     char full_path[0x40];
     char model_name[0x40];
     void *key;
@@ -98,8 +98,8 @@ void battle_model_load_by_path(const char *path, const char *name, Fn8006EB88Sta
         } else {
             s32 offset = 0;
 
-            while (((Fn8006EB88Entry *)((char *)battle_resource_registry + offset))->key > 0) {
-                if ((s32)key == ((Fn8006EB88Entry *)((char *)battle_resource_registry + offset))->key) {
+            while (((BattleModelLoadByPathEntry *)((char *)battle_resource_registry + offset))->key > 0) {
+                if ((s32)key == ((BattleModelLoadByPathEntry *)((char *)battle_resource_registry + offset))->key) {
                     void *payload = battle_resource_registry[index].payload;
 
                     if (payload != 0) {
@@ -107,7 +107,7 @@ void battle_model_load_by_path(const char *path, const char *name, Fn8006EB88Sta
                     }
                     break;
                 }
-                offset += sizeof(Fn8006EB88Entry);
+                offset += sizeof(BattleModelLoadByPathEntry);
                 index++;
             }
         }

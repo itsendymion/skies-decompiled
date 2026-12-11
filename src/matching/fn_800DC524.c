@@ -1,32 +1,32 @@
 typedef float f32;
 
-typedef struct Fn800DC524Point {
+typedef struct ModelTreeSetPositionsPoint {
     f32 x;
     f32 y;
     f32 z;
-} Fn800DC524Point;
+} ModelTreeSetPositionsPoint;
 
-typedef struct Fn800DC524Node Fn800DC524Node;
+typedef struct ModelTreeSetPositionsNode ModelTreeSetPositionsNode;
 
-struct Fn800DC524Node {
+struct ModelTreeSetPositionsNode {
     unsigned char pad_00[0x08];
-    Fn800DC524Point position;
+    ModelTreeSetPositionsPoint position;
     unsigned char pad_14[0x18];
-    Fn800DC524Node *left;
-    Fn800DC524Node *right;
+    ModelTreeSetPositionsNode *left;
+    ModelTreeSetPositionsNode *right;
 };
 
-typedef struct Fn800DC524Cursor {
-    Fn800DC524Point *values;
-} Fn800DC524Cursor;
+typedef struct ModelTreeSetPositionsCursor {
+    ModelTreeSetPositionsPoint *values;
+} ModelTreeSetPositionsCursor;
 
-void model_tree_set_positions(Fn800DC524Node *node, Fn800DC524Cursor *cursor) {
-    Fn800DC524Node *left;
-    Fn800DC524Node *right;
-    Fn800DC524Node *left_child;
-    Fn800DC524Node *right_child;
-    Fn800DC524Node *left_child2;
-    Fn800DC524Node *right_child2;
+void model_tree_set_positions(ModelTreeSetPositionsNode *node, ModelTreeSetPositionsCursor *cursor) {
+    ModelTreeSetPositionsNode *left;
+    ModelTreeSetPositionsNode *right;
+    ModelTreeSetPositionsNode *left_child;
+    ModelTreeSetPositionsNode *right_child;
+    ModelTreeSetPositionsNode *left_child2;
+    ModelTreeSetPositionsNode *right_child2;
 
     node->position.x = cursor->values->x;
     node->position.y = cursor->values->y;

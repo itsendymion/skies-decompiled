@@ -3,7 +3,7 @@ typedef signed short s16;
 typedef unsigned char u8;
 typedef unsigned short u16;
 
-typedef struct Fn800CB68CSource {
+typedef struct SpawnerCommandTimingSource {
     u8 pad0[0x14];
     s16 field_14;
     s16 field_16;
@@ -11,9 +11,9 @@ typedef struct Fn800CB68CSource {
     s16 field_1a;
     s16 field_1c;
     u16 field_1e;
-} Fn800CB68CSource;
+} SpawnerCommandTimingSource;
 
-typedef struct Fn800CB68CDest {
+typedef struct SpawnerCommandTimingDest {
     u8 pad0[0x1ec];
     u8 field_1ec;
     u8 pad1ed[0x1];
@@ -27,12 +27,12 @@ typedef struct Fn800CB68CDest {
     u8 pad206[0x26];
     u16 field_22c;
     u8 pad22e[0x36];
-    Fn800CB68CSource *field_264;
-} Fn800CB68CDest;
+    SpawnerCommandTimingSource *field_264;
+} SpawnerCommandTimingDest;
 
 /* Spawner command key 2: copies the spawn timing and capacity fields used
  * by spawner_emit_particles from the payload and clears the active byte +0x1EC. */
-s32 spawner_command_timing(s32 arg0, Fn800CB68CDest *dest, Fn800CB68CSource *source) {
+s32 spawner_command_timing(s32 arg0, SpawnerCommandTimingDest *dest, SpawnerCommandTimingSource *source) {
     s32 zero;
     s32 result;
 

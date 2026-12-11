@@ -14,57 +14,57 @@ typedef struct Vec3f {
     f32 z;
 } Vec3f;
 
-typedef struct Fn80027C04Anim {
+typedef struct BattleGaugeHudTaskAnim {
     u8 pad_00[4];
     f32 base_04;
     u8 pad_08[4];
     f32 value_0C;
     u8 pad_10[4];
     u32 color_14;
-} Fn80027C04Anim;
+} BattleGaugeHudTaskAnim;
 
-typedef struct Fn80027C04Sprite {
+typedef struct BattleGaugeHudTaskSprite {
     u8 pad_00[4];
-    Fn80027C04Anim *anim_04;
+    BattleGaugeHudTaskAnim *anim_04;
     u8 pad_08[0xC];
     f32 x_14;
     f32 y_18;
-} Fn80027C04Sprite;
+} BattleGaugeHudTaskSprite;
 
-typedef struct Fn80027C04Work {
-    Fn80027C04Sprite *items[21];
-} Fn80027C04Work;
+typedef struct BattleGaugeHudTaskWork {
+    BattleGaugeHudTaskSprite *items[21];
+} BattleGaugeHudTaskWork;
 
-typedef struct Fn80027C04Task {
+typedef struct BattleGaugeHudTaskTask {
     u8 pad_00[0x18];
     u8 flags_18;
     u8 state_19;
     u8 pad_1A[6];
     f32 value_20;
-    Fn80027C04Work *work_24;
-} Fn80027C04Task;
+    BattleGaugeHudTaskWork *work_24;
+} BattleGaugeHudTaskTask;
 
-typedef struct Fn80027C04Stats {
+typedef struct BattleGaugeHudTaskStats {
     u8 pad_00[6];
     s16 total_06;
     s16 value_08;
     s16 count_0A;
-} Fn80027C04Stats;
+} BattleGaugeHudTaskStats;
 
-typedef struct Fn80027C04Gauge {
+typedef struct BattleGaugeHudTaskGauge {
     s32 state;
     f32 total_04;
     f32 value_08;
     f32 count_0C;
     f32 field_10;
-} Fn80027C04Gauge;
+} BattleGaugeHudTaskGauge;
 
-typedef struct Fn80027C04Message {
+typedef struct BattleGaugeHudTaskMessage {
     u8 pad_00[0xB];
     char text_0B[1];
-} Fn80027C04Message;
+} BattleGaugeHudTaskMessage;
 
-extern Fn80027C04Stats *party_spirit;
+extern BattleGaugeHudTaskStats *party_spirit;
 extern void *lbl_80347628;
 extern s32 battle_party_left_to_act;
 extern s32 battle_selected_slot;
@@ -78,15 +78,15 @@ extern s32 battle_gauge_last_member;
 extern s32 battle_gauge_dial_turn;
 extern s32 battle_gauge_kind;
 extern s32 battle_gauge_mode;
-extern Fn80027C04Gauge party_gauge_animator;
+extern BattleGaugeHudTaskGauge party_gauge_animator;
 extern u8 game_progress[];
 
 extern s32 battle_frame_counter_phase(void);
-extern f32 battle_gauge_animate_value(Fn80027C04Gauge *gauge);
-extern Fn80027C04Message *battle_log_message_step(void);
+extern f32 battle_gauge_animate_value(BattleGaugeHudTaskGauge *gauge);
+extern BattleGaugeHudTaskMessage *battle_log_message_step(void);
 extern s32 battle_selected_command_state(void);
 extern void *sprite_file_find_group(void *table, u32 index);
-extern Fn80027C04Sprite *sprite_copy_draw_context_head(void *resource);
+extern BattleGaugeHudTaskSprite *sprite_copy_draw_context_head(void *resource);
 extern void sprite_arena_release(void *allocation);
 extern void sprite_group_emit_battle_menu(void *icon, u32 arg1, u32 arg2, f32 value0, f32 value1, f32 value2, f32 value3);
 extern void *arena_allocate_tracked(u32 size);
@@ -98,7 +98,7 @@ extern void render_matrix_set_identity(void *matrix);
 extern void render_matrix_rotate_about_axis(void *matrix, Vec3f *axis, s32 angle);
 extern void render_matrix_transform_point(void *matrix, Vec3f *input, Vec3f *output);
 
-void battle_gauge_hud_task(Fn80027C04Task *task)
+void battle_gauge_hud_task(BattleGaugeHudTaskTask *task)
 {
     /* Stack-local 4x4 matrix, as in accepted point_back_along_rotation and map_cells_mark_visited; the
        matrix helpers use only its first three rows. */
@@ -125,9 +125,9 @@ void battle_gauge_hud_task(Fn80027C04Task *task)
     f32 angle;
     f32 turn;
     f32 ratio;
-    Fn80027C04Sprite *sprite; /* dial sprite, then the bar sprite */
-    Fn80027C04Anim *bar_anim;
-    Fn80027C04Sprite *digit;
+    BattleGaugeHudTaskSprite *sprite; /* dial sprite, then the bar sprite */
+    BattleGaugeHudTaskAnim *bar_anim;
+    BattleGaugeHudTaskSprite *digit;
     s32 member;
 
     total = party_spirit->total_06;
@@ -198,7 +198,7 @@ void battle_gauge_hud_task(Fn80027C04Task *task)
             battle_gauge_redraw = 1;
             break;
         case 3: {
-            Fn80027C04Message *message = battle_log_message_step();
+            BattleGaugeHudTaskMessage *message = battle_log_message_step();
             f32 scale = text_style_get_depth();
 
             text_style_set_depth(-1.199f);
@@ -313,7 +313,7 @@ void battle_gauge_hud_task(Fn80027C04Task *task)
                         if (battle_gauge_last_member > battle_selected_slot) {
                             sprite = task->work_24->items[10];
                             bar_anim = sprite->anim_04;
-                            sprite->x_14 = (f32)fill + ((Fn80027C04Sprite *)sprite_file_find_group(lbl_80347628, 3))->x_14;
+                            sprite->x_14 = (f32)fill + ((BattleGaugeHudTaskSprite *)sprite_file_find_group(lbl_80347628, 3))->x_14;
                             fill = over / (f32)total;
                             bar_anim->value_0C = bar_anim->base_04 + (f32)fill;
                             if (fill < 0) {
@@ -380,7 +380,7 @@ void battle_gauge_hud_task(Fn80027C04Task *task)
             color = ((u32)alpha << 24) + ((u32)red << 16) + ((u32)green << 8) + blue;
         }
         if (tens != 0) {
-            Fn80027C04Sprite *base = sprite_file_find_group(lbl_80347628, 0x23);
+            BattleGaugeHudTaskSprite *base = sprite_file_find_group(lbl_80347628, 0x23);
 
             digit = task->work_24->items[11 + tens];
             digit->x_14 = base->x_14;
@@ -391,7 +391,7 @@ void battle_gauge_hud_task(Fn80027C04Task *task)
             }
         }
         task->work_24->items[11 + n]->x_14 =
-            16.0f + ((Fn80027C04Sprite *)sprite_file_find_group(lbl_80347628, 0x23))->x_14;
+            16.0f + ((BattleGaugeHudTaskSprite *)sprite_file_find_group(lbl_80347628, 0x23))->x_14;
         task->work_24->items[11 + n]->anim_04->color_14 = color;
         if (battle_gauge_redraw == 1) {
             f32 scale;

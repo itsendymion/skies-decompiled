@@ -6,11 +6,11 @@ typedef unsigned int u32;
 typedef signed int s32;
 typedef float f32;
 
-typedef struct Fn801AC2E4Payload24 {
+typedef struct DiscoveryDetailCreateWindowTaskPayload24 {
     u8 mode;
-} Fn801AC2E4Payload24;
+} DiscoveryDetailCreateWindowTaskPayload24;
 
-typedef struct Fn801AC2E4Payload28 {
+typedef struct DiscoveryDetailCreateWindowTaskPayload28 {
     f32 field_00;
     f32 field_04;
     f32 field_08;
@@ -29,52 +29,52 @@ typedef struct Fn801AC2E4Payload28 {
     u8 field_40;
     u8 pad_41[0x0b];
     void *field_4c;
-} Fn801AC2E4Payload28;
+} DiscoveryDetailCreateWindowTaskPayload28;
 
-typedef struct Fn801AC2E4Task {
+typedef struct DiscoveryDetailCreateWindowTaskTask {
     u8 pad_00[0x24];
-    Fn801AC2E4Payload24 *payload_24;
-    Fn801AC2E4Payload28 *payload_28;
+    DiscoveryDetailCreateWindowTaskPayload24 *payload_24;
+    DiscoveryDetailCreateWindowTaskPayload28 *payload_28;
     u32 field_2c;
-} Fn801AC2E4Task;
+} DiscoveryDetailCreateWindowTaskTask;
 
-typedef struct Fn801AC2E4State {
+typedef struct DiscoveryDetailCreateWindowTaskState {
     u8 pad_00[0x06];
     u16 value_06;
-} Fn801AC2E4State;
+} DiscoveryDetailCreateWindowTaskState;
 
-typedef struct Fn801AC2E4Entry {
+typedef struct DiscoveryDetailCreateWindowTaskEntry {
     void *field_00;
     void *field_04;
     void *field_08;
     u8 pad_0c[0x1c];
-} Fn801AC2E4Entry;
+} DiscoveryDetailCreateWindowTaskEntry;
 
-typedef struct Fn801AC2E4Root {
+typedef struct DiscoveryDetailCreateWindowTaskRoot {
     u8 pad_00[0x24];
-    Fn801AC2E4State *state_24;
-} Fn801AC2E4Root;
+    DiscoveryDetailCreateWindowTaskState *state_24;
+} DiscoveryDetailCreateWindowTaskRoot;
 
 extern const f32 lbl_8034B878;
 extern const f32 lbl_8034B8A4;
 extern const f32 lbl_8034B8C4;
 extern const f32 lbl_8034B8C8;
 extern const f32 lbl_8034B8CC;
-extern Fn801AC2E4Root *shop_screen_task;
-extern Fn801AC2E4Entry discovery_entries[];
+extern DiscoveryDetailCreateWindowTaskRoot *shop_screen_task;
+extern DiscoveryDetailCreateWindowTaskEntry discovery_entries[];
 
-extern void discovery_detail_window_task(Fn801AC2E4Task *task);
-extern Fn801AC2E4Task *task_create_after_parent(
+extern void discovery_detail_window_task(DiscoveryDetailCreateWindowTaskTask *task);
+extern DiscoveryDetailCreateWindowTaskTask *task_create_after_parent(
     void *owner,
-    void (*callback)(Fn801AC2E4Task *task)
+    void (*callback)(DiscoveryDetailCreateWindowTaskTask *task)
 );
 extern void *arena_allocate_counted_flagged_list0(u32 count, u32 size);
 extern s32 discovery_rank_for_level(s16 value);
-extern void panel_record_reset_to_lower(Fn801AC2E4Payload28 *payload);
-extern void panel_record_update_corners(Fn801AC2E4Payload28 *payload);
+extern void panel_record_reset_to_lower(DiscoveryDetailCreateWindowTaskPayload28 *payload);
+extern void panel_record_update_corners(DiscoveryDetailCreateWindowTaskPayload28 *payload);
 
-Fn801AC2E4Task *discovery_detail_create_window_task(void *owner) {
-    Fn801AC2E4Task *task = task_create_after_parent(owner, discovery_detail_window_task);
+DiscoveryDetailCreateWindowTaskTask *discovery_detail_create_window_task(void *owner) {
+    DiscoveryDetailCreateWindowTaskTask *task = task_create_after_parent(owner, discovery_detail_window_task);
     s8 category;
 
     task->payload_24 = arena_allocate_counted_flagged_list0(1, 0x58);

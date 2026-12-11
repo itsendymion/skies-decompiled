@@ -1,16 +1,16 @@
 typedef signed char s8;
 typedef unsigned char u8;
 
-typedef struct Fn80088CE8Entry {
+typedef struct BattleAiPickPartyForcedOrRandomEntry {
     int state_00;
     s8 forced_04;
     u8 pad_05[0x20 - 0x05];
-} Fn80088CE8Entry;
+} BattleAiPickPartyForcedOrRandomEntry;
 
 typedef struct SlotState { u8 pad_00[0x1C]; unsigned int flags_1C; } SlotState;
 extern SlotState *battle_members[];
 extern int ai_target_candidates[];
-extern Fn80088CE8Entry battle_command_records[];
+extern BattleAiPickPartyForcedOrRandomEntry battle_command_records[];
 
 int battle_slot_is_able(signed char index);
 int game_rand(void);

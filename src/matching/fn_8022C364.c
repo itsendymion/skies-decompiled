@@ -7,16 +7,16 @@ typedef struct Vec3f {
     f32 z;
 } Vec3f;
 
-typedef struct Fn8022C364Radius {
+typedef struct CameraKeepWithinRadiusRadius {
     f32 field_00;
     f32 radius;
-} Fn8022C364Radius;
+} CameraKeepWithinRadiusRadius;
 
 extern f32 vector_length(const Vec3f *vector);
 extern f32 vector_normalise(Vec3f *vector);
 
 s32 camera_keep_within_radius(Vec3f *out, Vec3f *point, Vec3f *position,
-                Fn8022C364Radius *state) {
+                CameraKeepWithinRadiusRadius *state) {
     Vec3f delta;
     s32 result = 0;
 

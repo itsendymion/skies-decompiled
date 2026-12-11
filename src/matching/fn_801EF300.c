@@ -5,27 +5,27 @@ typedef unsigned char u8;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn801EF300Title {
+typedef struct PartyWorkOutVyseTitleTitle {
     u8 pad_00[0x19];
     u8 threshold_19;
     u8 pad_1A[8];
-} Fn801EF300Title;
+} PartyWorkOutVyseTitleTitle;
 
-extern Fn801EF300Title vyse_titles[];
-typedef struct Fn801EF300Config {
+extern PartyWorkOutVyseTitleTitle vyse_titles[];
+typedef struct PartyWorkOutVyseTitleConfig {
     u8 pad_000[0x2DA];
     u8 title_2DA;
-} Fn801EF300Config;
+} PartyWorkOutVyseTitleConfig;
 
-typedef struct Fn801EF300Party {
+typedef struct PartyWorkOutVyseTitleParty {
     u8 pad_000[0x348];
     s16 timer_348;
     u8 pad_34A[2];
     s32 gold_34C;
     s32 value_350;
-} Fn801EF300Party;
+} PartyWorkOutVyseTitleParty;
 
-typedef struct Fn801EF300Save {
+typedef struct PartyWorkOutVyseTitleSave {
     u8 pad_00[0x33];
     s8 rank_33;
     u8 pad_34[0x1A];
@@ -35,11 +35,11 @@ typedef struct Fn801EF300Save {
     u8 pad_6A[2];
     s8 chapter_6C;
     s8 crew_6D;
-} Fn801EF300Save;
+} PartyWorkOutVyseTitleSave;
 
-extern Fn801EF300Config party_derived_stats;
-extern Fn801EF300Party game_progress;
-extern Fn801EF300Save script_byte_variables;
+extern PartyWorkOutVyseTitleConfig party_derived_stats;
+extern PartyWorkOutVyseTitleParty game_progress;
+extern PartyWorkOutVyseTitleSave script_byte_variables;
 extern u32 event_flag_bits[];
 extern const f32 lbl_8034C118;
 extern const f32 lbl_8034C11C;
@@ -84,7 +84,7 @@ u8 party_work_out_vyse_title(void)
     s32 item;
     s16 slot;
     u32 flags;
-    Fn801EF300Save *save;
+    PartyWorkOutVyseTitleSave *save;
 
     party_derived_stats.title_2DA = 0x17;
     level = game_progress.timer_348;

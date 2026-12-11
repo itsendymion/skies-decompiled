@@ -2,27 +2,27 @@ typedef signed char s8;
 typedef unsigned char u8;
 typedef unsigned int u32;
 
-typedef struct Fn80072F10Object {
+typedef struct BattleReloadSampleBanksObject {
     u8 pad_00[0x07];
     s8 flag_07;
     u8 pad_08[0x20];
     int resource_28;
     int resource_2c;
-} Fn80072F10Object;
+} BattleReloadSampleBanksObject;
 
-typedef struct Fn80072F10Globals {
+typedef struct BattleReloadSampleBanksGlobals {
     u8 pad_00[0x74];
     u32 sizes_74[2];
     void *resources_7c[2];
     char names_84[16][0x20];
-} Fn80072F10Globals;
+} BattleReloadSampleBanksGlobals;
 
-extern Fn80072F10Globals battle_state;
+extern BattleReloadSampleBanksGlobals battle_state;
 extern void sound_request_stop_by_id(int resource);
 extern void sound_track_load_and_wait(void *name, void *resource, int size);
 extern int sound_effect_play(int first, int enabled, int second);
 
-void battle_reload_sample_banks(Fn80072F10Object *object) {
+void battle_reload_sample_banks(BattleReloadSampleBanksObject *object) {
     if (battle_state.resources_7c[0] != 0) {
         if (object->resource_28 != 0) {
             sound_request_stop_by_id(object->resource_28);

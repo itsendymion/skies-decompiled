@@ -1,15 +1,15 @@
 typedef signed int s32;
 typedef unsigned int u32;
 
-typedef struct Fn801DDC48Entry {
+typedef struct TextureSlotCompareListsEntry {
     char pad_00[8];
     void *field_08;
-} Fn801DDC48Entry;
+} TextureSlotCompareListsEntry;
 
-typedef struct Fn801DDC48Resource {
-    Fn801DDC48Entry *entries_00;
+typedef struct TextureSlotCompareListsResource {
+    TextureSlotCompareListsEntry *entries_00;
     u32 count_04;
-} Fn801DDC48Resource;
+} TextureSlotCompareListsResource;
 
 #pragma scheduling off
 
@@ -17,10 +17,10 @@ typedef struct Fn801DDC48Resource {
  * Returns 1 when both resources have the same entry count and every
  * entry pair has an equal, non-null +0x08 word (empty resources match).
  */
-s32 texture_slot_compare_lists(Fn801DDC48Resource *arg0, Fn801DDC48Resource *arg1) {
+s32 texture_slot_compare_lists(TextureSlotCompareListsResource *arg0, TextureSlotCompareListsResource *arg1) {
     u32 count;
-    Fn801DDC48Entry *left;
-    Fn801DDC48Entry *right;
+    TextureSlotCompareListsEntry *left;
+    TextureSlotCompareListsEntry *right;
     void *value;
     s32 result;
 

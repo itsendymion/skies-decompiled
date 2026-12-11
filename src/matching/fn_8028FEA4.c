@@ -1,15 +1,15 @@
 typedef float f32;
 
-typedef struct Fn8028FEA4Vec {
+typedef struct GeometryPointLineDistanceVec {
     f32 x;
     f32 y;
     f32 z;
-} Fn8028FEA4Vec;
+} GeometryPointLineDistanceVec;
 
-typedef struct Fn8028FEA4Line {
-    Fn8028FEA4Vec origin;
-    Fn8028FEA4Vec direction;
-} Fn8028FEA4Line;
+typedef struct GeometryPointLineDistanceLine {
+    GeometryPointLineDistanceVec origin;
+    GeometryPointLineDistanceVec direction;
+} GeometryPointLineDistanceLine;
 
 #include "msl_sqrtf.h"
 
@@ -23,7 +23,7 @@ static inline f32 length_squared(f32 x, f32 y, f32 z)
 }
 
 #pragma fp_contract on
-f32 geometry_point_line_distance(const Fn8028FEA4Vec *point, const Fn8028FEA4Line *line, Fn8028FEA4Vec *out)
+f32 geometry_point_line_distance(const GeometryPointLineDistanceVec *point, const GeometryPointLineDistanceLine *line, GeometryPointLineDistanceVec *out)
 {
     f32 t;
     f32 distance;

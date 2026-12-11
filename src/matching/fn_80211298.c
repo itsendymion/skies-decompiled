@@ -4,16 +4,16 @@ typedef signed int s32;
 typedef unsigned short u16;
 typedef unsigned int u32;
 
-typedef struct Fn80211298Link {
+typedef struct ScriptCommandParseLink {
     u32 field_00;
     u32 recordIndex;
-} Fn80211298Link;
+} ScriptCommandParseLink;
 
-typedef struct Fn80211298Record {
+typedef struct ScriptCommandParseRecord {
     s32 active;
     s32 flags;
     u32 field_08;
-    Fn80211298Link *link;
+    ScriptCommandParseLink *link;
     s16 recordIndex;
     u16 field_12;
     u32 field_14;
@@ -24,28 +24,28 @@ typedef struct Fn80211298Record {
     u32 field_28;
     u32 field_2C;
     u32 field_30;
-} Fn80211298Record;
+} ScriptCommandParseRecord;
 
-typedef s16 (*Fn80211298Decoder)(s32 mode, Fn80211298Record *record);
+typedef s16 (*Fn80211298Decoder)(s32 mode, ScriptCommandParseRecord *record);
 
-typedef struct Fn80211298Descriptor {
+typedef struct ScriptCommandParseDescriptor {
     s32 flags;
     u16 field_04;
     u16 field_06;
     Fn80211298Decoder decode;
-} Fn80211298Descriptor;
+} ScriptCommandParseDescriptor;
 
-typedef struct Fn80211298Global {
+typedef struct ScriptCommandParseGlobal {
     u8 unknown_00[0xA];
     s16 recordCount;
     u8 unknown_0C[4];
-    Fn80211298Record *records;
-} Fn80211298Global;
+    ScriptCommandParseRecord *records;
+} ScriptCommandParseGlobal;
 
-extern Fn80211298Global field_script_state;
-extern Fn80211298Descriptor script_opcode_table[];
+extern ScriptCommandParseGlobal field_script_state;
+extern ScriptCommandParseDescriptor script_opcode_table[];
 
-static inline void InsertRecord(Fn80211298Record *source)
+static inline void InsertRecord(ScriptCommandParseRecord *source)
 {
     s32 index;
 
@@ -64,7 +64,7 @@ static inline void InsertRecord(Fn80211298Record *source)
 
 s32 script_command_parse(u32 **cursor, s32 continueParsing)
 {
-    Fn80211298Record record;
+    ScriptCommandParseRecord record;
     s16 decoded;
 
     if (field_script_state.recordCount > 0x180) {

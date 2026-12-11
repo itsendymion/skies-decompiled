@@ -4,7 +4,7 @@ typedef signed char s8;
 typedef unsigned char u8;
 typedef unsigned short u16;
 
-typedef struct Fn80071990State {
+typedef struct BattlePhaseInitState {
     s32 state_00;
     u8 field_04;
     u8 pad_05;
@@ -14,18 +14,18 @@ typedef struct Fn80071990State {
     u8 field_0E;
     u8 pad_0F;
     u8 pad_10[0x10];
-} Fn80071990State;
+} BattlePhaseInitState;
 
-typedef struct Fn80071990Entry {
+typedef struct BattlePhaseInitEntry {
     u8 pad_00[4];
     u8 field_04;
     u8 pad_05[3];
     s8 field_08;
     u8 pad_09[7];
-} Fn80071990Entry;
+} BattlePhaseInitEntry;
 
-extern Fn80071990State battle_command_records[];
-extern Fn80071990Entry battle_slots[];
+extern BattlePhaseInitState battle_command_records[];
+extern BattlePhaseInitEntry battle_slots[];
 extern void *battle_log_message;
 extern s32 battle_previous_selected_slot;
 extern s32 battle_selected_slot;

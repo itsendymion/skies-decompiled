@@ -2,20 +2,20 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef float f32;
 
-typedef struct Fn801A54ACPayload24 {
+typedef struct SaveDisplayDrawSixItemRowPayload24 {
     u8 field_00;
     u8 pad_01[6];
     u8 field_07;
-} Fn801A54ACPayload24;
+} SaveDisplayDrawSixItemRowPayload24;
 
-typedef struct Fn801A54ACParentPayload {
+typedef struct SaveDisplayDrawSixItemRowParentPayload {
     u8 pad_00[0x07];
     u8 field_07;
     u8 pad_08[0x10];
     f32 field_18;
-} Fn801A54ACParentPayload;
+} SaveDisplayDrawSixItemRowParentPayload;
 
-typedef struct Fn801A54ACPayload28 {
+typedef struct SaveDisplayDrawSixItemRowPayload28 {
     f32 field_00;
     f32 field_04;
     f32 field_08;
@@ -27,23 +27,23 @@ typedef struct Fn801A54ACPayload28 {
     u8 field_40;
     u8 pad_41[0x13];
     u16 field_54;
-} Fn801A54ACPayload28;
+} SaveDisplayDrawSixItemRowPayload28;
 
-typedef struct Fn801A54ACParent {
+typedef struct SaveDisplayDrawSixItemRowParent {
     u8 pad_00[0x24];
-    Fn801A54ACParentPayload *payload_24;
-} Fn801A54ACParent;
+    SaveDisplayDrawSixItemRowParentPayload *payload_24;
+} SaveDisplayDrawSixItemRowParent;
 
-typedef struct Fn801A54ACObject {
+typedef struct SaveDisplayDrawSixItemRowObject {
     u8 pad_00[0x08];
-    Fn801A54ACParent *parent;
+    SaveDisplayDrawSixItemRowParent *parent;
     u8 pad_0c[0x0c];
     u8 flags_18;
     u8 state_19;
     u8 pad_1a[0x0a];
-    Fn801A54ACPayload24 *payload_24;
-    Fn801A54ACPayload28 *payload_28;
-} Fn801A54ACObject;
+    SaveDisplayDrawSixItemRowPayload24 *payload_24;
+    SaveDisplayDrawSixItemRowPayload28 *payload_28;
+} SaveDisplayDrawSixItemRowObject;
 
 extern const f32 lbl_8034B6B4;
 extern const f32 lbl_8034B718;
@@ -52,8 +52,8 @@ extern const f32 lbl_8034B720;
 extern char lbl_803082D0[];
 extern char lbl_802B4B9C[];
 
-extern void panel_record_step(Fn801A54ACPayload28 *payload);
-extern int panel_record_is_animating(Fn801A54ACPayload28 *payload);
+extern void panel_record_step(SaveDisplayDrawSixItemRowPayload28 *payload);
+extern int panel_record_is_animating(SaveDisplayDrawSixItemRowPayload28 *payload);
 extern void menu_sprites_draw_run(
     void *arg0,
     void *arg1,
@@ -66,10 +66,10 @@ extern void text_style_set_depth(f32 arg0);
 extern f32 text_style_get_depth(void);
 extern void text_colour_stack_pop(int amount);
 extern void text_colour_stack_push(void);
-extern void save_display_draw_slot_row_text(Fn801A54ACObject *object);
+extern void save_display_draw_slot_row_text(SaveDisplayDrawSixItemRowObject *object);
 
-void save_display_draw_six_item_row(Fn801A54ACObject *self) {
-    Fn801A54ACParent *parent = self->parent;
+void save_display_draw_six_item_row(SaveDisplayDrawSixItemRowObject *self) {
+    SaveDisplayDrawSixItemRowParent *parent = self->parent;
     f32 saved;
 
     switch (self->state_19) {

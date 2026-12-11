@@ -1,35 +1,35 @@
 typedef signed int s32;
 typedef unsigned short u16;
 
-typedef struct Fn800D29B4Object {
+typedef struct LightAreaMarkTargetsObject {
     char pad_00[0x34];
     void *target_34;
-} Fn800D29B4Object;
+} LightAreaMarkTargetsObject;
 
-typedef struct Fn800D29B4Node {
+typedef struct LightAreaMarkTargetsNode {
     char pad_00[0x04];
-    Fn800D29B4Object *object_04;
+    LightAreaMarkTargetsObject *object_04;
     char pad_08[0x28];
-    struct Fn800D29B4Node *next_30;
-} Fn800D29B4Node;
+    struct LightAreaMarkTargetsNode *next_30;
+} LightAreaMarkTargetsNode;
 
 extern s32 field_data_registry_count;
-extern Fn800D29B4Node *field_data_registry;
+extern LightAreaMarkTargetsNode *field_data_registry;
 extern char lbl_802B1578[];
 
-extern Fn800D29B4Object *field_record_find_id(Fn800D29B4Object *object, u16 index);
-extern Fn800D29B4Object *field_record_find_key(Fn800D29B4Object *object, u16 index);
+extern LightAreaMarkTargetsObject *field_record_find_id(LightAreaMarkTargetsObject *object, u16 index);
+extern LightAreaMarkTargetsObject *field_record_find_key(LightAreaMarkTargetsObject *object, u16 index);
 extern void debug_print_compiled_out(const char *format, ...);
 
-void light_area_mark_targets(void *target, Fn800D29B4Object *self, s32 *list)
+void light_area_mark_targets(void *target, LightAreaMarkTargetsObject *self, s32 *list)
 {
-    Fn800D29B4Node *node;
+    LightAreaMarkTargetsNode *node;
     s32 count;
     s32 index;
-    Fn800D29B4Object *candidate;
+    LightAreaMarkTargetsObject *candidate;
     s32 *cursor;
-    Fn800D29B4Object *found = 0;
-    Fn800D29B4Object *object;
+    LightAreaMarkTargetsObject *found = 0;
+    LightAreaMarkTargetsObject *object;
 
     if (list == 0) {
         return;

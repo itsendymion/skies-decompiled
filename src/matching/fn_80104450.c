@@ -3,37 +3,37 @@ typedef unsigned short u16;
 typedef unsigned char u8;
 typedef float f32;
 
-typedef struct Fn80104450Task Fn80104450Task;
-typedef struct Fn80104450Route Fn80104450Route;
-typedef struct Fn80104450Controller Fn80104450Controller;
-typedef struct Fn80104450ControllerRecord Fn80104450ControllerRecord;
-typedef struct Fn80104450ControllerValues Fn80104450ControllerValues;
+typedef struct ScriptedOffsetSpinnerTaskTask ScriptedOffsetSpinnerTaskTask;
+typedef struct ScriptedOffsetSpinnerTaskRoute ScriptedOffsetSpinnerTaskRoute;
+typedef struct ScriptedOffsetSpinnerTaskController ScriptedOffsetSpinnerTaskController;
+typedef struct ScriptedOffsetSpinnerTaskControllerRecord ScriptedOffsetSpinnerTaskControllerRecord;
+typedef struct ScriptedOffsetSpinnerTaskControllerValues ScriptedOffsetSpinnerTaskControllerValues;
 
-struct Fn80104450Task {
+struct ScriptedOffsetSpinnerTaskTask {
     u8 pad_00[0x19];
     u8 state_19;
     u8 pad_1A[0x06];
     f32 value_20;
-    Fn80104450Route *route_24;
+    ScriptedOffsetSpinnerTaskRoute *route_24;
 };
 
-struct Fn80104450ControllerRecord {
+struct ScriptedOffsetSpinnerTaskControllerRecord {
     u8 pad_00[0x24];
     s32 value_24;
     s32 value_28;
 };
 
-struct Fn80104450ControllerValues {
+struct ScriptedOffsetSpinnerTaskControllerValues {
     s32 direction;
     s32 amount;
 };
 
-struct Fn80104450Controller {
+struct ScriptedOffsetSpinnerTaskController {
     u8 pad_00[0x10];
-    Fn80104450ControllerRecord *record_10;
+    ScriptedOffsetSpinnerTaskControllerRecord *record_10;
 };
 
-struct Fn80104450Route {
+struct ScriptedOffsetSpinnerTaskRoute {
     u8 pad_00[0x74];
     u16 field_74;
     u8 pad_76[0x3E];
@@ -50,7 +50,7 @@ struct Fn80104450Route {
     u8 pad_16E[0x22];
     f32 field_190;
     u8 pad_194[0x34];
-    Fn80104450Controller *controller_1C8;
+    ScriptedOffsetSpinnerTaskController *controller_1C8;
     u8 pad_1CC[0x44];
     s32 field_210;
     u8 pad_214[0x08];
@@ -61,26 +61,26 @@ struct Fn80104450Route {
 extern const f32 lbl_80349B30;
 extern const f32 lbl_80349B34;
 
-extern s32 route_record100_active(Fn80104450Route *route);
+extern s32 route_record100_active(ScriptedOffsetSpinnerTaskRoute *route);
 extern void texture_cache_register_list(void *resource);
-extern void object_param_block_set_defaults(s32 value, Fn80104450Route *route);
-extern s32 route_parameter_count_at_least(Fn80104450Route *route, s32 id);
-extern s32 actor_record_motion_entry(Fn80104450Route *route, s32 id);
-extern f32 route_table_value_fraction_twin(Fn80104450Route *route, s32 id);
-extern void actor_script_state_create(Fn80104450Task *task);
-extern void ship_route_select_pointer(Fn80104450Route *route, s32 id);
-extern s32 script_actor_step(Fn80104450Route *route);
-extern s32 fade_layer_object_shown(Fn80104450Route *route);
-extern void route_object_draw_with_textures(Fn80104450Route *route);
-extern void actor_script_state_free(Fn80104450Route *route);
+extern void object_param_block_set_defaults(s32 value, ScriptedOffsetSpinnerTaskRoute *route);
+extern s32 route_parameter_count_at_least(ScriptedOffsetSpinnerTaskRoute *route, s32 id);
+extern s32 actor_record_motion_entry(ScriptedOffsetSpinnerTaskRoute *route, s32 id);
+extern f32 route_table_value_fraction_twin(ScriptedOffsetSpinnerTaskRoute *route, s32 id);
+extern void actor_script_state_create(ScriptedOffsetSpinnerTaskTask *task);
+extern void ship_route_select_pointer(ScriptedOffsetSpinnerTaskRoute *route, s32 id);
+extern s32 script_actor_step(ScriptedOffsetSpinnerTaskRoute *route);
+extern s32 fade_layer_object_shown(ScriptedOffsetSpinnerTaskRoute *route);
+extern void route_object_draw_with_textures(ScriptedOffsetSpinnerTaskRoute *route);
+extern void actor_script_state_free(ScriptedOffsetSpinnerTaskRoute *route);
 extern void texture_cache_release_list(void *resource, s32 value);
-extern void route_task_release(Fn80104450Task *task);
+extern void route_task_release(ScriptedOffsetSpinnerTaskTask *task);
 
-void scripted_offset_spinner_task(Fn80104450Task *task) {
-    Fn80104450Route *route;
+void scripted_offset_spinner_task(ScriptedOffsetSpinnerTaskTask *task) {
+    ScriptedOffsetSpinnerTaskRoute *route;
     s32 state;
-    Fn80104450ControllerRecord *record;
-    Fn80104450ControllerValues values;
+    ScriptedOffsetSpinnerTaskControllerRecord *record;
+    ScriptedOffsetSpinnerTaskControllerValues values;
     s32 mapped;
 
     route = task->route_24;

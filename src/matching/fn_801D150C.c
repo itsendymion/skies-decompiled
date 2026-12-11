@@ -4,11 +4,11 @@ typedef struct {
     s16 x;
     s16 y;
     u8 data[0x40];
-} Fn801D150CEntry;
+} DiscErrorShowUntilRecoveredEntry;
 
 typedef struct {
-    Fn801D150CEntry entries[3];
-} Fn801D150CRecord;
+    DiscErrorShowUntilRecoveredEntry entries[3];
+} DiscErrorShowUntilRecoveredRecord;
 
 /*
  * Modal disc-error screen: each frame shows the three-line message for
@@ -16,7 +16,7 @@ typedef struct {
  * heaps and hot-resets the console when a reset is requested.
  */
 s32 disc_error_show_until_recovered(void) {
-    Fn801D150CEntry* entry;
+    DiscErrorShowUntilRecoveredEntry* entry;
     s32 running = 1;
     float saved = text_style_get_depth();
 
@@ -42,7 +42,7 @@ s32 disc_error_show_until_recovered(void) {
             s32 i;
 
             /* five messages: fatal, no disc, cover open, wrong disc, read retry */
-            entry = ((Fn801D150CRecord*)disc_error_messages)[status].entries;
+            entry = ((DiscErrorShowUntilRecoveredRecord*)disc_error_messages)[status].entries;
             for (i = 0; i < 3; i++, entry++) {
                 text_queue_at_position(entry->x, entry->y, entry->data);
             }

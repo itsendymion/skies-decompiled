@@ -1,22 +1,22 @@
 typedef unsigned char u8;
 
-typedef struct Fn801763B8Node {
+typedef struct SelectionScreenOpenEmptyPageNode {
     u8 pad_00[0x24];
     u8 *payload_24;
-} Fn801763B8Node;
+} SelectionScreenOpenEmptyPageNode;
 
-typedef struct Fn801763B8Global {
+typedef struct SelectionScreenOpenEmptyPageGlobal {
     u8 pad_00[0x10];
-    Fn801763B8Node *entries[0x61];
-} Fn801763B8Global;
+    SelectionScreenOpenEmptyPageNode *entries[0x61];
+} SelectionScreenOpenEmptyPageGlobal;
 
-typedef struct Fn801763B8Config {
+typedef struct SelectionScreenOpenEmptyPageConfig {
     u8 pad_00[0x3C4];
     int index_3C4;
-} Fn801763B8Config;
+} SelectionScreenOpenEmptyPageConfig;
 
-extern Fn801763B8Global menu_screen_table;
-extern Fn801763B8Config menu_page_records;
+extern SelectionScreenOpenEmptyPageGlobal menu_screen_table;
+extern SelectionScreenOpenEmptyPageConfig menu_page_records;
 
 extern const float lbl_8034AED4;
 extern const float lbl_8034AEDC;

@@ -1,14 +1,14 @@
 typedef unsigned int u32;
 typedef unsigned char u8;
 
-typedef struct Stream801FF0F8 {
+typedef struct ScriptCmdReleaseFileStream {
     u8 pad_00[0x1C];
     u8 *cursor;
-} Stream801FF0F8;
+} ScriptCmdReleaseFileStream;
 
 extern void field_data_unload_base_name(void *value);
 
-int script_cmd_release_file(u32 flags, Stream801FF0F8 *stream) {
+int script_cmd_release_file(u32 flags, ScriptCmdReleaseFileStream *stream) {
     if (flags & 1) {
         u8 *cursor = stream->cursor;
         u8 *payload = cursor + 4;

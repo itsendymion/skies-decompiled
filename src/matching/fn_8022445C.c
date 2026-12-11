@@ -5,14 +5,14 @@ typedef unsigned short u16;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn8022445CRecord {
+typedef struct GroundFloorInPoolRecord {
     void *allocation_00;
     u8 pad_04[4];
     u16 selector_08;
     s16 resource_count_0A;
-} Fn8022445CRecord;
+} GroundFloorInPoolRecord;
 
-typedef struct Fn8022445CResult {
+typedef struct GroundFloorInPoolResult {
     f32 x_00;
     f32 y_04;
     f32 z_08;
@@ -22,9 +22,9 @@ typedef struct Fn8022445CResult {
     u16 pool_selector_14;
     u16 resource_selector_16;
     u16 pad_18;
-} Fn8022445CResult;
+} GroundFloorInPoolResult;
 
-typedef struct Fn8022445CState {
+typedef struct GroundFloorInPoolState {
     f32 x_00;
     f32 y_04;
     f32 z_08;
@@ -32,23 +32,23 @@ typedef struct Fn8022445CState {
     u16 selector_24;
     u8 pad_26[0x0A];
     u16 flags_30;
-} Fn8022445CState;
+} GroundFloorInPoolState;
 
-typedef struct Fn8022445CResource {
+typedef struct GroundFloorInPoolResource {
     u8 pad_00[0x8E];
     u16 selector_8E;
-} Fn8022445CResource;
+} GroundFloorInPoolResource;
 
-extern s32 ground_test_position(Fn8022445CResource *resource, void *arg1,
-                       Fn8022445CState *state);
-extern s32 triangle_plane_height_at(f32 x, f32 z, Fn8022445CState *state, f32 *value);
+extern s32 ground_test_position(GroundFloorInPoolResource *resource, void *arg1,
+                       GroundFloorInPoolState *state);
+extern s32 triangle_plane_height_at(f32 x, f32 z, GroundFloorInPoolState *state, f32 *value);
 
-void ground_floor_in_pool(Fn8022445CRecord *record, Fn8022445CResult *result,
+void ground_floor_in_pool(GroundFloorInPoolRecord *record, GroundFloorInPoolResult *result,
                  s32 count)
 {
-    Fn8022445CResource *resource;
-    Fn8022445CResult *current;
-    Fn8022445CState state;
+    GroundFloorInPoolResource *resource;
+    GroundFloorInPoolResult *current;
+    GroundFloorInPoolState state;
     s32 result_valid;
     s32 resource_count;
     u16 pool_selector;
@@ -60,7 +60,7 @@ void ground_floor_in_pool(Fn8022445CRecord *record, Fn8022445CResult *result,
     current = result;
 
     do {
-        resource = (Fn8022445CResource *)record->allocation_00;
+        resource = (GroundFloorInPoolResource *)record->allocation_00;
         result_valid = current->valid_10;
         if (result_valid != 0) {
             best_distance = current->y_04 - current->value_0C;
@@ -89,10 +89,10 @@ void ground_floor_in_pool(Fn8022445CRecord *record, Fn8022445CResult *result,
                     current->pool_selector_14 = pool_selector;
                 }
             }
-            resource = (Fn8022445CResource *)((u8 *)resource + 0x90);
+            resource = (GroundFloorInPoolResource *)((u8 *)resource + 0x90);
             resource_count--;
         }
-        current = (Fn8022445CResult *)((u8 *)current + 0x18);
+        current = (GroundFloorInPoolResult *)((u8 *)current + 0x18);
         count--;
     } while (count > 0);
 }

@@ -3,10 +3,10 @@ typedef unsigned short u16;
 typedef int s32;
 typedef float f32;
 typedef unsigned long size_t;
-typedef struct Fn801E3718DisplayState {
+typedef struct TextSetupConsoleFontDisplayState {
     s32 field_00; char pad_04[8]; f32 field_0C; f32 field_10; f32 field_14;
     f32 field_18; f32 field_1C; f32 field_20; f32 field_24;
-} Fn801E3718DisplayState;
+} TextSetupConsoleFontDisplayState;
 extern s32 main_heap, text_heap;
 extern void *console_font;
 extern u16 console_font_encoding;
@@ -16,7 +16,7 @@ extern s32 text_glyph_ring_slot;
 extern void *glyph_ring, *font_file;
 extern s32 screen_height_pixels, screen_width_pixels;
 extern char colour_stack[];
-extern Fn801E3718DisplayState text_style;
+extern TextSetupConsoleFontDisplayState text_style;
 extern const f32 lbl_8034BF84, lbl_8034BF88, lbl_8034BF90;
 extern void *heap_allocate_zeroed(s32 heap_index, u32 size);
 extern void heap_free(s32 heap_index, void *ptr);

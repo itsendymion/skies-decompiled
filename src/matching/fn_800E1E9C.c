@@ -3,43 +3,43 @@ typedef unsigned char u8;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn800E1E9CTypeData {
+typedef struct MapCellsMarkVisitedTypeData {
     s32 count;
     u32 params[16];
-} Fn800E1E9CTypeData;
+} MapCellsMarkVisitedTypeData;
 
-typedef struct Fn800E1E9CContainer {
+typedef struct MapCellsMarkVisitedContainer {
     u8 pad_00[0x10];
-    Fn800E1E9CTypeData *type_data;
-} Fn800E1E9CContainer;
+    MapCellsMarkVisitedTypeData *type_data;
+} MapCellsMarkVisitedContainer;
 
-typedef struct Fn800E1E9CState {
+typedef struct MapCellsMarkVisitedState {
     u8 pad_00[0x1C8];
-    Fn800E1E9CContainer *container;
-} Fn800E1E9CState;
+    MapCellsMarkVisitedContainer *container;
+} MapCellsMarkVisitedState;
 
-typedef struct Fn800E1E9CGlobal {
+typedef struct MapCellsMarkVisitedGlobal {
     u8 pad_00[0x38];
     f32 x;
     f32 y;
     f32 z;
-} Fn800E1E9CGlobal;
+} MapCellsMarkVisitedGlobal;
 
-typedef struct Fn800E1E9CVector {
+typedef struct MapCellsMarkVisitedVector {
     f32 x;
     f32 y;
     f32 z;
-} Fn800E1E9CVector;
+} MapCellsMarkVisitedVector;
 
-extern Fn800E1E9CGlobal *player_actor;
+extern MapCellsMarkVisitedGlobal *player_actor;
 extern u32 event_flag_bits[];
 
-extern void minimap_point_from_world(s32 mode, Fn800E1E9CState *state, f32 *out_x, f32 *out_y, f32 x,
+extern void minimap_point_from_world(s32 mode, MapCellsMarkVisitedState *state, f32 *out_x, f32 *out_y, f32 x,
                         f32 y, f32 z);
 extern void render_matrix_set_identity(void *matrix);
 extern void render_matrix_rotate_zyx(void *matrix, s32 x, s32 y, s32 z);
 extern void render_matrix_transform_direction(void *matrix, const void *source, void *destination);
-extern void map_texture_copy_visited(Fn800E1E9CState *state);
+extern void map_texture_copy_visited(MapCellsMarkVisitedState *state);
 
 /* Parameter n (1-based) of the state's type data, or 0 when the list is shorter. */
 #define STATE_PARAM(state, n)                                                   \
@@ -48,7 +48,7 @@ extern void map_texture_copy_visited(Fn800E1E9CState *state);
          : 0)
 
 /* Sets the flag bit of the 16x16 map cell that contains world position (x, z). */
-static inline void fn_800E1E9C_mark_cell(Fn800E1E9CState *state, f32 x, f32 z)
+static inline void fn_800E1E9C_mark_cell(MapCellsMarkVisitedState *state, f32 x, f32 z)
 {
     s32 cell_x = (s32)x / 8;
     s32 cell_z = (s32)z / 8;
@@ -68,10 +68,10 @@ static inline void fn_800E1E9C_mark_cell(Fn800E1E9CState *state, f32 x, f32 z)
         1u << ((cell_x + STATE_PARAM(state, 16) + cell_z * 16) & 31);
 }
 
-s32 map_cells_mark_visited(Fn800E1E9CState *state)
+s32 map_cells_mark_visited(MapCellsMarkVisitedState *state)
 {
-    Fn800E1E9CVector transformed;
-    Fn800E1E9CVector position;
+    MapCellsMarkVisitedVector transformed;
+    MapCellsMarkVisitedVector position;
     f32 matrix[4][4];
     f32 x_offset;
     f32 z_offset;

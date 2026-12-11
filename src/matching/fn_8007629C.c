@@ -1,13 +1,13 @@
 typedef unsigned char u8;
 
-typedef struct fn_8007629C_Node {
-    struct fn_8007629C_Node *next;
+typedef struct BattleMotionMatrixApplyForHandleNode {
+    struct BattleMotionMatrixApplyForHandleNode *next;
     void *matrix;
     void *mapped;
     u8 state;
-} fn_8007629C_Node;
+} BattleMotionMatrixApplyForHandleNode;
 
-extern fn_8007629C_Node motion_matrix_list;
+extern BattleMotionMatrixApplyForHandleNode motion_matrix_list;
 extern unsigned char battle_camera_globals[];
 extern void *battle_motion_matrix;
 
@@ -17,7 +17,7 @@ extern void render_matrix_copy_current_out(void *matrix);
 extern void render_matrix_multiply(void *destination, void *source);
 
 void battle_motion_matrix_apply_for_handle(void *mapped) {
-    fn_8007629C_Node *node = motion_matrix_list.next;
+    BattleMotionMatrixApplyForHandleNode *node = motion_matrix_list.next;
 
     while (node != 0) {
         if (mapped == node->mapped) {

@@ -8,34 +8,34 @@ typedef float f32;
 
 #pragma fp_contract on
 
-typedef struct Fn800B8CB8Vec3 {
+typedef struct ChildParticleTaskCulledVec3 {
     f32 x;
     f32 y;
     f32 z;
-} Fn800B8CB8Vec3;
+} ChildParticleTaskCulledVec3;
 
-typedef struct Fn800B8CB8Angles {
+typedef struct ChildParticleTaskCulledAngles {
     s32 x;
     s32 y;
     s32 z;
-} Fn800B8CB8Angles;
+} ChildParticleTaskCulledAngles;
 
-typedef struct Fn800B8CB8Vec2 {
+typedef struct ChildParticleTaskCulledVec2 {
     f32 x;
     f32 y;
-} Fn800B8CB8Vec2;
+} ChildParticleTaskCulledVec2;
 
-typedef struct Fn800B8CB8Blend {
+typedef struct ChildParticleTaskCulledBlend {
     f32 fade;
     u32 rest[3];
-} Fn800B8CB8Blend;
+} ChildParticleTaskCulledBlend;
 
-typedef struct Fn800B8CB8SlotList {
+typedef struct ChildParticleTaskCulledSlotList {
     void **slots;
     u32 count;
-} Fn800B8CB8SlotList;
+} ChildParticleTaskCulledSlotList;
 
-typedef struct Fn800B8CB8Data {
+typedef struct ChildParticleTaskCulledData {
     u8 pad_00[0x44];
     s32 refresh;
     u8 pad_48[0x1C];
@@ -51,24 +51,24 @@ typedef struct Fn800B8CB8Data {
     u8 pad_c4[0x04];
     u32 random_angle;
     f32 angle;
-} Fn800B8CB8Data;
+} ChildParticleTaskCulledData;
 
-typedef struct Fn800B8CB8Controller {
+typedef struct ChildParticleTaskCulledController {
     u8 pad_00[0x10];
-    Fn800B8CB8Data *data;
-} Fn800B8CB8Controller;
+    ChildParticleTaskCulledData *data;
+} ChildParticleTaskCulledController;
 
-typedef struct Fn800B8CB8Relation {
+typedef struct ChildParticleTaskCulledRelation {
     u8 pad_000[0x1A0];
     s32 mode;
-} Fn800B8CB8Relation;
+} ChildParticleTaskCulledRelation;
 
-typedef struct Fn800B8CB8Payload {
-    Fn800B8CB8Vec3 position;
+typedef struct ChildParticleTaskCulledPayload {
+    ChildParticleTaskCulledVec3 position;
     u8 pad_0c[0x04];
     s32 rotation;
     u8 pad_14[0x04];
-    Fn800B8CB8Angles orientation;
+    ChildParticleTaskCulledAngles orientation;
     f32 speed;
     f32 acceleration;
     s32 angular_speed;
@@ -78,9 +78,9 @@ typedef struct Fn800B8CB8Payload {
     f32 matrix[16];
     f32 radius;
     f32 radius_delta;
-} Fn800B8CB8Payload;
+} ChildParticleTaskCulledPayload;
 
-typedef struct Fn800B8CB8ParentPayload {
+typedef struct ChildParticleTaskCulledParentPayload {
     u32 flags;
     u8 pad_04[0x08];
     s32 angular_accel;
@@ -98,17 +98,17 @@ typedef struct Fn800B8CB8ParentPayload {
     f32 radial_factor;
     u8 pad_38[0x88];
     f32 matrix[16];
-} Fn800B8CB8ParentPayload;
+} ChildParticleTaskCulledParentPayload;
 
-typedef struct Fn800B8CB8Object {
+typedef struct ChildParticleTaskCulledObject {
     u8 pad_000[0x18];
     u32 flags;
-    Fn800B8CB8Blend blend;
+    ChildParticleTaskCulledBlend blend;
     u8 pad_02c[0x0C];
-    Fn800B8CB8Vec3 position;
-    Fn800B8CB8Angles orientation;
-    Fn800B8CB8Vec3 scale;
-    Fn800B8CB8Vec3 scale_delta;
+    ChildParticleTaskCulledVec3 position;
+    ChildParticleTaskCulledAngles orientation;
+    ChildParticleTaskCulledVec3 scale;
+    ChildParticleTaskCulledVec3 scale_delta;
     u8 pad_068[0x80];
     void *resource_e8;
     void *resource_ec;
@@ -124,53 +124,53 @@ typedef struct Fn800B8CB8Object {
     u8 pad_194[0x08];
     s32 resource_state;
     u8 pad_1a0[0x28];
-    Fn800B8CB8Controller *controller;
+    ChildParticleTaskCulledController *controller;
     u8 pad_1cc[0x0C];
-    Fn800B8CB8Relation *relation;
+    ChildParticleTaskCulledRelation *relation;
     u8 pad_1dc[0x20];
     s16 delay;
     s16 completed;
     u8 pad_200[0x0C];
-    Fn800B8CB8Vec3 vector_20c;
+    ChildParticleTaskCulledVec3 vector_20c;
     u8 pad_218[0x20];
     u16 slot;
     u8 pad_23a[0x12];
-    Fn800B8CB8Vec3 offset;
+    ChildParticleTaskCulledVec3 offset;
     u8 pad_258[0x04];
     void *pending;
     void *payload;
-    Fn800B8CB8SlotList *list;
-} Fn800B8CB8Object;
+    ChildParticleTaskCulledSlotList *list;
+} ChildParticleTaskCulledObject;
 
-typedef struct Fn800B8CB8Task Fn800B8CB8Task;
+typedef struct ChildParticleTaskCulledTask ChildParticleTaskCulledTask;
 
-struct Fn800B8CB8Task {
+struct ChildParticleTaskCulledTask {
     u32 word_00;
     u8 pad_04[0x04];
-    Fn800B8CB8Task *parent;
+    ChildParticleTaskCulledTask *parent;
     u8 pad_0c[0x0C];
     u8 flags;
     u8 state;
     u8 pad_1a;
     u8 byte_1b;
     u8 pad_1c[0x08];
-    Fn800B8CB8Object *object;
+    ChildParticleTaskCulledObject *object;
 };
 
-typedef struct Fn800B8CB8View {
+typedef struct ChildParticleTaskCulledView {
     u8 pad_00[0x18];
     f32 scale_18;
-} Fn800B8CB8View;
+} ChildParticleTaskCulledView;
 
 typedef f32 Fn800B8CB8Matrix[4][4];
 
-extern Fn800B8CB8Vec3 lbl_802B1288;
-extern Fn800B8CB8View camera_projection;
+extern ChildParticleTaskCulledVec3 lbl_802B1288;
+extern ChildParticleTaskCulledView camera_projection;
 
 extern u32 game_rand(void);
 extern void *memcpy(void *destination, const void *source, u32 length);
 extern void render_matrix_transform_point(const void *matrix, const void *source, void *destination);
-extern void render_matrix_project_to_screen(void *camera, const Fn800B8CB8Vec3 *position, Fn800B8CB8Vec2 *projected);
+extern void render_matrix_project_to_screen(void *camera, const ChildParticleTaskCulledVec3 *position, ChildParticleTaskCulledVec2 *projected);
 extern void render_matrix_push(void);
 extern void light_bank1_to_view_space(void);
 extern void light_bank2_to_view_space(void);
@@ -178,35 +178,35 @@ extern void render_matrix_copy(void *source, void *destination);
 extern void render_matrix_clear_translation(void *matrix);
 extern void render_matrix_pop(void);
 extern void render_matrix_copy_current_out(Fn800B8CB8Matrix matrix);
-extern void render_matrix_transform_direction(Fn800B8CB8Matrix matrix, const Fn800B8CB8Vec3 *source, Fn800B8CB8Vec3 *destination);
-extern void render_matrix_get_translation(Fn800B8CB8Matrix matrix, Fn800B8CB8Vec3 *output);
-extern void attached_particle_place_draw(Fn800B8CB8Object *self, Fn800B8CB8Object *parent);
-extern int point_push_from_centre(Fn800B8CB8Vec3 *point, Fn800B8CB8Vec3 *center, f32 distance, s32 planar);
+extern void render_matrix_transform_direction(Fn800B8CB8Matrix matrix, const ChildParticleTaskCulledVec3 *source, ChildParticleTaskCulledVec3 *destination);
+extern void render_matrix_get_translation(Fn800B8CB8Matrix matrix, ChildParticleTaskCulledVec3 *output);
+extern void attached_particle_place_draw(ChildParticleTaskCulledObject *self, ChildParticleTaskCulledObject *parent);
+extern int point_push_from_centre(ChildParticleTaskCulledVec3 *point, ChildParticleTaskCulledVec3 *center, f32 distance, s32 planar);
 extern f32 angle_sine_16bit(s32 angle);
 extern f32 angle_cosine_16bit(s32 angle);
 /* Retail callers also pass the frame count in r5; pair_table_second_word ignores it. */
 extern void *pair_table_second_word(void **frames, int frame, s32 count);
 extern void arena_free_list0(void *payload);
-extern void slot_list_clear_slot(Fn800B8CB8SlotList *list, int slot);
+extern void slot_list_clear_slot(ChildParticleTaskCulledSlotList *list, int slot);
 extern void effect_task_clear_callback(u32 *word);
 extern void draw_context_pop(int value);
 extern double __fabs(double);
 
-void child_particle_task_culled(Fn800B8CB8Task *task)
+void child_particle_task_culled(ChildParticleTaskCulledTask *task)
 {
-    Fn800B8CB8Data *d;
-    Fn800B8CB8Task *parent_task;
-    Fn800B8CB8Object *o;
-    Fn800B8CB8Object *p;
-    Fn800B8CB8ParentPayload *b;
-    Fn800B8CB8Payload *a;
+    ChildParticleTaskCulledData *d;
+    ChildParticleTaskCulledTask *parent_task;
+    ChildParticleTaskCulledObject *o;
+    ChildParticleTaskCulledObject *p;
+    ChildParticleTaskCulledParentPayload *b;
+    ChildParticleTaskCulledPayload *a;
     int completed;
     f32 dx;
     f32 dz;
 
     o = task->object;
     d = o->controller->data;
-    a = (Fn800B8CB8Payload *)o->payload;
+    a = (ChildParticleTaskCulledPayload *)o->payload;
     parent_task = task->parent;
     completed = 0;
     /* Retail leaves p/b unset on the two forced-exit paths
@@ -221,7 +221,7 @@ void child_particle_task_culled(Fn800B8CB8Task *task)
         }
     } else {
         p = parent_task->object;
-        b = (Fn800B8CB8ParentPayload *)p->payload;
+        b = (ChildParticleTaskCulledParentPayload *)p->payload;
     }
 
     switch (task->state) {
@@ -296,7 +296,7 @@ void child_particle_task_culled(Fn800B8CB8Task *task)
         }
         if ((p->relation ? p->relation->mode : 1) == 0) {
             if (o->position_mode == 0) {
-                Fn800B8CB8Vec3 local = a->position;
+                ChildParticleTaskCulledVec3 local = a->position;
 
                 if (d->scale_local) {
                     local.x *= d->local_x;
@@ -315,9 +315,9 @@ void child_particle_task_culled(Fn800B8CB8Task *task)
             }
             if (o->delay == 0) {
                 Fn800B8CB8Matrix view;
-                Fn800B8CB8Vec3 camera_space;
-                Fn800B8CB8Vec3 origin;
-                Fn800B8CB8Vec2 projected;
+                ChildParticleTaskCulledVec3 camera_space;
+                ChildParticleTaskCulledVec3 origin;
+                ChildParticleTaskCulledVec2 projected;
                 f32 depth;
                 f32 extent;
 
@@ -334,7 +334,7 @@ void child_particle_task_culled(Fn800B8CB8Task *task)
             }
         }
         {
-            Fn800B8CB8Vec3 pivot = lbl_802B1288;
+            ChildParticleTaskCulledVec3 pivot = lbl_802B1288;
             /* Unset when the radial step is below 0.001 (retail bug). */
             int result;
             f32 step;

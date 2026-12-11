@@ -1,16 +1,16 @@
 typedef signed int s32;
 typedef unsigned char u8;
 
-typedef struct Fn80226120State {
+typedef struct TaskResetSchedulerState {
     void *head_00;
     void *tail_04;
     void *current_08;
     void *next_0c;
     u8 pad_10[0x13];
     u8 flag_23;
-} Fn80226120State;
+} TaskResetSchedulerState;
 
-extern Fn80226120State task_scheduler_root;
+extern TaskResetSchedulerState task_scheduler_root;
 extern void *task_root_callbacks[];
 extern s32 task_index_limit;
 
@@ -19,7 +19,7 @@ extern void task_run_scheduler_pass(void);
 
 void task_reset_scheduler(void)
 {
-    Fn80226120State *state = &task_scheduler_root;
+    TaskResetSchedulerState *state = &task_scheduler_root;
 
     state->current_08 = 0;
     state->next_0c = 0;

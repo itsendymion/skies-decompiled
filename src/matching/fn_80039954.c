@@ -3,42 +3,42 @@ typedef unsigned int u32;
 typedef struct {
     char pad0[0xC];
     void *unkC;
-} fn_80039954_arg0;
+} BattleCommandStreamSetStartArg0;
 
 typedef struct {
     char pad0[0x4C];
     void *unk4C;
-} fn_80039954_inner;
+} BattleCommandStreamSetStartInner;
 
 typedef struct {
     char pad0[0x24];
-    fn_80039954_inner *unk24;
-} fn_80039954_arg1;
+    BattleCommandStreamSetStartInner *unk24;
+} BattleCommandStreamSetStartArg1;
 
 typedef struct {
     char pad0[0x1C4];
     int unk1C4;
-} fn_80039954_globals;
+} BattleCommandStreamSetStartGlobals;
 
 typedef struct {
     char pad0[0x4];
-    fn_80039954_arg1 *unk4;
+    BattleCommandStreamSetStartArg1 *unk4;
     void *unk8;
-} fn_80039954_payload;
+} BattleCommandStreamSetStartPayload;
 
 typedef struct {
     char pad0[0x24];
-    fn_80039954_payload *unk24;
-} fn_80039954_node;
+    BattleCommandStreamSetStartPayload *unk24;
+} BattleCommandStreamSetStartNode;
 
 extern void *task_layer4;
-extern fn_80039954_globals battle_state;
+extern BattleCommandStreamSetStartGlobals battle_state;
 extern char battle_task_null_message[];
 extern char battle_task_misaligned_message[];
 
 extern int battle_command_params_apply_to_actor(void *arg0, void *arg1);
 extern void battle_command_stream_set_task(void);
-extern fn_80039954_node *task_set_task(void *arg0, void (*arg1)(void));
+extern BattleCommandStreamSetStartNode *task_set_task(void *arg0, void (*arg1)(void));
 extern void debug_print_compiled_out(char *fmt, ...);
 extern void arena_allocate_filled(void *arg0, int arg1, int arg2);
 
@@ -47,13 +47,13 @@ extern void arena_allocate_filled(void *arg0, int arg1, int arg2);
  * battle_match_dispatch_group3_handler): when the params (entry +0xC) apply to the context actor,
  * starts a battle_command_stream_set_task task with a 0xC-byte payload and returns 1; else 0.
  */
-int battle_command_stream_set_start(fn_80039954_arg0 *arg0, fn_80039954_arg1 *arg1) {
+int battle_command_stream_set_start(BattleCommandStreamSetStartArg0 *arg0, BattleCommandStreamSetStartArg1 *arg1) {
     void *unk4C = arg1->unk24->unk4C;
     void *unkC = arg0->unkC;
 
     /* Target applicability of params vs actor (context +0x24 -> +0x4C). */
     if (battle_command_params_apply_to_actor(unkC, unk4C) != 0) {
-        fn_80039954_node *node = task_set_task(task_layer4, battle_command_stream_set_task);
+        BattleCommandStreamSetStartNode *node = task_set_task(task_layer4, battle_command_stream_set_task);
         /* debug_print_compiled_out is an empty diagnostic stub: failures fall through. */
         if (node == 0) {
             debug_print_compiled_out(battle_task_null_message);
@@ -67,7 +67,7 @@ int battle_command_stream_set_start(fn_80039954_arg0 *arg0, fn_80039954_arg1 *ar
         battle_state.unk1C4++;
         arena_allocate_filled(&node->unk24, 0xC, 0);
         {
-            fn_80039954_payload *payload = node->unk24;
+            BattleCommandStreamSetStartPayload *payload = node->unk24;
             payload->unk8 = unkC;
             payload->unk4 = arg1;
         }

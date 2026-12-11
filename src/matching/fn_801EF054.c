@@ -2,7 +2,7 @@ typedef unsigned char u8;
 typedef signed short s16;
 typedef signed int s32;
 
-typedef struct Fn801EF054Stats {
+typedef struct PartyMemberFillStatsStats {
     u8 pad_00[0x48];
     s16 base_attack_48;
     u8 pad_4A[0x02];
@@ -14,21 +14,21 @@ typedef struct Fn801EF054Stats {
     s16 magic_defense_56;
     s16 hit_58;
     s16 quick_5A;
-} Fn801EF054Stats;
+} PartyMemberFillStatsStats;
 
-typedef struct Fn801EF054Member {
+typedef struct PartyMemberFillStatsMember {
     u8 pad_00[0x10];
     s16 weapon_10;
     s16 armor_12;
     s16 accessory_14;
     u8 pad_16[0x46];
-} Fn801EF054Member;
+} PartyMemberFillStatsMember;
 
-extern Fn801EF054Member game_progress[];
+extern PartyMemberFillStatsMember game_progress[];
 
 extern s32 inventory_item_value_by_kind(s32 item, s32 kind);
 
-void party_member_fill_stats(Fn801EF054Stats *stats, s32 index) {
+void party_member_fill_stats(PartyMemberFillStatsStats *stats, s32 index) {
     s16 total;
 
     total = 0;

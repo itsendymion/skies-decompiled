@@ -5,33 +5,33 @@ typedef struct {
     short flags;
     char pad1[0xc];
     unsigned int flags2;
-} Obj8002C360;
+} BattleEffectKind0ThenFlagResetObj;
 
 typedef struct {
     char pad0[0x24];
     void* sub;
-} Obj8002C360Entry;
+} BattleEffectKind0ThenFlagResetObjEntry;
 
 typedef struct {
     char pad0[0x46];
     short timer;
-} Obj8002C360Sub;
+} BattleEffectKind0ThenFlagResetObjSub;
 
-extern Obj8002C360Entry* battle_piece_tasks[];
-extern Obj8002C360* battle_members[];
+extern BattleEffectKind0ThenFlagResetObjEntry* battle_piece_tasks[];
+extern BattleEffectKind0ThenFlagResetObj* battle_members[];
 
 extern void battle_effect_damage_member(void* unused, short index);
 
 void battle_effect_kind0_then_flag_reset(void* unused, short index) {
-    Obj8002C360* obj;
+    BattleEffectKind0ThenFlagResetObj* obj;
     unsigned int flags2;
     int offset;
 
     offset = index * 4;
-    obj = *(Obj8002C360**)((char*)battle_members + offset);
+    obj = *(BattleEffectKind0ThenFlagResetObj**)((char*)battle_members + offset);
     battle_effect_damage_member(unused, index);
 
-    if (((Obj8002C360Sub*)(*(Obj8002C360Entry**)((char*)battle_piece_tasks + offset))->sub)->timer != -1) {
+    if (((BattleEffectKind0ThenFlagResetObjSub*)(*(BattleEffectKind0ThenFlagResetObjEntry**)((char*)battle_piece_tasks + offset))->sub)->timer != -1) {
         obj->flags2 &= ~0x400u;
 
         flags2 = obj->flags2;

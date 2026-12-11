@@ -4,21 +4,21 @@ typedef unsigned short u16;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn801988F8Pair {
+typedef struct FieldMenuCreateNode82Pair {
     s32 first;
     s32 second;
-} Fn801988F8Pair;
+} FieldMenuCreateNode82Pair;
 
-typedef struct Fn801988F8Table {
-    Fn801988F8Pair entries[11];
+typedef struct FieldMenuCreateNode82Table {
+    FieldMenuCreateNode82Pair entries[11];
     u32 mask_first;
     u32 mask_second;
-} Fn801988F8Table;
+} FieldMenuCreateNode82Table;
 
-typedef struct Fn801988F8Node {
+typedef struct FieldMenuCreateNode82Node {
     u8 pad0[0x24];
     u8 *payload;
-} Fn801988F8Node;
+} FieldMenuCreateNode82Node;
 
 extern u8 *field_menu_root;
 extern u8 menu_screen_table[];
@@ -26,18 +26,18 @@ extern const f32 lbl_8034B484;
 extern const f32 lbl_8034B4A0;
 
 extern void item_panel_run_list_node(void);
-extern void skill_table_copy_pairs(void *state, Fn801988F8Pair *source);
+extern void skill_table_copy_pairs(void *state, FieldMenuCreateNode82Pair *source);
 extern void item_panel_setup_grouped_state(void *state);
 extern void *arena_allocate_tracked(s32 size);
-extern Fn801988F8Node *task_set_task(void *owner, void (*callback)(void));
+extern FieldMenuCreateNode82Node *task_set_task(void *owner, void (*callback)(void));
 
 void field_menu_create_node_82(void) {
-    Fn801988F8Node *node;
+    FieldMenuCreateNode82Node *node;
     u8 *payload;
     u8 *inner;
     u8 *base;
-    Fn801988F8Table table;
-    Fn801988F8Pair *entry;
+    FieldMenuCreateNode82Table table;
+    FieldMenuCreateNode82Pair *entry;
     s32 i;
 
     base = menu_screen_table;
@@ -77,6 +77,6 @@ void field_menu_create_node_82(void) {
     *(s32 *)(payload + 0x44) = 0;
     *(u8 *)(payload + 0x49) = 0;
 
-    *(Fn801988F8Node **)(base + 0x218) = node;
+    *(FieldMenuCreateNode82Node **)(base + 0x218) = node;
     *(s32 *)(node->payload + 0x04) = 0x82;
 }

@@ -1,12 +1,12 @@
 typedef unsigned int u32;
 typedef int s32;
 
-typedef struct Obj8010AB60 {
+typedef struct AttachedModelCopyRouteStateObj {
     char pad_00[0x24];
-    struct Record8010AB60 *record_24;
-} Obj8010AB60;
+    struct AttachedModelCopyRouteStateRecord *record_24;
+} AttachedModelCopyRouteStateObj;
 
-typedef struct Record8010AB60 {
+typedef struct AttachedModelCopyRouteStateRecord {
     char pad_00[0x38];
     float src_38;
     float src_3c;
@@ -27,9 +27,9 @@ typedef struct Record8010AB60 {
     float value_24c;
     float value_250;
     float value_254;
-} Record8010AB60;
+} AttachedModelCopyRouteStateRecord;
 
-s32 attached_model_copy_route_state(Obj8010AB60 *obj, Record8010AB60 *src) {
+s32 attached_model_copy_route_state(AttachedModelCopyRouteStateObj *obj, AttachedModelCopyRouteStateRecord *src) {
     obj->record_24->value_18c = src->value_18c;
     obj->record_24->value_190 = src->value_190;
     obj->record_24->word_e8 = src->word_e8;

@@ -1,14 +1,14 @@
 typedef unsigned char u8;
 typedef unsigned int u32;
 
-typedef struct Fn80176D70Owner {
+typedef struct SelectionEditorRunPhasesOwner {
     u8 pad_00[0x24];
     u8 **records_24;
-} Fn80176D70Owner;
+} SelectionEditorRunPhasesOwner;
 
 extern u8 *menu_screen_table[];
 extern u8 menu_page_records[];
-extern Fn80176D70Owner *field_menu_root;
+extern SelectionEditorRunPhasesOwner *field_menu_root;
 extern void *lbl_80347154;
 extern u32 lbl_80347110;
 

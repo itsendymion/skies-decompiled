@@ -2,7 +2,7 @@ typedef signed short s16;
 typedef signed int s32;
 typedef unsigned short u16;
 
-typedef struct Obj8002923C {
+typedef struct BattleStatusWindowClearOrLatchMaskObj {
     s32 flags;
     char pad4[0xE];
     s16 state;
@@ -12,16 +12,16 @@ typedef struct Obj8002923C {
     u16 flags40;
     char pad42[0x2A];
     s16 value6C;
-} Obj8002923C;
+} BattleStatusWindowClearOrLatchMaskObj;
 
-extern Obj8002923C *battle_status_windows[];
+extern BattleStatusWindowClearOrLatchMaskObj *battle_status_windows[];
 
 /*
  * Mode 1 in states 1/2/6/8 latches the `mask` bits present in +0x3C into
  * +0x40 and flags the slot; every other case clears `mask` from +0x3C.
  */
 void battle_status_window_clear_or_latch_mask(s16 index, u16 mask, s32 mode) {
-    Obj8002923C *obj = battle_status_windows[index];
+    BattleStatusWindowClearOrLatchMaskObj *obj = battle_status_windows[index];
 
     if (obj == 0) {
         return;

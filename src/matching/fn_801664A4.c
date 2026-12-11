@@ -4,71 +4,71 @@ typedef unsigned char u8;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn801664A4Vec3 {
+typedef struct ScriptCmdMoveVelocityGoalVec3 {
     f32 x;
     f32 y;
     f32 z;
-} Fn801664A4Vec3;
+} ScriptCmdMoveVelocityGoalVec3;
 
-typedef struct Fn801664A4Link {
+typedef struct ScriptCmdMoveVelocityGoalLink {
     u8 pad_00[0x18];
-    Fn801664A4Vec3 *position_18;
+    ScriptCmdMoveVelocityGoalVec3 *position_18;
     u8 pad_1C[4];
     s32 *angles_20;
-} Fn801664A4Link;
+} ScriptCmdMoveVelocityGoalLink;
 
-typedef struct Fn801664A4Owner {
+typedef struct ScriptCmdMoveVelocityGoalOwner {
     u8 pad_00[0x38];
-    Fn801664A4Vec3 position_38;
+    ScriptCmdMoveVelocityGoalVec3 position_38;
     s32 angle_44[3];
     u8 pad_50[0xC];
-    Fn801664A4Vec3 velocity_5C;
+    ScriptCmdMoveVelocityGoalVec3 velocity_5C;
     u8 pad_68[0x9C];
-    Fn801664A4Vec3 target_104;
+    ScriptCmdMoveVelocityGoalVec3 target_104;
     u8 pad_110[0xA8];
     void *collision_1B8;
-    Fn801664A4Link *link_1BC;
-} Fn801664A4Owner;
+    ScriptCmdMoveVelocityGoalLink *link_1BC;
+} ScriptCmdMoveVelocityGoalOwner;
 
-typedef struct Fn801664A4Child {
+typedef struct ScriptCmdMoveVelocityGoalChild {
     u8 pad_00[8];
-    Fn801664A4Owner *owner_08;
+    ScriptCmdMoveVelocityGoalOwner *owner_08;
     u8 pad_0C[0xE];
     s16 index_1A;
-} Fn801664A4Child;
+} ScriptCmdMoveVelocityGoalChild;
 
-typedef struct Fn801664A4Root {
+typedef struct ScriptCmdMoveVelocityGoalRoot {
     u8 pad_00[0x38];
-    Fn801664A4Vec3 position_38;
+    ScriptCmdMoveVelocityGoalVec3 position_38;
     u8 pad_44[0xC0];
-    Fn801664A4Vec3 target_104;
+    ScriptCmdMoveVelocityGoalVec3 target_104;
     u8 pad_110[0xC8];
-    Fn801664A4Child *child_1D8;
-} Fn801664A4Root;
+    ScriptCmdMoveVelocityGoalChild *child_1D8;
+} ScriptCmdMoveVelocityGoalRoot;
 
-typedef struct Fn801664A4Record {
+typedef struct ScriptCmdMoveVelocityGoalRecord {
     u8 pad_00[4];
     f32 speed_04;
     u8 pad_08[0x28];
-} Fn801664A4Record;
+} ScriptCmdMoveVelocityGoalRecord;
 
-typedef struct Fn801664A4Event {
+typedef struct ScriptCmdMoveVelocityGoalEvent {
     u8 pad_00[0x1C];
     u32 count_1C;
-    Fn801664A4Record *records_20;
-} Fn801664A4Event;
+    ScriptCmdMoveVelocityGoalRecord *records_20;
+} ScriptCmdMoveVelocityGoalEvent;
 
 extern const f32 lbl_8034AAF4;
 extern const f32 lbl_8034AAF8;
 
-extern s32 ground_floor_position(Fn801664A4Vec3 *position, void *collision);
-extern f32 vector_dot_product(Fn801664A4Vec3 *first, Fn801664A4Vec3 *second);
-extern void collision_list_update_world(Fn801664A4Link *link);
+extern s32 ground_floor_position(ScriptCmdMoveVelocityGoalVec3 *position, void *collision);
+extern f32 vector_dot_product(ScriptCmdMoveVelocityGoalVec3 *first, ScriptCmdMoveVelocityGoalVec3 *second);
+extern void collision_list_update_world(ScriptCmdMoveVelocityGoalLink *link);
 
-static inline s32 fn_801664A4_settled2(Fn801664A4Owner *owner)
+static inline s32 fn_801664A4_settled2(ScriptCmdMoveVelocityGoalOwner *owner)
 {
-    Fn801664A4Vec3 delta;
-    Fn801664A4Vec3 velocity;
+    ScriptCmdMoveVelocityGoalVec3 delta;
+    ScriptCmdMoveVelocityGoalVec3 velocity;
     s32 settled;
 
     settled = 1;
@@ -86,10 +86,10 @@ static inline s32 fn_801664A4_settled2(Fn801664A4Owner *owner)
     return settled;
 }
 
-static inline s32 fn_801664A4_settled(Fn801664A4Owner *owner)
+static inline s32 fn_801664A4_settled(ScriptCmdMoveVelocityGoalOwner *owner)
 {
-    Fn801664A4Vec3 delta;
-    Fn801664A4Vec3 velocity;
+    ScriptCmdMoveVelocityGoalVec3 delta;
+    ScriptCmdMoveVelocityGoalVec3 velocity;
 
     if (&owner->velocity_5C != 0 && &owner->position_38 != 0 && &owner->target_104 != 0) {
         delta.x = owner->target_104.x - owner->position_38.x;
@@ -105,10 +105,10 @@ static inline s32 fn_801664A4_settled(Fn801664A4Owner *owner)
     return 1;
 }
 
-static inline void fn_801664A4_sync(Fn801664A4Owner *owner)
+static inline void fn_801664A4_sync(ScriptCmdMoveVelocityGoalOwner *owner)
 {
-    Fn801664A4Link *link;
-    Fn801664A4Vec3 *position;
+    ScriptCmdMoveVelocityGoalLink *link;
+    ScriptCmdMoveVelocityGoalVec3 *position;
     f32 x;
     f32 y;
     f32 z;
@@ -133,12 +133,12 @@ static inline void fn_801664A4_sync(Fn801664A4Owner *owner)
     collision_list_update_world(owner->link_1BC);
 }
 
-s32 script_cmd_move_velocity_goal(Fn801664A4Root *root, Fn801664A4Event *event)
+s32 script_cmd_move_velocity_goal(ScriptCmdMoveVelocityGoalRoot *root, ScriptCmdMoveVelocityGoalEvent *event)
 {
-    Fn801664A4Child *child;
-    Fn801664A4Owner *owner;
+    ScriptCmdMoveVelocityGoalChild *child;
+    ScriptCmdMoveVelocityGoalOwner *owner;
     s32 result;
-    Fn801664A4Record *record;
+    ScriptCmdMoveVelocityGoalRecord *record;
     s32 ready;
     s32 more;
     f32 x;

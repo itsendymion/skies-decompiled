@@ -1,7 +1,7 @@
 typedef signed char s8;
 typedef unsigned char u8;
 
-typedef struct Fn80199F58State {
+typedef struct MenuNodeFreeRecordState {
     u8 pad_00[0x94];
     void *first_94;
     void *second_98;
@@ -16,11 +16,11 @@ typedef struct Fn80199F58State {
     s8 active_B4;
     u8 pad_B5[7];
     void *tail_BC;
-} Fn80199F58State;
+} MenuNodeFreeRecordState;
 
 extern void arena_free_list0_clone(void *resource);
 
-void menu_node_free_record(Fn80199F58State *state) {
+void menu_node_free_record(MenuNodeFreeRecordState *state) {
     if (state->tail_BC != 0) {
         arena_free_list0_clone(state->tail_BC);
     }

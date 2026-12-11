@@ -3,7 +3,7 @@ typedef signed int s32;
 typedef unsigned char u8;
 typedef unsigned int u32;
 
-typedef struct Fn8006BEFCPayload {
+typedef struct BattleLoaderFetchModelArchivesTaskPayload {
     char pad_00[8];
     void *field_08;
     char pad_0C[0x80];
@@ -16,15 +16,15 @@ typedef struct Fn8006BEFCPayload {
     s16 field_A0;
     char pad_A2[2];
     void *field_A4;
-} Fn8006BEFCPayload;
+} BattleLoaderFetchModelArchivesTaskPayload;
 
-typedef struct Fn8006BEFCObject {
+typedef struct BattleLoaderFetchModelArchivesTaskObject {
     char pad_00[0x18];
     u8 field_18;
     u8 field_19;
     char pad_1A[0x0A];
-    Fn8006BEFCPayload *payload;
-} Fn8006BEFCObject;
+    BattleLoaderFetchModelArchivesTaskPayload *payload;
+} BattleLoaderFetchModelArchivesTaskObject;
 
 extern s32 battle_state[];
 extern char battle_action_archive_format[];
@@ -42,8 +42,8 @@ extern int battle_archive_load_next_few(void *resource, void *out, void *cursor,
 extern void arena_free_list0_clone(void *resource);
 extern int fn_8025CB24(char *destination, const char *format, ...);
 
-void battle_loader_fetch_model_archives_task(Fn8006BEFCObject *object) {
-    Fn8006BEFCPayload *payload;
+void battle_loader_fetch_model_archives_task(BattleLoaderFetchModelArchivesTaskObject *object) {
+    BattleLoaderFetchModelArchivesTaskPayload *payload;
     void *next;
     char result[0x20];
     char name[0x40];

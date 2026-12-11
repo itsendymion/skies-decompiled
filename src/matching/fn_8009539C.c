@@ -8,19 +8,19 @@ typedef struct {
     u32 a;
     u32 b;
     u32 c;
-} fn_8009539C_Source;
+} CameraReferenceCopySource;
 
 typedef struct {
     float x;
     float y;
     float z;
-} fn_8009539C_Vec3;
+} CameraReferenceCopyVec3;
 
-extern fn_8009539C_Source live_camera;
+extern CameraReferenceCopySource live_camera;
 
 /* Copies the reference position and its three angle words (16-bit masked)
    out of live_camera. */
-void camera_reference_copy(fn_8009539C_Vec3 *vec, u32 *out) {
+void camera_reference_copy(CameraReferenceCopyVec3 *vec, u32 *out) {
     vec->x = live_camera.x;
     vec->y = live_camera.y;
     vec->z = live_camera.z;

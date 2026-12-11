@@ -1,9 +1,9 @@
-typedef struct Fn80152F4CEntry {
+typedef struct ShipImpactSpellSpawnEffectEntry {
     void *field0;
-} Fn80152F4CEntry;
+} ShipImpactSpellSpawnEffectEntry;
 
 extern char ship_impact_spell_se_error[];
-extern Fn80152F4CEntry *ship_impact_spell_effects[];
+extern ShipImpactSpellSpawnEffectEntry *ship_impact_spell_effects[];
 extern void ship_diagnostic_format(char *arg0, int arg1);
 extern void ship_numbered_effect_spawn(void *arg0, void *arg1, void *arg2);
 

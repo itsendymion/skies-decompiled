@@ -2,14 +2,14 @@ typedef signed char s8;
 typedef signed int s32;
 typedef unsigned char u8;
 
-typedef struct Fn80101264State {
+typedef struct FieldModeSetupState {
     s32 field_00;
     s32 route_id_04;
     s8 route_letter_08;
     u8 pad_09[0xB];
-} Fn80101264State;
+} FieldModeSetupState;
 
-extern Fn80101264State party_route;
+extern FieldModeSetupState party_route;
 extern u8 script_byte_variables[];
 extern u8 field_stage_path[];
 extern u8 stage_file_path[];

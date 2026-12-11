@@ -2,7 +2,7 @@ typedef signed short s16;
 typedef signed int s32;
 typedef float f32;
 
-typedef struct Fn800991ACRecord {
+typedef struct MagnitudeWithSignRecord {
     s16 active;
     s16 delay;
     unsigned char pad_004[0x88];
@@ -13,9 +13,9 @@ typedef struct Fn800991ACRecord {
     s16 age_AC;
     unsigned char pad_0AE[2];
     f32 growth_B0;
-} Fn800991ACRecord;
+} MagnitudeWithSignRecord;
 
-typedef struct Fn800991ACConfig {
+typedef struct MagnitudeWithSignConfig {
     f32 target_speed;
     f32 angular_rate;
     f32 deceleration;
@@ -23,9 +23,9 @@ typedef struct Fn800991ACConfig {
     f32 range;
     unsigned char pad_014[8];
     s16 ramp_duration;
-} Fn800991ACConfig;
+} MagnitudeWithSignConfig;
 
-extern Fn800991ACConfig *effect_transition_scatter_params;
+extern MagnitudeWithSignConfig *effect_transition_scatter_params;
 
 extern double fn_802629B0(double y, double x);
 extern f32 angle_cosine_16bit(s32 angle);
@@ -48,7 +48,7 @@ static inline f32 fn_800991AC_signed(f32 magnitude, f32 direction)
     return result;
 }
 
-void magnitude_with_sign(Fn800991ACRecord *record, s32 count)
+void magnitude_with_sign(MagnitudeWithSignRecord *record, s32 count)
 {
     f32 target_speed = effect_transition_scatter_params->target_speed;
     f32 angular_rate = effect_transition_scatter_params->angular_rate;

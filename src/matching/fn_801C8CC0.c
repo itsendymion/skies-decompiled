@@ -3,39 +3,39 @@ typedef unsigned short u16;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn801C8CC0Texture {
+typedef struct EndingDrawTexturedQuadTexture {
     u8 pad_00[0xC];
     void **data;
-} Fn801C8CC0Texture;
+} EndingDrawTexturedQuadTexture;
 
-typedef struct Fn801C8CC0Entry {
+typedef struct EndingDrawTexturedQuadEntry {
     u32 unknown[2];
-    Fn801C8CC0Texture *texture;
-} Fn801C8CC0Entry;
+    EndingDrawTexturedQuadTexture *texture;
+} EndingDrawTexturedQuadEntry;
 
-typedef struct Fn801C8CC0Table {
-    Fn801C8CC0Entry *entries;
-} Fn801C8CC0Table;
+typedef struct EndingDrawTexturedQuadTable {
+    EndingDrawTexturedQuadEntry *entries;
+} EndingDrawTexturedQuadTable;
 
-typedef struct Fn801C8CC0Size {
+typedef struct EndingDrawTexturedQuadSize {
     f32 width;
     f32 height;
-} Fn801C8CC0Size;
+} EndingDrawTexturedQuadSize;
 
-typedef struct Fn801C8CC0Vertex {
+typedef struct EndingDrawTexturedQuadVertex {
     f32 x, y, z, u, v;
     u32 color;
-} Fn801C8CC0Vertex;
+} EndingDrawTexturedQuadVertex;
 
 
-extern void render_texture_select_list(Fn801C8CC0Table *table);
+extern void render_texture_select_list(EndingDrawTexturedQuadTable *table);
 extern void render_texture_bind_by_key(void *data);
-extern void primitive_textured_strip_2d(Fn801C8CC0Vertex *vertices, u32 count, u32 flags);
+extern void primitive_textured_strip_2d(EndingDrawTexturedQuadVertex *vertices, u32 count, u32 flags);
 
-void ending_draw_textured_quad(Fn801C8CC0Table *table, Fn801C8CC0Size *size, u32 color,
+void ending_draw_textured_quad(EndingDrawTexturedQuadTable *table, EndingDrawTexturedQuadSize *size, u32 color,
                  u16 index, u32 flags, f32 x, f32 y, f32 z) {
-    Fn801C8CC0Vertex out[4];
-    Fn801C8CC0Texture *texture;
+    EndingDrawTexturedQuadVertex out[4];
+    EndingDrawTexturedQuadTexture *texture;
 
     texture = table->entries[index].texture;
     render_texture_select_list(table);

@@ -3,43 +3,43 @@ typedef unsigned int u32;
 typedef struct {
     char pad0[0xC];
     void *unkC;
-} fn_80038774_arg0;
+} BattleCommandStageLight2StartArg0;
 
 typedef struct {
     char pad0[0x4C];
     void *unk4C;
-} fn_80038774_inner;
+} BattleCommandStageLight2StartInner;
 
 typedef struct {
     char pad0[0x24];
-    fn_80038774_inner *unk24;
-} fn_80038774_arg1;
+    BattleCommandStageLight2StartInner *unk24;
+} BattleCommandStageLight2StartArg1;
 
 typedef struct {
     char pad0[0x1C4];
     int unk1C4;
-} fn_80038774_globals;
+} BattleCommandStageLight2StartGlobals;
 
 typedef struct {
     char pad0[0x4];
-    fn_80038774_arg1 *unk4;
+    BattleCommandStageLight2StartArg1 *unk4;
     char pad8[0xE8];
     void *unkF0;
-} fn_80038774_payload;
+} BattleCommandStageLight2StartPayload;
 
 typedef struct {
     char pad0[0x24];
-    fn_80038774_payload *unk24;
-} fn_80038774_node;
+    BattleCommandStageLight2StartPayload *unk24;
+} BattleCommandStageLight2StartNode;
 
 extern void *task_layer4;
-extern fn_80038774_globals battle_state;
+extern BattleCommandStageLight2StartGlobals battle_state;
 extern char battle_task_null_message[];
 extern char battle_task_misaligned_message[];
 
 extern int battle_command_params_apply_to_actor(void *arg0, void *arg1);
 extern void battle_command_stage_light2_task(void);
-extern fn_80038774_node *task_set_task(void *arg0, void (*arg1)(void));
+extern BattleCommandStageLight2StartNode *task_set_task(void *arg0, void (*arg1)(void));
 extern void debug_print_compiled_out(char *fmt, ...);
 extern void arena_allocate_filled(void *arg0, int arg1, int arg2);
 
@@ -48,13 +48,13 @@ extern void arena_allocate_filled(void *arg0, int arg1, int arg2);
  * battle_match_dispatch_group3_handler): when the params (entry +0xC) apply to the context actor,
  * starts a battle_command_stage_light2_task task with a 0xF4-byte payload and returns 1; else 0.
  */
-int battle_command_stage_light2_start(fn_80038774_arg0 *arg0, fn_80038774_arg1 *arg1) {
+int battle_command_stage_light2_start(BattleCommandStageLight2StartArg0 *arg0, BattleCommandStageLight2StartArg1 *arg1) {
     void *unk4C = arg1->unk24->unk4C;
     void *unkC = arg0->unkC;
 
     /* Target applicability of params vs actor (context +0x24 -> +0x4C). */
     if (battle_command_params_apply_to_actor(unkC, unk4C) != 0) {
-        fn_80038774_node *node = task_set_task(task_layer4, battle_command_stage_light2_task);
+        BattleCommandStageLight2StartNode *node = task_set_task(task_layer4, battle_command_stage_light2_task);
         /* debug_print_compiled_out is an empty diagnostic stub: failures fall through. */
         if (node == 0) {
             debug_print_compiled_out(battle_task_null_message);
@@ -68,7 +68,7 @@ int battle_command_stage_light2_start(fn_80038774_arg0 *arg0, fn_80038774_arg1 *
         battle_state.unk1C4++;
         arena_allocate_filled(&node->unk24, 0xF4, 0);
         {
-            fn_80038774_payload *payload = node->unk24;
+            BattleCommandStageLight2StartPayload *payload = node->unk24;
             payload->unkF0 = unkC;
             payload->unk4 = arg1;
         }

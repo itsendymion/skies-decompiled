@@ -2,93 +2,93 @@ typedef signed short s16;
 typedef unsigned char u8;
 typedef unsigned int u32;
 
-typedef struct Fn80057BD0Vec3 {
+typedef struct BattleCommandHoldAtAttachmentTaskVec3 {
     float x;
     float y;
     float z;
-} Fn80057BD0Vec3;
+} BattleCommandHoldAtAttachmentTaskVec3;
 
-typedef struct Fn80057BD0Resource {
+typedef struct BattleCommandHoldAtAttachmentTaskResource {
     u8 pad_00[0xF0];
     u32 flags_F0;
     u8 pad_F4[0x108];
     void *handle_1FC;
-} Fn80057BD0Resource;
+} BattleCommandHoldAtAttachmentTaskResource;
 
-typedef struct Fn80057BD0Middle {
+typedef struct BattleCommandHoldAtAttachmentTaskMiddle {
     u8 pad_00[0x1C];
-    Fn80057BD0Vec3 vector_1C;
+    BattleCommandHoldAtAttachmentTaskVec3 vector_1C;
     u32 words_28[3];
     u8 pad_34[0x18];
-    Fn80057BD0Resource *resource_4C;
-} Fn80057BD0Middle;
+    BattleCommandHoldAtAttachmentTaskResource *resource_4C;
+} BattleCommandHoldAtAttachmentTaskMiddle;
 
-typedef struct Fn80057BD0Object {
+typedef struct BattleCommandHoldAtAttachmentTaskObject {
     u8 pad_00[0x24];
-    Fn80057BD0Middle *middle_24;
-} Fn80057BD0Object;
+    BattleCommandHoldAtAttachmentTaskMiddle *middle_24;
+} BattleCommandHoldAtAttachmentTaskObject;
 
-typedef struct Fn80057BD0Config {
+typedef struct BattleCommandHoldAtAttachmentTaskConfig {
     u8 pad_00[0x10];
     u32 flags_10;
     u8 pad_14[0x04];
     s16 first_18;
     s16 second_1A;
     s16 callback_1C;
-} Fn80057BD0Config;
+} BattleCommandHoldAtAttachmentTaskConfig;
 
-typedef struct Fn80057BD0Payload {
+typedef struct BattleCommandHoldAtAttachmentTaskPayload {
     s16 count_00;
     u8 pad_02[0x02];
-    Fn80057BD0Object *object_04;
+    BattleCommandHoldAtAttachmentTaskObject *object_04;
     void *handle_08;
-    Fn80057BD0Vec3 vector_0C;
+    BattleCommandHoldAtAttachmentTaskVec3 vector_0C;
     u32 words_18[3];
-    Fn80057BD0Config *config_24;
+    BattleCommandHoldAtAttachmentTaskConfig *config_24;
     int ready_28;
-} Fn80057BD0Payload;
+} BattleCommandHoldAtAttachmentTaskPayload;
 
-typedef struct Fn80057BD0Task {
+typedef struct BattleCommandHoldAtAttachmentTaskTask {
     u8 pad_00[0x18];
     u8 flags_18;
     u8 state_19;
     u8 pad_1A[0x0A];
-    Fn80057BD0Payload *payload_24;
-} Fn80057BD0Task;
+    BattleCommandHoldAtAttachmentTaskPayload *payload_24;
+} BattleCommandHoldAtAttachmentTaskTask;
 
-typedef struct Fn80057BD0Globals {
+typedef struct BattleCommandHoldAtAttachmentTaskGlobals {
     u8 pad_00[0x1C4];
     int pending_1C4;
-} Fn80057BD0Globals;
+} BattleCommandHoldAtAttachmentTaskGlobals;
 
-typedef struct Fn80057BD0GlobalInner {
+typedef struct BattleCommandHoldAtAttachmentTaskGlobalInner {
     u8 pad_00[0x3C];
     u32 flags_3C;
-} Fn80057BD0GlobalInner;
+} BattleCommandHoldAtAttachmentTaskGlobalInner;
 
-typedef struct Fn80057BD0GlobalRoot {
+typedef struct BattleCommandHoldAtAttachmentTaskGlobalRoot {
     u8 pad_00[0x24];
-    Fn80057BD0GlobalInner *inner_24;
-} Fn80057BD0GlobalRoot;
+    BattleCommandHoldAtAttachmentTaskGlobalInner *inner_24;
+} BattleCommandHoldAtAttachmentTaskGlobalRoot;
 
-extern Fn80057BD0Globals battle_state;
-extern Fn80057BD0GlobalRoot *lbl_80347394;
+extern BattleCommandHoldAtAttachmentTaskGlobals battle_state;
+extern BattleCommandHoldAtAttachmentTaskGlobalRoot *lbl_80347394;
 extern u32 battle_attachment_hold_initial[3];
 
-extern Fn80057BD0Object *battle_character_resolve_partner(Fn80057BD0Object *object);
-extern void battle_effect_attachment_matrix_free(u32 flags, Fn80057BD0Object *object, u32 index,
+extern BattleCommandHoldAtAttachmentTaskObject *battle_character_resolve_partner(BattleCommandHoldAtAttachmentTaskObject *object);
+extern void battle_effect_attachment_matrix_free(u32 flags, BattleCommandHoldAtAttachmentTaskObject *object, u32 index,
                         void **handle);
-extern void battle_effect_attachment_matrix_create(u32 flags, Fn80057BD0Object *object, u32 index,
+extern void battle_effect_attachment_matrix_create(u32 flags, BattleCommandHoldAtAttachmentTaskObject *object, u32 index,
                         void **handle);
 extern void battle_vector_copy_words(u32 *source, u32 *destination);
 extern void battle_point_transform_optional(void *source, void *destination, void *handle);
-extern void battle_vector_copy(Fn80057BD0Vec3 *source, Fn80057BD0Vec3 *destination);
-extern void battle_command_task_abort_check(Fn80057BD0Config *config, u8 *state);
+extern void battle_vector_copy(BattleCommandHoldAtAttachmentTaskVec3 *source, BattleCommandHoldAtAttachmentTaskVec3 *destination);
+extern void battle_command_task_abort_check(BattleCommandHoldAtAttachmentTaskConfig *config, u8 *state);
 
-void battle_command_hold_at_attachment_task(Fn80057BD0Task *task) {
-    Fn80057BD0Payload *payload = task->payload_24;
-    Fn80057BD0Object *object = battle_character_resolve_partner(payload->object_04);
-    Fn80057BD0Resource *resource = object->middle_24->resource_4C;
+void battle_command_hold_at_attachment_task(BattleCommandHoldAtAttachmentTaskTask *task) {
+    BattleCommandHoldAtAttachmentTaskPayload *payload = task->payload_24;
+    BattleCommandHoldAtAttachmentTaskObject *object = battle_character_resolve_partner(payload->object_04);
+    BattleCommandHoldAtAttachmentTaskResource *resource = object->middle_24->resource_4C;
 
     switch (task->state_19) {
     case 0:

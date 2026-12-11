@@ -3,22 +3,22 @@ typedef signed int s32;
 typedef unsigned char u8;
 typedef unsigned int u32;
 
-typedef struct Fn800594CCTask {
+typedef struct BattleCharacterReadFilesAheadTask {
     u8 pad_00[0x18];
     u8 flags_18;
     u8 state_19;
     u8 pad_1A[0x0A];
     void *payload_24;
-} Fn800594CCTask;
+} BattleCharacterReadFilesAheadTask;
 
-typedef struct Fn800594CCPayload {
+typedef struct BattleCharacterReadFilesAheadPayload {
     u8 pad_00[0x10];
     s16 index_10;
     u8 pad_12[0x02];
     void *operation_14;
-} Fn800594CCPayload;
+} BattleCharacterReadFilesAheadPayload;
 
-typedef struct Fn800594CCGlobal {
+typedef struct BattleCharacterReadFilesAheadGlobal {
     u8 pad_00[0x6C];
     u32 flags_6C;
     u8 pad_70[0x88];
@@ -26,24 +26,24 @@ typedef struct Fn800594CCGlobal {
     void *resource_FC;
     void *resource_100;
     void *resource_104;
-} Fn800594CCGlobal;
+} BattleCharacterReadFilesAheadGlobal;
 
-typedef struct Fn800594CCTableState {
+typedef struct BattleCharacterReadFilesAheadTableState {
     u8 pad_00[0x02];
     s16 value_02;
-} Fn800594CCTableState;
+} BattleCharacterReadFilesAheadTableState;
 
-typedef struct Fn800594CCTableObject {
+typedef struct BattleCharacterReadFilesAheadTableObject {
     u8 pad_00[0x24];
-    Fn800594CCTableState *state_24;
-} Fn800594CCTableObject;
+    BattleCharacterReadFilesAheadTableState *state_24;
+} BattleCharacterReadFilesAheadTableObject;
 
-extern Fn800594CCTableObject *battle_piece_tasks[];
-extern Fn800594CCGlobal battle_state;
+extern BattleCharacterReadFilesAheadTableObject *battle_piece_tasks[];
+extern BattleCharacterReadFilesAheadGlobal battle_state;
 extern const char battle_chara_file_format[];
 __declspec(section ".sdata2") extern const char lbl_8034884C[];
 
-extern void battle_resource_directory_prefix(char *out, Fn800594CCPayload *payload);
+extern void battle_resource_directory_prefix(char *out, BattleCharacterReadFilesAheadPayload *payload);
 extern int file_request_is_complete(void *operation);
 extern void *file_request_take_result(void *operation);
 extern void *file_request_queue_read(const char *path);
@@ -55,8 +55,8 @@ extern void battle_string_strip_extension(char *text);
 extern void battle_archive_load_all_models(void *resource);
 extern void arena_free_list0_clone(void *resource);
 
-void battle_character_read_files_ahead(Fn800594CCTask *task) {
-    Fn800594CCPayload *payload = task->payload_24;
+void battle_character_read_files_ahead(BattleCharacterReadFilesAheadTask *task) {
+    BattleCharacterReadFilesAheadPayload *payload = task->payload_24;
     const char *format = battle_chara_file_format;
     char scratch[0x10];
     char name[0x40];
@@ -95,7 +95,7 @@ void battle_character_read_files_ahead(Fn800594CCTask *task) {
         break;
     case 3:
         if (file_request_is_complete(payload->operation_14) == 1) {
-            Fn800594CCTableObject *object;
+            BattleCharacterReadFilesAheadTableObject *object;
 
             battle_state.resource_100 = file_request_take_result(payload->operation_14);
             object = battle_piece_tasks[payload->index_10];

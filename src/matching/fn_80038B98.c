@@ -3,58 +3,58 @@ typedef unsigned int u32;
 typedef struct {
     char pad0[0x8];
     void *unk8;
-} fn_80038B98_resource;
+} BattleCommandUpsmokeDxStartResource;
 
 typedef struct {
     char pad0[0xC];
-    fn_80038B98_resource *unkC;
-} fn_80038B98_arg0;
+    BattleCommandUpsmokeDxStartResource *unkC;
+} BattleCommandUpsmokeDxStartArg0;
 
 typedef struct {
     char pad0[0x4C];
     void *unk4C;
-} fn_80038B98_inner;
+} BattleCommandUpsmokeDxStartInner;
 
 typedef struct {
     char pad0[0x24];
-    fn_80038B98_inner *unk24;
-} fn_80038B98_arg1;
+    BattleCommandUpsmokeDxStartInner *unk24;
+} BattleCommandUpsmokeDxStartArg1;
 
 typedef struct {
     char pad0[0x1C4];
     int unk1C4;
-} fn_80038B98_globals;
+} BattleCommandUpsmokeDxStartGlobals;
 
 typedef struct {
     unsigned int words[0x13];
-} fn_80038B98_copy;
+} BattleCommandUpsmokeDxStartCopy;
 
 typedef struct {
     char pad0[0x8];
-    fn_80038B98_arg1 *unk8;
+    BattleCommandUpsmokeDxStartArg1 *unk8;
     char padC[0x4];
-    fn_80038B98_resource *unk10;
-} fn_80038B98_child;
+    BattleCommandUpsmokeDxStartResource *unk10;
+} BattleCommandUpsmokeDxStartChild;
 
 typedef struct {
-    fn_80038B98_copy copy;
-    fn_80038B98_child *unk4C;
-} fn_80038B98_payload;
+    BattleCommandUpsmokeDxStartCopy copy;
+    BattleCommandUpsmokeDxStartChild *unk4C;
+} BattleCommandUpsmokeDxStartPayload;
 
 typedef struct {
     char pad0[0x24];
-    fn_80038B98_payload *unk24;
-} fn_80038B98_node;
+    BattleCommandUpsmokeDxStartPayload *unk24;
+} BattleCommandUpsmokeDxStartNode;
 
 extern void *task_layer4;
-extern fn_80038B98_globals battle_state;
+extern BattleCommandUpsmokeDxStartGlobals battle_state;
 extern char battle_task_null_message[];
 extern char battle_task_misaligned_message[];
 
-extern int battle_command_params_apply_to_actor(fn_80038B98_resource *arg0, void *arg1);
-extern void battle_model_reference_load_by_id(void *arg0, fn_80038B98_copy *arg1);
+extern int battle_command_params_apply_to_actor(BattleCommandUpsmokeDxStartResource *arg0, void *arg1);
+extern void battle_model_reference_load_by_id(void *arg0, BattleCommandUpsmokeDxStartCopy *arg1);
 extern void battle_command_particle_burst_task(void);
-extern fn_80038B98_node *task_set_task(void *arg0, void (*arg1)(void));
+extern BattleCommandUpsmokeDxStartNode *task_set_task(void *arg0, void (*arg1)(void));
 extern void debug_print_compiled_out(char *fmt, ...);
 extern void arena_allocate_filled(void *arg0, int arg1, int arg2);
 
@@ -63,14 +63,14 @@ extern void arena_allocate_filled(void *arg0, int arg1, int arg2);
  * battle_match_dispatch_group3_handler): when the params (entry +0xC) apply to the context actor,
  * starts a battle_command_particle_burst_task task with a 0x58-byte payload and returns 1; else 0.
  */
-int battle_command_upsmoke_dx_start(fn_80038B98_arg0 *arg0, fn_80038B98_arg1 *arg1) {
-    fn_80038B98_resource *resource = arg0->unkC;
+int battle_command_upsmoke_dx_start(BattleCommandUpsmokeDxStartArg0 *arg0, BattleCommandUpsmokeDxStartArg1 *arg1) {
+    BattleCommandUpsmokeDxStartResource *resource = arg0->unkC;
     void *unk4C = arg1->unk24->unk4C;
 
     /* Target applicability of params vs actor (context +0x24 -> +0x4C). */
     if (battle_command_params_apply_to_actor(resource, unk4C) != 0) {
-        fn_80038B98_copy copy;
-        fn_80038B98_node *node;
+        BattleCommandUpsmokeDxStartCopy copy;
+        BattleCommandUpsmokeDxStartNode *node;
 
         /* 0x4C-byte record for the id at params +0x8. */
         battle_model_reference_load_by_id(resource->unk8, &copy);
@@ -88,8 +88,8 @@ int battle_command_upsmoke_dx_start(fn_80038B98_arg0 *arg0, fn_80038B98_arg1 *ar
         battle_state.unk1C4++;
         arena_allocate_filled(&node->unk24, 0x58, 0);
         {
-            fn_80038B98_payload *payload = node->unk24;
-            fn_80038B98_child *child;
+            BattleCommandUpsmokeDxStartPayload *payload = node->unk24;
+            BattleCommandUpsmokeDxStartChild *child;
 
             payload->copy = copy;
             arena_allocate_filled(&payload->unk4C, 0x14, 0);

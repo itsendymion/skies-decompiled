@@ -14,7 +14,7 @@ typedef struct Rotation3 {
     int z;
 } Rotation3;
 
-typedef struct Fn80153060Model {
+typedef struct ShipTimedAttachmentUpdateModel {
     char pad0[0x38];
     float posX;
     float posY;
@@ -22,19 +22,19 @@ typedef struct Fn80153060Model {
     int rotX;
     int rotY;
     int rotZ;
-} Fn80153060Model;
+} ShipTimedAttachmentUpdateModel;
 
-typedef struct Fn80153060Entry {
+typedef struct ShipTimedAttachmentUpdateEntry {
     char pad0[0x24];
-    Fn80153060Model *model;
-} Fn80153060Entry;
+    ShipTimedAttachmentUpdateModel *model;
+} ShipTimedAttachmentUpdateEntry;
 
-typedef struct Fn80153060State {
+typedef struct ShipTimedAttachmentUpdateState {
     char pad0[0x4];
     void *handle;
     int timer;
-    Fn80153060Entry *entry;
-} Fn80153060State;
+    ShipTimedAttachmentUpdateEntry *entry;
+} ShipTimedAttachmentUpdateState;
 
 extern Vec3 ship_attachment_offset;
 extern Vec3 ship_attachment_zero;
@@ -48,13 +48,13 @@ extern void direction_to_masked_rotation(Rotation3 *out, Vec3 *vector);
 /* Per-frame update of a timed attachment: counts the timer down, places the
  * attached model at matrix * (0, 0, 0.1) facing back along the matrix's +Z axis,
  * and ends the attachment (script_request_queue) when the timer expires. */
-void ship_timed_attachment_update(Fn80153060State *self, void *matrix) {
+void ship_timed_attachment_update(ShipTimedAttachmentUpdateState *self, void *matrix) {
     /* ship_attachment_offset = (0, 0, 0.1f); ship_attachment_zero = zeros */
     Vec3 in = ship_attachment_offset;
     Vec3 out = ship_attachment_zero;
     Rotation3 rotation;
     Matrix34 localMatrix;
-    Fn80153060Entry *entry = self->entry;
+    ShipTimedAttachmentUpdateEntry *entry = self->entry;
 
     if (entry != 0 && entry->model != 0 && self->timer != 0) {
         self->timer--;

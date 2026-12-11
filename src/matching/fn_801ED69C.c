@@ -24,14 +24,14 @@ typedef struct CountRecord {
     u32 count_2C;
 } CountRecord;
 
-typedef struct Fn801ED69CController {
+typedef struct FieldPuzzleLeadPlanApproachController {
     u8 pad_00[0x10];
     CountRecord *record_10;
     u8 pad_14[0x30];
     Vec3f position_44;
-} Fn801ED69CController;
+} FieldPuzzleLeadPlanApproachController;
 
-typedef struct Fn801ED69CObject {
+typedef struct FieldPuzzleLeadPlanApproachObject {
     u8 pad_0000[0x38];
     Vec3f position_38;
     u8 pad_0044[0x18];
@@ -44,7 +44,7 @@ typedef struct Fn801ED69CObject {
     u8 pad_016A[6];
     u16 field_170;
     u8 pad_0172[0x56];
-    Fn801ED69CController *controller_1C8;
+    FieldPuzzleLeadPlanApproachController *controller_1C8;
     u8 pad_01CC[0x30];
     s16 field_1FC;
     u8 pad_01FE[0xE];
@@ -52,7 +52,7 @@ typedef struct Fn801ED69CObject {
     u8 pad_0210[0xC];
     u8 field_21C;
     u8 state_21D;
-} Fn801ED69CObject;
+} FieldPuzzleLeadPlanApproachObject;
 
 extern const f32 lbl_8034C020;
 extern const f32 lbl_8034C028;
@@ -67,12 +67,12 @@ extern f32 points_distance(const Vec3f *left, const Vec3f *right);
 extern s32 points_within_xz_distance(Vec3f *left, Vec3f *right, f32 distance);
 extern void record_rotation_between_points(Vec3f *left, Vec3f *right, void *output);
 extern void actor_record_rotation_angles(void *object, Vec3i *output);
-extern void actor_record_motion_restart(Fn801ED69CObject *object, u32 value);
-extern s32 route_parameter_count_at_least(Fn801ED69CObject *object, u32 threshold);
+extern void actor_record_motion_restart(FieldPuzzleLeadPlanApproachObject *object, u32 value);
+extern s32 route_parameter_count_at_least(FieldPuzzleLeadPlanApproachObject *object, u32 threshold);
 extern s32 game_rand(void);
-extern s32 actor_pick_direction_near(Fn801ED69CObject *object, s32 value, u8 enabled);
+extern s32 actor_pick_direction_near(FieldPuzzleLeadPlanApproachObject *object, s32 value, u8 enabled);
 
-static inline void set_action(Fn801ED69CObject *object, u16 action)
+static inline void set_action(FieldPuzzleLeadPlanApproachObject *object, u16 action)
 {
     if (object) {
         object->field_170 = action;
@@ -80,14 +80,14 @@ static inline void set_action(Fn801ED69CObject *object, u16 action)
     }
 }
 
-static inline void change_action(Fn801ED69CObject *object, u16 action)
+static inline void change_action(FieldPuzzleLeadPlanApproachObject *object, u16 action)
 {
     if (object && action != object->field_170) {
         set_action(object, action);
     }
 }
 
-static inline void stop_for_action(Fn801ED69CObject *object, u8 action)
+static inline void stop_for_action(FieldPuzzleLeadPlanApproachObject *object, u8 action)
 {
     if (object) {
         object->position_5C.x = lbl_8034C020;
@@ -100,7 +100,7 @@ static inline void stop_for_action(Fn801ED69CObject *object, u8 action)
     }
 }
 
-static inline s32 beyond_route_limit(Fn801ED69CObject *object)
+static inline s32 beyond_route_limit(FieldPuzzleLeadPlanApproachObject *object)
 {
     struct RouteLimitQuery {
         s32 ready;
@@ -126,7 +126,7 @@ static inline s32 beyond_route_limit(Fn801ED69CObject *object)
     return query.chase;
 }
 
-static inline u8 pick_action(Fn801ED69CObject *object)
+static inline u8 pick_action(FieldPuzzleLeadPlanApproachObject *object)
 {
     u8 action;
 
@@ -137,7 +137,7 @@ static inline u8 pick_action(Fn801ED69CObject *object)
     return action;
 }
 
-static inline void look_toward(Fn801ED69CObject *object, Fn801ED69CController *controller,
+static inline void look_toward(FieldPuzzleLeadPlanApproachObject *object, FieldPuzzleLeadPlanApproachController *controller,
                                Vec3i *output)
 {
     if (object != 0 && controller != 0 && output != 0) {
@@ -145,7 +145,7 @@ static inline void look_toward(Fn801ED69CObject *object, Fn801ED69CController *c
     }
 }
 
-static inline u8 relative_sector(Fn801ED69CObject *object, s32 heading)
+static inline u8 relative_sector(FieldPuzzleLeadPlanApproachObject *object, s32 heading)
 {
     Vec3i current;
     s8 sector;
@@ -165,14 +165,14 @@ static inline u8 relative_sector(Fn801ED69CObject *object, s32 heading)
     return result;
 }
 
-static inline void face_controller(Fn801ED69CObject *object, Vec3i *output)
+static inline void face_controller(FieldPuzzleLeadPlanApproachObject *object, Vec3i *output)
 {
     if (object != 0 && object->controller_1C8 != 0 && output != 0) {
         record_rotation_between_points(&object->position_38, &object->controller_1C8->position_44, output);
     }
 }
 
-static inline u8 target_sector(Fn801ED69CObject *object, Fn801ED69CController *controller)
+static inline u8 target_sector(FieldPuzzleLeadPlanApproachObject *object, FieldPuzzleLeadPlanApproachController *controller)
 {
     Vec3i look;
     u8 result;
@@ -185,7 +185,7 @@ static inline u8 target_sector(Fn801ED69CObject *object, Fn801ED69CController *c
     return result;
 }
 
-static inline s32 sector_heading(Fn801ED69CObject *object, u8 sector)
+static inline s32 sector_heading(FieldPuzzleLeadPlanApproachObject *object, u8 sector)
 {
     Vec3i current;
     s32 result;
@@ -199,7 +199,7 @@ static inline s32 sector_heading(Fn801ED69CObject *object, u8 sector)
     return result;
 }
 
-static inline u16 turn(Fn801ED69CObject *object, s32 result, u8 mode)
+static inline u16 turn(FieldPuzzleLeadPlanApproachObject *object, s32 result, u8 mode)
 {
     struct TurnState {
         u16 state;
@@ -222,7 +222,7 @@ static inline u16 turn(Fn801ED69CObject *object, s32 result, u8 mode)
     return turn.state;
 }
 
-static inline s32 chase_target(Fn801ED69CObject *object)
+static inline s32 chase_target(FieldPuzzleLeadPlanApproachObject *object)
 {
     s32 result;
 
@@ -233,7 +233,7 @@ static inline s32 chase_target(Fn801ED69CObject *object)
     return result;
 }
 
-u16 field_puzzle_lead_plan_approach(Fn801ED69CObject *object, s32 force)
+u16 field_puzzle_lead_plan_approach(FieldPuzzleLeadPlanApproachObject *object, s32 force)
 {
     Vec3i direction;
     f32 distance;

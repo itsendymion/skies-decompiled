@@ -1,7 +1,7 @@
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn80018B80Context {
+typedef struct BattleCharacterPushDrawContextContext {
     u32 flags_00;
     u32 mask_04;
     u32 flags_08;
@@ -12,9 +12,9 @@ typedef struct Fn80018B80Context {
     u32 word_1C;
     u32 word_20;
     u32 word_24;
-} Fn80018B80Context;
+} BattleCharacterPushDrawContextContext;
 
-typedef struct Fn80018B80Arg {
+typedef struct BattleCharacterPushDrawContextArg {
     f32 field_00;
     f32 field_04;
     f32 field_08;
@@ -26,21 +26,21 @@ typedef struct Fn80018B80Arg {
     int flag_28;
     u32 word_2C;
     int flag_30;
-} Fn80018B80Arg;
+} BattleCharacterPushDrawContextArg;
 
 extern void *lbl_80347394;
 extern f32 lbl_80348294;
 
-extern void draw_context_copy_current(Fn80018B80Context *context);
-extern int draw_context_push(Fn80018B80Context *context);
-extern void battle_object_submit_glow(Fn80018B80Arg *arg0);
+extern void draw_context_copy_current(BattleCharacterPushDrawContextContext *context);
+extern int draw_context_push(BattleCharacterPushDrawContextContext *context);
+extern void battle_object_submit_glow(BattleCharacterPushDrawContextArg *arg0);
 
 /* Pushes the draw context for the display block at arg0 (state + 0x164):
    copies its four floats and words into the current template record and
    applies the colour effect when +0x30 is set. Returns 0 when the stack is
    full; the caller pops with draw_context_pop. */
-int battle_character_push_draw_context(Fn80018B80Arg *arg0) {
-    Fn80018B80Context context;
+int battle_character_push_draw_context(BattleCharacterPushDrawContextArg *arg0) {
+    BattleCharacterPushDrawContextContext context;
 
     draw_context_copy_current(&context);
     context.flags_00 |= 0x800;

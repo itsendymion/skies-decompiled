@@ -1,20 +1,20 @@
-typedef struct Fn801096FCNode {
+typedef struct FieldDataRegisterNode {
     int id00;
     void *value04;
     int field08;
     char name0C[0x20];
     int mode2C;
-    struct Fn801096FCNode *next30;
-} Fn801096FCNode;
+    struct FieldDataRegisterNode *next30;
+} FieldDataRegisterNode;
 
 extern unsigned int field_data_registry_count;
-extern Fn801096FCNode *field_data_registry;
+extern FieldDataRegisterNode *field_data_registry;
 extern int fn_8025EF88(const char *first, const char *second);
 extern void *arena_allocate_tracked(unsigned int size);
 extern void file_path_join_or_split(const char *source, int zero, char *destination);
 
-Fn801096FCNode *field_data_register(int mode, int id, void *value, const char *name) {
-    Fn801096FCNode *node;
+FieldDataRegisterNode *field_data_register(int mode, int id, void *value, const char *name) {
+    FieldDataRegisterNode *node;
 
     node = field_data_registry;
     while (node != 0) {

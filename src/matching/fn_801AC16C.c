@@ -2,11 +2,11 @@ typedef signed int s32;
 typedef unsigned char u8;
 typedef float f32;
 
-typedef struct Fn801AC16CPayload24 {
+typedef struct DiscoveryDetailWindowTaskPayload24 {
     u8 mode;
-} Fn801AC16CPayload24;
+} DiscoveryDetailWindowTaskPayload24;
 
-typedef struct Fn801AC16CPayload28 {
+typedef struct DiscoveryDetailWindowTaskPayload28 {
     f32 field_00;
     f32 field_04;
     f32 field_08;
@@ -19,17 +19,17 @@ typedef struct Fn801AC16CPayload28 {
     f32 field_38;
     u8 pad_3c[0x10];
     void *field_4c;
-} Fn801AC16CPayload28;
+} DiscoveryDetailWindowTaskPayload28;
 
-typedef struct Fn801AC16CTask {
+typedef struct DiscoveryDetailWindowTaskTask {
     u8 pad_00[0x18];
     u8 flags_18;
     u8 state_19;
     u8 pad_1a[0x0a];
-    Fn801AC16CPayload24 *payload_24;
-    Fn801AC16CPayload28 *payload_28;
+    DiscoveryDetailWindowTaskPayload24 *payload_24;
+    DiscoveryDetailWindowTaskPayload28 *payload_28;
     s32 field_2c;
-} Fn801AC16CTask;
+} DiscoveryDetailWindowTaskTask;
 
 extern char lbl_803082D0[];
 extern char lbl_802B7BC4[];
@@ -39,8 +39,8 @@ extern const f32 lbl_8034B894;
 extern const f32 lbl_8034B898;
 extern const f32 lbl_8034B8B4;
 
-extern void panel_record_step(Fn801AC16CPayload28 *payload);
-extern void panel_record_update_corners(Fn801AC16CPayload28 *payload);
+extern void panel_record_step(DiscoveryDetailWindowTaskPayload28 *payload);
+extern void panel_record_update_corners(DiscoveryDetailWindowTaskPayload28 *payload);
 extern void menu_sprites_draw_run(
     void *arg0,
     void *arg1,
@@ -57,8 +57,8 @@ extern void text_colour_stack_pop(s32 amount);
 extern void text_colour_stack_push(void);
 extern void text_queue_at_position(s32 x, s32 y, void *text);
 
-void discovery_detail_window_task(Fn801AC16CTask *self) {
-    Fn801AC16CPayload28 *payload;
+void discovery_detail_window_task(DiscoveryDetailWindowTaskTask *self) {
+    DiscoveryDetailWindowTaskPayload28 *payload;
     f32 saved;
     s32 x;
     s32 y;

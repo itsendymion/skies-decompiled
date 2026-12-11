@@ -5,59 +5,59 @@ typedef unsigned short u16;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn80207A40Object {
+typedef struct ScriptCmdCreateEventObjectObject {
     u32 state;
     u8 pad_04[0x14];
     u16 identifier;
     u8 pad_1A[0x2A];
-} Fn80207A40Object;
+} ScriptCmdCreateEventObjectObject;
 
-typedef struct Fn80207A40State {
+typedef struct ScriptCmdCreateEventObjectState {
     u8 pad_00[8];
     s32 handle;
-    Fn80207A40Object *object_0C;
+    ScriptCmdCreateEventObjectObject *object_0C;
     s16 retry_count;
     u8 pad_12[0xA];
     u8 *cursor;
     u32 type;
     u32 identifier;
     u32 tagged_id;
-    Fn80207A40Object *object_2C;
-    Fn80207A40Object *object_30;
-} Fn80207A40State;
+    ScriptCmdCreateEventObjectObject *object_2C;
+    ScriptCmdCreateEventObjectObject *object_30;
+} ScriptCmdCreateEventObjectState;
 
-typedef struct Fn80207A40GlobalEntry {
+typedef struct ScriptCmdCreateEventObjectGlobalEntry {
     s32 active;
     u32 identifier;
-} Fn80207A40GlobalEntry;
+} ScriptCmdCreateEventObjectGlobalEntry;
 
-typedef struct Fn80207A40Global {
+typedef struct ScriptCmdCreateEventObjectGlobal {
     u8 pad_00[0x18];
-    Fn80207A40GlobalEntry entries[0x100];
-} Fn80207A40Global;
+    ScriptCmdCreateEventObjectGlobalEntry entries[0x100];
+} ScriptCmdCreateEventObjectGlobal;
 
 __declspec(section ".sdata2") extern const f32 lbl_8034C1E0;
 extern char lbl_802D50D8[];
 extern char lbl_802D50FC[];
-extern Fn80207A40Global field_script_state;
+extern ScriptCmdCreateEventObjectGlobal field_script_state;
 
 extern f32 script_eval_expression(u8 **cursor);
 extern void debug_print_compiled_out(char *format, ...);
 extern s16 script_slot_find_by_id(u16 identifier);
 extern void *field_message_post(u32 type, u32 identifier, u32 tagged_id,
-                         Fn80207A40Object *object);
-extern Fn80207A40Object *script_object_post_tag0d(Fn80207A40State *state, u32 identifier);
+                         ScriptCmdCreateEventObjectObject *object);
+extern ScriptCmdCreateEventObjectObject *script_object_post_tag0d(ScriptCmdCreateEventObjectState *state, u32 identifier);
 extern s32 script_task_queue_tag0d(u32 identifier);
 
-s32 script_cmd_create_event_object(u32 flags, Fn80207A40State *state)
+s32 script_cmd_create_event_object(u32 flags, ScriptCmdCreateEventObjectState *state)
 {
     u16 flag_bits;
     u8 *cursor;
     s32 value;
     s32 i;
     s16 index;
-    Fn80207A40Object *object;
-    Fn80207A40Object *cleanup_object;
+    ScriptCmdCreateEventObjectObject *object;
+    ScriptCmdCreateEventObjectObject *cleanup_object;
 
     flag_bits = (u16)flags;
 

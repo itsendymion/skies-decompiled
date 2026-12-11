@@ -5,15 +5,15 @@ typedef signed int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn8011226CVector {
+typedef struct ShipMotionGroundTestVector {
     f32 x;
     f32 y;
     f32 z;
-} Fn8011226CVector;
+} ShipMotionGroundTestVector;
 
-typedef struct Fn8011226CState {
+typedef struct ShipMotionGroundTestState {
     u8 pad_000[0x38];
-    Fn8011226CVector position_038;
+    ShipMotionGroundTestVector position_038;
     s32 rotation_044;
     s32 rotation_048;
     s32 rotation_04C;
@@ -28,66 +28,66 @@ typedef struct Fn8011226CState {
     s16 field_16C;
     u8 pad_16E[0x4A];
     void *field_1B8;
-} Fn8011226CState;
+} ShipMotionGroundTestState;
 
-typedef struct Fn8011226CAnimation {
+typedef struct ShipMotionGroundTestAnimation {
     u8 pad_00[4];
     u32 frame_count_04;
-} Fn8011226CAnimation;
+} ShipMotionGroundTestAnimation;
 
-typedef struct Fn8011226COutput {
-    Fn8011226CVector position;
+typedef struct ShipMotionGroundTestOutput {
+    ShipMotionGroundTestVector position;
     s32 rotation[3];
     u8 pad_18[0x0C];
-} Fn8011226COutput;
+} ShipMotionGroundTestOutput;
 
-typedef struct Fn8011226CSnapshot {
-    Fn8011226CVector position;
+typedef struct ShipMotionGroundTestSnapshot {
+    ShipMotionGroundTestVector position;
     s32 rotation[3];
     u8 pad_18[0x0C];
-} Fn8011226CSnapshot;
+} ShipMotionGroundTestSnapshot;
 
-typedef struct Fn8011226CInner {
+typedef struct ShipMotionGroundTestInner {
     s32 type_00;
     u8 pad_04[0x20];
     s32 value_24;
-} Fn8011226CInner;
+} ShipMotionGroundTestInner;
 
-typedef struct Fn8011226CMiddle {
+typedef struct ShipMotionGroundTestMiddle {
     u8 pad_00[0x10];
-    Fn8011226CInner *field_10;
-} Fn8011226CMiddle;
+    ShipMotionGroundTestInner *field_10;
+} ShipMotionGroundTestMiddle;
 
-typedef struct Fn8011226CContainer {
+typedef struct ShipMotionGroundTestContainer {
     u8 pad_000[0x1C8];
-    Fn8011226CMiddle *field_1C8;
-} Fn8011226CContainer;
+    ShipMotionGroundTestMiddle *field_1C8;
+} ShipMotionGroundTestContainer;
 
-typedef struct Fn8011226CRoot {
+typedef struct ShipMotionGroundTestRoot {
     u8 pad_00[4];
-    Fn8011226CContainer *field_04;
-} Fn8011226CRoot;
+    ShipMotionGroundTestContainer *field_04;
+} ShipMotionGroundTestRoot;
 
 extern const f32 lbl_80349D44;
 extern u8 player_floor_probe_offsets[];
-extern Fn8011226CRoot *climb_end_volume;
+extern ShipMotionGroundTestRoot *climb_end_volume;
 
 extern void words_copy_block(void *destination, const void *source, s32 size);
 extern void render_matrix_set_identity(void *matrix);
 extern void render_matrix_translate(void *matrix, f32 x, f32 y, f32 z);
 extern void render_matrix_rotate_zyx(void *matrix, s32 x, s32 y, s32 z);
 extern void render_matrix_transform_point(void *matrix, const f32 *translation, void *position);
-extern void follower_sample_offset(Fn8011226COutput *output,
-                        Fn8011226CState *state,
-                        Fn8011226CAnimation *animation,
+extern void follower_sample_offset(ShipMotionGroundTestOutput *output,
+                        ShipMotionGroundTestState *state,
+                        ShipMotionGroundTestAnimation *animation,
                         f32 frame);
 extern void ground_floor_named_mesh(void *position, void *owner, s32 max, u16 value);
 extern s32 floor_probe_sample_points(s32 mode, void *position, void *data, void *owner);
 
-s32 ship_motion_ground_test(Fn8011226CState *state, Fn8011226CAnimation *animation) {
-    Fn8011226CSnapshot position_snapshot;
-    Fn8011226CSnapshot saved_position;
-    Fn8011226COutput output;
+s32 ship_motion_ground_test(ShipMotionGroundTestState *state, ShipMotionGroundTestAnimation *animation) {
+    ShipMotionGroundTestSnapshot position_snapshot;
+    ShipMotionGroundTestSnapshot saved_position;
+    ShipMotionGroundTestOutput output;
     f32 matrix[4][4];
     f32 zero[3];
     f32 frame;

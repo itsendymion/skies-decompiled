@@ -1,13 +1,13 @@
 typedef signed int s32;
 typedef float f32;
 
-typedef struct Fn80118540State {
+typedef struct RouteCommandResetState {
     s32 value_00;
     s32 limit_04;
     f32 values_08[6];
-} Fn80118540State;
+} RouteCommandResetState;
 
-extern Fn80118540State placement_command_block;
+extern RouteCommandResetState placement_command_block;
 extern const f32 lbl_80349E90;
 
 void route_command_reset(void) {

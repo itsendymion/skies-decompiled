@@ -4,32 +4,32 @@ typedef unsigned char u8;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn8016B1E4Sprite {
+typedef struct AltitudePanelDrawSprite {
     u8 pad_00[8];
     f32 base_08;
     u8 pad_0C[4];
     f32 y_10;
-} Fn8016B1E4Sprite;
+} AltitudePanelDrawSprite;
 
-typedef struct Fn8016B1E4Item {
+typedef struct AltitudePanelDrawItem {
     u8 pad_00[4];
-    Fn8016B1E4Sprite *sprite_04;
+    AltitudePanelDrawSprite *sprite_04;
     u8 pad_08[0x0C];
     f32 x_14;
     f32 y_18;
-} Fn8016B1E4Item;
+} AltitudePanelDrawItem;
 
-typedef struct Fn8016B1E4Arg {
-    Fn8016B1E4Item *list;
+typedef struct AltitudePanelDrawArg {
+    AltitudePanelDrawItem *list;
     f32 x;
     f32 y;
     u32 flags;
     u32 mode;
     f32 scale_x;
     f32 scale_y;
-} Fn8016B1E4Arg;
+} AltitudePanelDrawArg;
 
-typedef struct Fn8016B1E4Record {
+typedef struct AltitudePanelDrawRecord {
     s8 visible_00;
     u8 pad_01[3];
     f32 x_04;
@@ -39,32 +39,32 @@ typedef struct Fn8016B1E4Record {
     f32 span_28;
     u8 pad_2C[4];
     f32 offset_30;
-} Fn8016B1E4Record;
+} AltitudePanelDrawRecord;
 
-typedef struct Fn8016B1E4Owner {
+typedef struct AltitudePanelDrawOwner {
     u8 pad_00[0x24];
-    Fn8016B1E4Record *record_24;
-    Fn8016B1E4Item **items_28;
-} Fn8016B1E4Owner;
+    AltitudePanelDrawRecord *record_24;
+    AltitudePanelDrawItem **items_28;
+} AltitudePanelDrawOwner;
 
-extern Fn8016B1E4Owner *altitude_panel_node;
+extern AltitudePanelDrawOwner *altitude_panel_node;
 extern const f32 lbl_8034ABC8;
 extern const f32 lbl_8034ABCC;
 extern const f32 lbl_8034ABD0;
 extern const f32 lbl_8034ABD4;
 extern const f32 lbl_8034ABD8;
 
-extern void sprite_group_draw_slot0(Fn8016B1E4Arg *arg);
-extern void sprite_group_draw_slot1(Fn8016B1E4Arg *arg);
-extern void sprite_group_draw_slot2(Fn8016B1E4Arg *arg);
-extern void sprite_group_draw_slot3(Fn8016B1E4Arg *arg);
+extern void sprite_group_draw_slot0(AltitudePanelDrawArg *arg);
+extern void sprite_group_draw_slot1(AltitudePanelDrawArg *arg);
+extern void sprite_group_draw_slot2(AltitudePanelDrawArg *arg);
+extern void sprite_group_draw_slot3(AltitudePanelDrawArg *arg);
 
 void altitude_panel_draw(void)
 {
-    Fn8016B1E4Arg arg;
-    Fn8016B1E4Owner *owner;
-    Fn8016B1E4Record *record;
-    Fn8016B1E4Sprite *sprite;
+    AltitudePanelDrawArg arg;
+    AltitudePanelDrawOwner *owner;
+    AltitudePanelDrawRecord *record;
+    AltitudePanelDrawSprite *sprite;
     f32 saved_x;
     f32 saved_y;
     f32 scaled;

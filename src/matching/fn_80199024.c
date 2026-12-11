@@ -4,10 +4,10 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef float f32;
 
-typedef struct Fn80199024Node {
+typedef struct FieldMenuCreateMemberStatusPanelsNode {
     u8 pad_0[0x24];
     u8 *payload;
-} Fn80199024Node;
+} FieldMenuCreateMemberStatusPanelsNode;
 
 extern u8 *field_menu_root;
 extern u8 menu_screen_table[];
@@ -19,7 +19,7 @@ extern void status_panel_node_task(void);
 extern void status_panel_fill_member_record(void *arg0, u8 flag, s8 row, s8 column, s32 arg4);
 extern void status_panel_setup_state_by_mode(void *arg0, s8 row, s8 column, f32 value);
 extern void *arena_allocate_tracked(s32 size);
-extern Fn80199024Node *task_set_task(void *owner, void (*callback)(void));
+extern FieldMenuCreateMemberStatusPanelsNode *task_set_task(void *owner, void (*callback)(void));
 
 void field_menu_create_member_status_panels(void) {
     s32 i;
@@ -30,7 +30,7 @@ void field_menu_create_member_status_panels(void) {
         u8 flag;
         flag = game_progress[0x328 + i];
         for (j = 0; j < 5; j++) {
-            Fn80199024Node *node;
+            FieldMenuCreateMemberStatusPanelsNode *node;
             u8 *payload;
             u8 *inner;
             node = task_set_task(field_menu_root, status_panel_node_task);
@@ -61,7 +61,7 @@ void field_menu_create_member_status_panels(void) {
             *(f32 *)(payload + 0x40) = lbl_8034B484;
             *(s32 *)(payload + 0x44) = 0;
             *(u8 *)(payload + 0x49) = 0;
-            *(Fn80199024Node **)(global + 0x10 + (6 + i * 5 + j) * 4) = node;
+            *(FieldMenuCreateMemberStatusPanelsNode **)(global + 0x10 + (6 + i * 5 + j) * 4) = node;
             *(s32 *)(node->payload + 0x04) = 6 + i * 5 + j;
         }
     }

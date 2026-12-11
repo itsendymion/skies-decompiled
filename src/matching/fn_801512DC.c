@@ -3,19 +3,19 @@ typedef unsigned int u32;
 typedef unsigned short u16;
 typedef signed int s32;
 
-typedef struct Root801512DC {
+typedef struct ShipCameraSlotSetupRoot {
     u8 pad_00[4];
     u8 *field_04;
     u8 pad_08[0xA4];
     u8 *field_AC;
-} Root801512DC;
+} ShipCameraSlotSetupRoot;
 
-typedef struct Resource801512DC {
+typedef struct ShipCameraSlotSetupResource {
     u8 pad_00[0x1C8];
     u8 *field_1C8;
-} Resource801512DC;
+} ShipCameraSlotSetupResource;
 
-typedef struct Input801512DC {
+typedef struct ShipCameraSlotSetupInput {
     s32 field_00;
     s32 mode_04;
     s32 field_08;
@@ -33,10 +33,10 @@ typedef struct Input801512DC {
     float value_38;
     float value_3C;
     float value_40;
-} Input801512DC;
+} ShipCameraSlotSetupInput;
 
 extern void *memset(void *, int, u32);
-extern Root801512DC *route_owners[2];
+extern ShipCameraSlotSetupRoot *route_owners[2];
 extern void ship_input_limits_init(void *);
 extern void ship_camera_track_store_references(void *, void *, void *, void *, void *, void *);
 extern void ship_camera_clamp_parameter_banks(void *, int);
@@ -45,12 +45,12 @@ extern u8 *field_index_spawned_object(void *);
 extern void ship_diagnostic_format(char *, int);
 extern char ship_camera_setup_error[];
 
-void ship_camera_slot_setup(u8 *slot, Input801512DC *input) {
+void ship_camera_slot_setup(u8 *slot, ShipCameraSlotSetupInput *input) {
     u8 *state = slot + 0x20;
     u8 *limit;
-    Root801512DC *root;
-    Root801512DC *other;
-    Resource801512DC *resource;
+    ShipCameraSlotSetupRoot *root;
+    ShipCameraSlotSetupRoot *other;
+    ShipCameraSlotSetupResource *resource;
     u8 *first_data;
     u8 *second_data;
     u8 *object;
@@ -77,7 +77,7 @@ mode_zero:
         *(s32 *)(slot + 0x08) = input->index_0C;
         index = *(s32 *)(slot + 0x04);
         root = route_owners[index];
-        resource = (Resource801512DC *)root->field_AC;
+        resource = (ShipCameraSlotSetupResource *)root->field_AC;
         if (resource != 0) {
             limit = resource->field_1C8 + 0x44;
         }

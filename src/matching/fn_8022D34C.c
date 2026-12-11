@@ -6,9 +6,9 @@ typedef struct {
     s32 count; /* FOV ease: steps left (-1 = off), then current and target */
     f32 field_50;
     f32 field_54;
-} Fn8022D34CState;
+} CameraEaseFieldOfViewState;
 
-extern Fn8022D34CState live_camera;
+extern CameraEaseFieldOfViewState live_camera;
 extern f32 camera_field_of_view;
 
 /* Start a field-of-view ease from the current FOV to value over count
@@ -16,7 +16,7 @@ extern f32 camera_field_of_view;
 void camera_ease_field_of_view(s32 count, f32 value) {
     if (count > 0) {
         f32 field_50 = camera_field_of_view;
-        Fn8022D34CState *state = &live_camera;
+        CameraEaseFieldOfViewState *state = &live_camera;
 
         state->count = count;
         state->field_50 = field_50;

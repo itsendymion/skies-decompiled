@@ -2,17 +2,17 @@ typedef signed int s32;
 typedef float f32;
 typedef double f64;
 
-typedef struct Fn801514C4Object {
+typedef struct ShipCameraTrackStepObject {
     char pad_00[0x34];
     f32 values_34[12];
     f32 steps_64[12];
-} Fn801514C4Object;
+} ShipCameraTrackStepObject;
 
 
-extern void ship_camera_track_update(Fn801514C4Object *object);
-extern void ship_camera_clamp_parameter_banks(Fn801514C4Object *object, s32 mode);
+extern void ship_camera_track_update(ShipCameraTrackStepObject *object);
+extern void ship_camera_clamp_parameter_banks(ShipCameraTrackStepObject *object, s32 mode);
 
-void ship_camera_track_step(Fn801514C4Object *object, s32 apply)
+void ship_camera_track_step(ShipCameraTrackStepObject *object, s32 apply)
 {
     ship_camera_track_update(object);
     if (apply != 0) {

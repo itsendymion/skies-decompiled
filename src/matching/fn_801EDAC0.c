@@ -12,25 +12,25 @@ typedef struct Vec3f {
     f32 z;
 } Vec3f;
 
-typedef struct Fn801EDAC0Rotation {
+typedef struct FieldPuzzleLeadPlanChaseRotation {
     s32 x;
     s32 y;
     s32 z;
-} Fn801EDAC0Rotation;
+} FieldPuzzleLeadPlanChaseRotation;
 
-typedef struct Fn801EDAC0Profile {
+typedef struct FieldPuzzleLeadPlanChaseProfile {
     u8 pad_00[0x2C];
     u32 range_2C;
-} Fn801EDAC0Profile;
+} FieldPuzzleLeadPlanChaseProfile;
 
-typedef struct Fn801EDAC0Inner {
+typedef struct FieldPuzzleLeadPlanChaseInner {
     u8 pad_00[0x10];
-    Fn801EDAC0Profile *profile_10;
+    FieldPuzzleLeadPlanChaseProfile *profile_10;
     u8 pad_14[0x30];
     Vec3f position_44;
-} Fn801EDAC0Inner;
+} FieldPuzzleLeadPlanChaseInner;
 
-typedef struct Fn801EDAC0Object {
+typedef struct FieldPuzzleLeadPlanChaseObject {
     u8 pad_000[0x38];
     Vec3f position_38;
     u8 pad_044[0x18];
@@ -42,7 +42,7 @@ typedef struct Fn801EDAC0Object {
     u8 pad_16A[0x6];
     u16 route_170;
     u8 pad_172[0x56];
-    Fn801EDAC0Inner *inner_1C8;
+    FieldPuzzleLeadPlanChaseInner *inner_1C8;
     u8 pad_1CC[0x30];
     s16 timer_1FC;
     u8 pad_1FE[0xE];
@@ -50,7 +50,7 @@ typedef struct Fn801EDAC0Object {
     u8 pad_210[0xC];
     u8 route_21C;
     u8 mode_21D;
-} Fn801EDAC0Object;
+} FieldPuzzleLeadPlanChaseObject;
 
 extern const f32 lbl_8034C020;
 extern const f32 lbl_8034C028;
@@ -59,14 +59,14 @@ extern const f32 lbl_8034C110;
 
 extern f32 points_distance(const Vec3f *left, const Vec3f *right);
 extern s32 game_rand(void);
-extern void actor_record_motion_restart(Fn801EDAC0Object *object, u32 index);
-extern s32 route_parameter_count_at_least(Fn801EDAC0Object *object, u32 id);
-extern void record_rotation_between_points(Vec3f *from, Vec3f *to, Fn801EDAC0Rotation *output);
-extern void actor_record_rotation_angles(Fn801EDAC0Object *object, Fn801EDAC0Rotation *output);
-extern s32 actor_pick_direction_near(Fn801EDAC0Object *object, s32 octant, s32 flag);
-extern s32 actor_pick_direction_adjacent(Fn801EDAC0Object *object, u8 octant);
+extern void actor_record_motion_restart(FieldPuzzleLeadPlanChaseObject *object, u32 index);
+extern s32 route_parameter_count_at_least(FieldPuzzleLeadPlanChaseObject *object, u32 id);
+extern void record_rotation_between_points(Vec3f *from, Vec3f *to, FieldPuzzleLeadPlanChaseRotation *output);
+extern void actor_record_rotation_angles(FieldPuzzleLeadPlanChaseObject *object, FieldPuzzleLeadPlanChaseRotation *output);
+extern s32 actor_pick_direction_near(FieldPuzzleLeadPlanChaseObject *object, s32 octant, s32 flag);
+extern s32 actor_pick_direction_adjacent(FieldPuzzleLeadPlanChaseObject *object, u8 octant);
 
-static inline void fn_801EDAC0_set_route(Fn801EDAC0Object *object, u16 index) {
+static inline void fn_801EDAC0_set_route(FieldPuzzleLeadPlanChaseObject *object, u16 index) {
     if (object == 0) {
         return;
     }
@@ -74,7 +74,7 @@ static inline void fn_801EDAC0_set_route(Fn801EDAC0Object *object, u16 index) {
     actor_record_motion_restart(object, object->route_170);
 }
 
-static inline void fn_801EDAC0_change_route(Fn801EDAC0Object *object, u16 index) {
+static inline void fn_801EDAC0_change_route(FieldPuzzleLeadPlanChaseObject *object, u16 index) {
     if (object == 0) {
         return;
     }
@@ -83,7 +83,7 @@ static inline void fn_801EDAC0_change_route(Fn801EDAC0Object *object, u16 index)
     }
 }
 
-static inline void fn_801EDAC0_restart(Fn801EDAC0Object *object, u16 index) {
+static inline void fn_801EDAC0_restart(FieldPuzzleLeadPlanChaseObject *object, u16 index) {
     if (object == 0) {
         return;
     }
@@ -96,15 +96,15 @@ static inline void fn_801EDAC0_restart(Fn801EDAC0Object *object, u16 index) {
     fn_801EDAC0_change_route(object, index);
 }
 
-static inline void fn_801EDAC0_look(Fn801EDAC0Object *object, Fn801EDAC0Inner *inner,
-                                    Fn801EDAC0Rotation *output) {
+static inline void fn_801EDAC0_look(FieldPuzzleLeadPlanChaseObject *object, FieldPuzzleLeadPlanChaseInner *inner,
+                                    FieldPuzzleLeadPlanChaseRotation *output) {
     if (object != 0 && inner != 0 && output != 0) {
         record_rotation_between_points(&object->position_38, &inner->position_44, output);
     }
 }
 
-static inline u8 fn_801EDAC0_octant(Fn801EDAC0Object *object, s32 target) {
-    Fn801EDAC0Rotation rotation;
+static inline u8 fn_801EDAC0_octant(FieldPuzzleLeadPlanChaseObject *object, s32 target) {
+    FieldPuzzleLeadPlanChaseRotation rotation;
     s8 sector;
     s32 octant;
     u8 result;
@@ -122,8 +122,8 @@ static inline u8 fn_801EDAC0_octant(Fn801EDAC0Object *object, s32 target) {
     return result;
 }
 
-static inline u8 fn_801EDAC0_octant_toward(Fn801EDAC0Object *object, Fn801EDAC0Inner *inner) {
-    Fn801EDAC0Rotation look;
+static inline u8 fn_801EDAC0_octant_toward(FieldPuzzleLeadPlanChaseObject *object, FieldPuzzleLeadPlanChaseInner *inner) {
+    FieldPuzzleLeadPlanChaseRotation look;
     u8 result;
 
     result = 0;
@@ -134,8 +134,8 @@ static inline u8 fn_801EDAC0_octant_toward(Fn801EDAC0Object *object, Fn801EDAC0I
     return result;
 }
 
-static inline s32 fn_801EDAC0_yaw(Fn801EDAC0Object *object, u8 octant) {
-    Fn801EDAC0Rotation rotation;
+static inline s32 fn_801EDAC0_yaw(FieldPuzzleLeadPlanChaseObject *object, u8 octant) {
+    FieldPuzzleLeadPlanChaseRotation rotation;
     s32 result;
 
     result = 0;
@@ -147,7 +147,7 @@ static inline s32 fn_801EDAC0_yaw(Fn801EDAC0Object *object, u8 octant) {
     return result;
 }
 
-static inline u16 fn_801EDAC0_turn(Fn801EDAC0Object *object, s32 result, u8 mode) {
+static inline u16 fn_801EDAC0_turn(FieldPuzzleLeadPlanChaseObject *object, s32 result, u8 mode) {
     struct TurnState {
         u16 state;
         u8 octant;
@@ -169,7 +169,7 @@ static inline u16 fn_801EDAC0_turn(Fn801EDAC0Object *object, s32 result, u8 mode
     return turn.state;
 }
 
-static inline u8 fn_801EDAC0_pick(Fn801EDAC0Object *object) {
+static inline u8 fn_801EDAC0_pick(FieldPuzzleLeadPlanChaseObject *object) {
     u8 index;
 
     index = 0;
@@ -179,7 +179,7 @@ static inline u8 fn_801EDAC0_pick(Fn801EDAC0Object *object) {
     return index;
 }
 
-static inline s32 fn_801EDAC0_should_chase(Fn801EDAC0Object *object) {
+static inline s32 fn_801EDAC0_should_chase(FieldPuzzleLeadPlanChaseObject *object) {
     struct RouteLimitQuery {
         s32 ready;
         s32 chase;
@@ -204,7 +204,7 @@ static inline s32 fn_801EDAC0_should_chase(Fn801EDAC0Object *object) {
     return query.chase;
 }
 
-static inline s32 fn_801EDAC0_chase_target(Fn801EDAC0Object *object) {
+static inline s32 fn_801EDAC0_chase_target(FieldPuzzleLeadPlanChaseObject *object) {
     s32 result;
 
     result = 8;
@@ -214,7 +214,7 @@ static inline s32 fn_801EDAC0_chase_target(Fn801EDAC0Object *object) {
     return result;
 }
 
-u16 field_puzzle_lead_plan_chase(Fn801EDAC0Object *object, s32 force) {
+u16 field_puzzle_lead_plan_chase(FieldPuzzleLeadPlanChaseObject *object, s32 force) {
     f32 distance;
     u8 index;
     s32 chase;

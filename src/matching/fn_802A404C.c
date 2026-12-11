@@ -17,12 +17,12 @@ typedef union {
     f32 f32;
 } PPCWGPipe;
 
-typedef struct Fn802A404CVertex {
+typedef struct StripsDirectStreamUvColour16Vertex {
     f32 x;
     f32 y;
     f32 z;
     u32 packed;
-} Fn802A404CVertex;
+} StripsDirectStreamUvColour16Vertex;
 
 typedef struct ColorVertex {
     f32 x, y, z;
@@ -69,7 +69,7 @@ static inline void GXColor1u32(u32 color)
 
 /* Direct position strips with an embedded 16-bit texcoord-0 index stream and
  * two direct s16 texcoord pairs unpacked from each vertex's packed byte word. */
-void strips_direct_stream_uv_colour_16(f32 type, s16 *stream, Fn802A404CVertex *vertices, s32 header, s32 mode)
+void strips_direct_stream_uv_colour_16(f32 type, s16 *stream, StripsDirectStreamUvColour16Vertex *vertices, s32 header, s32 mode)
 {
     s32 extra;
     s32 count;
@@ -77,7 +77,7 @@ void strips_direct_stream_uv_colour_16(f32 type, s16 *stream, Fn802A404CVertex *
     u8 format;
     u32 cull;
     s32 index;
-    Fn802A404CVertex *v;
+    StripsDirectStreamUvColour16Vertex *v;
 
     cull = (u32)-1;
     fn_8024D25C();

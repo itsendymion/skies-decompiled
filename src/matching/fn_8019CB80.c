@@ -2,7 +2,7 @@ typedef unsigned char u8;
 typedef signed int s32;
 typedef float f32;
 
-typedef struct Fn800906E8Args {
+typedef struct ModelDrawPosedLitArgs {
     void *field_00;
     void *field_04;
     f32 field_08;
@@ -14,11 +14,11 @@ typedef struct Fn800906E8Args {
     f32 field_20;
     f32 field_24;
     f32 field_28;
-} Fn800906E8Args;
+} ModelDrawPosedLitArgs;
 
-typedef struct Fn8019CB80Child {
+typedef struct FieldSprayChildChild {
     void *field_00;
-    Fn800906E8Args args_04;
+    ModelDrawPosedLitArgs args_04;
     f32 value_30;
     f32 value_34;
     f32 value_38;
@@ -28,22 +28,22 @@ typedef struct Fn8019CB80Child {
     f32 scale_48;
     f32 step_4C;
     s32 counter_50;
-} Fn8019CB80Child;
+} FieldSprayChildChild;
 
-typedef struct Fn8019CB80Task {
+typedef struct FieldSprayChildTask {
     u8 pad_00[0x08];
-    struct Fn8019CB80Task *parent_08;
+    struct FieldSprayChildTask *parent_08;
     u8 pad_0C[0x0C];
     u8 flags_18;
     u8 state_19;
     u8 pad_1A[0x0A];
-    Fn8019CB80Child *child_24;
-} Fn8019CB80Task;
+    FieldSprayChildChild *child_24;
+} FieldSprayChildTask;
 
-extern void model_draw_posed_lit(Fn800906E8Args *args);
+extern void model_draw_posed_lit(ModelDrawPosedLitArgs *args);
 
-void field_spray_child(Fn8019CB80Task *task) {
-    Fn8019CB80Child *child;
+void field_spray_child(FieldSprayChildTask *task) {
+    FieldSprayChildChild *child;
 
     child = task->child_24;
     if ((task->parent_08->flags_18 & 0x40) != 0) {

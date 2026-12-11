@@ -2,14 +2,14 @@ typedef float f32;
 typedef signed int s32;
 typedef unsigned int u32;
 
-typedef struct Fn801D78ECVertex {
+typedef struct SpriteDrawFlatShapeVertex {
     f32 x;
     f32 y;
     f32 depth;
     u32 color;
-} Fn801D78ECVertex;
+} SpriteDrawFlatShapeVertex;
 
-typedef struct Fn801D78ECRecord {
+typedef struct SpriteDrawFlatShapeRecord {
     u32 kind;
     f32 depth;
     void *target;
@@ -22,15 +22,15 @@ typedef struct Fn801D78ECRecord {
     f32 field_24;
     f32 field_28;
     f32 field_2c;
-} Fn801D78ECRecord;
+} SpriteDrawFlatShapeRecord;
 
 extern f32 screen_depth_map_range(f32 value);
 extern void primitive_begin_coloured_strip_2d(void *target);
-extern void primitive_draw_coloured_strip_2d(Fn801D78ECVertex *vertices, s32 count);
+extern void primitive_draw_coloured_strip_2d(SpriteDrawFlatShapeVertex *vertices, s32 count);
 extern void primitive_end_coloured_strip_2d(void);
 
-f32 sprite_draw_flat_shape(Fn801D78ECRecord *record) {
-    Fn801D78ECVertex vertices[4];
+f32 sprite_draw_flat_shape(SpriteDrawFlatShapeRecord *record) {
+    SpriteDrawFlatShapeVertex vertices[4];
     f32 depth;
     s32 count;
 

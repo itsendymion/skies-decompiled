@@ -6,12 +6,12 @@ typedef unsigned short u16;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn8010D4F4Node {
-    struct Fn8010D4F4Node *next_00;
+typedef struct MessageWindowTaskStepNode {
+    struct MessageWindowTaskStepNode *next_00;
     u32 *resource_04;
-} Fn8010D4F4Node;
+} MessageWindowTaskStepNode;
 
-typedef struct Fn8010D4F4State {
+typedef struct MessageWindowTaskStepState {
     u16 field_00;
     s16 field_02;
     f32 field_04;
@@ -30,23 +30,23 @@ typedef struct Fn8010D4F4State {
     s16 field_3A;
     s16 field_3C;
     s16 field_3E;
-    Fn8010D4F4Node *head_40;
-    Fn8010D4F4Node *tail_44;
+    MessageWindowTaskStepNode *head_40;
+    MessageWindowTaskStepNode *tail_44;
     u32 color_48;
     f32 field_4C;
     f32 field_50;
     u16 field_54;
     u8 field_56;
-} Fn8010D4F4State;
+} MessageWindowTaskStepState;
 
-typedef struct Fn8010D4F4Object {
+typedef struct MessageWindowTaskStepObject {
     u8 pad_00[0x18];
     u8 flags_18;
     u8 state_19;
     u8 pad_1A[0x06];
     f32 field_20;
-    Fn8010D4F4State *child_24;
-} Fn8010D4F4Object;
+    MessageWindowTaskStepState *child_24;
+} MessageWindowTaskStepObject;
 
 extern const f32 lbl_80349C88;
 extern const f32 lbl_80349C8C;
@@ -54,17 +54,17 @@ extern const f32 lbl_80349C90;
 extern const f32 lbl_80349CE8;
 extern const f32 lbl_80349D00;
 extern const char lbl_802B30B8[];
-extern Fn8010D4F4State *message_window_to_draw;
+extern MessageWindowTaskStepState *message_window_to_draw;
 extern s16 dialog_window_state;
-extern Fn8010D4F4State *field_record_find_lowest(s32 kind, s32 id);
-extern s32 message_window_take_posted(Fn8010D4F4State *state, void *record);
-extern s16 message_window_drop_shown_nodes(Fn8010D4F4State *state, s32 amount);
-extern void message_window_free_nodes(Fn8010D4F4State *state);
-extern u16 message_window_show_up_to(Fn8010D4F4State *state, s16 count);
-extern s32 message_window_state_move_selection(Fn8010D4F4State *state);
-extern s32 message_window_state_wait(Fn8010D4F4State *state);
-extern s32 message_window_state_reveal_text(Fn8010D4F4State *state);
-extern int message_window_reset_state(Fn8010D4F4State *state);
+extern MessageWindowTaskStepState *field_record_find_lowest(s32 kind, s32 id);
+extern s32 message_window_take_posted(MessageWindowTaskStepState *state, void *record);
+extern s16 message_window_drop_shown_nodes(MessageWindowTaskStepState *state, s32 amount);
+extern void message_window_free_nodes(MessageWindowTaskStepState *state);
+extern u16 message_window_show_up_to(MessageWindowTaskStepState *state, s16 count);
+extern s32 message_window_state_move_selection(MessageWindowTaskStepState *state);
+extern s32 message_window_state_wait(MessageWindowTaskStepState *state);
+extern s32 message_window_state_reveal_text(MessageWindowTaskStepState *state);
+extern int message_window_reset_state(MessageWindowTaskStepState *state);
 extern void arena_free_list0_clone(void *resource);
 extern void *text_queue_at_position(s16 x, s16 y, const char *text);
 extern void text_style_set_scales(f32 arg0, f32 arg1);
@@ -75,12 +75,12 @@ extern void text_style_set_scales(f32 arg0, f32 arg1);
    the Shift-JIS debug message "message window cannot finish!! add an end
    code", and any other state frees the linked resources and the dialog. The
    state is mirrored to dialog_window_state. */
-void message_window_task_step(Fn8010D4F4Object *object)
+void message_window_task_step(MessageWindowTaskStepObject *object)
 {
-    Fn8010D4F4State *state = object->child_24;
+    MessageWindowTaskStepState *state = object->child_24;
     s32 result;
-    Fn8010D4F4Node *node;
-    Fn8010D4F4Node *current;
+    MessageWindowTaskStepNode *node;
+    MessageWindowTaskStepNode *current;
     u32 *resource;
 
     switch (object->state_19) {

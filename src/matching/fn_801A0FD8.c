@@ -4,19 +4,19 @@ typedef unsigned int u32;
 typedef signed int s32;
 typedef float f32;
 
-typedef struct Fn801A0FD8Target {
+typedef struct SaveMenuCardProbeTarget {
     u8 pad_00[0x54];
     u16 field_54;
-} Fn801A0FD8Target;
+} SaveMenuCardProbeTarget;
 
-typedef struct Fn801A0FD8Interpolator {
+typedef struct SaveMenuCardProbeInterpolator {
     u8 pad_00[0x19];
     u8 state_19;
     u8 pad_1A[0x0E];
-    Fn801A0FD8Target *value_28;
-} Fn801A0FD8Interpolator;
+    SaveMenuCardProbeTarget *value_28;
+} SaveMenuCardProbeInterpolator;
 
-typedef struct Fn801A0FD8Payload {
+typedef struct SaveMenuCardProbePayload {
     u8 pad_00[4];
     u8 mode_04;
     u8 pad_05[4];
@@ -25,19 +25,19 @@ typedef struct Fn801A0FD8Payload {
     f32 value_18;
     f32 value_1C;
     u8 pad_20[0x1F0];
-    Fn801A0FD8Interpolator *interpolator_210;
+    SaveMenuCardProbeInterpolator *interpolator_210;
     u8 pad_214[8];
-    Fn801A0FD8Interpolator *interpolator_21C;
+    SaveMenuCardProbeInterpolator *interpolator_21C;
     u8 pad_220[0x3C];
     int slot_25C[16];
-} Fn801A0FD8Payload;
+} SaveMenuCardProbePayload;
 
-typedef struct Fn801A0FD8Object {
+typedef struct SaveMenuCardProbeObject {
     u8 pad_00[0x19];
     u8 state_19;
     u8 pad_1A[0x0A];
-    Fn801A0FD8Payload *payload_24;
-} Fn801A0FD8Object;
+    SaveMenuCardProbePayload *payload_24;
+} SaveMenuCardProbeObject;
 
 extern const f32 lbl_8034B650;
 extern const f32 lbl_8034B658;
@@ -46,10 +46,10 @@ extern const f32 lbl_8034B660;
 extern const f32 lbl_8034B668;
 
 extern s32 memory_card_probe_status(u8 mode);
-extern void save_display_fade_create(Fn801A0FD8Object *object, u32 mode);
+extern void save_display_fade_create(SaveMenuCardProbeObject *object, u32 mode);
 extern u8 save_menu_help_message_index(u8 mode, int resource);
-extern void card_menu_set_help_text(Fn801A0FD8Object *object, int index);
-extern int card_menu_any_display_animating(Fn801A0FD8Object *object);
+extern void card_menu_set_help_text(SaveMenuCardProbeObject *object, int index);
+extern int card_menu_any_display_animating(SaveMenuCardProbeObject *object);
 extern void menu_sound_play(u32 index);
 extern void panel_record_set_animation_state(void *target, u16 value, u16 arg2);
 extern void panel_record_start_if_target_changed(void *target, u16 duration, u16 target_id,
@@ -58,7 +58,7 @@ extern void panel_record_start_y_move(void *target, u16 target_id, f32 value,
                         u16 duration);
 extern void panel_record_start_transition(void *target, u16 arg2, u16 arg3, f32 value);
 
-void save_menu_card_probe(Fn801A0FD8Object *object) {
+void save_menu_card_probe(SaveMenuCardProbeObject *object) {
     int result;
     u8 index;
 

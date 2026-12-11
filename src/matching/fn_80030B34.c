@@ -14,47 +14,47 @@ typedef struct {
     s16 unk20;
     u8 pad22[0xCA];
     u32 flags;
-} fn_80030B34_inner;
+} BattlePairTaskLaunchLeftInner;
 
 typedef struct {
     u8 unk0;
-} fn_80030B34_right_inner;
+} BattlePairTaskLaunchLeftRight_inner;
 
 typedef struct {
     u8 pad0[0x4C];
-    fn_80030B34_inner *unk4C;
-} fn_80030B34_actor_data;
+    BattlePairTaskLaunchLeftInner *unk4C;
+} BattlePairTaskLaunchLeftActor_data;
 
 typedef struct {
     u8 pad0[0x4C];
-    fn_80030B34_right_inner *unk4C;
-} fn_80030B34_right_actor_data;
+    BattlePairTaskLaunchLeftRight_inner *unk4C;
+} BattlePairTaskLaunchLeftRight_actor_data;
 
 typedef struct {
     u8 pad0[0x24];
-    fn_80030B34_actor_data *unk24;
-} fn_80030B34_actor;
+    BattlePairTaskLaunchLeftActor_data *unk24;
+} BattlePairTaskLaunchLeftActor;
 
 typedef struct {
     u8 pad0[0x24];
-    fn_80030B34_right_actor_data *unk24;
-} fn_80030B34_right_actor;
+    BattlePairTaskLaunchLeftRight_actor_data *unk24;
+} BattlePairTaskLaunchLeftRight_actor;
 
 typedef struct {
-    fn_80030B34_actor *actor0;
-    fn_80030B34_right_actor *actor4;
+    BattlePairTaskLaunchLeftActor *actor0;
+    BattlePairTaskLaunchLeftRight_actor *actor4;
     s16 timer;
     s16 x;
     s16 y;
-} fn_80030B34_work;
+} BattlePairTaskLaunchLeftWork;
 
 typedef struct {
     u8 pad0[0x18];
     u8 flags18;
     u8 state;
     u8 pad1A[0xA];
-    fn_80030B34_work *work;
-} fn_80030B34_obj;
+    BattlePairTaskLaunchLeftWork *work;
+} BattlePairTaskLaunchLeftObj;
 
 typedef struct {
     u8 pad0[0xC];
@@ -63,22 +63,22 @@ typedef struct {
     u8 pad14[0x16C];
     s32 unk180;
     s32 unk184;
-} fn_80030B34_globals;
+} BattlePairTaskLaunchLeftGlobals;
 
-extern fn_80030B34_globals battle_state;
+extern BattlePairTaskLaunchLeftGlobals battle_state;
 
-extern s8 battle_actor_move_finished(fn_80030B34_actor *actor);
+extern s8 battle_actor_move_finished(BattlePairTaskLaunchLeftActor *actor);
 extern void battle_match_dispatch_list_nodes(void *actor, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 extern void battle_character_face_character(u8 arg0, u8 arg1);
 extern s32 battle_slot_status_bits(u8 arg0, s32 arg1);
-extern s32 battle_characters_on_opposite_sides(u8 arg0, fn_80030B34_actor *actor);
-extern void battle_character_finish_history_entry(fn_80030B34_right_inner *inner);
-extern fn_80030B34_actor *battle_character_tasks[];
+extern s32 battle_characters_on_opposite_sides(u8 arg0, BattlePairTaskLaunchLeftActor *actor);
+extern void battle_character_finish_history_entry(BattlePairTaskLaunchLeftRight_inner *inner);
+extern BattlePairTaskLaunchLeftActor *battle_character_tasks[];
 
-void battle_pair_task_launch_left(fn_80030B34_obj *obj) {
-    fn_80030B34_obj *self = obj;
-    fn_80030B34_inner *left = self->work->actor0->unk24->unk4C;
-    fn_80030B34_right_inner *right = self->work->actor4->unk24->unk4C;
+void battle_pair_task_launch_left(BattlePairTaskLaunchLeftObj *obj) {
+    BattlePairTaskLaunchLeftObj *self = obj;
+    BattlePairTaskLaunchLeftInner *left = self->work->actor0->unk24->unk4C;
+    BattlePairTaskLaunchLeftRight_inner *right = self->work->actor4->unk24->unk4C;
     s32 ready = 0;
 
     switch (self->state) {

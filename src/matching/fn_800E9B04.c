@@ -4,26 +4,26 @@ typedef unsigned char u8;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn800E9B04Row {
+typedef struct BattleResultsDrawLevelRowsRow {
     u8 name_00;
     u8 level_01;
     u8 pad_02[0x0A];
-} Fn800E9B04Row;
+} BattleResultsDrawLevelRowsRow;
 
-typedef struct Fn800E9B04Fade {
+typedef struct BattleResultsDrawLevelRowsFade {
     u8 pad_00[0x08];
     s32 colour_08;
     u8 pad_0C[0x0C];
-} Fn800E9B04Fade;
+} BattleResultsDrawLevelRowsFade;
 
-typedef struct Fn800E9B04Cursor {
+typedef struct BattleResultsDrawLevelRowsCursor {
     u8 pad_00[0x04];
     f32 x_04;
     f32 y_08;
     u8 pad_0C[0x60];
-} Fn800E9B04Cursor;
+} BattleResultsDrawLevelRowsCursor;
 
-typedef struct Fn800E9B04Resource {
+typedef struct BattleResultsDrawLevelRowsResource {
     s32 flags_00;
     s32 value_04;
     u32 width_08;
@@ -32,29 +32,29 @@ typedef struct Fn800E9B04Resource {
     s16 value_12;
     f32 x_14;
     f32 y_18;
-} Fn800E9B04Resource;
+} BattleResultsDrawLevelRowsResource;
 
-typedef struct Fn800E9B04Screen {
+typedef struct BattleResultsDrawLevelRowsScreen {
     u8 pad_000[0x0C];
     s32 count_00C;
     u8 pad_010[0x40];
-    Fn800E9B04Row rows_050[4];
+    BattleResultsDrawLevelRowsRow rows_050[4];
     u8 pad_080[0x318 - 0x80];
     f32 top_318[4];
     u8 pad_328[0x370 - 0x328];
-    Fn800E9B04Fade fades_370[4];
+    BattleResultsDrawLevelRowsFade fades_370[4];
     u8 pad_3D0[0x580 - 0x3D0];
-    Fn800E9B04Cursor cursors_580[4];
+    BattleResultsDrawLevelRowsCursor cursors_580[4];
     u8 pad_730[0x15F8 - 0x730];
     u8 table_15F8[1];
-} Fn800E9B04Screen;
+} BattleResultsDrawLevelRowsScreen;
 
-typedef struct Fn800E9B04Member {
+typedef struct BattleResultsDrawLevelRowsMember {
     u8 pad_00[0x5C];
-} Fn800E9B04Member;
+} BattleResultsDrawLevelRowsMember;
 
-extern Fn800E9B04Screen *battle_results_state;
-extern Fn800E9B04Member game_progress[];
+extern BattleResultsDrawLevelRowsScreen *battle_results_state;
+extern BattleResultsDrawLevelRowsMember game_progress[];
 extern const f32 lbl_803497B0;
 
 extern f32 text_style_get_depth(void);
@@ -64,14 +64,14 @@ extern void text_colour_stack_pop(s32 value);
 extern void text_colour_stack_push(void);
 extern void colour_fade_record_step(void *fade);
 extern void panel_record_step(void *cursor);
-extern Fn800E9B04Resource *sprite_file_find_group(void *table, s32 index);
-extern void sprite_group_draw_quads_state2_default(Fn800E9B04Resource *resource, s32 arg1, s32 arg2, s32 arg3, f32 value0, f32 value1, f32 value2, f32 value3);
+extern BattleResultsDrawLevelRowsResource *sprite_file_find_group(void *table, s32 index);
+extern void sprite_group_draw_quads_state2_default(BattleResultsDrawLevelRowsResource *resource, s32 arg1, s32 arg2, s32 arg3, f32 value0, f32 value1, f32 value2, f32 value3);
 extern void text_queue_at_position(s16 x, s16 y, const char *text);
 extern void text_queue_number(s16 x, s16 y, s32 value, s32 format);
 
 static inline f32 fn_800E9B04_draw(s32 id, s32 x, s32 y, f32 value)
 {
-    Fn800E9B04Resource *resource;
+    BattleResultsDrawLevelRowsResource *resource;
 
     resource = sprite_file_find_group(battle_results_state->table_15F8, id);
     resource->x_14 = (f32)x;
@@ -83,8 +83,8 @@ static inline f32 fn_800E9B04_draw(s32 id, s32 x, s32 y, f32 value)
 void battle_results_draw_level_rows(void)
 {
     s16 i;
-    Fn800E9B04Cursor *cursor;
-    Fn800E9B04Fade *fade;
+    BattleResultsDrawLevelRowsCursor *cursor;
+    BattleResultsDrawLevelRowsFade *fade;
     s16 x;
     s16 y;
     char member;

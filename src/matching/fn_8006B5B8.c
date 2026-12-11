@@ -3,15 +3,15 @@ typedef signed int s32;
 typedef unsigned char u8;
 
 /* Registry slot: entry copy, descriptor, user value, in-use flag. */
-typedef struct Fn8006B5B8Slot {
+typedef struct BattleDescriptorRegistryReleaseSlot {
     void *field_00;
     void *field_04;
     void *field_08;
     u8 field_0C;
     char pad_0D[3];
-} Fn8006B5B8Slot;
+} BattleDescriptorRegistryReleaseSlot;
 
-extern Fn8006B5B8Slot battle_light_registry[];
+extern BattleDescriptorRegistryReleaseSlot battle_light_registry[];
 
 void *memset(void *dest, s32 value, unsigned long count);
 void light_bank1_switch(s32 arg0, s32 arg1);
@@ -42,6 +42,6 @@ s32 battle_descriptor_registry_release(void *target) {
         break;
     }
 
-    memset(&battle_light_registry[index], 0, sizeof(Fn8006B5B8Slot));
+    memset(&battle_light_registry[index], 0, sizeof(BattleDescriptorRegistryReleaseSlot));
     return 0;
 }

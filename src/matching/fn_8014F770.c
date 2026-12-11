@@ -1,7 +1,7 @@
 typedef signed char s8;
 typedef unsigned short u16;
 
-typedef struct Fn8014F770Self {
+typedef struct ShipCellsFindChangeBoundariesSelf {
     char pad_00[0x14];
     s8 samples[0x81];
     char pad_95[1];
@@ -10,13 +10,13 @@ typedef struct Fn8014F770Self {
     u16 second;
     u16 third;
     u16 fourth;
-} Fn8014F770Self;
+} ShipCellsFindChangeBoundariesSelf;
 
 /*
  * Scans 129 byte samples for value changes and records up to four
  * boundaries (two non-zero runs) and a mode (1 = one run, 2 = two).
  */
-void ship_cells_find_change_boundaries(Fn8014F770Self *self) {
+void ship_cells_find_change_boundaries(ShipCellsFindChangeBoundariesSelf *self) {
     int i;
     int transitions;
     s8 current;

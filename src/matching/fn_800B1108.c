@@ -8,31 +8,31 @@ typedef float f32;
 
 #pragma fp_contract on
 
-typedef union Fn800B1108Color {
+typedef union QuadEffectStepColor {
     u32 word;
     u8 bytes[4];
-} Fn800B1108Color;
+} QuadEffectStepColor;
 
 /* Textured vertex handed to primitive_textured_strip_3d. */
-typedef struct Fn800B1108Vertex {
+typedef struct QuadEffectStepVertex {
     f32 position[3];
     f32 s;
     f32 t;
-    Fn800B1108Color color;
-} Fn800B1108Vertex;
+    QuadEffectStepColor color;
+} QuadEffectStepVertex;
 
 /* Untextured vertex handed to primitive_coloured_strip_3d. */
-typedef struct Fn800B1108ColorVertex {
+typedef struct QuadEffectStepColorVertex {
     f32 position[3];
-    Fn800B1108Color color;
-} Fn800B1108ColorVertex;
+    QuadEffectStepColor color;
+} QuadEffectStepColorVertex;
 
-typedef struct Fn800B1108KeyVertex {
+typedef struct QuadEffectStepKeyVertex {
     f32 position[3];
     u32 color[4];
-} Fn800B1108KeyVertex;
+} QuadEffectStepKeyVertex;
 
-typedef struct Fn800B1108Config {
+typedef struct QuadEffectStepConfig {
     u8 pad_00[0x44];
     s32 refresh_44;
     u8 pad_48[0x04];
@@ -52,28 +52,28 @@ typedef struct Fn800B1108Config {
     s32 scroll_v_80;
     s32 scroll_u_end_84;
     s32 scroll_v_end_88;
-    Fn800B1108KeyVertex start[4];
-    Fn800B1108KeyVertex end[4];
+    QuadEffectStepKeyVertex start[4];
+    QuadEffectStepKeyVertex end[4];
     u8 pad_16c[0x20];
     void *frames_18c[2];
-} Fn800B1108Config;
+} QuadEffectStepConfig;
 
-typedef struct Fn800B1108Holder {
+typedef struct QuadEffectStepHolder {
     u8 pad_00[0x10];
-    Fn800B1108Config *config_10;
-} Fn800B1108Holder;
+    QuadEffectStepConfig *config_10;
+} QuadEffectStepHolder;
 
-typedef struct Fn800B1108Relation {
+typedef struct QuadEffectStepRelation {
     u8 pad_000[0x1A0];
     s32 mode_1a0;
-} Fn800B1108Relation;
+} QuadEffectStepRelation;
 
-typedef struct Fn800B1108Data {
+typedef struct QuadEffectStepData {
     u8 pad_00[0x24];
     u32 value_24;
-} Fn800B1108Data;
+} QuadEffectStepData;
 
-typedef struct Fn800B1108Object {
+typedef struct QuadEffectStepObject {
     u8 pad_000[0x1C];
     f32 fade_1c;
     u8 pad_020[0x0C];
@@ -81,9 +81,9 @@ typedef struct Fn800B1108Object {
     u8 pad_030[0xD0];
     void *texture_100;
     u8 pad_104[0xC4];
-    Fn800B1108Holder *holder_1c8;
+    QuadEffectStepHolder *holder_1c8;
     u8 pad_1cc[0x0C];
-    Fn800B1108Relation *relation_1d8;
+    QuadEffectStepRelation *relation_1d8;
     u8 pad_1dc[0x1E];
     s8 restart_1fa;
     s8 done_1fb;
@@ -100,21 +100,21 @@ typedef struct Fn800B1108Object {
     u16 anim_delay_234;
     u8 pad_236[0x16];
     f32 position_24c[4];
-    Fn800B1108Data *data_25c;
-} Fn800B1108Object;
+    QuadEffectStepData *data_25c;
+} QuadEffectStepObject;
 
-typedef struct Fn800B1108Task {
+typedef struct QuadEffectStepTask {
     u8 pad_00[0x19];
     u8 state_19;
     u8 pad_1a[0x0A];
-    Fn800B1108Object *owner_24;
-} Fn800B1108Task;
+    QuadEffectStepObject *owner_24;
+} QuadEffectStepTask;
 
-extern s32 effect_param_pairs_count(Fn800B1108Object *object, s32 kind);
-extern void effect_attach_update(Fn800B1108Object *object, Fn800B1108Relation *relation);
-extern s32 script_actor_step(Fn800B1108Object *object);
-extern void effect_blend_mode_apply(Fn800B1108Data *data, s32 mode, u8 *shade);
-extern void effect_object_resolve_placement(Fn800B1108Object *object);
+extern s32 effect_param_pairs_count(QuadEffectStepObject *object, s32 kind);
+extern void effect_attach_update(QuadEffectStepObject *object, QuadEffectStepRelation *relation);
+extern s32 script_actor_step(QuadEffectStepObject *object);
+extern void effect_blend_mode_apply(QuadEffectStepData *data, s32 mode, u8 *shade);
+extern void effect_object_resolve_placement(QuadEffectStepObject *object);
 extern void *pair_table_second_word(void **frames, s32 frame, s32 count);
 extern void *pair_table_first_word(void **frames, s32 frame, s32 count);
 extern void *block_copy_words(void *destination, const void *source, u32 count);
@@ -125,26 +125,26 @@ extern void light_bank1_to_view_space(void);
 extern void light_bank2_to_view_space(void);
 extern void render_matrix_current_translate(void *position);
 extern void render_matrix_current_rotate_euler(void *rotation, s32 mode);
-extern void draw_context_push(Fn800B1108Data *data);
+extern void draw_context_push(QuadEffectStepData *data);
 extern void render_set_clamped_wrap(s32 mode);
 extern void primitive_textured_strip_3d(void *vertices, s32 count, s32 matrix_id);
 extern void primitive_coloured_strip_3d(void *vertices, s32 count, s32 matrix_id);
 extern void draw_context_pop(s32 mode);
 extern void render_matrix_pop(void);
 
-void quad_effect_step(Fn800B1108Task *task, Fn800B1108Object *object)
+void quad_effect_step(QuadEffectStepTask *task, QuadEffectStepObject *object)
 {
     u8 shade;
-    Fn800B1108ColorVertex plain[4];
-    Fn800B1108Vertex vertices[4];
-    Fn800B1108Config *config;
-    Fn800B1108Vertex *second;
-    Fn800B1108Vertex *third;
-    Fn800B1108Vertex *fourth;
-    Fn800B1108Data *data;
+    QuadEffectStepColorVertex plain[4];
+    QuadEffectStepVertex vertices[4];
+    QuadEffectStepConfig *config;
+    QuadEffectStepVertex *second;
+    QuadEffectStepVertex *third;
+    QuadEffectStepVertex *fourth;
+    QuadEffectStepData *data;
     void **frames;
     s32 count;
-    Fn800B1108Relation *relation;
+    QuadEffectStepRelation *relation;
     f32 blend;
     s32 frame;
     u32 fade_in;
@@ -162,8 +162,8 @@ void quad_effect_step(Fn800B1108Task *task, Fn800B1108Object *object)
     effect_attach_update(object, relation);
     script_actor_step(object);
     if (object->restart_1fa) {
-        Fn800B1108Data *restart_data = object->data_25c;
-        Fn800B1108Config *restart_config = object->holder_1c8->config_10;
+        QuadEffectStepData *restart_data = object->data_25c;
+        QuadEffectStepConfig *restart_config = object->holder_1c8->config_10;
 
         object->frame_1fc = 0;
         object->delay_200 = 0;

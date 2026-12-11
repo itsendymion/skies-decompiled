@@ -7,24 +7,24 @@ typedef float f32;
 
 typedef void (*Fn8015ED90Callback)(void);
 
-typedef struct Fn8015ED90CallbackPair {
+typedef struct ActorScriptStateCreateCallbackPair {
     Fn8015ED90Callback primary;
     Fn8015ED90Callback secondary;
-} Fn8015ED90CallbackPair;
+} ActorScriptStateCreateCallbackPair;
 
-typedef struct Fn8015ED90Model {
+typedef struct ActorScriptStateCreateModel {
     u8 pad_00[0x14];
     u32 x_14;
     u32 y_18;
     u32 z_1C;
-} Fn8015ED90Model;
+} ActorScriptStateCreateModel;
 
-typedef struct Fn8015ED90Resource {
+typedef struct ActorScriptStateCreateResource {
     u8 pad_00[0x2C];
-    Fn8015ED90Model *model_2C;
-} Fn8015ED90Resource;
+    ActorScriptStateCreateModel *model_2C;
+} ActorScriptStateCreateResource;
 
-typedef struct Fn8015ED90Data {
+typedef struct ActorScriptStateCreateData {
     u32 flags_00;
     void *owner_04;
     u32 word_08;
@@ -45,9 +45,9 @@ typedef struct Fn8015ED90Data {
     u32 word_70;
     u32 word_74;
     u8 bytes_78[0xC];
-    Fn8015ED90Resource *resource_84;
-    Fn8015ED90Resource *resource_88;
-    Fn8015ED90Resource *resource_8C;
+    ActorScriptStateCreateResource *resource_84;
+    ActorScriptStateCreateResource *resource_88;
+    ActorScriptStateCreateResource *resource_8C;
     u32 word_90;
     u32 word_94;
     u8 pad_98[0x40];
@@ -69,38 +69,38 @@ typedef struct Fn8015ED90Data {
     u8 pad_1A0[4];
     u8 block_1A4[0xBC];
     Fn8015ED90Callback callbacks_260[48];
-} Fn8015ED90Data;
+} ActorScriptStateCreateData;
 
-typedef struct Fn8015ED90Route {
+typedef struct ActorScriptStateCreateRoute {
     u8 pad_00[0x2A];
     u16 id_2A;
-} Fn8015ED90Route;
+} ActorScriptStateCreateRoute;
 
-typedef struct Fn8015ED90Source {
+typedef struct ActorScriptStateCreateSource {
     u8 pad_00[0x20];
     void *resource_20;
     char name_24[1];
-} Fn8015ED90Source;
+} ActorScriptStateCreateSource;
 
-typedef struct Fn8015ED90Owner {
+typedef struct ActorScriptStateCreateOwner {
     u8 pad_000[0xE4];
     void *value_E4;
     u8 pad_0E8[0x92];
     u16 id_17A;
     u8 pad_17C[0x3C];
-    Fn8015ED90Route *route_1B8;
+    ActorScriptStateCreateRoute *route_1B8;
     u8 pad_1BC[0xC];
-    Fn8015ED90Source *source_1C8;
+    ActorScriptStateCreateSource *source_1C8;
     u8 pad_1CC[0xC];
-    Fn8015ED90Data *data_1D8;
-} Fn8015ED90Owner;
+    ActorScriptStateCreateData *data_1D8;
+} ActorScriptStateCreateOwner;
 
-typedef struct Fn8015ED90Task {
+typedef struct ActorScriptStateCreateTask {
     u8 pad_00[0x24];
-    Fn8015ED90Owner *owner_24;
-} Fn8015ED90Task;
+    ActorScriptStateCreateOwner *owner_24;
+} ActorScriptStateCreateTask;
 
-extern const Fn8015ED90CallbackPair actor_message_table[47];
+extern const ActorScriptStateCreateCallbackPair actor_message_table[47];
 
 extern void debug_print_compiled_out(char *format, ...);
 extern void *arena_allocate_counted_list0(s32 heap, u32 size);
@@ -112,13 +112,13 @@ extern u16 gate_id_hundreds(u16 id);
 extern u16 route_id_tens_digit(u16 id);
 extern s32 route_gate_id_valid(u16 id);
 extern void *model_chunk_skip_known_header(void *value);
-extern Fn8015ED90Resource *ninja_tree_find_material_key(void *value, u32 mask);
+extern ActorScriptStateCreateResource *ninja_tree_find_material_key(void *value, u32 mask);
 extern void *words_clear_block(void *destination, s32 size);
 
-s32 actor_script_state_create(Fn8015ED90Task *task)
+s32 actor_script_state_create(ActorScriptStateCreateTask *task)
 {
-    Fn8015ED90Owner *owner;
-    Fn8015ED90Data *data;
+    ActorScriptStateCreateOwner *owner;
+    ActorScriptStateCreateData *data;
     u16 id;
     s16 value;
     s32 i;

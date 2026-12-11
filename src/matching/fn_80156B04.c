@@ -2,7 +2,7 @@ typedef unsigned char u8;
 typedef signed int s32;
 typedef float f32;
 
-typedef struct Fn80156B04Data {
+typedef struct ShipContextBuildMatrixData {
     u8 pad_000[0x44];
     f32 field_044;
     f32 field_048;
@@ -10,15 +10,15 @@ typedef struct Fn80156B04Data {
     f32 field_050;
     f32 field_054;
     f32 field_058;
-} Fn80156B04Data;
+} ShipContextBuildMatrixData;
 
-typedef struct Fn80156B04Context {
+typedef struct ShipContextBuildMatrixContext {
     u8 pad_000[0x38];
     f32 position[3];
     s32 rotation[3];
     u8 pad_050[0x178];
-    Fn80156B04Data *data_1c8;
-} Fn80156B04Context;
+    ShipContextBuildMatrixData *data_1c8;
+} ShipContextBuildMatrixContext;
 
 extern const f32 lbl_8034A8FC;
 
@@ -35,7 +35,7 @@ extern void render_matrix_pop(void);
 /* Loads `matrix` as the current matrix, applies the context's position and
    rotation (plus the optional offsets), and copies the resulting current
    matrix into `out_matrix` when it is non-null. */
-void ship_context_build_matrix(void *matrix, Fn80156B04Context *context,
+void ship_context_build_matrix(void *matrix, ShipContextBuildMatrixContext *context,
                  f32 *position_offset, s32 *rotation_offset,
                  void *out_matrix)
 {

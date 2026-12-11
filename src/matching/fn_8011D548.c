@@ -3,36 +3,36 @@ typedef unsigned char u8;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn8011D548Vec3 {
+typedef struct FieldQuadsSortAndDrawVec3 {
     f32 x;
     f32 y;
     f32 z;
-} Fn8011D548Vec3;
+} FieldQuadsSortAndDrawVec3;
 
-typedef struct Fn8011D548Vertex {
-    Fn8011D548Vec3 position;
+typedef struct FieldQuadsSortAndDrawVertex {
+    FieldQuadsSortAndDrawVec3 position;
     u8 pad_0C[8];
     u32 color_14;
-} Fn8011D548Vertex;
+} FieldQuadsSortAndDrawVertex;
 
-typedef struct Fn8011D548Entry {
-    Fn8011D548Vertex vertices[4];
+typedef struct FieldQuadsSortAndDrawEntry {
+    FieldQuadsSortAndDrawVertex vertices[4];
     void *source_60;
-} Fn8011D548Entry;
+} FieldQuadsSortAndDrawEntry;
 
-typedef struct Fn8011D548Short {
+typedef struct FieldQuadsSortAndDrawShort {
     f32 x;
     f32 y;
     f32 z;
     u32 color;
-} Fn8011D548Short;
+} FieldQuadsSortAndDrawShort;
 
-extern Fn8011D548Entry *streak_quads;
+extern FieldQuadsSortAndDrawEntry *streak_quads;
 extern s32 streak_quad_count;
-extern Fn8011D548Short field_quad_vertices[4];
+extern FieldQuadsSortAndDrawShort field_quad_vertices[4];
 extern u8 field_quad_sort_swap[];
 
-extern void viewport_unproject_point(f32 x, f32 y, f32 z, Fn8011D548Vec3 *out);
+extern void viewport_unproject_point(f32 x, f32 y, f32 z, FieldQuadsSortAndDrawVec3 *out);
 extern void *memcpy(void *destination, const void *source, u32 size);
 extern void render_set_blend_side(s32 index, s32 value);
 extern void render_set_depth_test(s32 arg0, s32 arg1, s32 arg2);
@@ -49,9 +49,9 @@ void field_quads_sort_and_draw(void)
 {
     s32 i;
     s32 j;
-    Fn8011D548Entry *entry;
-    Fn8011D548Entry *second;
-    Fn8011D548Vec3 out;
+    FieldQuadsSortAndDrawEntry *entry;
+    FieldQuadsSortAndDrawEntry *second;
+    FieldQuadsSortAndDrawVec3 out;
 
     if (streak_quad_count == 0 || streak_quads == 0) {
         return;
@@ -74,9 +74,9 @@ void field_quads_sort_and_draw(void)
                     second = &streak_quads[j];
 
                     if (entry->vertices[0].position.z > second->vertices[0].position.z) {
-                        memcpy(field_quad_sort_swap, entry, sizeof(Fn8011D548Entry));
-                        memcpy(entry, second, sizeof(Fn8011D548Entry));
-                        memcpy(second, field_quad_sort_swap, sizeof(Fn8011D548Entry));
+                        memcpy(field_quad_sort_swap, entry, sizeof(FieldQuadsSortAndDrawEntry));
+                        memcpy(entry, second, sizeof(FieldQuadsSortAndDrawEntry));
+                        memcpy(second, field_quad_sort_swap, sizeof(FieldQuadsSortAndDrawEntry));
                     }
                 }
             }

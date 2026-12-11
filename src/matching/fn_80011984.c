@@ -6,24 +6,24 @@ typedef struct Vec3f {
     float z;
 } Vec3f;
 
-typedef struct Fn80011984Key {
+typedef struct BattleKeyAnimationStepOneStreamKey {
     u32 time;
     Vec3f value;
-} Fn80011984Key;
+} BattleKeyAnimationStepOneStreamKey;
 
-typedef struct Fn80011984Keys {
-    Fn80011984Key *keys;
+typedef struct BattleKeyAnimationStepOneStreamKeys {
+    BattleKeyAnimationStepOneStreamKey *keys;
     char pad_04[4];
     u32 count;
-} Fn80011984Keys;
+} BattleKeyAnimationStepOneStreamKeys;
 
-typedef struct Fn80011984Animation {
-    Fn80011984Keys *keys;
+typedef struct BattleKeyAnimationStepOneStreamAnimation {
+    BattleKeyAnimationStepOneStreamKeys *keys;
     u32 duration;
-} Fn80011984Animation;
+} BattleKeyAnimationStepOneStreamAnimation;
 
-typedef struct Fn80011984State {
-    Fn80011984Animation *animation;
+typedef struct BattleKeyAnimationStepOneStreamState {
+    BattleKeyAnimationStepOneStreamAnimation *animation;
     u32 value_04;
     u32 duration_08;
     u32 index_0C;
@@ -31,14 +31,14 @@ typedef struct Fn80011984State {
     float step_14;
     float time_18;
     Vec3f value_1C;
-} Fn80011984State;
+} BattleKeyAnimationStepOneStreamState;
 
 extern void battle_vector_copy(float *src, float *dst);
 
-int battle_key_animation_step_one_stream(Fn80011984State *state)
+int battle_key_animation_step_one_stream(BattleKeyAnimationStepOneStreamState *state)
 {
-    Fn80011984Keys *key_info;
-    Fn80011984Key *keys;
+    BattleKeyAnimationStepOneStreamKeys *key_info;
+    BattleKeyAnimationStepOneStreamKey *keys;
     int result = 0;
 
     state->duration_08 = state->animation->duration;

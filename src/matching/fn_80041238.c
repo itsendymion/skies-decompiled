@@ -10,28 +10,28 @@ typedef struct Vec3f {
     float z;
 } Vec3f;
 
-typedef struct Fn80041238Angles {
+typedef struct BattleProjectileSpawnerTaskAngles {
     u32 x;
     u32 y;
     u32 z;
-} Fn80041238Angles;
+} BattleProjectileSpawnerTaskAngles;
 
-typedef struct Fn80041238Record {
+typedef struct BattleProjectileSpawnerTaskRecord {
     u32 words[4];
-} Fn80041238Record;
+} BattleProjectileSpawnerTaskRecord;
 
-typedef struct Fn80041238CallbackState {
+typedef struct BattleProjectileSpawnerTaskCallbackState {
     char pad0[6];
     s16 flags;
-} Fn80041238CallbackState;
+} BattleProjectileSpawnerTaskCallbackState;
 
-typedef struct Fn80041238Resource {
+typedef struct BattleProjectileSpawnerTaskResource {
     s16 current;
     s16 tick;
     char pad4[4];
     void *handle;
     void *source;
-    Fn80041238Record record;
+    BattleProjectileSpawnerTaskRecord record;
     u32 flags;
     s16 start;
     s16 end;
@@ -57,13 +57,13 @@ typedef struct Fn80041238Resource {
     s16 divisor84;
     s16 value86;
     s16 value88;
-} Fn80041238Resource;
+} BattleProjectileSpawnerTaskResource;
 
-typedef struct Fn80041238Child {
+typedef struct BattleProjectileSpawnerTaskChild {
     char pad0[4];
     void *handle;
     char pad8[0x14];
-    Fn80041238Record record;
+    BattleProjectileSpawnerTaskRecord record;
     u32 flags2C;
     char pad30[2];
     s16 value32;
@@ -93,50 +93,50 @@ typedef struct Fn80041238Child {
     s16 valueA6;
     s16 valueA8;
     s16 valueAA;
-} Fn80041238Child;
+} BattleProjectileSpawnerTaskChild;
 
-typedef struct Fn80041238Snapshot {
+typedef struct BattleProjectileSpawnerTaskSnapshot {
     char bytes[0x4C];
-} Fn80041238Snapshot;
+} BattleProjectileSpawnerTaskSnapshot;
 
-typedef struct Fn80041238Payload {
-    Fn80041238Snapshot snapshot;
-    Fn80041238Resource *resource;
+typedef struct BattleProjectileSpawnerTaskPayload {
+    BattleProjectileSpawnerTaskSnapshot snapshot;
+    BattleProjectileSpawnerTaskResource *resource;
     u32 handle;
     int handleStatus;
-} Fn80041238Payload;
+} BattleProjectileSpawnerTaskPayload;
 
-typedef struct Fn80041238OutputPayload {
-    Fn80041238Snapshot snapshot;
-    Fn80041238Child *child;
-} Fn80041238OutputPayload;
+typedef struct BattleProjectileSpawnerTaskOutputPayload {
+    BattleProjectileSpawnerTaskSnapshot snapshot;
+    BattleProjectileSpawnerTaskChild *child;
+} BattleProjectileSpawnerTaskOutputPayload;
 
-typedef struct Fn80041238Task {
+typedef struct BattleProjectileSpawnerTaskTask {
     char pad0[0x18];
     u8 flags;
     u8 state;
     char pad1A[0x0A];
-    Fn80041238Payload *payload;
-} Fn80041238Task;
+    BattleProjectileSpawnerTaskPayload *payload;
+} BattleProjectileSpawnerTaskTask;
 
-typedef struct Fn80041238Node {
+typedef struct BattleProjectileSpawnerTaskNode {
     char pad0[0x24];
-    Fn80041238OutputPayload *payload;
-} Fn80041238Node;
+    BattleProjectileSpawnerTaskOutputPayload *payload;
+} BattleProjectileSpawnerTaskNode;
 
-typedef struct Fn80041238Globals {
+typedef struct BattleProjectileSpawnerTaskGlobals {
     char pad0[0x1C4];
     int queued;
-} Fn80041238Globals;
+} BattleProjectileSpawnerTaskGlobals;
 
-extern Fn80041238Globals battle_state;
+extern BattleProjectileSpawnerTaskGlobals battle_state;
 extern const double lbl_80348650;
 extern const double lbl_80348668;
 extern const double lbl_80348670;
 
 extern int battle_mld_add_reference(int value);
 extern int battle_mld_file_id_release(int value);
-extern int battle_command_task_abort_check(Fn80041238CallbackState *object, u8 *state);
+extern int battle_command_task_abort_check(BattleProjectileSpawnerTaskCallbackState *object, u8 *state);
 extern void battle_effect_attachment_matrix_create(u32 flags, void *object, u32 value, void **handle);
 extern void battle_point_transform_optional(Vec3f *source, Vec3f *destination, void *handle);
 extern void battle_object_copy_registry_position(void *source, Vec3f *destination);
@@ -147,12 +147,12 @@ extern void battle_vector_copy(Vec3f *source, Vec3f *destination);
 extern void arena_allocate_filled(void *out, int size, int value);
 extern void battle_motion_matrix_remove_by_node(void *source, void *destination, u16 value);
 extern void arena_free_list0_clone(void *value);
-extern Fn80041238Node *battle_task_node_create_counted(void (*callback)(void));
+extern BattleProjectileSpawnerTaskNode *battle_task_node_create_counted(void (*callback)(void));
 extern void battle_model_projectile_task(void);
 
-void battle_projectile_spawner_task(Fn80041238Task *task) {
-    Fn80041238Payload *payload = task->payload;
-    Fn80041238Resource *resource = payload->resource;
+void battle_projectile_spawner_task(BattleProjectileSpawnerTaskTask *task) {
+    BattleProjectileSpawnerTaskPayload *payload = task->payload;
+    BattleProjectileSpawnerTaskResource *resource = payload->resource;
 
     switch (task->state) {
     case 0:
@@ -177,10 +177,10 @@ void battle_projectile_spawner_task(Fn80041238Task *task) {
             Vec3f third;
             Vec3f second;
             Vec3f fourth;
-            Fn80041238Angles first;
-            Fn80041238Node *node;
-            Fn80041238OutputPayload *output;
-            Fn80041238Child *child;
+            BattleProjectileSpawnerTaskAngles first;
+            BattleProjectileSpawnerTaskNode *node;
+            BattleProjectileSpawnerTaskOutputPayload *output;
+            BattleProjectileSpawnerTaskChild *child;
 
             battle_point_transform_optional(&resource->position, &third, resource->source);
             battle_object_copy_registry_position(resource->handle, &second);
@@ -266,5 +266,5 @@ void battle_projectile_spawner_task(Fn80041238Task *task) {
     }
 
     resource->current++;
-    battle_command_task_abort_check((Fn80041238CallbackState *)&resource->record, &task->state);
+    battle_command_task_abort_check((BattleProjectileSpawnerTaskCallbackState *)&resource->record, &task->state);
 }

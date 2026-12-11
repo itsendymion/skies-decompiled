@@ -1,50 +1,50 @@
 typedef signed char s8;
 typedef signed short s16;
 
-typedef struct Fn8003F890Data {
+typedef struct BattleVoiceOpenStreamData {
     s8 selector_00;
     s8 variant_01;
     s16 first_02;
     s16 second_04;
-} Fn8003F890Data;
+} BattleVoiceOpenStreamData;
 
-typedef struct Fn8003F890Inner {
+typedef struct BattleVoiceOpenStreamInner {
     char pad_00[0x4C];
-    Fn8003F890Data *data_4C;
-} Fn8003F890Inner;
+    BattleVoiceOpenStreamData *data_4C;
+} BattleVoiceOpenStreamInner;
 
-typedef struct Fn8003F890Object {
+typedef struct BattleVoiceOpenStreamObject {
     char pad_00[0x24];
-    Fn8003F890Inner *inner_24;
-} Fn8003F890Object;
+    BattleVoiceOpenStreamInner *inner_24;
+} BattleVoiceOpenStreamObject;
 
-typedef struct Fn8003F890Slot {
+typedef struct BattleVoiceOpenStreamSlot {
     void *resource_00;
     s8 selector_04;
     s8 variant_05;
     s16 first_06;
     s16 second_08;
     char pad_0A[6];
-} Fn8003F890Slot;
+} BattleVoiceOpenStreamSlot;
 
-typedef struct Fn8003F890Global {
+typedef struct BattleVoiceOpenStreamGlobal {
     char pad_00[0xCC];
-    Fn8003F890Slot slots[2];
-} Fn8003F890Global;
+    BattleVoiceOpenStreamSlot slots[2];
+} BattleVoiceOpenStreamGlobal;
 
-extern Fn8003F890Global battle_state;
+extern BattleVoiceOpenStreamGlobal battle_state;
 __declspec(section ".sdata2") extern const char lbl_80348630[];
 
 extern int battle_sound_format_file_name(char *name, s16 first, s16 second,
-                       Fn8003F890Object *object, s8 variant);
+                       BattleVoiceOpenStreamObject *object, s8 variant);
 extern void fn_8025F120(char *dst, const char *src);
 extern void fn_8025F0B0(char *dst, const char *src);
 extern void *audio_stream_request_mode1_large(int type, int rate, int channels, int arg3,
                          int arg4, int arg5, const char *path);
 
 int battle_voice_open_stream(s16 first, s16 second, s8 variant,
-                Fn8003F890Object *object) {
-    Fn8003F890Data *data = object->inner_24->data_4C;
+                BattleVoiceOpenStreamObject *object) {
+    BattleVoiceOpenStreamData *data = object->inner_24->data_4C;
     s8 index;
 
     for (index = 0; index < 2; index++) {

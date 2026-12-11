@@ -3,28 +3,28 @@ typedef signed short s16;
 typedef signed int s32;
 typedef float f32;
 
-typedef struct Fn800996D8Record {
+typedef struct EffectBatchRecentreRecord {
     f32 values[6];
-} Fn800996D8Record;
-typedef struct Fn800996D8Context {
+} EffectBatchRecentreRecord;
+typedef struct EffectBatchRecentreContext {
     u8 pad_000[0x15C];
-    Fn800996D8Record *records_15C;
+    EffectBatchRecentreRecord *records_15C;
     u8 pad_160[0x18];
     f32 average_178;
     f32 average_17C;
-} Fn800996D8Context;
+} EffectBatchRecentreContext;
 
 extern s16 strip_chunk_length;
 extern const f32 lbl_80348BF0;
 
-void effect_batch_recentre(Fn800996D8Context *context) {
+void effect_batch_recentre(EffectBatchRecentreContext *context) {
     f32 sum_x;
     f32 sum_y;
     f32 average_x;
     f32 average_y;
     s32 count;
-    Fn800996D8Record *base;
-    Fn800996D8Record *record;
+    EffectBatchRecentreRecord *base;
+    EffectBatchRecentreRecord *record;
     s32 remaining;
     s32 index;
 

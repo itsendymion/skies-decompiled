@@ -2,7 +2,7 @@ typedef signed int s32;
 typedef unsigned short u16;
 typedef unsigned int u32;
 
-typedef struct Fn8020F934Record {
+typedef struct ScriptTaskQueueTag0dRecord {
     s32 active;
     u32 field_04;
     u32 field_08;
@@ -17,14 +17,14 @@ typedef struct Fn8020F934Record {
     u32 field_28;
     u32 field_2C;
     u32 field_30;
-} Fn8020F934Record;
+} ScriptTaskQueueTag0dRecord;
 
-extern void *script_object_post_tag0d(Fn8020F934Record *record, u32 identifier);
-extern void script_task_record_insert(Fn8020F934Record *record);
+extern void *script_object_post_tag0d(ScriptTaskQueueTag0dRecord *record, u32 identifier);
+extern void script_task_record_insert(ScriptTaskQueueTag0dRecord *record);
 
 s32 script_task_queue_tag0d(u32 identifier)
 {
-    Fn8020F934Record record;
+    ScriptTaskQueueTag0dRecord record;
 
     if (script_object_post_tag0d(&record, (u16)identifier) == 0) {
         return 0;

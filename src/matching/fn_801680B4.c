@@ -12,13 +12,13 @@ inline f64 fabs(f64 value)
     return __fabs(value);
 }
 
-typedef struct Fn801680B4Task Fn801680B4Task;
-typedef struct Fn801680B4Payload Fn801680B4Payload;
+typedef struct PositionalSfxTaskRunTask PositionalSfxTaskRunTask;
+typedef struct PositionalSfxTaskRunPayload PositionalSfxTaskRunPayload;
 
-struct Fn801680B4Task {
+struct PositionalSfxTaskRunTask {
     void *callback_00;
-    Fn801680B4Task *next_04;
-    Fn801680B4Task *parent_08;
+    PositionalSfxTaskRunTask *next_04;
+    PositionalSfxTaskRunTask *parent_08;
     void *field_0c;
     s32 size_10;
     s32 index_14;
@@ -31,10 +31,10 @@ struct Fn801680B4Task {
     u8 field_1e;
     u8 field_1f;
     float value_20;
-    Fn801680B4Payload *payload_24;
+    PositionalSfxTaskRunPayload *payload_24;
 };
 
-struct Fn801680B4Payload {
+struct PositionalSfxTaskRunPayload {
     u32 value_00;
     u32 sequence_04;
     s32 value_08;
@@ -50,36 +50,36 @@ struct Fn801680B4Payload {
     float value_20;
     float value_24;
     float value_28;
-    Fn801680B4Task *field_2c;
-    Fn801680B4Task *previous_30;
-    Fn801680B4Task *next_34;
+    PositionalSfxTaskRunTask *field_2c;
+    PositionalSfxTaskRunTask *previous_30;
+    PositionalSfxTaskRunTask *next_34;
 };
 
-typedef struct Fn801680B4Manager {
+typedef struct PositionalSfxTaskRunManager {
     struct {
-        Fn801680B4Task *task;
+        PositionalSfxTaskRunTask *task;
         u32 state;
     } entries[3];
-} Fn801680B4Manager;
+} PositionalSfxTaskRunManager;
 
 extern s32 sfx_sequence_serial;
-extern Fn801680B4Task *sound_emitter_list;
-extern Fn801680B4Manager sfx_slot_table;
+extern PositionalSfxTaskRunTask *sound_emitter_list;
+extern PositionalSfxTaskRunManager sfx_slot_table;
 extern u32 field_script_state[];
 extern const double lbl_8034AB18;
 extern const double lbl_8034AB50;
 
-extern s8 positional_sfx_distance_level(Fn801680B4Payload *payload);
-extern void sfx_task_give_slot(Fn801680B4Task *task, s32 state);
+extern s8 positional_sfx_distance_level(PositionalSfxTaskRunPayload *payload);
+extern void sfx_task_give_slot(PositionalSfxTaskRunTask *task, s32 state);
 extern void bound_sfx_slots_service(void);
 extern s32 sound_handle_is_playing(u32 value);
 extern void sound_request_stop_by_id(u32 value);
 
-void positional_sfx_task_run(Fn801680B4Task *task)
+void positional_sfx_task_run(PositionalSfxTaskRunTask *task)
 {
-    Fn801680B4Payload *payload;
-    Fn801680B4Task *previous;
-    Fn801680B4Task *next;
+    PositionalSfxTaskRunPayload *payload;
+    PositionalSfxTaskRunTask *previous;
+    PositionalSfxTaskRunTask *next;
     s8 result;
     s32 end;
     s32 index;

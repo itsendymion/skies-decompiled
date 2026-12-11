@@ -3,15 +3,15 @@ typedef signed int s32;
 typedef unsigned char u8;
 typedef unsigned int u32;
 
-typedef struct Fn80131658Command {
+typedef struct ShipChoiceGridSetSlotAndRowCommand {
     s8 row;
     s8 column;
     s8 slot;
     s8 value;
     s8 row_value;
-} Fn80131658Command;
+} ShipChoiceGridSetSlotAndRowCommand;
 
-typedef struct Fn80138114Menu {
+typedef struct ShipCommandMenuPickSlotKind6Menu {
     u8 pad_00;
     s8 state_01;
     s8 column_02;
@@ -19,19 +19,19 @@ typedef struct Fn80138114Menu {
     s8 selected_08;
     u8 pad_09;
     s8 flag_0A;
-} Fn80138114Menu;
+} ShipCommandMenuPickSlotKind6Menu;
 
-typedef struct Fn80138114Controller {
+typedef struct ShipCommandMenuPickSlotKind6Controller {
     u8 pad_00[8];
     u32 flags_08;
-} Fn80138114Controller;
+} ShipCommandMenuPickSlotKind6Controller;
 
-extern Fn80138114Controller *pad_record_table[];
+extern ShipCommandMenuPickSlotKind6Controller *pad_record_table[];
 
 extern u8 *ship_party_record(void);
 extern s32 ship_command_row_available(s32 slot, s32 column, s32 kind, s32 value, s32 count);
 extern s32 ship_party_row_cursor_step(s32 slot, s32 column, s32 kind, s32 value, s32 limit);
-extern void ship_choice_grid_set_slot_and_row(Fn80131658Command *command);
+extern void ship_choice_grid_set_slot_and_row(ShipChoiceGridSetSlotAndRowCommand *command);
 extern void ship_command_column_replay(s32 index, s32 count);
 extern void ship_name_caption_set_hidden(s32 mode);
 extern void ship_rank_panel_set_selection(s8 selection);
@@ -39,7 +39,7 @@ extern void ship_grid_panel_set_byte_02(s32 mode);
 extern void *sound_effect_play(s32 first, s32 second, s32 third);
 extern void ship_command_record_kind6(s32 column, s32 slot);
 
-static inline s32 first_free_slot(Fn80138114Menu *menu)
+static inline s32 first_free_slot(ShipCommandMenuPickSlotKind6Menu *menu)
 {
     s32 count;
     s32 slot;
@@ -67,11 +67,11 @@ static inline s32 first_free_slot(Fn80138114Menu *menu)
     return value;
 }
 
-s32 ship_command_menu_pick_slot_kind6(Fn80138114Menu *menu)
+s32 ship_command_menu_pick_slot_kind6(ShipCommandMenuPickSlotKind6Menu *menu)
 {
     s32 result;
-    Fn80131658Command clear_first;
-    Fn80131658Command clear_last;
+    ShipChoiceGridSetSlotAndRowCommand clear_first;
+    ShipChoiceGridSetSlotAndRowCommand clear_last;
 
     result = 0;
     switch (menu->state_01) {

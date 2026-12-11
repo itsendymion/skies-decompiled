@@ -3,13 +3,13 @@ typedef unsigned short u16;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn800C6E68Vec3 {
+typedef struct SphereRidingObjectTaskVec3 {
     f32 x;
     f32 y;
     f32 z;
-} Fn800C6E68Vec3;
+} SphereRidingObjectTaskVec3;
 
-typedef struct Fn800C6E68Route {
+typedef struct SphereRidingObjectTaskRoute {
     u8 pad_000[8];
     u32 field_008;
     f32 field_00C;
@@ -30,21 +30,21 @@ typedef struct Fn800C6E68Route {
     u16 field_16E;
     u8 pad_170[6];
     u16 field_176;
-} Fn800C6E68Route;
+} SphereRidingObjectTaskRoute;
 
-typedef struct Fn800C6E68Task {
+typedef struct SphereRidingObjectTaskTask {
     u8 pad_00[0x19];
     u8 state_19;
     u8 pad_1A[0xA];
-    Fn800C6E68Route *route_24;
-} Fn800C6E68Task;
+    SphereRidingObjectTaskRoute *route_24;
+} SphereRidingObjectTaskTask;
 
-typedef struct Fn800C6E68Global {
+typedef struct SphereRidingObjectTaskGlobal {
     u8 pad_00[0x38];
     f32 field_038;
     f32 field_03C;
     f32 field_040;
-} Fn800C6E68Global;
+} SphereRidingObjectTaskGlobal;
 
 extern const f32 lbl_80349154;
 extern const f32 lbl_8034915C;
@@ -55,25 +55,25 @@ extern const f32 lbl_80349194;
 extern const f32 lbl_80349198;
 extern const f32 lbl_8034919C;
 extern const f32 lbl_803491A0;
-extern Fn800C6E68Global *player_actor;
+extern SphereRidingObjectTaskGlobal *player_actor;
 
 extern void clip_planes_pop(void);
-extern void clip_planes_push(Fn800C6E68Task *task);
+extern void clip_planes_push(SphereRidingObjectTaskTask *task);
 extern void clip_planes_set(f32 x, f32 y);
 extern void scene_light_restore_set(void);
 extern void scene_light_save_set(void);
 extern void scene_light_set_first_ambient(f32 x, f32 y, f32 z);
-extern void route_object_draw_plain_wrapped(Fn800C6E68Route *route);
-extern void route_task_release(Fn800C6E68Task *task);
+extern void route_object_draw_plain_wrapped(SphereRidingObjectTaskRoute *route);
+extern void route_task_release(SphereRidingObjectTaskTask *task);
 extern void texture_cache_release_list(void *resource, u32 mode);
 extern void texture_cache_register_list(void *resource);
 extern f32 math_signed_sqrt(double value);
-extern f32 vector_squared_length(const Fn800C6E68Vec3 *vector);
+extern f32 vector_squared_length(const SphereRidingObjectTaskVec3 *vector);
 
-void sphere_riding_object_task(Fn800C6E68Task *task)
+void sphere_riding_object_task(SphereRidingObjectTaskTask *task)
 {
-    Fn800C6E68Route *route;
-    Fn800C6E68Vec3 delta;
+    SphereRidingObjectTaskRoute *route;
+    SphereRidingObjectTaskVec3 delta;
     f32 distance;
 
     clip_planes_push(task);

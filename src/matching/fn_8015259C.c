@@ -1,4 +1,4 @@
-typedef struct Fn8015259C {
+typedef struct ShipGunDisplayInitRecord {
     char pad0[0x34];
     void *field34;
     char pad38[0x4];
@@ -9,7 +9,7 @@ typedef struct Fn8015259C {
     void *field58;
     char pad5c[0x10];
     void *field6c;
-} Fn8015259C;
+} ShipGunDisplayInitRecord;
 
 extern void *memset(void *dest, int value, unsigned long count);
 /* ship_id_range_reserve_30 is defined `int ship_id_range_reserve_30(void)`: it reserves 0x1E ids from
@@ -18,7 +18,7 @@ extern void *memset(void *dest, int value, unsigned long count);
 extern void *ship_id_range_reserve_30(void);
 extern void *ship_emitter_allocate(void);
 
-void ship_gun_display_init(Fn8015259C *self) {
+void ship_gun_display_init(ShipGunDisplayInitRecord *self) {
     memset(self, 0, 0x70);
     self->field3c = ship_id_range_reserve_30();
     self->field34 = ship_id_range_reserve_30();

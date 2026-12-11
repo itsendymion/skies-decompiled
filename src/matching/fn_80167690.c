@@ -3,35 +3,35 @@ typedef signed int s32;
 typedef unsigned char u8;
 typedef float f32;
 
-typedef struct Fn80167690Vector {
+typedef struct ActorApplyAnimationOffsetVector {
     f32 x;
     f32 y;
     f32 z;
-} Fn80167690Vector;
+} ActorApplyAnimationOffsetVector;
 
-typedef struct Fn80167690Output {
-    Fn80167690Vector position;
+typedef struct ActorApplyAnimationOffsetOutput {
+    ActorApplyAnimationOffsetVector position;
     s32 rotation[3];
     u8 pad_18[0x0C];
-} Fn80167690Output;
+} ActorApplyAnimationOffsetOutput;
 
-typedef struct Fn80167690Transform {
-    Fn80167690Vector position;
+typedef struct ActorApplyAnimationOffsetTransform {
+    ActorApplyAnimationOffsetVector position;
     s32 rotation[3];
     u8 pad_18[0x0C];
-} Fn80167690Transform;
+} ActorApplyAnimationOffsetTransform;
 
-typedef struct Fn80167690Backup {
-    Fn80167690Vector offset;
-    Fn80167690Vector *saved_offset;
-    Fn80167690Transform transform;
-} Fn80167690Backup;
+typedef struct ActorApplyAnimationOffsetBackup {
+    ActorApplyAnimationOffsetVector offset;
+    ActorApplyAnimationOffsetVector *saved_offset;
+    ActorApplyAnimationOffsetTransform transform;
+} ActorApplyAnimationOffsetBackup;
 
-typedef struct Fn80167690Object {
+typedef struct ActorApplyAnimationOffsetObject {
     u8 pad_000[0x38];
-    Fn80167690Transform transform_38;
+    ActorApplyAnimationOffsetTransform transform_38;
     u8 pad_05C[0x58];
-    Fn80167690Vector offset_B4;
+    ActorApplyAnimationOffsetVector offset_B4;
     s32 turn_C0[3];
     u8 pad_0CC[0x18];
     void *animation_E4;
@@ -41,18 +41,18 @@ typedef struct Fn80167690Object {
     s16 phase_16E;
     u8 pad_170[0x1C];
     f32 frame_18C;
-} Fn80167690Object;
+} ActorApplyAnimationOffsetObject;
 
 extern void words_copy_block(void *destination, const void *source, s32 size);
-extern void follower_sample_offset(Fn80167690Output *output, Fn80167690Object *object, void *context, f32 frame);
-extern void route_object_draw_deferred_fog(Fn80167690Object *object);
+extern void follower_sample_offset(ActorApplyAnimationOffsetOutput *output, ActorApplyAnimationOffsetObject *object, void *context, f32 frame);
+extern void route_object_draw_deferred_fog(ActorApplyAnimationOffsetObject *object);
 
-void actor_apply_animation_offset(Fn80167690Object *object)
+void actor_apply_animation_offset(ActorApplyAnimationOffsetObject *object)
 {
-    Fn80167690Output output;
-    Fn80167690Vector offset;
-    Fn80167690Vector *saved_offset;
-    Fn80167690Transform saved;
+    ActorApplyAnimationOffsetOutput output;
+    ActorApplyAnimationOffsetVector offset;
+    ActorApplyAnimationOffsetVector *saved_offset;
+    ActorApplyAnimationOffsetTransform saved;
     f32 x;
     f32 y;
     f32 z;

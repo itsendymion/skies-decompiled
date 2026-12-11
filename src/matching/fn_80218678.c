@@ -15,14 +15,14 @@
 
 #include "audio_stream_request.h"
 
-typedef struct Fn80218678Stream Fn80218678Stream;
+typedef struct SoundManagerUpdateStream SoundManagerUpdateStream;
 
-struct Fn80218678Stream {
+struct SoundManagerUpdateStream {
     u8 used_00;
     u8 pad_01[3];
     u32 id_04;
-    Fn80218678Stream *partner_08;
-    Fn80218678Stream *partner_0C;
+    SoundManagerUpdateStream *partner_08;
+    SoundManagerUpdateStream *partner_0C;
     void *owner_10;
     u8 first_14;
     u8 second_15;
@@ -35,23 +35,23 @@ struct Fn80218678Stream {
     s32 release_7C;
 };
 
-typedef struct Fn80218678Pool {
-    Fn80218678Stream slots_00[4];
+typedef struct SoundManagerUpdatePool {
+    SoundManagerUpdateStream slots_00[4];
     u32 next_200;
     BOOL saved_interrupts_204;
     u32 lock_depth_208;
-} Fn80218678Pool;
+} SoundManagerUpdatePool;
 
-typedef struct Fn80218678Slot {
+typedef struct SoundManagerUpdateSlot {
     u32 handle_00;
     s32 index_04;
     s32 age_08;
     s32 state_0C;
     u8 volume_10;
     u8 pad_11[3];
-} Fn80218678Slot;
+} SoundManagerUpdateSlot;
 
-typedef struct Fn80218678Track {
+typedef struct SoundManagerUpdateTrack {
     u8 *table_00;
     void *samples_04;
     u32 group_08;
@@ -61,18 +61,18 @@ typedef struct Fn80218678Track {
     s32 kind_34;
     u8 level_38;
     u8 pad_39[3];
-} Fn80218678Track;
+} SoundManagerUpdateTrack;
 
-typedef struct Fn80218678Entry {
+typedef struct SoundManagerUpdateEntry {
     s8 track;
     s8 variant;
-} Fn80218678Entry;
+} SoundManagerUpdateEntry;
 
-typedef struct Fn80218678Playlist {
+typedef struct SoundManagerUpdatePlaylist {
     s32 position_00;
     s32 count_04;
-    Fn80218678Entry entries_08[16];
-} Fn80218678Playlist;
+    SoundManagerUpdateEntry entries_08[16];
+} SoundManagerUpdatePlaylist;
 
 /* The stream module's private state, held together in one section base by
  * retail (translation-unit-local objects). The declarations this function does
@@ -83,16 +83,16 @@ static char audio_stream_right_names[2][0x20];
 static char lbl_80314900[2][0x20];
 static AudioStreamRequest audio_stream_requests[2];
 static u8 lbl_80314A00[2][0xC0];
-static Fn80218678Pool audio_stream_pool;
+static SoundManagerUpdatePool audio_stream_pool;
 static u8 lbl_80314D8C[0xC4];
 static u8 lbl_80314E50[0x1E0];
-static Fn80218678Slot sound_effect_slots[6];
+static SoundManagerUpdateSlot sound_effect_slots[6];
 static u8 lbl_803150A8[0x78];
-static Fn80218678Track sound_tracks[11];
+static SoundManagerUpdateTrack sound_tracks[11];
 static u8 lbl_803153B4[0x80];
 static u8 music_request_set_aside[0x28];
-static Fn80218678Playlist music_request_pending;
-static Fn80218678Playlist music_request_current;
+static SoundManagerUpdatePlaylist music_request_pending;
+static SoundManagerUpdatePlaylist music_request_current;
 
 /* Matching-only emission-order aid: the retail unit lays its objects out in
  * this order because earlier functions of the unit touch them first; the
@@ -161,14 +161,14 @@ extern void fn_8026DCE4(u8 volume, u16 time, u32 sequence_id, u8 mode);
 extern void fn_8026FED4(u32 handle, u8 volume, u8 pan, u8 surround, u8 aux_a, u8 aux_b);
 extern void fn_802717C4(u32 handle);
 
-static inline void lock_pool(Fn80218678Pool *pool)
+static inline void lock_pool(SoundManagerUpdatePool *pool)
 {
     if (pool->lock_depth_208++ == 0) {
         audio_stream_pool.saved_interrupts_204 = OSDisableInterrupts();
     }
 }
 
-static inline void unlock_pool(Fn80218678Pool *pool)
+static inline void unlock_pool(SoundManagerUpdatePool *pool)
 {
     if (pool->lock_depth_208 != 0) {
         if (--pool->lock_depth_208 == 0) {
@@ -189,14 +189,14 @@ static inline u32 find_stream(u32 id)
     return 0xFFFFFFFF;
 }
 
-static inline void set_stream_volume(Fn80218678Stream *stream, u8 volume)
+static inline void set_stream_volume(SoundManagerUpdateStream *stream, u8 volume)
 {
     if (stream->used_00 != 0 && stream->stopped_74 == 0) {
         fn_8026FED4(stream->handle_54, volume, stream->second_15, 0, 0, 0);
     }
 }
 
-static inline void stop_stream(Fn80218678Stream *stream)
+static inline void stop_stream(SoundManagerUpdateStream *stream)
 {
     if (stream->used_00 != 0 && stream->stopped_74 == 0) {
         fn_8026FED4(stream->handle_54, 0, stream->second_15, 0, 0, 0);
@@ -265,13 +265,13 @@ static inline void wait_for_loader(void)
 
 void sound_manager_update(void)
 {
-    Fn80218678Track *track;
+    SoundManagerUpdateTrack *track;
     s32 i;
     s32 variant;
     s32 offset;
     u32 handle;
     s32 index;
-    Fn80218678Slot *slot;
+    SoundManagerUpdateSlot *slot;
 
     sound_bank_complete_load();
     if (music_sequence_handle != 0xFFFFFFFF && fn_8026DB6C(music_sequence_handle) == 0) {

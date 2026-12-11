@@ -5,28 +5,28 @@ typedef unsigned short u16;
 extern const f32 lbl_8034C73C;
 extern const f32 lbl_8034C740;
 
-typedef struct Fn80230E48Point {
+typedef struct ChunkEditTestVertexBandsPoint {
     f32 x;
     f32 y;
     f32 z;
-} Fn80230E48Point;
+} ChunkEditTestVertexBandsPoint;
 
-typedef struct Fn80230E48Object {
+typedef struct ChunkEditTestVertexBandsObject {
     f32 x;
     u8 pad_04[4];
     f32 z;
     u8 pad_0C[12];
     f32 lower;
     f32 upper;
-    Fn80230E48Point* points;
+    ChunkEditTestVertexBandsPoint* points;
     u8 pad_24[12];
     f32 y_lower;
     f32 y_upper;
     f32 x_limit;
     f32 z_limit;
-} Fn80230E48Object;
+} ChunkEditTestVertexBandsObject;
 
-int chunk_edit_test_vertex_bands(Fn80230E48Object* object, int index, f32 value) {
+int chunk_edit_test_vertex_bands(ChunkEditTestVertexBandsObject* object, int index, f32 value) {
     int result = 1;
 
     if (value < object->lower || value > object->upper) {

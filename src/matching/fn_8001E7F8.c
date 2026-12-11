@@ -6,32 +6,32 @@ typedef struct Vec3f {
     float z;
 } Vec3f;
 
-typedef struct Fn8001E7F8State {
+typedef struct BattleCharacterLocalPositionToWorldState {
     s8 index_00;
-} Fn8001E7F8State;
+} BattleCharacterLocalPositionToWorldState;
 
-typedef struct Fn8001E7F8Middle {
+typedef struct BattleCharacterLocalPositionToWorldMiddle {
     char pad_00[0x1C];
     Vec3f position_1C;
     char pad_28[0x24];
-    Fn8001E7F8State *state_4C;
-} Fn8001E7F8Middle;
+    BattleCharacterLocalPositionToWorldState *state_4C;
+} BattleCharacterLocalPositionToWorldMiddle;
 
-typedef struct Fn8001E7F8Object {
+typedef struct BattleCharacterLocalPositionToWorldObject {
     char pad_00[0x24];
-    Fn8001E7F8Middle *middle_24;
-} Fn8001E7F8Object;
+    BattleCharacterLocalPositionToWorldMiddle *middle_24;
+} BattleCharacterLocalPositionToWorldObject;
 
-extern Fn8001E7F8Object *battle_character_tasks[];
+extern BattleCharacterLocalPositionToWorldObject *battle_character_tasks[];
 extern float lbl_803482D0;
 extern void battle_vector_copy(Vec3f *input, Vec3f *output);
 
-static inline Fn8001E7F8Object *find_object(s8 value)
+static inline BattleCharacterLocalPositionToWorldObject *find_object(s8 value)
 {
     s8 index;
 
     for (index = 0; index < 14; index++) {
-        Fn8001E7F8Object *object = battle_character_tasks[index];
+        BattleCharacterLocalPositionToWorldObject *object = battle_character_tasks[index];
 
         if (object != 0 && object->middle_24->state_4C->index_00 == value) {
             return battle_character_tasks[index];
@@ -43,7 +43,7 @@ static inline Fn8001E7F8Object *find_object(s8 value)
 
 void battle_character_local_position_to_world(Vec3f *output, s8 index)
 {
-    Fn8001E7F8Object *object = find_object(index);
+    BattleCharacterLocalPositionToWorldObject *object = find_object(index);
 
     object = object != 0 ? object : find_object(0);
     if (object == 0) {

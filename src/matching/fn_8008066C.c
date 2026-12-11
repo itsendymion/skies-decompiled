@@ -2,25 +2,25 @@ typedef signed char s8;
 typedef signed int s32;
 typedef unsigned char u8;
 
-typedef struct Fn8008066CPayload {
+typedef struct BattleBoardRestoreFootprintPayload {
     u8 pad_00[0x0C];
     s8 column_0C;
     s8 row_0D;
-} Fn8008066CPayload;
+} BattleBoardRestoreFootprintPayload;
 
-typedef struct Fn8008066CObject {
+typedef struct BattleBoardRestoreFootprintObject {
     u8 pad_00[0x24];
-    Fn8008066CPayload *payload_24;
-} Fn8008066CObject;
+    BattleBoardRestoreFootprintPayload *payload_24;
+} BattleBoardRestoreFootprintObject;
 
-typedef struct Fn8008066CRecord {
+typedef struct BattleBoardRestoreFootprintRecord {
     u8 pad_00[0xAC];
     s8 columns_AC;
     s8 rows_AD;
-} Fn8008066CRecord;
+} BattleBoardRestoreFootprintRecord;
 
-extern Fn8008066CObject *battle_piece_tasks[];
-extern Fn8008066CRecord *battle_members[];
+extern BattleBoardRestoreFootprintObject *battle_piece_tasks[];
+extern BattleBoardRestoreFootprintRecord *battle_members[];
 extern u8 *board_grid_empty;
 extern u8 *board_grid;
 
@@ -29,13 +29,13 @@ extern u8 *board_grid;
  * Both loops are do-while (at least one cell), with signed-byte counters. Returns slot. */
 s32 battle_board_restore_footprint(s32 slot)
 {
-    Fn8008066CRecord *record;
+    BattleBoardRestoreFootprintRecord *record;
     s8 x;
     s8 width;
     s8 height;
     s8 i;
     s8 j;
-    Fn8008066CPayload *payload;
+    BattleBoardRestoreFootprintPayload *payload;
     s8 y;
 
     payload = battle_piece_tasks[slot]->payload_24;

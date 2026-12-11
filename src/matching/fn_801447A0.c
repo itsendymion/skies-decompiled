@@ -2,14 +2,14 @@ typedef signed short s16;
 typedef signed int s32;
 typedef unsigned char u8;
 
-typedef struct Fn801447A0Entry {
+typedef struct ShipBattleEndRoundEntry {
     s16 value_00;
     u8 pad_02[2];
     s16 extra_04;
     u8 pad_06[0x22 - 6];
-} Fn801447A0Entry;
+} ShipBattleEndRoundEntry;
 
-typedef struct Fn801447A0Gauge {
+typedef struct ShipBattleEndRoundGauge {
     u8 pad_00[0x1C];
     s16 attack_1C;
     u8 pad_1E[2];
@@ -17,33 +17,33 @@ typedef struct Fn801447A0Gauge {
     u8 pad_22[0x1E];
     s16 speed_40;
     u8 pad_42[0x34];
-    Fn801447A0Entry entries_76[5];
-} Fn801447A0Gauge;
+    ShipBattleEndRoundEntry entries_76[5];
+} ShipBattleEndRoundGauge;
 
-typedef struct Fn801447A0State {
+typedef struct ShipBattleEndRoundState {
     u8 pad_00[0x20];
-    Fn801447A0Gauge *player_20;
-    Fn801447A0Gauge *enemy_24;
+    ShipBattleEndRoundGauge *player_20;
+    ShipBattleEndRoundGauge *enemy_24;
     u8 pad_28;
     u8 flags_29;
     u8 flags_2A;
-} Fn801447A0State;
+} ShipBattleEndRoundState;
 
-typedef struct Fn801447A0Party {
+typedef struct ShipBattleEndRoundParty {
     u8 pad_00[6];
     s16 max_06;
     s16 current_08;
     u8 pad_0A[2];
     s16 gain_0C;
-} Fn801447A0Party;
+} ShipBattleEndRoundParty;
 
-extern Fn801447A0State *ship_battle_table;
+extern ShipBattleEndRoundState *ship_battle_table;
 
-extern Fn801447A0Party *ship_party_record(void);
+extern ShipBattleEndRoundParty *ship_party_record(void);
 extern u8 *ship_side_records(void);
 extern void ship_timed_effects_step(u8 *block, s32 side);
 
-static inline void weaken_gauge(Fn801447A0Gauge *gauge)
+static inline void weaken_gauge(ShipBattleEndRoundGauge *gauge)
 {
     s32 i;
 
@@ -60,7 +60,7 @@ static inline void weaken_gauge(Fn801447A0Gauge *gauge)
 
 void ship_battle_end_round(void)
 {
-    Fn801447A0Party *party;
+    ShipBattleEndRoundParty *party;
     u8 *block;
     u8 flags;
 

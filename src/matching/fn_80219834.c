@@ -2,27 +2,27 @@ typedef signed int s32;
 typedef unsigned char u8;
 typedef unsigned int u32;
 
-typedef struct Fn80219834Track {
+typedef struct SoundTrackReleaseTrack {
     void *table_00;
     u8 pad_04[0x0C];
     s32 state_10;
     u8 pad_14[0x28];
-} Fn80219834Track;
+} SoundTrackReleaseTrack;
 
-typedef struct Fn80219834Slot {
+typedef struct SoundTrackReleaseSlot {
     u32 handle_00;
     s32 index_04;
     s32 age_08;
     s32 state_0C;
     u8 volume_10;
     u8 pad_11[3];
-} Fn80219834Slot;
+} SoundTrackReleaseSlot;
 
-typedef struct Fn80219834Counter {
+typedef struct SoundTrackReleaseCounter {
     u8 pad_00[4];
     u32 count_04;
     u8 pad_08[0x24];
-} Fn80219834Counter;
+} SoundTrackReleaseCounter;
 
 /* The stream module's private state, held together in one section base by
  * retail (translation-unit-local objects). This function touches the six
@@ -35,13 +35,13 @@ static u8 lbl_80314A00[2][0xC0];
 static u8 audio_stream_pool[0x20C];
 static u8 lbl_80314D8C[0xC4];
 static u8 lbl_80314E50[0x1E0];
-static Fn80219834Slot sound_effect_slots[6];
+static SoundTrackReleaseSlot sound_effect_slots[6];
 static u8 lbl_803150A8[0x78];
-static Fn80219834Track sound_tracks[11];
+static SoundTrackReleaseTrack sound_tracks[11];
 static u8 lbl_803153B4[0x80];
 static u8 music_request_set_aside[0x28];
 static u8 music_request_pending[0x28];
-static Fn80219834Counter music_request_current;
+static SoundTrackReleaseCounter music_request_current;
 
 extern int sound_heap;
 extern s32 music_set_aside_track;
@@ -103,8 +103,8 @@ void *fn_80219834_tables(u32 which)
 
 s32 sound_track_release(s32 mode)
 {
-    Fn80219834Track *track;
-    Fn80219834Slot *slot;
+    SoundTrackReleaseTrack *track;
+    SoundTrackReleaseSlot *slot;
     s32 id;
     s32 i;
     s32 j;

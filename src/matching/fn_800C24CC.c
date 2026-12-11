@@ -2,21 +2,21 @@ typedef signed char s8;
 typedef signed int s32;
 typedef unsigned int u32;
 
-typedef struct Fn800C24CCState {
+typedef struct EncounterFilesLoadState {
     char pad_00[4];
     s32 route_id_04;
     s8 route_letter_08;
     char pad_09[0x7F];
     s32 flags_88;
-} Fn800C24CCState;
+} EncounterFilesLoadState;
 
-typedef struct Fn800C24CCFlags {
+typedef struct EncounterFilesLoadFlags {
     char pad_00[0x88];
     s32 flags_88;
-} Fn800C24CCFlags;
+} EncounterFilesLoadFlags;
 
-extern Fn800C24CCState party_route;
-extern Fn800C24CCFlags event_flag_bits;
+extern EncounterFilesLoadState party_route;
+extern EncounterFilesLoadFlags event_flag_bits;
 extern char lbl_802B1300[];
 extern char *field_directory;
 extern const float lbl_80348FF8;
@@ -41,7 +41,7 @@ void encounter_files_load(void) {
     char first[0x40];
     char second[0x40];
     char *strings = lbl_802B1300;
-    Fn800C24CCState *state = &party_route;
+    EncounterFilesLoadState *state = &party_route;
 
     encounter_rates_block = 0;
     encounter_rates_file = 0;

@@ -2,22 +2,22 @@ typedef unsigned char u8;
 typedef signed short s16;
 typedef signed int s32;
 
-typedef struct Nested8000CF94 {
+typedef struct BattleNinjaHasChunkTag2aNested {
     s16 tag_00;
-} Nested8000CF94;
+} BattleNinjaHasChunkTag2aNested;
 
-typedef struct Link8000CF94 {
-    Nested8000CF94 *nested_00;
-} Link8000CF94;
+typedef struct BattleNinjaHasChunkTag2aLink {
+    BattleNinjaHasChunkTag2aNested *nested_00;
+} BattleNinjaHasChunkTag2aLink;
 
-typedef struct Object8000CF94 {
+typedef struct BattleNinjaHasChunkTag2aObject {
     unsigned char pad_00[4];
-    Link8000CF94 *link_04;
-} Object8000CF94;
+    BattleNinjaHasChunkTag2aLink *link_04;
+} BattleNinjaHasChunkTag2aObject;
 
-extern s16 battle_ninja_count_texture_chunks(Object8000CF94 *object);
+extern s16 battle_ninja_count_texture_chunks(BattleNinjaHasChunkTag2aObject *object);
 
-s32 battle_ninja_has_chunk_tag_2a(Object8000CF94 *object)
+s32 battle_ninja_has_chunk_tag_2a(BattleNinjaHasChunkTag2aObject *object)
 {
     if (object->link_04 != 0 && battle_ninja_count_texture_chunks(object) != 0) {
         switch ((u8)object->link_04->nested_00->tag_00) {

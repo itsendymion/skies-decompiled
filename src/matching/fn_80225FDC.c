@@ -4,17 +4,17 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
 
-typedef struct Fn80225FDCSlot {
+typedef struct CollisionPoolTableResetSlot {
     u32 handle_00;
     u8 pad_04[4];
     u16 id_08;
     u8 pad_0A[6];
-} Fn80225FDCSlot;
+} CollisionPoolTableResetSlot;
 
-extern Fn80225FDCSlot collision_pool_slots[];
+extern CollisionPoolTableResetSlot collision_pool_slots[];
 extern s32 lbl_803474C4;
 extern s32 lbl_803474C0;
-extern Fn80225FDCSlot *collision_pool_table;
+extern CollisionPoolTableResetSlot *collision_pool_table;
 extern s16 collision_pool_count;
 extern s16 collision_pools_registered;
 

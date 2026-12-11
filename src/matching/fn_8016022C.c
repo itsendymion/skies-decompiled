@@ -4,39 +4,39 @@ typedef unsigned char u8;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn8016022CVector {
+typedef struct ActorStartPathMoveVector {
     f32 x;
     f32 y;
     f32 z;
-} Fn8016022CVector;
+} ActorStartPathMoveVector;
 
-typedef struct Fn8016022CEntry {
-    Fn8016022CVector position_00;
+typedef struct ActorStartPathMoveEntry {
+    ActorStartPathMoveVector position_00;
     u8 pad_0C[0x0C];
     f32 duration_18;
     s32 selector_1C;
     s32 resource_20;
     f32 divisor_24;
     u8 pad_28[8];
-} Fn8016022CEntry;
+} ActorStartPathMoveEntry;
 
-typedef struct Fn8016022CCandidate {
+typedef struct ActorStartPathMoveCandidate {
     u8 pad_00[0x20];
-    Fn8016022CEntry *entries_20;
-} Fn8016022CCandidate;
+    ActorStartPathMoveEntry *entries_20;
+} ActorStartPathMoveCandidate;
 
-typedef struct Fn8016022CContext {
+typedef struct ActorStartPathMoveContext {
     u8 pad_00[8];
     void *owner_08;
     u8 pad_0C[0x0E];
     s16 index_1A;
     u8 pad_1C[4];
     void *target_20;
-} Fn8016022CContext;
+} ActorStartPathMoveContext;
 
-typedef struct Fn8016022CState {
+typedef struct ActorStartPathMoveState {
     u8 pad_00[0x38];
-    Fn8016022CVector position_38;
+    ActorStartPathMoveVector position_38;
     u32 value_44;
     u32 value_48;
     u32 value_4C;
@@ -53,42 +53,42 @@ typedef struct Fn8016022CState {
     u32 output_114;
     u32 output_118;
     u8 pad_11C[0xD0];
-} Fn8016022CState;
+} ActorStartPathMoveState;
 
-typedef struct Fn8016022CObject {
+typedef struct ActorStartPathMoveObject {
     u8 pad_00[0x1D8];
-    Fn8016022CContext *context_1D8;
-} Fn8016022CObject;
+    ActorStartPathMoveContext *context_1D8;
+} ActorStartPathMoveObject;
 
-typedef struct Fn8016022CGlobal {
+typedef struct ActorStartPathMoveGlobal {
     u8 pad_00[4];
     s32 value_04;
     signed char value_08;
-} Fn8016022CGlobal;
+} ActorStartPathMoveGlobal;
 
 __declspec(section ".sdata2") extern const f32 lbl_8034AA80;
 __declspec(section ".sdata2") extern const f32 lbl_8034AA88;
 __declspec(section ".sdata2") extern const f32 lbl_8034AA98;
 __declspec(section ".sdata2") extern const f32 lbl_8034AA9C;
-extern Fn8016022CGlobal party_route;
+extern ActorStartPathMoveGlobal party_route;
 
-extern void *route_chain_list_word(Fn8016022CState *state, s32 selector);
-extern void actor_route_animation_if_new(s32 selector, Fn8016022CState *state, f32 value);
-extern s32 actor_path_has_points_left(Fn8016022CState *state, Fn8016022CCandidate *candidate);
-extern void points_to_rotation_checked(Fn8016022CVector *first,
-                        Fn8016022CVector *second,
-                        Fn8016022CVector *output);
-extern s32 rotation_max_difference_steps(u32 *first, Fn8016022CVector *second);
-extern void angle_step_minimum(Fn8016022CState *state,
+extern void *route_chain_list_word(ActorStartPathMoveState *state, s32 selector);
+extern void actor_route_animation_if_new(s32 selector, ActorStartPathMoveState *state, f32 value);
+extern s32 actor_path_has_points_left(ActorStartPathMoveState *state, ActorStartPathMoveCandidate *candidate);
+extern void points_to_rotation_checked(ActorStartPathMoveVector *first,
+                        ActorStartPathMoveVector *second,
+                        ActorStartPathMoveVector *output);
+extern s32 rotation_max_difference_steps(u32 *first, ActorStartPathMoveVector *second);
+extern void angle_step_minimum(ActorStartPathMoveState *state,
                         void *value,
                         s32 mode,
                         void *target);
 extern f32 math_signed_sqrt(double value);
 
-void actor_start_path_move(Fn8016022CObject *object, Fn8016022CCandidate *candidate) {
-    Fn8016022CContext *context = object->context_1D8;
-    Fn8016022CState *state = context->owner_08;
-    Fn8016022CEntry *entry = candidate->entries_20 + context->index_1A;
+void actor_start_path_move(ActorStartPathMoveObject *object, ActorStartPathMoveCandidate *candidate) {
+    ActorStartPathMoveContext *context = object->context_1D8;
+    ActorStartPathMoveState *state = context->owner_08;
+    ActorStartPathMoveEntry *entry = candidate->entries_20 + context->index_1A;
     f32 divisor;
     f32 scale;
     s32 value;
@@ -129,7 +129,7 @@ void actor_start_path_move(Fn8016022CObject *object, Fn8016022CCandidate *candid
     }
 
     {
-        Fn8016022CVector position;
+        ActorStartPathMoveVector position;
 
         position.x = entry->position_00.x;
         position.y = entry->position_00.y;
@@ -139,7 +139,7 @@ void actor_start_path_move(Fn8016022CObject *object, Fn8016022CCandidate *candid
         }
         points_to_rotation_checked(&state->position_38,
                     &position,
-                    (Fn8016022CVector *)&state->output_110);
+                    (ActorStartPathMoveVector *)&state->output_110);
     }
 
     if (party_route.value_04 != 0x1C || party_route.value_08 != 0x62) {
@@ -151,7 +151,7 @@ void actor_start_path_move(Fn8016022CObject *object, Fn8016022CCandidate *candid
 
     scale = math_signed_sqrt(entry->duration_18);
     value = rotation_max_difference_steps(&state->value_44,
-                        (Fn8016022CVector *)&state->output_110);
+                        (ActorStartPathMoveVector *)&state->output_110);
     value = (s32)((f32)value / scale);
     angle_step_minimum(state,
                 &state->output_110,

@@ -1,16 +1,16 @@
 typedef signed short s16;
 typedef signed int s32;
 
-typedef struct Obj80029168 {
+typedef struct BattleStatusWindowSetPendingStepObj {
     s32 flags;
     char pad4[0xE];
     s16 state;
     s32 value14;
     char pad18[0x1D6];
     s16 mode1EE;
-} Obj80029168;
+} BattleStatusWindowSetPendingStepObj;
 
-extern Obj80029168 *battle_status_windows[];
+extern BattleStatusWindowSetPendingStepObj *battle_status_windows[];
 
 /*
  * Stores the sign of `value` as a mode in +0x1EE (0 zero, 1 negative,
@@ -19,8 +19,8 @@ extern Obj80029168 *battle_status_windows[];
  */
 void battle_status_window_set_pending_step(s16 index, s32 value) {
     s32 offset = index * 4;
-    Obj80029168 **table = battle_status_windows;
-    Obj80029168 *obj = *(Obj80029168 **)((char *)table + offset);
+    BattleStatusWindowSetPendingStepObj **table = battle_status_windows;
+    BattleStatusWindowSetPendingStepObj *obj = *(BattleStatusWindowSetPendingStepObj **)((char *)table + offset);
     float abs_value;
 
     if (obj == 0) {
@@ -42,10 +42,10 @@ void battle_status_window_set_pending_step(s16 index, s32 value) {
     }
 
     abs_value = __fabs((float)value);
-    obj = *(Obj80029168 **)((char *)table + offset);
+    obj = *(BattleStatusWindowSetPendingStepObj **)((char *)table + offset);
     obj->value14 = (s32)abs_value;
 
-    obj = *(Obj80029168 **)((char *)table + offset);
+    obj = *(BattleStatusWindowSetPendingStepObj **)((char *)table + offset);
     switch (obj->state) {
     case 3:
     case 4:

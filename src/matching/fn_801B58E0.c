@@ -6,20 +6,20 @@ typedef signed int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn801B58E0Mode {
+typedef struct ShopPagedItemListTaskMode {
     u8 mode_00;
-} Fn801B58E0Mode;
+} ShopPagedItemListTaskMode;
 
-typedef struct Fn801B58E0Window {
+typedef struct ShopPagedItemListTaskWindow {
     f32 depth_00;
     f32 x_04;
     f32 y_08;
     u8 pad_0C[0x10];
     f32 width_1C;
     f32 height_20;
-} Fn801B58E0Window;
+} ShopPagedItemListTaskWindow;
 
-typedef struct Fn801B58E0Cursor {
+typedef struct ShopPagedItemListTaskCursor {
     f32 x_00;
     f32 y_04;
     f32 offset_x_08;
@@ -31,71 +31,71 @@ typedef struct Fn801B58E0Cursor {
     u8 pad_1A[4];
     u8 frame_1E;
     u8 flags_1F;
-} Fn801B58E0Cursor;
+} ShopPagedItemListTaskCursor;
 
-typedef struct Fn801B58E0Point {
+typedef struct ShopPagedItemListTaskPoint {
     f32 x;
     f32 y;
-} Fn801B58E0Point;
+} ShopPagedItemListTaskPoint;
 
-typedef struct Fn801B58E0Task {
+typedef struct ShopPagedItemListTaskTask {
     u8 pad_00[0x18];
     u8 flags_18;
     u8 state_19;
     u8 pad_1A[0xA];
-    Fn801B58E0Mode *mode_24;
-    Fn801B58E0Window *window_28;
+    ShopPagedItemListTaskMode *mode_24;
+    ShopPagedItemListTaskWindow *window_28;
     u8 pad_2C[4];
-    Fn801B58E0Cursor *cursor_30;
+    ShopPagedItemListTaskCursor *cursor_30;
     u8 pad_34[4];
-    Fn801B58E0Point *anchor_38;
-} Fn801B58E0Task;
+    ShopPagedItemListTaskPoint *anchor_38;
+} ShopPagedItemListTaskTask;
 
-typedef struct Fn801B58E0Item {
+typedef struct ShopPagedItemListTaskItem {
     s8 disabled_00;
     u8 pad_01;
     s16 id_02;
     u8 pad_04[2];
-} Fn801B58E0Item;
+} ShopPagedItemListTaskItem;
 
-typedef struct Fn801B58E0List {
+typedef struct ShopPagedItemListTaskList {
     u8 pad_00[8];
-    Fn801B58E0Item items_08[][6];
-} Fn801B58E0List;
+    ShopPagedItemListTaskItem items_08[][6];
+} ShopPagedItemListTaskList;
 
-typedef struct Fn801B58E0Root {
+typedef struct ShopPagedItemListTaskRoot {
     u8 pad_00[0x2C];
-    Fn801B58E0List *list_2C;
-} Fn801B58E0Root;
+    ShopPagedItemListTaskList *list_2C;
+} ShopPagedItemListTaskRoot;
 
 extern int reset_in_progress;
 extern char lbl_803082D0[];
 extern char lbl_802B6E48[];
 extern char lbl_802B6A64[];
-extern Fn801B58E0Root *shop_screen_task;
+extern ShopPagedItemListTaskRoot *shop_screen_task;
 
-extern void panel_record_step(Fn801B58E0Window *window);
+extern void panel_record_step(ShopPagedItemListTaskWindow *window);
 extern s32 menu_sprites_draw_run(void *owners, void *items, s32 count, void *origin, f32 depth, f32 scale_x, f32 scale_y);
 extern void menu_sprites_draw_placed_list(void *owners, void *items, s32 unused, f32 depth, f32 scale_x, f32 scale_y, void *origin, u16 index);
 extern f32 angle_cosine_16bit(s32 angle);
-extern void menu_panel_draw_anchor_marker(Fn801B58E0Task *task);
+extern void menu_panel_draw_anchor_marker(ShopPagedItemListTaskTask *task);
 extern f32 text_style_get_depth(void);
 extern void text_style_set_depth(f32 value);
 extern void text_style_set_colour(s32 color);
 extern void text_colour_stack_pop(s32 amount);
 extern void text_colour_stack_push(void);
-extern void menu_draw_item_icon(Fn801B58E0Window *window, f32 *xy, s32 id, s32 mode, s32 dx, s32 dy, f32 alpha);
+extern void menu_draw_item_icon(ShopPagedItemListTaskWindow *window, f32 *xy, s32 id, s32 mode, s32 dx, s32 dy, f32 alpha);
 extern void *item_data_row(s16 id);
 extern s32 item_base_price(s32 id);
 extern void *text_queue_at_position(s32 x, s32 y, const char *text);
 extern void text_queue_number(s32 x, s32 y, s32 value, u32 packed);
-extern void panel_record_empty_stub(Fn801B58E0Task *task);
+extern void panel_record_empty_stub(ShopPagedItemListTaskTask *task);
 
-static inline void draw_window_cursor(Fn801B58E0Task *self)
+static inline void draw_window_cursor(ShopPagedItemListTaskTask *self)
 {
     char *frame;
-    Fn801B58E0Window *window;
-    Fn801B58E0Cursor *cursor;
+    ShopPagedItemListTaskWindow *window;
+    ShopPagedItemListTaskCursor *cursor;
         panel_record_step(self->window_28);
         frame = lbl_803082D0 + 8;
         menu_sprites_draw_run(frame, lbl_802B6E48, 4, &self->window_28->x_04,
@@ -117,12 +117,12 @@ static inline void draw_window_cursor(Fn801B58E0Task *self)
         }
 }
 
-void shop_paged_item_list_task(Fn801B58E0Task *self)
+void shop_paged_item_list_task(ShopPagedItemListTaskTask *self)
 {
     f32 saved;
     u32 i;
-    Fn801B58E0Item *item;
-    Fn801B58E0Window *text;
+    ShopPagedItemListTaskItem *item;
+    ShopPagedItemListTaskWindow *text;
 
     if (reset_in_progress != 0) {
         self->state_19 = 0xFF;

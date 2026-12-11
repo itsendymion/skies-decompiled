@@ -2,7 +2,7 @@ typedef signed char s8;
 typedef signed short s16;
 typedef unsigned int u32;
 
-typedef struct Fn801C7904Input {
+typedef struct PadRowsUpdateInput {
     u32 unk0;
     u32 unk4;
     u32 unk8;
@@ -10,9 +10,9 @@ typedef struct Fn801C7904Input {
     u32 unk10;
     s16 unk14;
     s16 unk16;
-} Fn801C7904Input;
+} PadRowsUpdateInput;
 
-typedef struct Fn801C7904State {
+typedef struct PadRowsUpdateState {
     u32 current;
     u32 previous;
     u32 fallback;
@@ -23,18 +23,18 @@ typedef struct Fn801C7904State {
     s16 unk1C;
     s16 unk1E;
     u32 unk20;
-} Fn801C7904State;
+} PadRowsUpdateState;
 
-typedef struct Fn801C7904LoopBases {
-    Fn801C7904Input** input;
-    Fn801C7904State* state;
-} Fn801C7904LoopBases;
+typedef struct PadRowsUpdateLoopBases {
+    PadRowsUpdateInput** input;
+    PadRowsUpdateState* state;
+} PadRowsUpdateLoopBases;
 
-extern Fn801C7904State lbl_8030A6D4[];
-extern Fn801C7904Input* pad_record_table[];
+extern PadRowsUpdateState lbl_8030A6D4[];
+extern PadRowsUpdateInput* pad_record_table[];
 
 void pad_rows_update(void) {
-    Fn801C7904LoopBases bases;
+    PadRowsUpdateLoopBases bases;
     s8 i;
 
     bases.input = pad_record_table;
@@ -42,7 +42,7 @@ void pad_rows_update(void) {
     i = 0;
 
     while (i < 4) {
-        Fn801C7904Input* row = *bases.input;
+        PadRowsUpdateInput* row = *bases.input;
 
         bases.state->fallback = row->unk8;
         bases.state->previous = bases.state->current;

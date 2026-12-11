@@ -3,15 +3,15 @@ typedef unsigned short u16;
 typedef unsigned char u8;
 typedef float f32;
 
-typedef struct Fn80097270State {
+typedef struct CameraRequestSetEyeState {
     u8 pad0[0x2];
     s16 flags;
     f32 scalar0;
     f32 scalar1;
     f32 scalar2;
-} Fn80097270State;
+} CameraRequestSetEyeState;
 
-extern Fn80097270State camera_request;
+extern CameraRequestSetEyeState camera_request;
 
 /* Request setter on camera_request (see camera_view_request_start): eye vector at +0x04, option bit 0x2. */
 void camera_request_set_eye(f32 scalar0, f32 scalar1, f32 scalar2) {

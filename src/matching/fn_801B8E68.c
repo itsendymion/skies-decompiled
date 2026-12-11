@@ -2,32 +2,32 @@ typedef signed int s32;
 typedef unsigned char u8;
 typedef unsigned int u32;
 
-typedef struct Fn801B8E68FlagState {
+typedef struct ShopPayOutPendingGoldFlagState {
     u8 pad_00[8];
     u32 flags_08;
-} Fn801B8E68FlagState;
+} ShopPayOutPendingGoldFlagState;
 
-typedef struct Fn801B8E68State {
+typedef struct ShopPayOutPendingGoldState {
     u8 pad_000[0x11C];
     s32 pending_11C;
     u8 pad_120[4];
     u32 limit_124;
-} Fn801B8E68State;
+} ShopPayOutPendingGoldState;
 
-typedef struct Fn801B8E68Object {
+typedef struct ShopPayOutPendingGoldObject {
     u8 pad_00[0x24];
-    Fn801B8E68State *state_24;
-} Fn801B8E68Object;
+    ShopPayOutPendingGoldState *state_24;
+} ShopPayOutPendingGoldObject;
 
-extern Fn801B8E68FlagState *pad_record_table[];
+extern ShopPayOutPendingGoldFlagState *pad_record_table[];
 extern u8 game_progress[];
 
-static inline u32 get_pending(Fn801B8E68State *state)
+static inline u32 get_pending(ShopPayOutPendingGoldState *state)
 {
     return state->pending_11C;
 }
 
-void shop_pay_out_pending_gold(Fn801B8E68Object *object)
+void shop_pay_out_pending_gold(ShopPayOutPendingGoldObject *object)
 {
     u32 pending;
     u32 limit;

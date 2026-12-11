@@ -1,17 +1,17 @@
 typedef unsigned char u8;
 
-typedef struct Fn801D6738Nested {
+typedef struct BattleSpritesReleaseNested {
     u8 pad_00[0x20];
     void *resource_20;
-} Fn801D6738Nested;
+} BattleSpritesReleaseNested;
 
-typedef struct Fn801D6738Owner {
+typedef struct BattleSpritesReleaseOwner {
     u8 pad_00[4];
-    Fn801D6738Nested *nested_04;
-} Fn801D6738Owner;
+    BattleSpritesReleaseNested *nested_04;
+} BattleSpritesReleaseOwner;
 
-extern Fn801D6738Owner *battle_menu_sprite_model;
-extern Fn801D6738Owner *party_window_sprite_model;
+extern BattleSpritesReleaseOwner *battle_menu_sprite_model;
+extern BattleSpritesReleaseOwner *party_window_sprite_model;
 extern void *lbl_80347628;
 extern void *lbl_8034762C;
 

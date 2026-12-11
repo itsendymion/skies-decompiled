@@ -9,34 +9,34 @@ typedef struct Vec3f {
     f32 z;
 } Vec3f;
 
-typedef struct Fn800FE354Config {
+typedef struct FieldShipAimAtWaypointConfig {
     unsigned char pad_00[0x2C];
     u32 field_2C;
     s32 field_30;
     s32 field_34;
     unsigned char pad_38[0x04];
     s32 points_3C[1];
-} Fn800FE354Config;
+} FieldShipAimAtWaypointConfig;
 
-typedef struct Fn800FE354Owner {
+typedef struct FieldShipAimAtWaypointOwner {
     unsigned char pad_00[0x10];
-    Fn800FE354Config *field_10;
-} Fn800FE354Owner;
+    FieldShipAimAtWaypointConfig *field_10;
+} FieldShipAimAtWaypointOwner;
 
-typedef struct Fn800FE354Obj {
+typedef struct FieldShipAimAtWaypointObj {
     unsigned char pad_00[0x38];
     Vec3f position;
     s32 angle_44;
     s32 angle_48;
     s32 field_4C;
     unsigned char pad_50[0x178];
-    Fn800FE354Owner *owner_1C8;
+    FieldShipAimAtWaypointOwner *owner_1C8;
     unsigned char pad_1CC[0x40];
     s32 angle_20C;
     s32 point_index_210;
     unsigned char pad_214[0x38];
     Vec3f direction_24C;
-} Fn800FE354Obj;
+} FieldShipAimAtWaypointObj;
 
 extern unsigned char event_flag_bits[];
 
@@ -60,7 +60,7 @@ extern void render_matrix_transform_direction(s32 arg0, Vec3f *src, Vec3f *dst);
 extern void render_matrix_pop(void);
 
 #pragma fp_contract on
-void field_ship_aim_at_waypoint(Fn800FE354Obj *obj) {
+void field_ship_aim_at_waypoint(FieldShipAimAtWaypointObj *obj) {
     Vec3f delta;
     Vec3f axis;
     f32 length;
@@ -70,7 +70,7 @@ void field_ship_aim_at_waypoint(Fn800FE354Obj *obj) {
     s32 neg_limit;
     s32 angle;
     s32 no_heading;
-    Fn800FE354Config *config;
+    FieldShipAimAtWaypointConfig *config;
     s32 *points;
     s32 offset;
 

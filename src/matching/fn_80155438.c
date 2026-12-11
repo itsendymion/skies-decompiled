@@ -3,18 +3,18 @@ typedef unsigned short u16;
 typedef unsigned int u32;
 typedef signed int s32;
 
-typedef struct Fn80155438Entry {
+typedef struct ShipRumbleSequenceStepEntry {
     u8 first;
     u8 second;
     u16 duration;
-} Fn80155438Entry;
+} ShipRumbleSequenceStepEntry;
 
-typedef struct Fn80155438Pair {
+typedef struct ShipRumbleSequenceStepPair {
     u32 first;
     u32 second;
-} Fn80155438Pair;
+} ShipRumbleSequenceStepPair;
 
-typedef struct Fn80155438State {
+typedef struct ShipRumbleSequenceStepState {
     void *handle;
     u32 counter;
     u16 entry_index;
@@ -29,18 +29,18 @@ typedef struct Fn80155438State {
     u8 active1;
     u8 unk20;
     u8 pad21[3];
-    Fn80155438Entry entries[31];
-    Fn80155438Pair pairs[31];
-} Fn80155438State;
+    ShipRumbleSequenceStepEntry entries[31];
+    ShipRumbleSequenceStepPair pairs[31];
+} ShipRumbleSequenceStepState;
 
-typedef struct Fn80155438Obj {
+typedef struct ShipRumbleSequenceStepObj {
     u8 pad0[0x18];
     u8 flags18;
     u8 pad19[0xB];
-    Fn80155438State *state;
-} Fn80155438Obj;
+    ShipRumbleSequenceStepState *state;
+} ShipRumbleSequenceStepObj;
 
-typedef struct Fn80155438Global {
+typedef struct ShipRumbleSequenceStepGlobal {
     u32 field00;
     u16 field04;
     u16 field06;
@@ -48,24 +48,24 @@ typedef struct Fn80155438Global {
     u16 field0C;
     u16 field0E;
     u8 pad10[4];
-    Fn80155438Entry entries[31];
-    Fn80155438Pair pairs[31];
-} Fn80155438Global;
+    ShipRumbleSequenceStepEntry entries[31];
+    ShipRumbleSequenceStepPair pairs[31];
+} ShipRumbleSequenceStepGlobal;
 
-extern Fn80155438Global *ship_combo_queue;
+extern ShipRumbleSequenceStepGlobal *ship_combo_queue;
 
-void ship_timed_queue_take_into_payload(Fn80155438State *state);
+void ship_timed_queue_take_into_payload(ShipRumbleSequenceStepState *state);
 void rumble_apply_packet(void *handle, void *arg);
 void rumble_stop_and_clear(void *handle);
 void arena_free_list0(void *resource);
 
-void ship_rumble_sequence_step(Fn80155438Obj *obj) {
-    Fn80155438State *state = obj->state;
+void ship_rumble_sequence_step(ShipRumbleSequenceStepObj *obj) {
+    ShipRumbleSequenceStepState *state = obj->state;
     u32 counter;
     u32 duration;
     s32 i;
-    Fn80155438Entry *entry;
-    Fn80155438Pair *pair;
+    ShipRumbleSequenceStepEntry *entry;
+    ShipRumbleSequenceStepPair *pair;
 
     ship_timed_queue_take_into_payload(state);
     state->field14 = state->pairs[state->entry_index].first;

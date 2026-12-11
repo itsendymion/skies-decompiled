@@ -5,7 +5,7 @@ typedef unsigned int u32;
 typedef unsigned char u8;
 typedef float f32;
 
-typedef struct Fn8016E52CObject {
+typedef struct LabelNodeDrawSelectionRowObject {
     u8 pad00[0x2C];
     f32 x, y;
     u8 pad34[8];
@@ -14,7 +14,7 @@ typedef struct Fn8016E52CObject {
     f32 depth;
     u8 pad78[0x44];
     struct Selection *selection;
-} Fn8016E52CObject;
+} LabelNodeDrawSelectionRowObject;
 
 typedef struct Selection { u8 pad0[0x10]; s32 index; } Selection;
 extern u8 *lbl_802E8F74[];
@@ -37,7 +37,7 @@ extern void text_colour_stack_pop(s32 amount);
 extern void text_colour_stack_push(void);
 extern void text_queue_at_position(s16 x, s16 y, void *text);
 
-void label_node_draw_selection_row(Fn8016E52CObject *object)
+void label_node_draw_selection_row(LabelNodeDrawSelectionRowObject *object)
 {
     f32 saved;
     s16 x = (s16)object->x;

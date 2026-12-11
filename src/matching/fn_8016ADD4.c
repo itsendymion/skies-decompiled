@@ -1,21 +1,21 @@
-typedef struct Fn8016ADD4Model {
+typedef struct ResourceSlotLoadModelModel {
     unsigned char pad_00[0x20];
     void *model_20;
-} Fn8016ADD4Model;
+} ResourceSlotLoadModelModel;
 
-typedef struct Fn8016ADD4Resource {
+typedef struct ResourceSlotLoadModelResource {
     unsigned char pad_00[4];
-    Fn8016ADD4Model *owner_04;
-} Fn8016ADD4Resource;
+    ResourceSlotLoadModelModel *owner_04;
+} ResourceSlotLoadModelResource;
 
 extern const char lbl_802B4360[];
 
-extern Fn8016ADD4Resource *resource_slot0;
-extern Fn8016ADD4Resource *resource_slot1;
-extern Fn8016ADD4Resource *resource_slot2;
-extern Fn8016ADD4Resource *resource_slot3;
+extern ResourceSlotLoadModelResource *resource_slot0;
+extern ResourceSlotLoadModelResource *resource_slot1;
+extern ResourceSlotLoadModelResource *resource_slot2;
+extern ResourceSlotLoadModelResource *resource_slot3;
 
-extern Fn8016ADD4Resource *model_load_with_textures(char *name);
+extern ResourceSlotLoadModelResource *model_load_with_textures(char *name);
 extern void texture_cache_register_list(void *model);
 extern int fn_8025CB24(char *destination, const char *format, ...);
 

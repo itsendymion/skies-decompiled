@@ -1,17 +1,17 @@
 typedef unsigned int u32;
 
-typedef struct Fn8007E274State {
+typedef struct BattleStageStartFadeBit30State {
     char pad_00[8];
     u32 flags_08;
     char pad_0C[4];
     float value_10;
-} Fn8007E274State;
+} BattleStageStartFadeBit30State;
 
-extern Fn8007E274State battle_stage_state;
+extern BattleStageStartFadeBit30State battle_stage_state;
 extern float lbl_80348AB4;
 
 int battle_stage_start_fade_bit30(u32 arg0) {
-    Fn8007E274State *state = &battle_stage_state;
+    BattleStageStartFadeBit30State *state = &battle_stage_state;
     u32 flags = state->flags_08;
 
     if (flags & 0x40000000u) {

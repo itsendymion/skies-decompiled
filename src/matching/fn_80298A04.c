@@ -2,62 +2,62 @@ typedef unsigned short u16;
 typedef unsigned int u32;
 typedef signed int s32;
 
-typedef struct Fn80298A04Slot {
+typedef struct RenderTextureBindRecordToEntrySlot {
     void *owner;
     u32 field_04[0x10];
     u32 references;
-} Fn80298A04Slot;
+} RenderTextureBindRecordToEntrySlot;
 
-typedef struct Fn80298A04Record {
+typedef struct RenderTextureBindRecordToEntryRecord {
     u32 size_code;
     u32 control;
     s32 mode;
-    Fn80298A04Slot *slot;
+    RenderTextureBindRecordToEntrySlot *slot;
     s32 references;
     u32 field_14;
-} Fn80298A04Record;
+} RenderTextureBindRecordToEntryRecord;
 
-typedef struct Fn80298A04Binding {
+typedef struct RenderTextureBindRecordToEntryBinding {
     void *resource;
     s32 flags;
-    Fn80298A04Record *record;
-} Fn80298A04Binding;
+    RenderTextureBindRecordToEntryRecord *record;
+} RenderTextureBindRecordToEntryBinding;
 
-typedef struct Fn80298A04Object {
-    Fn80298A04Binding *bindings;
-} Fn80298A04Object;
+typedef struct RenderTextureBindRecordToEntryObject {
+    RenderTextureBindRecordToEntryBinding *bindings;
+} RenderTextureBindRecordToEntryObject;
 
-typedef struct Fn80298A04Texture {
+typedef struct RenderTextureBindRecordToEntryTexture {
     u32 format;
     u16 width;
     u16 height;
-} Fn80298A04Texture;
+} RenderTextureBindRecordToEntryTexture;
 
-extern Fn80298A04Record *texture_record_table;
+extern RenderTextureBindRecordToEntryRecord *texture_record_table;
 extern s32 render_texture_live_count;
 
 /* Declared without prototypes in this unit: retail passes the 32-bit format
  * word unnarrowed to both callees, whose definitions take an unsigned char. */
 extern s32 render_texture_acquire_record();
 extern s32 render_texture_format_is_palettised();
-extern s32 render_texture_take_free_record(Fn80298A04Record **out_record, Fn80298A04Slot **out_slot);
-extern s32 render_texture_build_new_record(Fn80298A04Record *record, Fn80298A04Texture *texture);
-extern void render_texture_pack_hardware_words(Fn80298A04Record *record);
+extern s32 render_texture_take_free_record(RenderTextureBindRecordToEntryRecord **out_record, RenderTextureBindRecordToEntrySlot **out_slot);
+extern s32 render_texture_build_new_record(RenderTextureBindRecordToEntryRecord *record, RenderTextureBindRecordToEntryTexture *texture);
+extern void render_texture_pack_hardware_words(RenderTextureBindRecordToEntryRecord *record);
 
 /* Same body as render_texture_bind_record_to_entry_wrapper (same unit); retail inlines it at both call sites. */
-static inline void bind_record(Fn80298A04Object *object, int binding_index, int record_index)
+static inline void bind_record(RenderTextureBindRecordToEntryObject *object, int binding_index, int record_index)
 {
     object->bindings[binding_index].record = &texture_record_table[record_index];
     object->bindings[binding_index].flags |= 0x200000;
 }
 
 static inline s32 acquire_cached_texture(void *owner, u32 mode,
-                                         const Fn80298A04Texture *texture, s32 *out_index)
+                                         const RenderTextureBindRecordToEntryTexture *texture, s32 *out_index)
 {
     return render_texture_acquire_record(owner, mode, texture->format, out_index);
 }
 
-static inline s32 texture_uses_palette(const Fn80298A04Texture *texture)
+static inline s32 texture_uses_palette(const RenderTextureBindRecordToEntryTexture *texture)
 {
     return render_texture_format_is_palettised(texture->format);
 }
@@ -65,11 +65,11 @@ static inline s32 texture_uses_palette(const Fn80298A04Texture *texture)
 /* Binds cache record *out_index to object->bindings[binding_index]. Returns 1
  * when render_texture_acquire_record found an existing record, 0 after creating a new one, and
  * -1 when the lookup or the creation fails. */
-s32 render_texture_bind_record_to_entry(Fn80298A04Object *object, u32 binding_index, void *owner,
-                u32 mode, Fn80298A04Texture *texture, s32 *out_index)
+s32 render_texture_bind_record_to_entry(RenderTextureBindRecordToEntryObject *object, u32 binding_index, void *owner,
+                u32 mode, RenderTextureBindRecordToEntryTexture *texture, s32 *out_index)
 {
-    Fn80298A04Slot *slot;
-    Fn80298A04Record *record;
+    RenderTextureBindRecordToEntrySlot *slot;
+    RenderTextureBindRecordToEntryRecord *record;
     s32 result;
     s32 status;
     s32 palette;

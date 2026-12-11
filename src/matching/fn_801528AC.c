@@ -19,7 +19,7 @@ typedef struct Rotation3 {
     s32 z;
 } Rotation3;
 
-typedef struct Fn801528ACModel {
+typedef struct ShipCannonDisplayFireModel {
     u8 pad_000[0x38];
     Vec3 position;
     Rotation3 rotation;
@@ -34,25 +34,25 @@ typedef struct Fn801528ACModel {
     s16 value_22C;
     s16 value_22E;
     s16 enabled_230;
-} Fn801528ACModel;
+} ShipCannonDisplayFireModel;
 
-typedef struct Fn801528ACOwner {
+typedef struct ShipCannonDisplayFireOwner {
     u8 pad_000[0x24];
-    Fn801528ACModel *model;
-} Fn801528ACOwner;
+    ShipCannonDisplayFireModel *model;
+} ShipCannonDisplayFireOwner;
 
-typedef struct Fn801528ACState {
+typedef struct ShipCannonDisplayFireState {
     s32 active;
-} Fn801528ACState;
+} ShipCannonDisplayFireState;
 
-typedef struct Fn801528ACSelf {
+typedef struct ShipCannonDisplayFireSelf {
     s32 value_00;
     u8 pad_004[4];
     s32 index_008;
     Vec3 source_00C;
     Vec3 input_018;
     u8 pad_024[4];
-    Fn801528ACOwner *owner_028;
+    ShipCannonDisplayFireOwner *owner_028;
     s32 active_02C;
     u8 pad_030[4];
     s32 value_034;
@@ -67,8 +67,8 @@ typedef struct Fn801528ACSelf {
     s32 value_058;
     u8 pad_05C[0x0C];
     void *counters_068;
-    Fn801528ACState *state_06C;
-} Fn801528ACSelf;
+    ShipCannonDisplayFireState *state_06C;
+} ShipCannonDisplayFireSelf;
 
 extern Vec3 ship_cannon_fire_point;
 extern Vec3 ship_cannon_fire_zero;
@@ -78,10 +78,10 @@ extern void render_matrix_transform_point(void *matrix, Vec3 *in, Vec3 *out);
 extern void render_matrix_copy(Matrix34 *out, void *matrix);
 extern void render_matrix_clear_translation(Matrix34 *matrix);
 extern void direction_to_masked_rotation(Rotation3 *out, Vec3 *vector);
-extern void ship_emitter_arm(Fn801528ACState *state, Vec3 *position,
+extern void ship_emitter_arm(ShipCannonDisplayFireState *state, Vec3 *position,
                         s32 *words, s32 value);
 
-void ship_cannon_display_fire(Fn801528ACSelf *self, void *matrix, s32 value, s32 enabled) {
+void ship_cannon_display_fire(ShipCannonDisplayFireSelf *self, void *matrix, s32 value, s32 enabled) {
     Vec3 in = ship_cannon_fire_point;
     Vec3 out = ship_cannon_fire_zero;
     Rotation3 rotation;

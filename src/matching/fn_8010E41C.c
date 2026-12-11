@@ -2,16 +2,16 @@ typedef signed int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Vec3f8010E41C {
+typedef struct PointSectorFromFacingOriginVec3f {
     f32 x;
     f32 y;
     f32 z;
-} Vec3f8010E41C;
+} PointSectorFromFacingOriginVec3f;
 
 typedef f32 Fn8010E41CMatrix[4][4];
 
-extern Vec3f8010E41C facing_sector_origin;
-extern Vec3f8010E41C facing_sector_probe;
+extern PointSectorFromFacingOriginVec3f facing_sector_origin;
+extern PointSectorFromFacingOriginVec3f facing_sector_probe;
 extern f32 facing_sector_turn_degrees;
 extern const f32 lbl_80349D44;
 extern const f32 lbl_80349D74;
@@ -19,14 +19,14 @@ extern const f32 lbl_80349D5C;
 
 extern void render_matrix_set_identity(Fn8010E41CMatrix matrix);
 extern void render_matrix_rotate_zyx(Fn8010E41CMatrix matrix, s32 x, s32 y, s32 z);
-extern void render_matrix_transform_point(Fn8010E41CMatrix matrix, Vec3f8010E41C *input, Vec3f8010E41C *output);
+extern void render_matrix_transform_point(Fn8010E41CMatrix matrix, PointSectorFromFacingOriginVec3f *input, PointSectorFromFacingOriginVec3f *output);
 extern s32 angle_yaw_of_xz(f32 x, f32 z);
 
-s32 point_sector_from_facing_origin(Vec3f8010E41C *origin, s32 *angles, Vec3f8010E41C *point)
+s32 point_sector_from_facing_origin(PointSectorFromFacingOriginVec3f *origin, s32 *angles, PointSectorFromFacingOriginVec3f *point)
 {
     Fn8010E41CMatrix matrix;
-    Vec3f8010E41C output;
-    Vec3f8010E41C input;
+    PointSectorFromFacingOriginVec3f output;
+    PointSectorFromFacingOriginVec3f input;
     s32 result;
     s32 turn;
     /* Two scratch values shared by the three axes; the y axis uses them in the

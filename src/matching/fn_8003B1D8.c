@@ -1,34 +1,34 @@
 typedef unsigned int u32;
 
-typedef struct { char bytes[0x1C]; } Fn8003B1D8Copy;
-typedef struct { char pad0[0xC]; Fn8003B1D8Copy *unkC; } Fn8003B1D8Arg0;
-typedef struct { char pad0[0x4C]; void *unk4C; } Fn8003B1D8Inner;
-typedef struct { char pad0[0x24]; Fn8003B1D8Inner *unk24; } Fn8003B1D8Arg1;
-typedef struct { char pad0[0x1C4]; int unk1C4; } Fn8003B1D8Globals;
+typedef struct { char bytes[0x1C]; } BattleCommandSetCommandStartCopy;
+typedef struct { char pad0[0xC]; BattleCommandSetCommandStartCopy *unkC; } BattleCommandSetCommandStartArg0;
+typedef struct { char pad0[0x4C]; void *unk4C; } BattleCommandSetCommandStartInner;
+typedef struct { char pad0[0x24]; BattleCommandSetCommandStartInner *unk24; } BattleCommandSetCommandStartArg1;
+typedef struct { char pad0[0x1C4]; int unk1C4; } BattleCommandSetCommandStartGlobals;
 typedef struct {
     char pad0[0x8];
-    Fn8003B1D8Arg1 *unk8;
+    BattleCommandSetCommandStartArg1 *unk8;
     char padC[0x4];
-    Fn8003B1D8Copy copy;
-} Fn8003B1D8Payload;
-typedef struct { char pad0[0x24]; Fn8003B1D8Payload *unk24; } Fn8003B1D8Node;
+    BattleCommandSetCommandStartCopy copy;
+} BattleCommandSetCommandStartPayload;
+typedef struct { char pad0[0x24]; BattleCommandSetCommandStartPayload *unk24; } BattleCommandSetCommandStartNode;
 
 extern void *task_layer4;
-extern Fn8003B1D8Globals battle_state;
+extern BattleCommandSetCommandStartGlobals battle_state;
 extern char battle_task_null_message[];
 extern char battle_task_misaligned_message[];
 extern int battle_command_params_apply_to_actor(void *arg0, void *arg1);
 extern void battle_command_set_command_task(void);
-extern Fn8003B1D8Node *task_set_task(void *arg0, void (*arg1)(void));
+extern BattleCommandSetCommandStartNode *task_set_task(void *arg0, void (*arg1)(void));
 extern void debug_print_compiled_out(char *fmt, ...);
 extern void arena_allocate_filled(void *arg0, int arg1, int arg2);
 
-int battle_command_set_command_start(Fn8003B1D8Arg0 *arg0, Fn8003B1D8Arg1 *arg1) {
+int battle_command_set_command_start(BattleCommandSetCommandStartArg0 *arg0, BattleCommandSetCommandStartArg1 *arg1) {
     void *unk4C = arg1->unk24->unk4C;
-    Fn8003B1D8Copy *unkC = arg0->unkC;
+    BattleCommandSetCommandStartCopy *unkC = arg0->unkC;
 
     if (battle_command_params_apply_to_actor(unkC, unk4C) != 0) {
-        Fn8003B1D8Node *node = task_set_task(task_layer4, battle_command_set_command_task);
+        BattleCommandSetCommandStartNode *node = task_set_task(task_layer4, battle_command_set_command_task);
         if (node == 0) {
             debug_print_compiled_out(battle_task_null_message);
         }
@@ -38,7 +38,7 @@ int battle_command_set_command_start(Fn8003B1D8Arg0 *arg0, Fn8003B1D8Arg1 *arg1)
         battle_state.unk1C4++;
         arena_allocate_filled(&node->unk24, 0x2C, 0);
         {
-            Fn8003B1D8Payload *payload = node->unk24;
+            BattleCommandSetCommandStartPayload *payload = node->unk24;
             payload->copy = *unkC;
             payload->unk8 = arg1;
         }

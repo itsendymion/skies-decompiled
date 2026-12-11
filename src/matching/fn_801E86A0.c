@@ -2,33 +2,33 @@ typedef signed short s16;
 typedef unsigned int u32;
 typedef unsigned char u8;
 
-typedef struct Fn801E86A0Stream {
+typedef struct TexcoordClearNinjaTreeFlagsStream {
     u32 field_0;
     s16 *records;
-} Fn801E86A0Stream;
+} TexcoordClearNinjaTreeFlagsStream;
 
-typedef struct Fn801E86A0Node Fn801E86A0Node;
+typedef struct TexcoordClearNinjaTreeFlagsNode TexcoordClearNinjaTreeFlagsNode;
 
-struct Fn801E86A0Node {
+struct TexcoordClearNinjaTreeFlagsNode {
     u32 flags;
-    Fn801E86A0Stream *stream;
+    TexcoordClearNinjaTreeFlagsStream *stream;
 };
 
-typedef struct Fn801E86A0Links {
-    Fn801E86A0Node *child;
-    Fn801E86A0Node *next;
-} Fn801E86A0Links;
+typedef struct TexcoordClearNinjaTreeFlagsLinks {
+    TexcoordClearNinjaTreeFlagsNode *child;
+    TexcoordClearNinjaTreeFlagsNode *next;
+} TexcoordClearNinjaTreeFlagsLinks;
 
 #define NODE_LINKS(node) \
-    ((Fn801E86A0Links *)((u8 *)(node) + 0x2C))
+    ((TexcoordClearNinjaTreeFlagsLinks *)((u8 *)(node) + 0x2C))
 
 extern s16 *ninja_find_first_chunk(void *input, s16 target);
 extern s16 *ninja_find_chunk_after_first(s16 *cursor, s16 target);
 
-void texcoord_clear_ninja_tree_flags(Fn801E86A0Node *input) {
-    Fn801E86A0Node *node = input;
+void texcoord_clear_ninja_tree_flags(TexcoordClearNinjaTreeFlagsNode *input) {
+    TexcoordClearNinjaTreeFlagsNode *node = input;
     s16 *cursor;
-    Fn801E86A0Node *node1;
+    TexcoordClearNinjaTreeFlagsNode *node1;
 
     if (node->stream != 0 && (node->flags & 0x8U) == 0) {
         cursor = ninja_find_first_chunk(node->stream->records, 8);
@@ -40,8 +40,8 @@ void texcoord_clear_ninja_tree_flags(Fn801E86A0Node *input) {
 
     node1 = NODE_LINKS(node)->child;
     if (node1 != 0 && (node->flags & 0x10U) == 0) {
-        Fn801E86A0Node *node2;
-        Fn801E86A0Node *node3;
+        TexcoordClearNinjaTreeFlagsNode *node2;
+        TexcoordClearNinjaTreeFlagsNode *node3;
 
         if (node1->stream != 0 && (node1->flags & 0x8U) == 0) {
             cursor = ninja_find_first_chunk(node1->stream->records, 8);
@@ -96,8 +96,8 @@ void texcoord_clear_ninja_tree_flags(Fn801E86A0Node *input) {
 
     node1 = NODE_LINKS(node)->next;
     if (node1 != 0) {
-        Fn801E86A0Node *node2;
-        Fn801E86A0Node *node3;
+        TexcoordClearNinjaTreeFlagsNode *node2;
+        TexcoordClearNinjaTreeFlagsNode *node3;
 
         if (node1->stream != 0 && (node1->flags & 0x8U) == 0) {
             cursor = ninja_find_first_chunk(node1->stream->records, 8);

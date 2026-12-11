@@ -3,24 +3,24 @@ typedef unsigned char u8;
 typedef double f64;
 typedef float f32;
 
-typedef struct Fn800C8C54Position {
+typedef struct MapCellOffsetClassifyPosition {
     f32 x_00;
     u8 pad_04[4];
     f32 z_08;
-} Fn800C8C54Position;
+} MapCellOffsetClassifyPosition;
 
-typedef struct Fn800C8C54State {
+typedef struct MapCellOffsetClassifyState {
     s32 x_00;
     u8 pad_04[4];
     s32 z_08;
-} Fn800C8C54State;
+} MapCellOffsetClassifyState;
 
 extern const f32 lbl_8034915C;
 extern const f32 lbl_80349164;
 extern const f32 lbl_80349170;
 extern double __fabs(double value);
 
-s32 map_cell_offset_classify(Fn800C8C54Position *position, Fn800C8C54State *state)
+s32 map_cell_offset_classify(MapCellOffsetClassifyPosition *position, MapCellOffsetClassifyState *state)
 {
     s32 x;
     s32 z;

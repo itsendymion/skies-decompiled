@@ -4,7 +4,7 @@ typedef signed int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn800E9044Sprite {
+typedef struct BattleResultsDrawStatRowSprite {
     s32 flags_00;
     s32 value_04;
     u32 height_08;
@@ -12,34 +12,34 @@ typedef struct Fn800E9044Sprite {
     s32 value_10;
     f32 x_14;
     f32 y_18;
-} Fn800E9044Sprite;
+} BattleResultsDrawStatRowSprite;
 
-typedef struct Fn800E9044Fade {
+typedef struct BattleResultsDrawStatRowFade {
     u8 pad_00[0x18];
-} Fn800E9044Fade;
+} BattleResultsDrawStatRowFade;
 
-typedef struct Fn800E9044Anchor {
+typedef struct BattleResultsDrawStatRowAnchor {
     u8 pad_00[0x04];
     f32 x_04;
     f32 y_08;
     u8 pad_0C[0x60];
-} Fn800E9044Anchor;
+} BattleResultsDrawStatRowAnchor;
 
-typedef struct Fn800E9044State {
+typedef struct BattleResultsDrawStatRowState {
     u8 pad_000[0x370];
-    Fn800E9044Fade fades_370[4];
+    BattleResultsDrawStatRowFade fades_370[4];
     u8 pad_3D0[0x580 - 0x3D0];
-    Fn800E9044Anchor anchors_580[4];
+    BattleResultsDrawStatRowAnchor anchors_580[4];
     u8 pad_730[0x15F8 - 0x730];
     u8 table_15F8[1];
-} Fn800E9044State;
+} BattleResultsDrawStatRowState;
 
-typedef struct Fn800E9044Cell {
+typedef struct BattleResultsDrawStatRowCell {
     s16 x;
     s16 y;
-} Fn800E9044Cell;
+} BattleResultsDrawStatRowCell;
 
-extern Fn800E9044State *battle_results_state;
+extern BattleResultsDrawStatRowState *battle_results_state;
 
 extern f32 text_style_get_depth(void);
 extern void text_colour_stack_push(void);
@@ -56,19 +56,19 @@ extern void text_queue_number(s32 x, s32 y, s32 value, s32 format);
 void battle_results_draw_stat_row(f32 depth, s16 kind, s16 row, s32 value0, s32 value1, s32 value2, s32 value3, s32 slot)
 {
     s32 values[4];
-    Fn800E9044Cell cells[4] = { { 0x1A0, 0x5E }, { 0x224, 0x5E }, { 0x1A0, 0x76 }, { 0x224, 0x76 } };
+    BattleResultsDrawStatRowCell cells[4] = { { 0x1A0, 0x5E }, { 0x224, 0x5E }, { 0x1A0, 0x76 }, { 0x224, 0x76 } };
     s16 row_offset;
-    Fn800E9044Cell *cell;
+    BattleResultsDrawStatRowCell *cell;
     s32 x;
     s32 *value;
     s32 y;
     s32 origin_y;
     s16 base_x;
     s16 base_y;
-    Fn800E9044Sprite *sprite;
-    Fn800E9044Anchor *anchor;
+    BattleResultsDrawStatRowSprite *sprite;
+    BattleResultsDrawStatRowAnchor *anchor;
     s32 *entry;
-    Fn800E9044Cell *pos;
+    BattleResultsDrawStatRowCell *pos;
     s32 row_y;
     s16 i;
     f32 saved_depth;
@@ -88,7 +88,7 @@ void battle_results_draw_stat_row(f32 depth, s16 kind, s16 row, s32 value0, s32 
     base_x = (s16)anchor->x_04;
     base_y = (s16)anchor->y_08;
 
-    sprite = (Fn800E9044Sprite *)sprite_file_find_group(battle_results_state->table_15F8, 9);
+    sprite = (BattleResultsDrawStatRowSprite *)sprite_file_find_group(battle_results_state->table_15F8, 9);
     row_offset = row * 64;
     x = base_x + 0x148;
     sprite->x_14 = (f32)x;
@@ -100,16 +100,16 @@ void battle_results_draw_stat_row(f32 depth, s16 kind, s16 row, s32 value0, s32 
 
     switch (kind) {
     case 2:
-        sprite = (Fn800E9044Sprite *)sprite_file_find_group(battle_results_state->table_15F8, 0xD);
+        sprite = (BattleResultsDrawStatRowSprite *)sprite_file_find_group(battle_results_state->table_15F8, 0xD);
         break;
     case 3:
-        sprite = (Fn800E9044Sprite *)sprite_file_find_group(battle_results_state->table_15F8, 0xE);
+        sprite = (BattleResultsDrawStatRowSprite *)sprite_file_find_group(battle_results_state->table_15F8, 0xE);
         break;
     case 4:
-        sprite = (Fn800E9044Sprite *)sprite_file_find_group(battle_results_state->table_15F8, 0xC);
+        sprite = (BattleResultsDrawStatRowSprite *)sprite_file_find_group(battle_results_state->table_15F8, 0xC);
         break;
     default:
-        sprite = (Fn800E9044Sprite *)sprite_file_find_group(battle_results_state->table_15F8, 0xC);
+        sprite = (BattleResultsDrawStatRowSprite *)sprite_file_find_group(battle_results_state->table_15F8, 0xC);
         break;
     }
     sprite->x_14 = (f32)x;

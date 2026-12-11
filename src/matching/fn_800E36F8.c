@@ -8,29 +8,29 @@ typedef float f32;
 
 /* Result-screen state; layouts shared with battle_results_step / level_up_flag_pending / battle_results_award_experience / level_up_queue_draw.
  * Field names are hypotheses from those units; widths/offsets follow retail accesses. */
-typedef struct Fn800E36F8Member {
+typedef struct BattleResultsLayoutMember {
     s16 id_00;
     s8 level_02;
     u8 pad_03;
-} Fn800E36F8Member;
+} BattleResultsLayoutMember;
 
-typedef struct Fn800E36F8Stats {
+typedef struct BattleResultsLayoutStats {
     s8 job_00;
     u8 bonus_01;
     u8 pad_02[2];
     s32 exp_04;
     s32 next_08;
-} Fn800E36F8Stats;
+} BattleResultsLayoutStats;
 
-typedef struct Fn800E36F8Growth {
+typedef struct BattleResultsLayoutGrowth {
     s32 progress_00[6];
     s16 step_18[6];
     s8 count_24[6];
     s16 total_2A[6];
     u8 pad_36[2];
-} Fn800E36F8Growth;
+} BattleResultsLayoutGrowth;
 
-typedef struct Fn800E36F8Status {
+typedef struct BattleResultsLayoutStatus {
     u8 active_00;
     u8 pad_01;
     u8 mode_02;
@@ -40,37 +40,37 @@ typedef struct Fn800E36F8Status {
     u8 learned_17;
     u8 pad_18[6];
     s8 list_1E[36];
-} Fn800E36F8Status;
+} BattleResultsLayoutStatus;
 
-typedef struct Fn800E36F8Slot {
+typedef struct BattleResultsLayoutSlot {
     s16 current_00;
     s8 shown_02[2];
     s16 kind_04[2];
     s16 widgets_08[2];
     f32 value_0C[2];
-} Fn800E36F8Slot;
+} BattleResultsLayoutSlot;
 
-typedef struct Fn800E36F8Widget {
+typedef struct BattleResultsLayoutWidget {
     u8 pad_00[4];
     f32 x_04;
     f32 y_08;
     u8 pad_0C[0x60];
-} Fn800E36F8Widget;
+} BattleResultsLayoutWidget;
 
-typedef struct Fn800E36F8Link {
+typedef struct BattleResultsLayoutLink {
     s16 target_00;
     s16 value_02;
-} Fn800E36F8Link;
+} BattleResultsLayoutLink;
 
-typedef struct Fn800E36F8Event {
+typedef struct BattleResultsLayoutEvent {
     u8 pad_00[4];
     s16 type_04;
     s16 value_06;
     s16 flags_08;
     s16 value_0A;
-} Fn800E36F8Event;
+} BattleResultsLayoutEvent;
 
-typedef struct Fn800E36F8Screen {
+typedef struct BattleResultsLayoutScreen {
     u32 escaped_00;
     u32 state_04;
     u32 done_08;
@@ -81,7 +81,7 @@ typedef struct Fn800E36F8Screen {
     s32 remaining_1C;
     s32 bonus_20;
     s32 shown_24;
-    Fn800E36F8Member members_28[3];
+    BattleResultsLayoutMember members_28[3];
     s8 pending_34[4];
     s8 mode_38[4];
     u8 pad_3C[4];
@@ -89,26 +89,26 @@ typedef struct Fn800E36F8Screen {
     s32 added_44;
     s32 value_48;
     f32 fade_4C;
-    Fn800E36F8Stats stats_50[4];
-    Fn800E36F8Growth growth_80[4];
+    BattleResultsLayoutStats stats_50[4];
+    BattleResultsLayoutGrowth growth_80[4];
     u8 pad_160[0x60];
-    Fn800E36F8Status status_1C0[4];
-    Fn800E36F8Slot slots_2C8[4];
+    BattleResultsLayoutStatus status_1C0[4];
+    BattleResultsLayoutSlot slots_2C8[4];
     f32 values_318[22];
     u8 panels_370[22][0x18];
-    Fn800E36F8Widget widgets_580[22];
+    BattleResultsLayoutWidget widgets_580[22];
     u8 growth_EC8[4][0x6E];
-    Fn800E36F8Slot entries_1080[4];
+    BattleResultsLayoutSlot entries_1080[4];
     u8 pad_10D0[0x420];
     s16 event_index_14F0;
     s16 levelled_14F2;
     u8 pad_14F4[2];
-    Fn800E36F8Link links_14F6[16];
+    BattleResultsLayoutLink links_14F6[16];
     u8 pad_1536[2];
-    Fn800E36F8Event events_1538[16];
-} Fn800E36F8Screen;
+    BattleResultsLayoutEvent events_1538[16];
+} BattleResultsLayoutScreen;
 
-typedef struct Fn800E36F8Record {
+typedef struct BattleResultsLayoutRecord {
     s8 job_00;
     u8 active_01;
     s8 type_02;
@@ -121,51 +121,51 @@ typedef struct Fn800E36F8Record {
     s16 values_2C[9];
     s8 bits_3E[5];
     u8 pad_43;
-} Fn800E36F8Record;
+} BattleResultsLayoutRecord;
 
-typedef struct Fn800E36F8Config {
+typedef struct BattleResultsLayoutConfig {
     s32 exp_00;
     s32 gold_04;
     s32 total_08;
-    Fn800E36F8Member members_0C[3];
+    BattleResultsLayoutMember members_0C[3];
     s16 flags_18;
     u8 pad_1A[2];
     void *tables_1C;
-    Fn800E36F8Record records_20[4];
-} Fn800E36F8Config;
+    BattleResultsLayoutRecord records_20[4];
+} BattleResultsLayoutConfig;
 
-extern Fn800E36F8Screen *battle_results_state;
-extern Fn800E36F8Config battle_result;
+extern BattleResultsLayoutScreen *battle_results_state;
+extern BattleResultsLayoutConfig battle_result;
 
 extern void *memset(void *ptr, s32 value, unsigned int size);
-extern void panel_record_start_two_axis(Fn800E36F8Widget *widget, s32 duration, s32 mode, f32 first, f32 second);
-extern void panel_record_set_animation_state(Fn800E36F8Widget *widget, s32 duration, u16 delay);
+extern void panel_record_start_two_axis(BattleResultsLayoutWidget *widget, s32 duration, s32 mode, f32 first, f32 second);
+extern void panel_record_set_animation_state(BattleResultsLayoutWidget *widget, s32 duration, u16 delay);
 
-static inline Fn800E36F8Widget *slot_widget(Fn800E36F8Screen *screen, s16 i)
+static inline BattleResultsLayoutWidget *slot_widget(BattleResultsLayoutScreen *screen, s16 i)
 {
     return &screen->widgets_580[screen->slots_2C8[i].widgets_08[screen->slots_2C8[i].current_00]];
 }
 
-static inline s16 slot_current(Fn800E36F8Screen *screen, s16 i)
+static inline s16 slot_current(BattleResultsLayoutScreen *screen, s16 i)
 {
     return screen->slots_2C8[i].current_00;
 }
 
-static inline Fn800E36F8Widget *get_widget(s16 index)
+static inline BattleResultsLayoutWidget *get_widget(s16 index)
 {
     return &battle_results_state->widgets_580[index];
 }
 
-static inline Fn800E36F8Slot *get_slot(s16 index)
+static inline BattleResultsLayoutSlot *get_slot(s16 index)
 {
-    Fn800E36F8Slot *slot = &battle_results_state->slots_2C8[index];
+    BattleResultsLayoutSlot *slot = &battle_results_state->slots_2C8[index];
 
     return slot;
 }
 
-static inline Fn800E36F8Slot *get_entry(s16 index)
+static inline BattleResultsLayoutSlot *get_entry(s16 index)
 {
-    Fn800E36F8Slot *entry = &battle_results_state->entries_1080[index];
+    BattleResultsLayoutSlot *entry = &battle_results_state->entries_1080[index];
 
     return entry;
 }
@@ -173,7 +173,7 @@ static inline Fn800E36F8Slot *get_entry(s16 index)
 static inline void push_event(s16 type, s16 value)
 {
     s16 index = battle_results_state->event_index_14F0;
-    Fn800E36F8Event *event;
+    BattleResultsLayoutEvent *event;
 
     if (index < 0xE) {
         battle_results_state->event_index_14F0 = index + 1;
@@ -190,7 +190,7 @@ static inline void push_event(s16 type, s16 value)
 
 static inline void show_active_slots(void)
 {
-    Fn800E36F8Widget *widget;
+    BattleResultsLayoutWidget *widget;
     s32 channel;
     s16 delay;
 
@@ -224,14 +224,14 @@ void battle_results_layout(void)
         -500.0f, -525.0f, -550.0f, -575.0f, -100.0f, -125.0f, -150.0f, -175.0f,
         -200.0f, -225.0f, -250.0f, -275.0f, -600.0f, -650.0f,
     };
-    Fn800E36F8Widget *widget;
-    Fn800E36F8Slot *slot;
-    Fn800E36F8Slot *entry;
-    Fn800E36F8Config *config;
-    Fn800E36F8Record *record;
-    Fn800E36F8Stats *stats;
-    Fn800E36F8Growth *growth;
-    Fn800E36F8Status *status;
+    BattleResultsLayoutWidget *widget;
+    BattleResultsLayoutSlot *slot;
+    BattleResultsLayoutSlot *entry;
+    BattleResultsLayoutConfig *config;
+    BattleResultsLayoutRecord *record;
+    BattleResultsLayoutStats *stats;
+    BattleResultsLayoutGrowth *growth;
+    BattleResultsLayoutStatus *status;
     s16 i;
     s16 j;
     s16 n;
@@ -254,13 +254,13 @@ void battle_results_layout(void)
 
     for (i = 0; i < 4; i++) {
         slot = get_slot(i);
-        memset(slot, 0, sizeof(Fn800E36F8Slot));
+        memset(slot, 0, sizeof(BattleResultsLayoutSlot));
         slot->widgets_08[slot->current_00] = i + 4;
         slot->kind_04[slot->current_00] = 1;
         slot->value_0C[slot->current_00] = battle_results_state->values_318[i + 4];
 
         entry = get_entry(i);
-        memset(entry, 0, sizeof(Fn800E36F8Slot));
+        memset(entry, 0, sizeof(BattleResultsLayoutSlot));
         entry->widgets_08[0] = i + 12;
         entry->kind_04[0] = i;
         entry->value_0C[0] = battle_results_state->values_318[i + 12];

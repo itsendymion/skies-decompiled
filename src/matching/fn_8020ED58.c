@@ -4,14 +4,14 @@ typedef signed int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct SaveMember8020ED58 {
+typedef struct EventFlagsCountSetSaveMember {
     u8 level_00;
     u8 pad_01[0x5B];
-} SaveMember8020ED58;
+} EventFlagsCountSetSaveMember;
 
-typedef struct SaveData8020ED58 {
+typedef struct EventFlagsCountSetSaveData {
     u8 pad_000[0x0C];
-    SaveMember8020ED58 members_00C[6];
+    EventFlagsCountSetSaveMember members_00C[6];
     u8 pad_234[0xF9];
     u8 field_32D;
     u8 pad_32E[0x16];
@@ -19,9 +19,9 @@ typedef struct SaveData8020ED58 {
     s16 field_346;
     u8 pad_348[8];
     u32 field_350;
-} SaveData8020ED58;
+} EventFlagsCountSetSaveData;
 
-typedef struct Runtime8020ED58 {
+typedef struct EventFlagsCountSetRuntime {
     u8 pad_0000[0x163C];
     s32 field_163C;
     u32 field_1640;
@@ -33,10 +33,10 @@ typedef struct Runtime8020ED58 {
     u8 pad_166C[0x134];
     u32 word_17A0;
     u32 word_17A4;
-} Runtime8020ED58;
+} EventFlagsCountSetRuntime;
 
-extern SaveData8020ED58 game_progress;
-extern Runtime8020ED58 field_script_state;
+extern EventFlagsCountSetSaveData game_progress;
+extern EventFlagsCountSetRuntime field_script_state;
 extern u8 script_byte_variables[];
 extern u32 event_flag_bits[];
 extern const f32 lbl_8034C264; /* 100.0f */

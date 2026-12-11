@@ -1,40 +1,40 @@
 typedef signed int s32;
 typedef unsigned char u8;
 
-typedef struct Fn800096BCEntry {
+typedef struct BattleResourceLoadCommonTablesEntry {
     u8 data[0x10];
-} Fn800096BCEntry;
+} BattleResourceLoadCommonTablesEntry;
 
-typedef struct Fn800096BCResource {
+typedef struct BattleResourceLoadCommonTablesResource {
     u8 pad_00[0x10];
-    Fn800096BCEntry entries_10[1];
-} Fn800096BCResource;
+    BattleResourceLoadCommonTablesEntry entries_10[1];
+} BattleResourceLoadCommonTablesResource;
 
-typedef struct Fn800096BCResourcePair {
+typedef struct BattleResourceLoadCommonTablesResourcePair {
     void *owner;
-    Fn800096BCResource *resource;
-} Fn800096BCResourcePair;
+    BattleResourceLoadCommonTablesResource *resource;
+} BattleResourceLoadCommonTablesResourcePair;
 
-typedef struct Fn800096BCGlobals {
+typedef struct BattleResourceLoadCommonTablesGlobals {
     u8 pad_00[0x0C];
-    Fn800096BCEntry *entries_0C;
-    Fn800096BCEntry *entries_10;
+    BattleResourceLoadCommonTablesEntry *entries_0C;
+    BattleResourceLoadCommonTablesEntry *entries_10;
     u8 pad_14[0x16C];
     void *tree_180;
     void *tree_184;
-} Fn800096BCGlobals;
+} BattleResourceLoadCommonTablesGlobals;
 
-extern Fn800096BCGlobals battle_state;
-extern Fn800096BCResource *aram_cache_read_back(s32 resource_index);
-extern Fn800096BCEntry *battle_resource_unpack_table(
-    Fn800096BCEntry *old_entries,
-    Fn800096BCEntry *entries,
+extern BattleResourceLoadCommonTablesGlobals battle_state;
+extern BattleResourceLoadCommonTablesResource *aram_cache_read_back(s32 resource_index);
+extern BattleResourceLoadCommonTablesEntry *battle_resource_unpack_table(
+    BattleResourceLoadCommonTablesEntry *old_entries,
+    BattleResourceLoadCommonTablesEntry *entries,
     void *owner,
-    Fn800096BCResource *resource);
-extern void *battle_match_build_tree(Fn800096BCEntry *entries);
+    BattleResourceLoadCommonTablesResource *resource);
+extern void *battle_match_build_tree(BattleResourceLoadCommonTablesEntry *entries);
 
 void battle_resource_load_common_tables(void) {
-    Fn800096BCResourcePair pair;
+    BattleResourceLoadCommonTablesResourcePair pair;
 
     pair.owner = aram_cache_read_back(5);
     pair.resource = pair.owner;

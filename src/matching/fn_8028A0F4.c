@@ -8,12 +8,12 @@ typedef union PPCWGPipe {
     f32 f32;
 } PPCWGPipe;
 
-typedef struct Fn8028A0F4Vertex {
+typedef struct PrimitiveDrawColouredStrip2dVertex {
     f32 x;
     f32 y;
     f32 z;
     u32 color;
-} Fn8028A0F4Vertex;
+} PrimitiveDrawColouredStrip2dVertex;
 
 volatile PPCWGPipe GXWGFifo : 0xCC008000;
 
@@ -37,7 +37,7 @@ static inline void GXColor1u32(u32 color)
 /* Emits `count` coloured vertices as a GX triangle strip (0x98) through vertex
    format 0. Depth is remapped with the global scale/offset pair and each
    colour word is rotated left by 8 bits before it is written. */
-void primitive_draw_coloured_strip_2d(Fn8028A0F4Vertex *vertex, int count)
+void primitive_draw_coloured_strip_2d(PrimitiveDrawColouredStrip2dVertex *vertex, int count)
 {
     int index;
 

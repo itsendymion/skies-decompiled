@@ -7,19 +7,19 @@ typedef struct Vec3f {
     f32 z;
 } Vec3f;
 
-typedef struct Fn8008B788PositionOwner {
+typedef struct BattleAiAllPartyBeyond45PositionOwner {
     char pad_00[0x1c];
     Vec3f position;
-} Fn8008B788PositionOwner;
+} BattleAiAllPartyBeyond45PositionOwner;
 
-typedef struct Fn8008B788Object {
+typedef struct BattleAiAllPartyBeyond45Object {
     char pad_00[0x24];
-    Fn8008B788PositionOwner *position_owner;
-} Fn8008B788Object;
+    BattleAiAllPartyBeyond45PositionOwner *position_owner;
+} BattleAiAllPartyBeyond45Object;
 
 extern f32 lbl_80348AE0;
 
-Fn8008B788Object *battle_character_find_by_id_or_first(s8 index);
+BattleAiAllPartyBeyond45Object *battle_character_find_by_id_or_first(s8 index);
 int battle_slot_is_able(s8 index);
 f32 battle_distance_3d(f32 *arg0, f32 *arg1);
 
@@ -30,7 +30,7 @@ int battle_ai_all_party_beyond_45(int index) {
     Vec3f test_position;
     int i;
     f32 threshold;
-    Fn8008B788PositionOwner *position_owner;
+    BattleAiAllPartyBeyond45PositionOwner *position_owner;
 
     /* Object +0x24 -> record whose Vec3 position is at +0x1C. */
     position_owner = battle_character_find_by_id_or_first((s8)index)->position_owner;

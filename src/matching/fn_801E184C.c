@@ -1,18 +1,18 @@
 typedef signed char s8;
 typedef unsigned int u32;
 
-typedef struct ArenaNode801E184C {
+typedef struct ArenaAllocateNodeArenaNode {
     void *value_00;
     u32 size_04;
     char pad_08[4];
     int tag_0C;
     char pad_10[4];
-    struct ArenaNode801E184C *previous_14;
-    struct ArenaNode801E184C *next_18;
+    struct ArenaAllocateNodeArenaNode *previous_14;
+    struct ArenaAllocateNodeArenaNode *next_18;
     char pad_1C;
     s8 state_1D[2];
     s8 allocator_1F;
-} ArenaNode801E184C;
+} ArenaAllocateNodeArenaNode;
 
 extern volatile int heap_current_index;
 extern int arena_heap;
@@ -25,11 +25,11 @@ __declspec(section ".sdata2") extern const char lbl_8034BF60[];
 extern void *heap_allocate_zeroed(int allocator, u32 size);
 extern void fn_8025F0DC(void *destination, const void *source, u32 count);
 
-void *arena_allocate_node(ArenaNode801E184C **head, int tag, u32 count, u32 size) {
-    ArenaNode801E184C *node;
+void *arena_allocate_node(ArenaAllocateNodeArenaNode **head, int tag, u32 count, u32 size) {
+    ArenaAllocateNodeArenaNode *node;
     int retry_allocator;
     u32 allocation_size;
-    ArenaNode801E184C *allocation;
+    ArenaAllocateNodeArenaNode *allocation;
     int saved_allocator;
 
     arena_tracked_live_count++;

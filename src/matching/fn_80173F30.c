@@ -1,7 +1,7 @@
 typedef unsigned char u8;
 typedef unsigned int u32;
 
-typedef struct Fn80173F30Record {
+typedef struct SearchSlotScreenStepNavigationRecord {
     int field_00;
     int field_04;
     int field_08;
@@ -12,31 +12,31 @@ typedef struct Fn80173F30Record {
     int field_4C;
     u8 pad_50[0x1C];
     int field_6C;
-} Fn80173F30Record;
+} SearchSlotScreenStepNavigationRecord;
 
-typedef struct Fn80173F30UiHolder {
+typedef struct SearchSlotScreenStepNavigationUiHolder {
     u8 pad_00[0x24];
     u8 *payload_24;
-} Fn80173F30UiHolder;
+} SearchSlotScreenStepNavigationUiHolder;
 
-typedef struct Fn80173F30Task {
+typedef struct SearchSlotScreenStepNavigationTask {
     u8 pad_00[0x24];
     u32 *state_24;
-} Fn80173F30Task;
+} SearchSlotScreenStepNavigationTask;
 
-typedef struct Fn80173F30Global {
+typedef struct SearchSlotScreenStepNavigationGlobal {
     u8 pad_00[0x10];
-    Fn80173F30UiHolder *entries[0x67];
-    Fn80173F30Task *task_1AC;
-} Fn80173F30Global;
+    SearchSlotScreenStepNavigationUiHolder *entries[0x67];
+    SearchSlotScreenStepNavigationTask *task_1AC;
+} SearchSlotScreenStepNavigationGlobal;
 
-typedef struct Fn80173F30Owner {
+typedef struct SearchSlotScreenStepNavigationOwner {
     u8 pad_00[0x24];
-    Fn80173F30Record **slot_24;
-} Fn80173F30Owner;
+    SearchSlotScreenStepNavigationRecord **slot_24;
+} SearchSlotScreenStepNavigationOwner;
 
-extern Fn80173F30Global menu_screen_table;
-extern Fn80173F30Owner *field_menu_root;
+extern SearchSlotScreenStepNavigationGlobal menu_screen_table;
+extern SearchSlotScreenStepNavigationOwner *field_menu_root;
 extern void *lbl_80347154;
 extern int lbl_803470C0;
 
@@ -57,7 +57,7 @@ extern void panel_record_start_two_axis(void *record, int duration, int field_48
 extern void panel_record_set_animation_state(void *record, int field_42, int field_48);
 
 int search_slot_screen_step_navigation(void) {
-    Fn80173F30Record *record = field_menu_root->slot_24[0];
+    SearchSlotScreenStepNavigationRecord *record = field_menu_root->slot_24[0];
 
     *menu_screen_table.task_1AC->state_24 = 0;
 
@@ -123,7 +123,7 @@ int search_slot_screen_step_navigation(void) {
             if ((record->field_44 & 1) == 1 || record->field_44 == 10) {
                 lbl_803470C0 = 1;
                 record->field_6C = 3;
-                record = (Fn80173F30Record *)
+                record = (SearchSlotScreenStepNavigationRecord *)
                     (menu_screen_table.entries[field_menu_list_node_8d_or_8f()]->payload_24 + 8);
                 panel_record_start_two_axis(record, 6, 5, lbl_8034AE68, lbl_8034AE50);
                 panel_record_set_animation_state(record, 0xF, 0);
@@ -143,7 +143,7 @@ int search_slot_screen_step_navigation(void) {
             if ((record->field_44 & 1) == 0) {
                 lbl_803470C0 = -1;
                 record->field_6C = 3;
-                record = (Fn80173F30Record *)
+                record = (SearchSlotScreenStepNavigationRecord *)
                     (menu_screen_table.entries[field_menu_list_node_8d_or_8f()]->payload_24 + 8);
                 panel_record_start_two_axis(record, 6, 5, lbl_8034AE68, lbl_8034AE50);
                 panel_record_set_animation_state(record, 0xF, 0);

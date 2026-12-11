@@ -1,27 +1,27 @@
 typedef signed char s8;
 typedef signed short s16;
 
-typedef struct Fn80068778Inner {
+typedef struct BattleActionTimedResult500Inner {
     unsigned char pad_00[0x3C];
     int timer;
     unsigned char pad_40[4];
     s16 first_value;
     s16 second_value;
     s16 third_value;
-} Fn80068778Inner;
+} BattleActionTimedResult500Inner;
 
-typedef struct Fn80068778Outer {
+typedef struct BattleActionTimedResult500Outer {
     unsigned char pad_00[0x24];
-    Fn80068778Inner *inner;
-} Fn80068778Outer;
+    BattleActionTimedResult500Inner *inner;
+} BattleActionTimedResult500Outer;
 
-typedef struct Fn80068778Record {
+typedef struct BattleActionTimedResult500Record {
     unsigned char pad_00[0xE];
     s16 flags;
-} Fn80068778Record;
+} BattleActionTimedResult500Record;
 
-extern Fn80068778Outer *battle_piece_tasks[];
-extern Fn80068778Record *battle_members[];
+extern BattleActionTimedResult500Outer *battle_piece_tasks[];
+extern BattleActionTimedResult500Record *battle_members[];
 extern unsigned char battle_command_records[];
 extern unsigned char battle_slots[];
 

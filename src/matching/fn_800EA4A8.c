@@ -4,7 +4,7 @@ typedef unsigned char u8;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn800EA4A8Fade {
+typedef struct ColourFadeRecordStepFade {
     s16 flags_00;
     s16 pad_02;
     u32 start_04;
@@ -14,9 +14,9 @@ typedef struct Fn800EA4A8Fade {
     s16 counter_12;
     s16 phase_14;
     s16 delay_16;
-} Fn800EA4A8Fade;
+} ColourFadeRecordStepFade;
 
-void colour_fade_record_step(Fn800EA4A8Fade *fade)
+void colour_fade_record_step(ColourFadeRecordStepFade *fade)
 {
     u32 start;
     u32 end;

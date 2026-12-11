@@ -3,22 +3,22 @@ typedef unsigned int u32;
 
 typedef int (*Fn8018564CCallback)(void);
 
-typedef struct Fn8018564CState {
+typedef struct FormationScreenRefreshOptionsState {
     u32 flags_00;
     int selected_04;
     u8 pad_08[4];
     u32 available_0C;
     u8 pad_10[0x3C];
     u32 field_4C;
-} Fn8018564CState;
+} FormationScreenRefreshOptionsState;
 
-typedef struct Fn8018564COwner {
+typedef struct FormationScreenRefreshOptionsOwner {
     u8 pad_00[0x24];
-    Fn8018564CState **slot_24;
-} Fn8018564COwner;
+    FormationScreenRefreshOptionsState **slot_24;
+} FormationScreenRefreshOptionsOwner;
 
 extern Fn8018564CCallback lbl_802E97C0[5];
-extern Fn8018564COwner *field_menu_root;
+extern FormationScreenRefreshOptionsOwner *field_menu_root;
 extern u32 lbl_803470C8;
 extern void menu_record_set_five_flags(u32 *flags, signed char first, signed char second,
                         signed char third, signed char fourth,
@@ -30,7 +30,7 @@ void formation_screen_refresh_options(void)
     int first;
     u32 mask;
     u32 bit;
-    Fn8018564CState *state;
+    FormationScreenRefreshOptionsState *state;
 
     mask = 0;
     first = -1;

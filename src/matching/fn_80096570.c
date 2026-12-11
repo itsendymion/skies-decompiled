@@ -6,26 +6,26 @@ typedef unsigned short u16;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn80096570Vector {
+typedef struct CameraStateInitVector {
     f32 x;
     f32 y;
     f32 z;
-} Fn80096570Vector;
+} CameraStateInitVector;
 
-typedef struct Fn80096570Pair {
-    Fn80096570Vector a;
+typedef struct CameraStateInitPair {
+    CameraStateInitVector a;
     f32 scale;
-} Fn80096570Pair;
+} CameraStateInitPair;
 
-typedef struct Fn80096570Template {
-    Fn80096570Vector position;
+typedef struct CameraStateInitTemplate {
+    CameraStateInitVector position;
     f32 scale_0C;
     f32 scale_10;
     f32 scale_14;
     f32 scale_18;
-} Fn80096570Template;
+} CameraStateInitTemplate;
 
-typedef struct Fn80096570Resource {
+typedef struct CameraStateInitResource {
     void (*callback_00)(void *);
     u8 pad_04[0x0C];
     u16 mode_10;
@@ -33,9 +33,9 @@ typedef struct Fn80096570Resource {
     s16 flags_14;
     u8 pad_16[2];
     void *owner_18;
-} Fn80096570Resource;
+} CameraStateInitResource;
 
-typedef struct Fn80096570Defaults {
+typedef struct CameraStateInitDefaults {
     u16 field_74;
     u16 field_76;
     f32 field_78;
@@ -53,9 +53,9 @@ typedef struct Fn80096570Defaults {
     u32 field_A8;
     u32 field_AC;
     u32 field_B0;
-} Fn80096570Defaults;
+} CameraStateInitDefaults;
 
-typedef struct Fn80096570State {
+typedef struct CameraStateInitState {
     s16 mode_00;
     s16 field_02;
     s16 field_04;
@@ -70,23 +70,23 @@ typedef struct Fn80096570State {
     u8 pad_E6[6];
     u32 field_EC;
     u8 pad_F0[0x18];
-    Fn80096570Resource *resource_108;
+    CameraStateInitResource *resource_108;
     u8 pad_10C[4];
     u32 field_110;
     u8 pad_114[8];
     u32 field_11C;
     u8 pad_120[8];
-    Fn80096570Resource *marker_128;
-    Fn80096570Defaults defaults_12C;
+    CameraStateInitResource *marker_128;
+    CameraStateInitDefaults defaults_12C;
     u8 flag_16C;
-} Fn80096570State;
+} CameraStateInitState;
 
-typedef struct Fn80096570Object {
+typedef struct CameraStateInitObject {
     u8 pad_00[0x19];
     u8 state_19;
-} Fn80096570Object;
+} CameraStateInitObject;
 
-typedef struct Fn80096570CameraRequest {
+typedef struct CameraStateInitCameraRequest {
     u8 mode_00;
     u8 flag_01;
     u16 value_02;
@@ -95,18 +95,18 @@ typedef struct Fn80096570CameraRequest {
     u8 pad_5C[7];
     u8 flag_63;
     u8 pad_64[0x0C];
-} Fn80096570CameraRequest;
+} CameraStateInitCameraRequest;
 
-extern Fn80096570Defaults camera_default_request;
+extern CameraStateInitDefaults camera_default_request;
 extern s16 field_camera_init_state;
 extern s8 field_stage_path[0x100];
 extern const f32 lbl_80348B58;
 extern const f32 lbl_80348BA4;
 
-extern Fn80096570Resource *collision_list_new_sphere(Fn80096570Pair *pair);
-extern Fn80096570Resource *collision_list_new_capsule(Fn80096570Template *template);
-extern void collision_sorted_node_insert(Fn80096570Resource *resource);
-extern void collision_list_update_world(Fn80096570Resource *resource);
+extern CameraStateInitResource *collision_list_new_sphere(CameraStateInitPair *pair);
+extern CameraStateInitResource *collision_list_new_capsule(CameraStateInitTemplate *template);
+extern void collision_sorted_node_insert(CameraStateInitResource *resource);
+extern void collision_list_update_world(CameraStateInitResource *resource);
 extern void camera_resource_callback(void *resource);
 
 extern void camera_update_set_mode7(void);
@@ -142,8 +142,8 @@ extern void camera_kind13_setup(void);
  * per-mode camera handler tables (used by the module's other functions) and
  * the camera request record, translation-unit-local in retail (one section
  * base). */
-static Fn80096570Pair camera_marker_sphere_template = { { 0.0f, 0.0f, 0.0f }, 4.0f };
-static Fn80096570Template lbl_802DFFE8 = { { 0.0f, -20.0f, 0.0f }, 0.0f, 5.0f, 0.0f, 5.0f };
+static CameraStateInitPair camera_marker_sphere_template = { { 0.0f, 0.0f, 0.0f }, 4.0f };
+static CameraStateInitTemplate lbl_802DFFE8 = { { 0.0f, -20.0f, 0.0f }, 0.0f, 5.0f, 0.0f, 5.0f };
 static void (*field_camera_kind_updates[16])(void) = {
     camera_update_set_mode7, camera_follow_step, camera_kind2_update, camera_kind3_update, camera_kind4_update, camera_kind5_update,
     camera_kind6_update, camera_kind7_update_paths, camera_kind8_update, camera_kind9_update, camera_kind10_update, camera_kind11_update,
@@ -154,9 +154,9 @@ static void (*camera_kind_setup_handlers[16])(void) = {
     camera_kind6_setup, camera_kind7_setup, camera_kind8_setup, camera_kind9_setup, camera_kind10_setup, camera_kind11_setup,
     camera_kind12_setup, camera_kind13_setup, camera_kind0_setup, 0,
 };
-static Fn80096570CameraRequest camera_request = { 0xFF, 0, 0, { 0 }, 1, { 0 }, 1, { 0 } };
+static CameraStateInitCameraRequest camera_request = { 0xFF, 0, 0, { 0 }, 1, { 0 }, 1, { 0 } };
 
-void camera_state_init(Fn80096570Object *object, Fn80096570State *state)
+void camera_state_init(CameraStateInitObject *object, CameraStateInitState *state)
 {
     s16 mode;
 

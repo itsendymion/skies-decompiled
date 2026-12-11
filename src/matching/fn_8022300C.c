@@ -1,23 +1,23 @@
 typedef signed short s16;
 typedef signed int s32;
 
-typedef struct Node8022300C Node8022300C;
-typedef s32 (*NodeCallback8022300C)(Node8022300C *, Node8022300C *);
+typedef struct CollisionListTouchNotifyNode CollisionListTouchNotifyNode;
+typedef s32 (*NodeCallback8022300C)(CollisionListTouchNotifyNode *, CollisionListTouchNotifyNode *);
 
-struct Node8022300C {
+struct CollisionListTouchNotifyNode {
     NodeCallback8022300C callback_00;
     unsigned char pad_04[0x10];
     s16 status_14;
     unsigned char pad_16[0x1A];
-    Node8022300C *next_30;
+    CollisionListTouchNotifyNode *next_30;
 };
 
-extern Node8022300C *collision_volume_list;
-extern s32 collision_lists_touch(Node8022300C *source, Node8022300C *candidate);
+extern CollisionListTouchNotifyNode *collision_volume_list;
+extern s32 collision_lists_touch(CollisionListTouchNotifyNode *source, CollisionListTouchNotifyNode *candidate);
 
-Node8022300C *collision_list_touch_notify(Node8022300C *source)
+CollisionListTouchNotifyNode *collision_list_touch_notify(CollisionListTouchNotifyNode *source)
 {
-    Node8022300C *candidate = collision_volume_list;
+    CollisionListTouchNotifyNode *candidate = collision_volume_list;
 
     while (candidate != 0) {
         if (candidate != source && candidate->status_14 >= 0 &&

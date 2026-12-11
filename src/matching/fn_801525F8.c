@@ -3,7 +3,7 @@ typedef signed short s16;
 typedef signed int s32;
 typedef float f32;
 
-typedef struct Inner801525F8 {
+typedef struct ShipGunDisplayPostSoundInner {
     u8 pad_000[0x38];
     f32 position_x;
     f32 position_y;
@@ -18,19 +18,19 @@ typedef struct Inner801525F8 {
     u8 pad_1F2[0x3A];
     s16 value_22C;
     s16 value_22E;
-} Inner801525F8;
+} ShipGunDisplayPostSoundInner;
 
-typedef struct Owner801525F8 {
+typedef struct ShipGunDisplayPostSoundOwner {
     u8 pad_00[0x24];
-    Inner801525F8 *inner;
-} Owner801525F8;
+    ShipGunDisplayPostSoundInner *inner;
+} ShipGunDisplayPostSoundOwner;
 
-typedef struct Self801525F8 {
+typedef struct ShipGunDisplayPostSoundSelf {
     s32 value_00;
     u8 pad_04[4];
     s32 index_08;
     u8 pad_0C[0x1C];
-    Owner801525F8 *owner_28;
+    ShipGunDisplayPostSoundOwner *owner_28;
     s32 active_2C;
     u8 pad_30[4];
     s32 value_34;
@@ -40,9 +40,9 @@ typedef struct Self801525F8 {
     s32 value_50;
     u8 pad_54[0x14];
     void *counters_68;
-} Self801525F8;
+} ShipGunDisplayPostSoundSelf;
 
-void ship_gun_display_post_sound(Self801525F8 *self, f32 x, f32 y, f32 z)
+void ship_gun_display_post_sound(ShipGunDisplayPostSoundSelf *self, f32 x, f32 y, f32 z)
 {
     u8 *counter;
     s32 offset;

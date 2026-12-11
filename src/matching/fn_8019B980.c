@@ -2,13 +2,13 @@ typedef signed short s16;
 typedef signed int s32;
 typedef float f32;
 
-typedef struct Fn8019B980Object {
+typedef struct SequencePanelDrawCountersObject {
     unsigned char pad_00[0x2C];
     f32 x;
     f32 y;
     unsigned char pad_34[0x40];
     f32 scale;
-} Fn8019B980Object;
+} SequencePanelDrawCountersObject;
 
 extern s16 lbl_802EBCC0[];
 extern void *lbl_802EBCB0[];
@@ -27,7 +27,7 @@ extern void text_colour_stack_pop(s32 amount);
 extern void text_queue_at_position(s16 x, s16 y, void *text);
 extern void text_add_debug_line(s16 x, s16 y, void *format, ...);
 
-void sequence_panel_draw_counters(Fn8019B980Object *self) {
+void sequence_panel_draw_counters(SequencePanelDrawCountersObject *self) {
     f32 saved;
     s32 y;
     s32 x;

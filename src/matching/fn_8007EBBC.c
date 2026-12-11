@@ -3,31 +3,31 @@ typedef signed short s16;
 typedef unsigned char u8;
 typedef int s32;
 
-typedef struct Fn8007EBBCInner {
+typedef struct BattleCommandApplyHitReactionsInner {
     char pad_00[0x50];
     s8 state_50;
-} Fn8007EBBCInner;
+} BattleCommandApplyHitReactionsInner;
 
-typedef struct Fn8007EBBCOuter {
+typedef struct BattleCommandApplyHitReactionsOuter {
     char pad_00[0x24];
-    Fn8007EBBCInner *inner_24;
-} Fn8007EBBCOuter;
+    BattleCommandApplyHitReactionsInner *inner_24;
+} BattleCommandApplyHitReactionsOuter;
 
-typedef struct Fn8007EBBCState {
+typedef struct BattleCommandApplyHitReactionsState {
     char pad_00[0x6];
     s16 value_06;
     char pad_08[0x18];
-} Fn8007EBBCState;
+} BattleCommandApplyHitReactionsState;
 
-typedef struct Fn8007EBBCRecord {
+typedef struct BattleCommandApplyHitReactionsRecord {
     char pad_00[0x9];
     u8 field_09;
     char pad_0A[0x6];
-} Fn8007EBBCRecord;
+} BattleCommandApplyHitReactionsRecord;
 
-extern Fn8007EBBCState battle_command_records[];
-extern Fn8007EBBCOuter *battle_piece_tasks[];
-extern Fn8007EBBCRecord battle_slots[];
+extern BattleCommandApplyHitReactionsState battle_command_records[];
+extern BattleCommandApplyHitReactionsOuter *battle_piece_tasks[];
+extern BattleCommandApplyHitReactionsRecord battle_slots[];
 
 extern s32 battle_slot_is_able(s8 index);
 extern void battle_command_hit_reaction_one(s32 arg0, s32 index);

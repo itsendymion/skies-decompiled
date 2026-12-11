@@ -1,9 +1,9 @@
 typedef unsigned char u8;
 typedef unsigned int u32;
 
-typedef struct Fn80176A44Payload {
+typedef struct SelectionScreenMarkNodesReadyPayload {
     u32 *field_24;
-} Fn80176A44Payload;
+} SelectionScreenMarkNodesReadyPayload;
 
 extern u8 *menu_screen_table[];
 extern u8 menu_page_records[];
@@ -11,9 +11,9 @@ extern u8 *field_menu_root;
 
 extern void field_menu_release_node_boxes_and_modes(void);
 
-static inline Fn80176A44Payload *Fn80176A44PayloadAt(u8 *node)
+static inline SelectionScreenMarkNodesReadyPayload *Fn80176A44PayloadAt(u8 *node)
 {
-    return (Fn80176A44Payload *)(node + 0x24);
+    return (SelectionScreenMarkNodesReadyPayload *)(node + 0x24);
 }
 
 void selection_screen_mark_nodes_ready(void)

@@ -3,19 +3,19 @@ typedef unsigned short u16;
 typedef unsigned int u32;
 typedef unsigned char u8;
 
-typedef struct Fn8021EF80InputPair {
+typedef struct WindowEffectSetSpriteFrameInputPair {
     s16 first;
     s16 second;
-} Fn8021EF80InputPair;
+} WindowEffectSetSpriteFrameInputPair;
 
-typedef struct Fn8021EF80InputQuad {
+typedef struct WindowEffectSetSpriteFrameInputQuad {
     s16 first;
     s16 second;
     s16 third;
     s16 fourth;
-} Fn8021EF80InputQuad;
+} WindowEffectSetSpriteFrameInputQuad;
 
-typedef struct Fn8021EF80State {
+typedef struct WindowEffectSetSpriteFrameState {
     u8 pad_00[4];
     u32 field_04;
     u32 field_08;
@@ -32,10 +32,10 @@ typedef struct Fn8021EF80State {
     s16 value_3A;
     u16 value_3C;
     s16 value_3E;
-} Fn8021EF80State;
+} WindowEffectSetSpriteFrameState;
 
-void window_effect_set_sprite_frame(Fn8021EF80State *state, const Fn8021EF80InputPair *pair,
-                 const Fn8021EF80InputQuad *quad, s16 mode)
+void window_effect_set_sprite_frame(WindowEffectSetSpriteFrameState *state, const WindowEffectSetSpriteFrameInputPair *pair,
+                 const WindowEffectSetSpriteFrameInputQuad *quad, s16 mode)
 {
     state->value_2C = pair->first;
     state->value_2E = pair->second;

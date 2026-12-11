@@ -12,7 +12,7 @@ typedef union {
     f32 f32;
 } PPCWGPipe;
 
-typedef struct Fn8029E1B4Vertex {
+typedef struct StripsIndexedNormalColourStreamUv28Vertex {
     f32 x;
     f32 y;
     f32 z;
@@ -20,7 +20,7 @@ typedef struct Fn8029E1B4Vertex {
     f32 ny;
     f32 nz;
     u32 colour;
-} Fn8029E1B4Vertex;
+} StripsIndexedNormalColourStreamUv28Vertex;
 
 volatile PPCWGPipe GXWGFifo : 0xCC008000;
 
@@ -54,7 +54,7 @@ extern void fn_8024E478(u8, u8, u16);
 
 /* Indexed position/normal/colour strips over 28-byte vertex records; the
  * texture coordinates are 16-bit pairs embedded after each vertex index. */
-void strips_indexed_normal_colour_stream_uv_28(f32 type, s16 *stream, Fn8029E1B4Vertex *vertices, s32 header, s32 mode)
+void strips_indexed_normal_colour_stream_uv_28(f32 type, s16 *stream, StripsIndexedNormalColourStreamUv28Vertex *vertices, s32 header, s32 mode)
 {
     s32 extra;
     s32 count;
@@ -82,9 +82,9 @@ void strips_indexed_normal_colour_stream_uv_28(f32 type, s16 *stream, Fn8029E1B4
         fn_8024D294(3, 11, 1, 5, 0);
         fn_8024D294(3, 13, 1, 3, 10);
     }
-    fn_8024DA00(9, &vertices->x, sizeof(Fn8029E1B4Vertex));
-    fn_8024DA00(10, &vertices->nx, sizeof(Fn8029E1B4Vertex));
-    fn_8024DA00(11, &vertices->colour, sizeof(Fn8029E1B4Vertex));
+    fn_8024DA00(9, &vertices->x, sizeof(StripsIndexedNormalColourStreamUv28Vertex));
+    fn_8024DA00(10, &vertices->nx, sizeof(StripsIndexedNormalColourStreamUv28Vertex));
+    fn_8024DA00(11, &vertices->colour, sizeof(StripsIndexedNormalColourStreamUv28Vertex));
     do {
         count = *stream++;
         if (count < 0) {

@@ -2,17 +2,17 @@ typedef unsigned char u8;
 typedef signed int s32;
 typedef float f32;
 
-typedef struct Fn801295ECState Fn801295ECState;
-typedef struct Fn801295ECOwner Fn801295ECOwner;
+typedef struct ShipRouteStateTaskState ShipRouteStateTaskState;
+typedef struct ShipRouteStateTaskOwner ShipRouteStateTaskOwner;
 
-struct Fn801295ECState {
+struct ShipRouteStateTaskState {
     u8 pad_00[0x19];
     u8 state_19;
     u8 pad_1A[0xA];
-    Fn801295ECOwner *owner_24;
+    ShipRouteStateTaskOwner *owner_24;
 };
 
-struct Fn801295ECOwner {
+struct ShipRouteStateTaskOwner {
     u8 pad_00[0x20C];
     s32 field_20C;
 };
@@ -21,15 +21,15 @@ extern s32 ship_round_counter;
 extern s32 ship_rounds_per_turn;
 extern const f32 lbl_8034A398;
 
-extern void actor_script_state_create(Fn801295ECState *state);
-extern s32 script_actor_step(Fn801295ECOwner *owner);
-extern void actor_script_state_free(Fn801295ECOwner *owner);
-extern void route_task_release(Fn801295ECState *state);
-extern void actor_switch_motion(s32 index, Fn801295ECOwner *owner, f32 value);
+extern void actor_script_state_create(ShipRouteStateTaskState *state);
+extern s32 script_actor_step(ShipRouteStateTaskOwner *owner);
+extern void actor_script_state_free(ShipRouteStateTaskOwner *owner);
+extern void route_task_release(ShipRouteStateTaskState *state);
+extern void actor_switch_motion(s32 index, ShipRouteStateTaskOwner *owner, f32 value);
 
-void ship_route_state_task(Fn801295ECState *state)
+void ship_route_state_task(ShipRouteStateTaskState *state)
 {
-    Fn801295ECOwner *owner = state->owner_24;
+    ShipRouteStateTaskOwner *owner = state->owner_24;
 
     switch (state->state_19) {
     case 0:

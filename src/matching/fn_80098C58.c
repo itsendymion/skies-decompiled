@@ -8,7 +8,7 @@ typedef struct {
     f32 velocity_04;
     f32 speed_08;
     f32 limit_0C;
-} Fn80098C58Spring;
+} EffectSpringsRandomiseSpring;
 
 typedef struct {
     s32 enabled_00;
@@ -19,27 +19,27 @@ typedef struct {
     f32 speed_scale_14;
     f32 speed_base_18;
     u8 pad_1C[0x04];
-} Fn80098C58Config;
+} EffectSpringsRandomiseConfig;
 
 typedef struct {
     s16 active_00;
     u8 pad_02[0x0A];
-    Fn80098C58Spring springs_0C[8];
+    EffectSpringsRandomiseSpring springs_0C[8];
     u8 pad_8C[0x28];
-} Fn80098C58Record;
+} EffectSpringsRandomiseRecord;
 
 extern const f32 lbl_80348BEC;
 
 extern s32 game_rand(void);
 
 
-void effect_springs_randomise(Fn80098C58Record *records, s32 count, Fn80098C58Config *configs)
+void effect_springs_randomise(EffectSpringsRandomiseRecord *records, s32 count, EffectSpringsRandomiseConfig *configs)
 {
     s32 i;
     s32 j;
-    Fn80098C58Spring *spring;
-    Fn80098C58Config *table;
-    Fn80098C58Config *config;
+    EffectSpringsRandomiseSpring *spring;
+    EffectSpringsRandomiseConfig *table;
+    EffectSpringsRandomiseConfig *config;
 
     table = configs;
     for (i = 0; i < count; i++, records++) {

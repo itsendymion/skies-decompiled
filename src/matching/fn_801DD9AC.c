@@ -2,7 +2,7 @@ typedef signed int s32;
 typedef signed short s16;
 typedef unsigned short u16;
 
-typedef struct Fn801DD9ACSlot {
+typedef struct TextureSlotReleaseSlot {
     s32 state_00;
     void *handle_04;
     void *key_08;
@@ -14,31 +14,31 @@ typedef struct Fn801DD9ACSlot {
     s16 field_1E;
     s16 x_20;
     s16 y_22;
-} Fn801DD9ACSlot;
+} TextureSlotReleaseSlot;
 
-typedef struct Fn801DD9ACManager {
-    Fn801DD9ACSlot *slots_00;
+typedef struct TextureSlotReleaseManager {
+    TextureSlotReleaseSlot *slots_00;
     s16 slot_count_04;
     s16 active_count_06;
-} Fn801DD9ACManager;
+} TextureSlotReleaseManager;
 
 extern void arena_free_list0_clone(void *arg0);
 extern void texcoord_table_free(void *arg0);
 
 s32 texture_slot_release(void *arg0, void *arg1) {
-    Fn801DD9ACManager *manager;
+    TextureSlotReleaseManager *manager;
     void **handle;
-    Fn801DD9ACSlot *slot;
-    Fn801DD9ACSlot *base;
+    TextureSlotReleaseSlot *slot;
+    TextureSlotReleaseSlot *base;
     s32 result;
 
-    manager = (Fn801DD9ACManager *)arg0;
+    manager = (TextureSlotReleaseManager *)arg0;
     handle = (void **)arg1;
     result = -1;
-    slot = (Fn801DD9ACSlot *)((char *)handle - 4);
+    slot = (TextureSlotReleaseSlot *)((char *)handle - 4);
     base = manager->slots_00;
     if ((slot >= base) && (slot < (base + manager->slot_count_04)) &&
-        ((((char *)slot - (char *)base) % sizeof(Fn801DD9ACSlot)) == 0)) {
+        ((((char *)slot - (char *)base) % sizeof(TextureSlotReleaseSlot)) == 0)) {
         if (slot->state_00 > 0) {
             slot->state_00--;
             result = slot->state_00;

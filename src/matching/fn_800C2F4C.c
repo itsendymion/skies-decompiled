@@ -1,35 +1,35 @@
 typedef signed int s32;
 
-typedef struct Fn800C2F4CArchive {
+typedef struct DiscoveryArchiveLoadArchive {
     char pad_00[4];
     signed short count_04;
     char pad_06[2];
-} Fn800C2F4CArchive;
+} DiscoveryArchiveLoadArchive;
 
-typedef struct Fn800C2F4CResourceOwner {
+typedef struct DiscoveryArchiveLoadResourceOwner {
     char pad_00[0x20];
     void *model_20;
-} Fn800C2F4CResourceOwner;
+} DiscoveryArchiveLoadResourceOwner;
 
-typedef struct Fn800C2F4CResource {
+typedef struct DiscoveryArchiveLoadResource {
     char pad_00[4];
-    Fn800C2F4CResourceOwner *owner_04;
-} Fn800C2F4CResource;
+    DiscoveryArchiveLoadResourceOwner *owner_04;
+} DiscoveryArchiveLoadResource;
 
 extern char lbl_802B13A0[];
 extern void *discovery_sprites_1;
 extern void *discovery_sprites_0;
-extern Fn800C2F4CArchive *discovery_archive;
-extern Fn800C2F4CResource *menu_sprite_model;
+extern DiscoveryArchiveLoadArchive *discovery_archive;
+extern DiscoveryArchiveLoadResource *menu_sprite_model;
 
-extern Fn800C2F4CArchive *archive_load_whole(char *path);
-extern s32 archive_member_size(Fn800C2F4CArchive *archive, s32 index);
-extern s32 archive_total_size(Fn800C2F4CArchive *archive);
+extern DiscoveryArchiveLoadArchive *archive_load_whole(char *path);
+extern s32 archive_member_size(DiscoveryArchiveLoadArchive *archive, s32 index);
+extern s32 archive_total_size(DiscoveryArchiveLoadArchive *archive);
 extern void *arena_allocate_tracked(s32 size);
-extern void *archive_member_data(Fn800C2F4CArchive *archive, s32 index);
+extern void *archive_member_data(DiscoveryArchiveLoadArchive *archive, s32 index);
 extern void words_copy_block(void *dst, void *src, s32 size);
-extern Fn800C2F4CArchive *arena_allocate_or_move_list0(Fn800C2F4CArchive *archive, s32 size);
-extern Fn800C2F4CResource *model_load_register_textures(void *arg0);
+extern DiscoveryArchiveLoadArchive *arena_allocate_or_move_list0(DiscoveryArchiveLoadArchive *archive, s32 size);
+extern DiscoveryArchiveLoadResource *model_load_register_textures(void *arg0);
 extern void texture_cache_register_list(void *model);
 extern void sprite_file_index(void *arg0, void *arg1);
 
@@ -37,8 +37,8 @@ extern void sprite_file_index(void *arg0, void *arg1);
  * shrinks the archive by that size, relocates the copy and registers its
  * textures (menu_sprite_model), and builds resource tables for entries 0 and 1
  * (discovery_sprites_0, discovery_sprites_1). Released by discovery_archive_release. */
-Fn800C2F4CArchive *discovery_archive_load(void) {
-    Fn800C2F4CArchive *archive;
+DiscoveryArchiveLoadArchive *discovery_archive_load(void) {
+    DiscoveryArchiveLoadArchive *archive;
     void *copy;
     void *entry;
     s32 first_entry;

@@ -1,4 +1,4 @@
-typedef struct fn_800A363C_state {
+typedef struct ActorPoseCacheClearState {
     int field0;
     int field4;
     int field8;
@@ -11,16 +11,16 @@ typedef struct fn_800A363C_state {
     int field24;
     float field28;
     int field2C;
-} fn_800A363C_state;
+} ActorPoseCacheClearState;
 
-extern fn_800A363C_state actor_pose_cache;
+extern ActorPoseCacheClearState actor_pose_cache;
 extern int actor_pose_cache_users;
 extern float lbl_80348D70;
 
 /* Clears the one-entry actor pose cache actor_pose_cache and its update counter
  * actor_pose_cache_users (attached_actor_pose inlines the same body). */
 void actor_pose_cache_clear(void) {
-    fn_800A363C_state *state = &actor_pose_cache;
+    ActorPoseCacheClearState *state = &actor_pose_cache;
     int zero = 0;
     float fzero = lbl_80348D70;
 

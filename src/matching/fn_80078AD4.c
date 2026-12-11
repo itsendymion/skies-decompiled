@@ -1,9 +1,9 @@
-typedef struct Fn80078AD4State {
+typedef struct BattleMessageBannerTextState {
     unsigned char pad_00[0x0B];
     char message[0x11];
-} Fn80078AD4State;
+} BattleMessageBannerTextState;
 
-extern Fn80078AD4State *battle_log_message;
+extern BattleMessageBannerTextState *battle_log_message;
 
 void battle_message_banner_text(char *arg0) {
     int length;

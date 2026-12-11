@@ -1,40 +1,40 @@
 typedef signed int s32;
 
-typedef struct Fn801866B4Archive {
+typedef struct MuralScreenLoadArchiveArchive {
     char pad_00[4];
     signed short count_04;
     char pad_06[2];
-} Fn801866B4Archive;
+} MuralScreenLoadArchiveArchive;
 
-typedef struct Fn801866B4ResourceOwner {
+typedef struct MuralScreenLoadArchiveResourceOwner {
     char pad_00[0x20];
     void *model_20;
-} Fn801866B4ResourceOwner;
+} MuralScreenLoadArchiveResourceOwner;
 
-typedef struct Fn801866B4Resource {
+typedef struct MuralScreenLoadArchiveResource {
     char pad_00[4];
-    Fn801866B4ResourceOwner *owner_04;
-} Fn801866B4Resource;
+    MuralScreenLoadArchiveResourceOwner *owner_04;
+} MuralScreenLoadArchiveResource;
 
 extern char lbl_802B44A8[];
 extern void *lbl_803470D8;
 extern void *lbl_803470DC;
-extern Fn801866B4Archive *lbl_803470E0;
-extern Fn801866B4Resource *lbl_803470E4;
+extern MuralScreenLoadArchiveArchive *lbl_803470E0;
+extern MuralScreenLoadArchiveResource *lbl_803470E4;
 
-extern Fn801866B4Archive *archive_load_whole(char *path);
-extern s32 archive_member_size(Fn801866B4Archive *archive, s32 index);
-extern s32 archive_total_size(Fn801866B4Archive *archive);
+extern MuralScreenLoadArchiveArchive *archive_load_whole(char *path);
+extern s32 archive_member_size(MuralScreenLoadArchiveArchive *archive, s32 index);
+extern s32 archive_total_size(MuralScreenLoadArchiveArchive *archive);
 extern void *arena_allocate_tracked(s32 size);
-extern void *archive_member_data(Fn801866B4Archive *archive, s32 index);
+extern void *archive_member_data(MuralScreenLoadArchiveArchive *archive, s32 index);
 extern void words_copy_block(void *dst, void *src, s32 size);
-extern Fn801866B4Archive *arena_allocate_or_move_list0(Fn801866B4Archive *archive, s32 size);
-extern Fn801866B4Resource *model_load_register_textures(void *arg0);
+extern MuralScreenLoadArchiveArchive *arena_allocate_or_move_list0(MuralScreenLoadArchiveArchive *archive, s32 size);
+extern MuralScreenLoadArchiveResource *model_load_register_textures(void *arg0);
 extern void texture_cache_register_list(void *model);
 extern void sprite_file_index(void *arg0, void *arg1);
 
 void mural_screen_load_archive(void) {
-    Fn801866B4Archive *archive;
+    MuralScreenLoadArchiveArchive *archive;
     void *copy;
     void *entry;
     s32 first_entry;

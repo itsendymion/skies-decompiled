@@ -1,21 +1,21 @@
 typedef unsigned int u32;
 typedef signed int s32;
 
-typedef struct Fn802978F4Entry {
+typedef struct RenderTextureReleaseListEntry {
     u32 field_00;
     u32 flags;
     void *record;
-} Fn802978F4Entry;
+} RenderTextureReleaseListEntry;
 
-typedef struct Fn802978F4Table {
-    Fn802978F4Entry *entries;
+typedef struct RenderTextureReleaseListTable {
+    RenderTextureReleaseListEntry *entries;
     u32 count;
-} Fn802978F4Table;
+} RenderTextureReleaseListTable;
 
 extern s32 texture_cache_error[];
 extern s32 render_texture_release_record(void *record);
 
-s32 render_texture_release_list(Fn802978F4Table *table) {
+s32 render_texture_release_list(RenderTextureReleaseListTable *table) {
     u32 i;
     s32 result = 1;
 

@@ -23,13 +23,13 @@ typedef struct Matrix34 {
     f32 m[4][4];
 } Matrix34;
 
-typedef struct Anim80157EA8 {
+typedef struct ShipRouteAnimationSampleAnim {
     char pad_00[4];
     u32 frame_count;
     u16 flags;
-} Anim80157EA8;
+} ShipRouteAnimationSampleAnim;
 
-typedef struct Transform80157EA8 {
+typedef struct ShipRouteAnimationSampleTransform {
     char pad_00[0x44];
     f32 pos_x;
     f32 pos_y;
@@ -37,25 +37,25 @@ typedef struct Transform80157EA8 {
     f32 rot_x;
     f32 rot_y;
     f32 rot_z;
-} Transform80157EA8;
+} ShipRouteAnimationSampleTransform;
 
-typedef struct State80157EA8 {
+typedef struct ShipRouteAnimationSampleState {
     char pad_000[0xE8];
-    Anim80157EA8 *anim;
+    ShipRouteAnimationSampleAnim *anim;
     char pad_0EC[0xDC];
-    Transform80157EA8 *transform;
-} State80157EA8;
+    ShipRouteAnimationSampleTransform *transform;
+} ShipRouteAnimationSampleState;
 
 extern const f32 lbl_8034A8F8;
 extern const f32 lbl_8034A8FC;
 extern const f64 lbl_8034A918;
-extern void motion_sample_first_node(Anim80157EA8 *anim, VecAngles *out, s32 *angles,
+extern void motion_sample_first_node(ShipRouteAnimationSampleAnim *anim, VecAngles *out, s32 *angles,
                         void *arg3, f64 frame);
 extern void render_matrix_set_identity(Matrix34 *matrix);
 extern void render_matrix_rotate_yxz(Matrix34 *matrix, s32 x, s32 y, s32 z);
 extern void render_matrix_transform_point(Matrix34 *matrix, VecAngles *in, Vec3 *out);
 
-s32 ship_route_animation_sample(VecAngles *out, State80157EA8 *state, f64 frame) {
+s32 ship_route_animation_sample(VecAngles *out, ShipRouteAnimationSampleState *state, f64 frame) {
     Matrix34 matrix;
     Vec3 transformed;
     s32 flags = 0;

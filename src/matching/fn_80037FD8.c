@@ -5,20 +5,20 @@ typedef unsigned int u32;
 typedef struct {
     u8 pad0[0x6];
     s16 flags;
-} fn_80037FD8_obj;
+} BattleCommandTaskAbortCheckObj;
 
 typedef struct {
     u8 pad0[0x1CC];
     u32 flags;
-} fn_80037FD8_globals;
+} BattleCommandTaskAbortCheckGlobals;
 
-extern fn_80037FD8_globals battle_state;
+extern BattleCommandTaskAbortCheckGlobals battle_state;
 
 /*
  * Per-frame abort check for command tasks: a config flagged 0x2000 while
  * global flag 0x40 (+0x1CC) is set moves the task to exit phase 0xF9.
  */
-int battle_command_task_abort_check(fn_80037FD8_obj *obj, u8 *state) {
+int battle_command_task_abort_check(BattleCommandTaskAbortCheckObj *obj, u8 *state) {
     if (obj->flags & 0x2000) {
         if (battle_state.flags & 0x40) {
             int current = *state;

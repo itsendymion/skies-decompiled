@@ -4,18 +4,18 @@ typedef signed int s32;
 typedef unsigned char u8;
 typedef unsigned int u32;
 
-typedef struct Fn80140A14Menu {
+typedef struct ShipPartyColumnOpenPageMenu {
     u8 pad_00[2];
     s8 column_02;
     u8 pad_03[0x13];
     s16 sound_16;
-} Fn80140A14Menu;
+} ShipPartyColumnOpenPageMenu;
 
-typedef struct Fn80140A14Items {
+typedef struct ShipPartyColumnOpenPageItems {
     s32 first;
     s32 second;
     s32 third;
-} Fn80140A14Items;
+} ShipPartyColumnOpenPageItems;
 
 /* Caller-side view: the party stats bytes read below are signed. */
 extern s8 *ship_party_record(void);
@@ -43,7 +43,7 @@ extern void ship_menu_panel_set_word4(s32 value);
 extern void ship_menu_panel_set_word5(s32 value);
 extern void ship_menu_panel_set_stats_record(s32 value);
 extern s32 ship_status_counter_positive(s32 mode, s32 index, s32 kind);
-extern void ship_menu_panel_store_item_codes(Fn80140A14Items *items);
+extern void ship_menu_panel_store_item_codes(ShipPartyColumnOpenPageItems *items);
 extern void ship_menu_panel_set_step(u8 value);
 extern void ship_menu_panel_set_hidden(u8 value);
 
@@ -150,7 +150,7 @@ static inline int multiple_members(void) {
     return result;
 }
 
-static inline void fill_items(Fn80140A14Items *items)
+static inline void fill_items(ShipPartyColumnOpenPageItems *items)
 {
     if (items != 0) {
         items->first = -1;
@@ -171,13 +171,13 @@ static inline void fill_items(Fn80140A14Items *items)
     }
 }
 
-void ship_party_column_open_page(Fn80140A14Menu *menu)
+void ship_party_column_open_page(ShipPartyColumnOpenPageMenu *menu)
 {
     s8 *state;
     s32 column;
     s32 sound;
     s32 offset;
-    Fn80140A14Items items;
+    ShipPartyColumnOpenPageItems items;
 
     state = (s8 *)ship_party_record();
     column = menu->column_02;

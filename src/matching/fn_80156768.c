@@ -2,13 +2,13 @@ typedef signed int s32;
 typedef unsigned char u8;
 typedef float f32;
 
-typedef struct Vec3f80156768 {
+typedef struct ShipAimRelativeAnglesVec3f {
     f32 x;
     f32 y;
     f32 z;
-} Vec3f80156768;
+} ShipAimRelativeAnglesVec3f;
 
-typedef struct Fn80156768Pose {
+typedef struct ShipAimRelativeAnglesPose {
     f32 x;
     f32 y;
     f32 z;
@@ -16,33 +16,33 @@ typedef struct Fn80156768Pose {
     s32 angle_y;
     s32 angle_z;
     u8 pad_18[0x0C];
-} Fn80156768Pose;
+} ShipAimRelativeAnglesPose;
 
 typedef f32 Fn80156768Matrix[4][4];
 
-typedef struct Fn80156768Object {
+typedef struct ShipAimRelativeAnglesObject {
     u8 pad_000[0x5F4];
-    Vec3f80156768 offset_5F4;
-} Fn80156768Object;
+    ShipAimRelativeAnglesVec3f offset_5F4;
+} ShipAimRelativeAnglesObject;
 
-extern Fn80156768Object *route_owners[2];
+extern ShipAimRelativeAnglesObject *route_owners[2];
 extern const f32 lbl_8034A8F8;
 
-extern void ship_lane_table_sample(Fn80156768Pose *out, s32 index, f32 value);
+extern void ship_lane_table_sample(ShipAimRelativeAnglesPose *out, s32 index, f32 value);
 extern void render_matrix_set_identity(Fn80156768Matrix matrix);
 extern void render_matrix_rotate_yxz(Fn80156768Matrix matrix, s32 x, s32 y, s32 z);
-extern void render_matrix_transform_point(Fn80156768Matrix matrix, Vec3f80156768 *in, Vec3f80156768 *out);
-extern s32 direction_to_masked_rotation(s32 rotation[3], Vec3f80156768 *vector);
+extern void render_matrix_transform_point(Fn80156768Matrix matrix, ShipAimRelativeAnglesVec3f *in, ShipAimRelativeAnglesVec3f *out);
+extern s32 direction_to_masked_rotation(s32 rotation[3], ShipAimRelativeAnglesVec3f *vector);
 
 s32 ship_aim_relative_angles(s32 target, s32 index, s32 *yaw_out, s32 *pitch_out, f32 value)
 {
     Fn80156768Matrix matrix;
-    Fn80156768Pose source;
-    Fn80156768Pose destination;
-    Vec3f80156768 delta;
+    ShipAimRelativeAnglesPose source;
+    ShipAimRelativeAnglesPose destination;
+    ShipAimRelativeAnglesVec3f delta;
     s32 rotation[3];
-    Vec3f80156768 offset;
-    Fn80156768Object *object;
+    ShipAimRelativeAnglesVec3f offset;
+    ShipAimRelativeAnglesObject *object;
     s32 result;
     s32 difference;
 

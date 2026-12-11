@@ -4,7 +4,7 @@ typedef unsigned char u8;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn8002EB4CState {
+typedef struct BattleReactionModePickState {
     char pad_00[0x06];
     s16 field_06;
     char pad_08[0x02];
@@ -15,37 +15,37 @@ typedef struct Fn8002EB4CState {
     u32 flags_EC;
     char pad_F0[0x74];
     f32 field_164;
-} Fn8002EB4CState;
+} BattleReactionModePickState;
 
-typedef struct Fn8002EB4CMiddle {
+typedef struct BattleReactionModePickMiddle {
     char pad_00[0x4C];
-    Fn8002EB4CState *state_4C;
-} Fn8002EB4CMiddle;
+    BattleReactionModePickState *state_4C;
+} BattleReactionModePickMiddle;
 
-typedef struct Fn8002EB4CObject {
+typedef struct BattleReactionModePickObject {
     char pad_00[0x24];
-    Fn8002EB4CMiddle *middle_24;
-} Fn8002EB4CObject;
+    BattleReactionModePickMiddle *middle_24;
+} BattleReactionModePickObject;
 
 extern u32 lbl_80348548;
-extern Fn8002EB4CObject *battle_character_find_by_id_or_first(u8 index);
-extern s16 battle_actor_find_record_with_callback(Fn8002EB4CMiddle *middle, s16 mode, s16 sentinel,
+extern BattleReactionModePickObject *battle_character_find_by_id_or_first(u8 index);
+extern s16 battle_actor_find_record_with_callback(BattleReactionModePickMiddle *middle, s16 mode, s16 sentinel,
                        s16 skip_side_effects);
 extern s32 game_rand(void);
 extern s16 battle_character_switch_event_by_id(u8 index, s16 mode, u8 action);
-extern void battle_route_event_create_for_state(Fn8002EB4CObject *object, u8 action);
+extern void battle_route_event_create_for_state(BattleReactionModePickObject *object, u8 action);
 extern s32 battle_character_face_character(u8 index, u8 action);
 
 s32 battle_reaction_mode_pick(u8 index, u8 action)
 {
     s16 random_index;
-    Fn8002EB4CObject *owner;
+    BattleReactionModePickObject *owner;
     s16 selected;
     u32 modes_word;
     s16 *mode;
     s16 *random_mode;
     s16 result;
-    Fn8002EB4CState *state;
+    BattleReactionModePickState *state;
     f32 current;
     f32 threshold;
     s16 i;

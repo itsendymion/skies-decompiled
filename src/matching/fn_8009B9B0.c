@@ -5,19 +5,19 @@ typedef unsigned short u16;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn8009B9B0Task Fn8009B9B0Task;
-typedef struct Fn8009B9B0Object Fn8009B9B0Object;
-typedef struct Fn8009B9B0Value Fn8009B9B0Value;
-typedef struct Fn8009B9B0Entry Fn8009B9B0Entry;
+typedef struct LightEffectTaskTask LightEffectTaskTask;
+typedef struct LightEffectTaskObject LightEffectTaskObject;
+typedef struct LightEffectTaskValue LightEffectTaskValue;
+typedef struct LightEffectTaskEntry LightEffectTaskEntry;
 
-struct Fn8009B9B0Task {
+struct LightEffectTaskTask {
     u8 pad_00[0x19];
     u8 state_19;
     u8 pad_1A[0xA];
-    Fn8009B9B0Object *object_24;
+    LightEffectTaskObject *object_24;
 };
 
-struct Fn8009B9B0Value {
+struct LightEffectTaskValue {
     u16 kind_00;
     u8 pad_02[2];
     f32 field_04;
@@ -26,14 +26,14 @@ struct Fn8009B9B0Value {
     f32 field_28;
 };
 
-struct Fn8009B9B0Entry {
+struct LightEffectTaskEntry {
     u8 pad_00[4];
     f32 field_04;
     u32 field_08;
     f32 field_0C;
 };
 
-struct Fn8009B9B0Object {
+struct LightEffectTaskObject {
     u8 pad_000[0xE4];
     void *field_E4;
     u8 pad_0E8[0xA0];
@@ -52,25 +52,25 @@ struct Fn8009B9B0Object {
     f32 value_250;
     f32 value_254;
     f32 value_258;
-    Fn8009B9B0Value *value_25C;
-    Fn8009B9B0Entry *entry_260;
-    Fn8009B9B0Entry *entry_264;
+    LightEffectTaskValue *value_25C;
+    LightEffectTaskEntry *entry_260;
+    LightEffectTaskEntry *entry_264;
 };
 
 extern char light_effect_commands[];
-extern int object_textures_register(Fn8009B9B0Object *object);
-extern int object_commands_dispatch(Fn8009B9B0Task *task, void *resource, int mode);
-extern void light_effect_record_create(Fn8009B9B0Object *object);
-extern int actor_poll_sync_record(Fn8009B9B0Object *object);
-extern int fade_layer_object_shown(Fn8009B9B0Object *object);
-extern void vertex_set_advance_wave(Fn8009B9B0Value *value);
-extern int effect_value_track_step(Fn8009B9B0Object *object);
-extern int effect_value_track_step_twin(Fn8009B9B0Object *object);
+extern int object_textures_register(LightEffectTaskObject *object);
+extern int object_commands_dispatch(LightEffectTaskTask *task, void *resource, int mode);
+extern void light_effect_record_create(LightEffectTaskObject *object);
+extern int actor_poll_sync_record(LightEffectTaskObject *object);
+extern int fade_layer_object_shown(LightEffectTaskObject *object);
+extern void vertex_set_advance_wave(LightEffectTaskValue *value);
+extern int effect_value_track_step(LightEffectTaskObject *object);
+extern int effect_value_track_step_twin(LightEffectTaskObject *object);
 extern void texcoord_translate_tree(void *object, int first, int second, int mode);
 extern void fn_8024DA8C(void);
-extern void route_object_draw_plain_wrapped(Fn8009B9B0Object *object);
-extern void vertex_set_free(Fn8009B9B0Value *value);
-extern void route_task_release_models(Fn8009B9B0Task *task);
+extern void route_object_draw_plain_wrapped(LightEffectTaskObject *object);
+extern void vertex_set_free(LightEffectTaskValue *value);
+extern void route_task_release_models(LightEffectTaskTask *task);
 
 #define LOAD_ENTRY(object, entry_field, resource_field, index_field, duration_field, value_field, flag) \
     do { \
@@ -102,13 +102,13 @@ extern void route_task_release_models(Fn8009B9B0Task *task);
     fn_8024DA8C(); \
     route_object_draw_plain_wrapped(object)
 
-void light_effect_task(Fn8009B9B0Task *task)
+void light_effect_task(LightEffectTaskTask *task)
 {
-    Fn8009B9B0Object *object = task->object_24;
+    LightEffectTaskObject *object = task->object_24;
     u32 result;
     u32 flags;
     u32 state_result;
-    Fn8009B9B0Entry *entry;
+    LightEffectTaskEntry *entry;
 
     switch (task->state_19) {
     case 0:

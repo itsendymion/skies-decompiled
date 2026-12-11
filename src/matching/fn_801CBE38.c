@@ -1,28 +1,28 @@
 typedef signed int s32;
 typedef unsigned char u8;
 
-typedef struct Fn801CBE38Entry {
+typedef struct FileRequestPumpQueueEntry {
     u8 pad_00[0x54];
     s32 size_54;
     u8 pad_58[0x30];
     s32 priority_88;
     s32 base_priority_8C;
-} Fn801CBE38Entry;
+} FileRequestPumpQueueEntry;
 
-typedef struct Fn801CBE38Owner {
+typedef struct FileRequestPumpQueueOwner {
     void *handle_00;
     void *buffer_04;
-} Fn801CBE38Owner;
+} FileRequestPumpQueueOwner;
 
-typedef struct Fn801CBE38Result {
+typedef struct FileRequestPumpQueueResult {
     void *handle_00;
     void *buffer_04;
     s32 size_08;
-} Fn801CBE38Result;
+} FileRequestPumpQueueResult;
 
-typedef struct Fn801CBE38Request {
+typedef struct FileRequestPumpQueueRequest {
     u8 pad_00[4];
-    Fn801CBE38Entry *entry_04;
+    FileRequestPumpQueueEntry *entry_04;
     void *buffer_08;
     void *owned_0C;
     s32 result_10;
@@ -30,30 +30,30 @@ typedef struct Fn801CBE38Request {
     void *data_18;
     s32 size_1C;
     s32 cancelled_20;
-    Fn801CBE38Owner *owner_24;
-    void (*callback_28)(void *, Fn801CBE38Result *);
+    FileRequestPumpQueueOwner *owner_24;
+    void (*callback_28)(void *, FileRequestPumpQueueResult *);
     void *context_2C;
-    struct Fn801CBE38Request *next_30;
-} Fn801CBE38Request;
+    struct FileRequestPumpQueueRequest *next_30;
+} FileRequestPumpQueueRequest;
 
-extern Fn801CBE38Request *file_request_queue;
+extern FileRequestPumpQueueRequest *file_request_queue;
 
-extern Fn801CBE38Entry *loader_open_stepped(void *handle);
-extern s32 file_request_step(Fn801CBE38Request *request);
-extern void loader_release(Fn801CBE38Entry *entry);
+extern FileRequestPumpQueueEntry *loader_open_stepped(void *handle);
+extern s32 file_request_step(FileRequestPumpQueueRequest *request);
+extern void loader_release(FileRequestPumpQueueEntry *entry);
 extern void arena_free_list2(void *block);
 
 s32 file_request_pump_queue(void) {
-    Fn801CBE38Request **link;
-    Fn801CBE38Request *node;
-    Fn801CBE38Request **cursor;
-    Fn801CBE38Request *request;
-    Fn801CBE38Entry *entry;
+    FileRequestPumpQueueRequest **link;
+    FileRequestPumpQueueRequest *node;
+    FileRequestPumpQueueRequest **cursor;
+    FileRequestPumpQueueRequest *request;
+    FileRequestPumpQueueEntry *entry;
     s32 status;
     s32 priority;
     s32 other;
     void *value;
-    Fn801CBE38Result result;
+    FileRequestPumpQueueResult result;
 
     while (file_request_queue != 0) {
         link = 0;
@@ -116,7 +116,7 @@ s32 file_request_pump_queue(void) {
         if ((*link)->owner_24 != 0) {
             (*link)->owner_24->handle_00 = 0;
             entry = (*link)->entry_04;
-            if (entry != (Fn801CBE38Entry *)(*link)->owner_24 && entry != 0) {
+            if (entry != (FileRequestPumpQueueEntry *)(*link)->owner_24 && entry != 0) {
                 loader_release(entry);
                 (*link)->entry_04 = 0;
             }

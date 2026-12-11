@@ -4,7 +4,7 @@ typedef unsigned int u32;
 typedef signed int s32;
 typedef float f32;
 
-typedef struct Fn801B737CFlags {
+typedef struct MenuDrawEightEntryColumnFlags {
     u32 pad_00;
     u32 flags_04;
     u8 pad_08[0x10];
@@ -16,27 +16,27 @@ typedef struct Fn801B737CFlags {
     u32 flags_168;
     u32 pad_16C;
     u32 flags_170;
-} Fn801B737CFlags;
+} MenuDrawEightEntryColumnFlags;
 
-typedef struct Fn801B737COptions {
+typedef struct MenuDrawEightEntryColumnOptions {
     u8 pad_00[0x64];
     s8 seen_64[5];
     s8 level_69;
-} Fn801B737COptions;
+} MenuDrawEightEntryColumnOptions;
 
-typedef struct Fn801B737CPosition {
+typedef struct MenuDrawEightEntryColumnPosition {
     f32 pad_00;
     f32 x_04;
     f32 y_08;
-} Fn801B737CPosition;
+} MenuDrawEightEntryColumnPosition;
 
-typedef struct Fn801B737CMenu {
+typedef struct MenuDrawEightEntryColumnMenu {
     u8 pad_00[0x28];
-    Fn801B737CPosition *position_28;
-} Fn801B737CMenu;
+    MenuDrawEightEntryColumnPosition *position_28;
+} MenuDrawEightEntryColumnMenu;
 
-extern Fn801B737CFlags event_flag_bits;
-extern Fn801B737COptions script_byte_variables;
+extern MenuDrawEightEntryColumnFlags event_flag_bits;
+extern MenuDrawEightEntryColumnOptions script_byte_variables;
 extern const char *lbl_802EBF7C[];
 extern const char lbl_802B8F70[];
 extern const char lbl_802B8F94[];
@@ -47,7 +47,7 @@ extern char *fn_8025F120(char *destination, const char *source);
 extern void text_style_set_colour(s32 color);
 extern void text_queue_at_position(s32 x, s32 y, const char *text);
 
-void menu_draw_eight_entry_column(Fn801B737CMenu *menu)
+void menu_draw_eight_entry_column(MenuDrawEightEntryColumnMenu *menu)
 {
     char name[0x20];
     s32 i;

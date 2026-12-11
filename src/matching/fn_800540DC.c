@@ -9,63 +9,63 @@ typedef struct Vec3f {
     f32 z;
 } Vec3f;
 
-typedef struct Fn800540DCState {
+typedef struct BattleCameraHeightOffsetState {
     u8 first_index_00;
     u8 pad_01[3];
     u8 second_index_04;
     u8 pad_05[0x157];
     f32 value_15C;
-} Fn800540DCState;
+} BattleCameraHeightOffsetState;
 
-typedef struct Fn800540DCInner {
+typedef struct BattleCameraHeightOffsetInner {
     char pad_00[0x1C];
     Vec3f vector_1C;
     char pad_28[0x24];
-    Fn800540DCState *state_4C;
-} Fn800540DCInner;
+    BattleCameraHeightOffsetState *state_4C;
+} BattleCameraHeightOffsetInner;
 
-typedef struct Fn800540DCObject {
+typedef struct BattleCameraHeightOffsetObject {
     char pad_00[0x24];
-    Fn800540DCInner *inner_24;
-} Fn800540DCObject;
+    BattleCameraHeightOffsetInner *inner_24;
+} BattleCameraHeightOffsetObject;
 
-typedef struct Fn800540DCContext {
+typedef struct BattleCameraHeightOffsetContext {
     char pad_00[0x24];
-    Fn800540DCInner *inner_24;
-} Fn800540DCContext;
+    BattleCameraHeightOffsetInner *inner_24;
+} BattleCameraHeightOffsetContext;
 
-typedef struct Fn800540DCTask {
+typedef struct BattleCameraHeightOffsetTask {
     char pad_00[0x74];
-    Fn800540DCContext *context_74;
-} Fn800540DCTask;
+    BattleCameraHeightOffsetContext *context_74;
+} BattleCameraHeightOffsetTask;
 
-typedef struct Fn800540DCAngles {
+typedef struct BattleCameraHeightOffsetAngles {
     s32 x;
     s32 y;
     s32 z;
-} Fn800540DCAngles;
+} BattleCameraHeightOffsetAngles;
 
 extern const f32 lbl_80348748;
-extern Fn800540DCObject *battle_character_find_by_id_or_first(u8 index);
+extern BattleCameraHeightOffsetObject *battle_character_find_by_id_or_first(u8 index);
 extern void battle_vector_copy(Vec3f *source, Vec3f *destination);
 extern f32 battle_distance_3d(f32 *first, f32 *second);
-extern void direction_angles_from_a_to_b(Fn800540DCAngles *context, Vec3f *previous,
+extern void direction_angles_from_a_to_b(BattleCameraHeightOffsetAngles *context, Vec3f *previous,
                         Vec3f *current);
 extern f32 angle_sine_16bit(s32 angle);
 
-f32 battle_camera_height_offset(Fn800540DCTask *task)
+f32 battle_camera_height_offset(BattleCameraHeightOffsetTask *task)
 {
-    Fn800540DCInner *inner = task->context_74->inner_24;
-    Fn800540DCAngles angles;
+    BattleCameraHeightOffsetInner *inner = task->context_74->inner_24;
+    BattleCameraHeightOffsetAngles angles;
     Vec3f first;
     Vec3f second;
     f32 distance;
     f32 angle;
-    Fn800540DCState *object_state;
-    Fn800540DCState *state = inner->state_4C;
+    BattleCameraHeightOffsetState *object_state;
+    BattleCameraHeightOffsetState *state = inner->state_4C;
 
     {
-        Fn800540DCObject *object = battle_character_find_by_id_or_first(state->first_index_00);
+        BattleCameraHeightOffsetObject *object = battle_character_find_by_id_or_first(state->first_index_00);
         object_state = object->inner_24->state_4C;
 
         battle_vector_copy(&object->inner_24->vector_1C, &first);
@@ -77,7 +77,7 @@ f32 battle_camera_height_offset(Fn800540DCTask *task)
         second.y = lbl_80348748;
         second.x = lbl_80348748;
     } else {
-        Fn800540DCObject *object = battle_character_find_by_id_or_first(state->second_index_04);
+        BattleCameraHeightOffsetObject *object = battle_character_find_by_id_or_first(state->second_index_04);
 
         object_state = object->inner_24->state_4C;
         battle_vector_copy(&object->inner_24->vector_1C, &second);

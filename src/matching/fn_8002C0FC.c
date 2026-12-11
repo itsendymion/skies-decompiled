@@ -1,12 +1,12 @@
 typedef struct {
     char pad0[0x46];
     short field_46;
-} Fn8002C0FCInner;
+} BattleEffectDamageAndClearStatus40000Inner;
 
 typedef struct {
     char pad0[0x24];
-    Fn8002C0FCInner* inner;
-} Fn8002C0FCOuter;
+    BattleEffectDamageAndClearStatus40000Inner* inner;
+} BattleEffectDamageAndClearStatus40000Outer;
 
 typedef struct {
     short field_0;
@@ -15,15 +15,15 @@ typedef struct {
     short flags;
     char pad10[0xc];
     unsigned int flags2;
-} Fn8002C0FCObject;
+} BattleEffectDamageAndClearStatus40000Object;
 
-extern Fn8002C0FCOuter* battle_piece_tasks[];
-extern Fn8002C0FCObject* battle_members[];
+extern BattleEffectDamageAndClearStatus40000Outer* battle_piece_tasks[];
+extern BattleEffectDamageAndClearStatus40000Object* battle_members[];
 extern void battle_effect_damage_member(void* arg0, short index);
 
 void battle_effect_damage_and_clear_status_40000(void* arg0, short index) {
-    Fn8002C0FCInner* inner;
-    Fn8002C0FCObject* obj;
+    BattleEffectDamageAndClearStatus40000Inner* inner;
+    BattleEffectDamageAndClearStatus40000Object* obj;
 
     inner = battle_piece_tasks[index]->inner;
     obj = battle_members[index];

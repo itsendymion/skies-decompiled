@@ -1,12 +1,12 @@
-typedef struct Fn80022F1CState {
+typedef struct BattleStatusTextCreateTaskState {
     unsigned char pad[0x24];
     void* field_24;
-} Fn80022F1CState;
+} BattleStatusTextCreateTaskState;
 
 extern void* task_layer4;
-extern Fn80022F1CState* battle_status_text_task_ptr;
+extern BattleStatusTextCreateTaskState* battle_status_text_task_ptr;
 
-Fn80022F1CState* task_set_task(void* arg0, void (*arg1)(void*));
+BattleStatusTextCreateTaskState* task_set_task(void* arg0, void (*arg1)(void*));
 void* arena_allocate_tracked(int size);
 void battle_status_panel_task(void* arg0);
 

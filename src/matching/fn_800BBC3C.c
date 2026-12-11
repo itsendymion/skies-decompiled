@@ -4,12 +4,12 @@ typedef unsigned short u16;
 typedef signed int s32;
 typedef unsigned int u32;
 
-typedef struct Fn800BBC3CNode {
+typedef struct PutmodelExWaitTriggerNode {
     u8 pad_00[0x34];
-    struct Fn800BBC3CNode *next_34;
-} Fn800BBC3CNode;
+    struct PutmodelExWaitTriggerNode *next_34;
+} PutmodelExWaitTriggerNode;
 
-typedef struct Fn800BBC3CChild {
+typedef struct PutmodelExWaitTriggerChild {
     u8 pad_000[0x1FA];
     u8 ready_1FA;
     s8 active_1FB;
@@ -17,32 +17,32 @@ typedef struct Fn800BBC3CChild {
     u16 flags_23A;
     u8 pad_23C[0x20];
     void *resource_25C;
-    Fn800BBC3CNode *list_260;
-} Fn800BBC3CChild;
+    PutmodelExWaitTriggerNode *list_260;
+} PutmodelExWaitTriggerChild;
 
-typedef struct Fn800BBC3CObject {
+typedef struct PutmodelExWaitTriggerObject {
     u8 pad_00[0x19];
     u8 state_19;
     u8 pad_1A[0x0A];
-    Fn800BBC3CChild *child_24;
-} Fn800BBC3CObject;
+    PutmodelExWaitTriggerChild *child_24;
+} PutmodelExWaitTriggerObject;
 
-typedef struct Fn800BBC3CGlobal {
+typedef struct PutmodelExWaitTriggerGlobal {
     s32 previous_route_id_00;
     s32 route_id_04;
     u8 route_letter_08;
     u8 pad_09[0xB];
-} Fn800BBC3CGlobal;
+} PutmodelExWaitTriggerGlobal;
 
-extern Fn800BBC3CGlobal party_route;
+extern PutmodelExWaitTriggerGlobal party_route;
 
 extern void texcoord_table_free(void *resource);
 extern void arena_free_list0(void *resource);
-extern s32 script_actor_step(Fn800BBC3CChild *child);
-extern s32 actor_poll_sync_record(Fn800BBC3CChild *child);
+extern s32 script_actor_step(PutmodelExWaitTriggerChild *child);
+extern s32 actor_poll_sync_record(PutmodelExWaitTriggerChild *child);
 
-void putmodel_ex_wait_trigger(Fn800BBC3CObject *object, Fn800BBC3CChild *child) {
-    Fn800BBC3CNode *node;
+void putmodel_ex_wait_trigger(PutmodelExWaitTriggerObject *object, PutmodelExWaitTriggerChild *child) {
+    PutmodelExWaitTriggerNode *node;
     s32 busy;
 
     if (child->active_1FB != 0) {
@@ -53,7 +53,7 @@ void putmodel_ex_wait_trigger(Fn800BBC3CObject *object, Fn800BBC3CChild *child) 
         node = child->list_260;
         if (node != 0) {
             while (node != 0) {
-                Fn800BBC3CNode *next;
+                PutmodelExWaitTriggerNode *next;
 
                 next = node->next_34;
                 if (node != 0) {

@@ -1,21 +1,21 @@
 typedef signed int s32;
 
-typedef struct Fn80297B5CEntry {
+typedef struct RenderTextureReleaseByKeyEntry {
     unsigned char bytes[24];
-} Fn80297B5CEntry;
+} RenderTextureReleaseByKeyEntry;
 
-typedef struct Fn80297B5CStatus {
+typedef struct RenderTextureReleaseByKeyStatus {
     s32 field_00;
     void* owner;
     s32 error;
-} Fn80297B5CStatus;
+} RenderTextureReleaseByKeyStatus;
 
-extern Fn80297B5CEntry* texture_record_table;
-extern Fn80297B5CStatus texture_cache_error;
+extern RenderTextureReleaseByKeyEntry* texture_record_table;
+extern RenderTextureReleaseByKeyStatus texture_cache_error;
 
 extern void render_texture_clear_error(void);
 extern s32 render_texture_find_record_by_key(void* owner);
-extern s32 render_texture_release_record(Fn80297B5CEntry* entry);
+extern s32 render_texture_release_record(RenderTextureReleaseByKeyEntry* entry);
 
 s32 render_texture_release_by_key(void* owner)
 {

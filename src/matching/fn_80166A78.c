@@ -1,33 +1,33 @@
 typedef signed int s32;
 
-typedef struct Fn80166A78Rates {
+typedef struct ActorAngleStepToTargetRates {
     char pad_00[0x14];
     s32 values_14[1];
-} Fn80166A78Rates;
+} ActorAngleStepToTargetRates;
 
-typedef struct Fn80166A78Data {
+typedef struct ActorAngleStepToTargetData {
     char pad_00[0x68];
     s32 steps_68[0x2A];
     s32 targets_110[1];
-} Fn80166A78Data;
+} ActorAngleStepToTargetData;
 
-typedef struct Fn80166A78Sub {
+typedef struct ActorAngleStepToTargetSub {
     char pad_00[0x2C];
-    Fn80166A78Rates *rates_2C;
-} Fn80166A78Sub;
+    ActorAngleStepToTargetRates *rates_2C;
+} ActorAngleStepToTargetSub;
 
-typedef struct Fn80166A78Context {
+typedef struct ActorAngleStepToTargetContext {
     char pad_00[0x08];
-    Fn80166A78Data *data_08;
+    ActorAngleStepToTargetData *data_08;
     char pad_0C[0x54 - 0x0C];
     s32 values_54[0x0C];
-    Fn80166A78Sub *sub_84;
-} Fn80166A78Context;
+    ActorAngleStepToTargetSub *sub_84;
+} ActorAngleStepToTargetContext;
 
-typedef struct Fn80166A78Object {
+typedef struct ActorAngleStepToTargetObject {
     char pad_00[0x1D8];
-    Fn80166A78Context *context_1D8;
-} Fn80166A78Object;
+    ActorAngleStepToTargetContext *context_1D8;
+} ActorAngleStepToTargetObject;
 
 
 static inline s32 abs_value(s32 value)
@@ -38,11 +38,11 @@ static inline s32 abs_value(s32 value)
     return value;
 }
 
-s32 actor_angle_step_to_target(Fn80166A78Object *object, s32 index)
+s32 actor_angle_step_to_target(ActorAngleStepToTargetObject *object, s32 index)
 {
-    Fn80166A78Context *context;
-    Fn80166A78Data *data;
-    Fn80166A78Rates *rates;
+    ActorAngleStepToTargetContext *context;
+    ActorAngleStepToTargetData *data;
+    ActorAngleStepToTargetRates *rates;
     s32 delta;
     s32 distance;
 

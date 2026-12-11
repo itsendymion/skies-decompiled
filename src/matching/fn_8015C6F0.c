@@ -1,16 +1,16 @@
-typedef struct Nested8015C6F0 {
+typedef struct ShipRouteObjectSubmitNested {
     char pad_00[8];
     void* object_08;
-} Nested8015C6F0;
+} ShipRouteObjectSubmitNested;
 
-typedef struct Owner8015C6F0 {
+typedef struct ShipRouteObjectSubmitOwner {
     char pad_000[0x1D8];
-    Nested8015C6F0* nested_1D8;
-} Owner8015C6F0;
+    ShipRouteObjectSubmitNested* nested_1D8;
+} ShipRouteObjectSubmitOwner;
 
 extern void actor_apply_animation_offset(void* object);
 
-int ship_route_object_submit(Owner8015C6F0* owner) {
+int ship_route_object_submit(ShipRouteObjectSubmitOwner* owner) {
     if (owner != 0 && owner->nested_1D8 != 0 &&
         owner->nested_1D8->object_08 != 0) {
         actor_apply_animation_offset(owner->nested_1D8->object_08);

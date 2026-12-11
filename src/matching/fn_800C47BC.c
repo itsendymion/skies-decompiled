@@ -1,48 +1,48 @@
 typedef signed int s32;
 typedef unsigned int u32;
 
-typedef struct Vec3f800C47BC {
+typedef struct CameraKind6UpdateVec3f {
     float x;
     float y;
     float z;
-} Vec3f800C47BC;
+} CameraKind6UpdateVec3f;
 
-typedef struct Fn800C47BCObject {
+typedef struct CameraKind6UpdateObject {
     u32 type_00;
     u32 flags_04;
     u32 owner_08;
-    Vec3f800C47BC position_0C;
-    Vec3f800C47BC rotation_18;
-    Vec3f800C47BC world_position_24;
-    Vec3f800C47BC position_offset_30;
+    CameraKind6UpdateVec3f position_0C;
+    CameraKind6UpdateVec3f rotation_18;
+    CameraKind6UpdateVec3f world_position_24;
+    CameraKind6UpdateVec3f position_offset_30;
     u32 transform_flags_3C;
     s32 transform_40[3];
-    Vec3f800C47BC transform_output_4C;
+    CameraKind6UpdateVec3f transform_output_4C;
     u32 state_58[6];
     s32 angle_x_70;
     u32 state_74[11];
     u32 output_A0[3];
-    Vec3f800C47BC world_offset_AC;
+    CameraKind6UpdateVec3f world_offset_AC;
     u32 state_B8[5];
     float rotation_scale_CC;
     u32 state_D0[2];
     s32 angle_offset_D8;
-} Fn800C47BCObject;
+} CameraKind6UpdateObject;
 
-extern void camera_tracked_actor_pose(Vec3f800C47BC *position, void *rotation);
-extern void camera_follower_ease_toward(Vec3f800C47BC *position,
-                        Vec3f800C47BC *offset);
+extern void camera_tracked_actor_pose(CameraKind6UpdateVec3f *position, void *rotation);
+extern void camera_follower_ease_toward(CameraKind6UpdateVec3f *position,
+                        CameraKind6UpdateVec3f *offset);
 extern void camera_rotation_from_points(s32 rotation[3],
-                        Vec3f800C47BC *first,
-                        Vec3f800C47BC *second);
-extern void rotation_length_vector(Vec3f800C47BC *output,
+                        CameraKind6UpdateVec3f *first,
+                        CameraKind6UpdateVec3f *second);
+extern void rotation_length_vector(CameraKind6UpdateVec3f *output,
                         const s32 rotation[3], float scale);
-extern void camera_rotation_from_basis(s32 *transform, Vec3f800C47BC *position,
-                        Vec3f800C47BC *basis, void *output);
+extern void camera_rotation_from_basis(s32 *transform, CameraKind6UpdateVec3f *position,
+                        CameraKind6UpdateVec3f *basis, void *output);
 
-void camera_kind6_update(Fn800C47BCObject *object)
+void camera_kind6_update(CameraKind6UpdateObject *object)
 {
-    Vec3f800C47BC position;
+    CameraKind6UpdateVec3f position;
     s32 rotation[3];
 
     camera_tracked_actor_pose(&object->position_0C, 0);

@@ -5,10 +5,10 @@ typedef unsigned int u32;
 typedef float f32;
 typedef double f64;
 
-typedef struct Fn80041E64Task Fn80041E64Task;
-typedef struct Fn80041E64Table Fn80041E64Table;
+typedef struct BattleParticleGroupSpawnTwoLevelTask BattleParticleGroupSpawnTwoLevelTask;
+typedef struct BattleParticleGroupSpawnTwoLevelTable BattleParticleGroupSpawnTwoLevelTable;
 
-struct Fn80041E64Task {
+struct BattleParticleGroupSpawnTwoLevelTask {
     void *callback;
     char pad04[0x12];
     s16 field_16;
@@ -23,10 +23,10 @@ typedef struct {
     char pad02[0x2];
     void *owner_04;
     char pad08[0x84];
-    Fn80041E64Table *table_8C;
-} Fn80041E64Resource;
+    BattleParticleGroupSpawnTwoLevelTable *table_8C;
+} BattleParticleGroupSpawnTwoLevelResource;
 
-struct Fn80041E64Table {
+struct BattleParticleGroupSpawnTwoLevelTable {
     char pad00[6];
     s16 flags_06;
     u32 magic_08;
@@ -57,12 +57,12 @@ struct Fn80041E64Table {
 
 typedef struct {
     char bytes[0x4C];
-} Fn80041E64Copy;
+} BattleParticleGroupSpawnTwoLevelCopy;
 
 typedef struct {
-    Fn80041E64Copy copy;
-    Fn80041E64Resource *resource_4C;
-} Fn80041E64Object;
+    BattleParticleGroupSpawnTwoLevelCopy copy;
+    BattleParticleGroupSpawnTwoLevelResource *resource_4C;
+} BattleParticleGroupSpawnTwoLevelObject;
 
 typedef struct {
     char pad00[0x4];
@@ -80,35 +80,35 @@ typedef struct {
     f32 z_34;
     f32 scale_38;
     f32 scale_3C;
-} Fn80041E64Child;
+} BattleParticleGroupSpawnTwoLevelChild;
 
 typedef struct {
-    Fn80041E64Copy copy;
-    Fn80041E64Child *child_4C;
-} Fn80041E64Payload;
+    BattleParticleGroupSpawnTwoLevelCopy copy;
+    BattleParticleGroupSpawnTwoLevelChild *child_4C;
+} BattleParticleGroupSpawnTwoLevelPayload;
 
 typedef struct {
     char pad00[0x24];
-    Fn80041E64Payload *payload_24;
-} Fn80041E64Node;
+    BattleParticleGroupSpawnTwoLevelPayload *payload_24;
+} BattleParticleGroupSpawnTwoLevelNode;
 
 typedef struct {
     char pad00[0x1C4];
     s32 count_1C4;
-} Fn80041E64Globals;
+} BattleParticleGroupSpawnTwoLevelGlobals;
 
-extern Fn80041E64Globals battle_state;
+extern BattleParticleGroupSpawnTwoLevelGlobals battle_state;
 
 extern s32 game_rand(void);
-extern Fn80041E64Node *battle_task_node_create_counted(void (*callback)(void));
+extern BattleParticleGroupSpawnTwoLevelNode *battle_task_node_create_counted(void (*callback)(void));
 extern void arena_allocate_filled(void *destination, s32 size, s32 value);
 extern void battle_drifting_sprite_task(void);
 extern void arena_free_list0_clone(void *resource);
 extern void battle_command_task_abort_check(void *resource, u8 *state);
 
-void battle_particle_group_spawn_two_level(Fn80041E64Task *task) {
-    Fn80041E64Object *object = task->payload_24;
-    Fn80041E64Resource *resource = object->resource_4C;
+void battle_particle_group_spawn_two_level(BattleParticleGroupSpawnTwoLevelTask *task) {
+    BattleParticleGroupSpawnTwoLevelObject *object = task->payload_24;
+    BattleParticleGroupSpawnTwoLevelResource *resource = object->resource_4C;
     switch (task->state_19) {
     case 0:
         if (resource->count_00 >= resource->table_8C->start_14) {
@@ -140,9 +140,9 @@ void battle_particle_group_spawn_two_level(Fn80041E64Task *task) {
                     index = resource->table_8C->value_3C;
                 angle = 360.0f * angle;
                 for (inner = 0; inner < resource->table_8C->stride_1C; inner++) {
-                    Fn80041E64Node *node = battle_task_node_create_counted(battle_drifting_sprite_task);
-                    Fn80041E64Payload *payload;
-                    Fn80041E64Child *child;
+                    BattleParticleGroupSpawnTwoLevelNode *node = battle_task_node_create_counted(battle_drifting_sprite_task);
+                    BattleParticleGroupSpawnTwoLevelPayload *payload;
+                    BattleParticleGroupSpawnTwoLevelChild *child;
                     arena_allocate_filled(&node->payload_24, 0x58, 0);
                     payload = node->payload_24;
                     payload->copy = object->copy;

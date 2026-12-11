@@ -4,11 +4,11 @@ typedef unsigned int u32;
 typedef signed int s32;
 typedef float f32;
 
-typedef struct Fn801B6950Payload24 {
+typedef struct ShopGoldWindowTaskPayload24 {
     u8 mode;
-} Fn801B6950Payload24;
+} ShopGoldWindowTaskPayload24;
 
-typedef struct Fn801B6950Payload28 {
+typedef struct ShopGoldWindowTaskPayload28 {
     f32 field_00;
     f32 field_04;
     f32 field_08;
@@ -29,23 +29,23 @@ typedef struct Fn801B6950Payload28 {
     char unknown_50[4];
     u16 field_54;
     u16 field_56;
-} Fn801B6950Payload28;
+} ShopGoldWindowTaskPayload28;
 
-typedef struct Fn801B6950 {
+typedef struct ShopGoldWindowTaskRecord {
     char unknown_00[0x18];
     u8 flags18;
     u8 state19;
     char unknown_1a[0xa];
-    Fn801B6950Payload24 *payload24;
-    Fn801B6950Payload28 *payload28;
+    ShopGoldWindowTaskPayload24 *payload24;
+    ShopGoldWindowTaskPayload28 *payload28;
     s32 field_2c;
-} Fn801B6950;
+} ShopGoldWindowTaskRecord;
 
-typedef struct Fn801B6950Vector {
+typedef struct ShopGoldWindowTaskVector {
     f32 x;
     f32 y;
     f32 z;
-} Fn801B6950Vector;
+} ShopGoldWindowTaskVector;
 
 extern s32 reset_in_progress;
 extern char lbl_803082D0[];
@@ -60,21 +60,21 @@ extern const f32 lbl_8034BA14;
 extern const f32 lbl_8034BA18;
 extern const f32 lbl_8034BA1C;
 
-extern void panel_record_step(Fn801B6950Payload28 *payload);
+extern void panel_record_step(ShopGoldWindowTaskPayload28 *payload);
 extern void menu_sprites_draw_run(void *arg0, void *arg1, void *arg2,
                         f32 arg3, f32 arg4, f32 arg5, void *arg6);
-extern void panel_record_empty_stub(Fn801B6950 *self);
+extern void panel_record_empty_stub(ShopGoldWindowTaskRecord *self);
 extern f32 text_style_get_depth(void);
 extern void text_style_set_depth(f32 value);
 extern void text_style_set_colour(s32 value);
 extern void text_colour_stack_pop(s32 value);
 extern void text_colour_stack_push(void);
 extern void text_queue_at_position(s32 x, s32 y, void *data);
-extern void menu_draw_number_sprites(Fn801B6950Vector *vector, s32 first, s32 second,
+extern void menu_draw_number_sprites(ShopGoldWindowTaskVector *vector, s32 first, s32 second,
                         void *object, f32 value);
 
-void shop_gold_window_task(Fn801B6950 *self) {
-    Fn801B6950Vector vector;
+void shop_gold_window_task(ShopGoldWindowTaskRecord *self) {
+    ShopGoldWindowTaskVector vector;
     f32 saved;
 
     if (reset_in_progress != 0) {

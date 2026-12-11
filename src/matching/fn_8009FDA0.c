@@ -2,29 +2,29 @@ typedef unsigned int u32;
 typedef signed int s32;
 typedef float f32;
 
-typedef struct Fn8009FDA0Vec3 {
+typedef struct ActorNodePoseSampleAtVec3 {
     f32 x;
     f32 y;
     f32 z;
-} Fn8009FDA0Vec3;
+} ActorNodePoseSampleAtVec3;
 
-typedef struct Fn8009FDA0Angles {
+typedef struct ActorNodePoseSampleAtAngles {
     s32 x;
     s32 y;
     s32 z;
-} Fn8009FDA0Angles;
+} ActorNodePoseSampleAtAngles;
 
-typedef struct Fn8009FDA0State {
-    Fn8009FDA0Vec3 first_state;
-    Fn8009FDA0Angles second_state;
-} Fn8009FDA0State;
+typedef struct ActorNodePoseSampleAtState {
+    ActorNodePoseSampleAtVec3 first_state;
+    ActorNodePoseSampleAtAngles second_state;
+} ActorNodePoseSampleAtState;
 
-typedef struct Fn8009FDA0Object {
+typedef struct ActorNodePoseSampleAtObject {
     unsigned char pad_000[0x104];
-    Fn8009FDA0State state;
+    ActorNodePoseSampleAtState state;
     unsigned char pad_11c[0xAC];
     void *resource_1c8;
-} Fn8009FDA0Object;
+} ActorNodePoseSampleAtObject;
 
 extern const char lbl_802B0E30[];
 extern const f32 lbl_80348D70;
@@ -35,10 +35,10 @@ extern u32 party_route[];
 extern int actor_model_class;
 
 extern s32 fn_8025EF88(const char *name, const char *resource);
-extern void *actor_node_pose_sample(Fn8009FDA0Object *object, u32 mode, f32 *first,
+extern void *actor_node_pose_sample(ActorNodePoseSampleAtObject *object, u32 mode, f32 *first,
                          int first_mode);
 
-void *actor_node_pose_sample_at(Fn8009FDA0Object *object, s32 mode, f32 *first,
+void *actor_node_pose_sample_at(ActorNodePoseSampleAtObject *object, s32 mode, f32 *first,
                   s32 first_mode, f32 *second, s32 *second_mode,
                   u32 final_mode)
 {
@@ -86,12 +86,12 @@ void *actor_node_pose_sample_at(Fn8009FDA0Object *object, s32 mode, f32 *first,
     }
 
     if (second != 0 || second_mode != 0) {
-        Fn8009FDA0Vec3 saved_first = object->state.first_state;
-        Fn8009FDA0Angles saved_second = object->state.second_state;
+        ActorNodePoseSampleAtVec3 saved_first = object->state.first_state;
+        ActorNodePoseSampleAtAngles saved_second = object->state.second_state;
         void *result;
 
         if (second != 0) {
-            object->state.first_state = *(Fn8009FDA0Vec3 *)second;
+            object->state.first_state = *(ActorNodePoseSampleAtVec3 *)second;
         } else {
             object->state.first_state.z = lbl_80348D70;
             object->state.first_state.y = lbl_80348D70;
@@ -99,7 +99,7 @@ void *actor_node_pose_sample_at(Fn8009FDA0Object *object, s32 mode, f32 *first,
         }
 
         if (second_mode != 0) {
-            object->state.second_state = *(Fn8009FDA0Angles *)second_mode;
+            object->state.second_state = *(ActorNodePoseSampleAtAngles *)second_mode;
         } else {
             object->state.second_state.z = 0;
             object->state.second_state.y = 0;

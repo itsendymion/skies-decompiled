@@ -2,7 +2,7 @@ typedef int s32;
 typedef unsigned int u32;
 typedef unsigned char u8;
 
-typedef struct Fn801C6E14State {
+typedef struct AklzNextByteSyncState {
     char pad_00[0x58];
     s32 stream_offset;
     char pad_5C[4];
@@ -11,7 +11,7 @@ typedef struct Fn801C6E14State {
     char pad_68[4];
     u32 buffer_index;
     u8 *buffer;
-} Fn801C6E14State;
+} AklzNextByteSyncState;
 
 extern void system_poll_reset_and_disc(s32 arg0);
 extern s32 disc_error_message_for_status(void);
@@ -19,7 +19,7 @@ extern void disc_error_show_until_recovered(void);
 extern s32 fn_8023AB88(void *stream, void *buffer, s32 size, s32 offset, s32 arg4, s32 arg5);
 extern s32 fn_8023CD10(void *stream);
 
-s32 aklz_next_byte_sync(Fn801C6E14State *state, u8 *out) {
+s32 aklz_next_byte_sync(AklzNextByteSyncState *state, u8 *out) {
     s32 size;
     s32 marker;
 

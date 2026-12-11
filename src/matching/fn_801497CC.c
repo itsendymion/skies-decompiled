@@ -3,57 +3,57 @@ typedef signed short s16;
 typedef unsigned int u32;
 typedef unsigned char u8;
 
-typedef struct Fn801497CCEntry {
+typedef struct ShipSequenceStartShipsEntry {
     u32 resource_id;
     u32 route_id;
-} Fn801497CCEntry;
+} ShipSequenceStartShipsEntry;
 
-typedef struct Fn801497CCList {
+typedef struct ShipSequenceStartShipsList {
     s32 count;
     u32 state;
-    Fn801497CCEntry entries[1];
-} Fn801497CCList;
+    ShipSequenceStartShipsEntry entries[1];
+} ShipSequenceStartShipsList;
 
-typedef struct Fn801497CCGroup {
+typedef struct ShipSequenceStartShipsGroup {
     u8 pad_00[0x10];
-    Fn801497CCList *list_10;
-} Fn801497CCGroup;
+    ShipSequenceStartShipsList *list_10;
+} ShipSequenceStartShipsGroup;
 
-typedef struct Fn801497CCResource {
+typedef struct ShipSequenceStartShipsResource {
     u8 pad_00[0x1D8];
     void *state_1D8;
     u8 pad_1DC[0x1F];
     u8 handled_1FB;
     u8 pad_1FC[0x70];
     u8 ready_26C;
-} Fn801497CCResource;
+} ShipSequenceStartShipsResource;
 
-typedef struct Fn801497CCShip {
+typedef struct ShipSequenceStartShipsShip {
     u8 pad_00[0x19];
     u8 state_19;
     u8 pad_1A[0xA];
-    Fn801497CCResource *resource_24;
-} Fn801497CCShip;
+    ShipSequenceStartShipsResource *resource_24;
+} ShipSequenceStartShipsShip;
 
-typedef struct Fn801497CCOwner {
+typedef struct ShipSequenceStartShipsOwner {
     u8 pad_000[0x1C8];
-    Fn801497CCGroup *group_1C8;
+    ShipSequenceStartShipsGroup *group_1C8;
     u8 pad_1CC[0x10];
     u32 route_base_1DC;
     u8 pad_1E0[0x1C];
     s16 current_1FC;
-} Fn801497CCOwner;
+} ShipSequenceStartShipsOwner;
 
-extern int attached_child_state_code(Fn801497CCResource *resource);
-extern Fn801497CCShip *field_record_spawned_object(u32 id);
+extern int attached_child_state_code(ShipSequenceStartShipsResource *resource);
+extern ShipSequenceStartShipsShip *field_record_spawned_object(u32 id);
 
-void ship_sequence_start_ships(Fn801497CCOwner *owner)
+void ship_sequence_start_ships(ShipSequenceStartShipsOwner *owner)
 {
-    Fn801497CCList *list;
-    Fn801497CCShip *ship;
+    ShipSequenceStartShipsList *list;
+    ShipSequenceStartShipsShip *ship;
     u8 one;
     s32 limit;
-    Fn801497CCEntry *entry;
+    ShipSequenceStartShipsEntry *entry;
     s32 i;
     u8 *route_base;
 

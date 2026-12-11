@@ -3,26 +3,26 @@ typedef signed int s32;
 typedef unsigned char u8;
 typedef unsigned int u32;
 
-typedef struct Fn8007181CState {
+typedef struct BattleSelectionReconcileAndAdvanceState {
     s32 state_00;
     s8 field_04;
     char pad_05[0x1B];
-} Fn8007181CState;
+} BattleSelectionReconcileAndAdvanceState;
 
-typedef struct Fn8007181CRecord {
+typedef struct BattleSelectionReconcileAndAdvanceRecord {
     u8 pad_00[0x1C];
     u32 flags_1C;
-} Fn8007181CRecord;
+} BattleSelectionReconcileAndAdvanceRecord;
 
-typedef struct Fn8007181CObject {
+typedef struct BattleSelectionReconcileAndAdvanceObject {
     u8 pad_00[0x19];
     u8 field_19;
-} Fn8007181CObject;
+} BattleSelectionReconcileAndAdvanceObject;
 
-extern Fn8007181CState battle_command_records[];
-extern Fn8007181CRecord *battle_members[];
+extern BattleSelectionReconcileAndAdvanceState battle_command_records[];
+extern BattleSelectionReconcileAndAdvanceRecord *battle_members[];
 extern s8 game_progress[];
-extern Fn8007181CObject *command_ring_task;
+extern BattleSelectionReconcileAndAdvanceObject *command_ring_task;
 extern s32 battle_selected_slot;
 extern s32 battle_turn_slot;
 extern s32 current_battle_phase_step;
@@ -32,8 +32,8 @@ extern void battle_menu_tasks_finish(void);
 
 void battle_selection_reconcile_and_advance(void) {
     s8 *byte;
-    Fn8007181CRecord **record;
-    Fn8007181CState *state;
+    BattleSelectionReconcileAndAdvanceRecord **record;
+    BattleSelectionReconcileAndAdvanceState *state;
     u32 flags;
 
     if (battle_command_records[0].state_00 == 8) {

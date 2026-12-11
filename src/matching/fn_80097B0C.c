@@ -2,31 +2,31 @@ typedef signed int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn80097B0CRouteState {
+typedef struct EncounterTransitionStepRouteState {
     unsigned char pad0[0x18];
     s32 state_18;
-} Fn80097B0CRouteState;
+} EncounterTransitionStepRouteState;
 
-typedef struct Fn80097B0CFlagRecord {
+typedef struct EncounterTransitionStepFlagRecord {
     unsigned char pad0[0x8];
     u32 flags_08;
-} Fn80097B0CFlagRecord;
+} EncounterTransitionStepFlagRecord;
 
-typedef struct Fn80097B0CExtentState {
+typedef struct EncounterTransitionStepExtentState {
     unsigned char pad0[0x18];
     f32 scale_18;
-} Fn80097B0CExtentState;
+} EncounterTransitionStepExtentState;
 
 extern s32 encounter_transition_state;
-extern Fn80097B0CFlagRecord *encounter_transition_draw_context;
+extern EncounterTransitionStepFlagRecord *encounter_transition_draw_context;
 extern f32 lbl_80346C70;
 extern s32 lbl_80346C6C;
 extern s32 encounter_sound_load_phase;
 extern char encounter_transition_camera[];
-extern Fn80097B0CExtentState projection_state;
+extern EncounterTransitionStepExtentState projection_state;
 extern char default_texture_list;
 extern char effect_template_object[];
-extern Fn80097B0CRouteState main_mode_states;
+extern EncounterTransitionStepRouteState main_mode_states;
 extern f32 lbl_80348BD8;
 extern f32 lbl_80348BDC;
 extern f32 lbl_80348BE0;

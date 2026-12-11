@@ -1,35 +1,35 @@
 typedef signed short s16;
 typedef unsigned char u8;
 
-typedef struct Fn8008C124Data {
+typedef struct BattlePieceTaskIdleThenReleaseData {
     s16 index;
     char pad_02[0x4A];
     int value_4C;
     u8 state_50;
-} Fn8008C124Data;
+} BattlePieceTaskIdleThenReleaseData;
 
-typedef struct Fn8008C124Object {
+typedef struct BattlePieceTaskIdleThenReleaseObject {
     char pad_00[0x19];
     u8 state;
     char pad_1A[0xA];
-    Fn8008C124Data* data;
-} Fn8008C124Object;
+    BattlePieceTaskIdleThenReleaseData* data;
+} BattlePieceTaskIdleThenReleaseObject;
 
-typedef struct Fn8008C124Slot {
+typedef struct BattlePieceTaskIdleThenReleaseSlot {
     int value_00;
     char pad_04[0xC];
-} Fn8008C124Slot;
+} BattlePieceTaskIdleThenReleaseSlot;
 
-extern Fn8008C124Slot battle_slots[];
+extern BattlePieceTaskIdleThenReleaseSlot battle_slots[];
 
 extern int battle_slot_readiness_filter(s16 index, int mode);
-extern void battle_piece_task_interrupt(Fn8008C124Object* object);
+extern void battle_piece_task_interrupt(BattlePieceTaskIdleThenReleaseObject* object);
 extern void battle_slot_pick_idle_state(s16 index, int value);
 
 /* Slot task: selects idle mode 2, waits for it, then releases the slot.
    State 20 (entered externally) reapplies the saved state. */
-void battle_piece_task_idle_then_release(Fn8008C124Object* object) {
-    Fn8008C124Data* data;
+void battle_piece_task_idle_then_release(BattlePieceTaskIdleThenReleaseObject* object) {
+    BattlePieceTaskIdleThenReleaseData* data;
     s16 index;
 
     data = object->data;

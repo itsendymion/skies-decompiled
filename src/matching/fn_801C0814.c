@@ -1,21 +1,21 @@
 typedef unsigned char u8;
 typedef unsigned int u32;
 
-typedef struct Fn801C0814State {
+typedef struct ShopCounterSetStepState {
     u8 pad_00[0x11C];
     u32 value;
     u32 pad_120;
     u32 step;
-} Fn801C0814State;
+} ShopCounterSetStepState;
 
-typedef struct Fn801C0814Object {
+typedef struct ShopCounterSetStepObject {
     u8 pad_00[0x24];
-    Fn801C0814State *state;
-} Fn801C0814Object;
+    ShopCounterSetStepState *state;
+} ShopCounterSetStepObject;
 
-void shop_counter_set_step(Fn801C0814Object *object)
+void shop_counter_set_step(ShopCounterSetStepObject *object)
 {
-    Fn801C0814State *state = object->state;
+    ShopCounterSetStepState *state = object->state;
     u32 value = state->value;
 
     if (value > 1000000) {

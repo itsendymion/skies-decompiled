@@ -3,7 +3,7 @@ typedef signed int s32;
 typedef unsigned char u8;
 typedef unsigned int u32;
 
-typedef struct Fn8013DC34Input {
+typedef struct ShipItemMenuCursorStepInput {
     u32 currentButtons;
     u32 previousButtons;
     u32 pressedButtons;
@@ -13,9 +13,9 @@ typedef struct Fn8013DC34Input {
     u32 analogY;
     u32 triggerLeft;
     u32 triggerRight;
-} Fn8013DC34Input;
+} ShipItemMenuCursorStepInput;
 
-typedef struct Fn8013DC34Menu {
+typedef struct ShipItemMenuCursorStepMenu {
     u8 pad_00[5];
     s8 mode_05;
     s8 page_06;
@@ -24,9 +24,9 @@ typedef struct Fn8013DC34Menu {
     s8 flag_0A;
     u8 pad_0B[5];
     s8 slots_10[6];
-} Fn8013DC34Menu;
+} ShipItemMenuCursorStepMenu;
 
-extern Fn8013DC34Input lbl_8030A6D4[];
+extern ShipItemMenuCursorStepInput lbl_8030A6D4[];
 extern s32 active_pad_index;
 
 extern void ship_battle_list_set_highlighted_row(s8 cursor);
@@ -40,7 +40,7 @@ extern s32 ship_item_list_mode_step(s32 mode);
 extern void ship_item_page_collect(s8 *slots, s32 mode, s32 page);
 extern void ship_item_menu_build_rows(s32 mode, s32 page, s8 *slots);
 
-static inline s32 menu_find_slot(Fn8013DC34Menu *menu, s32 cursor, s32 direction)
+static inline s32 menu_find_slot(ShipItemMenuCursorStepMenu *menu, s32 cursor, s32 direction)
 {
     s32 step;
     s32 i;
@@ -70,7 +70,7 @@ static inline s32 menu_find_slot(Fn8013DC34Menu *menu, s32 cursor, s32 direction
     return cursor;
 }
 
-void ship_item_menu_cursor_step(Fn8013DC34Menu *menu)
+void ship_item_menu_cursor_step(ShipItemMenuCursorStepMenu *menu)
 {
     s32 cursor;
     s32 base;

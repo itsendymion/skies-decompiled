@@ -4,13 +4,13 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef float f32;
 
-typedef struct Fn800B9ED8Settings Fn800B9ED8Settings;
-typedef struct Fn800B9ED8Manager Fn800B9ED8Manager;
-typedef struct Fn800B9ED8Owner Fn800B9ED8Owner;
-typedef struct Fn800B9ED8Params Fn800B9ED8Params;
-typedef struct Fn800B9ED8Input Fn800B9ED8Input;
+typedef struct PutmodelExParamsFromSettingsSettings PutmodelExParamsFromSettingsSettings;
+typedef struct PutmodelExParamsFromSettingsManager PutmodelExParamsFromSettingsManager;
+typedef struct PutmodelExParamsFromSettingsOwner PutmodelExParamsFromSettingsOwner;
+typedef struct PutmodelExParamsFromSettingsParams PutmodelExParamsFromSettingsParams;
+typedef struct PutmodelExParamsFromSettingsInput PutmodelExParamsFromSettingsInput;
 
-struct Fn800B9ED8Settings {
+struct PutmodelExParamsFromSettingsSettings {
     u8 pad_00[0x50];
     u32 field_50;
     u32 field_54;
@@ -24,12 +24,12 @@ struct Fn800B9ED8Settings {
     u32 field_140;
 };
 
-struct Fn800B9ED8Manager {
+struct PutmodelExParamsFromSettingsManager {
     u8 pad_00[0x10];
-    Fn800B9ED8Settings *settings_10;
+    PutmodelExParamsFromSettingsSettings *settings_10;
 };
 
-struct Fn800B9ED8Owner {
+struct PutmodelExParamsFromSettingsOwner {
     u8 pad_000[0x20];
     f32 field_20;
     f32 field_24;
@@ -39,16 +39,16 @@ struct Fn800B9ED8Owner {
     u8 pad_104[0x72];
     u16 field_176;
     u8 pad_178[0x50];
-    Fn800B9ED8Manager *manager_1c8;
+    PutmodelExParamsFromSettingsManager *manager_1c8;
 };
 
-struct Fn800B9ED8Input {
+struct PutmodelExParamsFromSettingsInput {
     u8 pad_00[0x1c];
     s32 field_1c;
     s32 field_20;
 };
 
-struct Fn800B9ED8Params {
+struct PutmodelExParamsFromSettingsParams {
     u32 flags_00;
     u8 pad_04[0x76];
     u16 field_7a;
@@ -68,15 +68,15 @@ struct Fn800B9ED8Params {
 extern const f32 lbl_80348F7C;
 extern const f32 lbl_80348F80;
 extern f32 byte_offset_from_255_scaled(u8 value);
-extern void effect_blend_mode_apply(Fn800B9ED8Input *input, s32 mode, u8 *value);
+extern void effect_blend_mode_apply(PutmodelExParamsFromSettingsInput *input, s32 mode, u8 *value);
 
-void putmodel_ex_params_from_settings(Fn800B9ED8Owner *owner, Fn800B9ED8Params *params) {
-    Fn800B9ED8Settings *settings;
+void putmodel_ex_params_from_settings(PutmodelExParamsFromSettingsOwner *owner, PutmodelExParamsFromSettingsParams *params) {
+    PutmodelExParamsFromSettingsSettings *settings;
 
     settings = owner->manager_1c8->settings_10;
     if (params->flags_00 & 4) {
         params->field_f9 = 0;
-        effect_blend_mode_apply((Fn800B9ED8Input *)&params->pad_90,
+        effect_blend_mode_apply((PutmodelExParamsFromSettingsInput *)&params->pad_90,
                     settings->field_50, &params->field_f9);
         if (settings->field_a0 == 3) {
             params->field_7c = 1;

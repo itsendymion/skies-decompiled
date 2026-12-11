@@ -2,18 +2,18 @@ typedef signed char s8;
 typedef signed short s16;
 typedef signed int s32;
 
-typedef struct Fn8021AE68Output {
+typedef struct ShipStatsWeaponSlotFillOutput {
     s16 first;
     s16 second;
     s8 value_4;
     s8 value_5;
-} Fn8021AE68Output;
+} ShipStatsWeaponSlotFillOutput;
 
 extern s8 ship_cannon_records[];
 extern s32 ship_stats_part_attack_value(void *arg0, void *arg1, s8 *arg2);
 extern s32 ship_stats_part_hit_value(void *arg0, void *arg1, s8 *arg2);
 
-void ship_stats_weapon_slot_fill(Fn8021AE68Output *arg0, s16 *arg1, s8 *arg2, s32 arg3) {
+void ship_stats_weapon_slot_fill(ShipStatsWeaponSlotFillOutput *arg0, s16 *arg1, s8 *arg2, s32 arg3) {
     s32 value;
     s32 valid;
     s8 *record;

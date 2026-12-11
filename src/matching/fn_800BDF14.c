@@ -6,38 +6,38 @@ typedef unsigned short u16;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn800BDF14Vec {
+typedef struct AttachedParticlePlaceDrawVec {
     f32 x;
     f32 y;
     f32 z;
-} Fn800BDF14Vec;
+} AttachedParticlePlaceDrawVec;
 
-typedef struct Fn800BDF14Words {
+typedef struct AttachedParticlePlaceDrawWords {
     u32 x;
     u32 y;
     u32 z;
-} Fn800BDF14Words;
+} AttachedParticlePlaceDrawWords;
 
-typedef struct Fn800BDF14Config {
+typedef struct AttachedParticlePlaceDrawConfig {
     u8 pad_00[0x10];
     u32 word_10;
     u8 pad_14[4];
-    Fn800BDF14Vec vector_18;
+    AttachedParticlePlaceDrawVec vector_18;
     u8 pad_24[0x0C];
     s16 half_30;
     u8 pad_32[2];
     void *table_34;
-} Fn800BDF14Config;
+} AttachedParticlePlaceDrawConfig;
 
-typedef struct Fn800BDF14Input {
+typedef struct AttachedParticlePlaceDrawInput {
     f32 x_00;
     f32 y_04;
     u16 index_08;
     u8 pad_0A[0x0A];
     u8 alpha_14;
-} Fn800BDF14Input;
+} AttachedParticlePlaceDrawInput;
 
-typedef struct Fn800BDF14State {
+typedef struct AttachedParticlePlaceDrawState {
     u32 flags_00;
     u8 pad_04[0x0C];
     u32 word_10;
@@ -49,60 +49,60 @@ typedef struct Fn800BDF14State {
     u8 pad_30[8];
     s32 scale_38;
     f32 fade_3C;
-    Fn800BDF14Input input_40;
-} Fn800BDF14State;
+    AttachedParticlePlaceDrawInput input_40;
+} AttachedParticlePlaceDrawState;
 
-typedef struct Fn800BDF14Resource {
+typedef struct AttachedParticlePlaceDrawResource {
     u8 pad_00[4];
     u32 handle_04;
-} Fn800BDF14Resource;
+} AttachedParticlePlaceDrawResource;
 
-typedef struct Fn800BDF14Metadata {
+typedef struct AttachedParticlePlaceDrawMetadata {
     s32 count_00;
     u8 pad_04[0x10];
     u32 flags_14;
     u32 draw_18;
-} Fn800BDF14Metadata;
+} AttachedParticlePlaceDrawMetadata;
 
-typedef struct Fn800BDF14Node {
+typedef struct AttachedParticlePlaceDrawNode {
     u8 pad_00[0x10];
-    Fn800BDF14Metadata *metadata_10;
-} Fn800BDF14Node;
+    AttachedParticlePlaceDrawMetadata *metadata_10;
+} AttachedParticlePlaceDrawNode;
 
-typedef struct Fn800BDF14Object {
+typedef struct AttachedParticlePlaceDrawObject {
     u8 pad_000[0x1C];
     f32 level_1C;
     u8 pad_020[0x18];
-    Fn800BDF14Vec origin_38;
-    Fn800BDF14Vec position_44;
+    AttachedParticlePlaceDrawVec origin_38;
+    AttachedParticlePlaceDrawVec position_44;
     f32 f_50;
     f32 f_54;
     u8 pad_058[0xA8];
-    Fn800BDF14Resource *resource_100;
+    AttachedParticlePlaceDrawResource *resource_100;
     u8 pad_104[0x72];
     u16 draw_176;
     u8 pad_178[0x50];
-    Fn800BDF14Node *node_1C8;
+    AttachedParticlePlaceDrawNode *node_1C8;
     u8 pad_1CC[0x40];
-    Fn800BDF14Vec offset_20C;
+    AttachedParticlePlaceDrawVec offset_20C;
     u8 pad_218[0x34];
-    Fn800BDF14Vec target_24C;
+    AttachedParticlePlaceDrawVec target_24C;
     u8 pad_258[8];
-    Fn800BDF14Config *config_260;
-} Fn800BDF14Object;
+    AttachedParticlePlaceDrawConfig *config_260;
+} AttachedParticlePlaceDrawObject;
 
-typedef struct Fn800BDF14Other {
+typedef struct AttachedParticlePlaceDrawOther {
     u8 pad_000[0x260];
-    Fn800BDF14State *state_260;
-} Fn800BDF14Other;
+    AttachedParticlePlaceDrawState *state_260;
+} AttachedParticlePlaceDrawOther;
 
-typedef struct Fn800BDF14Defaults {
+typedef struct AttachedParticlePlaceDrawDefaults {
     u8 pad_00[0x1C];
     u32 x_1C;
     u32 y_20;
-} Fn800BDF14Defaults;
+} AttachedParticlePlaceDrawDefaults;
 
-extern Fn800BDF14Defaults live_camera;
+extern AttachedParticlePlaceDrawDefaults live_camera;
 
 extern u32 pair_table_first_word(void *table, void *index, s32 count);
 extern void render_matrix_push(void);
@@ -113,10 +113,10 @@ extern void render_matrix_current_rotate_euler(void *vector, s32 mode);
 extern void matrix_rotation_angles_yxz(s32 mode, void *vector);
 extern void render_matrix_pop(void);
 extern void render_matrix_current_translate(void *vector);
-extern void effect_rotation_from_points(Fn800BDF14Vec *from, Fn800BDF14Vec *to, void *out, s8 mode, u32 mask);
+extern void effect_rotation_from_points(AttachedParticlePlaceDrawVec *from, AttachedParticlePlaceDrawVec *to, void *out, s8 mode, u32 mask);
 extern void render_set_depth_test(s32 arg0, s32 arg1, s32 arg2);
 extern void effect_quad_draw_input(void *input, void *origin, void *position, u32 flags);
-extern void effect_object_draw_offset(Fn800BDF14Object *object, u32 index, u32 resource);
+extern void effect_object_draw_offset(AttachedParticlePlaceDrawObject *object, u32 index, u32 resource);
 
 /*
  * Positions and draws an attached effect for one frame (sibling of ship_smoke_draw_particle). The object's raw z word is
@@ -125,18 +125,18 @@ extern void effect_object_draw_offset(Fn800BDF14Object *object, u32 index, u32 r
  * otherwise it is registered through effect_object_draw_offset. Node metadata flag bit 1 disables render state
  * render_set_depth_test(1, 3, 0) around the draw, and metadata draw bit 0x80000 selects the stored draw mode.
  */
-void attached_particle_place_draw(Fn800BDF14Object *self, Fn800BDF14Other *other)
+void attached_particle_place_draw(AttachedParticlePlaceDrawObject *self, AttachedParticlePlaceDrawOther *other)
 {
     s32 origin;
-    Fn800BDF14State *state;
-    Fn800BDF14Config *config;
+    AttachedParticlePlaceDrawState *state;
+    AttachedParticlePlaceDrawConfig *config;
     s32 offset;
-    Fn800BDF14Words vector;
-    Fn800BDF14Words second;
-    Fn800BDF14Words third;
-    Fn800BDF14Words fourth;
+    AttachedParticlePlaceDrawWords vector;
+    AttachedParticlePlaceDrawWords second;
+    AttachedParticlePlaceDrawWords third;
+    AttachedParticlePlaceDrawWords fourth;
     u32 resource;
-    Fn800BDF14Input *input;
+    AttachedParticlePlaceDrawInput *input;
 
     state = other->state_260;
     config = self->config_260;
@@ -205,7 +205,7 @@ void attached_particle_place_draw(Fn800BDF14Object *self, Fn800BDF14Other *other
             break;
         }
         {
-            Fn800BDF14Metadata *metadata = self->node_1C8->metadata_10;
+            AttachedParticlePlaceDrawMetadata *metadata = self->node_1C8->metadata_10;
             u32 flags = metadata->count_00 > 4 ? metadata->flags_14 : 0;
             if (flags & 1) {
                 render_set_depth_test(1, 3, 0);
@@ -282,7 +282,7 @@ void attached_particle_place_draw(Fn800BDF14Object *self, Fn800BDF14Other *other
         resource = 0;
     }
     {
-        Fn800BDF14Metadata *metadata = self->node_1C8->metadata_10;
+        AttachedParticlePlaceDrawMetadata *metadata = self->node_1C8->metadata_10;
         u32 flags = metadata->count_00 > 4 ? metadata->flags_14 : 0;
         if (flags & 1) {
             render_set_depth_test(1, 3, 0);

@@ -3,26 +3,26 @@ typedef signed int s32;
 typedef unsigned char u8;
 typedef unsigned int u32;
 
-typedef struct Fn8000B8E4Out {
+typedef struct BattleModelTreeBuildAlphaTableOut {
     u8 *bytes_00;
-    struct Fn8000B8E4Out *child_04;
-    struct Fn8000B8E4Out *next_08;
-} Fn8000B8E4Out;
+    struct BattleModelTreeBuildAlphaTableOut *child_04;
+    struct BattleModelTreeBuildAlphaTableOut *next_08;
+} BattleModelTreeBuildAlphaTableOut;
 
-typedef struct Fn8000B8E4Node {
+typedef struct BattleModelTreeBuildAlphaTableNode {
     u8 pad_00[4];
     s16 **data_04;
     u8 pad_08[0x24];
-    struct Fn8000B8E4Node *child_2C;
-    struct Fn8000B8E4Node *next_30;
-} Fn8000B8E4Node;
+    struct BattleModelTreeBuildAlphaTableNode *child_2C;
+    struct BattleModelTreeBuildAlphaTableNode *next_30;
+} BattleModelTreeBuildAlphaTableNode;
 
 extern u8 battle_stage_vertex_strides[20];
 
 extern void *arena_allocate_tracked(u32 size);
 extern s32 arena_allocate_filled(void **out, s32 size, u8 value);
 
-void battle_model_tree_build_alpha_table(Fn8000B8E4Out *out, Fn8000B8E4Node *node)
+void battle_model_tree_build_alpha_table(BattleModelTreeBuildAlphaTableOut *out, BattleModelTreeBuildAlphaTableNode *node)
 {
     s16 *header;
     u32 *cursor;

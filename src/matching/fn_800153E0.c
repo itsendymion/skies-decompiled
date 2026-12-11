@@ -1,12 +1,12 @@
 typedef signed char s8;
 typedef signed short s16;
 
-typedef struct Fn800153E0Entry {
+typedef struct BattleRouteKeyClassifyEntry {
     int key;
     int value;
-} Fn800153E0Entry;
+} BattleRouteKeyClassifyEntry;
 
-extern const Fn800153E0Entry battle_route_key_steps[];
+extern const BattleRouteKeyClassifyEntry battle_route_key_steps[];
 
 int battle_route_key_classify(int selector, int key)
 {

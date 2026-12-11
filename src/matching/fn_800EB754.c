@@ -5,51 +5,51 @@ typedef unsigned short u16;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn800EB754Owner {
+typedef struct SonarMapTaskStepOwner {
     u8 pad_00[0x18];
     u8 flags_18;
     u8 state_19;
-} Fn800EB754Owner;
+} SonarMapTaskStepOwner;
 
-typedef struct Fn800EB754Tween {
+typedef struct SonarMapTaskStepTween {
     u8 pad_00[0x50];
-} Fn800EB754Tween;
+} SonarMapTaskStepTween;
 
-typedef struct Fn800EB754Slot {
+typedef struct SonarMapTaskStepSlot {
     u8 active_00;
     u8 pad_01;
     u16 value_02;
-} Fn800EB754Slot;
+} SonarMapTaskStepSlot;
 
-typedef struct Fn800EB754State {
+typedef struct SonarMapTaskStepState {
     u8 pad_00[0x0A];
     s16 active_0A;
     u8 pad_0C[0x2058 - 0x0C];
-    Fn800EB754Tween tweens_2058[8][9];
+    SonarMapTaskStepTween tweens_2058[8][9];
     u8 pad_36D8[0x4C38 - 0x36D8];
-    Fn800EB754Slot slots_4C38[8][9];
-} Fn800EB754State;
+    SonarMapTaskStepSlot slots_4C38[8][9];
+} SonarMapTaskStepState;
 
-typedef struct Fn800EB754Resource {
+typedef struct SonarMapTaskStepResource {
     u8 pad_00[0x20];
     void *table_20;
-} Fn800EB754Resource;
+} SonarMapTaskStepResource;
 
-typedef struct Fn800EB754Handle {
+typedef struct SonarMapTaskStepHandle {
     u8 pad_00[4];
-    Fn800EB754Resource *resource_04;
-} Fn800EB754Handle;
+    SonarMapTaskStepResource *resource_04;
+} SonarMapTaskStepHandle;
 
 extern s16 sonar_map_open;
-extern Fn800EB754Handle *sonar_map_model;
-extern Fn800EB754State *sonar_map_data;
-extern Fn800EB754Owner *sonar_map_task;
+extern SonarMapTaskStepHandle *sonar_map_model;
+extern SonarMapTaskStepState *sonar_map_data;
+extern SonarMapTaskStepOwner *sonar_map_task;
 
 extern void sonar_map_setup(void);
 extern void sonar_map_sprites_setup(void);
 extern void sonar_map_mode_dispatch(void);
 extern s16 sonar_map_lock_mode(void);
-extern void stepped_values_start_one(Fn800EB754Tween *, u32, s32, f32, f32);
+extern void stepped_values_start_one(SonarMapTaskStepTween *, u32, s32, f32, f32);
 extern s32 texture_cache_release_list(void *, s32);
 extern void arena_free_list0_clone(void *);
 

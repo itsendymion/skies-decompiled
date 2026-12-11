@@ -2,7 +2,7 @@ typedef signed char s8;
 typedef signed short s16;
 typedef unsigned int u32;
 
-typedef struct Fn80021AE0Entry {
+typedef struct BattleCharacterLoadRecordsEntry {
     s16 type_00;
     s16 subtype_02;
     u32 field_04;
@@ -10,21 +10,21 @@ typedef struct Fn80021AE0Entry {
     u32 field_0C;
     u32 field_10;
     u32 field_14;
-} Fn80021AE0Entry;
+} BattleCharacterLoadRecordsEntry;
 
-typedef struct Fn80021AE0Record {
+typedef struct BattleCharacterLoadRecordsRecord {
     u32 field_00;
     u32 field_04;
     u32 count_08;
-    Fn80021AE0Entry *entries_0C;
+    BattleCharacterLoadRecordsEntry *entries_0C;
     s16 state_10;
     s16 state_12;
     u32 field_14;
     u32 field_18;
     u32 field_1C;
-} Fn80021AE0Record;
+} BattleCharacterLoadRecordsRecord;
 
-typedef struct Fn80021AE0Node {
+typedef struct BattleCharacterLoadRecordsNode {
     u32 field_00;
     s16 state_04;
     s16 field_06;
@@ -38,10 +38,10 @@ typedef struct Fn80021AE0Node {
     u32 field_24;
     u32 field_28;
     u32 field_2C;
-    Fn80021AE0Record *record_30;
-} Fn80021AE0Node;
+    BattleCharacterLoadRecordsRecord *record_30;
+} BattleCharacterLoadRecordsNode;
 
-typedef struct Fn80021AE0Lookup {
+typedef struct BattleCharacterLoadRecordsLookup {
     u32 field_00;
     u32 field_04;
     u32 field_08;
@@ -61,21 +61,21 @@ typedef struct Fn80021AE0Lookup {
     u32 field_40;
     u32 field_44;
     u32 field_48;
-} Fn80021AE0Lookup;
+} BattleCharacterLoadRecordsLookup;
 
-typedef struct Fn80021AE0Call {
-    Fn80021AE0Node *node;
-    Fn80021AE0Lookup *lookup;
-} Fn80021AE0Call;
+typedef struct BattleCharacterLoadRecordsCall {
+    BattleCharacterLoadRecordsNode *node;
+    BattleCharacterLoadRecordsLookup *lookup;
+} BattleCharacterLoadRecordsCall;
 
 __declspec(section ".sdata2") extern const char lbl_80348320[];
 __declspec(section ".sdata2") extern const char lbl_80348328[];
 __declspec(section ".sdata2") extern const char lbl_8034832C[];
 extern const char battle_character_records_format[];
 
-extern Fn80021AE0Node *battle_model_reference_fill(void *arg0, const char *arg1,
-                                    Fn80021AE0Lookup *buffer, int arg3, int arg4);
-extern int battle_resource_has_single_reference(Fn80021AE0Node *node);
+extern BattleCharacterLoadRecordsNode *battle_model_reference_fill(void *arg0, const char *arg1,
+                                    BattleCharacterLoadRecordsLookup *buffer, int arg3, int arg4);
+extern int battle_resource_has_single_reference(BattleCharacterLoadRecordsNode *node);
 extern char *fn_8025F120(char *destination, const char *source);
 extern void battle_string_strip_extension(char *string);
 extern char *fn_8025F0B0(char *destination, const char *source);
@@ -84,14 +84,14 @@ extern void *arena_allocate_tracked(int size);
 extern void *file_open_forward(const char *path);
 extern int file_load_into_buffer_waiting(void *object, void *buffer, int size);
 extern void stepped_loader_release_forward(void *object);
-extern void battle_resource_attach_dispatch_pair(void *value, Fn80021AE0Record *record);
-extern void battle_record_dispatch_unless_negative(Fn80021AE0Record *record);
+extern void battle_resource_attach_dispatch_pair(void *value, BattleCharacterLoadRecordsRecord *record);
+extern void battle_record_dispatch_unless_negative(BattleCharacterLoadRecordsRecord *record);
 extern void battle_std_table_load(s8 *path, const char *suffix, void *output);
 
 void battle_character_load_records(s8 *path, const char *suffix)
 {
-    Fn80021AE0Call call;
-    Fn80021AE0Lookup result;
+    BattleCharacterLoadRecordsCall call;
+    BattleCharacterLoadRecordsLookup result;
     char short_name[0x40];
     char file_path[0x80];
 
@@ -103,8 +103,8 @@ void battle_character_load_records(s8 *path, const char *suffix)
     call.lookup = &result;
     if (battle_resource_has_single_reference(call.node) != 0) {
         void *object;
-        Fn80021AE0Record *record;
-        Fn80021AE0Entry *entries;
+        BattleCharacterLoadRecordsRecord *record;
+        BattleCharacterLoadRecordsEntry *entries;
 
         fn_8025F120(short_name, suffix);
         battle_string_strip_extension(short_name);

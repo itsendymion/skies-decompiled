@@ -1,12 +1,12 @@
 typedef unsigned char u8;
 
-typedef struct Fn80014A54Globals {
+typedef struct BattleCameraReleaseBodyGlobals {
     u8 pad_00[0x40];
     void *field_40;
     void *field_44;
-} Fn80014A54Globals;
+} BattleCameraReleaseBodyGlobals;
 
-extern Fn80014A54Globals battle_camera_globals;
+extern BattleCameraReleaseBodyGlobals battle_camera_globals;
 
 int battle_camera_release_body(u8 selector, void *object)
 {

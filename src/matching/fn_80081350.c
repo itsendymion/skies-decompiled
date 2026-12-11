@@ -2,16 +2,16 @@ typedef signed char s8;
 typedef signed short s16;
 typedef unsigned char u8;
 
-typedef struct Fn80081350Data {
+typedef struct BattleBoardCopyGridAndMarkPieceData {
     char pad_00[0x0C];
     s8 column;
     s8 row;
-} Fn80081350Data;
+} BattleBoardCopyGridAndMarkPieceData;
 
 extern u8 *board_grid_empty;
 extern u8 *board_grid;
 
-void battle_board_copy_grid_and_mark_piece(Fn80081350Data *data, s16 index, s16 count, s8 source_column, s8 source_row)
+void battle_board_copy_grid_and_mark_piece(BattleBoardCopyGridAndMarkPieceData *data, s16 index, s16 count, s8 source_column, s8 source_row)
 {
     s8 destination_column = data->column;
     s8 destination_row = data->row;

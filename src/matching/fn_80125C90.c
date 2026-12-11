@@ -1,16 +1,16 @@
 typedef unsigned char u8;
 
-typedef struct Fn80125C90Record {
+typedef struct ShipSelectorResourcesFreeRecord {
     void *first;
     void *second;
     u8 *nested;
     void *optional;
-} Fn80125C90Record;
+} ShipSelectorResourcesFreeRecord;
 
 extern void arena_free_list0_clone(void *pointer);
 extern void *memset(void *destination, int value, unsigned int size);
 
-void ship_selector_resources_free(Fn80125C90Record *record) {
+void ship_selector_resources_free(ShipSelectorResourcesFreeRecord *record) {
     if (record != 0) {
         u8 *nested;
 

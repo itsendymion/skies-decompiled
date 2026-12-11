@@ -1,14 +1,14 @@
 typedef unsigned char u8;
 typedef unsigned int u32;
 
-typedef struct Fn80214994State {
+typedef struct ScriptOpShipRouteWarpStartState {
     u8 pad_00[0x1C];
     u8 *cursor_1C;
-} Fn80214994State;
+} ScriptOpShipRouteWarpStartState;
 
 extern void ship_route_warp_start(u8 *cursor);
 
-int script_op_ship_route_warp_start(u32 message, Fn80214994State *state) {
+int script_op_ship_route_warp_start(u32 message, ScriptOpShipRouteWarpStartState *state) {
     u8 *cursor;
     u8 *payload;
     u32 offset;

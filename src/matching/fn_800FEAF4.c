@@ -9,35 +9,35 @@ typedef struct Vec3f {
     f32 z;
 } Vec3f;
 
-typedef struct Fn800FEAF4Config {
+typedef struct FieldShipSteerWaypointsConfig {
     unsigned char pad_00[0x2C];
     u32 field_2C;
     s32 field_30;
     s32 field_34;
-} Fn800FEAF4Config;
+} FieldShipSteerWaypointsConfig;
 
-typedef struct Fn800FEAF4Owner {
+typedef struct FieldShipSteerWaypointsOwner {
     unsigned char pad_00[0x10];
-    Fn800FEAF4Config *field_10;
-} Fn800FEAF4Owner;
+    FieldShipSteerWaypointsConfig *field_10;
+} FieldShipSteerWaypointsOwner;
 
-typedef struct Fn800FEAF4Obj {
+typedef struct FieldShipSteerWaypointsObj {
     unsigned char pad_00[0x38];
     Vec3f position;
     s32 angle_44;
     s32 angle_48;
     s32 field_4C;
     unsigned char pad_50[0x178];
-    Fn800FEAF4Owner *owner_1C8;
+    FieldShipSteerWaypointsOwner *owner_1C8;
     unsigned char pad_1CC[0x40];
     s32 angle_20C;
     s32 waypoint_index;
     unsigned char pad_214[0x38];
     Vec3f direction_24C;
-} Fn800FEAF4Obj;
+} FieldShipSteerWaypointsObj;
 
 extern unsigned char event_flag_bits[];
-extern Fn800FEAF4Obj *player_actor;
+extern FieldShipSteerWaypointsObj *player_actor;
 extern s32 player_ship_placed;
 
 extern f32 lbl_80349A70;
@@ -60,7 +60,7 @@ extern void render_matrix_transform_direction(s32 arg0, Vec3f *src, Vec3f *dst);
 extern void render_matrix_pop(void);
 
 #pragma fp_contract on
-void field_ship_steer_waypoints(Fn800FEAF4Obj *obj) {
+void field_ship_steer_waypoints(FieldShipSteerWaypointsObj *obj) {
     Vec3f delta;
     Vec3f axis;
     f32 length;
@@ -72,7 +72,7 @@ void field_ship_steer_waypoints(Fn800FEAF4Obj *obj) {
     s32 target_pitch;
     s32 difference;
     s32 no_heading;
-    Fn800FEAF4Config *config;
+    FieldShipSteerWaypointsConfig *config;
     s32 *waypoints;
     s32 waypoint_component;
 

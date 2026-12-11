@@ -5,14 +5,14 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
 
-typedef struct Fn8006F020Actor {
+typedef struct BattlePhaseSideRanActor {
     u8 pad_00[0x1C];
     u32 flags_1C;
     u8 pad_20[0xE0];
     u8 level_100;
-} Fn8006F020Actor;
+} BattlePhaseSideRanActor;
 
-typedef struct Fn8006F020Member {
+typedef struct BattlePhaseSideRanMember {
     s8 index_00;
     u8 alive_01;
     u8 level_02;
@@ -25,9 +25,9 @@ typedef struct Fn8006F020Member {
     s16 deltas_2C[9];
     u8 flags_3E[5];
     u8 pad_43;
-} Fn8006F020Member;
+} BattlePhaseSideRanMember;
 
-typedef struct Fn8006F020Party {
+typedef struct BattlePhaseSideRanParty {
     s32 field_00;
     s32 field_04;
     s32 field_08;
@@ -43,10 +43,10 @@ typedef struct Fn8006F020Party {
     s16 mode_18;
     u8 pad_1A[2];
     s32 field_1C;
-    Fn8006F020Member members_20[4];
-} Fn8006F020Party;
+    BattlePhaseSideRanMember members_20[4];
+} BattlePhaseSideRanParty;
 
-typedef struct Fn8006F020Record {
+typedef struct BattlePhaseSideRanRecord {
     u8 pad_00[0x0B];
     u8 kind_0B;
     u8 pad_0C[0x18];
@@ -54,17 +54,17 @@ typedef struct Fn8006F020Record {
     u8 pad_28[0x0C];
     u8 values_34[6];
     u8 pad_3A[0x22];
-} Fn8006F020Record;
+} BattlePhaseSideRanRecord;
 
-typedef struct Fn8006F020Store {
+typedef struct BattlePhaseSideRanStore {
     u8 pad_00[0x18];
     u32 resource_18;
     u8 pad_1C[0x44];
     u32 items_60[6];
-} Fn8006F020Store;
+} BattlePhaseSideRanStore;
 
-typedef struct Fn8006F020Battle {
-    Fn8006F020Record records_00[8];
+typedef struct BattlePhaseSideRanBattle {
+    BattlePhaseSideRanRecord records_00[8];
     u8 pad_2E0[0x48];
     s8 members_328[4];
     u8 pad_32C[0x1A];
@@ -74,33 +74,33 @@ typedef struct Fn8006F020Battle {
     s32 value_350;
     u8 pad_354[0x3C0];
     u8 copy_714[0x140];
-} Fn8006F020Battle;
+} BattlePhaseSideRanBattle;
 
-typedef struct Fn8006F020Entry {
+typedef struct BattlePhaseSideRanEntry {
     u8 pad_00[2];
     u8 id_02;
-} Fn8006F020Entry;
+} BattlePhaseSideRanEntry;
 
 
-typedef struct Fn8006F020Save {
+typedef struct BattlePhaseSideRanSave {
     u8 pad_00[0x0C];
     s16 value_0C;
     u8 pad_0E[0x2A];
     u8 copy_38[0x140];
-} Fn8006F020Save;
+} BattlePhaseSideRanSave;
 
-typedef struct Fn8006F020Display {
+typedef struct BattlePhaseSideRanDisplay {
     u8 pad_00[0xC8];
     u32 flags_C8;
-} Fn8006F020Display;
+} BattlePhaseSideRanDisplay;
 
-extern Fn8006F020Actor *battle_members[4];
-extern Fn8006F020Party battle_result;
-extern Fn8006F020Battle game_progress;
-extern Fn8006F020Store party_derived_stats[];
-extern Fn8006F020Display event_flag_bits;
-extern Fn8006F020Entry *battle_formation;
-extern Fn8006F020Save *party_spirit;
+extern BattlePhaseSideRanActor *battle_members[4];
+extern BattlePhaseSideRanParty battle_result;
+extern BattlePhaseSideRanBattle game_progress;
+extern BattlePhaseSideRanStore party_derived_stats[];
+extern BattlePhaseSideRanDisplay event_flag_bits;
+extern BattlePhaseSideRanEntry *battle_formation;
+extern BattlePhaseSideRanSave *party_spirit;
 extern s32 debug_battle_mode;
 extern s32 growth_tables;
 extern s16 battle_exit_route;
@@ -112,7 +112,7 @@ extern void party_work_out_vyse_title(void);
 extern void party_refresh_summary(void);
 
 /* Entries 4..11 of the three-byte gear/formation table must all be special ids. */
-static inline s32 formation_is_valid(Fn8006F020Entry *entry)
+static inline s32 formation_is_valid(BattlePhaseSideRanEntry *entry)
 {
     s32 i;
 
@@ -138,10 +138,10 @@ void battle_phase_side_ran(void)
 {
     s32 i;
     s32 index;
-    Fn8006F020Member *member;
-    Fn8006F020Record *record;
-    Fn8006F020Store *store;
-    Fn8006F020Actor *actor;
+    BattlePhaseSideRanMember *member;
+    BattlePhaseSideRanRecord *record;
+    BattlePhaseSideRanStore *store;
+    BattlePhaseSideRanActor *actor;
     s32 k;
 
     index = 0;

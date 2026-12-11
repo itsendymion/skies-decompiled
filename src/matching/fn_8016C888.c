@@ -3,7 +3,7 @@ typedef signed int s32;
 typedef unsigned char u8;
 typedef float f32;
 
-typedef struct Fn8016C888Record {
+typedef struct SailingPanelStepRecord {
     u8 mode_00;
     s8 hidden_01;
     s8 state_02;
@@ -12,14 +12,14 @@ typedef struct Fn8016C888Record {
     f32 current_y_08;
     u8 pad_0C[0x1C];
     s8 phase_28;
-} Fn8016C888Record;
+} SailingPanelStepRecord;
 
-typedef struct Fn8016C888Owner {
+typedef struct SailingPanelStepOwner {
     u8 pad_00[0x24];
-    Fn8016C888Record *record_24;
-} Fn8016C888Owner;
+    SailingPanelStepRecord *record_24;
+} SailingPanelStepOwner;
 
-extern Fn8016C888Owner *sailing_panel_node;
+extern SailingPanelStepOwner *sailing_panel_node;
 extern const f32 lbl_8034AC38;
 extern const f32 lbl_8034AC3C;
 
@@ -29,8 +29,8 @@ extern void sailing_panel_step_gauge(s32 mode);
 extern void sailing_panel_draw(void);
 
 s32 sailing_panel_step(void) {
-    Fn8016C888Owner *owner = sailing_panel_node;
-    Fn8016C888Record *record = owner->record_24;
+    SailingPanelStepOwner *owner = sailing_panel_node;
+    SailingPanelStepRecord *record = owner->record_24;
 
     switch (record->state_02) {
     case 10:

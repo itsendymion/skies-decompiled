@@ -2,33 +2,33 @@ typedef unsigned char u8;
 typedef unsigned int u32;
 typedef signed short s16;
 
-typedef struct Fn8004C070Owner Fn8004C070Owner;
-typedef struct Fn8004C070Child Fn8004C070Child;
-typedef struct Fn8004C070State Fn8004C070State;
-typedef struct Fn8004C070Payload Fn8004C070Payload;
-typedef struct Fn8004C070Node Fn8004C070Node;
+typedef struct BattleCommandMotionPauseTaskOwner BattleCommandMotionPauseTaskOwner;
+typedef struct BattleCommandMotionPauseTaskChild BattleCommandMotionPauseTaskChild;
+typedef struct BattleCommandMotionPauseTaskState BattleCommandMotionPauseTaskState;
+typedef struct BattleCommandMotionPauseTaskPayload BattleCommandMotionPauseTaskPayload;
+typedef struct BattleCommandMotionPauseTaskNode BattleCommandMotionPauseTaskNode;
 
-struct Fn8004C070State {
+struct BattleCommandMotionPauseTaskState {
     u8 pad_00[0x50];
     u32 flags_50;
     u8 pad_54[0x98];
     u32 flags_EC;
 };
 
-struct Fn8004C070Owner {
+struct BattleCommandMotionPauseTaskOwner {
     u8 pad_00[0x24];
-    Fn8004C070Child *child_24;
+    BattleCommandMotionPauseTaskChild *child_24;
 };
 
-struct Fn8004C070Child {
+struct BattleCommandMotionPauseTaskChild {
     u8 pad_00[0x4C];
-    Fn8004C070State *state_4C;
+    BattleCommandMotionPauseTaskState *state_4C;
 };
 
-struct Fn8004C070Payload {
+struct BattleCommandMotionPauseTaskPayload {
     s16 count_00;
     u8 pad_02[2];
-    Fn8004C070Owner *owner_04;
+    BattleCommandMotionPauseTaskOwner *owner_04;
     u8 pad_08[0x5C];
     u32 flags_64;
     s16 limit_68;
@@ -36,23 +36,23 @@ struct Fn8004C070Payload {
     u8 pad_6C[0xB8];
 };
 
-struct Fn8004C070Node {
+struct BattleCommandMotionPauseTaskNode {
     u8 pad_00[0x18];
     u8 flags_18;
     u8 state_19;
     u8 pad_1A[0xA];
-    Fn8004C070Payload *payload_24;
+    BattleCommandMotionPauseTaskPayload *payload_24;
 };
 
 typedef struct {
     u8 pad_00[0x1C4];
     u32 active_count_1C4;
-} Fn8004C070Globals;
+} BattleCommandMotionPauseTaskGlobals;
 
-extern Fn8004C070Globals battle_state;
+extern BattleCommandMotionPauseTaskGlobals battle_state;
 extern int battle_command_task_abort_check(void *object, u8 *state);
 
-void battle_command_motion_pause_task(Fn8004C070Node *node) {
+void battle_command_motion_pause_task(BattleCommandMotionPauseTaskNode *node) {
     switch (node->state_19) {
     case 0:
         if (node->payload_24->count_00 < node->payload_24->limit_68) {

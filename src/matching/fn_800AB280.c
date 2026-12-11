@@ -6,9 +6,9 @@ typedef unsigned short u16;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn800AB280Object Fn800AB280Object;
+typedef struct TrailBurstEmitterTaskObject TrailBurstEmitterTaskObject;
 
-typedef struct Fn800AB280Input {
+typedef struct TrailBurstEmitterTaskInput {
     u32 frame_00;
     u8 pad_04[0x20];
     u8 transform_24[0x20];
@@ -23,23 +23,23 @@ typedef struct Fn800AB280Input {
     u8 pad_84[0x3C];
     s32 period_C0;
     u32 bursts_C4;
-} Fn800AB280Input;
+} TrailBurstEmitterTaskInput;
 
-typedef struct Fn800AB280Mid {
+typedef struct TrailBurstEmitterTaskMid {
     u8 pad_00[0x10];
-    Fn800AB280Input *input_10;
-} Fn800AB280Mid;
+    TrailBurstEmitterTaskInput *input_10;
+} TrailBurstEmitterTaskMid;
 
-typedef struct Fn800AB280Model {
+typedef struct TrailBurstEmitterTaskModel {
     u8 pad_00[8];
     void *data_08;
-} Fn800AB280Model;
+} TrailBurstEmitterTaskModel;
 
-typedef struct Fn800AB280Resource {
-    Fn800AB280Model *model_00;
-} Fn800AB280Resource;
+typedef struct TrailBurstEmitterTaskResource {
+    TrailBurstEmitterTaskModel *model_00;
+} TrailBurstEmitterTaskResource;
 
-typedef struct Fn800AB280RecordTask {
+typedef struct TrailBurstEmitterTaskRecordTask {
     u8 pad_000[0x178];
     s32 mode_178;
     u8 pad_17C[0x24];
@@ -48,11 +48,11 @@ typedef struct Fn800AB280RecordTask {
     void (*callback_260)(void);
     u8 pad_264[0xB8];
     void (*callback_31C)(void);
-} Fn800AB280RecordTask;
+} TrailBurstEmitterTaskRecordTask;
 
-typedef struct Fn800AB280Owner {
+typedef struct TrailBurstEmitterTaskOwner {
     u8 pad_000[0x100];
-    Fn800AB280Resource *resource_100;
+    TrailBurstEmitterTaskResource *resource_100;
     u8 pad_104[0x68];
     u16 field_16C;
     u8 pad_16E[2];
@@ -61,9 +61,9 @@ typedef struct Fn800AB280Owner {
     u8 pad_174[4];
     u16 value_178;
     u8 pad_17A[0x4E];
-    Fn800AB280Mid *mid_1C8;
+    TrailBurstEmitterTaskMid *mid_1C8;
     u8 pad_1CC[0xC];
-    Fn800AB280RecordTask *record_task_1D8;
+    TrailBurstEmitterTaskRecordTask *record_task_1D8;
     u8 pad_1DC[0x1E];
     s8 pending_1FA;
     s8 active_1FB;
@@ -84,9 +84,9 @@ typedef struct Fn800AB280Owner {
     void *field_264;
     u8 pad_268[4];
     u8 field_26C;
-} Fn800AB280Owner;
+} TrailBurstEmitterTaskOwner;
 
-struct Fn800AB280Object {
+struct TrailBurstEmitterTaskObject {
     u8 pad_00[0x0C];
     void *field_0C;
     u8 pad_10[8];
@@ -95,42 +95,42 @@ struct Fn800AB280Object {
     u8 pad_1A;
     u8 kind_1B;
     u8 pad_1C[8];
-    Fn800AB280Owner *owner_24;
+    TrailBurstEmitterTaskOwner *owner_24;
 };
 
-typedef struct Fn800AB280Timing {
+typedef struct TrailBurstEmitterTaskTiming {
     u8 pad_00[4];
     s32 phase_04;
     u8 pad_08[8];
-} Fn800AB280Timing;
+} TrailBurstEmitterTaskTiming;
 
-extern Fn800AB280Timing party_route;
+extern TrailBurstEmitterTaskTiming party_route;
 
 extern double __fabs(double value);
 extern void effect_callback0_empty(void);
 extern void particle_emitter_callback13(void);
 extern void trail_particle_child_task(void);
-extern void actor_script_state_create(Fn800AB280Object *self);
-extern void effect_attach_record_apply(Fn800AB280Owner *owner, void *transform);
-extern Fn800AB280Resource *object_texture_list(Fn800AB280Owner *owner);
+extern void actor_script_state_create(TrailBurstEmitterTaskObject *self);
+extern void effect_attach_record_apply(TrailBurstEmitterTaskOwner *owner, void *transform);
+extern TrailBurstEmitterTaskResource *object_texture_list(TrailBurstEmitterTaskOwner *owner);
 extern void *texture_cache_register_list(void *resource);
-extern s32 script_actor_step(Fn800AB280Owner *owner);
-extern void attached_actor_pose(Fn800AB280Owner *owner);
-extern void effect_object_resolve_placement(Fn800AB280Owner *owner);
+extern s32 script_actor_step(TrailBurstEmitterTaskOwner *owner);
+extern void attached_actor_pose(TrailBurstEmitterTaskOwner *owner);
+extern void effect_object_resolve_placement(TrailBurstEmitterTaskOwner *owner);
 extern void slot_list_free(void *slots, u16 count);
 extern void *slot_list_allocate(s32 count);
 extern double fn_8026216C(double value);
-extern Fn800AB280Object *effect_child_spawn(Fn800AB280Object *self, void (*callback)(void), u16 value, Fn800AB280Mid *mid);
+extern TrailBurstEmitterTaskObject *effect_child_spawn(TrailBurstEmitterTaskObject *self, void (*callback)(void), u16 value, TrailBurstEmitterTaskMid *mid);
 extern void *arena_allocate_counted_list0(s32 heap, s32 size);
-extern s32 slot_list_insert(void *slots, Fn800AB280Object *child, u16 count);
-extern void actor_script_state_free(Fn800AB280Owner *owner);
+extern s32 slot_list_insert(void *slots, TrailBurstEmitterTaskObject *child, u16 count);
+extern void actor_script_state_free(TrailBurstEmitterTaskOwner *owner);
 extern void texture_cache_release_list(void *model, int mode);
-extern void route_task_release(Fn800AB280Object *self);
+extern void route_task_release(TrailBurstEmitterTaskObject *self);
 extern void effect_particles_run(void *field);
 
-static inline void start_cycle(Fn800AB280Owner *owner)
+static inline void start_cycle(TrailBurstEmitterTaskOwner *owner)
 {
-    Fn800AB280Input *input;
+    TrailBurstEmitterTaskInput *input;
     s32 period;
     s32 slots;
 
@@ -150,10 +150,10 @@ static inline void start_cycle(Fn800AB280Owner *owner)
     owner->slots_236 = slots;
 }
 
-static inline void spawn_burst(Fn800AB280Object *self)
+static inline void spawn_burst(TrailBurstEmitterTaskObject *self)
 {
-    Fn800AB280Object *child;
-    Fn800AB280Owner *source = self->owner_24;
+    TrailBurstEmitterTaskObject *child;
+    TrailBurstEmitterTaskOwner *source = self->owner_24;
     s32 burst;
 
     burst = source->mid_1C8->input_10->burst_64;
@@ -180,9 +180,9 @@ static inline void spawn_burst(Fn800AB280Object *self)
    single burst for period 0) is reached, then waits for all children to end
    before returning to state 1. States 3/0xFF release everything; state 4
    waits for frame 50. The bare "case 5" keeps retail's compare tree. */
-void trail_burst_emitter_task(Fn800AB280Object *self)
+void trail_burst_emitter_task(TrailBurstEmitterTaskObject *self)
 {
-    Fn800AB280Owner *owner = self->owner_24;
+    TrailBurstEmitterTaskOwner *owner = self->owner_24;
 
     owner->field_172 = 0;
     owner->field_170 = 0;
@@ -191,8 +191,8 @@ void trail_burst_emitter_task(Fn800AB280Object *self)
     }
     switch (self->state_19) {
     case 0: {
-        Fn800AB280Input *input;
-        Fn800AB280RecordTask *task;
+        TrailBurstEmitterTaskInput *input;
+        TrailBurstEmitterTaskRecordTask *task;
 
         self->kind_1B = 0xFA;
         owner->field_26C = 1;
@@ -232,10 +232,10 @@ void trail_burst_emitter_task(Fn800AB280Object *self)
         break;
     }
     case 2: {
-        Fn800AB280RecordTask *task = owner->record_task_1D8;
+        TrailBurstEmitterTaskRecordTask *task = owner->record_task_1D8;
 
         if (owner->pending_1FA != 0) {
-            Fn800AB280Input *input = owner->mid_1C8->input_10;
+            TrailBurstEmitterTaskInput *input = owner->mid_1C8->input_10;
             s32 mode = (s32)(f32)__fabs((f32)input->mode_44);
 
             if (mode == 1) {

@@ -1,12 +1,12 @@
-typedef struct Fn8012E5E8State {
+typedef struct ShipBattleListCreateTaskState {
     unsigned char pad[0x24];
     unsigned char *field_24;
-} Fn8012E5E8State;
+} ShipBattleListCreateTaskState;
 
 extern void *task_layer4;
-extern Fn8012E5E8State *ship_battle_list;
+extern ShipBattleListCreateTaskState *ship_battle_list;
 
-Fn8012E5E8State *task_set_task(void *arg0, void (*arg1)(void *));
+ShipBattleListCreateTaskState *task_set_task(void *arg0, void (*arg1)(void *));
 void *arena_allocate_tracked(int size);
 void ship_battle_list_task(void *arg0);
 

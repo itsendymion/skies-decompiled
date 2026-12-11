@@ -2,7 +2,7 @@ typedef signed char s8;
 typedef signed short s16;
 typedef unsigned int u32;
 
-typedef struct State8001C1F0 {
+typedef struct BattleActorStateAllowsModeState {
     s8 index_00;
     char pad_01[5];
     s16 mode_06;
@@ -10,22 +10,22 @@ typedef struct State8001C1F0 {
     s16 state_4A;
     char pad_4C[0xA4];
     u32 flags_f0;
-} State8001C1F0;
+} BattleActorStateAllowsModeState;
 
-typedef struct Inner8001C1F0 {
+typedef struct BattleActorStateAllowsModeInner {
     char pad_00[0x4C];
-    State8001C1F0 *state_4C;
-} Inner8001C1F0;
+    BattleActorStateAllowsModeState *state_4C;
+} BattleActorStateAllowsModeInner;
 
-typedef struct Outer8001C1F0 {
+typedef struct BattleActorStateAllowsModeOuter {
     char pad_00[0x24];
-    Inner8001C1F0 *inner_24;
-} Outer8001C1F0;
+    BattleActorStateAllowsModeInner *inner_24;
+} BattleActorStateAllowsModeOuter;
 
 extern int battle_slot_status_bits(s8 index, u32 mask);
 
-int battle_actor_state_allows_mode(Outer8001C1F0 *obj) {
-    State8001C1F0 *state = obj->inner_24->state_4C;
+int battle_actor_state_allows_mode(BattleActorStateAllowsModeOuter *obj) {
+    BattleActorStateAllowsModeState *state = obj->inner_24->state_4C;
     s16 mode = state->mode_06;
 
     switch (mode) {

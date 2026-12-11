@@ -4,12 +4,12 @@ typedef signed int s32;
 typedef unsigned char u8;
 typedef unsigned int u32;
 
-typedef struct Fn8008E3BCResource {
+typedef struct BattleAfterimageCommandTaskResource {
     u8 pad_00[0x12];
     s16 value_12;
-} Fn8008E3BCResource;
+} BattleAfterimageCommandTaskResource;
 
-typedef struct Fn8008E3BCNested {
+typedef struct BattleAfterimageCommandTaskNested {
     u8 pad_00[0x1C];
     s32 value_1C;
     s32 value_20;
@@ -27,24 +27,24 @@ typedef struct Fn8008E3BCNested {
     s32 value_194;
     s32 value_198;
     float value_19C;
-} Fn8008E3BCNested;
+} BattleAfterimageCommandTaskNested;
 
-typedef struct Fn8008E3BCInner {
+typedef struct BattleAfterimageCommandTaskInner {
     u8 pad_00[0x1C];
     float position[3];
     s32 rotation[3];
     u8 pad_34[0x18];
-    Fn8008E3BCNested *nested_4C;
-} Fn8008E3BCInner;
+    BattleAfterimageCommandTaskNested *nested_4C;
+} BattleAfterimageCommandTaskInner;
 
-typedef struct Fn8008E3BCState {
+typedef struct BattleAfterimageCommandTaskState {
     u8 pad_00[0x24];
-    Fn8008E3BCInner *inner_24;
-} Fn8008E3BCState;
+    BattleAfterimageCommandTaskInner *inner_24;
+} BattleAfterimageCommandTaskState;
 
-typedef struct Fn8008E3BCPayload {
-    Fn8008E3BCState *state_00;
-    Fn8008E3BCResource *resource_04;
+typedef struct BattleAfterimageCommandTaskPayload {
+    BattleAfterimageCommandTaskState *state_00;
+    BattleAfterimageCommandTaskResource *resource_04;
     void *optional_08;
     u8 pad_0C[0x04];
     void *value_10;
@@ -70,15 +70,15 @@ typedef struct Fn8008E3BCPayload {
     u8 pad_E4[0x18];
     s16 value_FC;
     s16 value_FE;
-} Fn8008E3BCPayload;
+} BattleAfterimageCommandTaskPayload;
 
-typedef struct Fn8008E3BCObject {
+typedef struct BattleAfterimageCommandTaskObject {
     u8 pad_00[0x18];
     u8 flags_18;
     u8 state_19;
     u8 pad_1A[0x0A];
-    Fn8008E3BCPayload *payload_24;
-} Fn8008E3BCObject;
+    BattleAfterimageCommandTaskPayload *payload_24;
+} BattleAfterimageCommandTaskObject;
 
 extern const float lbl_80348AE8;
 extern const float lbl_80348AEC;
@@ -104,12 +104,12 @@ extern void battle_model_dispatch_op2_scalar_alt(void *arg0, s32 arg1, float arg
 extern void render_matrix_pop(void);
 extern void fog_turn_off(void);
 
-void battle_afterimage_command_task(Fn8008E3BCObject *object) {
-    Fn8008E3BCPayload *payload = object->payload_24;
-    const Fn8008E3BCState *state = payload->state_00;
-    Fn8008E3BCInner *inner = state->inner_24;
-    Fn8008E3BCNested *nested = inner->nested_4C;
-    const Fn8008E3BCResource *resource = payload->resource_04;
+void battle_afterimage_command_task(BattleAfterimageCommandTaskObject *object) {
+    BattleAfterimageCommandTaskPayload *payload = object->payload_24;
+    const BattleAfterimageCommandTaskState *state = payload->state_00;
+    BattleAfterimageCommandTaskInner *inner = state->inner_24;
+    BattleAfterimageCommandTaskNested *nested = inner->nested_4C;
+    const BattleAfterimageCommandTaskResource *resource = payload->resource_04;
 
     switch (object->state_19) {
     case 0:

@@ -6,14 +6,14 @@ typedef unsigned short u16;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn800B444CVec3 {
+typedef struct RadialMeshResetNodesVec3 {
     f32 x;
     f32 y;
     f32 z;
-} Fn800B444CVec3;
+} RadialMeshResetNodesVec3;
 
-typedef struct Fn800B444CNode Fn800B444CNode;
-struct Fn800B444CNode {
+typedef struct RadialMeshResetNodesNode RadialMeshResetNodesNode;
+struct RadialMeshResetNodesNode {
     u32 flags_00;
     u8 pad_04[0x40];
     f32 scale_44;
@@ -29,15 +29,15 @@ struct Fn800B444CNode {
     s32 field_68;
     s32 field_6C;
     s32 field_70;
-    Fn800B444CNode *parent_74;
-    Fn800B444CNode *child_78;
-    Fn800B444CNode *next_7C;
+    RadialMeshResetNodesNode *parent_74;
+    RadialMeshResetNodesNode *child_78;
+    RadialMeshResetNodesNode *next_7C;
 };
 
-typedef struct Fn800B444COutput {
+typedef struct RadialMeshResetNodesOutput {
     u32 flags_00;
-    Fn800B444CVec3 position_04;
-    Fn800B444CVec3 rotation_10;
+    RadialMeshResetNodesVec3 position_04;
+    RadialMeshResetNodesVec3 rotation_10;
     u8 pad_1C[0x30];
     f32 delay_4C;
     u8 pad_50[0x0C];
@@ -54,12 +54,12 @@ typedef struct Fn800B444COutput {
     u8 pad_70[0x1C];
     u8 delay_8C;
     u8 pad_8D[0x7B];
-    Fn800B444CNode *nodes_108;
-    Fn800B444CNode *current_10C;
-    Fn800B444CNode *node_110;
-} Fn800B444COutput;
+    RadialMeshResetNodesNode *nodes_108;
+    RadialMeshResetNodesNode *current_10C;
+    RadialMeshResetNodesNode *node_110;
+} RadialMeshResetNodesOutput;
 
-typedef struct Fn800B444CRecord {
+typedef struct RadialMeshResetNodesRecord {
     u8 pad_000[8];
     s32 mode_08;
     f32 x_0C;
@@ -67,13 +67,13 @@ typedef struct Fn800B444CRecord {
     u8 pad_14[0x1E8];
     s16 depth_1FC;
     u8 pad_1FE[0x0E];
-    Fn800B444CVec3 rotation_20C;
+    RadialMeshResetNodesVec3 rotation_20C;
     u8 pad_218[0x16];
     u16 remaining_22E;
     u16 delay_230;
     u8 pad_232[0x1A];
-    Fn800B444CVec3 position_24C;
-} Fn800B444CRecord;
+    RadialMeshResetNodesVec3 position_24C;
+} RadialMeshResetNodesRecord;
 
 extern const f32 lbl_80348E88;
 extern const f32 lbl_80348F20;
@@ -89,9 +89,9 @@ extern const f32 lbl_80348E70;
  * (lha/subi/sth/lha/mulli/sth, retail r6) is coloured as locals after `slot`
  * (r5) instead of as expression temporaries; needs -opt nopropagation.
  */
-static inline void reset_node_chain(Fn800B444CRecord *record, Fn800B444COutput *output)
+static inline void reset_node_chain(RadialMeshResetNodesRecord *record, RadialMeshResetNodesOutput *output)
 {
-    Fn800B444CNode *node;
+    RadialMeshResetNodesNode *node;
     s16 depth;
     s32 total;
     s32 slot;
@@ -149,7 +149,7 @@ static inline void reset_node_chain(Fn800B444CRecord *record, Fn800B444COutput *
     output->rotation_10 = record->rotation_20C;
 }
 
-void radial_mesh_reset_nodes(Fn800B444CRecord *record, Fn800B444COutput *output)
+void radial_mesh_reset_nodes(RadialMeshResetNodesRecord *record, RadialMeshResetNodesOutput *output)
 {
     reset_node_chain(record, output);
 }

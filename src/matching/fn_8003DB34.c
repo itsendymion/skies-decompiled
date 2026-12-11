@@ -1,9 +1,9 @@
 typedef unsigned int u32;
 typedef struct Fn8003DB34Node Fn8003DB34Node;
-typedef struct { char pad0[0x1C4]; int count1C4; } Fn8003DB34Globals;
+typedef struct { char pad0[0x1C4]; int count1C4; } BattleTaskNodeCreateCountedGlobals;
 
 extern void *task_layer4;
-extern Fn8003DB34Globals battle_state;
+extern BattleTaskNodeCreateCountedGlobals battle_state;
 extern char battle_task_null_message[];
 extern char battle_task_misaligned_message[];
 extern Fn8003DB34Node *task_set_task(void *pool, void (*callback)(void));

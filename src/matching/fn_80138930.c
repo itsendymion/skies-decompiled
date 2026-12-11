@@ -4,32 +4,32 @@ typedef signed int s32;
 typedef unsigned char u8;
 typedef unsigned int u32;
 
-typedef struct Fn80138930Entry {
+typedef struct ShipSkillCollectLearnedSortedEntry {
     u8 index_00;
     u8 pad_01;
     s16 value_02;
-} Fn80138930Entry;
+} ShipSkillCollectLearnedSortedEntry;
 
-typedef struct Fn80138930Skill {
+typedef struct ShipSkillCollectLearnedSortedSkill {
     u8 pad_00[0x11];
     s8 kind_11;
     s16 cost_12;
     u8 pad_14[0x1C];
-} Fn80138930Skill;
+} ShipSkillCollectLearnedSortedSkill;
 
-extern Fn80138930Skill magic_records[];
+extern ShipSkillCollectLearnedSortedSkill magic_records[];
 
 extern s32 ship_skill_compare_cost(const void *left, const void *right);
 extern void game_qsort(void *base, u32 count, u32 size, s32 (*compare)(const void *, const void *));
 
 s32 ship_skill_collect_learned_sorted(u8 *out, s8 *mask, s32 kind)
 {
-    Fn80138930Entry list[6];
-    Fn80138930Entry *entry;
+    ShipSkillCollectLearnedSortedEntry list[6];
+    ShipSkillCollectLearnedSortedEntry *entry;
     s32 count;
     s32 i;
     s32 found;
-    Fn80138930Skill *skill;
+    ShipSkillCollectLearnedSortedSkill *skill;
 
     count = 0;
     skill = magic_records;

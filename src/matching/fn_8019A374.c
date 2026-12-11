@@ -3,12 +3,12 @@ typedef signed int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn8019A374Context {
+typedef struct MenuDrawEightDigitNumberContext {
     u32 words[10];
-} Fn8019A374Context;
+} MenuDrawEightDigitNumberContext;
 
-extern void draw_context_init_default(Fn8019A374Context *context);
-extern s32 draw_context_push(Fn8019A374Context *context);
+extern void draw_context_init_default(MenuDrawEightDigitNumberContext *context);
+extern s32 draw_context_push(MenuDrawEightDigitNumberContext *context);
 extern void draw_context_pop(s32 arg0);
 extern void draw_context_reapply_full(void);
 extern void menu_draw_digit_glyph(s32 unused, s32 digit, s8 column, u32 color, s8 style, f32 x, f32 y,
@@ -36,7 +36,7 @@ void menu_draw_eight_digit_number(s32 value, u32 color, s8 style, f32 x, f32 y, 
     s32 n;
     s32 d7;
     f32 saved;
-    Fn8019A374Context context;
+    MenuDrawEightDigitNumberContext context;
 
     draw_context_init_default(&context);
     draw_context_push(&context);

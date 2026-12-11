@@ -1,14 +1,14 @@
 typedef signed int s32;
 
-typedef struct Fn801926B8ResourceOwner {
+typedef struct FieldMenuLoadArchiveResourceOwner {
     char pad_00[0x20];
     void *model_20;
-} Fn801926B8ResourceOwner;
+} FieldMenuLoadArchiveResourceOwner;
 
-typedef struct Fn801926B8Resource {
+typedef struct FieldMenuLoadArchiveResource {
     char pad_00[4];
-    Fn801926B8ResourceOwner *owner_04;
-} Fn801926B8Resource;
+    FieldMenuLoadArchiveResourceOwner *owner_04;
+} FieldMenuLoadArchiveResource;
 
 extern void *lbl_80347100;
 extern void *lbl_803470F8;
@@ -16,7 +16,7 @@ extern void *field_menu_sprites0;
 extern void *lbl_803470EC;
 extern void *field_menu_sprites2;
 extern void *field_menu_sprites3;
-extern Fn801926B8Resource *field_menu_status_model;
+extern FieldMenuLoadArchiveResource *field_menu_status_model;
 
 extern void *file_request_take_result(void *owner);
 extern s32 archive_member_size(void *archive, s32 index);
@@ -25,7 +25,7 @@ extern void *arena_allocate_tracked(s32 size);
 extern void *archive_member_data(void *archive, s32 index);
 extern void words_copy_block(void *dst, void *src, s32 size);
 extern void *arena_allocate_or_move_list0(void *archive, s32 size);
-extern Fn801926B8Resource *model_load_register_textures(void *data);
+extern FieldMenuLoadArchiveResource *model_load_register_textures(void *data);
 extern void texture_cache_register_list(void *model);
 extern void sprite_file_index(void *arg0, void *arg1);
 

@@ -3,23 +3,23 @@ typedef unsigned char u8;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn8017E5FCPayload {
+typedef struct TransitionScreenInputPayload {
     u8 pad_00[8];
     u8 record_08[0x6C];
     f32 offset_74;
-} Fn8017E5FCPayload;
+} TransitionScreenInputPayload;
 
-typedef struct Fn8017E5FCNode {
+typedef struct TransitionScreenInputNode {
     u8 pad_00[0x24];
-    Fn8017E5FCPayload *payload_24;
-} Fn8017E5FCNode;
+    TransitionScreenInputPayload *payload_24;
+} TransitionScreenInputNode;
 
-typedef struct Fn8017E5FCTable {
+typedef struct TransitionScreenInputTable {
     u8 pad_00[0x10];
-    Fn8017E5FCNode *nodes_10[0xA0];
-} Fn8017E5FCTable;
+    TransitionScreenInputNode *nodes_10[0xA0];
+} TransitionScreenInputTable;
 
-typedef struct Fn8017E5FCState {
+typedef struct TransitionScreenInputState {
     u8 pad_00[4];
     s32 cursor_04;
     s32 previous_08;
@@ -30,9 +30,9 @@ typedef struct Fn8017E5FCState {
     void *page_list_2C;
     u8 pad_30[0x3C];
     s32 mode_6C;
-} Fn8017E5FCState;
+} TransitionScreenInputState;
 
-extern Fn8017E5FCTable menu_screen_table;
+extern TransitionScreenInputTable menu_screen_table;
 extern u8 *field_menu_root;
 extern void *lbl_80347154;
 extern const f32 lbl_8034B120;
@@ -47,10 +47,10 @@ extern void panel_record_reset_to_upper(void *record);
 extern void panel_record_start_two_axis(void *record, s32 duration, s32 mode, f32 first, f32 second);
 extern void panel_record_set_animation_state(void *record, s32 field_42, s32 field_48);
 
-static inline void fn_8017E5FC_select(Fn8017E5FCState *state)
+static inline void fn_8017E5FC_select(TransitionScreenInputState *state)
 {
     s32 slot = state->cursor_04 + 0x78;
-    Fn8017E5FCNode **nodes = menu_screen_table.nodes_10;
+    TransitionScreenInputNode **nodes = menu_screen_table.nodes_10;
 
     panel_record_set_animation_state(nodes[slot]->payload_24->record_08, 0x15, 0);
     field_menu_resolve_resource_slot(4);
@@ -61,7 +61,7 @@ static inline void fn_8017E5FC_select(Fn8017E5FCState *state)
 static inline void fn_8017E5FC_hide_page(s32 page)
 {
     s32 i;
-    Fn8017E5FCNode **node;
+    TransitionScreenInputNode **node;
     u8 *record;
 
     switch (page) {
@@ -90,7 +90,7 @@ static inline void fn_8017E5FC_hide_page(s32 page)
 
 s32 transition_screen_input(void)
 {
-    Fn8017E5FCState *state = *(Fn8017E5FCState **)(*(u8 **)(field_menu_root + 0x24));
+    TransitionScreenInputState *state = *(TransitionScreenInputState **)(*(u8 **)(field_menu_root + 0x24));
 
     if (state->mode_6C == 6) {
         goto done;
@@ -140,7 +140,7 @@ pages:
     case 0:
         {
             u8 *record;
-            Fn8017E5FCNode **node;
+            TransitionScreenInputNode **node;
             s32 i;
 
             for (i = 0; i < 5; i++) {
@@ -158,7 +158,7 @@ pages:
         {
             s32 i;
             u8 *record;
-            Fn8017E5FCNode **node;
+            TransitionScreenInputNode **node;
 
             for (i = 0; i < 3; i++) {
                 node = &menu_screen_table.nodes_10[0x7F + i];

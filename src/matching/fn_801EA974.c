@@ -1,40 +1,40 @@
 typedef unsigned char u8;
 typedef unsigned int u32;
 
-typedef struct Fn801EA974Vec3 {
+typedef struct DrawFixedColourLineVec3 {
     float x;
     float y;
     float z;
-} Fn801EA974Vec3;
+} DrawFixedColourLineVec3;
 
-typedef struct Fn801EA974Color {
+typedef struct DrawFixedColourLineColor {
     u8 r;
     u8 g;
     u8 b;
     u8 a;
-} Fn801EA974Color;
+} DrawFixedColourLineColor;
 
-typedef union Fn801EA974ColorStorage {
-    Fn801EA974Color color;
+typedef union DrawFixedColourLineColorStorage {
+    DrawFixedColourLineColor color;
     double alignment;
-} Fn801EA974ColorStorage;
+} DrawFixedColourLineColorStorage;
 
-typedef struct Fn801EA974Packet {
-    Fn801EA974Vec3 *positions;
-    Fn801EA974Color *color;
+typedef struct DrawFixedColourLinePacket {
+    DrawFixedColourLineVec3 *positions;
+    DrawFixedColourLineColor *color;
     void *extra;
     u32 count;
-} Fn801EA974Packet;
+} DrawFixedColourLinePacket;
 
-extern void line_mesh_draw(Fn801EA974Packet *packet, u32 vertex_count,
+extern void line_mesh_draw(DrawFixedColourLinePacket *packet, u32 vertex_count,
                         u32 mode);
 
-void draw_fixed_colour_line(const Fn801EA974Vec3 *first,
-                 const Fn801EA974Vec3 *second)
+void draw_fixed_colour_line(const DrawFixedColourLineVec3 *first,
+                 const DrawFixedColourLineVec3 *second)
 {
-    Fn801EA974Vec3 positions[2];
-    Fn801EA974Packet packet;
-    Fn801EA974ColorStorage color;
+    DrawFixedColourLineVec3 positions[2];
+    DrawFixedColourLinePacket packet;
+    DrawFixedColourLineColorStorage color;
     double extra;
 
     packet.positions = positions;

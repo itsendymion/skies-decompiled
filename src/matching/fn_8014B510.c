@@ -5,12 +5,12 @@ typedef signed short s16;
 typedef signed int s32;
 typedef float f32;
 
-typedef struct Fn8014B510Entry {
+typedef struct ShipSmokeBillboardEntry {
     u8 pad_000[4];
     u32 count_004;
-} Fn8014B510Entry;
+} ShipSmokeBillboardEntry;
 
-typedef struct Fn8014B510Input {
+typedef struct ShipSmokeBillboardInput {
     f32 x_000;
     f32 y_004;
     s16 index_008;
@@ -19,22 +19,22 @@ typedef struct Fn8014B510Input {
     s32 color_type_010;
     u8 color_014[4];
     u8 pad_018[4];
-    Fn8014B510Entry *entry_01c;
-} Fn8014B510Input;
+    ShipSmokeBillboardEntry *entry_01c;
+} ShipSmokeBillboardInput;
 
-typedef union Fn8014B510Color {
+typedef union ShipSmokeBillboardColor {
     u8 bytes[4];
     u32 word;
-} Fn8014B510Color;
+} ShipSmokeBillboardColor;
 
-typedef struct Fn8014B510Vertex {
+typedef struct ShipSmokeBillboardVertex {
     f32 x;
     f32 y;
     f32 z;
     f32 s;
     f32 t;
     u32 color;
-} Fn8014B510Vertex;
+} ShipSmokeBillboardVertex;
 
 extern const f32 lbl_8034A6E0;
 extern const f32 lbl_8034A6E4;
@@ -45,12 +45,12 @@ extern const f32 lbl_8034A73C;
 extern s32 render_texture_bind_current_list(s32 index);
 extern void primitive_textured_strip_3d(void *matrix, s32 count, s32 matrix_id);
 
-void ship_smoke_billboard(Fn8014B510Input *input) {
+void ship_smoke_billboard(ShipSmokeBillboardInput *input) {
     f32 x;
     f32 y;
     u8 first_color;
-    Fn8014B510Color color;
-    Fn8014B510Vertex matrix[4];
+    ShipSmokeBillboardColor color;
+    ShipSmokeBillboardVertex matrix[4];
 
     x = lbl_8034A73C * input->x_000;
     y = lbl_8034A73C * input->y_004;

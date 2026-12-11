@@ -5,8 +5,8 @@ typedef unsigned short u16;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn8010B258Node {
-    struct Fn8010B258Node *next_00;
+typedef struct MessageWindowTakePostedNode {
+    struct MessageWindowTakePostedNode *next_00;
     void *field_04;
     u32 field_08;
     f32 field_0C;
@@ -14,9 +14,9 @@ typedef struct Fn8010B258Node {
     u16 active_14;
     s16 field_16;
     s16 span_18;
-} Fn8010B258Node;
+} MessageWindowTakePostedNode;
 
-typedef struct Fn8010B258State {
+typedef struct MessageWindowTakePostedState {
     u16 flags_00;
     s16 field_02;
     f32 field_04;
@@ -33,34 +33,34 @@ typedef struct Fn8010B258State {
     s16 count_36;
     s16 cursor_38;
     u8 pad_3A[0x06];
-    Fn8010B258Node *head_40;
-} Fn8010B258State;
+    MessageWindowTakePostedNode *head_40;
+} MessageWindowTakePostedState;
 
-typedef struct Fn8010B258Event {
+typedef struct MessageWindowTakePostedEvent {
     u8 pad_00[8];
     u32 type_08;
     void *payload_0C;
-} Fn8010B258Event;
+} MessageWindowTakePostedEvent;
 
-typedef struct Fn8010B258Payload {
+typedef struct MessageWindowTakePostedPayload {
     u8 pad_00[8];
     u32 field_08;
     void *text_0C;
-} Fn8010B258Payload;
+} MessageWindowTakePostedPayload;
 
-extern Fn8010B258Node *message_window_append_text_node(Fn8010B258State *state, s32 length);
-extern void message_window_parse_message(Fn8010B258State *state, void *text);
-extern u16 message_window_show_up_to(Fn8010B258State *state, s16 count);
-extern void message_window_highlight_line(Fn8010B258Node *node, s32 slots, s16 amount);
+extern MessageWindowTakePostedNode *message_window_append_text_node(MessageWindowTakePostedState *state, s32 length);
+extern void message_window_parse_message(MessageWindowTakePostedState *state, void *text);
+extern u16 message_window_show_up_to(MessageWindowTakePostedState *state, s16 count);
+extern void message_window_highlight_line(MessageWindowTakePostedNode *node, s32 slots, s16 amount);
 extern void debug_print_compiled_out(const char *format, ...);
 extern const f32 lbl_80349C88;
 extern const f32 lbl_80349C8C;
 extern const char lbl_802B3088[];
 extern const char lbl_802B30A0[];
 
-s32 message_window_take_posted(Fn8010B258State *state, Fn8010B258Event *event) {
-    Fn8010B258Node *node;
-    Fn8010B258Payload *payload;
+s32 message_window_take_posted(MessageWindowTakePostedState *state, MessageWindowTakePostedEvent *event) {
+    MessageWindowTakePostedNode *node;
+    MessageWindowTakePostedPayload *payload;
     s32 result = 8;
     s32 type = (s32)(event->type_08 >> 16);
 

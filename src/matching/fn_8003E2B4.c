@@ -2,7 +2,7 @@ typedef signed short s16;
 typedef unsigned char u8;
 typedef unsigned int u32;
 
-typedef struct Fn8003E2B4Payload {
+typedef struct BattleStvLoadTaskPayload {
     u32 flags_00;
     u8 pad_04[4];
     void *operation_08;
@@ -12,26 +12,26 @@ typedef struct Fn8003E2B4Payload {
     s16 index_8c;
     u8 pad_8e[0x0E];
     void *resource_9c;
-} Fn8003E2B4Payload;
+} BattleStvLoadTaskPayload;
 
-typedef struct Fn8003E2B4Task {
+typedef struct BattleStvLoadTaskTask {
     u8 pad_00[0x18];
     u8 flags_18;
     u8 state_19;
     u8 pad_1A[0x0A];
-    Fn8003E2B4Payload *payload_24;
-} Fn8003E2B4Task;
+    BattleStvLoadTaskPayload *payload_24;
+} BattleStvLoadTaskTask;
 
-typedef struct Fn8003E2B4Globals {
+typedef struct BattleStvLoadTaskGlobals {
     u8 pad_00[0x6C];
     u32 flags_6c;
     u32 pad_70;
     u32 sizes_74[2];
     void *resources_7c[2];
     char names_84[16][0x20];
-} Fn8003E2B4Globals;
+} BattleStvLoadTaskGlobals;
 
-extern Fn8003E2B4Globals battle_state;
+extern BattleStvLoadTaskGlobals battle_state;
 extern char battle_stv_path_format[];
 
 extern int file_request_is_complete(void *operation);
@@ -41,8 +41,8 @@ extern void sound_track_load_and_wait(char *name, void *resource, int size);
 extern void fn_8025CB24(char *dst, const char *format, ...);
 extern char *fn_8025F120(char *dst, const char *src);
 
-void battle_stv_load_task(Fn8003E2B4Task *task) {
-    Fn8003E2B4Payload *payload = task->payload_24;
+void battle_stv_load_task(BattleStvLoadTaskTask *task) {
+    BattleStvLoadTaskPayload *payload = task->payload_24;
 
     switch (task->state_19) {
     case 0:

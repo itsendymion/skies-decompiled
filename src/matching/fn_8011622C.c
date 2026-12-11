@@ -3,27 +3,27 @@ typedef unsigned int u32;
 typedef unsigned short u16;
 typedef float f32;
 
-typedef struct Fn8011622CRoute Fn8011622CRoute;
-typedef struct Fn8011622CShip Fn8011622CShip;
-typedef struct Fn8011622CInput Fn8011622CInput;
-typedef struct Fn8011622CPointers Fn8011622CPointers;
-typedef struct Fn8011622CEntry Fn8011622CEntry;
+typedef struct PlayerChangeExecuteRoute PlayerChangeExecuteRoute;
+typedef struct PlayerChangeExecuteShip PlayerChangeExecuteShip;
+typedef struct PlayerChangeExecuteInput PlayerChangeExecuteInput;
+typedef struct PlayerChangeExecutePointers PlayerChangeExecutePointers;
+typedef struct PlayerChangeExecuteEntry PlayerChangeExecuteEntry;
 
-struct Fn8011622CPointers {
+struct PlayerChangeExecutePointers {
     unsigned char pad_00[0x18];
     void *field_18;
     void *field_1C;
     void *field_20;
 };
 
-struct Fn8011622CInput {
+struct PlayerChangeExecuteInput {
     unsigned char pad_00[0x10];
     u32 field_10;
     unsigned char pad_14[0x8];
     u32 field_1C;
 };
 
-struct Fn8011622CRoute {
+struct PlayerChangeExecuteRoute {
     unsigned char pad_000[0x38];
     unsigned char field_038[0x0C];
     unsigned char field_044[0x0C];
@@ -50,17 +50,17 @@ struct Fn8011622CRoute {
     f32 field_1A0;
     f32 field_1A4;
     unsigned char pad_1A8[0x14];
-    Fn8011622CPointers *field_1BC;
+    PlayerChangeExecutePointers *field_1BC;
     unsigned char pad_1C0[0x8];
-    Fn8011622CInput *input_1C8;
+    PlayerChangeExecuteInput *input_1C8;
 };
 
-struct Fn8011622CShip {
+struct PlayerChangeExecuteShip {
     unsigned char pad_00[0x24];
-    Fn8011622CRoute *route_24;
+    PlayerChangeExecuteRoute *route_24;
 };
 
-struct Fn8011622CEntry {
+struct PlayerChangeExecuteEntry {
     unsigned char pad_00[0x94];
     f32 field_94;
     f32 field_98;
@@ -82,21 +82,21 @@ extern f32 player_stick_speed_scale;
 extern f32 player_stick_speed_copy;
 extern f32 player_run_speed;
 extern f32 player_walk_speed;
-extern Fn8011622CRoute *player_actor;
+extern PlayerChangeExecuteRoute *player_actor;
 extern void *player_task;
-extern Fn8011622CEntry player_variant_records[];
+extern PlayerChangeExecuteEntry player_variant_records[];
 extern const f32 lbl_80349E18;
 extern const char lbl_802B3158[];
 extern const char lbl_802B3178[];
 
-extern void actor_script_state_free(Fn8011622CRoute *state);
-extern Fn8011622CShip *field_record_spawned_object(u32 id);
+extern void actor_script_state_free(PlayerChangeExecuteRoute *state);
+extern PlayerChangeExecuteShip *field_record_spawned_object(u32 id);
 extern void debug_print_compiled_out(const char *fmt, ...);
-extern void actor_note_selected_change(s32 arg0, Fn8011622CRoute *state);
+extern void actor_note_selected_change(s32 arg0, PlayerChangeExecuteRoute *state);
 extern s32 player_variant_index(void);
 extern void player_variant_footprint(s32 index);
 extern void actor_script_state_create(void *arg0);
-extern void script_handler_install(Fn8011622CRoute *state, s32 arg1, void (*callback)(void));
+extern void script_handler_install(PlayerChangeExecuteRoute *state, s32 arg1, void (*callback)(void));
 extern void player_change_take_motion(void);
 
 /*
@@ -105,9 +105,9 @@ extern void player_change_take_motion(void);
  * 0x7FFFFFFF or the player's own id.
  */
 void player_change_execute(s32 arg0) {
-    Fn8011622CRoute *state;
-    Fn8011622CRoute *route;
-    Fn8011622CShip *ship;
+    PlayerChangeExecuteRoute *state;
+    PlayerChangeExecuteRoute *route;
+    PlayerChangeExecuteShip *ship;
     u16 id;
     f32 zero;
     f32 old;
@@ -187,7 +187,7 @@ restore:
         player_actor->field_0E4 = player_change_saved_model;
         player_actor->input_1C8->field_1C = player_change_saved_chunks;
         player_actor->input_1C8->field_10 = player_change_saved_parameters;
-        player_actor->field_1BC = (Fn8011622CPointers *)player_change_saved_volumes;
+        player_actor->field_1BC = (PlayerChangeExecutePointers *)player_change_saved_volumes;
         player_actor->field_100 = player_change_saved_textures;
         player_actor->field_170 = 1;
         player_actor->field_172 = 0;

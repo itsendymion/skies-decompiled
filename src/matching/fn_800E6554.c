@@ -6,7 +6,7 @@ typedef unsigned short u16;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn800E6554Member {
+typedef struct BattleResultsDrawMemberRowsMember {
     u8 pad_00[4];
     u16 param_04;
     u16 param_06;
@@ -21,34 +21,34 @@ typedef struct Fn800E6554Member {
     s8 pair_1A[2];
     s8 pair_1C[2];
     s8 queue_1E[0x24];
-} Fn800E6554Member;
+} BattleResultsDrawMemberRowsMember;
 
-typedef struct Fn800E6554Entry {
+typedef struct BattleResultsDrawMemberRowsEntry {
     s16 side_00;
     s8 shown_02[2];
     s16 kind_04[2];
     s16 index_08[2];
     f32 value_0C[2];
-} Fn800E6554Entry;
+} BattleResultsDrawMemberRowsEntry;
 
-typedef struct Fn800E6554Record {
+typedef struct BattleResultsDrawMemberRowsRecord {
     u8 pad_00[4];
     s32 total_04;
     s32 next_08;
-} Fn800E6554Record;
+} BattleResultsDrawMemberRowsRecord;
 
-typedef struct Fn800E6554State {
+typedef struct BattleResultsDrawMemberRowsState {
     u8 pad_00[0x0C];
     s32 count_0C;
     u8 pad_10[0x40];
-    Fn800E6554Record records_50[4];
+    BattleResultsDrawMemberRowsRecord records_50[4];
     u8 targets_80[4][0x38];
     u8 pad_160[0x60];
-    Fn800E6554Member members_1C0[4];
-    Fn800E6554Entry entries_2C8[4];
-} Fn800E6554State;
+    BattleResultsDrawMemberRowsMember members_1C0[4];
+    BattleResultsDrawMemberRowsEntry entries_2C8[4];
+} BattleResultsDrawMemberRowsState;
 
-extern Fn800E6554State *battle_results_state;
+extern BattleResultsDrawMemberRowsState *battle_results_state;
 
 /* Defined with an s16 row; this call site passes the member index unnarrowed. */
 extern void battle_results_draw_experience_row(s32 row, s32 total, s32 next, s16 slot, f32 scale);
@@ -56,7 +56,7 @@ extern void battle_results_draw_stat_row(f32 value, s32 kind, s32 index, s32 arg
 extern void battle_results_draw_bonus_row(f32 value, s32 index, void *target, s32 slot);
 extern void battle_results_draw_item_row(f32 value, s32 index, s32 first, s32 second, s32 slot);
 
-static inline void update_entry(f32 value, s32 i, s32 kind, s32 index, Fn800E6554Member *member)
+static inline void update_entry(f32 value, s32 i, s32 kind, s32 index, BattleResultsDrawMemberRowsMember *member)
 {
     s32 whole;
 
@@ -92,8 +92,8 @@ void battle_results_draw_member_rows(void)
 {
     s32 k;
     s32 i;
-    Fn800E6554Entry *entry;
-    Fn800E6554Member *member;
+    BattleResultsDrawMemberRowsEntry *entry;
+    BattleResultsDrawMemberRowsMember *member;
 
     for (i = 0; (s16)i < battle_results_state->count_0C; i++) {
         entry = &battle_results_state->entries_2C8[i];

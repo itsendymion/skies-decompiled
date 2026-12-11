@@ -4,24 +4,24 @@ typedef unsigned short u16;
 typedef unsigned char u8;
 typedef float f32;
 
-typedef struct Fn80048B08Input {
+typedef struct BattleNinjaCopyFirstChunkVertexInput {
     u8 pad_00[4];
     void* data_04;
-} Fn80048B08Input;
+} BattleNinjaCopyFirstChunkVertexInput;
 
-typedef struct Fn80048B08Vec {
+typedef struct BattleNinjaCopyFirstChunkVertexVec {
     f32 x, y, z;
-} Fn80048B08Vec;
+} BattleNinjaCopyFirstChunkVertexVec;
 
 extern u8 battle_fragment_vertex_strides[];
-extern s32 chunk_edit_find_chunk(u8 kind, const Fn80048B08Input* input, s16** cursor);
+extern s32 chunk_edit_find_chunk(u8 kind, const BattleNinjaCopyFirstChunkVertexInput* input, s16** cursor);
 
 /*
  * Copy vertex `index` of the first vertex-array record (kinds
  * 0x20..0x37) in a model stream into `out`. Returns 1 when found,
  * else 0.
  */
-s32 battle_ninja_copy_first_chunk_vertex(const Fn80048B08Input* input, Fn80048B08Vec* out, s16 index) {
+s32 battle_ninja_copy_first_chunk_vertex(const BattleNinjaCopyFirstChunkVertexInput* input, BattleNinjaCopyFirstChunkVertexVec* out, s16 index) {
     u16 kind;
     s16* cursor;
     s16 entry;

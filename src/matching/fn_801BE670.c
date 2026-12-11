@@ -4,7 +4,7 @@ typedef unsigned int u32;
 typedef signed int s32;
 typedef float f32;
 
-typedef struct Fn801BE670Data {
+typedef struct ShopScreenTaskStepData {
     u8 field_00;
     u8 field_01;
     u8 field_02;
@@ -24,9 +24,9 @@ typedef struct Fn801BE670Data {
     void *field_208;
     void *field_20c;
     void *field_210;
-} Fn801BE670Data;
+} ShopScreenTaskStepData;
 
-typedef struct Fn801BE670 {
+typedef struct ShopScreenTaskStepRecord {
     u8 pad_00[0x14];
     s32 field_14;
     u8 flags18;
@@ -35,7 +35,7 @@ typedef struct Fn801BE670 {
     s32 field_1c;
     u8 pad_20[4];
     void *field_24;
-} Fn801BE670;
+} ShopScreenTaskStepRecord;
 
 extern const f32 lbl_8034BB70;
 extern const f32 lbl_8034BB74;
@@ -62,14 +62,14 @@ extern void *shop_create_detail_window(void *owner);
 extern void *shop_gold_window_create(void *owner);
 extern void *shop_description_window_create(void *owner, s32 index, f32 value);
 extern void discovery_flags_refresh(void);
-extern void shop_screen_three_choice_menu(Fn801BE670 *owner);
-extern void shop_screen_four_choice_menu(Fn801BE670 *owner);
-extern void shop_buy_and_equip_menu(Fn801BE670 *owner);
-extern void shop_item_transaction_menu(Fn801BE670 *owner);
-extern void shop_buy_menu_task(Fn801BE670 *owner);
-extern void shop_item_exchange_menu(Fn801BE670 *owner);
-extern void shop_wanted_list_choice(Fn801BE670 *owner);
-extern void shop_wanted_poster_view(Fn801BE670 *owner);
+extern void shop_screen_three_choice_menu(ShopScreenTaskStepRecord *owner);
+extern void shop_screen_four_choice_menu(ShopScreenTaskStepRecord *owner);
+extern void shop_buy_and_equip_menu(ShopScreenTaskStepRecord *owner);
+extern void shop_item_transaction_menu(ShopScreenTaskStepRecord *owner);
+extern void shop_buy_menu_task(ShopScreenTaskStepRecord *owner);
+extern void shop_item_exchange_menu(ShopScreenTaskStepRecord *owner);
+extern void shop_wanted_list_choice(ShopScreenTaskStepRecord *owner);
+extern void shop_wanted_poster_view(ShopScreenTaskStepRecord *owner);
 extern void shop_release_child_task_slot(void *owner, u16 index);
 extern void music_resume_set_aside_copy(void);
 extern void menu_restore_field_view(void);
@@ -77,7 +77,7 @@ extern void sound_sequences_apply_levels(void);
 extern void menu_resource_root_release(void);
 extern void menu_texture_table_release(void);
 
-void shop_screen_task_step(Fn801BE670 *self) {
+void shop_screen_task_step(ShopScreenTaskStepRecord *self) {
     u32 index;
 
     switch (self->state19) {
@@ -103,10 +103,10 @@ void shop_screen_task_step(Fn801BE670 *self) {
         menu_resource_root_load(lbl_802C39B8);
         menu_texture_table_set();
         self->field_1c = 0;
-        ((Fn801BE670Data *)self->field_24)->field_12c = 0;
-        ((Fn801BE670Data *)self->field_24)->field_11c = 0;
-        ((Fn801BE670Data *)self->field_24)->field_120 = 0;
-        ((Fn801BE670Data *)self->field_24)->field_1f4 = shop_create_backdrop_task(self);
+        ((ShopScreenTaskStepData *)self->field_24)->field_12c = 0;
+        ((ShopScreenTaskStepData *)self->field_24)->field_11c = 0;
+        ((ShopScreenTaskStepData *)self->field_24)->field_120 = 0;
+        ((ShopScreenTaskStepData *)self->field_24)->field_1f4 = shop_create_backdrop_task(self);
         sound_slots_pause();
         fade_start_from_black(lbl_8034BB70);
         self->state19 = 4;
@@ -118,26 +118,26 @@ void shop_screen_task_step(Fn801BE670 *self) {
         switch (lbl_803473BF) {
         case 0:
             self->state19 = 5;
-            ((Fn801BE670Data *)self->field_24)->field_1f8 = shop_create_detail_window(self);
-            ((Fn801BE670Data *)self->field_24)->field_1fc = shop_gold_window_create(self);
-            ((Fn801BE670Data *)self->field_24)->field_204 = shop_description_window_create(self, 0, lbl_8034BB74);
-            ((Fn801BE670Data *)self->field_24)->field_208 = shop_description_window_create(self, 1, lbl_8034BB78);
-            ((Fn801BE670Data *)self->field_24)->field_20c = shop_description_window_create(self, 2, lbl_8034BB7C);
-            ((Fn801BE670Data *)self->field_24)->field_01 = 0;
-            ((Fn801BE670Data *)self->field_24)->field_02 = 0;
-            ((Fn801BE670Data *)self->field_24)->field_06 = 0x50;
+            ((ShopScreenTaskStepData *)self->field_24)->field_1f8 = shop_create_detail_window(self);
+            ((ShopScreenTaskStepData *)self->field_24)->field_1fc = shop_gold_window_create(self);
+            ((ShopScreenTaskStepData *)self->field_24)->field_204 = shop_description_window_create(self, 0, lbl_8034BB74);
+            ((ShopScreenTaskStepData *)self->field_24)->field_208 = shop_description_window_create(self, 1, lbl_8034BB78);
+            ((ShopScreenTaskStepData *)self->field_24)->field_20c = shop_description_window_create(self, 2, lbl_8034BB7C);
+            ((ShopScreenTaskStepData *)self->field_24)->field_01 = 0;
+            ((ShopScreenTaskStepData *)self->field_24)->field_02 = 0;
+            ((ShopScreenTaskStepData *)self->field_24)->field_06 = 0x50;
             break;
         case 1:
             self->state19 = 5;
-            ((Fn801BE670Data *)self->field_24)->field_1f8 = shop_create_detail_window(self);
-            ((Fn801BE670Data *)self->field_24)->field_1fc = shop_gold_window_create(self);
-            ((Fn801BE670Data *)self->field_24)->field_204 = shop_description_window_create(self, 3, lbl_8034BB74);
-            ((Fn801BE670Data *)self->field_24)->field_208 = shop_description_window_create(self, 4, lbl_8034BB78);
-            ((Fn801BE670Data *)self->field_24)->field_20c = shop_description_window_create(self, 5, lbl_8034BB7C);
-            ((Fn801BE670Data *)self->field_24)->field_210 = shop_description_window_create(self, 2, lbl_8034BB80);
-            ((Fn801BE670Data *)self->field_24)->field_01 = 0;
-            ((Fn801BE670Data *)self->field_24)->field_02 = 0;
-            ((Fn801BE670Data *)self->field_24)->field_06 = 0x50;
+            ((ShopScreenTaskStepData *)self->field_24)->field_1f8 = shop_create_detail_window(self);
+            ((ShopScreenTaskStepData *)self->field_24)->field_1fc = shop_gold_window_create(self);
+            ((ShopScreenTaskStepData *)self->field_24)->field_204 = shop_description_window_create(self, 3, lbl_8034BB74);
+            ((ShopScreenTaskStepData *)self->field_24)->field_208 = shop_description_window_create(self, 4, lbl_8034BB78);
+            ((ShopScreenTaskStepData *)self->field_24)->field_20c = shop_description_window_create(self, 5, lbl_8034BB7C);
+            ((ShopScreenTaskStepData *)self->field_24)->field_210 = shop_description_window_create(self, 2, lbl_8034BB80);
+            ((ShopScreenTaskStepData *)self->field_24)->field_01 = 0;
+            ((ShopScreenTaskStepData *)self->field_24)->field_02 = 0;
+            ((ShopScreenTaskStepData *)self->field_24)->field_06 = 0x50;
             discovery_flags_refresh();
             break;
         case 2:
@@ -184,8 +184,8 @@ void shop_screen_task_step(Fn801BE670 *self) {
         for (index = 0; index < 0x13; index++) {
             shop_release_child_task_slot(self, (u16)index);
         }
-        ((u8 *)((Fn801BE670Data *)self->field_24)->field_1f4)[0x18] |= 0x40;
-        ((Fn801BE670Data *)self->field_24)->field_1f4 = 0;
+        ((u8 *)((ShopScreenTaskStepData *)self->field_24)->field_1f4)[0x18] |= 0x40;
+        ((ShopScreenTaskStepData *)self->field_24)->field_1f4 = 0;
         menu_restore_field_view();
         sound_sequences_apply_levels();
         menu_resource_root_release();

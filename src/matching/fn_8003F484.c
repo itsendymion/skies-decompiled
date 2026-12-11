@@ -1,36 +1,36 @@
 typedef signed char s8;
 typedef signed short s16;
 
-typedef struct Fn8003F484Value {
+typedef struct BattleSoundIdForActorActionValue {
     char pad_00[0x0C];
     s8 value_0C;
-} Fn8003F484Value;
+} BattleSoundIdForActorActionValue;
 
-typedef struct Fn8003F484Entry {
+typedef struct BattleSoundIdForActorActionEntry {
     char pad_00[2];
     s16 state_02;
     char pad_04[2];
     s16 state_06;
-} Fn8003F484Entry;
+} BattleSoundIdForActorActionEntry;
 
-typedef struct Fn8003F484Inner {
+typedef struct BattleSoundIdForActorActionInner {
     char pad_00[0x10];
-    Fn8003F484Value *value_10;
+    BattleSoundIdForActorActionValue *value_10;
     char pad_14[0x38];
-    Fn8003F484Entry *entry_4C;
-} Fn8003F484Inner;
+    BattleSoundIdForActorActionEntry *entry_4C;
+} BattleSoundIdForActorActionInner;
 
-typedef struct Fn8003F484Context {
+typedef struct BattleSoundIdForActorActionContext {
     char pad_00[0x24];
-    Fn8003F484Inner *inner_24;
-} Fn8003F484Context;
+    BattleSoundIdForActorActionInner *inner_24;
+} BattleSoundIdForActorActionContext;
 
 extern int battle_name_classify_six_pairs(void *value);
 extern int game_rand(void);
 
-s16 battle_sound_id_for_actor_action(Fn8003F484Context *context) {
-    Fn8003F484Inner *inner = context->inner_24;
-    Fn8003F484Entry *entry = inner->entry_4C;
+s16 battle_sound_id_for_actor_action(BattleSoundIdForActorActionContext *context) {
+    BattleSoundIdForActorActionInner *inner = context->inner_24;
+    BattleSoundIdForActorActionEntry *entry = inner->entry_4C;
     s16 result;
 
     switch ((s8)battle_name_classify_six_pairs(&inner->value_10->value_0C)) {

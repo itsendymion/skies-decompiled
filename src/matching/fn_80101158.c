@@ -1,12 +1,12 @@
 typedef unsigned char u8;
 
-typedef struct Fn80101158State {
+typedef struct FieldModeTeardownState {
     char pad_00[0x0C];
     void *field_0C;
     void *field_10;
-} Fn80101158State;
+} FieldModeTeardownState;
 
-extern Fn80101158State party_route;
+extern FieldModeTeardownState party_route;
 extern u8 field_stage_path[];
 extern void *field_route_task;
 __declspec(section ".sdata") extern u8 uv_manager[];

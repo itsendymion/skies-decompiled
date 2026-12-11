@@ -8,7 +8,7 @@ typedef struct {
     char pad0[0x1e];
     u16 field_1e;
     u16 field_20;
-} Fn8002BC4CSub;
+} BattleMemberRetireDefeatedSub;
 
 typedef struct {
     s16 field_00;
@@ -28,8 +28,8 @@ typedef struct {
     char pad107[1];
     s16 field_108;
     char pad10a[6];
-    Fn8002BC4CSub* sub;
-} Fn8002BC4CRecord;
+    BattleMemberRetireDefeatedSub* sub;
+} BattleMemberRetireDefeatedRecord;
 
 typedef struct {
     char pad0[0xc];
@@ -37,13 +37,13 @@ typedef struct {
     char pad0e[0x22];
     u32 field_30;
     u32 field_34;
-} Fn8002BC4CStats;
+} BattleMemberRetireDefeatedStats;
 
-extern Fn8002BC4CRecord* battle_members[];
-extern Fn8002BC4CStats* party_spirit;
+extern BattleMemberRetireDefeatedRecord* battle_members[];
+extern BattleMemberRetireDefeatedStats* party_spirit;
 extern u8 acting_battle_slot;
 
-extern void battle_record_zero_modifiers(Fn8002BC4CRecord* record);
+extern void battle_record_zero_modifiers(BattleMemberRetireDefeatedRecord* record);
 extern void battle_enemy_roll_drop_row(s16 index);
 
 /*
@@ -53,9 +53,9 @@ extern void battle_enemy_roll_drop_row(s16 index);
  * battle_enemy_roll_drop_row.
  */
 void battle_member_retire_defeated(s16 index) {
-    Fn8002BC4CRecord* record;
-    Fn8002BC4CSub* sub;
-    Fn8002BC4CStats* stats;
+    BattleMemberRetireDefeatedRecord* record;
+    BattleMemberRetireDefeatedSub* sub;
+    BattleMemberRetireDefeatedStats* stats;
     s16 current_index;
 
     record = battle_members[index];

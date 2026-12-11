@@ -2,16 +2,16 @@ typedef signed char s8;
 typedef signed int s32;
 typedef unsigned int u32;
 
-typedef struct Fn801D71C4Controller {
+typedef struct ControllerStopMotorAndResetController {
     unsigned char data[0xA];
     s8 error;
-} Fn801D71C4Controller;
+} ControllerStopMotorAndResetController;
 
-extern Fn801D71C4Controller *pad_status_current;
+extern ControllerStopMotorAndResetController *pad_status_current;
 
 extern void fn_80240BF8(s32 channel, u32 command);
 extern s32 fn_80240530(u32 mask);
-extern void fn_8024084C(Fn801D71C4Controller *controller);
+extern void fn_8024084C(ControllerStopMotorAndResetController *controller);
 
 void controller_stop_motor_and_reset(void) {
     s32 status;

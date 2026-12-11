@@ -1,11 +1,11 @@
 typedef unsigned int u32;
 
-typedef struct Fn8018DEFCPair {
+typedef struct ShipStatusSetupOneGroupStatePair {
     float first_00;
     float second_04;
-} Fn8018DEFCPair;
+} ShipStatusSetupOneGroupStatePair;
 
-typedef struct Fn8018DEFCState {
+typedef struct ShipStatusSetupOneGroupStateState {
     float field_00;
     float field_04;
     u32 field_08;
@@ -16,10 +16,10 @@ typedef struct Fn8018DEFCState {
     float field_1C;
     char pad_20[0x18];
     u32* field_38;
-    Fn8018DEFCPair* field_3C;
+    ShipStatusSetupOneGroupStatePair* field_3C;
     char pad_40[4];
     u32 field_44;
-} Fn8018DEFCState;
+} ShipStatusSetupOneGroupStateState;
 
 extern const float lbl_8034B400;
 extern const float lbl_8034B404;
@@ -28,10 +28,10 @@ extern const float lbl_8034B40C;
 extern void* field_menu_sprites3;
 
 extern u32 sprite_file_find_group(void* owner, int size);
-extern void menu_draw_state_allocate_layers(Fn8018DEFCState* state, int first, int second,
+extern void menu_draw_state_allocate_layers(ShipStatusSetupOneGroupStateState* state, int first, int second,
                         int third);
 
-void ship_status_setup_one_group_state(Fn8018DEFCState* state) {
+void ship_status_setup_one_group_state(ShipStatusSetupOneGroupStateState* state) {
     u32 value;
 
     state->field_00 = lbl_8034B400;

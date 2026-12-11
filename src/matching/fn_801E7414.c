@@ -2,7 +2,7 @@ typedef unsigned char u8;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn801E7414State {
+typedef struct ActorNoteSelectedChangeState {
     u8 pad_000[0xE8];
     u32 current;
     u8 pad_0EC[4];
@@ -14,12 +14,12 @@ typedef struct Fn801E7414State {
     u32 value_was_current;
     f32 target;
     f32 prior_target;
-} Fn801E7414State;
+} ActorNoteSelectedChangeState;
 
 extern const f32 lbl_8034BFF0;
-extern u32 route_chain_list_word(Fn801E7414State* state, u32 selector);
+extern u32 route_chain_list_word(ActorNoteSelectedChangeState* state, u32 selector);
 
-void actor_note_selected_change(u32 selector, Fn801E7414State* state) {
+void actor_note_selected_change(u32 selector, ActorNoteSelectedChangeState* state) {
     u32 current;
 
     current = route_chain_list_word(state, selector);

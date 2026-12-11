@@ -8,13 +8,13 @@ typedef float f32;
 
 #pragma fp_contract on
 
-typedef struct Fn800A9D24KeyVertex {
+typedef struct FullscreenQuadEffectTaskKeyVertex {
     f32 s;
     f32 t;
     u32 color[3];
-} Fn800A9D24KeyVertex;
+} FullscreenQuadEffectTaskKeyVertex;
 
-typedef struct Fn800A9D24Config {
+typedef struct FullscreenQuadEffectTaskConfig {
     u32 count_00;
     u8 pad_04[0x10];
     u32 flags_14;
@@ -33,72 +33,72 @@ typedef struct Fn800A9D24Config {
     s32 scroll_u_4c;
     s32 scroll_v_50;
     u32 depth_54;
-    Fn800A9D24KeyVertex start[4];
+    FullscreenQuadEffectTaskKeyVertex start[4];
     u32 delay_a8;
     u32 blend_frames_ac;
     s32 scroll_u_end_b0;
     s32 scroll_v_end_b4;
-    Fn800A9D24KeyVertex end[4];
-} Fn800A9D24Config;
+    FullscreenQuadEffectTaskKeyVertex end[4];
+} FullscreenQuadEffectTaskConfig;
 
-typedef struct Fn800A9D24Holder {
+typedef struct FullscreenQuadEffectTaskHolder {
     u8 pad_00[0x10];
-    Fn800A9D24Config *config_10;
-} Fn800A9D24Holder;
+    FullscreenQuadEffectTaskConfig *config_10;
+} FullscreenQuadEffectTaskHolder;
 
-typedef struct Fn800A9D24Relation {
+typedef struct FullscreenQuadEffectTaskRelation {
     u8 pad_000[0x1A0];
     s32 mode_1a0;
-} Fn800A9D24Relation;
+} FullscreenQuadEffectTaskRelation;
 
-typedef struct Fn800A9D24ModelInner {
+typedef struct FullscreenQuadEffectTaskModelInner {
     u8 pad_00[0x08];
     void *field_08;
-} Fn800A9D24ModelInner;
+} FullscreenQuadEffectTaskModelInner;
 
-typedef struct Fn800A9D24Model {
-    Fn800A9D24ModelInner *inner_00;
-} Fn800A9D24Model;
+typedef struct FullscreenQuadEffectTaskModel {
+    FullscreenQuadEffectTaskModelInner *inner_00;
+} FullscreenQuadEffectTaskModel;
 
-typedef struct Fn800A9D24Vertex {
+typedef struct FullscreenQuadEffectTaskVertex {
     f32 s;
     f32 t;
     u8 color[4];
-} Fn800A9D24Vertex;
+} FullscreenQuadEffectTaskVertex;
 
-typedef struct Fn800A9D24Data {
+typedef struct FullscreenQuadEffectTaskData {
     u8 pad_00[0x08];
     u16 frame_08;
     u8 alpha_0a;
     u8 pad_0b;
-    Fn800A9D24Vertex vertices[4];
+    FullscreenQuadEffectTaskVertex vertices[4];
     s16 scroll_u_3c;
     s16 scroll_v_3e;
-    Fn800A9D24Model *texture_40;
-} Fn800A9D24Data;
+    FullscreenQuadEffectTaskModel *texture_40;
+} FullscreenQuadEffectTaskData;
 
-typedef struct Fn800A9D24Context {
+typedef struct FullscreenQuadEffectTaskContext {
     u8 pad_00[0x24];
     u32 value_24;
     u8 pad_28[0x04];
-} Fn800A9D24Context;
+} FullscreenQuadEffectTaskContext;
 
-typedef struct Fn800A9D24Owner {
+typedef struct FullscreenQuadEffectTaskOwner {
     u8 pad_000[0x1C];
     f32 fade_1c;
     u8 pad_020[0x0C];
     u32 value_2c;
     u8 pad_030[0xD0];
-    Fn800A9D24Model *texture_100;
+    FullscreenQuadEffectTaskModel *texture_100;
     u8 pad_104[0x6C];
     s16 field_170;
     s16 field_172;
     u8 pad_174[0x02];
     u16 draw_176;
     u8 pad_178[0x50];
-    Fn800A9D24Holder *holder_1c8;
+    FullscreenQuadEffectTaskHolder *holder_1c8;
     u8 pad_1cc[0x0C];
-    Fn800A9D24Relation *relation_1d8;
+    FullscreenQuadEffectTaskRelation *relation_1d8;
     u8 pad_1dc[0x1E];
     s8 restart_1fa;
     u8 done_1fb;
@@ -118,14 +118,14 @@ typedef struct Fn800A9D24Owner {
     s16 field_232;
     u16 anim_delay_234;
     u8 pad_236[0x26];
-    Fn800A9D24Data *data_25c;
+    FullscreenQuadEffectTaskData *data_25c;
     u32 field_260;
     u32 field_264;
     u8 pad_268[0x04];
     u8 field_26c;
-} Fn800A9D24Owner;
+} FullscreenQuadEffectTaskOwner;
 
-typedef struct Fn800A9D24Task {
+typedef struct FullscreenQuadEffectTaskTask {
     u8 pad_00[0x18];
     u8 flags_18;
     u8 state_19;
@@ -133,35 +133,35 @@ typedef struct Fn800A9D24Task {
     u8 kind_1b;
     u8 pad_1c[0x04];
     f32 depth_20;
-    Fn800A9D24Owner *owner_24;
-} Fn800A9D24Task;
+    FullscreenQuadEffectTaskOwner *owner_24;
+} FullscreenQuadEffectTaskTask;
 
 extern s32 party_route[];
 
 extern void effect_callback0_empty(void);
 extern void particle_emitter_callback13(void);
 extern void *arena_allocate_counted_list0(u32 count, u32 size);
-extern Fn800A9D24Model *object_texture_list(Fn800A9D24Owner *owner);
-extern void *texture_cache_register_list(Fn800A9D24Model *model);
-extern void actor_script_state_create(Fn800A9D24Task *task);
-extern void script_handler_install(Fn800A9D24Owner *owner, s32 route, void *callback);
-extern s32 script_actor_step(Fn800A9D24Owner *owner);
-extern s32 effect_param_pairs_count(Fn800A9D24Owner *owner, s32 type);
-extern void *effect_parameter_address(Fn800A9D24Owner *owner, s32 type);
+extern FullscreenQuadEffectTaskModel *object_texture_list(FullscreenQuadEffectTaskOwner *owner);
+extern void *texture_cache_register_list(FullscreenQuadEffectTaskModel *model);
+extern void actor_script_state_create(FullscreenQuadEffectTaskTask *task);
+extern void script_handler_install(FullscreenQuadEffectTaskOwner *owner, s32 route, void *callback);
+extern s32 script_actor_step(FullscreenQuadEffectTaskOwner *owner);
+extern s32 effect_param_pairs_count(FullscreenQuadEffectTaskOwner *owner, s32 type);
+extern void *effect_parameter_address(FullscreenQuadEffectTaskOwner *owner, s32 type);
 extern void *pair_table_second_word(void *frames, s32 frame, s32 count);
 extern void *pair_table_first_word(void *frames, s32 frame, s32 count);
-extern void draw_context_init_default(Fn800A9D24Context *context);
-extern void effect_blend_mode_apply(Fn800A9D24Context *context, s32 mode, u8 *shade);
-extern s32 draw_context_push(Fn800A9D24Context *context);
+extern void draw_context_init_default(FullscreenQuadEffectTaskContext *context);
+extern void effect_blend_mode_apply(FullscreenQuadEffectTaskContext *context, s32 mode, u8 *shade);
+extern s32 draw_context_push(FullscreenQuadEffectTaskContext *context);
 extern void render_set_clamped_wrap(s32 value);
-extern void effect_quad_draw_fullscreen(f32 depth, Fn800A9D24Data *data, s32 triangle, s32 flags, s32 masked);
+extern void effect_quad_draw_fullscreen(f32 depth, FullscreenQuadEffectTaskData *data, s32 triangle, s32 flags, s32 masked);
 extern void draw_context_pop(s32 value);
-extern void actor_script_state_free(Fn800A9D24Owner *owner);
-extern void texture_cache_release_list(Fn800A9D24Model *model, s32 mode);
+extern void actor_script_state_free(FullscreenQuadEffectTaskOwner *owner);
+extern void texture_cache_release_list(FullscreenQuadEffectTaskModel *model, s32 mode);
 extern void arena_free_list0(void *data);
-extern void route_task_release(Fn800A9D24Task *task);
+extern void route_task_release(FullscreenQuadEffectTaskTask *task);
 
-static inline void fn_800A9D24_restart(Fn800A9D24Owner *owner)
+static inline void fn_800A9D24_restart(FullscreenQuadEffectTaskOwner *owner)
 {
     owner->done_1fb = 0;
     owner->restart_1fa = 1;
@@ -177,10 +177,10 @@ static inline void fn_800A9D24_restart(Fn800A9D24Owner *owner)
     owner->frame_1fc = 0;
 }
 
-void fullscreen_quad_effect_task(Fn800A9D24Task *task)
+void fullscreen_quad_effect_task(FullscreenQuadEffectTaskTask *task)
 {
-    Fn800A9D24Owner *owner;
-    Fn800A9D24Data *data;
+    FullscreenQuadEffectTaskOwner *owner;
+    FullscreenQuadEffectTaskData *data;
 
     owner = task->owner_24;
     owner->field_172 = 0;
@@ -215,7 +215,7 @@ void fullscreen_quad_effect_task(Fn800A9D24Task *task)
         break;
     case 2: {
         u8 shade;
-        Fn800A9D24Context context;
+        FullscreenQuadEffectTaskContext context;
         f32 depth;
         s32 triangle;
         s16 scroll_u;
@@ -228,7 +228,7 @@ void fullscreen_quad_effect_task(Fn800A9D24Task *task)
         }
         {
             s32 frame = owner->frame_1fc;
-            Fn800A9D24Config *config = owner->holder_1c8->config_10;
+            FullscreenQuadEffectTaskConfig *config = owner->holder_1c8->config_10;
             u32 fade_in = config->fade_in_40;
 
             if (frame < fade_in) {
@@ -433,7 +433,7 @@ void fullscreen_quad_effect_task(Fn800A9D24Task *task)
         data->frame_08 = (u32)pair_table_first_word(effect_parameter_address(owner, 0x41), owner->anim_frame_218, effect_param_pairs_count(owner, 0x41));
         data->scroll_u_3c = owner->scroll_u_208;
         {
-            Fn800A9D24Config *config = owner->holder_1c8->config_10;
+            FullscreenQuadEffectTaskConfig *config = owner->holder_1c8->config_10;
             u32 flags;
 
             if ((s32)config->count_00 > 4) {

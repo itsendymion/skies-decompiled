@@ -1,7 +1,7 @@
 typedef signed int s32;
 typedef unsigned char u8;
 
-typedef struct Fn80148CACData {
+typedef struct ShipRouteEntryInitStateData {
     s32 field_000;
     u8 pad_004[0x44];
     s32 field_048;
@@ -17,16 +17,16 @@ typedef struct Fn80148CACData {
     s32 field_108;
     u8 pad_10C[0x44];
     s32 field_150;
-} Fn80148CACData;
+} ShipRouteEntryInitStateData;
 
-typedef struct Fn80148CACEntry {
+typedef struct ShipRouteEntryInitStateEntry {
     s32 field_000;
     s32 field_004;
-    Fn80148CACData *data;
-} Fn80148CACEntry;
+    ShipRouteEntryInitStateData *data;
+} ShipRouteEntryInitStateEntry;
 
 extern char ship_route_strings[];
-extern Fn80148CACEntry ship_route_table[];
+extern ShipRouteEntryInitStateEntry ship_route_table[];
 extern s32 ship_round_limit;
 extern s32 ship_pending_route;
 extern s32 ship_route_entry_count;

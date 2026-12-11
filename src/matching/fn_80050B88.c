@@ -4,53 +4,53 @@ typedef signed short s16;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn80050B88Config {
+typedef struct BattleCommandStageColorTaskConfig {
     u8 pad_00[0x10];
     s16 first_start_10;
     s16 first_duration_12;
     s16 second_start_14;
     s16 second_duration_16;
     f32 initial_18;
-} Fn80050B88Config;
+} BattleCommandStageColorTaskConfig;
 
-typedef struct Fn80050B88Payload {
+typedef struct BattleCommandStageColorTaskPayload {
     u16 frame_00;
     u8 pad_02[6];
     f32 step_08;
-    Fn80050B88Config *config_0C;
-} Fn80050B88Payload;
+    BattleCommandStageColorTaskConfig *config_0C;
+} BattleCommandStageColorTaskPayload;
 
-typedef struct Fn80050B88Task {
+typedef struct BattleCommandStageColorTaskTask {
     u8 pad_00[0x18];
     u8 flags_18;
     u8 state_19;
     u8 pad_1A[0xA];
-    Fn80050B88Payload *payload_24;
-} Fn80050B88Task;
+    BattleCommandStageColorTaskPayload *payload_24;
+} BattleCommandStageColorTaskTask;
 
-typedef struct Fn80050B88SharedState {
+typedef struct BattleCommandStageColorTaskSharedState {
     u8 pad_00[8];
     u32 flags_08;
     u8 pad_0C[0xC];
     u32 status_18;
     f32 value_1C;
-} Fn80050B88SharedState;
+} BattleCommandStageColorTaskSharedState;
 
-typedef struct Fn80050B88TaskGlobals {
+typedef struct BattleCommandStageColorTaskTaskGlobals {
     u8 pad_00[0x1C4];
     int active_1C4;
-} Fn80050B88TaskGlobals;
+} BattleCommandStageColorTaskTaskGlobals;
 
-extern Fn80050B88SharedState battle_stage_state;
-extern Fn80050B88TaskGlobals battle_state;
+extern BattleCommandStageColorTaskSharedState battle_stage_state;
+extern BattleCommandStageColorTaskTaskGlobals battle_state;
 extern const f32 lbl_80348704;
 extern const f32 lbl_80348708;
 
-extern void battle_command_task_abort_check(Fn80050B88Config *config, u8 *state);
+extern void battle_command_task_abort_check(BattleCommandStageColorTaskConfig *config, u8 *state);
 
-void battle_command_stage_color_task(Fn80050B88Task *task)
+void battle_command_stage_color_task(BattleCommandStageColorTaskTask *task)
 {
-    Fn80050B88Payload *payload = task->payload_24;
+    BattleCommandStageColorTaskPayload *payload = task->payload_24;
 
     switch (task->state_19) {
     case 0:

@@ -1,12 +1,12 @@
-typedef struct Fn8012F75CState {
+typedef struct ShipPartyPanelCreateState {
     unsigned char pad[0x24];
     signed char *field_24;
-} Fn8012F75CState;
+} ShipPartyPanelCreateState;
 
 extern void *task_layer4;
-extern Fn8012F75CState *ship_party_panel;
+extern ShipPartyPanelCreateState *ship_party_panel;
 
-Fn8012F75CState *task_set_task(void *arg0, void (*arg1)(void *));
+ShipPartyPanelCreateState *task_set_task(void *arg0, void (*arg1)(void *));
 void *arena_allocate_tracked(int size);
 void ship_party_panel_task(void *arg0);
 

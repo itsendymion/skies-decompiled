@@ -1,35 +1,35 @@
 typedef unsigned char u8;
 
-typedef struct Fn8012F4F8Payload {
+typedef struct ShipNameCaptionTaskPayload {
     u8 field_00;
     u8 pad_01;
     signed char field_02;
     u8 pad_03;
     void *field_04;
-} Fn8012F4F8Payload;
+} ShipNameCaptionTaskPayload;
 
-typedef struct Fn8012F4F8Record {
+typedef struct ShipNameCaptionTaskRecord {
     void *field_00;
-} Fn8012F4F8Record;
+} ShipNameCaptionTaskRecord;
 
-typedef struct Fn8012F4F8State {
+typedef struct ShipNameCaptionTaskState {
     u8 pad_00[0x18];
     u8 flags_18;
     u8 state_19;
     u8 pad_1A[0xA];
-    Fn8012F4F8Payload *field_24;
-    Fn8012F4F8Record *field_28;
-} Fn8012F4F8State;
+    ShipNameCaptionTaskPayload *field_24;
+    ShipNameCaptionTaskRecord *field_28;
+} ShipNameCaptionTaskState;
 
 extern void *ship_hud_sprites2;
-extern Fn8012F4F8State *ship_name_caption;
+extern ShipNameCaptionTaskState *ship_name_caption;
 
 extern void *arena_allocate_tracked(int size);
 extern void *sprite_file_find_group(void *arg0, int arg1);
 extern void ship_name_caption_draw_frame(void);
 extern void text_queue_at_position(int arg0, int arg1, void *arg2);
 
-void ship_name_caption_task(Fn8012F4F8State *arg0) {
+void ship_name_caption_task(ShipNameCaptionTaskState *arg0) {
     int state = arg0->state_19;
 
     switch (state) {

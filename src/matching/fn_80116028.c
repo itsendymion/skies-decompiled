@@ -2,9 +2,9 @@ typedef struct {
     unsigned char pad[0x2C];
     float field_2C;
     unsigned char pad_30[0x74];
-} Unk80116028Entry;
+} PlayerVariantCameraValueUnkEntry;
 
-extern Unk80116028Entry player_variant_records[];
+extern PlayerVariantCameraValueUnkEntry player_variant_records[];
 
 extern int player_variant_index(void);
 

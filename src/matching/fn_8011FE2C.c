@@ -2,14 +2,14 @@ typedef signed int s32;
 typedef unsigned char u8;
 typedef float f32;
 
-typedef struct Fn8011FE2CVertex {
+typedef struct DiscoveryParticlesRotateVertex {
     f32 x;
     f32 y;
     f32 z;
     u8 pad_0C[4];
-} Fn8011FE2CVertex;
+} DiscoveryParticlesRotateVertex;
 
-typedef struct Fn8011FE2CNode {
+typedef struct DiscoveryParticlesRotateNode {
     f32 x;
     f32 y;
     f32 z;
@@ -18,23 +18,23 @@ typedef struct Fn8011FE2CNode {
     s32 yaw_30;
     s32 roll_34;
     u8 pad_38[0x20];
-} Fn8011FE2CNode;
+} DiscoveryParticlesRotateNode;
 
-typedef struct Fn8011FE2CMesh {
+typedef struct DiscoveryParticlesRotateMesh {
     u8 pad_00[0x1C];
-    Fn8011FE2CVertex *vertices_1C;
-    Fn8011FE2CNode *nodes_20;
+    DiscoveryParticlesRotateVertex *vertices_1C;
+    DiscoveryParticlesRotateNode *nodes_20;
     s32 count_24;
-} Fn8011FE2CMesh;
+} DiscoveryParticlesRotateMesh;
 
 extern f32 angle_sine_16bit(s32 angle);
 extern f32 angle_cosine_16bit(s32 angle);
 
-void discovery_particles_rotate(Fn8011FE2CMesh *mesh)
+void discovery_particles_rotate(DiscoveryParticlesRotateMesh *mesh)
 {
     s32 count;
-    Fn8011FE2CVertex *vertex;
-    Fn8011FE2CNode *node;
+    DiscoveryParticlesRotateVertex *vertex;
+    DiscoveryParticlesRotateNode *node;
     f32 sa;
     f32 ca;
     f32 sb;
@@ -54,7 +54,7 @@ void discovery_particles_rotate(Fn8011FE2CMesh *mesh)
     f32 y3;
     f32 z1;
     s32 i;
-    Fn8011FE2CVertex *v;
+    DiscoveryParticlesRotateVertex *v;
 
     count = mesh->count_24;
     vertex = mesh->vertices_1C;

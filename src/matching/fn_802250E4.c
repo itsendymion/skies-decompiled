@@ -4,16 +4,16 @@ typedef signed short s16;
 typedef signed int s32;
 typedef float f32;
 
-typedef struct Vec3f802250E4 {
+typedef struct GroundProbeNearestVec3f {
     f32 x;
     f32 y;
     f32 z;
-} Vec3f802250E4;
+} GroundProbeNearestVec3f;
 
-typedef struct CollisionState802250E4 {
-    Vec3f802250E4 position_00;
-    Vec3f802250E4 normal_0C;
-    Vec3f802250E4 offset_18;
+typedef struct GroundProbeNearestCollisionState {
+    GroundProbeNearestVec3f position_00;
+    GroundProbeNearestVec3f normal_0C;
+    GroundProbeNearestVec3f offset_18;
     u16 selector_24;
     u8 pad_26[4];
     u16 resource_selector_2A;
@@ -21,30 +21,30 @@ typedef struct CollisionState802250E4 {
     s16 slot_2E;
     u16 flags_30;
     s16 value_32;
-} CollisionState802250E4;
+} GroundProbeNearestCollisionState;
 
-typedef struct CollisionResource802250E4 {
+typedef struct GroundProbeNearestCollisionResource {
     u8 pad_00[0x8E];
     u16 selector_8E;
-} CollisionResource802250E4;
+} GroundProbeNearestCollisionResource;
 
-typedef struct CollisionPoolEntry802250E4 {
-    CollisionResource802250E4 *resources_00;
+typedef struct GroundProbeNearestCollisionPoolEntry {
+    GroundProbeNearestCollisionResource *resources_00;
     u8 pad_04[6];
     s16 count_0A;
     u8 pad_0C[4];
-} CollisionPoolEntry802250E4;
+} GroundProbeNearestCollisionPoolEntry;
 
-extern s32 ground_test_position(CollisionResource802250E4 *resource, Vec3f802250E4 *point, CollisionState802250E4 *state);
-extern s32 triangle_plane_height_at(f32 x, f32 z, CollisionState802250E4 *state, f32 *height);
+extern s32 ground_test_position(GroundProbeNearestCollisionResource *resource, GroundProbeNearestVec3f *point, GroundProbeNearestCollisionState *state);
+extern s32 triangle_plane_height_at(f32 x, f32 z, GroundProbeNearestCollisionState *state, f32 *height);
 
-s32 ground_probe_nearest(CollisionPoolEntry802250E4 *entry, Vec3f802250E4 *point, CollisionState802250E4 *state)
+s32 ground_probe_nearest(GroundProbeNearestCollisionPoolEntry *entry, GroundProbeNearestVec3f *point, GroundProbeNearestCollisionState *state)
 {
-    CollisionResource802250E4 *resource = entry->resources_00;
+    GroundProbeNearestCollisionResource *resource = entry->resources_00;
     s32 result = 0;
     s32 slot;
-    CollisionState802250E4 work;
-    Vec3f802250E4 probe;
+    GroundProbeNearestCollisionState work;
+    GroundProbeNearestVec3f probe;
     f32 height;
     f32 best;
     f32 delta;

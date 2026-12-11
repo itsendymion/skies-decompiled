@@ -2,35 +2,35 @@ typedef int s32;
 typedef unsigned int u32;
 typedef unsigned short u16;
 
-typedef struct Fn8006D080Child {
+typedef struct BattleResourceNodeDestroyChild {
     u32 field_0;
     void *field_4;
     void *field_8;
-} Fn8006D080Child;
+} BattleResourceNodeDestroyChild;
 
-typedef struct Fn8006D080Record {
+typedef struct BattleResourceNodeDestroyRecord {
     char pad_0[0x14];
-    Fn8006D080Child *child;
+    BattleResourceNodeDestroyChild *child;
     char pad_18[8];
     void *field_20;
     char pad_24[0x44];
-} Fn8006D080Record;
+} BattleResourceNodeDestroyRecord;
 
-typedef struct Fn8006D080List {
+typedef struct BattleResourceNodeDestroyList {
     u32 count;
-    Fn8006D080Record *records;
-} Fn8006D080List;
+    BattleResourceNodeDestroyRecord *records;
+} BattleResourceNodeDestroyList;
 
-typedef struct Fn8006D080State {
+typedef struct BattleResourceNodeDestroyState {
     u32 field_0;
     char pad_4[4];
-    Fn8006D080List *list;
+    BattleResourceNodeDestroyList *list;
     char pad_C[0x20];
     void *field_2C;
     void *field_30;
-    struct Fn8006D080State *prev;
-    struct Fn8006D080State *next;
-} Fn8006D080State;
+    struct BattleResourceNodeDestroyState *prev;
+    struct BattleResourceNodeDestroyState *next;
+} BattleResourceNodeDestroyState;
 
 extern u32 battle_state[];
 
@@ -42,9 +42,9 @@ extern void texture_cache_release_list(void *arg0, s32 arg1);
 /* Destroys a 0x44-byte resource node: frees its attachments, optionally
    releases the resource tables of its payload records, unlinks it from the
    battle_loaded_resources list and frees the payload list and the node. */
-void battle_resource_node_destroy(Fn8006D080State *state, s32 destroyChildren) {
-    Fn8006D080State *next;
-    Fn8006D080State *prev;
+void battle_resource_node_destroy(BattleResourceNodeDestroyState *state, s32 destroyChildren) {
+    BattleResourceNodeDestroyState *next;
+    BattleResourceNodeDestroyState *prev;
 
     if (state->field_2C != 0) {
         arena_free_list0_clone(state->field_2C);
@@ -55,13 +55,13 @@ void battle_resource_node_destroy(Fn8006D080State *state, s32 destroyChildren) {
     }
 
     if (destroyChildren != 0) {
-        Fn8006D080Child *child;
+        BattleResourceNodeDestroyChild *child;
         u32 index;
         u16 i = 0;
-        Fn8006D080List *list = state->list;
+        BattleResourceNodeDestroyList *list = state->list;
 
         while ((index = i) < list->count) {
-            Fn8006D080Record *records = list->records;
+            BattleResourceNodeDestroyRecord *records = list->records;
 
             /* Retail reads record 0 here; `child` stays uninitialised or stale otherwise. */
             if (records->child->field_0 != 0) {

@@ -2,14 +2,14 @@ typedef signed int s32;
 typedef unsigned char u8;
 typedef float f32;
 
-typedef struct Fn80116F2CObject {
+typedef struct PlayerFloorTestDispatchObject {
     u8 pad_00[0x38];
     u8 field_38[0x24];
     u8 pad_5c[0xA8];
     u8 field_104[0x24];
     u8 pad_128[0x90];
     void *field_1b8;
-} Fn80116F2CObject;
+} PlayerFloorTestDispatchObject;
 
 extern u8 player_floor_probe_offsets[];
 extern f32 player_stick_speed_scale;
@@ -25,7 +25,7 @@ extern s32 floor_probe_sample_points(s32 mode, void *position, void *data, void 
 extern s32 pose_find_free_spot_along_axis(s32 mode, void *position, void *owner, f32 arg3, f32 arg4);
 extern s32 pose_find_free_spot_on_arc(void *position, void *origin, f32 arg2, f32 arg3, f32 arg4, void *owner);
 
-s32 player_floor_test_dispatch(Fn80116F2CObject *arg) {
+s32 player_floor_test_dispatch(PlayerFloorTestDispatchObject *arg) {
     u8 snapshot[0x24];
     s32 mode;
 

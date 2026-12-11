@@ -11,13 +11,13 @@ typedef struct Vec3f {
     f32 z;
 } Vec3f;
 
-typedef struct Fn8001E910Entry {
+typedef struct BattleActorMoveFinishedEntry {
     u8 pad_00[8];
     u32 flags_08;
     u8 pad_0C[0xC];
-} Fn8001E910Entry;
+} BattleActorMoveFinishedEntry;
 
-typedef struct Fn8001E910State {
+typedef struct BattleActorMoveFinishedState {
     u8 pad_00[6];
     s16 mode_06;
     u8 pad_08[0x48];
@@ -25,7 +25,7 @@ typedef struct Fn8001E910State {
     u8 pad_54[0x1C];
     s32 field_70;
     u8 pad_74[0x68];
-    Fn8001E910Entry *entries_DC;
+    BattleActorMoveFinishedEntry *entries_DC;
     u8 pad_E0[4];
     s16 index_E4;
     u8 pad_E6[0xA];
@@ -37,38 +37,38 @@ typedef struct Fn8001E910State {
     f32 target_z_118;
     u8 pad_11C[0xDC];
     s16 counter_1F8;
-} Fn8001E910State;
+} BattleActorMoveFinishedState;
 
-typedef struct Fn8001E910Owner {
+typedef struct BattleActorMoveFinishedOwner {
     u8 pad_00[0x1C];
     Vec3f position_1C;
     u8 pad_28[0x24];
-    Fn8001E910State *state_4C;
-} Fn8001E910Owner;
+    BattleActorMoveFinishedState *state_4C;
+} BattleActorMoveFinishedOwner;
 
-typedef struct Fn8001E910Task {
+typedef struct BattleActorMoveFinishedTask {
     u8 pad_00[0x24];
-    Fn8001E910Owner *owner_24;
-} Fn8001E910Task;
+    BattleActorMoveFinishedOwner *owner_24;
+} BattleActorMoveFinishedTask;
 
-typedef struct Fn8001E910Globals {
+typedef struct BattleActorMoveFinishedGlobals {
     u8 pad_000[0x10];
     void *field_10;
     u8 pad_014[0x170];
     void *field_184;
-} Fn8001E910Globals;
+} BattleActorMoveFinishedGlobals;
 
-extern Fn8001E910Globals battle_state;
+extern BattleActorMoveFinishedGlobals battle_state;
 extern const f32 lbl_803482F0;
 
 extern s16 battle_match_dispatch_list_nodes(void *object, s32 first, s32 second, void *third, void *list);
 extern s32 battle_resources_ready(void);
 extern s32 vec3_step_xz_toward_targets(Vec3f *current, Vec3f *delta, f32 target_x, f32 target_z);
 
-s32 battle_actor_move_finished(Fn8001E910Task *task)
+s32 battle_actor_move_finished(BattleActorMoveFinishedTask *task)
 {
-    Fn8001E910Owner *owner = task->owner_24;
-    Fn8001E910State *state = owner->state_4C;
+    BattleActorMoveFinishedOwner *owner = task->owner_24;
+    BattleActorMoveFinishedState *state = owner->state_4C;
     Vec3f delta;
     s32 done;
 

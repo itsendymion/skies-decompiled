@@ -2,43 +2,43 @@ typedef signed int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn80165EE4Vector {
+typedef struct SplinePathBuildTwinVector {
     f32 x;
     f32 y;
     f32 z;
-} Fn80165EE4Vector;
+} SplinePathBuildTwinVector;
 
-typedef struct Fn80165EE4Record {
+typedef struct SplinePathBuildTwinRecord {
     f32 x;
     f32 y;
     f32 z;
     u32 pad_0C[3];
     f32 value_18;
     u32 pad_1C[5];
-} Fn80165EE4Record;
+} SplinePathBuildTwinRecord;
 
-typedef struct Fn80165EE4State {
+typedef struct SplinePathBuildTwinState {
     u32 count;
     u32 pad_04;
     s32 *values;
-    Fn80165EE4Vector **points;
-    Fn80165EE4Vector **outputs;
-} Fn80165EE4State;
+    SplinePathBuildTwinVector **points;
+    SplinePathBuildTwinVector **outputs;
+} SplinePathBuildTwinState;
 
 extern void *arena_allocate_counted_list0(s32 heap, u32 size);
 extern f32 math_signed_sqrt(f32 value);
 extern void bezier_handles_from_points(s32 count,
-                        Fn80165EE4Vector **points,
-                        Fn80165EE4Vector **outputs);
+                        SplinePathBuildTwinVector **points,
+                        SplinePathBuildTwinVector **outputs);
 extern const f32 lbl_8034AAE8;
 extern const f32 lbl_8034AAEC;
 
 #pragma fp_contract on
-Fn80165EE4State *spline_path_build_twin(s32 count,
-                             Fn80165EE4Record *records,
-                             Fn80165EE4Vector *initial)
+SplinePathBuildTwinState *spline_path_build_twin(s32 count,
+                             SplinePathBuildTwinRecord *records,
+                             SplinePathBuildTwinVector *initial)
 {
-    Fn80165EE4State *state;
+    SplinePathBuildTwinState *state;
     u32 i;
 
     if (count <= 0) {
@@ -71,8 +71,8 @@ Fn80165EE4State *spline_path_build_twin(s32 count,
     }
 
     for (i = 0; i < state->count - 1; i++) {
-        Fn80165EE4Vector *first = state->points[i + 1];
-        Fn80165EE4Vector *second = state->points[i];
+        SplinePathBuildTwinVector *first = state->points[i + 1];
+        SplinePathBuildTwinVector *second = state->points[i];
         f32 speed = records[i].value_18;
         f32 dx = first->x - second->x;
         f32 dy = first->y - second->y;

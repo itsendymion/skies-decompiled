@@ -2,7 +2,7 @@ typedef unsigned short u16;
 
 extern const float lbl_80348E70;
 
-typedef struct Fn800B2E84Node {
+typedef struct RadialMeshNodeResetNode {
     unsigned char pad_00[0x48];
     float field_48;
     unsigned char pad_4c[0x50 - 0x4c];
@@ -10,23 +10,23 @@ typedef struct Fn800B2E84Node {
     u16 field_54;
     u16 field_56;
     unsigned char pad_58[0x7c - 0x58];
-    struct Fn800B2E84Node* next_7c;
-} Fn800B2E84Node;
+    struct RadialMeshNodeResetNode* next_7c;
+} RadialMeshNodeResetNode;
 
-typedef struct Fn800B2E84Child {
+typedef struct RadialMeshNodeResetChild {
     unsigned char pad_000[0x108];
-    Fn800B2E84Node* node_108;
-} Fn800B2E84Child;
+    RadialMeshNodeResetNode* node_108;
+} RadialMeshNodeResetChild;
 
-typedef struct Fn800B2E84Root {
+typedef struct RadialMeshNodeResetRoot {
     unsigned char pad_000[0x268];
-    Fn800B2E84Child* child_268;
-} Fn800B2E84Root;
+    RadialMeshNodeResetChild* child_268;
+} RadialMeshNodeResetRoot;
 
-int radial_mesh_node_reset(Fn800B2E84Root* root, int index, u16 value) {
-    Fn800B2E84Child* child = root->child_268;
+int radial_mesh_node_reset(RadialMeshNodeResetRoot* root, int index, u16 value) {
+    RadialMeshNodeResetChild* child = root->child_268;
     int current_index = 0;
-    Fn800B2E84Node* node;
+    RadialMeshNodeResetNode* node;
     int result = 0;
 
     if ((node = child->node_108) == 0) {

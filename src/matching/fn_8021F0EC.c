@@ -5,7 +5,7 @@ typedef unsigned int u32;
 typedef float f32;
 typedef double f64;
 
-typedef struct Fn8021F0ECInner {
+typedef struct WindowEffectFadingCopyTaskInner {
     u8 pad_00[4];
     u32 field_04;
     u32 field_08;
@@ -23,29 +23,29 @@ typedef struct Fn8021F0ECInner {
     u8 pad_50[0x0C];
     s16 field_5C;
     s16 field_5E;
-} Fn8021F0ECInner;
+} WindowEffectFadingCopyTaskInner;
 
-typedef struct Fn8021F0ECEvent {
+typedef struct WindowEffectFadingCopyTaskEvent {
     f32 first;
     f32 second;
     f32 third;
     s16 kind;
     s16 duration;
-} Fn8021F0ECEvent;
+} WindowEffectFadingCopyTaskEvent;
 
-typedef struct Fn8021F0ECState {
+typedef struct WindowEffectFadingCopyTaskState {
     u8 pad_00[0x18];
     u8 flags_18;
     u8 state_19;
     u8 pad_1A[6];
     f32 field_20;
-    Fn8021F0ECInner *inner;
-    Fn8021F0ECEvent *input;
-} Fn8021F0ECState;
+    WindowEffectFadingCopyTaskInner *inner;
+    WindowEffectFadingCopyTaskEvent *input;
+} WindowEffectFadingCopyTaskState;
 
-typedef struct Fn8021F0ECContext {
+typedef struct WindowEffectFadingCopyTaskContext {
     u32 words[10];
-} Fn8021F0ECContext;
+} WindowEffectFadingCopyTaskContext;
 
 extern const f32 lbl_8034C538;
 extern const f32 lbl_8034C53C;
@@ -53,19 +53,19 @@ extern const f32 lbl_8034C540;
 extern const f64 lbl_8034C548;
 extern void *lbl_8034702C;
 
-extern void draw_context_init_default(Fn8021F0ECContext *context);
-extern void status_window_set_alpha_and_tint(Fn8021F0ECContext *context, f32 value, s16 index);
-extern s32 draw_context_push(const Fn8021F0ECContext *context);
+extern void draw_context_init_default(WindowEffectFadingCopyTaskContext *context);
+extern void status_window_set_alpha_and_tint(WindowEffectFadingCopyTaskContext *context, f32 value, s16 index);
+extern s32 draw_context_push(const WindowEffectFadingCopyTaskContext *context);
 extern f32 screen_depth_map_range(f32 value);
 extern void sprite_draw_record(void *sprite, s32 frame, s32 mode, f32 depth);
 extern void draw_context_pop(s32 mode);
 
-void window_effect_fading_copy_task(Fn8021F0ECState *self)
+void window_effect_fading_copy_task(WindowEffectFadingCopyTaskState *self)
 {
-    Fn8021F0ECInner *inner = self->inner;
-    Fn8021F0ECEvent *event = self->input;
+    WindowEffectFadingCopyTaskInner *inner = self->inner;
+    WindowEffectFadingCopyTaskEvent *event = self->input;
     s32 updated = 0;
-    Fn8021F0ECContext context;
+    WindowEffectFadingCopyTaskContext context;
     f32 phase;
 
     if (lbl_8034702C == 0 && self->state_19 <= 1) {

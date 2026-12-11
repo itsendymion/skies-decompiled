@@ -5,20 +5,20 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
 
-typedef struct Fn801B9810Item {
+typedef struct ShopListSellableItemsItem {
     s16 id_00;
     s8 needed_02;
     s8 pad_03;
-} Fn801B9810Item;
+} ShopListSellableItemsItem;
 
 extern s32 shop_equipped_count(s16 id);
 extern s32 item_price_scale(s16 id);
 extern s32 item_base_price(s16 id);
 
-s32 shop_list_sellable_items(Fn801B9810Item *items, Fn801B9810Item **out, u32 count)
+s32 shop_list_sellable_items(ShopListSellableItemsItem *items, ShopListSellableItemsItem **out, u32 count)
 {
     u32 n;
-    Fn801B9810Item **p;
+    ShopListSellableItemsItem **p;
     u32 i;
     s32 found;
     s16 id;

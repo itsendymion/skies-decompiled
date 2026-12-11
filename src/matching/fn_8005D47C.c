@@ -3,32 +3,32 @@ typedef signed short s16;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn8005D47CVec3f {
+typedef struct BattleCameraMode0PlaceFromParamsVec3f {
     f32 x;
     f32 y;
     f32 z;
-} Fn8005D47CVec3f;
+} BattleCameraMode0PlaceFromParamsVec3f;
 
-typedef struct Fn8005D47CState {
+typedef struct BattleCameraMode0PlaceFromParamsState {
     char pad_00[0x10];
     u32 flags_10;
     s16 threshold_14;
     char pad_16[0x06];
-    Fn8005D47CVec3f vector_1C;
-    Fn8005D47CVec3f vector_28;
-    Fn8005D47CVec3f vector_34;
-    Fn8005D47CVec3f vector_40;
-    Fn8005D47CVec3f vector_4C;
-    Fn8005D47CVec3f vector_58;
+    BattleCameraMode0PlaceFromParamsVec3f vector_1C;
+    BattleCameraMode0PlaceFromParamsVec3f vector_28;
+    BattleCameraMode0PlaceFromParamsVec3f vector_34;
+    BattleCameraMode0PlaceFromParamsVec3f vector_40;
+    BattleCameraMode0PlaceFromParamsVec3f vector_4C;
+    BattleCameraMode0PlaceFromParamsVec3f vector_58;
     char pad_64[0x04];
-    Fn8005D47CVec3f vector_68;
-} Fn8005D47CState;
+    BattleCameraMode0PlaceFromParamsVec3f vector_68;
+} BattleCameraMode0PlaceFromParamsState;
 
-typedef struct Fn8005D47CObject {
+typedef struct BattleCameraMode0PlaceFromParamsObject {
     char pad_00[0x20];
-    Fn8005D47CVec3f vector_20;
-    Fn8005D47CVec3f vector_2C;
-    Fn8005D47CVec3f vector_38;
+    BattleCameraMode0PlaceFromParamsVec3f vector_20;
+    BattleCameraMode0PlaceFromParamsVec3f vector_2C;
+    BattleCameraMode0PlaceFromParamsVec3f vector_38;
     char pad_44[0x2C];
     s16 field_70;
     s16 state_72;
@@ -37,26 +37,26 @@ typedef struct Fn8005D47CObject {
     void *transform_78;
     void *constraint_7C;
     char pad_80[0x34];
-    Fn8005D47CState *state_B4;
-} Fn8005D47CObject;
+    BattleCameraMode0PlaceFromParamsState *state_B4;
+} BattleCameraMode0PlaceFromParamsObject;
 
-extern void battle_camera_install_body(int selector, Fn8005D47CObject *object);
+extern void battle_camera_install_body(int selector, BattleCameraMode0PlaceFromParamsObject *object);
 extern int game_rand(void);
-extern void battle_vector_copy(const Fn8005D47CVec3f *source, Fn8005D47CVec3f *destination);
-extern void battle_object_local_to_world(const Fn8005D47CVec3f *source, Fn8005D47CVec3f *destination,
+extern void battle_vector_copy(const BattleCameraMode0PlaceFromParamsVec3f *source, BattleCameraMode0PlaceFromParamsVec3f *destination);
+extern void battle_object_local_to_world(const BattleCameraMode0PlaceFromParamsVec3f *source, BattleCameraMode0PlaceFromParamsVec3f *destination,
                         void *transform);
-extern void battle_point_transform_optional(const Fn8005D47CVec3f *source, Fn8005D47CVec3f *destination,
+extern void battle_point_transform_optional(const BattleCameraMode0PlaceFromParamsVec3f *source, BattleCameraMode0PlaceFromParamsVec3f *destination,
                         void *constraint);
-extern void direction_angles_from_a_to_b(Fn8005D47CVec3f *context, const Fn8005D47CVec3f *previous,
-                        const Fn8005D47CVec3f *current);
+extern void direction_angles_from_a_to_b(BattleCameraMode0PlaceFromParamsVec3f *context, const BattleCameraMode0PlaceFromParamsVec3f *previous,
+                        const BattleCameraMode0PlaceFromParamsVec3f *current);
 
-void battle_camera_mode0_place_from_params(Fn8005D47CObject *arg0)
+void battle_camera_mode0_place_from_params(BattleCameraMode0PlaceFromParamsObject *arg0)
 {
-    Fn8005D47CState *state;
+    BattleCameraMode0PlaceFromParamsState *state;
     u32 flags;
-    const Fn8005D47CVec3f *previous;
-    const Fn8005D47CVec3f *current;
-    Fn8005D47CObject *object = arg0;
+    const BattleCameraMode0PlaceFromParamsVec3f *previous;
+    const BattleCameraMode0PlaceFromParamsVec3f *current;
+    BattleCameraMode0PlaceFromParamsObject *object = arg0;
 
     switch (object->state_72) {
     case 0:

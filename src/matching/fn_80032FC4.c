@@ -1,36 +1,36 @@
 typedef unsigned char u8;
 typedef unsigned int u32;
 
-typedef struct Fn80032FC4Vec3 {
+typedef struct BattleDrawColouredLineVec3 {
     float x;
     float y;
     float z;
-} Fn80032FC4Vec3;
+} BattleDrawColouredLineVec3;
 
-typedef struct Fn80032FC4Color {
+typedef struct BattleDrawColouredLineColor {
     u8 red;
     u8 green;
     u8 blue;
     u8 alpha;
-} Fn80032FC4Color;
+} BattleDrawColouredLineColor;
 
-typedef struct Fn80032FC4Packet {
-    Fn80032FC4Vec3 *positions;
-    Fn80032FC4Color *colors;
+typedef struct BattleDrawColouredLinePacket {
+    BattleDrawColouredLineVec3 *positions;
+    BattleDrawColouredLineColor *colors;
     void *extra;
     u32 count;
-} Fn80032FC4Packet;
+} BattleDrawColouredLinePacket;
 
-extern void line_mesh_draw(Fn80032FC4Packet *packet, u32 vertex_count,
+extern void line_mesh_draw(BattleDrawColouredLinePacket *packet, u32 vertex_count,
                         u32 mode);
 
-void battle_draw_coloured_line(const Fn80032FC4Vec3 *first_position,
-                 const Fn80032FC4Vec3 *second_position,
-                 const Fn80032FC4Color *first_color,
-                 const Fn80032FC4Color *second_color) {
-    Fn80032FC4Vec3 positions[2];
-    Fn80032FC4Packet packet;
-    Fn80032FC4Color colors[2];
+void battle_draw_coloured_line(const BattleDrawColouredLineVec3 *first_position,
+                 const BattleDrawColouredLineVec3 *second_position,
+                 const BattleDrawColouredLineColor *first_color,
+                 const BattleDrawColouredLineColor *second_color) {
+    BattleDrawColouredLineVec3 positions[2];
+    BattleDrawColouredLinePacket packet;
+    BattleDrawColouredLineColor colors[2];
     double extra;
 
     packet.positions = positions;

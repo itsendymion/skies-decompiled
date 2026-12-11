@@ -7,48 +7,48 @@ typedef struct {
     s16 key;
     s8 value;
     u8 pad3;
-} Entry801EFDC0;
+} InventoryAddToListEntry;
 
 extern u8 game_progress[];
 
 void inventory_add_to_list(s16 arg0, s32 arg1) {
-    Entry801EFDC0 *cursor;
-    Entry801EFDC0 *entries;
+    InventoryAddToListEntry *cursor;
+    InventoryAddToListEntry *entries;
     s32 i;
     s32 count;
 
     switch (arg1) {
     case 0:
         count = 0x50;
-        entries = (Entry801EFDC0 *)(game_progress + 0x354);
+        entries = (InventoryAddToListEntry *)(game_progress + 0x354);
         break;
     case 1:
         count = 0x50;
-        entries = (Entry801EFDC0 *)(game_progress + 0x494);
+        entries = (InventoryAddToListEntry *)(game_progress + 0x494);
         break;
     case 2:
         count = 0x50;
-        entries = (Entry801EFDC0 *)(game_progress + 0x5D4);
+        entries = (InventoryAddToListEntry *)(game_progress + 0x5D4);
         break;
     case 3:
         count = 0x50;
-        entries = (Entry801EFDC0 *)(game_progress + 0x714);
+        entries = (InventoryAddToListEntry *)(game_progress + 0x714);
         break;
     case 4:
         count = 0x50;
-        entries = (Entry801EFDC0 *)(game_progress + 0x854);
+        entries = (InventoryAddToListEntry *)(game_progress + 0x854);
         break;
     case 5:
         count = 0x28;
-        entries = (Entry801EFDC0 *)(game_progress + 0xA0C);
+        entries = (InventoryAddToListEntry *)(game_progress + 0xA0C);
         break;
     case 6:
         count = 0x28;
-        entries = (Entry801EFDC0 *)(game_progress + 0xAAC);
+        entries = (InventoryAddToListEntry *)(game_progress + 0xAAC);
         break;
     case 7:
         count = 0x1E;
-        entries = (Entry801EFDC0 *)(game_progress + 0x994);
+        entries = (InventoryAddToListEntry *)(game_progress + 0x994);
         break;
     }
 

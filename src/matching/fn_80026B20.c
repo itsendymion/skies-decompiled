@@ -1,24 +1,24 @@
 typedef unsigned char u8;
 typedef signed char s8;
 
-typedef struct Fn80026B20Record {
+typedef struct BattleWheelMenuHelpTextsRecord {
     u8 pad_00[5];
     s8 field_05;
     u8 pad_06[2];
     s8 field_08;
-} Fn80026B20Record;
+} BattleWheelMenuHelpTextsRecord;
 
-typedef struct Fn80026B20State {
+typedef struct BattleWheelMenuHelpTextsState {
     u8 pad_00[0x24];
-    Fn80026B20Record **record_24;
-} Fn80026B20State;
+    BattleWheelMenuHelpTextsRecord **record_24;
+} BattleWheelMenuHelpTextsState;
 
 extern void *lbl_80347628;
 extern int battle_wheel_title_done;
 extern int battle_wheel_turn_from;
 extern void *sprite_file_find_group(void *, int);
 
-void battle_wheel_menu_help_texts(Fn80026B20State *state, void **out0, void **out2,
+void battle_wheel_menu_help_texts(BattleWheelMenuHelpTextsState *state, void **out0, void **out2,
                  void **out1, int selector) {
     switch ((*state->record_24)->field_05) {
     case 3:

@@ -4,34 +4,34 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
 
-typedef struct Fn8002F35CEntry {
+typedef struct BattleMusicStepQueueAdvanceEntry {
     u32 flags_00;
     u32 pad_04;
     u32 first_08;
     u32 second_0C;
     u8 pad_10[0x14];
-} Fn8002F35CEntry;
+} BattleMusicStepQueueAdvanceEntry;
 
-typedef struct Fn8002F35CStep {
+typedef struct BattleMusicStepQueueAdvanceStep {
     u16 id_00;
     s16 delay_02;
-} Fn8002F35CStep;
+} BattleMusicStepQueueAdvanceStep;
 
-typedef struct Fn8002F35CTrack {
+typedef struct BattleMusicStepQueueAdvanceTrack {
     s16 position_00;
     u8 pad_02[2];
-    Fn8002F35CStep *steps_04;
-} Fn8002F35CTrack;
+    BattleMusicStepQueueAdvanceStep *steps_04;
+} BattleMusicStepQueueAdvanceTrack;
 
-typedef struct Fn8002F35CQueue {
+typedef struct BattleMusicStepQueueAdvanceQueue {
     u8 pad_00[4];
     s16 countdown_04;
     u8 pad_06[6];
-    Fn8002F35CTrack tracks_0C[1];
-} Fn8002F35CQueue;
+    BattleMusicStepQueueAdvanceTrack tracks_0C[1];
+} BattleMusicStepQueueAdvanceQueue;
 
-extern Fn8002F35CEntry lbl_8030A6D4[];
-extern Fn8002F35CQueue battle_music_step_queue;
+extern BattleMusicStepQueueAdvanceEntry lbl_8030A6D4[];
+extern BattleMusicStepQueueAdvanceQueue battle_music_step_queue;
 extern s32 active_pad_index;
 extern s32 battle_mode_state;
 extern s32 current_battle_phase;
@@ -39,8 +39,8 @@ extern s32 battle_turn_slot;
 
 void battle_music_step_queue_advance(void)
 {
-    Fn8002F35CTrack *track;
-    Fn8002F35CStep *step;
+    BattleMusicStepQueueAdvanceTrack *track;
+    BattleMusicStepQueueAdvanceStep *step;
     s16 countdown;
     u16 id;
 

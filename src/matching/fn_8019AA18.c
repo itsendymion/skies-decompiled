@@ -5,18 +5,18 @@ typedef unsigned int u32;
 typedef unsigned char u8;
 typedef float f32;
 
-typedef struct Fn8019AA18Material {
+typedef struct MenuDrawDigitGlyphMaterial {
     u8 pad_00[0x14];
     u32 color_14;
-} Fn8019AA18Material;
+} MenuDrawDigitGlyphMaterial;
 
-typedef struct Fn8019AA18Glyph {
+typedef struct MenuDrawDigitGlyphGlyph {
     u8 pad_00[4];
-    Fn8019AA18Material *material_04;
+    MenuDrawDigitGlyphMaterial *material_04;
     u8 pad_08[0xC];
     f32 x_14;
     f32 y_18;
-} Fn8019AA18Glyph;
+} MenuDrawDigitGlyphGlyph;
 
 extern const f32 lbl_8034B484; /* 1.0f */
 extern const f32 lbl_8034B4A0; /* 0.0f */
@@ -32,22 +32,22 @@ extern void sprite_group_emit_menu(void *arg0, u32 arg1, u32 arg2,
  * pass an unassigned value). Retail colours the glyph as that parameter's web
  * (a judgment call).
  */
-void menu_draw_digit_glyph(Fn8019AA18Glyph *glyph, s32 digit, s8 column, u32 color, s8 style,
+void menu_draw_digit_glyph(MenuDrawDigitGlyphGlyph *glyph, s32 digit, s8 column, u32 color, s8 style,
                  f32 x, f32 y, f32 depth)
 {
     u32 previous;
 
     switch (style) {
     case 0:
-        glyph = (Fn8019AA18Glyph *)sequence_panel_digit_group_second(digit);
+        glyph = (MenuDrawDigitGlyphGlyph *)sequence_panel_digit_group_second(digit);
         glyph->x_14 = x + (f32)(column * -12);
         break;
     case 1:
-        glyph = (Fn8019AA18Glyph *)sequence_panel_digit_group(digit);
+        glyph = (MenuDrawDigitGlyphGlyph *)sequence_panel_digit_group(digit);
         glyph->x_14 = x + (f32)(column * -14);
         break;
     default:
-        glyph = (Fn8019AA18Glyph *)sequence_panel_digit_group_second(digit);
+        glyph = (MenuDrawDigitGlyphGlyph *)sequence_panel_digit_group_second(digit);
         glyph->x_14 = x + (f32)(column * -12);
         break;
     }

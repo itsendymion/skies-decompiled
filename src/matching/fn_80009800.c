@@ -1,18 +1,18 @@
 typedef signed short s16;
 typedef unsigned char u8;
 
-typedef struct Fn80009800Record {
+typedef struct BattleResourceFreeTableRecord {
     s16 status;
     u8 pad2[0xA];
     void* value;
-} Fn80009800Record;
+} BattleResourceFreeTableRecord;
 
 extern void arena_free_list0_clone(void* value);
 
 /* Frees every record's value (+0xC) up to the negative-status
    terminator, then frees the record array. */
-void battle_resource_free_table(Fn80009800Record* record) {
-    Fn80009800Record* current = record;
+void battle_resource_free_table(BattleResourceFreeTableRecord* record) {
+    BattleResourceFreeTableRecord* current = record;
 
     for (;;) {
         if (current->status < 0) {

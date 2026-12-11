@@ -2,14 +2,14 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef float f32;
 
-typedef struct Fn801285D8Temp {
+typedef struct ShipSelectorDescriptorInitModeBTemp {
     u16 value_2F8;
     u16 value_2FA;
     u16 value_2F0;
     u16 value_2FC;
     u16 value_2F4;
     u8 value_2F6;
-} Fn801285D8Temp;
+} ShipSelectorDescriptorInitModeBTemp;
 
 extern u16 lbl_8034A2F0;
 extern u16 lbl_8034A2F4;
@@ -22,7 +22,7 @@ extern const f32 lbl_8034A368;
 
 int ship_selector_descriptor_init_mode_b(void *object)
 {
-    Fn801285D8Temp value;
+    ShipSelectorDescriptorInitModeBTemp value;
     u8 *bytes = (u8 *)object;
 
     value.value_2F0 = lbl_8034A2F0;

@@ -14,13 +14,13 @@ inline f64 fabs(f64 value)
     return __fabs(value);
 }
 
-typedef struct Fn80168E54Task Fn80168E54Task;
-typedef struct Fn80168E54Payload Fn80168E54Payload;
+typedef struct PannedSfxTaskRunTask PannedSfxTaskRunTask;
+typedef struct PannedSfxTaskRunPayload PannedSfxTaskRunPayload;
 
-struct Fn80168E54Task {
-    void (*callback_00)(Fn80168E54Task *);
-    Fn80168E54Task *next_04;
-    Fn80168E54Task *parent_08;
+struct PannedSfxTaskRunTask {
+    void (*callback_00)(PannedSfxTaskRunTask *);
+    PannedSfxTaskRunTask *next_04;
+    PannedSfxTaskRunTask *parent_08;
     void *field_0c;
     s32 size_10;
     s32 index_14;
@@ -30,10 +30,10 @@ struct Fn80168E54Task {
     u8 child_count_1b;
     u32 field_1c;
     f32 value_20;
-    Fn80168E54Payload *payload_24;
+    PannedSfxTaskRunPayload *payload_24;
 };
 
-struct Fn80168E54Payload {
+struct PannedSfxTaskRunPayload {
     u32 value_00;
     u32 sequence_04;
     s32 value_08;
@@ -50,37 +50,37 @@ struct Fn80168E54Payload {
     f32 value_24;
     f32 value_28;
     u32 field_2c;
-    Fn80168E54Task *previous_30;
-    Fn80168E54Task *next_34;
+    PannedSfxTaskRunTask *previous_30;
+    PannedSfxTaskRunTask *next_34;
 };
 
-typedef struct Fn80168E54ManagerEntry {
-    Fn80168E54Task *task;
+typedef struct PannedSfxTaskRunManagerEntry {
+    PannedSfxTaskRunTask *task;
     u32 state;
-} Fn80168E54ManagerEntry;
+} PannedSfxTaskRunManagerEntry;
 
-typedef struct Fn80168E54Manager {
-    Fn80168E54ManagerEntry entries[3];
-} Fn80168E54Manager;
+typedef struct PannedSfxTaskRunManager {
+    PannedSfxTaskRunManagerEntry entries[3];
+} PannedSfxTaskRunManager;
 
 extern s32 sfx_sequence_serial;
-extern Fn80168E54Task *sound_emitter_list;
-extern Fn80168E54Manager sfx_slot_table;
+extern PannedSfxTaskRunTask *sound_emitter_list;
+extern PannedSfxTaskRunManager sfx_slot_table;
 extern u32 field_script_state[];
 extern const f64 lbl_8034AB18;
 extern const f64 lbl_8034AB50;
 
-extern s8 sfx_listener_volume_pan(Fn80168E54Payload *payload);
-extern void sfx_task_give_slot(Fn80168E54Task *task, s32 state);
+extern s8 sfx_listener_volume_pan(PannedSfxTaskRunPayload *payload);
+extern void sfx_task_give_slot(PannedSfxTaskRunTask *task, s32 state);
 extern void bound_sfx_slots_service(void);
 extern s32 sound_handle_is_playing(u32 value);
 extern void sound_request_stop_by_id(u32 value);
 
-void panned_sfx_task_run(Fn80168E54Task *task)
+void panned_sfx_task_run(PannedSfxTaskRunTask *task)
 {
-    Fn80168E54Payload *payload;
-    Fn80168E54Task *previous;
-    Fn80168E54Task *next;
+    PannedSfxTaskRunPayload *payload;
+    PannedSfxTaskRunTask *previous;
+    PannedSfxTaskRunTask *next;
     s8 result;
     s32 index;
     u8 table_index;

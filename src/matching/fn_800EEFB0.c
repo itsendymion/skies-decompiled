@@ -4,15 +4,15 @@ typedef unsigned char u8;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn800EEFB0Camera {
+typedef struct WorldmapHotspotsRefreshCamera {
     s32 page_00;
     char pad_04[0x34];
     s16 count_38;
     char pad_3A[0x314 - 0x3A];
     u8 flags_314[0x20];
-} Fn800EEFB0Camera;
+} WorldmapHotspotsRefreshCamera;
 
-extern Fn800EEFB0Camera *worldmap_screen_state;
+extern WorldmapHotspotsRefreshCamera *worldmap_screen_state;
 extern f32 worldmap_screen_hotspot_points[][0x1D][2];
 extern u32 event_flag_bits[];
 extern const f32 lbl_80349910;

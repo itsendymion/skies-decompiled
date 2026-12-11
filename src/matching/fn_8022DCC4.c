@@ -6,13 +6,13 @@ typedef unsigned int u32;
 typedef float f32;
 typedef double f64;
 
-typedef struct Fn8022DCC4Vector {
+typedef struct CameraResetModuleVector {
     f32 x;
     f32 y;
     f32 z;
-} Fn8022DCC4Vector;
+} CameraResetModuleVector;
 
-typedef struct Fn8022DCC4Camera {
+typedef struct CameraResetModuleCamera {
     u8 pad_00[0x08];
     f32 field_08;
     f32 field_0C;
@@ -21,9 +21,9 @@ typedef struct Fn8022DCC4Camera {
     u8 pad_1C[0x0C];
     f32 field_28;
     f32 field_2C;
-} Fn8022DCC4Camera;
+} CameraResetModuleCamera;
 
-typedef struct Fn8022DCC4Input {
+typedef struct CameraResetModuleInput {
     s16 id_00;
     s16 type_02;
     f32 field_04;
@@ -41,23 +41,23 @@ typedef struct Fn8022DCC4Input {
     s32 field_34;
     f32 field_38;
     s32 field_3C;
-} Fn8022DCC4Input;
+} CameraResetModuleInput;
 
-typedef struct Fn8022DCC4Current {
+typedef struct CameraResetModuleCurrent {
     s32 id_00;
     s32 type_04;
-    Fn8022DCC4Vector *position_08;
+    CameraResetModuleVector *position_08;
     void *context_0C;
     f32 value_10;
-} Fn8022DCC4Current;
+} CameraResetModuleCurrent;
 
-typedef struct Fn8022DCC4Context {
+typedef struct CameraResetModuleContext {
     s32 field_00;
     s32 field_04;
     s32 field_08;
-} Fn8022DCC4Context;
+} CameraResetModuleContext;
 
-typedef struct Fn8022DCC4State {
+typedef struct CameraResetModuleState {
     u8 pad_00[0x34];
     s32 field_34;
     u8 pad_38[0x04];
@@ -68,22 +68,22 @@ typedef struct Fn8022DCC4State {
     s32 field_4C;
     f32 field_50;
     f32 field_54;
-} Fn8022DCC4State;
+} CameraResetModuleState;
 
-typedef struct Fn8022DCC4Output {
+typedef struct CameraResetModuleOutput {
     u8 pad_00[0x1A];
     s16 field_1A;
     u8 pad_1C[0x04];
-} Fn8022DCC4Output;
+} CameraResetModuleOutput;
 
 /* The camera module's private saved state, held together in one section base
  * by retail (translation-unit-local objects). */
-static Fn8022DCC4Output camera_saved_view;
-static Fn8022DCC4Vector camera_request_position;
+static CameraResetModuleOutput camera_saved_view;
+static CameraResetModuleVector camera_request_position;
 static u8 lbl_8031683C[0x18];
-static Fn8022DCC4Input lbl_80316854;
-static Fn8022DCC4Context lbl_80316894;
-static Fn8022DCC4Vector lbl_803168A0;
+static CameraResetModuleInput lbl_80316854;
+static CameraResetModuleContext lbl_80316894;
+static CameraResetModuleVector lbl_803168A0;
 
 /* Matching-only emission-order aid: the retail unit lays its objects out in
  * this order because earlier functions of the unit touch them first; the
@@ -108,14 +108,14 @@ void *fn_8022DCC4_state(u32 which)
     return &lbl_803168A0;
 }
 
-extern Fn8022DCC4Camera camera_projection;
-extern Fn8022DCC4Input camera_active_request;
-extern Fn8022DCC4Input camera_default_request;
-extern Fn8022DCC4Current camera_current_request;
-extern Fn8022DCC4State live_camera;
-extern Fn8022DCC4Context camera_request_zero_rotation;
-extern Fn8022DCC4Vector camera_request_zero_position;
-extern Fn8022DCC4Output camera_view;
+extern CameraResetModuleCamera camera_projection;
+extern CameraResetModuleInput camera_active_request;
+extern CameraResetModuleInput camera_default_request;
+extern CameraResetModuleCurrent camera_current_request;
+extern CameraResetModuleState live_camera;
+extern CameraResetModuleContext camera_request_zero_rotation;
+extern CameraResetModuleVector camera_request_zero_position;
+extern CameraResetModuleOutput camera_view;
 extern f32 camera_field_of_view;
 
 extern const f32 lbl_8034C6C8;
@@ -139,7 +139,7 @@ extern const f32 lbl_8034C734;
 
 extern void render_camera_set_defaults(void *output);
 extern double fn_802629B0(double y, double x);
-extern void view_set_projection_centre(Fn8022DCC4Camera *camera);
+extern void view_set_projection_centre(CameraResetModuleCamera *camera);
 extern f32 render_math_angle_function(s32 angle);
 
 static inline void fn_8022DCC4_reset_projection(void)

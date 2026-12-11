@@ -2,21 +2,21 @@ typedef signed int s32;
 typedef unsigned char u8;
 typedef unsigned int u32;
 
-typedef struct Fn80148790Record {
+typedef struct ShipScriptPlaceEnemyActionRecord {
     u8 pad_00[0x48];
     s32 kind_48;
     s32 mode_4C;
     s32 value_50;
     s32 extent_54;
-} Fn80148790Record;
+} ShipScriptPlaceEnemyActionRecord;
 
-typedef struct Fn80148790Slot {
+typedef struct ShipScriptPlaceEnemyActionSlot {
     u8 pad_00[8];
-    Fn80148790Record *records_08;
-} Fn80148790Slot;
+    ShipScriptPlaceEnemyActionRecord *records_08;
+} ShipScriptPlaceEnemyActionSlot;
 
 extern char ship_route_strings[];
-extern Fn80148790Slot ship_route_table[];
+extern ShipScriptPlaceEnemyActionSlot ship_route_table[];
 extern s32 ship_pending_route;
 extern s32 ship_rounds_per_turn;
 extern u32 ship_round_limit;

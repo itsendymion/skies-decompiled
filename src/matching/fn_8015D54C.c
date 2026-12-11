@@ -3,7 +3,7 @@ typedef unsigned short u16;
 typedef signed int s32;
 typedef unsigned int u32;
 
-typedef struct Fn8015D54CContext {
+typedef struct ScriptCmdInstallTextureSlotContext {
     u8 pad_000[0x08];
     void *inner_008;
     u8 pad_00C[0x88];
@@ -19,30 +19,30 @@ typedef struct Fn8015D54CContext {
     u8 pad_130[0x40];
     void *resource_170;
     void *request_174;
-} Fn8015D54CContext;
+} ScriptCmdInstallTextureSlotContext;
 
-typedef struct Fn8015D54CSelf {
+typedef struct ScriptCmdInstallTextureSlotSelf {
     u8 pad_000[0x17A];
     u16 id_17A;
     u8 pad_17C[0x5C];
-    Fn8015D54CContext *context_1D8;
-} Fn8015D54CSelf;
+    ScriptCmdInstallTextureSlotContext *context_1D8;
+} ScriptCmdInstallTextureSlotSelf;
 
-typedef struct Fn8015D54CArgs {
+typedef struct ScriptCmdInstallTextureSlotArgs {
     u8 pad_000[0x1C];
     s32 state_01C;
     u32 index_020;
-} Fn8015D54CArgs;
+} ScriptCmdInstallTextureSlotArgs;
 
-extern void *actor_chain_chunk_first_word(Fn8015D54CSelf *self, s32 index);
+extern void *actor_chain_chunk_first_word(ScriptCmdInstallTextureSlotSelf *self, s32 index);
 extern void *actor_chain_chunk_payload(void *inner, s32 index);
 extern void texture_cache_register_list(void *resource);
 extern void debug_print_compiled_out(const char *format, ...);
 extern const char lbl_802B42C8[];
 
-s32 script_cmd_install_texture_slot(Fn8015D54CSelf *self, Fn8015D54CArgs *args)
+s32 script_cmd_install_texture_slot(ScriptCmdInstallTextureSlotSelf *self, ScriptCmdInstallTextureSlotArgs *args)
 {
-    Fn8015D54CContext *context = self->context_1D8;
+    ScriptCmdInstallTextureSlotContext *context = self->context_1D8;
     void *inner = context->inner_008;
     void *request = actor_chain_chunk_first_word(self, args->index_020);
 

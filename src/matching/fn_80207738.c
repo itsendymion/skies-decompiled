@@ -3,15 +3,15 @@ typedef unsigned short u16;
 typedef signed short s16;
 typedef signed int s32;
 
-typedef struct Fn80207738Input {
+typedef struct ResourceSlotsPostCreateInput {
     u32 field_00;
     u32 field_04;
     u32 field_08;
     u32 field_0C;
     u32 field_10;
-} Fn80207738Input;
+} ResourceSlotsPostCreateInput;
 
-typedef struct Fn80207738Record {
+typedef struct ResourceSlotsPostCreateRecord {
     s32 active;
     u32 field_04;
     u32 field_08;
@@ -20,31 +20,31 @@ typedef struct Fn80207738Record {
     u16 field_12;
     u32 field_14;
     u32 field_18;
-    Fn80207738Input *cursor_1C;
+    ResourceSlotsPostCreateInput *cursor_1C;
     u32 field_20;
     u32 field_24;
     u32 field_28;
     u32 field_2C;
     u32 field_30;
-} Fn80207738Record;
+} ResourceSlotsPostCreateRecord;
 
-typedef struct Fn80207738Global {
+typedef struct ResourceSlotsPostCreateGlobal {
     u32 fields_00[6];
     struct {
         s32 active;
         u32 field_04;
     } entries[0x100];
-} Fn80207738Global;
+} ResourceSlotsPostCreateGlobal;
 
-extern Fn80207738Global field_script_state;
-extern Fn80207738Input lbl_802D4D68;
-extern s16 script_cmd_create_objects_tag0f(u32 flags, Fn80207738Record *record);
-extern int script_task_record_insert(Fn80207738Record *record);
+extern ResourceSlotsPostCreateGlobal field_script_state;
+extern ResourceSlotsPostCreateInput lbl_802D4D68;
+extern s16 script_cmd_create_objects_tag0f(u32 flags, ResourceSlotsPostCreateRecord *record);
+extern int script_task_record_insert(ResourceSlotsPostCreateRecord *record);
 
 void resource_slots_post_create(u32 arg0, u32 arg1)
 {
-    Fn80207738Record record;
-    Fn80207738Input input;
+    ResourceSlotsPostCreateRecord record;
+    ResourceSlotsPostCreateInput input;
     s32 index;
 
     for (index = 0; index < 0x100; index++) {

@@ -3,28 +3,28 @@ typedef signed short s16;
 typedef unsigned short u16;
 typedef unsigned char u8;
 
-typedef struct Fn80147EACEntryObjectData {
+typedef struct ShipViewFiguresEntryObjectData {
     char pad_000[0x17A];
     u16 id;
-} Fn80147EACEntryObjectData;
+} ShipViewFiguresEntryObjectData;
 
-typedef struct Fn80147EACEntryObject {
+typedef struct ShipViewFiguresEntryObject {
     char pad_000[0x24];
-    Fn80147EACEntryObjectData *data;
-} Fn80147EACEntryObject;
+    ShipViewFiguresEntryObjectData *data;
+} ShipViewFiguresEntryObject;
 
-typedef struct Fn80147EACEntry {
-    Fn80147EACEntryObject *object;
+typedef struct ShipViewFiguresEntry {
+    ShipViewFiguresEntryObject *object;
     char pad_004[0xC];
     s32 slot;
-} Fn80147EACEntry;
+} ShipViewFiguresEntry;
 
-typedef struct Fn80147EACFound {
+typedef struct ShipViewFiguresFound {
     char pad_000[0x8];
     s32 field_8;
-} Fn80147EACFound;
+} ShipViewFiguresFound;
 
-typedef struct Fn80147EACGlobal {
+typedef struct ShipViewFiguresGlobal {
     char pad_0000[0x15D8];
     s32 field_15D8;
     s32 field_15DC;
@@ -41,24 +41,24 @@ typedef struct Fn80147EACGlobal {
     s32 field_1608;
     s32 field_160C;
     s32 field_1610;
-} Fn80147EACGlobal;
+} ShipViewFiguresGlobal;
 
-extern Fn80147EACEntry ship_crew_entries[];
-extern Fn80147EACGlobal field_script_state;
+extern ShipViewFiguresEntry ship_crew_entries[];
+extern ShipViewFiguresGlobal field_script_state;
 extern s32 ship_crew_entry_count;
 extern char ship_view_figures_message[];
 
 extern u8 *ship_side_records(void);
 extern u8 *ship_party_record(void);
-extern Fn80147EACFound *ship_crew_entry_find(s32 arg0);
+extern ShipViewFiguresFound *ship_crew_entry_find(s32 arg0);
 extern s32 ship_card_kind_result_code(s32 arg0, s32 arg1);
 extern void debug_print_compiled_out(char *format, ...);
 
 void ship_view_figures(s32 arg0) {
     s32 slot;
     u8 *selected;
-    Fn80147EACEntry *entry;
-    Fn80147EACFound *found;
+    ShipViewFiguresEntry *entry;
+    ShipViewFiguresFound *found;
 
     if (arg0 == 0 || arg0 == 0xFFFF) {
         u8 *base;

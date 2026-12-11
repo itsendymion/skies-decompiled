@@ -1,19 +1,19 @@
 typedef signed short s16;
 typedef signed int s32;
 
-typedef struct Fn800C23CCState {
+typedef struct EncounterFilesReleaseState {
     s16 count_0;
     char pad_02[0x402];
     void *owned_404[32];
     void *pending_484[32];
-} Fn800C23CCState;
+} EncounterFilesReleaseState;
 
 typedef struct CleanupLoop {
     s32 index;
-    Fn800C23CCState *entry;
+    EncounterFilesReleaseState *entry;
 } CleanupLoop;
 
-extern Fn800C23CCState battle_stage_files;
+extern EncounterFilesReleaseState battle_stage_files;
 extern int worldmap_zone_found;
 extern void *encounter_enemies_file;
 extern void *encounter_rates_file;
@@ -26,7 +26,7 @@ extern void file_request_cancel_owner(void *operation);
 extern void words_copy_block(void *destination, void *source, unsigned int size);
 
 void encounter_files_release(void) {
-    Fn800C23CCState *state;
+    EncounterFilesReleaseState *state;
     CleanupLoop loop;
     void *empty = 0;
 
@@ -42,7 +42,7 @@ void encounter_files_release(void) {
                 } else {
                     file_request_cancel_owner(loop.entry->pending_484[0]);
                 }
-                loop.entry = (Fn800C23CCState *)((char *)loop.entry + 4);
+                loop.entry = (EncounterFilesReleaseState *)((char *)loop.entry + 4);
                 loop.index++;
             }
         }

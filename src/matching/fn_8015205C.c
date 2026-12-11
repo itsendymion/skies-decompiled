@@ -1,4 +1,4 @@
-typedef struct Fn8015205CState {
+typedef struct ShipInputLimitsInitState {
     int field_00;
     unsigned char pad_04[0x30];
     float field_34;
@@ -73,7 +73,7 @@ typedef struct Fn8015205CState {
     float field_148;
     float field_14C;
     float field_150;
-} Fn8015205CState;
+} ShipInputLimitsInitState;
 
 extern void *memset(void *, int, unsigned int);
 
@@ -101,7 +101,7 @@ extern const float lbl_8034A898;
 extern const float lbl_8034A89C;
 extern const float lbl_8034A8A0;
 
-void ship_input_limits_init(Fn8015205CState *state) {
+void ship_input_limits_init(ShipInputLimitsInitState *state) {
     memset(state, 0, 0x1F4);
     state->field_00 = 0;
     state->field_34 = lbl_8034A834;

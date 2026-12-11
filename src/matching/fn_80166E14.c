@@ -1,19 +1,19 @@
 typedef signed short s16;
 typedef unsigned char u8;
 
-typedef struct Fn80166E14State {
+typedef struct AngleTripleSetStepsState {
     u8 pad_00[0x44];
     int current;
     u8 pad_48[0x20];
     int step;
     u8 pad_6C[0xA4];
     int target;
-} Fn80166E14State;
+} AngleTripleSetStepsState;
 
-void angle_triple_set_steps(Fn80166E14State *state, int value) {
+void angle_triple_set_steps(AngleTripleSetStepsState *state, int value) {
     int step;
-    Fn80166E14State *primary;
-    Fn80166E14State *secondary;
+    AngleTripleSetStepsState *primary;
+    AngleTripleSetStepsState *secondary;
     unsigned int i;
     s16 divisor;
 
@@ -44,7 +44,7 @@ void angle_triple_set_steps(Fn80166E14State *state, int value) {
             }
             primary->step = step;
         }
-        primary = (Fn80166E14State *)((u8 *)primary + 4);
-        secondary = (Fn80166E14State *)((u8 *)secondary + 4);
+        primary = (AngleTripleSetStepsState *)((u8 *)primary + 4);
+        secondary = (AngleTripleSetStepsState *)((u8 *)secondary + 4);
     }
 }

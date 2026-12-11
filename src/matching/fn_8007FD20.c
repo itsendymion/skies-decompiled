@@ -3,35 +3,35 @@ typedef signed short s16;
 typedef unsigned char u8;
 typedef int s32;
 
-typedef struct Fn8007FD20Nested {
+typedef struct BattleSlotReleaseUntouchedNested {
     char pad_00[0x6];
     s16 state_06;
-} Fn8007FD20Nested;
+} BattleSlotReleaseUntouchedNested;
 
-typedef struct Fn8007FD20Owner {
+typedef struct BattleSlotReleaseUntouchedOwner {
     char pad_00[0x4C];
-    Fn8007FD20Nested *nested_4C;
-} Fn8007FD20Owner;
+    BattleSlotReleaseUntouchedNested *nested_4C;
+} BattleSlotReleaseUntouchedOwner;
 
-typedef struct Fn8007FD20Object {
+typedef struct BattleSlotReleaseUntouchedObject {
     char pad_00[0x24];
-    Fn8007FD20Owner *owner_24;
-} Fn8007FD20Object;
+    BattleSlotReleaseUntouchedOwner *owner_24;
+} BattleSlotReleaseUntouchedObject;
 
-typedef struct Fn8007FD20Record {
+typedef struct BattleSlotReleaseUntouchedRecord {
     char pad_00[0x9];
     u8 field_09;
     char pad_0A[0x6];
-} Fn8007FD20Record;
+} BattleSlotReleaseUntouchedRecord;
 
 extern s32 current_battle_phase;
 extern u8 acting_battle_slot;
-extern Fn8007FD20Record battle_slots[];
+extern BattleSlotReleaseUntouchedRecord battle_slots[];
 
 s32 battle_resources_ready(void);
 s32 battle_move_targeting_code(s32 index);
 s32 battle_slot_is_able(s8 index);
-Fn8007FD20Object *battle_character_find_by_id_or_first(s8 index);
+BattleSlotReleaseUntouchedObject *battle_character_find_by_id_or_first(s8 index);
 
 s32 battle_slot_release_untouched(s32 index) {
     s32 value;

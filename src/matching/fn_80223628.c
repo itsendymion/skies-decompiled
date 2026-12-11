@@ -1,39 +1,39 @@
 typedef signed int s32;
 typedef float f32;
 
-typedef struct Vec3f80223628 {
+typedef struct ResourceCarryPointTwoVec3f {
     f32 x;
     f32 y;
     f32 z;
-} Vec3f80223628;
+} ResourceCarryPointTwoVec3f;
 
-typedef struct Transform80223628 {
+typedef struct ResourceCarryPointTwoTransform {
     unsigned char pad_00[0x1C];
-    Vec3f80223628 *translation_1C;
-    Vec3f80223628 *scale_20;
+    ResourceCarryPointTwoVec3f *translation_1C;
+    ResourceCarryPointTwoVec3f *scale_20;
     s32 *rotation_24;
-    Vec3f80223628 *translation2_28;
+    ResourceCarryPointTwoVec3f *translation2_28;
     s32 *rotation2_2C;
-    Vec3f80223628 translation_30;
-    Vec3f80223628 scale_3C;
+    ResourceCarryPointTwoVec3f translation_30;
+    ResourceCarryPointTwoVec3f scale_3C;
     s32 rotation_48[3];
-    Vec3f80223628 translation2_54;
+    ResourceCarryPointTwoVec3f translation2_54;
     s32 rotation2_60[3];
-} Transform80223628;
+} ResourceCarryPointTwoTransform;
 
 extern void render_matrix_set_identity(void *matrix);
 extern void render_matrix_translate(void *matrix, f32 x, f32 y, f32 z);
 extern void render_matrix_rotate_yxz(void *matrix, s32 x, s32 y, s32 z);
 extern void render_matrix_scale(void *matrix, f32 x, f32 y, f32 z);
 extern s32 render_matrix_invert(void *matrix);
-extern void render_matrix_transform_point(void *matrix, Vec3f80223628 *input,
-                        Vec3f80223628 *output);
+extern void render_matrix_transform_point(void *matrix, ResourceCarryPointTwoVec3f *input,
+                        ResourceCarryPointTwoVec3f *output);
 
-void resource_carry_point_two(Vec3f80223628 *destination,
-                 Vec3f80223628 *source,
-                 Transform80223628 *transform)
+void resource_carry_point_two(ResourceCarryPointTwoVec3f *destination,
+                 ResourceCarryPointTwoVec3f *source,
+                 ResourceCarryPointTwoTransform *transform)
 {
-    Vec3f80223628 transformed;
+    ResourceCarryPointTwoVec3f transformed;
     unsigned char matrix[0x40];
 
     render_matrix_set_identity(matrix);

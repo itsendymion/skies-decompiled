@@ -1,19 +1,19 @@
 typedef unsigned char u8;
 
-typedef struct Fn8019282CTask {
+typedef struct FieldMenuCreateOpenerTaskTask {
     u8 pad_00[0x24];
     void *payload_24;
-} Fn8019282CTask;
+} FieldMenuCreateOpenerTaskTask;
 
 extern void *task_layer1;
-extern Fn8019282CTask *lbl_80347114;
+extern FieldMenuCreateOpenerTaskTask *lbl_80347114;
 extern int lbl_80347104;
 extern int *lbl_80347100;
 extern int field_menu_allowed;
 extern int lbl_803473E0;
 extern int field_menu_open;
 
-extern Fn8019282CTask *task_create_after_parent(void *parent, void (*callback)(void));
+extern FieldMenuCreateOpenerTaskTask *task_create_after_parent(void *parent, void (*callback)(void));
 extern void *arena_allocate_tracked(int size);
 extern void field_menu_opener_task(void);
 

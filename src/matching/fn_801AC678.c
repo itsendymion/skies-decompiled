@@ -3,11 +3,11 @@ typedef unsigned short u16;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn801AC678Payload24 {
+typedef struct DiscoveryListWindowTaskPayload24 {
     u8 mode;
-} Fn801AC678Payload24;
+} DiscoveryListWindowTaskPayload24;
 
-typedef struct Fn801AC678Payload28 {
+typedef struct DiscoveryListWindowTaskPayload28 {
     f32 field_00;
     f32 field_04;
     f32 field_08;
@@ -21,9 +21,9 @@ typedef struct Fn801AC678Payload28 {
     f32 field_38;
     u8 pad_3c[0x04];
     u8 field_40;
-} Fn801AC678Payload28;
+} DiscoveryListWindowTaskPayload28;
 
-typedef struct Fn801AC678Payload30 {
+typedef struct DiscoveryListWindowTaskPayload30 {
     f32 field_00;
     f32 field_04;
     f32 field_08;
@@ -36,37 +36,37 @@ typedef struct Fn801AC678Payload30 {
     u8 pad_1c[0x02];
     u8 field_1e;
     u8 field_1f;
-} Fn801AC678Payload30;
+} DiscoveryListWindowTaskPayload30;
 
-typedef struct Fn801AC678Payload38 {
+typedef struct DiscoveryListWindowTaskPayload38 {
     f32 field_00;
     f32 field_04;
     u16 field_08;
-} Fn801AC678Payload38;
+} DiscoveryListWindowTaskPayload38;
 
-typedef struct Fn801AC678Task {
+typedef struct DiscoveryListWindowTaskTask {
     u8 pad_00[0x18];
     u8 flags_18;
     u8 state_19;
     u8 pad_1a[0x0a];
-    Fn801AC678Payload24 *payload_24;
-    Fn801AC678Payload28 *payload_28;
+    DiscoveryListWindowTaskPayload24 *payload_24;
+    DiscoveryListWindowTaskPayload28 *payload_28;
     u32 field_2c;
-    Fn801AC678Payload30 *payload_30;
+    DiscoveryListWindowTaskPayload30 *payload_30;
     u8 pad_34[0x04];
-    Fn801AC678Payload38 *payload_38;
-} Fn801AC678Task;
+    DiscoveryListWindowTaskPayload38 *payload_38;
+} DiscoveryListWindowTaskTask;
 
-typedef struct Fn801AC678State {
+typedef struct DiscoveryListWindowTaskState {
     u8 pad_00[0x04];
     u16 field_04;
     u16 field_06;
-} Fn801AC678State;
+} DiscoveryListWindowTaskState;
 
-typedef struct Fn801AC678Root {
+typedef struct DiscoveryListWindowTaskRoot {
     u8 pad_00[0x2c];
-    Fn801AC678State *state_2c;
-} Fn801AC678Root;
+    DiscoveryListWindowTaskState *state_2c;
+} DiscoveryListWindowTaskRoot;
 
 extern char lbl_803082D0[];
 extern char lbl_802B6E48[];
@@ -75,17 +75,17 @@ extern const f32 lbl_8034B878;
 extern const f32 lbl_8034B8A4;
 extern const f32 lbl_8034B8B4;
 extern const f32 lbl_8034B8D0;
-extern Fn801AC678Root *shop_screen_task;
+extern DiscoveryListWindowTaskRoot *shop_screen_task;
 
-extern void panel_record_step(Fn801AC678Payload28 *payload);
+extern void panel_record_step(DiscoveryListWindowTaskPayload28 *payload);
 extern void menu_sprites_draw_run(void *arg0, void *arg1, void *arg2,
                         f32 arg3, f32 arg4, f32 arg5, void *arg6);
 extern void menu_sprites_draw_placed_list(void *arg0, void *arg1, int arg2,
                         f32 arg3, f32 arg4, f32 arg5,
                         void *arg6, u8 arg7);
 extern void panel_record_empty_stub(void);
-extern void menu_panel_draw_anchor_marker(Fn801AC678Task *task);
-extern void discovery_list_draw_page(Fn801AC678Task *task);
+extern void menu_panel_draw_anchor_marker(DiscoveryListWindowTaskTask *task);
+extern void discovery_list_draw_page(DiscoveryListWindowTaskTask *task);
 extern f32 text_style_get_depth(void);
 extern void text_style_set_depth(f32 value);
 extern void text_colour_stack_pop(int amount);
@@ -93,9 +93,9 @@ extern void text_colour_stack_push(void);
 extern f32 angle_cosine_16bit(int angle);
 
 #pragma fp_contract on
-void discovery_list_window_task(Fn801AC678Task *self) {
-    Fn801AC678Payload30 *state;
-    Fn801AC678Payload28 *payload;
+void discovery_list_window_task(DiscoveryListWindowTaskTask *self) {
+    DiscoveryListWindowTaskPayload30 *state;
+    DiscoveryListWindowTaskPayload28 *payload;
     void *renderer;
     f32 saved;
 

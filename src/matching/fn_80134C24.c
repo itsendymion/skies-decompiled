@@ -3,7 +3,7 @@ typedef signed char s8;
 typedef unsigned char u8;
 typedef unsigned int u32;
 
-typedef struct Fn80134C24Destination {
+typedef struct ShipDescriptorInitDestination {
     u8 text[0x11];
     s16 status;
     s8 result_a;
@@ -15,21 +15,21 @@ typedef struct Fn80134C24Destination {
     u8 value_e;
     u8 value_f;
     u8 value_g;
-} Fn80134C24Destination;
+} ShipDescriptorInitDestination;
 
-typedef struct Fn80134C24Source {
+typedef struct ShipDescriptorInitSource {
     s16 value_a;
     s16 value_b;
     s16 value_c;
     s16 value_d;
     s16 value_e;
-} Fn80134C24Source;
+} ShipDescriptorInitSource;
 
 extern void *memset(void *destination, int value, u32 size);
 extern u8 *fn_8025F0DC(u8 *destination, const u8 *source, u32 size);
 
-void ship_descriptor_init(Fn80134C24Destination *destination,
-                 const Fn80134C24Source *source,
+void ship_descriptor_init(ShipDescriptorInitDestination *destination,
+                 const ShipDescriptorInitSource *source,
                  const u8 *text)
 {
     if (destination == 0) {

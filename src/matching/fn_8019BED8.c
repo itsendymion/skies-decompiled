@@ -10,7 +10,7 @@ typedef struct Vec3 {
     f32 z;
 } Vec3;
 
-typedef struct Fn8019BED8Payload {
+typedef struct GroundTriggerSetupPayload {
     s32 field_00;
     u8 pad_04[0x20];
     s32 field_24;
@@ -21,21 +21,21 @@ typedef struct Fn8019BED8Payload {
     s32 field_38;
     s32 field_3C;
     s32 field_40;
-} Fn8019BED8Payload;
+} GroundTriggerSetupPayload;
 
-typedef struct Fn8019BED8Resource {
+typedef struct GroundTriggerSetupResource {
     u8 pad_00[4];
     u32 field_04;
     u8 pad_08[8];
-    Fn8019BED8Payload *payload_10;
-} Fn8019BED8Resource;
+    GroundTriggerSetupPayload *payload_10;
+} GroundTriggerSetupResource;
 
-typedef struct Fn8019BED8State {
+typedef struct GroundTriggerSetupState {
     u8 pad_00[0x19];
     u8 state_19;
-} Fn8019BED8State;
+} GroundTriggerSetupState;
 
-typedef struct Fn8019BED8Owner {
+typedef struct GroundTriggerSetupOwner {
     u8 pad_00[0x38];
     f32 field_38;
     u8 pad_3C[4];
@@ -54,7 +54,7 @@ typedef struct Fn8019BED8Owner {
     f32 field_250;
     f32 field_254;
     f32 field_258;
-} Fn8019BED8Owner;
+} GroundTriggerSetupOwner;
 
 extern const f32 lbl_8034B5A8;
 extern const f32 lbl_8034B5AC;
@@ -67,14 +67,14 @@ extern void *ground_probe_state_new(s32 first, s32 second, s32 third);
 extern void matrix_transform_point(Vec3 *destination, const Vec3 *source,
                         s32 transform);
 
-void ground_trigger_setup(Fn8019BED8State *state, Fn8019BED8Owner *owner) {
-    Fn8019BED8Resource *resource;
-    Fn8019BED8Payload *payload;
+void ground_trigger_setup(GroundTriggerSetupState *state, GroundTriggerSetupOwner *owner) {
+    GroundTriggerSetupResource *resource;
+    GroundTriggerSetupPayload *payload;
     s32 type;
     s32 mode;
 
     state->state_19 = 5;
-    resource = *(Fn8019BED8Resource **)((u8 *)owner + 0x1C8);
+    resource = *(GroundTriggerSetupResource **)((u8 *)owner + 0x1C8);
     if (resource == 0) {
         return;
     }

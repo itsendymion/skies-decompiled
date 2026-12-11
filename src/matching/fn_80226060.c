@@ -1,16 +1,16 @@
 typedef unsigned char u8;
 
-typedef struct Fn80226060Object Fn80226060Object;
-typedef void (*Fn80226060Callback)(Fn80226060Object *object);
+typedef struct TaskReleaseObject TaskReleaseObject;
+typedef void (*Fn80226060Callback)(TaskReleaseObject *object);
 
-struct Fn80226060Object {
+struct TaskReleaseObject {
     Fn80226060Callback callback_00;
     u8 pad_04[0x14];
     u8 flags_18;
     u8 field_19;
 };
 
-int task_release(Fn80226060Object *object)
+int task_release(TaskReleaseObject *object)
 {
     int released = 0;
     Fn80226060Callback callback;

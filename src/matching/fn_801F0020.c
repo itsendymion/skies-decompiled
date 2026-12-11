@@ -3,7 +3,7 @@ typedef unsigned char u8;
 typedef signed short s16;
 typedef signed int s32;
 
-typedef struct Fn801F0020State {
+typedef struct PartyStoreResetState {
     s8 slots[5];
     u8 count;
     u8 config;
@@ -24,13 +24,13 @@ typedef struct Fn801F0020State {
     u8 table7[0x78];
     u8 table5[0xA0];
     u8 table6[0xA0];
-} Fn801F0020State;
+} PartyStoreResetState;
 
 extern const s16 character_records[];
 extern const s8 weapon_records[];
 extern void *memset(void *destination, s32 value, unsigned long size);
 
-void party_store_reset(Fn801F0020State *state) {
+void party_store_reset(PartyStoreResetState *state) {
     s32 i;
     const s8 *source;
 

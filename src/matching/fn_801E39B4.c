@@ -2,21 +2,21 @@ typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Vec3f801E39B4 {
+typedef struct ModelWalkNodeTreeVec3f {
     f32 x;
     f32 y;
     f32 z;
-} Vec3f801E39B4;
+} ModelWalkNodeTreeVec3f;
 
-typedef struct Fn801E39B4Node {
+typedef struct ModelWalkNodeTreeNode {
     u32 flags;
     char pad_04[4];
-    Vec3f801E39B4 position;
+    ModelWalkNodeTreeVec3f position;
     s32 rotation[3];
-    Vec3f801E39B4 scale;
-    struct Fn801E39B4Node *child;
-    struct Fn801E39B4Node *next;
-} Fn801E39B4Node;
+    ModelWalkNodeTreeVec3f scale;
+    struct ModelWalkNodeTreeNode *child;
+    struct ModelWalkNodeTreeNode *next;
+} ModelWalkNodeTreeNode;
 
 extern s32 model_walk_node_index;
 extern s32 anim_interpolator_index;
@@ -26,25 +26,25 @@ extern u32 anim_kind3_node_cursor;
 extern u32 anim_kind2_node_cursor;
 extern u32 anim_kind1_node_cursor;
 
-extern void model_anim_sample_scale(Vec3f801E39B4 *out, s32 value);
+extern void model_anim_sample_scale(ModelWalkNodeTreeVec3f *out, s32 value);
 extern void model_anim_advance_track_base(void);
 extern void model_anim_sample_selected_track(s32 *out, s32 value);
-extern void model_anim_sample_first_track(Vec3f801E39B4 *out, s32 value);
+extern void model_anim_sample_first_track(ModelWalkNodeTreeVec3f *out, s32 value);
 extern s32 model_anim_component_has_data(void *descriptor, s32 mask, s32 index);
 extern void light_bank1_to_view_space(void);
 extern void light_bank2_to_view_space(void);
-extern void render_matrix_get_translation(s32 arg0, Vec3f801E39B4 *out);
+extern void render_matrix_get_translation(s32 arg0, ModelWalkNodeTreeVec3f *out);
 extern void render_matrix_pop(void);
 extern void render_matrix_push(void);
 extern void render_matrix_current_rotate_euler(s32 *angles, s32 repeat_z);
-extern void render_matrix_current_scale(Vec3f801E39B4 *scale);
-extern void render_matrix_current_translate(Vec3f801E39B4 *position);
+extern void render_matrix_current_scale(ModelWalkNodeTreeVec3f *scale);
+extern void render_matrix_current_translate(ModelWalkNodeTreeVec3f *position);
 
-void model_walk_node_tree(Fn801E39B4Node *node, void *descriptor, f32 value,
-                 Vec3f801E39B4 *out) {
-    Vec3f801E39B4 position;
+void model_walk_node_tree(ModelWalkNodeTreeNode *node, void *descriptor, f32 value,
+                 ModelWalkNodeTreeVec3f *out) {
+    ModelWalkNodeTreeVec3f position;
     s32 rotation[3];
-    Vec3f801E39B4 scale;
+    ModelWalkNodeTreeVec3f scale;
 
     do {
         render_matrix_push();

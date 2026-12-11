@@ -1,7 +1,7 @@
 typedef unsigned char u8;
 typedef float f32;
 
-typedef struct Fn8016CCD8Record {
+typedef struct SailingPanelStepGaugeRecord {
     u8 pad_00[0x20];
     f32 position_20;
     f32 base_24;
@@ -10,19 +10,19 @@ typedef struct Fn8016CCD8Record {
     f32 speed_2C;
     f32 swing_30;
     f32 level_34;
-} Fn8016CCD8Record;
+} SailingPanelStepGaugeRecord;
 
-typedef struct Fn8016CCD8Owner {
+typedef struct SailingPanelStepGaugeOwner {
     u8 pad_00[0x24];
-    Fn8016CCD8Record *record_24;
-} Fn8016CCD8Owner;
+    SailingPanelStepGaugeRecord *record_24;
+} SailingPanelStepGaugeOwner;
 
-extern Fn8016CCD8Owner *sailing_panel_node;
+extern SailingPanelStepGaugeOwner *sailing_panel_node;
 
 
 int sailing_panel_step_gauge(int mode) {
-    Fn8016CCD8Owner *owner = sailing_panel_node;
-    Fn8016CCD8Record *record = owner->record_24;
+    SailingPanelStepGaugeOwner *owner = sailing_panel_node;
+    SailingPanelStepGaugeRecord *record = owner->record_24;
     f32 level;
 
     switch (mode) {

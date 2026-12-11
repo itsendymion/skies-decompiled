@@ -1,25 +1,25 @@
 typedef unsigned int u32;
 
-typedef struct Fn800CCE0CRecord {
+typedef struct FieldRecordRemoveByKindIdRecord {
     u32 kind_00;
     u32 id_04;
     u32 value_08;
     u32 value_0C;
-} Fn800CCE0CRecord;
+} FieldRecordRemoveByKindIdRecord;
 
-typedef struct Fn800CCE0CTable {
-    Fn800CCE0CRecord *records_00;
+typedef struct FieldRecordRemoveByKindIdTable {
+    FieldRecordRemoveByKindIdRecord *records_00;
     u32 value_04;
     short value_08;
     short count_0A;
     short value_0C;
     short value_0E;
-} Fn800CCE0CTable;
+} FieldRecordRemoveByKindIdTable;
 
-extern Fn800CCE0CTable field_message_queue;
+extern FieldRecordRemoveByKindIdTable field_message_queue;
 
 int field_record_remove_by_kind_id(u32 kind, u32 id) {
-    Fn800CCE0CRecord *record;
+    FieldRecordRemoveByKindIdRecord *record;
     int count = field_message_queue.count_0A;
 
     for (record = field_message_queue.records_00; count > 0;
@@ -28,7 +28,7 @@ int field_record_remove_by_kind_id(u32 kind, u32 id) {
             int remaining = --count;
 
             while (remaining-- > 0) {
-                Fn800CCE0CRecord *source = record + 1;
+                FieldRecordRemoveByKindIdRecord *source = record + 1;
 
                 *record = *source;
                 record = source;

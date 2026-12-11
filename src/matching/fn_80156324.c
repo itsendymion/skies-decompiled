@@ -1,9 +1,9 @@
-typedef struct Owner80156324 {
+typedef struct ShipOwnersResetWorkBlocksOwner {
     char pad_00[0x10];
     void* object_10;
-} Owner80156324;
+} ShipOwnersResetWorkBlocksOwner;
 
-extern Owner80156324* route_owners[2];
+extern ShipOwnersResetWorkBlocksOwner* route_owners[2];
 extern void ship_record_reset_frame_fields(void* object);
 
 void ship_owners_reset_work_blocks(void) {

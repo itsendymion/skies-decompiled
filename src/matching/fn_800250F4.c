@@ -5,7 +5,7 @@ typedef signed int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn800250F4Row {
+typedef struct BattleMenuDrawRowsRow {
     s8 state_00;
     s8 value_01;
     u8 pad_02[2];
@@ -13,36 +13,36 @@ typedef struct Fn800250F4Row {
     u8 pad_06[2];
     char *text_08;
     u8 pad_0C[4];
-} Fn800250F4Row;
+} BattleMenuDrawRowsRow;
 
-typedef struct Fn800250F4Page {
+typedef struct BattleMenuDrawRowsPage {
     s8 count_00;
     s8 kind_01;
     u8 pad_02[6];
-    Fn800250F4Row rows_08[1];
-} Fn800250F4Page;
+    BattleMenuDrawRowsRow rows_08[1];
+} BattleMenuDrawRowsPage;
 
-typedef struct Fn800250F4Work {
-    Fn800250F4Page *page_00;
-} Fn800250F4Work;
+typedef struct BattleMenuDrawRowsWork {
+    BattleMenuDrawRowsPage *page_00;
+} BattleMenuDrawRowsWork;
 
-typedef struct Fn800250F4Task {
+typedef struct BattleMenuDrawRowsTask {
     u8 pad_00[0x24];
-    Fn800250F4Work *work_24;
-} Fn800250F4Task;
+    BattleMenuDrawRowsWork *work_24;
+} BattleMenuDrawRowsTask;
 
-typedef struct Fn800250F4Anim {
+typedef struct BattleMenuDrawRowsAnim {
     u8 pad_00[0x14];
     s32 frame_14;
-} Fn800250F4Anim;
+} BattleMenuDrawRowsAnim;
 
-typedef struct Fn800250F4Icon {
+typedef struct BattleMenuDrawRowsIcon {
     u8 pad_00[4];
-    Fn800250F4Anim *anim_04;
+    BattleMenuDrawRowsAnim *anim_04;
     u8 pad_08[0xC];
     f32 x_14;
     f32 y_18;
-} Fn800250F4Icon;
+} BattleMenuDrawRowsIcon;
 
 extern s16 battle_menu_count_y;
 extern s16 battle_menu_count_x;
@@ -64,9 +64,9 @@ extern void *sprite_file_find_group(void *table, u32 index);
 extern void sprite_group_emit_battle_menu(void *icon, u32 arg1, u32 arg2, f32 value0, f32 value1, f32 value2, f32 value3);
 extern void battle_element_icon_colour(void *icon);
 
-void battle_menu_draw_rows(Fn800250F4Task *task)
+void battle_menu_draw_rows(BattleMenuDrawRowsTask *task)
 {
-    Fn800250F4Icon *icon;
+    BattleMenuDrawRowsIcon *icon;
     s32 i;
 
     for (i = 0; i < task->work_24->page_00->count_00; i++) {

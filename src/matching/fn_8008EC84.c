@@ -4,42 +4,42 @@ typedef unsigned int u32;
 typedef signed int s32;
 typedef float f32;
 
-typedef struct Fn8008EC84Task Fn8008EC84Task;
-typedef struct Fn8008EC84Work Fn8008EC84Work;
-typedef struct Fn8008EC84Owner Fn8008EC84Owner;
-typedef struct Fn8008EC84Intermediate Fn8008EC84Intermediate;
-typedef struct Fn8008EC84State Fn8008EC84State;
-typedef struct Fn8008EC84Resource Fn8008EC84Resource;
+typedef struct BattleFadeAndHoldTaskTask BattleFadeAndHoldTaskTask;
+typedef struct BattleFadeAndHoldTaskWork BattleFadeAndHoldTaskWork;
+typedef struct BattleFadeAndHoldTaskOwner BattleFadeAndHoldTaskOwner;
+typedef struct BattleFadeAndHoldTaskIntermediate BattleFadeAndHoldTaskIntermediate;
+typedef struct BattleFadeAndHoldTaskState BattleFadeAndHoldTaskState;
+typedef struct BattleFadeAndHoldTaskResource BattleFadeAndHoldTaskResource;
 
-struct Fn8008EC84Task {
+struct BattleFadeAndHoldTaskTask {
     u8 pad_00[0x18];
     u8 flags_18;
     u8 state_19;
     u8 pad_1A[0x0A];
-    Fn8008EC84Work *work_24;
+    BattleFadeAndHoldTaskWork *work_24;
 };
 
-struct Fn8008EC84Work {
-    Fn8008EC84Owner *owner_00;
-    Fn8008EC84Resource *resource_04;
+struct BattleFadeAndHoldTaskWork {
+    BattleFadeAndHoldTaskOwner *owner_00;
+    BattleFadeAndHoldTaskResource *resource_04;
     u8 pad_08[0x18];
     s16 frame_20;
     void *handle_24;
 };
 
-struct Fn8008EC84Owner {
+struct BattleFadeAndHoldTaskOwner {
     u8 pad_00[0x24];
-    Fn8008EC84Intermediate *state_24;
+    BattleFadeAndHoldTaskIntermediate *state_24;
 };
 
-struct Fn8008EC84Intermediate {
+struct BattleFadeAndHoldTaskIntermediate {
     u8 pad_000[0x2C];
     void *field_2C;
     u8 pad_030[0x1C];
-    Fn8008EC84State *state_4C;
+    BattleFadeAndHoldTaskState *state_4C;
 };
 
-struct Fn8008EC84State {
+struct BattleFadeAndHoldTaskState {
     u8 pad_000[0xEC];
     u32 flags_EC;
     u32 flags_F0;
@@ -49,7 +49,7 @@ struct Fn8008EC84State {
     void *handle_1FC;
 };
 
-struct Fn8008EC84Resource {
+struct BattleFadeAndHoldTaskResource {
     u8 pad_00[0x10];
     s16 value_10;
     s16 value_12;
@@ -71,12 +71,12 @@ extern void render_matrix_translate(void *object, f32 x, f32 y, f32 z);
 extern void render_matrix_rotate_y(void *object, void *arg);
 extern void arena_free_list0_clone(void *object);
 
-void battle_fade_and_hold_task(Fn8008EC84Task *task) {
-    Fn8008EC84Intermediate *intermediate;
-    Fn8008EC84Work *work;
-    Fn8008EC84Owner *owner;
-    Fn8008EC84Resource *resource;
-    Fn8008EC84State *state;
+void battle_fade_and_hold_task(BattleFadeAndHoldTaskTask *task) {
+    BattleFadeAndHoldTaskIntermediate *intermediate;
+    BattleFadeAndHoldTaskWork *work;
+    BattleFadeAndHoldTaskOwner *owner;
+    BattleFadeAndHoldTaskResource *resource;
+    BattleFadeAndHoldTaskState *state;
     void *result;
 
     work = task->work_24;

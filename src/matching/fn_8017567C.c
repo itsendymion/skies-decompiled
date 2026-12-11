@@ -2,25 +2,25 @@ typedef signed char s8;
 typedef unsigned char u8;
 typedef unsigned int u32;
 
-typedef struct Fn8017567CNode {
+typedef struct ThreeSlotPageShowNodesNode {
     u8 pad_00[0x24];
     u8 *payload_24;
-} Fn8017567CNode;
+} ThreeSlotPageShowNodesNode;
 
-typedef struct Fn8017567CConfig {
+typedef struct ThreeSlotPageShowNodesConfig {
     u8 pad_00[0x7C];
     u32 index_7C;
     u8 pad_80[0xEC];
     u32 index_16C;
-} Fn8017567CConfig;
+} ThreeSlotPageShowNodesConfig;
 
-extern Fn8017567CNode *menu_screen_table[];
+extern ThreeSlotPageShowNodesNode *menu_screen_table[];
 extern u8 menu_page_records[];
 extern void field_menu_release_node_boxes_and_modes(void);
 
 void three_slot_page_show_nodes(void)
 {
-    Fn8017567CConfig *config = (Fn8017567CConfig *)menu_page_records;
+    ThreeSlotPageShowNodesConfig *config = (ThreeSlotPageShowNodesConfig *)menu_page_records;
     int i;
 
     field_menu_release_node_boxes_and_modes();

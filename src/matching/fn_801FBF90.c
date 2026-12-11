@@ -5,7 +5,7 @@ typedef unsigned int u32;
 typedef unsigned char u8;
 typedef float f32;
 
-typedef struct Fn801FBF90Block {
+typedef struct ScriptCmdPostType6Tag13Block {
     u32 state;
     u8 pad_04[0x14];
     u16 identifier;
@@ -13,9 +13,9 @@ typedef struct Fn801FBF90Block {
     s32 field_1C;
     s32 field_20;
     f32 field_24;
-} Fn801FBF90Block;
+} ScriptCmdPostType6Tag13Block;
 
-typedef struct Fn801FBF90State {
+typedef struct ScriptCmdPostType6Tag13State {
     u8 pad_00[0x8];
     s32 handle;
     u8 pad_0C[0x4];
@@ -26,16 +26,16 @@ typedef struct Fn801FBF90State {
     void *handle_arg1;
     void *handle_arg2;
     void *handle_arg3;
-    Fn801FBF90Block *block;
-} Fn801FBF90State;
+    ScriptCmdPostType6Tag13Block *block;
+} ScriptCmdPostType6Tag13State;
 
-typedef struct Fn801FBF90Global {
+typedef struct ScriptCmdPostType6Tag13Global {
     u8 pad_00[0x8];
     s16 instance;
-} Fn801FBF90Global;
+} ScriptCmdPostType6Tag13Global;
 
 __declspec(section ".sdata2") extern const f32 lbl_8034C1A0;
-extern Fn801FBF90Global field_script_state;
+extern ScriptCmdPostType6Tag13Global field_script_state;
 extern char lbl_802D4BDC[];
 extern char lbl_802D4BF8[];
 
@@ -43,12 +43,12 @@ extern f32 script_eval_expression(u8 **cursor);
 extern void *arena_allocate_counted_list0(s32 heap, s32 size);
 extern void debug_print_compiled_out(const char *format, ...);
 extern s32 field_message_post(void *arg0, void *arg1, void *arg2, void *arg3);
-extern void script_command_post_object(Fn801FBF90State *state, s32 type, s32 identifier,
-                        s32 tag, s32 instance, Fn801FBF90Block *block);
+extern void script_command_post_object(ScriptCmdPostType6Tag13State *state, s32 type, s32 identifier,
+                        s32 tag, s32 instance, ScriptCmdPostType6Tag13Block *block);
 
-s32 script_cmd_post_type6_tag13(u32 flags, Fn801FBF90State *state) {
+s32 script_cmd_post_type6_tag13(u32 flags, ScriptCmdPostType6Tag13State *state) {
     u16 flag_bits;
-    Fn801FBF90Block *block;
+    ScriptCmdPostType6Tag13Block *block;
     u8 *cursor;
     s32 value;
 

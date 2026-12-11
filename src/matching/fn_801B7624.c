@@ -6,14 +6,14 @@ typedef unsigned short u16;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn801B7624Visual {
+typedef struct ShopItemTransactionMenuVisual {
     u8 pad_00[0x52];
     u16 field_52;
     u8 pad_54[0x02];
     s16 field_56;
-} Fn801B7624Visual;
+} ShopItemTransactionMenuVisual;
 
-typedef struct Fn801B7624Cursor {
+typedef struct ShopItemTransactionMenuCursor {
     u8 pad_00[0x14];
     s16 field_14;
     u8 pad_16[0x02];
@@ -21,27 +21,27 @@ typedef struct Fn801B7624Cursor {
     u16 row_1a;
     u16 category_1c;
     u8 mode_1e;
-} Fn801B7624Cursor;
+} ShopItemTransactionMenuCursor;
 
-typedef struct Fn801B7624Extra {
+typedef struct ShopItemTransactionMenuExtra {
     u8 pad_00[0x0A];
     u16 field_0a;
     u16 field_0c;
-} Fn801B7624Extra;
+} ShopItemTransactionMenuExtra;
 
-typedef struct Fn801B7624Object {
+typedef struct ShopItemTransactionMenuObject {
     u8 pad_00[0x19];
     u8 field_19;
     u8 pad_1a[0x0A];
     u8 *flag_24;
-    Fn801B7624Visual *visual_28;
+    ShopItemTransactionMenuVisual *visual_28;
     u8 pad_2c[0x04];
-    Fn801B7624Cursor *cursor_30;
+    ShopItemTransactionMenuCursor *cursor_30;
     u8 pad_34[0x04];
-    Fn801B7624Extra *extra_38;
-} Fn801B7624Object;
+    ShopItemTransactionMenuExtra *extra_38;
+} ShopItemTransactionMenuObject;
 
-typedef struct Fn801B7624State {
+typedef struct ShopItemTransactionMenuState {
     u8 pad_000[0x03];
     u8 mode_03;
     s16 field_04;
@@ -51,79 +51,79 @@ typedef struct Fn801B7624State {
     u32 field_120;
     u32 field_124;
     u8 pad_128[0xD8];
-    Fn801B7624Object *object_200;
-    Fn801B7624Object *object_204;
+    ShopItemTransactionMenuObject *object_200;
+    ShopItemTransactionMenuObject *object_204;
     u8 pad_208[0x04];
-    Fn801B7624Object *object_20c;
+    ShopItemTransactionMenuObject *object_20c;
     u8 pad_210[0x04];
-    Fn801B7624Object *object_214;
-    Fn801B7624Object *object_218;
-    Fn801B7624Object *object_21c;
-} Fn801B7624State;
+    ShopItemTransactionMenuObject *object_214;
+    ShopItemTransactionMenuObject *object_218;
+    ShopItemTransactionMenuObject *object_21c;
+} ShopItemTransactionMenuState;
 
-typedef struct Fn801B7624ItemList {
+typedef struct ShopItemTransactionMenuItemList {
     u32 count;
     u32 items[0x50];
-} Fn801B7624ItemList;
+} ShopItemTransactionMenuItemList;
 
-typedef struct Fn801B7624Lists {
-    Fn801B7624ItemList lists[5];
-} Fn801B7624Lists;
+typedef struct ShopItemTransactionMenuLists {
+    ShopItemTransactionMenuItemList lists[5];
+} ShopItemTransactionMenuLists;
 
-typedef struct Fn801B7624Root {
+typedef struct ShopItemTransactionMenuRoot {
     u8 pad_00[0x19];
     u8 state_19;
     u8 pad_1a[0x0A];
-    Fn801B7624State *state_24;
+    ShopItemTransactionMenuState *state_24;
     u8 pad_28[0x08];
-    Fn801B7624Lists *lists_30;
-} Fn801B7624Root;
+    ShopItemTransactionMenuLists *lists_30;
+} ShopItemTransactionMenuRoot;
 
-typedef struct Fn801B7624Controller {
+typedef struct ShopItemTransactionMenuController {
     u8 pad_00[0x08];
     u32 flags_08;
-} Fn801B7624Controller;
+} ShopItemTransactionMenuController;
 
-typedef struct Fn801B7624Tables {
+typedef struct ShopItemTransactionMenuTables {
     u8 pad_000[0x34C];
     s32 bonus_34c;
     u8 pad_350[0x04];
     u32 tables_354[4][0x50];
-} Fn801B7624Tables;
+} ShopItemTransactionMenuTables;
 
-extern Fn801B7624Root *shop_screen_task;
-extern Fn801B7624Controller *pad_record_table[];
-extern Fn801B7624Tables game_progress;
+extern ShopItemTransactionMenuRoot *shop_screen_task;
+extern ShopItemTransactionMenuController *pad_record_table[];
+extern ShopItemTransactionMenuTables game_progress;
 
-extern Fn801B7624Object *shop_text_window_create(Fn801B7624Root *root, f32 value);
-extern Fn801B7624Object *shop_create_item_list_panel(Fn801B7624Root *root);
-extern Fn801B7624Object *shop_item_detail_panel_create(Fn801B7624Root *root);
-extern Fn801B7624Object *shop_price_panel_create(Fn801B7624Root *root, u16 selector);
+extern ShopItemTransactionMenuObject *shop_text_window_create(ShopItemTransactionMenuRoot *root, f32 value);
+extern ShopItemTransactionMenuObject *shop_create_item_list_panel(ShopItemTransactionMenuRoot *root);
+extern ShopItemTransactionMenuObject *shop_item_detail_panel_create(ShopItemTransactionMenuRoot *root);
+extern ShopItemTransactionMenuObject *shop_price_panel_create(ShopItemTransactionMenuRoot *root, u16 selector);
 extern void menu_input_repeat_reset(void);
 extern void shop_init_entry_table(void);
 extern u32 shop_list_sellable_items(u32 *table, u32 *items, u32 count);
 extern u32 shop_list_buy_back_items(u32 *items);
-extern void panel_record_start_two_axis(Fn801B7624Visual *visual, u16 duration, s16 target, f32 x, f32 y);
-extern void panel_record_set_animation_state(Fn801B7624Visual *visual, u16 duration, u16 selector);
-extern void panel_record_start_transition(Fn801B7624Visual *visual, u16 duration, s16 target, f32 value);
-extern void shop_step_item_category(Fn801B7624Root *root, u32 direction);
-extern s32 shop_any_child_visual_active(Fn801B7624Root *root);
+extern void panel_record_start_two_axis(ShopItemTransactionMenuVisual *visual, u16 duration, s16 target, f32 x, f32 y);
+extern void panel_record_set_animation_state(ShopItemTransactionMenuVisual *visual, u16 duration, u16 selector);
+extern void panel_record_start_transition(ShopItemTransactionMenuVisual *visual, u16 duration, s16 target, f32 value);
+extern void shop_step_item_category(ShopItemTransactionMenuRoot *root, u32 direction);
+extern s32 shop_any_child_visual_active(ShopItemTransactionMenuRoot *root);
 extern s32 menu_input_fires(s32 pad, s32 button);
-extern void shop_release_child_visuals(Fn801B7624Root *root);
+extern void shop_release_child_visuals(ShopItemTransactionMenuRoot *root);
 extern void *menu_sound_play(s32 sound);
 extern void menu_sound_play_replacing(s32 sound);
-extern s32 shop_transaction_cursor_item(Fn801B7624Root *root);
+extern s32 shop_transaction_cursor_item(ShopItemTransactionMenuRoot *root);
 extern s32 shop_comparison_kind(s32 value);
-extern void list_cursor_reset_display_position(Fn801B7624Object *object);
+extern void list_cursor_reset_display_position(ShopItemTransactionMenuObject *object);
 extern void shop_set_description_text(void *value);
 extern u32 item_description_text(s32 value);
 extern u32 shop_sell_count_step(s32 mode, s16 *count, u16 key);
-extern s32 panel_record_is_animating(Fn801B7624Visual *visual);
-extern void list_window_draw_quantity_label(Fn801B7624Root *root, u32 mode, f32 y);
-extern void shop_pay_out_pending_gold(Fn801B7624Root *root);
+extern s32 panel_record_is_animating(ShopItemTransactionMenuVisual *visual);
+extern void list_window_draw_quantity_label(ShopItemTransactionMenuRoot *root, u32 mode, f32 y);
+extern void shop_pay_out_pending_gold(ShopItemTransactionMenuRoot *root);
 extern void inventory_remove_count(s16 id, s32 mode);
-extern void shop_release_child_task_slot(Fn801B7624Root *root, s32 index);
-extern void shop_counter_set_step(Fn801B7624Root *root);
+extern void shop_release_child_task_slot(ShopItemTransactionMenuRoot *root, s32 index);
+extern void shop_counter_set_step(ShopItemTransactionMenuRoot *root);
 
 static inline u16 fn_801B7624_item_count(u16 category)
 {
@@ -172,7 +172,7 @@ static inline u32 fn_801B7624_total_items(void)
     return total;
 }
 
-static inline void fn_801B7624_load_lists(Fn801B7624Root *root)
+static inline void fn_801B7624_load_lists(ShopItemTransactionMenuRoot *root)
 {
     root->lists_30->lists[3].count = shop_list_sellable_items(game_progress.tables_354[3], root->lists_30->lists[3].items, 0x50);
     root->lists_30->lists[0].count = shop_list_sellable_items(game_progress.tables_354[0], root->lists_30->lists[0].items, 0x50);
@@ -181,7 +181,7 @@ static inline void fn_801B7624_load_lists(Fn801B7624Root *root)
     root->lists_30->lists[4].count = shop_list_buy_back_items(root->lists_30->lists[4].items);
 }
 
-static inline void fn_801B7624_update_money(Fn801B7624Root *root)
+static inline void fn_801B7624_update_money(ShopItemTransactionMenuRoot *root)
 {
     shop_screen_task->state_24->field_11c = shop_sell_count_step(0, &root->state_24->field_04, shop_transaction_cursor_item(root));
     shop_screen_task->state_24->field_120 = shop_screen_task->state_24->field_11c + game_progress.bonus_34c;
@@ -190,12 +190,12 @@ static inline void fn_801B7624_update_money(Fn801B7624Root *root)
     }
 }
 
-void shop_item_transaction_menu(Fn801B7624Root *root)
+void shop_item_transaction_menu(ShopItemTransactionMenuRoot *root)
 {
-    Fn801B7624Object *list;
+    ShopItemTransactionMenuObject *list;
     u16 count;
     u16 page;
-    Fn801B7624Object *browser;
+    ShopItemTransactionMenuObject *browser;
     u16 row;
 
     switch (root->state_24->mode_03) {
@@ -255,7 +255,7 @@ void shop_item_transaction_menu(Fn801B7624Root *root)
             break;
         }
         if (menu_input_fires(0, 4) != 0) {
-            Fn801B7624Cursor *cursor = root->state_24->object_218->cursor_30;
+            ShopItemTransactionMenuCursor *cursor = root->state_24->object_218->cursor_30;
             u16 last;
 
             if (fn_801B7624_item_count(cursor->category_1c) == 0) {
@@ -301,7 +301,7 @@ void shop_item_transaction_menu(Fn801B7624Root *root)
         break;
     case 5:
         if (shop_any_child_visual_active(root) == 0 || (pad_record_table[0]->flags_08 & 0x100) != 0) {
-            Fn801B7624Object *object;
+            ShopItemTransactionMenuObject *object;
 
             shop_release_child_visuals(root);
             root->state_24->mode_03 = 6;
@@ -334,7 +334,7 @@ void shop_item_transaction_menu(Fn801B7624Root *root)
             goto moved;
         }
         if (menu_input_fires(0, 5) != 0) {
-            Fn801B7624Cursor *cursor = root->state_24->object_218->cursor_30;
+            ShopItemTransactionMenuCursor *cursor = root->state_24->object_218->cursor_30;
             u16 last;
 
             count = fn_801B7624_item_count(cursor->category_1c);
@@ -357,7 +357,7 @@ void shop_item_transaction_menu(Fn801B7624Root *root)
                 menu_sound_play(4);
             }
         } else if (menu_input_fires(0, 6) != 0) {
-            Fn801B7624Cursor *cursor = list->cursor_30;
+            ShopItemTransactionMenuCursor *cursor = list->cursor_30;
 
             if (cursor->page_18 == 0) {
                 cursor->page_18 = fn_801B7624_page_count(root->state_24->object_218->cursor_30->category_1c) - 1;
@@ -458,7 +458,7 @@ void shop_item_transaction_menu(Fn801B7624Root *root)
         break;
     case 10:
         if (shop_any_child_visual_active(root) == 0 || menu_input_fires(0, 1) != 0) {
-            Fn801B7624Object *object;
+            ShopItemTransactionMenuObject *object;
 
             shop_release_child_visuals(root);
             object = root->state_24->object_218;
@@ -477,7 +477,7 @@ void shop_item_transaction_menu(Fn801B7624Root *root)
             inventory_remove_count(root->state_24->field_06, root->state_24->field_04 & 0xFF);
             fn_801B7624_load_lists(root);
             if ((s16)shop_transaction_cursor_item(root) == -1) {
-                Fn801B7624Cursor *cursor = root->state_24->object_218->cursor_30;
+                ShopItemTransactionMenuCursor *cursor = root->state_24->object_218->cursor_30;
 
                 if (cursor->row_1a == 0) {
                     if (cursor->page_18 != 0) {

@@ -1,16 +1,16 @@
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Unk80288DE4 {
+typedef struct ChunkCpuWalkTreeWithoutMotionUnk {
     u32 flags;
     void *payload;
     char pad8[0xC];
     f32 transform[3];
     f32 scale[3];
-    struct Unk80288DE4 *child;
-    struct Unk80288DE4 *next;
+    struct ChunkCpuWalkTreeWithoutMotionUnk *child;
+    struct ChunkCpuWalkTreeWithoutMotionUnk *next;
     f32 angle;
-} Unk80288DE4;
+} ChunkCpuWalkTreeWithoutMotionUnk;
 
 extern char object_tree_saved_matrix[];
 
@@ -23,7 +23,7 @@ extern void render_matrix_current_rotate_euler(void *arg0, u32 arg1);
 extern void render_matrix_current_scale(void *arg0);
 extern void render_replace_current_matrix(void *arg0);
 
-void chunk_cpu_walk_tree_without_motion(Unk80288DE4 *arg0, int (*arg1)(void *)) {
+void chunk_cpu_walk_tree_without_motion(ChunkCpuWalkTreeWithoutMotionUnk *arg0, int (*arg1)(void *)) {
     u32 flags;
     int callback_result;
 

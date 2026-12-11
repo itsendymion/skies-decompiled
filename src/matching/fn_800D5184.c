@@ -3,12 +3,12 @@ typedef signed short s16;
 typedef struct {
     s16 value_00;
     s16 value_02;
-} Record800D5184;
+} ObjectCommandRecordNextRecord;
 
 /* Returns the next {s16 length, s16 key} command record, or null when the
  * record is null, its key is 0 or `value` (remaining halfword pairs) is
  * not above length + 1. */
-void *object_command_record_next(Record800D5184 *record, s16 value) {
+void *object_command_record_next(ObjectCommandRecordNextRecord *record, s16 value) {
     void *result = 0;
 
     if (record != 0 && record->value_02 != 0) {

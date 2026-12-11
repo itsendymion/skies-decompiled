@@ -1,10 +1,10 @@
 typedef unsigned char u8;
 typedef signed int s32;
 
-typedef struct Fn8019D598Child Fn8019D598Child;
-typedef struct Fn8019D598Task Fn8019D598Task;
+typedef struct FieldRippleChildChild FieldRippleChildChild;
+typedef struct FieldRippleChildTask FieldRippleChildTask;
 
-struct Fn8019D598Child {
+struct FieldRippleChildChild {
     u8 pad_00[0x7C];
     float value_7C;
     float value_80;
@@ -12,21 +12,21 @@ struct Fn8019D598Child {
     s32 counter_88;
 };
 
-struct Fn8019D598Task {
+struct FieldRippleChildTask {
     u8 pad_00[0x08];
-    Fn8019D598Task *parent_08;
+    FieldRippleChildTask *parent_08;
     u8 pad_0C[0x0C];
     u8 flags_18;
     u8 state_19;
     u8 pad_1A[0x0A];
-    Fn8019D598Child *child_24;
+    FieldRippleChildChild *child_24;
 };
 
 extern const double lbl_8034B600;
-extern void effect_quad_draw(int mode, Fn8019D598Child *child);
+extern void effect_quad_draw(int mode, FieldRippleChildChild *child);
 
-void field_ripple_child(Fn8019D598Task *task) {
-    Fn8019D598Child *child;
+void field_ripple_child(FieldRippleChildTask *task) {
+    FieldRippleChildChild *child;
 
     child = task->child_24;
     if ((task->parent_08->flags_18 & 0x40) != 0) {

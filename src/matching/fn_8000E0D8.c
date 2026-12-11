@@ -3,7 +3,7 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
 
-typedef struct Fn8000E0D8Work {
+typedef struct BattleStageVectorStreamTaskWork {
     u16 counter;
     u16 limit;
     s16 wait_id;
@@ -13,21 +13,21 @@ typedef struct Fn8000E0D8Work {
     void *resource_20;
     char pad_24[8];
     void *resource_2C;
-} Fn8000E0D8Work;
+} BattleStageVectorStreamTaskWork;
 
-typedef struct Fn8000E0D8Inner {
+typedef struct BattleStageVectorStreamTaskInner {
     void *target;
     char pad_04[0x48];
-    Fn8000E0D8Work *work;
-} Fn8000E0D8Inner;
+    BattleStageVectorStreamTaskWork *work;
+} BattleStageVectorStreamTaskInner;
 
-typedef struct Fn8000E0D8State {
+typedef struct BattleStageVectorStreamTaskState {
     char pad_00[0x18];
     u8 flags;
     u8 mode;
     char pad_1A[0xA];
-    Fn8000E0D8Inner *inner;
-} Fn8000E0D8State;
+    BattleStageVectorStreamTaskInner *inner;
+} BattleStageVectorStreamTaskState;
 
 extern float lbl_8034813C;
 
@@ -37,10 +37,10 @@ extern void battle_stage_wave_vertices(void *target, void *payload, float value)
 extern void chunk_edit_copy_vertex_positions(void *target, void *payload);
 extern void chunk_edit_measure_vertex_distances(void *target, void *payload);
 
-void battle_stage_vector_stream_task(Fn8000E0D8State *state) {
-    Fn8000E0D8Inner *inner = state->inner;
+void battle_stage_vector_stream_task(BattleStageVectorStreamTaskState *state) {
+    BattleStageVectorStreamTaskInner *inner = state->inner;
     void *target = inner->target;
-    Fn8000E0D8Work *work = inner->work;
+    BattleStageVectorStreamTaskWork *work = inner->work;
 
     if (target == 0) {
         state->mode = 3;

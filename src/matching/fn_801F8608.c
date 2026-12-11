@@ -5,7 +5,7 @@ typedef unsigned int u32;
 typedef unsigned char u8;
 typedef float f32;
 
-typedef struct Fn801F8608Object {
+typedef struct ScriptCmdPostTag25Object {
     u32 state;
     u8 pad_04[0x14];
     u16 field_18;
@@ -15,9 +15,9 @@ typedef struct Fn801F8608Object {
     f32 field_24;
     f32 field_28;
     u32 field_2C;
-} Fn801F8608Object;
+} ScriptCmdPostTag25Object;
 
-typedef struct Fn801F8608State {
+typedef struct ScriptCmdPostTag25State {
     u8 pad_00[8];
     s32 handle;
     u8 pad_0C[4];
@@ -28,33 +28,33 @@ typedef struct Fn801F8608State {
     void *handle_arg1;
     void *handle_arg2;
     void *handle_arg3;
-    Fn801F8608Object *object;
-} Fn801F8608State;
+    ScriptCmdPostTag25Object *object;
+} ScriptCmdPostTag25State;
 
-typedef struct Fn801F8608Global {
+typedef struct ScriptCmdPostTag25Global {
     u8 pad_00[8];
     s16 next_id;
-} Fn801F8608Global;
+} ScriptCmdPostTag25Global;
 
 __declspec(section ".sdata2") extern const f32 lbl_8034C1A0;
 __declspec(section ".sdata2") extern const f32 lbl_8034C1B0;
 extern char lbl_802D488C[];
 extern char lbl_802D48A8[];
-extern Fn801F8608Global field_script_state;
+extern ScriptCmdPostTag25Global field_script_state;
 
 extern f32 script_eval_expression(u8 **cursor);
 extern void debug_print_compiled_out(char *format, ...);
-extern Fn801F8608Object *arena_allocate_counted_list0(u32 count, u32 size);
+extern ScriptCmdPostTag25Object *arena_allocate_counted_list0(u32 count, u32 size);
 extern s32 field_message_post(void *arg0, void *arg1, void *arg2, void *arg3);
-extern void script_command_post_object(Fn801F8608State *state, u32 type,
+extern void script_command_post_object(ScriptCmdPostTag25State *state, u32 type,
                         u32 identifier, u32 tag, u32 instance,
-                        Fn801F8608Object *object);
+                        ScriptCmdPostTag25Object *object);
 
-s32 script_cmd_post_tag25(u32 flags, Fn801F8608State *state)
+s32 script_cmd_post_tag25(u32 flags, ScriptCmdPostTag25State *state)
 {
     u16 flag_bits;
     u8 *cursor;
-    Fn801F8608Object *object;
+    ScriptCmdPostTag25Object *object;
     s32 value;
     u16 high;
 

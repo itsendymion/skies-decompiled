@@ -2,13 +2,13 @@ typedef signed int s32;
 typedef unsigned char u8;
 typedef unsigned short u16;
 
-typedef struct Fn8010BA34Cursor {
+typedef struct MessageWindowParseNumberCursor {
     u8 *cursor_00;
-} Fn8010BA34Cursor;
+} MessageWindowParseNumberCursor;
 
-extern u16 text_read_character_code(Fn8010BA34Cursor *state);
+extern u16 text_read_character_code(MessageWindowParseNumberCursor *state);
 
-s32 message_window_parse_number(Fn8010BA34Cursor *state) {
+s32 message_window_parse_number(MessageWindowParseNumberCursor *state) {
     u8 *saved;
     u16 code;
     s32 value;

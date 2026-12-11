@@ -3,21 +3,21 @@ typedef struct {
     short field_2;
     char pad4[4];
     int field_8;
-} Fn8002CBF8Input;
+} BattleEffectHealAndClearStatusesInput;
 
 typedef struct {
     char pad0[0x14];
     int field_14;
     int field_18;
     int flags_1c;
-} Fn8002CBF8State;
+} BattleEffectHealAndClearStatusesState;
 
-extern Fn8002CBF8State* battle_members[];
+extern BattleEffectHealAndClearStatusesState* battle_members[];
 extern void battle_slot_update_low_value_flag(short index);
 
-void battle_effect_heal_and_clear_statuses(Fn8002CBF8Input* input, short index) {
+void battle_effect_heal_and_clear_statuses(BattleEffectHealAndClearStatusesInput* input, short index) {
     int value;
-    Fn8002CBF8State* state;
+    BattleEffectHealAndClearStatusesState* state;
     int max;
 
     battle_members[index]->flags_1c &= 0x8;

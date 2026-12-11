@@ -4,7 +4,7 @@ typedef unsigned short u16;
 typedef signed int s32;
 typedef float f32;
 
-typedef struct Fn80133750Payload {
+typedef struct ShipMenuPanelDrawNumbersPayload {
     u8 pad00[4];
     s8 field04;
     u8 pad05[3];
@@ -13,23 +13,23 @@ typedef struct Fn80133750Payload {
     s32 field10;
     s32 field14;
     void *field18;
-} Fn80133750Payload;
+} ShipMenuPanelDrawNumbersPayload;
 
-typedef struct Fn80133750State {
+typedef struct ShipMenuPanelDrawNumbersState {
     u8 pad00[0x24];
-    Fn80133750Payload *field24;
-} Fn80133750State;
+    ShipMenuPanelDrawNumbersPayload *field24;
+} ShipMenuPanelDrawNumbersState;
 
-typedef struct Fn80133750Arg {
+typedef struct ShipMenuPanelDrawNumbersArg {
     signed short x;
     signed short y;
     s32 value;
     f32 scale;
     f32 zero;
     s32 color;
-} Fn80133750Arg;
+} ShipMenuPanelDrawNumbersArg;
 
-extern Fn80133750State *ship_menu_panel;
+extern ShipMenuPanelDrawNumbersState *ship_menu_panel;
 extern const f32 lbl_8034A650;
 extern const f32 lbl_8034A660;
 
@@ -42,7 +42,7 @@ extern void text_queue_at_position(s32 x, s32 y, void *arg2);
 extern void text_colour_stack_pop(s32 value);
 
 void ship_menu_panel_draw_numbers(void) {
-    Fn80133750Arg arg;
+    ShipMenuPanelDrawNumbersArg arg;
     f32 saved;
 
     arg.x = 0x37;

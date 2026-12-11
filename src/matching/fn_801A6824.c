@@ -1,16 +1,16 @@
-typedef struct Fn801A6824Inner {
+typedef struct CardMenuFreeLocationFileInner {
     char pad_00[0x204];
     void *resource_204;
-} Fn801A6824Inner;
+} CardMenuFreeLocationFileInner;
 
-typedef struct Fn801A6824Owner {
+typedef struct CardMenuFreeLocationFileOwner {
     char pad_00[0x24];
-    Fn801A6824Inner *inner_24;
-} Fn801A6824Owner;
+    CardMenuFreeLocationFileInner *inner_24;
+} CardMenuFreeLocationFileOwner;
 
 extern void arena_free_list0_clone(void *resource);
 
-void card_menu_free_location_file(Fn801A6824Owner *owner) {
+void card_menu_free_location_file(CardMenuFreeLocationFileOwner *owner) {
     void *resource = owner->inner_24->resource_204;
 
     if (resource != 0) {

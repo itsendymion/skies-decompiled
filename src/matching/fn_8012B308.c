@@ -3,49 +3,49 @@ typedef signed int s32;
 typedef unsigned char u8;
 typedef float f32;
 
-typedef struct Vec3f8012B308 {
+typedef struct ShipCompassDialStepVec3f {
     f32 x;
     f32 y;
     f32 z;
-} Vec3f8012B308;
+} ShipCompassDialStepVec3f;
 
 typedef f32 Fn8012B308Matrix[4][4];
 
-typedef struct Fn8012B308Dial {
+typedef struct ShipCompassDialStepDial {
     u8 pad_00[4];
     f32 angle_04;
     f32 value_08;
-} Fn8012B308Dial;
+} ShipCompassDialStepDial;
 
-typedef struct Fn8012B308Needle {
+typedef struct ShipCompassDialStepNeedle {
     u8 pad_00[0x14];
     f32 x_14;
     f32 y_18;
-} Fn8012B308Needle;
+} ShipCompassDialStepNeedle;
 
-typedef struct Fn8012B308Slot {
-    Fn8012B308Needle *needle_00;
-} Fn8012B308Slot;
+typedef struct ShipCompassDialStepSlot {
+    ShipCompassDialStepNeedle *needle_00;
+} ShipCompassDialStepSlot;
 
-typedef struct Fn8012B308Owner {
+typedef struct ShipCompassDialStepOwner {
     u8 pad_00[0x24];
-    Fn8012B308Dial *dial_24;
-    Fn8012B308Slot *slot_28;
-} Fn8012B308Owner;
+    ShipCompassDialStepDial *dial_24;
+    ShipCompassDialStepSlot *slot_28;
+} ShipCompassDialStepOwner;
 
-extern Fn8012B308Owner *ship_status_gauge;
+extern ShipCompassDialStepOwner *ship_status_gauge;
 
 extern void render_matrix_set_identity(Fn8012B308Matrix matrix);
-extern void render_matrix_rotate_about_axis(Fn8012B308Matrix matrix, Vec3f8012B308 *axis, s32 angle);
-extern void render_matrix_transform_point(Fn8012B308Matrix matrix, Vec3f8012B308 *in, Vec3f8012B308 *out);
+extern void render_matrix_rotate_about_axis(Fn8012B308Matrix matrix, ShipCompassDialStepVec3f *axis, s32 angle);
+extern void render_matrix_transform_point(Fn8012B308Matrix matrix, ShipCompassDialStepVec3f *in, ShipCompassDialStepVec3f *out);
 
 void ship_compass_dial_step(s8 step)
 {
     Fn8012B308Matrix matrix;
-    Vec3f8012B308 in;
-    Vec3f8012B308 out;
-    Vec3f8012B308 axis;
-    Fn8012B308Needle *needle;
+    ShipCompassDialStepVec3f in;
+    ShipCompassDialStepVec3f out;
+    ShipCompassDialStepVec3f axis;
+    ShipCompassDialStepNeedle *needle;
     f32 angle;
 
     angle = (-43.5f * (f32)step) / 3.0f;

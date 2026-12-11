@@ -4,12 +4,12 @@ typedef signed short s16;
 typedef unsigned short u16;
 typedef unsigned char u8;
 
-typedef struct Fn8011CA68Clock Fn8011CA68Clock;
-typedef struct Fn8011CA68ClockHolder Fn8011CA68ClockHolder;
-typedef struct Fn8011CA68Owner Fn8011CA68Owner;
-typedef struct Fn8011CA68Data Fn8011CA68Data;
+typedef struct ScreenEffectSnapshotParamsClock ScreenEffectSnapshotParamsClock;
+typedef struct ScreenEffectSnapshotParamsClockHolder ScreenEffectSnapshotParamsClockHolder;
+typedef struct ScreenEffectSnapshotParamsOwner ScreenEffectSnapshotParamsOwner;
+typedef struct ScreenEffectSnapshotParamsData ScreenEffectSnapshotParamsData;
 
-struct Fn8011CA68Clock {
+struct ScreenEffectSnapshotParamsClock {
     u8 pad_00[0x24];
     u32 frame_24;
     u32 frame_28;
@@ -28,17 +28,17 @@ struct Fn8011CA68Clock {
     u32 flag_5C;
 };
 
-struct Fn8011CA68ClockHolder {
+struct ScreenEffectSnapshotParamsClockHolder {
     u8 pad_00[0x10];
-    Fn8011CA68Clock *clock_10;
+    ScreenEffectSnapshotParamsClock *clock_10;
 };
 
-struct Fn8011CA68Owner {
+struct ScreenEffectSnapshotParamsOwner {
     u8 pad_000[0x1C8];
-    Fn8011CA68ClockHolder *clock_holder_1C8;
+    ScreenEffectSnapshotParamsClockHolder *clock_holder_1C8;
 };
 
-struct Fn8011CA68Data {
+struct ScreenEffectSnapshotParamsData {
     u32 flags_00;
     u8 pad_04[0x08 - 0x04];
     u32 frame_08;
@@ -61,10 +61,10 @@ extern float lbl_80349FB0;
 extern const float lbl_80349FB4;
 extern s16 lbl_802B31E8[];
 
-void screen_effect_snapshot_params(Fn8011CA68Owner *owner, Fn8011CA68Data *data)
+void screen_effect_snapshot_params(ScreenEffectSnapshotParamsOwner *owner, ScreenEffectSnapshotParamsData *data)
 {
     float one;
-    Fn8011CA68Clock *clock;
+    ScreenEffectSnapshotParamsClock *clock;
     u8 value_4C;
     u8 value_40;
     u8 value_44;

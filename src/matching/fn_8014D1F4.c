@@ -4,79 +4,79 @@ typedef unsigned int u32;
 typedef signed int s32;
 typedef float f32;
 
-typedef struct Fn8014D1F4Stream {
+typedef struct ShipActorFollowLeaderTaskStream {
     s32 kind;
     u8 pad_004[0x38];
     u32 value_03c;
-} Fn8014D1F4Stream;
+} ShipActorFollowLeaderTaskStream;
 
-typedef struct Fn8014D1F4StreamOwner {
+typedef struct ShipActorFollowLeaderTaskStreamOwner {
     u8 pad_000[0x10];
-    Fn8014D1F4Stream *stream;
-} Fn8014D1F4StreamOwner;
+    ShipActorFollowLeaderTaskStream *stream;
+} ShipActorFollowLeaderTaskStreamOwner;
 
-typedef struct Fn8014D1F4ResourceData {
+typedef struct ShipActorFollowLeaderTaskResourceData {
     u8 pad_000[0x17a];
     u16 id;
     u8 pad_17c[0xc0];
     void *object_23c;
-} Fn8014D1F4ResourceData;
+} ShipActorFollowLeaderTaskResourceData;
 
-typedef struct Fn8014D1F4Resource {
+typedef struct ShipActorFollowLeaderTaskResource {
     u8 pad_000[0x24];
-    Fn8014D1F4ResourceData *data;
-} Fn8014D1F4Resource;
+    ShipActorFollowLeaderTaskResourceData *data;
+} ShipActorFollowLeaderTaskResource;
 
-typedef struct Fn8014D1F4Work {
+typedef struct ShipActorFollowLeaderTaskWork {
     s32 active;
     void *object_004;
-} Fn8014D1F4Work;
+} ShipActorFollowLeaderTaskWork;
 
-typedef struct Fn8014D1F4Context {
+typedef struct ShipActorFollowLeaderTaskContext {
     u8 pad_000[0x100];
     void *resource_100;
     u8 pad_104[0x76];
     u16 id_17a;
     u8 pad_17c[0x4c];
-    Fn8014D1F4StreamOwner *stream_owner_1c8;
+    ShipActorFollowLeaderTaskStreamOwner *stream_owner_1c8;
     u8 pad_1cc[0x1c];
-    Fn8014D1F4Resource *resource_1e8;
+    ShipActorFollowLeaderTaskResource *resource_1e8;
     u8 pad_1ec[0x50];
-    Fn8014D1F4Work *work_23c;
-} Fn8014D1F4Context;
+    ShipActorFollowLeaderTaskWork *work_23c;
+} ShipActorFollowLeaderTaskContext;
 
-typedef struct Fn8014D1F4Self {
+typedef struct ShipActorFollowLeaderTaskSelf {
     u8 pad_000[0x19];
     u8 state_19;
     u8 pad_01a[0xa];
-    Fn8014D1F4Context *context_24;
-} Fn8014D1F4Self;
+    ShipActorFollowLeaderTaskContext *context_24;
+} ShipActorFollowLeaderTaskSelf;
 
 extern char ship_missing_resource_message[];
 extern const f32 lbl_8034A75C;
 
 extern void texture_cache_register_list(void *resource);
-extern void actor_script_state_create(Fn8014D1F4Self *self);
+extern void actor_script_state_create(ShipActorFollowLeaderTaskSelf *self);
 extern void *field_index_spawned_object(u32 id);
 extern void debug_print_compiled_out(char *format, ...);
 extern void *arena_allocate_counted_flagged_list0(u32 count, u32 size);
 extern void *memset(void *dest, int value, unsigned long size);
-extern void actor_switch_motion(s32 target, Fn8014D1F4Context *context, f32 phase);
-extern void ship_context_build_matrix(void *destination, Fn8014D1F4Context *context,
+extern void actor_switch_motion(s32 target, ShipActorFollowLeaderTaskContext *context, f32 phase);
+extern void ship_context_build_matrix(void *destination, ShipActorFollowLeaderTaskContext *context,
                         void *position_offset, void *rotation_offset,
                         void *callback);
-extern s32 script_actor_step(Fn8014D1F4Context *context);
-extern void ship_actor_draw_static(Fn8014D1F4Context *context, void *nested);
+extern s32 script_actor_step(ShipActorFollowLeaderTaskContext *context);
+extern void ship_actor_draw_static(ShipActorFollowLeaderTaskContext *context, void *nested);
 extern void arena_free_list0_clone(void *resource);
-extern void actor_script_state_free(Fn8014D1F4Context *context);
+extern void actor_script_state_free(ShipActorFollowLeaderTaskContext *context);
 extern void texture_cache_release_list(void *resource, s32 mode);
-extern void route_task_release(Fn8014D1F4Self *self);
+extern void route_task_release(ShipActorFollowLeaderTaskSelf *self);
 
-void ship_actor_follow_leader_task(Fn8014D1F4Self *self) {
-    Fn8014D1F4Context *context;
-    Fn8014D1F4Stream *stream;
-    Fn8014D1F4Resource *resource;
-    Fn8014D1F4Work *work;
+void ship_actor_follow_leader_task(ShipActorFollowLeaderTaskSelf *self) {
+    ShipActorFollowLeaderTaskContext *context;
+    ShipActorFollowLeaderTaskStream *stream;
+    ShipActorFollowLeaderTaskResource *resource;
+    ShipActorFollowLeaderTaskWork *work;
     u8 callback[0x40];
 
     context = self->context_24;

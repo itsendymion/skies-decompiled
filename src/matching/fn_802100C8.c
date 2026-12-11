@@ -5,7 +5,7 @@ typedef unsigned short u16;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn802100C8Object {
+typedef struct ScriptObjectQueueTag22Object {
     u32 field_00;
     u32 field_04;
     u16 field_08;
@@ -25,13 +25,13 @@ typedef struct Fn802100C8Object {
     s32 field_38;
     s32 field_3C;
     u32 field_40;
-} Fn802100C8Object;
+} ScriptObjectQueueTag22Object;
 
-typedef struct Fn802100C8Record {
+typedef struct ScriptObjectQueueTag22Record {
     s32 active;
     u32 field_04;
     void* handle;
-    Fn802100C8Object* object_0C;
+    ScriptObjectQueueTag22Object* object_0C;
     u16 field_10;
     u16 field_12;
     u32 field_14;
@@ -40,57 +40,57 @@ typedef struct Fn802100C8Record {
     u32 type;
     u32 identifier;
     u32 taggedId;
-    Fn802100C8Object* object_2C;
-    Fn802100C8Object* object_30;
-} Fn802100C8Record;
+    ScriptObjectQueueTag22Object* object_2C;
+    ScriptObjectQueueTag22Object* object_30;
+} ScriptObjectQueueTag22Record;
 
-typedef struct Fn802100C8EntityState {
+typedef struct ScriptObjectQueueTag22EntityState {
     u32 field_00;
     u32 field_04;
     void* activeObject;
-} Fn802100C8EntityState;
+} ScriptObjectQueueTag22EntityState;
 
-typedef struct Fn802100C8Entity {
+typedef struct ScriptObjectQueueTag22Entity {
     u8 unknown_000[0x1D8];
-    Fn802100C8EntityState* state;
-} Fn802100C8Entity;
+    ScriptObjectQueueTag22EntityState* state;
+} ScriptObjectQueueTag22Entity;
 
-typedef struct Fn802100C8Lookup {
+typedef struct ScriptObjectQueueTag22Lookup {
     u8 unknown_00[0x24];
-    Fn802100C8Entity* entity;
-} Fn802100C8Lookup;
+    ScriptObjectQueueTag22Entity* entity;
+} ScriptObjectQueueTag22Lookup;
 
-typedef struct Fn802100C8Global {
+typedef struct ScriptObjectQueueTag22Global {
     u8 unknown_00[8];
     s16 nextId;
-} Fn802100C8Global;
+} ScriptObjectQueueTag22Global;
 
-extern Fn802100C8Global field_script_state;
-extern Fn802100C8Entity* player_actor;
+extern ScriptObjectQueueTag22Global field_script_state;
+extern ScriptObjectQueueTag22Entity* player_actor;
 extern char lbl_802D6658[];
 
-extern Fn802100C8Lookup* field_index_spawned_object(u32 identifier);
-extern void* script_slot_object_post(Fn802100C8Record* record, u32 identifier);
+extern ScriptObjectQueueTag22Lookup* field_index_spawned_object(u32 identifier);
+extern void* script_slot_object_post(ScriptObjectQueueTag22Record* record, u32 identifier);
 extern void* arena_allocate_counted_list0(u32 count, u32 size);
 extern void debug_print_compiled_out(char* format, ...);
-extern void script_command_post_object(Fn802100C8Record* record, u32 type,
+extern void script_command_post_object(ScriptObjectQueueTag22Record* record, u32 type,
                         u32 identifier, u32 tag, u32 instance,
-                        Fn802100C8Object* object);
-extern void script_task_record_insert(Fn802100C8Record* record);
+                        ScriptObjectQueueTag22Object* object);
+extern void script_task_record_insert(ScriptObjectQueueTag22Record* record);
 
 s32 script_object_queue_tag22(u32 identifier, s32 field_1C, s32 field_38, s32 field_3C,
                 f32 first, f32 second, f32 third) {
-    Fn802100C8Record record;
-    Fn802100C8Record oldRecord;
-    Fn802100C8Object* object;
-    Fn802100C8Entity* entity;
+    ScriptObjectQueueTag22Record record;
+    ScriptObjectQueueTag22Record oldRecord;
+    ScriptObjectQueueTag22Object* object;
+    ScriptObjectQueueTag22Entity* entity;
     u16 shortIdentifier;
 
     shortIdentifier = (u16)identifier;
     if (shortIdentifier == 0xFFFF) {
         entity = player_actor;
     } else {
-        Fn802100C8Lookup* lookup = field_index_spawned_object(shortIdentifier);
+        ScriptObjectQueueTag22Lookup* lookup = field_index_spawned_object(shortIdentifier);
 
         if (lookup == 0) {
             goto create_object;
@@ -109,7 +109,7 @@ s32 script_object_queue_tag22(u32 identifier, s32 field_1C, s32 field_38, s32 fi
     }
 
 create_object:
-    object = arena_allocate_counted_list0(1, sizeof(Fn802100C8Object));
+    object = arena_allocate_counted_list0(1, sizeof(ScriptObjectQueueTag22Object));
     if (object == 0) {
         debug_print_compiled_out(lbl_802D6658);
     }

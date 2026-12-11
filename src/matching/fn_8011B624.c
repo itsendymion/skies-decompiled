@@ -2,13 +2,13 @@ typedef unsigned char u8;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn8011B624Viewport {
+typedef struct FadeWipeResetQuadViewport {
     u8 pad_00[0x28];
     f32 field_28;
     f32 field_2C;
-} Fn8011B624Viewport;
+} FadeWipeResetQuadViewport;
 
-typedef struct Fn8011B624Record {
+typedef struct FadeWipeResetQuadRecord {
     u8 pad_00[0x20];
     f32 field_20;
     u8 pad_24[0x14];
@@ -36,15 +36,15 @@ typedef struct Fn8011B624Record {
     f32 field_8C;
     f32 field_90;
     u32 field_94;
-} Fn8011B624Record;
+} FadeWipeResetQuadRecord;
 
 extern const f32 text_draw_depth;
-extern Fn8011B624Viewport projection_state;
+extern FadeWipeResetQuadViewport projection_state;
 extern const f32 lbl_80349F38;
 extern const f32 lbl_80349F50;
 extern const f32 lbl_80349F54;
 
-void fade_wipe_reset_quad(Fn8011B624Record *record) {
+void fade_wipe_reset_quad(FadeWipeResetQuadRecord *record) {
     f32 scale_x = projection_state.field_28;
     f32 value_x = scale_x * lbl_80349F50;
     f32 value_y = projection_state.field_2C * lbl_80349F54;

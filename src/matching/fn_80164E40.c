@@ -3,14 +3,14 @@ typedef signed int s32;
 typedef unsigned short u16;
 typedef unsigned int u32;
 typedef float f32;
-typedef struct Fn80164E40Resource {
+typedef struct ScriptCmdAnimateToEndResource {
     u32 unknown_00;
     u32 value_04;
-} Fn80164E40Resource;
+} ScriptCmdAnimateToEndResource;
 
-typedef struct Fn80164E40Owner {
+typedef struct ScriptCmdAnimateToEndOwner {
     unsigned char pad_00[0xE8];
-    Fn80164E40Resource *resource_e8;
+    ScriptCmdAnimateToEndResource *resource_e8;
     void *value_ec;
     void *value_f0;
     void *value_f4;
@@ -28,31 +28,31 @@ typedef struct Fn80164E40Owner {
     u32 value_198;
     u32 value_19c;
     f32 value_1a0;
-} Fn80164E40Owner;
+} ScriptCmdAnimateToEndOwner;
 
-typedef struct Fn80164E40Root {
+typedef struct ScriptCmdAnimateToEndRoot {
     unsigned char pad_00[0x1D8];
     struct {
         unsigned char pad_00[8];
-        Fn80164E40Owner *owner_08;
+        ScriptCmdAnimateToEndOwner *owner_08;
     } *child_1D8;
-} Fn80164E40Root;
+} ScriptCmdAnimateToEndRoot;
 
-typedef struct Fn80164E40Event {
+typedef struct ScriptCmdAnimateToEndEvent {
     unsigned char pad_00[0x1C];
     u32 value_1C;
     u32 value_20;
     f32 value_24;
-} Fn80164E40Event;
+} ScriptCmdAnimateToEndEvent;
 __declspec(section ".sdata2") extern const f32 lbl_8034AA80;
 __declspec(section ".sdata2") extern const f32 lbl_8034AA88;
 __declspec(section ".sdata2") extern const f32 lbl_8034AA98;
 __declspec(section ".sdata2") extern const f32 lbl_8034AAAC;
 extern double __fabs(double value);
-extern s32 actor_route_animation(u16, Fn80164E40Owner *, f32);
-extern void *route_chain_list_word(Fn80164E40Owner *, s32);
-s32 script_cmd_animate_to_end(Fn80164E40Root *root, Fn80164E40Event *event) {
-    Fn80164E40Owner *owner = root->child_1D8->owner_08;
+extern s32 actor_route_animation(u16, ScriptCmdAnimateToEndOwner *, f32);
+extern void *route_chain_list_word(ScriptCmdAnimateToEndOwner *, s32);
+s32 script_cmd_animate_to_end(ScriptCmdAnimateToEndRoot *root, ScriptCmdAnimateToEndEvent *event) {
+    ScriptCmdAnimateToEndOwner *owner = root->child_1D8->owner_08;
 
     switch (owner->state_168) {
     case 0: {

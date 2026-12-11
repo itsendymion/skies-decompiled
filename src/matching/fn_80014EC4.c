@@ -2,33 +2,33 @@ typedef signed char s8;
 typedef unsigned char u8;
 typedef unsigned int u32;
 
-typedef struct Fn80014EC4Object {
+typedef struct BattleInputSelectedObjectReadyObject {
     u8 pad_00[0x134];
     u32 field_134;
-} Fn80014EC4Object;
+} BattleInputSelectedObjectReadyObject;
 
-typedef struct Fn80014EC4Child {
+typedef struct BattleInputSelectedObjectReadyChild {
     u8 pad_00[0x4C];
-    Fn80014EC4Object *object_4C;
-} Fn80014EC4Child;
+    BattleInputSelectedObjectReadyObject *object_4C;
+} BattleInputSelectedObjectReadyChild;
 
-typedef struct Fn80014EC4Root {
+typedef struct BattleInputSelectedObjectReadyRoot {
     u8 pad_00[0x24];
-    Fn80014EC4Child *child_24;
-} Fn80014EC4Root;
+    BattleInputSelectedObjectReadyChild *child_24;
+} BattleInputSelectedObjectReadyRoot;
 
-typedef struct Fn80014EC4Input {
+typedef struct BattleInputSelectedObjectReadyInput {
     s8 index_00;
     u8 pad_01[0x47];
     s8 selected_48;
-} Fn80014EC4Input;
+} BattleInputSelectedObjectReadyInput;
 
 extern int battle_resources_ready(void);
-extern Fn80014EC4Root *battle_character_find_by_id(s8 index);
+extern BattleInputSelectedObjectReadyRoot *battle_character_find_by_id(s8 index);
 
-int battle_input_selected_object_ready(Fn80014EC4Input *input)
+int battle_input_selected_object_ready(BattleInputSelectedObjectReadyInput *input)
 {
-    Fn80014EC4Root *root;
+    BattleInputSelectedObjectReadyRoot *root;
     int result;
 
     if (input->selected_48 != input->index_00) {

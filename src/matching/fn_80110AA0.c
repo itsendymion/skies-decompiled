@@ -21,9 +21,9 @@ typedef struct Matrix4x4 {
     f32 m[4][4];
 } Matrix4x4;
 
-typedef struct Fn80110AA0Resource Fn80110AA0Resource;
+typedef struct ShipStopFindAheadResource ShipStopFindAheadResource;
 
-struct Fn80110AA0Resource {
+struct ShipStopFindAheadResource {
     u8 pad_00[0x08];
     u32 field_08;
     u8 pad_0C[0x04];
@@ -35,12 +35,12 @@ struct Fn80110AA0Resource {
     Vec3s32 *rotation_20;
 };
 
-typedef struct Fn80110AA0Link {
+typedef struct ShipStopFindAheadLink {
     u8 pad_00[0x04];
     u32 field_04;
-} Fn80110AA0Link;
+} ShipStopFindAheadLink;
 
-typedef struct Fn80110AA0State {
+typedef struct ShipStopFindAheadState {
     u8 pad_000[0x38];
     f32 field_038;
     f32 field_03C;
@@ -49,15 +49,15 @@ typedef struct Fn80110AA0State {
     u32 field_048;
     u32 field_04C;
     u8 pad_050[0x178];
-    Fn80110AA0Link *link_1C8;
-} Fn80110AA0State;
+    ShipStopFindAheadLink *link_1C8;
+} ShipStopFindAheadState;
 
-typedef struct Fn80110AA0Input {
+typedef struct ShipStopFindAheadInput {
     u8 pad_00[0x18];
     Vec3f *position_18;
     u8 pad_1C[0x04];
     Vec3s32 *rotation_20;
-} Fn80110AA0Input;
+} ShipStopFindAheadInput;
 
 extern u8 lbl_802B30F0[];
 extern const u8 ship_hull_points[];
@@ -65,15 +65,15 @@ extern const f32 lbl_80349D40;
 extern const f32 lbl_80349D44;
 extern const f32 lbl_80349D6C;
 extern const f32 lbl_80349DB4;
-extern Fn80110AA0Resource *selected_stop_volume;
+extern ShipStopFindAheadResource *selected_stop_volume;
 
-extern Fn80110AA0Resource *collision_list_new_box(const void *input);
-extern void collision_list_update_world(Fn80110AA0Resource *resource);
-extern void collision_list_unlink(Fn80110AA0Resource *resource);
-extern Fn80110AA0Resource *collision_list_touch_notify(Fn80110AA0Resource *source);
-extern Fn80110AA0Resource *collision_list_notify_next(Fn80110AA0Resource *source,
-                                       Fn80110AA0Resource *after);
-extern void arena_free_list0(Fn80110AA0Resource *resource);
+extern ShipStopFindAheadResource *collision_list_new_box(const void *input);
+extern void collision_list_update_world(ShipStopFindAheadResource *resource);
+extern void collision_list_unlink(ShipStopFindAheadResource *resource);
+extern ShipStopFindAheadResource *collision_list_touch_notify(ShipStopFindAheadResource *source);
+extern ShipStopFindAheadResource *collision_list_notify_next(ShipStopFindAheadResource *source,
+                                       ShipStopFindAheadResource *after);
+extern void arena_free_list0(ShipStopFindAheadResource *resource);
 
 extern void render_matrix_set_identity(Matrix4x4 *matrix);
 extern void render_matrix_translate(Matrix4x4 *matrix, f32 x, f32 y, f32 z);
@@ -83,18 +83,18 @@ extern f32 vector_normalise(Vec3f *vector);
 extern f32 vector_dot_product(Vec3f *first, Vec3f *second);
 extern double fn_80262990(double value);
 
-Fn80110AA0Resource *ship_stop_find_ahead(Fn80110AA0State *state,
-                                Fn80110AA0Input *input,
+ShipStopFindAheadResource *ship_stop_find_ahead(ShipStopFindAheadState *state,
+                                ShipStopFindAheadInput *input,
                                 s32 angle,
                                 s32 mode) {
     Vec3f output;
     Vec3f position;
     Matrix4x4 matrix;
-    Fn80110AA0Resource *resource;
-    Fn80110AA0Resource *selected;
-    Fn80110AA0Resource *node;
-    Fn80110AA0State *owner = state;
-    Fn80110AA0Input *transform = input;
+    ShipStopFindAheadResource *resource;
+    ShipStopFindAheadResource *selected;
+    ShipStopFindAheadResource *node;
+    ShipStopFindAheadState *owner = state;
+    ShipStopFindAheadInput *transform = input;
     s32 rotation = angle;
     s32 kind = mode;
 

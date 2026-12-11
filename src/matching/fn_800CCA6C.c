@@ -1,28 +1,28 @@
 typedef unsigned int u32;
 typedef signed short s16;
 
-typedef struct Fn800CCA6CRecord {
+typedef struct FieldRecordFindLowestRecord {
     u32 kind_00;
     u32 id_04;
     u32 value_08;
     u32 value_0C;
-} Fn800CCA6CRecord;
+} FieldRecordFindLowestRecord;
 
-typedef struct Fn800CCA6CTable {
-    Fn800CCA6CRecord *records_00;
+typedef struct FieldRecordFindLowestTable {
+    FieldRecordFindLowestRecord *records_00;
     u32 value_04;
     s16 value_08;
     s16 count_0A;
     s16 value_0C;
     s16 value_0E;
-} Fn800CCA6CTable;
+} FieldRecordFindLowestTable;
 
-extern Fn800CCA6CTable field_message_queue;
+extern FieldRecordFindLowestTable field_message_queue;
 extern int field_record_scan_count;
 
-Fn800CCA6CRecord *field_record_find_lowest(u32 kind, u32 id) {
-    Fn800CCA6CRecord *record;
-    Fn800CCA6CRecord *result = 0;
+FieldRecordFindLowestRecord *field_record_find_lowest(u32 kind, u32 id) {
+    FieldRecordFindLowestRecord *record;
+    FieldRecordFindLowestRecord *result = 0;
     u32 bestValue = 0xFFFF;
     s16 count;
 

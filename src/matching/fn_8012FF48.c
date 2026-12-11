@@ -1,15 +1,15 @@
 typedef signed char s8;
 typedef unsigned char u8;
 
-typedef struct Fn8012FF48State {
+typedef struct ShipRankPanelSetRowCountState {
     u8 pad0[0x24];
     u8 *field_24;
     u8 *field_28;
-} Fn8012FF48State;
+} ShipRankPanelSetRowCountState;
 
 extern void *ship_hud_sprites2;
 extern void *ship_hud_sprites3;
-extern Fn8012FF48State *ship_rank_panel;
+extern ShipRankPanelSetRowCountState *ship_rank_panel;
 
 void *sprite_file_find_group(void *arg0, int arg1);
 

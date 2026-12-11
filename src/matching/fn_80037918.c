@@ -3,7 +3,7 @@ typedef unsigned int u32;
 typedef signed short s16;
 typedef signed int s32;
 
-typedef struct Fn80037918Inner {
+typedef struct BattleFieldTransitionStartInner {
     u8 kind_00;
     u8 pad_01[5];
     s16 mode_06;
@@ -11,56 +11,56 @@ typedef struct Fn80037918Inner {
     u8 pad_0A[0x132];
     u8 first_13C[0xC];
     u8 second_148[0xC];
-} Fn80037918Inner;
+} BattleFieldTransitionStartInner;
 
-typedef struct Fn80037918State {
+typedef struct BattleFieldTransitionStartState {
     u8 pad_00[0x4C];
-    Fn80037918Inner *inner_4C;
-} Fn80037918State;
+    BattleFieldTransitionStartInner *inner_4C;
+} BattleFieldTransitionStartState;
 
-typedef struct Fn80037918Object {
+typedef struct BattleFieldTransitionStartObject {
     u8 pad_00[0x24];
-    Fn80037918State *state_24;
-} Fn80037918Object;
+    BattleFieldTransitionStartState *state_24;
+} BattleFieldTransitionStartObject;
 
-typedef struct Fn80037918Payload {
+typedef struct BattleFieldTransitionStartPayload {
     u8 pad_00[8];
-    Fn80037918Object *owner_08;
-} Fn80037918Payload;
+    BattleFieldTransitionStartObject *owner_08;
+} BattleFieldTransitionStartPayload;
 
-typedef struct Fn80037918Task {
+typedef struct BattleFieldTransitionStartTask {
     u8 pad_00[0x24];
-    Fn80037918Payload *payload_24;
-} Fn80037918Task;
+    BattleFieldTransitionStartPayload *payload_24;
+} BattleFieldTransitionStartTask;
 
-typedef struct Fn80037918Header {
+typedef struct BattleFieldTransitionStartHeader {
     u32 words_00[0x19];
-} Fn80037918Header;
+} BattleFieldTransitionStartHeader;
 
-typedef struct Fn80037918Save {
-    Fn80037918Header header_00;
+typedef struct BattleFieldTransitionStartSave {
+    BattleFieldTransitionStartHeader header_00;
     u8 first_64[12][0xC];
     u8 second_F4[12][0xC];
-} Fn80037918Save;
+} BattleFieldTransitionStartSave;
 
-typedef struct Fn80037918Global {
+typedef struct BattleFieldTransitionStartGlobal {
     u8 pad_00[0x1C8];
     s16 field_1C8;
     u8 pad_1CA[2];
     u32 flags_1CC;
-} Fn80037918Global;
+} BattleFieldTransitionStartGlobal;
 
-extern Fn80037918Object *battle_character_tasks[12];
-extern Fn80037918Global battle_state;
+extern BattleFieldTransitionStartObject *battle_character_tasks[12];
+extern BattleFieldTransitionStartGlobal battle_state;
 extern void *task_layer4;
-extern Fn80037918Save *battle_workspace_snapshot;
+extern BattleFieldTransitionStartSave *battle_workspace_snapshot;
 
 extern s32 battle_slot_status_bits(u8 kind, u32 mask);
-extern Fn80037918Task *task_set_task(void *pool, void (*callback)(void));
+extern BattleFieldTransitionStartTask *task_set_task(void *pool, void (*callback)(void));
 extern void battle_field_transition_task(void);
 extern void arena_allocate_filled(void *slot, u32 size, s32 mode);
 extern void arena_free_list0_clone(void *resource);
-extern Fn80037918Header *battle_descriptor_registry_entry(s16 index);
+extern BattleFieldTransitionStartHeader *battle_descriptor_registry_entry(s16 index);
 extern void battle_vector_copy(void *destination, void *source);
 extern void battle_vector_copy_words(void *destination, void *source);
 
@@ -70,7 +70,7 @@ extern void battle_vector_copy_words(void *destination, void *source);
 static inline void restore_all(void)
 {
     s16 i;
-    Fn80037918Inner *inner;
+    BattleFieldTransitionStartInner *inner;
 
     for (i = 0; i < 12; i++) {
         if (battle_character_tasks[i] != 0) {
@@ -91,10 +91,10 @@ static inline void clear_flags(void)
     battle_state.flags_1CC &= ~0x10;
 }
 
-void battle_field_transition_start(Fn80037918Object *object)
+void battle_field_transition_start(BattleFieldTransitionStartObject *object)
 {
-    Fn80037918Inner *inner;
-    Fn80037918Task *task;
+    BattleFieldTransitionStartInner *inner;
+    BattleFieldTransitionStartTask *task;
 
     inner = object->state_24->inner_4C;
     if (battle_slot_status_bits(inner->kind_00, 0x400000) != 0) {

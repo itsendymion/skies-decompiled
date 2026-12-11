@@ -2,19 +2,19 @@ typedef signed short s16;
 typedef unsigned int u32;
 typedef unsigned char u8;
 
-typedef struct Fn8015D910Vec {
+typedef struct ScriptCmdPlaceRotationVec {
     float x;
     float y;
     float z;
-} Fn8015D910Vec;
+} ScriptCmdPlaceRotationVec;
 
-typedef struct Fn8015D910GroundQuery {
-    Fn8015D910Vec vec;
+typedef struct ScriptCmdPlaceRotationGroundQuery {
+    ScriptCmdPlaceRotationVec vec;
     float value;
     s16 valid;
-} Fn8015D910GroundQuery;
+} ScriptCmdPlaceRotationGroundQuery;
 
-typedef struct Fn8015D910Inner {
+typedef struct ScriptCmdPlaceRotationInner {
     u8 pad0[0x38];
     float x;
     float y;
@@ -24,14 +24,14 @@ typedef struct Fn8015D910Inner {
     int rotZ;
     u8 pad50[0x168];
     void *unk1B8;
-} Fn8015D910Inner;
+} ScriptCmdPlaceRotationInner;
 
-typedef struct Fn8015D910Outer {
+typedef struct ScriptCmdPlaceRotationOuter {
     u8 pad0[0x8];
-    Fn8015D910Inner *inner;
-} Fn8015D910Outer;
+    ScriptCmdPlaceRotationInner *inner;
+} ScriptCmdPlaceRotationOuter;
 
-typedef struct Fn8015D910Self {
+typedef struct ScriptCmdPlaceRotationSelf {
     u8 pad0[0x38];
     float x;
     float y;
@@ -41,10 +41,10 @@ typedef struct Fn8015D910Self {
     float prevY;
     float prevZ;
     u8 pad110[0xC8];
-    Fn8015D910Outer *outer;
-} Fn8015D910Self;
+    ScriptCmdPlaceRotationOuter *outer;
+} ScriptCmdPlaceRotationSelf;
 
-typedef struct Fn8015D910Arg {
+typedef struct ScriptCmdPlaceRotationArg {
     u8 pad0[0x1C];
     float x;
     float y;
@@ -53,27 +53,27 @@ typedef struct Fn8015D910Arg {
     float rotY;
     float rotZ;
     u32 unk34;
-} Fn8015D910Arg;
+} ScriptCmdPlaceRotationArg;
 
 extern float lbl_8034AA30;
 extern float lbl_8034AA4C;
 extern float lbl_8034AA50;
 
 extern int ground_floor_position(float *vec, void *arg);
-extern int ground_heights_below(int arg0, Fn8015D910GroundQuery *query, int arg2);
-extern void actor_snap_to_named_floor(Fn8015D910Inner *inner, u32 arg);
-extern void actor_sync_collision_list(Fn8015D910Inner *inner);
+extern int ground_heights_below(int arg0, ScriptCmdPlaceRotationGroundQuery *query, int arg2);
+extern void actor_snap_to_named_floor(ScriptCmdPlaceRotationInner *inner, u32 arg);
+extern void actor_sync_collision_list(ScriptCmdPlaceRotationInner *inner);
 
 /*
  * Script command 4 (actor_message_table): places the target (FLT_MAX keeps x/z,
  * FLT_MIN snaps y to the ground) and sets its rotation from degrees.
  */
-int script_cmd_place_rotation(Fn8015D910Self *self, Fn8015D910Arg *arg) {
-    Fn8015D910Outer *outer = self->outer;
-    Fn8015D910Inner *inner = outer->inner;
+int script_cmd_place_rotation(ScriptCmdPlaceRotationSelf *self, ScriptCmdPlaceRotationArg *arg) {
+    ScriptCmdPlaceRotationOuter *outer = self->outer;
+    ScriptCmdPlaceRotationInner *inner = outer->inner;
     float oldY;
     float value;
-    Fn8015D910GroundQuery groundQuery;
+    ScriptCmdPlaceRotationGroundQuery groundQuery;
 
     if (arg->unk34 != 0x7FFFFFFF) {
         actor_snap_to_named_floor(inner, arg->unk34);

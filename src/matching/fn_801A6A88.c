@@ -11,24 +11,24 @@ typedef struct {
     char pad_0C[0x10];
     f32 add_y;
     f32 sub_z;
-} Fn801A6A88Coords;
+} ListWindowDrawQuantityLabelCoords;
 
 typedef struct {
     char pad_00[0x28];
-    Fn801A6A88Coords *coords;
-} Fn801A6A88Node;
+    ListWindowDrawQuantityLabelCoords *coords;
+} ListWindowDrawQuantityLabelNode;
 
 typedef struct {
     char pad_000[4];
     s16 field_004;
     char pad_006[0x1F2];
-    Fn801A6A88Node *nodes[];
-} Fn801A6A88State;
+    ListWindowDrawQuantityLabelNode *nodes[];
+} ListWindowDrawQuantityLabelState;
 
 typedef struct {
     char pad_00[0x24];
-    Fn801A6A88State *state;
-} Fn801A6A88Obj;
+    ListWindowDrawQuantityLabelState *state;
+} ListWindowDrawQuantityLabelObj;
 
 extern f32 lbl_8034B7B0;
 extern f32 lbl_8034B7B4;
@@ -46,9 +46,9 @@ extern void text_colour_stack_pop(s32 arg0);
 /* Draws the "x quantity" label (Shift-JIS multiplication sign plus a
  * 2-wide number) beside list node arg1 of the item transaction menu.
  */
-void list_window_draw_quantity_label(Fn801A6A88Obj *arg0, u32 arg1, f32 arg2) {
+void list_window_draw_quantity_label(ListWindowDrawQuantityLabelObj *arg0, u32 arg1, f32 arg2) {
     f32 saved = text_style_get_depth();
-    Fn801A6A88Coords *coords;
+    ListWindowDrawQuantityLabelCoords *coords;
 
     text_colour_stack_push();
     /* text colour */

@@ -18,23 +18,23 @@ typedef signed int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn800B6F00Vec3 {
+typedef struct TrailLayoutArcVec3 {
     f32 x;
     f32 y;
     f32 z;
-} Fn800B6F00Vec3;
+} TrailLayoutArcVec3;
 
-typedef struct Fn800B6F00Node {
-    Fn800B6F00Vec3 position_00;
+typedef struct TrailLayoutArcNode {
+    TrailLayoutArcVec3 position_00;
     f32 width_0C;
-    struct Fn800B6F00Node *next_10;
-} Fn800B6F00Node;
+    struct TrailLayoutArcNode *next_10;
+} TrailLayoutArcNode;
 
-typedef struct Fn800B6F00Settings {
+typedef struct TrailLayoutArcSettings {
     u8 pad_00[0x4C];
     u32 target_4C;
     s32 mode_50;
-    Fn800B6F00Vec3 offset_54;
+    TrailLayoutArcVec3 offset_54;
     f32 base_60;
     f32 jitter_64;
     u32 twist_68;
@@ -45,16 +45,16 @@ typedef struct Fn800B6F00Settings {
     u8 pad_9C[0x1C];
     void *attach_B8;
     f32 reach_BC;
-} Fn800B6F00Settings;
+} TrailLayoutArcSettings;
 
-typedef struct Fn800B6F00Container {
+typedef struct TrailLayoutArcContainer {
     u8 pad_00[0x10];
-    Fn800B6F00Settings *settings_10;
-} Fn800B6F00Container;
+    TrailLayoutArcSettings *settings_10;
+} TrailLayoutArcContainer;
 
-typedef struct Fn800B6F00Owner {
+typedef struct TrailLayoutArcOwner {
     u8 pad_000[0x1C8];
-    Fn800B6F00Container *container_1C8;
+    TrailLayoutArcContainer *container_1C8;
     u8 pad_1CC[0x10];
     s32 id_1DC;
     u8 pad_1E0[0x2C];
@@ -62,10 +62,10 @@ typedef struct Fn800B6F00Owner {
     u8 pad_218[0x14];
     u16 count_22C;
     u8 pad_22E[0x1E];
-    Fn800B6F00Vec3 position_24C;
+    TrailLayoutArcVec3 position_24C;
     f32 scale_258;
-    Fn800B6F00Node *nodes_25C;
-} Fn800B6F00Owner;
+    TrailLayoutArcNode *nodes_25C;
+} TrailLayoutArcOwner;
 
 extern f32 trail_arc_bend_vector[4];
 extern const double lbl_80348F50; /* 2.0 */
@@ -81,25 +81,25 @@ extern void vector_rotate_by_angles(const void *input, void *output, s32 x, s32 
 extern void *actor_find_by_id(u32 id);
 extern void *actor_script_target(void *root);
 extern void *actor_node_pose_sample_at(void *object, s32 mode, f32 *first, s32 first_mode, f32 *second, s32 *second_mode, u32 final_mode);
-extern void effect_rotation_from_points(Fn800B6F00Vec3 *from, Fn800B6F00Vec3 *to, u32 *out, s8 mode, u32 mask);
+extern void effect_rotation_from_points(TrailLayoutArcVec3 *from, TrailLayoutArcVec3 *to, u32 *out, s8 mode, u32 mask);
 
 static inline f32 random_unit(void)
 {
     return (1.0f / 32768.0f) * (f32)(s32)game_rand();
 }
 
-void trail_layout_arc(Fn800B6F00Owner *owner)
+void trail_layout_arc(TrailLayoutArcOwner *owner)
 {
     u8 matrix[0x40];
-    Fn800B6F00Vec3 local;
-    Fn800B6F00Vec3 start;
+    TrailLayoutArcVec3 local;
+    TrailLayoutArcVec3 start;
     u32 angles[3];
-    Fn800B6F00Vec3 delta;
-    Fn800B6F00Settings *settings;
-    Fn800B6F00Node *cursor;
+    TrailLayoutArcVec3 delta;
+    TrailLayoutArcSettings *settings;
+    TrailLayoutArcNode *cursor;
     s32 done;
     s32 index;
-    Fn800B6F00Node *node;
+    TrailLayoutArcNode *node;
     s32 missing;
     s32 turn_x;
     s32 turn_y;

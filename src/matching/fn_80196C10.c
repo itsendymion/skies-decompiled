@@ -5,10 +5,10 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef float f32;
 
-typedef struct Fn80196C10Node {
+typedef struct FieldMenuCreateNodes9596Node {
     u8 pad_0[0x24];
     u8 *payload;
-} Fn80196C10Node;
+} FieldMenuCreateNodes9596Node;
 
 extern u8 *field_menu_root;
 extern u8 menu_screen_table[];
@@ -25,16 +25,16 @@ extern void command_row_setup_three_layer_state(void *state, f32 value);
 extern void field_menu_fill_stat_row(s8 slot, s32 value, s8 state);
 extern void menu_output_record_init(void *output, s8 value, s8 index, s8 active, f32 amount);
 extern void *arena_allocate_tracked(s32 size);
-extern Fn80196C10Node *task_set_task(void *owner, void (*callback)(void));
+extern FieldMenuCreateNodes9596Node *task_set_task(void *owner, void (*callback)(void));
 
 /* Creates two task nodes (callbacks label_node_callback / item_panel_run_node, ids 0x95 / 0x96) and publishes them in the
  * menu_screen_table node table slots 0x99/0x9A. Retail loads the table base in the
  * prologue (kept by -opt nopropagation) but uses it only for the second slot. */
 void field_menu_create_nodes_95_96(void) {
-    Fn80196C10Node **table = (Fn80196C10Node **)menu_screen_table;
+    FieldMenuCreateNodes9596Node **table = (FieldMenuCreateNodes9596Node **)menu_screen_table;
 
     {
-        Fn80196C10Node *node;
+        FieldMenuCreateNodes9596Node *node;
         u8 *payload;
         u8 *inner;
 
@@ -74,12 +74,12 @@ void field_menu_create_nodes_95_96(void) {
         *(s32 *)(payload + 0x44) = 0;
         *(u8 *)(payload + 0x49) = 0;
 
-        ((Fn80196C10Node **)menu_screen_table)[0x99] = node;
+        ((FieldMenuCreateNodes9596Node **)menu_screen_table)[0x99] = node;
         *(s32 *)(node->payload + 0x04) = 0x95;
     }
 
     {
-        Fn80196C10Node *node;
+        FieldMenuCreateNodes9596Node *node;
         u8 *payload;
         u8 *inner;
 

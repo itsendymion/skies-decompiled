@@ -3,36 +3,36 @@ typedef signed int s32;
 typedef unsigned int u32;
 typedef unsigned char u8;
 
-typedef struct Fn800A0BA0Record Fn800A0BA0Record;
-typedef struct Fn800A0BA0Descriptor Fn800A0BA0Descriptor;
-typedef struct Fn800A0BA0Triple Fn800A0BA0Triple;
+typedef struct EffectEmitterPoseResolveRecord EffectEmitterPoseResolveRecord;
+typedef struct EffectEmitterPoseResolveDescriptor EffectEmitterPoseResolveDescriptor;
+typedef struct EffectEmitterPoseResolveTriple EffectEmitterPoseResolveTriple;
 
-struct Fn800A0BA0Triple {
+struct EffectEmitterPoseResolveTriple {
     s32 value[3];
 };
 
-struct Fn800A0BA0Record {
+struct EffectEmitterPoseResolveRecord {
     u8 pad_00[0x38];
-    Fn800A0BA0Triple position;
-    Fn800A0BA0Triple rotation;
-    Fn800A0BA0Triple output;
+    EffectEmitterPoseResolveTriple position;
+    EffectEmitterPoseResolveTriple rotation;
+    EffectEmitterPoseResolveTriple output;
     u8 pad_5C[0x58];
-    Fn800A0BA0Triple position_2;
-    Fn800A0BA0Triple rotation_2;
+    EffectEmitterPoseResolveTriple position_2;
+    EffectEmitterPoseResolveTriple rotation_2;
     u8 pad_CC[0xA0];
     s16 enabled;
     u8 pad_16E[0x6A];
-    Fn800A0BA0Descriptor *descriptor;
+    EffectEmitterPoseResolveDescriptor *descriptor;
     u8 pad_1DC[0x30];
-    Fn800A0BA0Triple transformed;
+    EffectEmitterPoseResolveTriple transformed;
     u8 pad_218[0x34];
-    Fn800A0BA0Triple source;
+    EffectEmitterPoseResolveTriple source;
 };
 
-struct Fn800A0BA0Descriptor {
+struct EffectEmitterPoseResolveDescriptor {
     u32 field_00;
-    Fn800A0BA0Record *field_04;
-    Fn800A0BA0Record *field_08;
+    EffectEmitterPoseResolveRecord *field_04;
+    EffectEmitterPoseResolveRecord *field_08;
 };
 
 struct Fn8015F1F0Root;
@@ -50,9 +50,9 @@ extern void render_matrix_pop(void);
 extern void matrix_rotation_angles_zyx(s32 matrix, void *output);
 extern const u32 lbl_802B0EAC[];
 
-void effect_emitter_pose_resolve(Fn800A0BA0Record *state, void *matrix) {
-    Fn800A0BA0Descriptor *descriptor;
-    Fn800A0BA0Record *record;
+void effect_emitter_pose_resolve(EffectEmitterPoseResolveRecord *state, void *matrix) {
+    EffectEmitterPoseResolveDescriptor *descriptor;
+    EffectEmitterPoseResolveRecord *record;
     s32 *source;
     s32 *transformed;
     s16 enabled;
@@ -62,7 +62,7 @@ void effect_emitter_pose_resolve(Fn800A0BA0Record *state, void *matrix) {
         if ((s32)actor_has_script_target((struct Fn8015F1F0Root *)state) != 0) {
             record = descriptor->field_08;
         } else {
-            record = (Fn800A0BA0Record *)state;
+            record = (EffectEmitterPoseResolveRecord *)state;
         }
 
         render_matrix_push();
@@ -85,8 +85,8 @@ void effect_emitter_pose_resolve(Fn800A0BA0Record *state, void *matrix) {
             render_matrix_current_rotate_euler(&record->rotation, 1);
             if (record->rotation.value[2] == 0 ||
                 (record->rotation.value[0] == 0 && record->rotation.value[1] == 0)) {
-                *(Fn800A0BA0Triple *)source = record->position;
-                *(Fn800A0BA0Triple *)transformed = record->rotation;
+                *(EffectEmitterPoseResolveTriple *)source = record->position;
+                *(EffectEmitterPoseResolveTriple *)transformed = record->rotation;
                 if (transformed[0] >= 0x8000) {
                     do {
                         transformed[0] -= 0x10000;
@@ -115,7 +115,7 @@ void effect_emitter_pose_resolve(Fn800A0BA0Record *state, void *matrix) {
                     } while (transformed[2] < -0x8000);
                 }
             } else {
-                *(Fn800A0BA0Triple *)source = record->position;
+                *(EffectEmitterPoseResolveTriple *)source = record->position;
                 matrix_rotation_angles_zyx(0, transformed);
             }
         }

@@ -2,18 +2,18 @@ typedef signed int s32;
 typedef unsigned char u8;
 typedef unsigned int u32;
 
-typedef struct Fn80194150Globals {
+typedef struct SettingsApplyRumbleGlobals {
     char pad_00[0x8B4];
     s32 busy_8B4;
-} Fn80194150Globals;
+} SettingsApplyRumbleGlobals;
 
-typedef struct Fn80194150Probe {
+typedef struct SettingsApplyRumbleProbe {
     char pad_00[0x08];
     s32 ready_08;
-} Fn80194150Probe;
+} SettingsApplyRumbleProbe;
 
-extern Fn80194150Globals menu_page_records;
-extern Fn80194150Probe lbl_80307628;
+extern SettingsApplyRumbleGlobals menu_page_records;
+extern SettingsApplyRumbleProbe lbl_80307628;
 extern u32 event_flag_bits[];
 extern s32 lbl_8034713C;
 extern s32 lbl_80347140;

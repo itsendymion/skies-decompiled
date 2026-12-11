@@ -3,17 +3,17 @@ typedef signed char s8;
 typedef unsigned int u32;
 typedef unsigned char u8;
 
-typedef struct Fn8012FF08Payload {
+typedef struct ShipRankPanelInModes1316Payload {
     u8 pad0;
     u8 kind;
-} Fn8012FF08Payload;
+} ShipRankPanelInModes1316Payload;
 
-typedef struct Fn8012FF08State {
+typedef struct ShipRankPanelInModes1316State {
     u8 pad0[0x24];
-    Fn8012FF08Payload *payload;
-} Fn8012FF08State;
+    ShipRankPanelInModes1316Payload *payload;
+} ShipRankPanelInModes1316State;
 
-extern Fn8012FF08State *ship_rank_panel;
+extern ShipRankPanelInModes1316State *ship_rank_panel;
 
 /* Returns 1 while the ship_rank_panel panel's mode byte (payload +1) is
  * 13, 14, 15 or 16. */

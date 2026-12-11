@@ -11,20 +11,20 @@ typedef struct Vec3 {
     f32 z;
 } Vec3;
 
-typedef struct Fn8011513CObject {
+typedef struct FieldShipPushAxesObject {
     u8 pad_000[0x44];
     Vec3 rotation_044;
     u8 pad_050[0x7c];
     Vec3 axis_0cc;
     Vec3 axis_0d8;
-} Fn8011513CObject;
+} FieldShipPushAxesObject;
 
-typedef struct Fn8011513CResourceState {
+typedef struct FieldShipPushAxesResourceState {
     u8 pad_000[8];
     u32 resource_id_008;
-} Fn8011513CResourceState;
+} FieldShipPushAxesResourceState;
 
-extern Fn8011513CResourceState floor_mesh_id_pair;
+extern FieldShipPushAxesResourceState floor_mesh_id_pair;
 extern s8 script_byte_variables[];
 extern f32 bridge_ship_records[];
 extern const f32 lbl_80349DE8;
@@ -96,7 +96,7 @@ extern f32 vector_dot_product(Vec3 *first, Vec3 *second);
         }                                                                     \
     } while (0)
 
-s32 field_ship_push_axes(Vec3 *position, Fn8011513CObject *object)
+s32 field_ship_push_axes(Vec3 *position, FieldShipPushAxesObject *object)
 {
     u8 query[0x40];
     Vec3 probe_start;

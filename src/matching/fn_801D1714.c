@@ -4,16 +4,16 @@ typedef unsigned char u8;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn801D1714Route {
+typedef struct DeferredReplayFieldListsRoute {
     s32 id_00;
     char pad_04[0x04];
     s8 letter_08;
-} Fn801D1714Route;
+} DeferredReplayFieldListsRoute;
 
 extern s32 deferred_field_list_count;
 extern u8 *video_next_framebuffer;
 extern void *deferred_field_lists[];
-extern Fn801D1714Route party_route;
+extern DeferredReplayFieldListsRoute party_route;
 extern u8 event_flag_bits[];
 extern const f32 route127b_filter_tint;
 extern const f32 route116e_filter_tint;

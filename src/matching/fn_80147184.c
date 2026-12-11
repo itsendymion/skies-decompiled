@@ -3,7 +3,7 @@ typedef signed short s16;
 typedef signed int s32;
 typedef unsigned char u8;
 
-typedef struct Fn80147184Player {
+typedef struct ShipCardApplySpiritCostPlayer {
     u8 pad_00[0x1C];
     s16 hp_1C;
     s16 hpBoost_1E;
@@ -26,22 +26,22 @@ typedef struct Fn80147184Player {
     u8 pad_E0[0x1E];
     s16 luck_FE;
     s16 luckBoost_100;
-} Fn80147184Player;
+} ShipCardApplySpiritCostPlayer;
 
-typedef struct Fn80147184Game {
+typedef struct ShipCardApplySpiritCostGame {
     s16 flags_00;
     s16 flags_02;
     u8 pad_04[0x1C];
-    Fn80147184Player *first_20;
-    Fn80147184Player *second_24;
-} Fn80147184Game;
+    ShipCardApplySpiritCostPlayer *first_20;
+    ShipCardApplySpiritCostPlayer *second_24;
+} ShipCardApplySpiritCostGame;
 
-extern Fn80147184Game *ship_battle_table;
+extern ShipCardApplySpiritCostGame *ship_battle_table;
 extern s8 magic_records[];
 extern s8 ship_item_records[];
 extern s8 crew_records[];
 
-static inline void fn_80147184_boost(Fn80147184Player *player)
+static inline void fn_80147184_boost(ShipCardApplySpiritCostPlayer *player)
 {
     player->hpBoost_1E = player->hp_1C / 2;
     player->hp_1C = player->hp_1C + player->hpBoost_1E;
@@ -59,7 +59,7 @@ static inline void fn_80147184_boost(Fn80147184Player *player)
 
 void ship_card_apply_spirit_cost(s8 *card)
 {
-    Fn80147184Player *player;
+    ShipCardApplySpiritCostPlayer *player;
     s16 *flags;
     s32 item;
 

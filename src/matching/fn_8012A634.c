@@ -4,12 +4,12 @@ typedef unsigned int u32;
 typedef float f32;
 typedef unsigned char u8;
 
-typedef struct Fn8012A634Entry {
+typedef struct ShipBattleSceneResetEntry {
     void *route_0;
     u8 pad_04[0x10];
-} Fn8012A634Entry;
+} ShipBattleSceneResetEntry;
 
-typedef struct Fn8012A634Slot {
+typedef struct ShipBattleSceneResetSlot {
     s32 field_00;
     s32 field_04;
     void *payload_08;
@@ -34,17 +34,17 @@ typedef struct Fn8012A634Slot {
     s32 field_54;
     s32 field_58;
     s32 field_5C;
-} Fn8012A634Slot;
+} ShipBattleSceneResetSlot;
 
-typedef struct Fn8012A634Task {
+typedef struct ShipBattleSceneResetTask {
     u8 pad_00[0x24];
     s32 *state_24;
-} Fn8012A634Task;
+} ShipBattleSceneResetTask;
 
 extern u8 party_route[];
 extern u32 event_flag_bits[];
-extern Fn8012A634Entry ship_crew_entries[];
-extern Fn8012A634Slot ship_route_table[];
+extern ShipBattleSceneResetEntry ship_crew_entries[];
+extern ShipBattleSceneResetSlot ship_route_table[];
 extern s8 script_byte_variables[];
 extern char ship_route_entries_file[];
 
@@ -58,7 +58,7 @@ extern s32 ship_turn_counter;
 extern s32 ship_rounds_elapsed;
 extern s32 ship_round_counter;
 extern s32 ship_route_entry_index;
-extern Fn8012A634Task *ship_scene_camera;
+extern ShipBattleSceneResetTask *ship_scene_camera;
 extern s32 lbl_8034728C;
 extern s32 ship_route_record_count;
 extern s32 ship_route_timeline_idle;
@@ -77,7 +77,7 @@ extern void ship_route_scene_reset_globals(void);
 extern void ship_route_file_load(void);
 extern void field_camera_task_create(void);
 extern void ship_scripted_camera(void);
-extern Fn8012A634Task *task_create_after_parent(void *manager, void (*callback)(void));
+extern ShipBattleSceneResetTask *task_create_after_parent(void *manager, void (*callback)(void));
 extern void *arena_allocate_counted_flagged_list0(s32 count, s32 size);
 extern void ship_battle_allocate_state(void);
 extern void ship_route_owners_init(void);

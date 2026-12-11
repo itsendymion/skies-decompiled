@@ -4,33 +4,33 @@ typedef signed int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn80008C68Actor {
+typedef struct BattleCommandIsOfferedActor {
     u8 player_id;
     u8 pad_01[0xeb];
     u32 flags_ec;
     u8 pad_f0[0x74];
     f32 speed_164;
-} Fn80008C68Actor;
+} BattleCommandIsOfferedActor;
 
-typedef struct Fn80008C68State {
+typedef struct BattleCommandIsOfferedState {
     u8 pad_00[0x4c];
-    Fn80008C68Actor *actor;
-} Fn80008C68State;
+    BattleCommandIsOfferedActor *actor;
+} BattleCommandIsOfferedState;
 
-typedef struct Fn80008C68Obj {
+typedef struct BattleCommandIsOfferedObj {
     u8 pad_00[0x24];
-    Fn80008C68State *state;
-} Fn80008C68Obj;
+    BattleCommandIsOfferedState *state;
+} BattleCommandIsOfferedObj;
 
 extern void *lbl_80347394;
 extern s32 current_battle_phase;
 __declspec(section ".sdata2") extern const f32 lbl_80348070;
 
-extern s8 battle_actor_classify_state_record(Fn80008C68Actor *actor);
+extern s8 battle_actor_classify_state_record(BattleCommandIsOfferedActor *actor);
 extern s32 battle_slot_status_bits(u8 player_id, s32 mask);
 
-s32 battle_command_is_offered(s32 action, Fn80008C68Obj *obj) {
-    Fn80008C68Actor *actor = obj->state->actor;
+s32 battle_command_is_offered(s32 action, BattleCommandIsOfferedObj *obj) {
+    BattleCommandIsOfferedActor *actor = obj->state->actor;
 
     if ((s8)actor->player_id >= 12) {
         return 1;

@@ -1,19 +1,19 @@
 #include "fn_801CD_family_common.h"
 
-typedef struct Fn801CC6BCEntry {
+typedef struct EffectDrawStripOrLoopEntry {
     u8 pad_00[8];
     f32 value_08;
-} Fn801CC6BCEntry;
+} EffectDrawStripOrLoopEntry;
 
-typedef struct Fn801CC6BCResource {
+typedef struct EffectDrawStripOrLoopResource {
     u8 pad_00[4];
     u32 count_04;
-} Fn801CC6BCResource;
+} EffectDrawStripOrLoopResource;
 
-extern void render_texture_select_list(Fn801CC6BCResource *resource);
+extern void render_texture_select_list(EffectDrawStripOrLoopResource *resource);
 extern void render_texture_bind_current_list(s16 index);
 typedef struct Geometry {
-    Fn801CC6BCEntry *vertices;
+    EffectDrawStripOrLoopEntry *vertices;
 } Geometry;
 
 /* The route state occupies 0x14 bytes; only its first field is read here. */
@@ -25,11 +25,11 @@ extern RouteState party_route;
 extern void line_mesh_draw_strip_or_loop(Geometry *geometry, s32 count, u32 mode);
 
 void effect_draw_strip_or_loop(Geometry *geometry, s32 count, u32 mode, s32 flags,
-    Fn801CC6BCResource *resource, s16 index) {
+    EffectDrawStripOrLoopResource *resource, s16 index) {
     f32 average;
     s32 i;
     s16 selected;
-    Fn801CC6BCEntry *entries;
+    EffectDrawStripOrLoopEntry *entries;
 
     if (count <= 0) {
         return;

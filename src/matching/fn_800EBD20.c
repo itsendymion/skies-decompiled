@@ -6,12 +6,12 @@ typedef unsigned short u16;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn800EBD20Tween {
+typedef struct SonarMapSetupTween {
     u32 flags_00;
     u8 pad_04[0x4C];
-} Fn800EBD20Tween;
+} SonarMapSetupTween;
 
-typedef struct Fn800EBD20State {
+typedef struct SonarMapSetupState {
     u32 mode_00;
     u8 pad_04[0x4];
     s16 value_08;
@@ -20,12 +20,12 @@ typedef struct Fn800EBD20State {
     u8 pad_0E[0x1C96 - 0x0E];
     s16 selection_1C96;
     u8 vector_1C98[0x50];
-    Fn800EBD20Tween scalar_1CE8;
+    SonarMapSetupTween scalar_1CE8;
     u8 pad_1D38[0x4C38 - 0x1D38];
     u8 slots_4C38[0x120];
-} Fn800EBD20State;
+} SonarMapSetupState;
 
-typedef struct Fn800EBD20Grid {
+typedef struct SonarMapSetupGrid {
     s16 ready_00;
     u8 pad_02[0x12];
     s16 value_14;
@@ -33,35 +33,35 @@ typedef struct Fn800EBD20Grid {
     u8 cells_2C[8][9];
     s16 value_74;
     u8 pad_76[2];
-} Fn800EBD20Grid;
+} SonarMapSetupGrid;
 
-typedef struct Fn800EBD20Marker {
+typedef struct SonarMapSetupMarker {
     s16 shown_00;
     u8 pad_02[2];
     s32 row_04;
     s32 column_08;
-} Fn800EBD20Marker;
+} SonarMapSetupMarker;
 
-typedef struct Fn800EBD20Resource {
+typedef struct SonarMapSetupResource {
     u8 pad_00[0x20];
     void *table_20;
-} Fn800EBD20Resource;
+} SonarMapSetupResource;
 
-typedef struct Fn800EBD20Handle {
+typedef struct SonarMapSetupHandle {
     u8 pad_00[4];
-    Fn800EBD20Resource *resource_04;
-} Fn800EBD20Handle;
+    SonarMapSetupResource *resource_04;
+} SonarMapSetupHandle;
 
 extern char lbl_802B1CC0[];
-extern Fn800EBD20Handle *sonar_map_model;
-extern Fn800EBD20State *sonar_map_data;
-extern Fn800EBD20Grid sonar_map_grid;
+extern SonarMapSetupHandle *sonar_map_model;
+extern SonarMapSetupState *sonar_map_data;
+extern SonarMapSetupGrid sonar_map_grid;
 extern s16 sonar_map_cell_event_flags[8][9];
-extern Fn800EBD20Marker sonar_map_markers[3];
+extern SonarMapSetupMarker sonar_map_markers[3];
 extern u32 event_flag_bits[];
 extern u8 script_byte_variables[];
 
-extern Fn800EBD20Handle *model_load_with_textures(char *name);
+extern SonarMapSetupHandle *model_load_with_textures(char *name);
 extern void texture_cache_register_list(void *table);
 extern void *memset(void *destination, int value, unsigned long size);
 extern void stepped_values_start_four(void *tween, u32 frames, s32 mode, f32 a, f32 b, f32 c, f32 d, f32 e, f32 f,
@@ -92,7 +92,7 @@ void sonar_map_setup(void)
     sonar_map_model = model_load_with_textures(lbl_802B1CC0);
     texture_cache_register_list(sonar_map_model->resource_04->table_20);
     if (sonar_map_data->mode_00 == 0) {
-        memset(&sonar_map_grid, 0, sizeof(Fn800EBD20Grid));
+        memset(&sonar_map_grid, 0, sizeof(SonarMapSetupGrid));
         for (i = 0; i < 8; i++) {
             for (j = 0; j < 9; j++) {
                 if (sonar_map_cell_event_flags[i][j] != -1 && event_flag(sonar_map_cell_event_flags[i][j])) {

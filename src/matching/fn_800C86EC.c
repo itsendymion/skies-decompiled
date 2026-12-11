@@ -3,10 +3,10 @@ typedef unsigned int u32;
 typedef unsigned char u8;
 typedef float f32;
 
-typedef struct Fn800C86ECTask Fn800C86ECTask;
-typedef void (*Fn800C86ECCallback)(Fn800C86ECTask* task);
+typedef struct MapCellRunObjectsTask MapCellRunObjectsTask;
+typedef void (*Fn800C86ECCallback)(MapCellRunObjectsTask* task);
 
-struct Fn800C86ECTask {
+struct MapCellRunObjectsTask {
     Fn800C86ECCallback callback_00;
     u8 pad_04[0x14];
     u8 flags_18;
@@ -15,22 +15,22 @@ struct Fn800C86ECTask {
     u8 pad_24[0x29C];
 };
 
-typedef struct Fn800C86ECCount {
+typedef struct MapCellRunObjectsCount {
     u32 count_00;
-} Fn800C86ECCount;
+} MapCellRunObjectsCount;
 
-typedef struct Fn800C86ECState {
+typedef struct MapCellRunObjectsState {
     u8 pad_00[0x10];
-    Fn800C86ECCount* count_10;
+    MapCellRunObjectsCount* count_10;
     u8 pad_14[0x04];
-    Fn800C86ECTask* tasks_18;
-} Fn800C86ECState;
+    MapCellRunObjectsTask* tasks_18;
+} MapCellRunObjectsState;
 
 extern const f32 lbl_80349154;
-extern void task_queue_by_priority(Fn800C86ECTask* task);
+extern void task_queue_by_priority(MapCellRunObjectsTask* task);
 
-s32 map_cell_run_objects(Fn800C86ECState* state, s32 expire_negative) {
-    Fn800C86ECTask* task;
+s32 map_cell_run_objects(MapCellRunObjectsState* state, s32 expire_negative) {
+    MapCellRunObjectsTask* task;
     u32 index;
     s32 active;
 

@@ -2,29 +2,29 @@ typedef signed char s8;
 typedef signed int s32;
 typedef unsigned int u32;
 
-typedef struct Fn8002F188Inner {
+typedef struct BattleActorCollectFlagsInner {
     s8 value_00;
     unsigned char pad_01[0xF3];
     u32 result_F4;
     unsigned char pad_F8[0xE4];
     void *resource_1DC;
-} Fn8002F188Inner;
+} BattleActorCollectFlagsInner;
 
-typedef struct Fn8002F188Middle {
+typedef struct BattleActorCollectFlagsMiddle {
     unsigned char pad_00[0x3C];
     u32 flags_3C;
     unsigned char pad_40[0x0C];
-    Fn8002F188Inner *inner_4C;
-} Fn8002F188Middle;
+    BattleActorCollectFlagsInner *inner_4C;
+} BattleActorCollectFlagsMiddle;
 
-typedef struct Fn8002F188Root {
+typedef struct BattleActorCollectFlagsRoot {
     unsigned char pad_00[0x24];
-    Fn8002F188Middle *middle_24;
-} Fn8002F188Root;
+    BattleActorCollectFlagsMiddle *middle_24;
+} BattleActorCollectFlagsRoot;
 
-extern struct Fn8002F188Global {
+extern struct BattleActorCollectFlagsGlobal {
     unsigned char pad_00[0x24];
-    Fn8002F188Middle *middle_24;
+    BattleActorCollectFlagsMiddle *middle_24;
 } *lbl_80347394;
 
 extern int battle_slot_status_bits(s8 value, int mask);
@@ -32,9 +32,9 @@ extern int battle_slot_status_bits(s8 value, int mask);
 /* ORs response bits (0x80000000..0x01000000) into *result for the actor under
    root->+0x24->+0x4C and caches the word in the actor's +0xF4. The source is
    per-actor flags (battle_slot_status_bits) when resource_1DC is set, else global flags. */
-void battle_actor_collect_flags(Fn8002F188Root *root, s32 *result)
+void battle_actor_collect_flags(BattleActorCollectFlagsRoot *root, s32 *result)
 {
-    Fn8002F188Inner *inner = root->middle_24->inner_4C;
+    BattleActorCollectFlagsInner *inner = root->middle_24->inner_4C;
     int value = inner->value_00;
 
     /* battle_slot_status_bits: battle_members[value]->+0x1C & mask (0 if index >= 12). */

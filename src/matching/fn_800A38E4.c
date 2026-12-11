@@ -3,57 +3,57 @@ typedef unsigned int u32;
 typedef unsigned char u8;
 typedef signed short s16;
 
-typedef struct Fn800A38E4Entry {
+typedef struct SwitchObjectsAdvanceTwinEntry {
     u32 resource_id;
     u32 route_id;
-} Fn800A38E4Entry;
+} SwitchObjectsAdvanceTwinEntry;
 
-typedef struct Fn800A38E4List {
+typedef struct SwitchObjectsAdvanceTwinList {
     s32 count;
     u32 state;
-    Fn800A38E4Entry entries[1];
-} Fn800A38E4List;
+    SwitchObjectsAdvanceTwinEntry entries[1];
+} SwitchObjectsAdvanceTwinList;
 
-typedef struct Fn800A38E4Group {
+typedef struct SwitchObjectsAdvanceTwinGroup {
     u8 pad_00[0x10];
-    Fn800A38E4List *list_10;
-} Fn800A38E4Group;
+    SwitchObjectsAdvanceTwinList *list_10;
+} SwitchObjectsAdvanceTwinGroup;
 
-typedef struct Fn800A38E4Resource {
+typedef struct SwitchObjectsAdvanceTwinResource {
     u8 pad_00[0x1FA];
     u8 handled_1FA;
     u8 pad_1FB[0x71];
     u8 ready_26C;
-} Fn800A38E4Resource;
+} SwitchObjectsAdvanceTwinResource;
 
-typedef struct Fn800A38E4Ship {
+typedef struct SwitchObjectsAdvanceTwinShip {
     u8 pad_00[0x19];
     u8 state_19;
     u8 pad_1A[0xA];
-    Fn800A38E4Resource *resource_24;
-} Fn800A38E4Ship;
+    SwitchObjectsAdvanceTwinResource *resource_24;
+} SwitchObjectsAdvanceTwinShip;
 
-typedef struct Fn800A38E4Owner {
+typedef struct SwitchObjectsAdvanceTwinOwner {
     u8 pad_000[0x1C8];
-    Fn800A38E4Group *group_1C8;
+    SwitchObjectsAdvanceTwinGroup *group_1C8;
     u8 pad_1CC[0x10];
     u32 route_base_1DC;
     u8 pad_1E0[0x1C];
     s16 current_1FC;
     s16 limit_1FE;
-} Fn800A38E4Owner;
+} SwitchObjectsAdvanceTwinOwner;
 
 extern int __cntlzw(u32 value);
-extern Fn800A38E4Ship *field_index_spawned_object(u32 id);
+extern SwitchObjectsAdvanceTwinShip *field_index_spawned_object(u32 id);
 
-s32 switch_objects_advance_twin(Fn800A38E4Owner *owner) {
+s32 switch_objects_advance_twin(SwitchObjectsAdvanceTwinOwner *owner) {
     s32 limit;
-    Fn800A38E4Entry *entry;
+    SwitchObjectsAdvanceTwinEntry *entry;
     u8 *route_base;
-    Fn800A38E4List *list;
+    SwitchObjectsAdvanceTwinList *list;
     s32 i;
-    Fn800A38E4Ship *ship;
-    Fn800A38E4Resource *resource;
+    SwitchObjectsAdvanceTwinShip *ship;
+    SwitchObjectsAdvanceTwinResource *resource;
     u32 active;
 
     list = owner->group_1C8->list_10;

@@ -2,21 +2,21 @@ typedef signed int s32;
 typedef unsigned char u8;
 typedef float f32;
 
-typedef struct Fn801A5FD8Scale {
+typedef struct SaveDisplayDrawChoiceBoxScale {
     unsigned char pad_00[0x18];
     f32 field_18;
-} Fn801A5FD8Scale;
+} SaveDisplayDrawChoiceBoxScale;
 
-typedef struct Fn801A5FD8Parent {
+typedef struct SaveDisplayDrawChoiceBoxParent {
     unsigned char pad_00[0x24];
-    Fn801A5FD8Scale *scale_24;
-} Fn801A5FD8Parent;
+    SaveDisplayDrawChoiceBoxScale *scale_24;
+} SaveDisplayDrawChoiceBoxParent;
 
-typedef struct Fn801A5FD8Payload24 {
+typedef struct SaveDisplayDrawChoiceBoxPayload24 {
     u8 mode;
-} Fn801A5FD8Payload24;
+} SaveDisplayDrawChoiceBoxPayload24;
 
-typedef struct Fn801A5FD8Payload28 {
+typedef struct SaveDisplayDrawChoiceBoxPayload28 {
     f32 field_00;
     f32 width;
     unsigned char pad_08[0x1c];
@@ -29,18 +29,18 @@ typedef struct Fn801A5FD8Payload28 {
     void *field_4c;
     u8 pad_50[4];
     unsigned short selector;
-} Fn801A5FD8Payload28;
+} SaveDisplayDrawChoiceBoxPayload28;
 
-typedef struct Fn801A5FD8 {
+typedef struct SaveDisplayDrawChoiceBoxRecord {
     unsigned char pad_00[0x08];
-    Fn801A5FD8Parent *parent_08;
+    SaveDisplayDrawChoiceBoxParent *parent_08;
     unsigned char pad_0c[0x0c];
     u8 flags_18;
     u8 state_19;
     unsigned char pad_1a[0x0a];
-    Fn801A5FD8Payload24 *payload_24;
-    Fn801A5FD8Payload28 *payload_28;
-} Fn801A5FD8;
+    SaveDisplayDrawChoiceBoxPayload24 *payload_24;
+    SaveDisplayDrawChoiceBoxPayload28 *payload_28;
+} SaveDisplayDrawChoiceBoxRecord;
 
 extern char lbl_802B4A00[];
 typedef struct DrawChoice { void *resource; void *flags; } DrawChoice;
@@ -48,8 +48,8 @@ extern int memory_card_probe_status(unsigned short selector);
 extern const f32 lbl_8034B790, lbl_8034B794;
 extern char lbl_803082D0[];
 
-extern void panel_record_step(Fn801A5FD8Payload28 *arg0);
-extern void panel_record_update_corners(Fn801A5FD8Payload28 *arg0);
+extern void panel_record_step(SaveDisplayDrawChoiceBoxPayload28 *arg0);
+extern void panel_record_update_corners(SaveDisplayDrawChoiceBoxPayload28 *arg0);
 extern void menu_sprites_draw_run(
     void *arg0,
     void *arg1,
@@ -65,8 +65,8 @@ extern void text_style_set_colour(s32 arg0);
 extern void text_colour_stack_pop(s32 arg0);
 extern void text_colour_stack_push(void);
 
-void save_display_draw_choice_box(Fn801A5FD8 *self) {
-    Fn801A5FD8Payload28 *payload;
+void save_display_draw_choice_box(SaveDisplayDrawChoiceBoxRecord *self) {
+    SaveDisplayDrawChoiceBoxPayload28 *payload;
     f32 x;
     f32 y;
     f32 saved;
@@ -107,7 +107,7 @@ void save_display_draw_choice_box(Fn801A5FD8 *self) {
                 self->payload_28->field_34 = lbl_8034B794;
             }
             {
-                Fn801A5FD8Payload28 *current = self->payload_28;
+                SaveDisplayDrawChoiceBoxPayload28 *current = self->payload_28;
 
                 choices = (DrawChoice (*)[2])(resources + 0x12C);
                 position = &current->field_24;

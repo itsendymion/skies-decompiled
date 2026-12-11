@@ -20,13 +20,13 @@ typedef struct Rotation {
 
 /* Matching-only layout (as in camera_orbit_toward_reference): the callee writes the eye point and the
  * rotation angles into one address-taken block of 0x24 bytes. */
-typedef struct Fn8022D384Work {
+typedef struct CameraDispatchAndUpdateWork {
     Vec3f point;
     Rotation angles;
     Vec3f reserved;
-} Fn8022D384Work;
+} CameraDispatchAndUpdateWork;
 
-typedef struct Fn8022D384Camera {
+typedef struct CameraDispatchAndUpdateCamera {
     s32 mode_00;
     u8 pad_04[4];
     Vec3f *eye_08;
@@ -40,35 +40,35 @@ typedef struct Fn8022D384Camera {
     s32 steps_4C;
     f32 current_50;
     f32 target_54;
-} Fn8022D384Camera;
+} CameraDispatchAndUpdateCamera;
 
-typedef struct Fn8022D384Config {
+typedef struct CameraDispatchAndUpdateConfig {
     u8 pad_00[0xC];
     f32 radius_0C;
     u8 pad_10[0xC];
     Vec3f offset_1C;
     u32 roll_28;
     f32 fov_2C;
-} Fn8022D384Config;
+} CameraDispatchAndUpdateConfig;
 
-typedef struct Fn8022D384View {
+typedef struct CameraDispatchAndUpdateView {
     u8 pad_00[0x18];
     f32 scale_18;
     u8 pad_1C[0xC];
     f32 width_28;
-} Fn8022D384View;
+} CameraDispatchAndUpdateView;
 
-typedef struct Fn8022D384Output {
+typedef struct CameraDispatchAndUpdateOutput {
     Vec3f position;
     u8 matrix_0C[0xC];
     u16 flags_18;
     s16 angle_1A;
-} Fn8022D384Output;
+} CameraDispatchAndUpdateOutput;
 
-extern Fn8022D384Camera live_camera;
-extern Fn8022D384Config camera_active_request;
-extern Fn8022D384View camera_projection;
-extern Fn8022D384Output camera_view;
+extern CameraDispatchAndUpdateCamera live_camera;
+extern CameraDispatchAndUpdateConfig camera_active_request;
+extern CameraDispatchAndUpdateView camera_projection;
+extern CameraDispatchAndUpdateOutput camera_view;
 extern f32 camera_field_of_view;
 extern u32 render_matrix_depth;
 extern u32 matrix_stack_base;
@@ -85,14 +85,14 @@ extern void render_matrix_set_identity(void *matrix);
 extern void render_camera_look_through(Vec3f *position);
 extern void motion_sample_vectors_and_angles(Vec3f *eye, Rotation *rotation, f32 fov);
 extern f32 render_math_angle_function(s32 angle);
-extern void view_set_projection_centre(Fn8022D384View *view);
+extern void view_set_projection_centre(CameraDispatchAndUpdateView *view);
 extern f32 math_signed_sqrt(f32 value);
 extern f64 fn_802629B0(f32 y, f32 x);
-extern u32 camera_orbit_with_rig_yaw(Vec3f *position, Vec3f *target, Rotation *rotation, Fn8022D384Config *camera);
-extern u32 camera_orbit_toward_reference(Vec3f *position, Vec3f *target, Rotation *rotation, Fn8022D384Config *camera);
-extern s32 camera_place_ship_relative(Vec3f *position, Vec3f *target, Rotation *rotation, Fn8022D384Config *camera);
+extern u32 camera_orbit_with_rig_yaw(Vec3f *position, Vec3f *target, Rotation *rotation, CameraDispatchAndUpdateConfig *camera);
+extern u32 camera_orbit_toward_reference(Vec3f *position, Vec3f *target, Rotation *rotation, CameraDispatchAndUpdateConfig *camera);
+extern s32 camera_place_ship_relative(Vec3f *position, Vec3f *target, Rotation *rotation, CameraDispatchAndUpdateConfig *camera);
 extern void camera_keep_outside_radius(Vec3f *out, Vec3f *position, f32 radius);
-extern void camera_offset_eye(Vec3f *output, Fn8022D384Camera *camera, Rotation *rotation);
+extern void camera_offset_eye(Vec3f *output, CameraDispatchAndUpdateCamera *camera, Rotation *rotation);
 extern void rotation_turn_fixed_vector(void *matrix, Rotation *rotation);
 
 #define APPLY_FOV(value)                                                                   \
@@ -111,9 +111,9 @@ extern void rotation_turn_fixed_vector(void *matrix, Rotation *rotation);
     }
 
 u32 camera_dispatch_and_update(void) {
-    Fn8022D384Work work;
+    CameraDispatchAndUpdateWork work;
     Rotation angles;
-    Fn8022D384Camera *camera;
+    CameraDispatchAndUpdateCamera *camera;
     Vec3f *eye;
     u32 result;
     f32 fov;

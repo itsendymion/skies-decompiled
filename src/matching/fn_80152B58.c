@@ -6,33 +6,33 @@ typedef unsigned short u16;
 typedef float f32;
 typedef double f64;
 
-typedef struct Fn80152B58Root {
+typedef struct ShipEffectSlotBindRoot {
     u8 pad_000[0x10];
     void *data_10;
-} Fn80152B58Root;
+} ShipEffectSlotBindRoot;
 
-typedef struct Fn80152B58Animation {
+typedef struct ShipEffectSlotBindAnimation {
     u8 pad_000[0x44];
     f32 x_044;
     f32 y_048;
     f32 z_04C;
-} Fn80152B58Animation;
+} ShipEffectSlotBindAnimation;
 
-typedef struct Fn80152B58Model {
+typedef struct ShipEffectSlotBindModel {
     u8 pad_000[0x1C8];
-    Fn80152B58Animation *animation_1C8;
+    ShipEffectSlotBindAnimation *animation_1C8;
     u8 pad_1CC[0x18];
     s32 value_1E4;
     u8 pad_1E8[0x0A];
     s8 enabled_1F2;
-} Fn80152B58Model;
+} ShipEffectSlotBindModel;
 
-typedef struct Fn80152B58Object {
+typedef struct ShipEffectSlotBindObject {
     u8 pad_000[0x24];
-    Fn80152B58Model *model_024;
-} Fn80152B58Object;
+    ShipEffectSlotBindModel *model_024;
+} ShipEffectSlotBindObject;
 
-typedef struct Fn80152B58Self {
+typedef struct ShipEffectSlotBindSelf {
     s32 value_000;
     s32 value_004;
     s32 mode_008;
@@ -41,7 +41,7 @@ typedef struct Fn80152B58Self {
     f32 z_014;
     u8 pad_018[0x0C];
     u32 resource_024;
-    Fn80152B58Object *object_028;
+    ShipEffectSlotBindObject *object_028;
     s32 active_02C;
     s32 resource_a_030;
     s32 handle_a_034;
@@ -59,9 +59,9 @@ typedef struct Fn80152B58Self {
     void *handle_d_064;
     s32 value_068;
     void *state_06C;
-} Fn80152B58Self;
+} ShipEffectSlotBindSelf;
 
-extern Fn80152B58Root *route_owners[2];
+extern ShipEffectSlotBindRoot *route_owners[2];
 extern const f32 lbl_8034A8A8;
 extern const f32 lbl_8034A8B8;
 extern const f64 lbl_8034A8C0;
@@ -73,9 +73,9 @@ extern s32 sync_sequence_destroy(u16 handle);
 extern void *effect_manager_copy(u16 resource, u16 handle);
 extern void ship_display_control_configure_emitter(void *state, void *data, s32 mode,
                         s32 resource_c, s32 resource_e, s32 value,
-                        Fn80152B58Object *object);
+                        ShipEffectSlotBindObject *object);
 
-void ship_effect_slot_bind(Fn80152B58Self *self, s32 value, s32 value_2,
+void ship_effect_slot_bind(ShipEffectSlotBindSelf *self, s32 value, s32 value_2,
                   s32 value_3, s32 mode, s32 resource_object,
                   s32 resource_b, s32 resource_a, s32 resource_c,
                   s32 resource_d, s32 resource_e, s32 unused)
@@ -154,7 +154,7 @@ void ship_effect_slot_bind(Fn80152B58Self *self, s32 value, s32 value_2,
             self->z_014 = lbl_8034A8B8;
         } else {
             self->resource_024 = resource_object;
-            self->object_028 = (Fn80152B58Object *)resource_handle;
+            self->object_028 = (ShipEffectSlotBindObject *)resource_handle;
             self->object_028->model_024->value_1E4 = value_3;
             if (self->object_028->model_024->enabled_1F2 != 0) {
                 ship_resource_hook_loaded_empty(resource_object);

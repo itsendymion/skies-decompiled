@@ -4,43 +4,43 @@ typedef signed int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn801C3C40List {
+typedef struct MenuDrawNumberSpritesList {
     void *sources;
     void *models;
     u32 count;
-} Fn801C3C40List;
+} MenuDrawNumberSpritesList;
 
-typedef struct Fn801C3C40Draw {
-    Fn801C3C40List *list;
+typedef struct MenuDrawNumberSpritesDraw {
+    MenuDrawNumberSpritesList *list;
     f32 z;
     f32 rgb;
     f32 alpha;
     void *resource;
     u32 color_source;
     u16 flags;
-} Fn801C3C40Draw;
+} MenuDrawNumberSpritesDraw;
 
-typedef struct Fn801C3C40Resources {
+typedef struct MenuDrawNumberSpritesResources {
     u8 pad_00[8];
     void *resource_08;
     u8 pad_0C[8];
     void *tables_14[5];
-} Fn801C3C40Resources;
+} MenuDrawNumberSpritesResources;
 
-typedef struct Fn801C3C40Glyph {
+typedef struct MenuDrawNumberSpritesGlyph {
     u16 slot;
     u16 index;
-} Fn801C3C40Glyph;
+} MenuDrawNumberSpritesGlyph;
 
-extern Fn801C3C40Resources lbl_803082D0;
-extern const Fn801C3C40Glyph lbl_802C39E4[];
+extern MenuDrawNumberSpritesResources lbl_803082D0;
+extern const MenuDrawNumberSpritesGlyph lbl_802C39E4[];
 
-extern Fn801C3C40List *sprite_file_find_group(void *resource, s32 index);
-extern void menu_sprites_draw_list_at(Fn801C3C40Draw *draw, f32 *position);
+extern MenuDrawNumberSpritesList *sprite_file_find_group(void *resource, s32 index);
+extern void menu_sprites_draw_list_at(MenuDrawNumberSpritesDraw *draw, f32 *position);
 
 void menu_draw_number_sprites(f32 rgb, f32 *origin, u32 flags, u16 count, u32 value)
 {
-    Fn801C3C40Draw draw;
+    MenuDrawNumberSpritesDraw draw;
     u8 digits[10];
     f32 position[2];
     u8 *digit;
@@ -50,7 +50,7 @@ void menu_draw_number_sprites(f32 rgb, f32 *origin, u32 flags, u16 count, u32 va
     s32 visible;
     u32 i;
     u32 kind;
-    const Fn801C3C40Glyph *glyph;
+    const MenuDrawNumberSpritesGlyph *glyph;
 
     draw.flags = 1;
     draw.rgb = rgb;

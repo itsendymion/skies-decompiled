@@ -5,7 +5,7 @@ typedef unsigned short u16;
 typedef signed int s32;
 typedef unsigned int u32;
 
-typedef struct Fn800317FCSource {
+typedef struct BattleActorActionWorkItemSource {
     s8 id_00;
     char pad_01[0x37];
     s32 amount_38;
@@ -20,55 +20,55 @@ typedef struct Fn800317FCSource {
     u32 flags_F0;
     char pad_F4[0xE8];
     void *live_1DC;
-} Fn800317FCSource;
+} BattleActorActionWorkItemSource;
 
-typedef struct Fn800317FCPath {
+typedef struct BattleActorActionWorkItemPath {
     char pad_00[0xC];
     char name_0C[1];
-} Fn800317FCPath;
+} BattleActorActionWorkItemPath;
 
-typedef struct Fn800317FCInner {
+typedef struct BattleActorActionWorkItemInner {
     char pad_00[0x10];
-    Fn800317FCPath *path_10;
+    BattleActorActionWorkItemPath *path_10;
     char pad_14[0x38];
-    Fn800317FCSource *source_4C;
-} Fn800317FCInner;
+    BattleActorActionWorkItemSource *source_4C;
+} BattleActorActionWorkItemInner;
 
-typedef struct Fn800317FCContext {
+typedef struct BattleActorActionWorkItemContext {
     char pad_00[0x24];
-    Fn800317FCInner *inner_24;
-} Fn800317FCContext;
+    BattleActorActionWorkItemInner *inner_24;
+} BattleActorActionWorkItemContext;
 
 /* Payload allocated by battle_actor_start_action_work. */
-typedef struct Fn800317FCPayload {
+typedef struct BattleActorActionWorkItemPayload {
     s8 action_00;
     s8 actor_id_01;
     s16 actions_02[3];
     s16 timer_08;
     char pad_0A[2];
-    Fn800317FCContext *context_0C;
-} Fn800317FCPayload;
+    BattleActorActionWorkItemContext *context_0C;
+} BattleActorActionWorkItemPayload;
 
 /* Scheduler task; task_run_scheduler_pass calls the callback with the task in r3. */
-typedef struct Fn800317FCTask {
+typedef struct BattleActorActionWorkItemTask {
     char pad_00[0x18];
     u8 flags_18;
     u8 state_19;
     char pad_1A[0xA];
-    Fn800317FCPayload *payload_24;
-} Fn800317FCTask;
+    BattleActorActionWorkItemPayload *payload_24;
+} BattleActorActionWorkItemTask;
 
-typedef struct Fn800317FCOwnerInner {
+typedef struct BattleActorActionWorkItemOwnerInner {
     char pad_00[0x3C];
     u32 flags_3C;
-} Fn800317FCOwnerInner;
+} BattleActorActionWorkItemOwnerInner;
 
-typedef struct Fn800317FCOwner {
+typedef struct BattleActorActionWorkItemOwner {
     char pad_00[0x24];
-    Fn800317FCOwnerInner *inner_24;
-} Fn800317FCOwner;
+    BattleActorActionWorkItemOwnerInner *inner_24;
+} BattleActorActionWorkItemOwner;
 
-typedef struct Fn800317FCGlobals {
+typedef struct BattleActorActionWorkItemGlobals {
     char pad_00[0xC];
     s32 value_0C;
     char pad_10[0x5C];
@@ -79,10 +79,10 @@ typedef struct Fn800317FCGlobals {
     s32 value_180;
     char pad_184[0x40];
     s32 count_1C4;
-} Fn800317FCGlobals;
+} BattleActorActionWorkItemGlobals;
 
-extern Fn800317FCGlobals battle_state;
-extern Fn800317FCOwner *lbl_80347394;
+extern BattleActorActionWorkItemGlobals battle_state;
+extern BattleActorActionWorkItemOwner *lbl_80347394;
 extern s32 current_battle_phase;
 extern s16 battle_slot_wait_bits;
 
@@ -106,7 +106,7 @@ extern void battle_member_copy_colour(int index);
 /* Same bodies as the unit's battle_status_window_set_step_gated, battle_status_window_set_mask_gated and battle_status_window_show_or_hide_gated. */
 static inline void set_actor_state(u8 value, int state)
 {
-    Fn800317FCOwner *owner = lbl_80347394;
+    BattleActorActionWorkItemOwner *owner = lbl_80347394;
 
     if ((owner != 0 && (owner->inner_24->flags_3C & 0x10) != 0) ||
         (owner == 0 && (s8)value >= 0)) {
@@ -116,7 +116,7 @@ static inline void set_actor_state(u8 value, int state)
 
 static inline void set_actor_mask(u8 value, int other)
 {
-    Fn800317FCOwner *owner = lbl_80347394;
+    BattleActorActionWorkItemOwner *owner = lbl_80347394;
 
     if ((owner != 0 && (owner->inner_24->flags_3C & 0x10) != 0) ||
         (owner == 0 && (s8)value >= 0)) {
@@ -126,7 +126,7 @@ static inline void set_actor_mask(u8 value, int other)
 
 static inline void activate_actor(u8 value, int state)
 {
-    Fn800317FCOwner *owner = lbl_80347394;
+    BattleActorActionWorkItemOwner *owner = lbl_80347394;
 
     if ((owner != 0 && (owner->inner_24->flags_3C & 0x10) != 0) ||
         (owner == 0 && (s8)value >= 0)) {
@@ -145,10 +145,10 @@ static inline void activate_actor(u8 value, int state)
     }
 }
 
-void battle_actor_action_work_item(Fn800317FCTask *task)
+void battle_actor_action_work_item(BattleActorActionWorkItemTask *task)
 {
-    Fn800317FCPayload *payload = task->payload_24;
-    Fn800317FCSource *source;
+    BattleActorActionWorkItemPayload *payload = task->payload_24;
+    BattleActorActionWorkItemSource *source;
     s16 i;
     int pending = -1;
 

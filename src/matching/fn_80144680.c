@@ -1,28 +1,28 @@
 typedef signed char s8;
 typedef signed int s32;
 
-typedef struct Fn80144680Record {
+typedef struct ShipRoundPullPendingRecordsRecord {
     char data[0x90];
-} Fn80144680Record;
+} ShipRoundPullPendingRecordsRecord;
 
-typedef struct Fn80144680Slot {
+typedef struct ShipRoundPullPendingRecordsSlot {
     char data[0x3E];
-} Fn80144680Slot;
+} ShipRoundPullPendingRecordsSlot;
 
-typedef struct Fn80144680Row {
+typedef struct ShipRoundPullPendingRecordsRow {
     char pad_00[0x28];
     s8 count_28;
     char pad_29[0x3A - 0x29];
-    Fn80144680Slot slots_3A[3];
+    ShipRoundPullPendingRecordsSlot slots_3A[3];
     char pad_F4[0x124 - 0xF4];
-    Fn80144680Record records_124[0x08];
-    Fn80144680Record records_5A4[0x08];
-} Fn80144680Row;
+    ShipRoundPullPendingRecordsRecord records_124[0x08];
+    ShipRoundPullPendingRecordsRecord records_5A4[0x08];
+} ShipRoundPullPendingRecordsRow;
 
-extern Fn80144680Row *ship_battle_table;
+extern ShipRoundPullPendingRecordsRow *ship_battle_table;
 extern s32 lbl_80346F78;
 
-extern void words_clear_block(Fn80144680Record *record, s32 size);
+extern void words_clear_block(ShipRoundPullPendingRecordsRecord *record, s32 size);
 extern void ship_deal_next_card(void *slot, s32 index);
 extern void ship_enemy_fill_play_record(void *slot, s32 index);
 

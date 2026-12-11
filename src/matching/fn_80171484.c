@@ -6,7 +6,7 @@ typedef unsigned int u32;
 typedef signed int s32;
 typedef float f32;
 
-typedef struct Fn80171484Record {
+typedef struct CharacterScreenPlaceRowsRecord {
     u8 pad_00[0x04];
     s32 selected_04;
     u8 pad_08[0x04];
@@ -15,22 +15,22 @@ typedef struct Fn80171484Record {
     u32 field_24;
     u8 pad_28[0x1C];
     s32 state_44;
-} Fn80171484Record;
+} CharacterScreenPlaceRowsRecord;
 
-typedef struct Fn80171484Node {
+typedef struct CharacterScreenPlaceRowsNode {
     u8 pad_00[0x24];
     u8 *payload_24;
-} Fn80171484Node;
+} CharacterScreenPlaceRowsNode;
 
-typedef struct Fn80171484Owner {
+typedef struct CharacterScreenPlaceRowsOwner {
     u8 pad_00[0x24];
-    Fn80171484Record **holder_24;
-} Fn80171484Owner;
+    CharacterScreenPlaceRowsRecord **holder_24;
+} CharacterScreenPlaceRowsOwner;
 
 extern u8 menu_page_records[];
-extern Fn80171484Node *menu_screen_table[];
+extern CharacterScreenPlaceRowsNode *menu_screen_table[];
 extern s8 game_progress[];
-extern Fn80171484Owner *field_menu_root;
+extern CharacterScreenPlaceRowsOwner *field_menu_root;
 extern const f32 lbl_8034ADA4;
 extern const f32 lbl_8034ADA8;
 extern const f32 lbl_8034ADAC;
@@ -47,17 +47,17 @@ void character_screen_place_rows(void)
     int base;
     int count;
     int last;
-    Fn80171484Record *entry;
-    Fn80171484Record *owner;
+    CharacterScreenPlaceRowsRecord *entry;
+    CharacterScreenPlaceRowsRecord *owner;
     owner = field_menu_root->holder_24[0];
-    entry = (Fn80171484Record *)
+    entry = (CharacterScreenPlaceRowsRecord *)
         (menu_screen_table[4 + *(u32 *)(menu_page_records + 0x7C)]->payload_24 + 0x8);
     panel_record_start_two_axis(entry, 6, 4, lbl_8034ADC8, lbl_8034ADC4);
     panel_record_set_animation_state(entry, 0xF, 0);
     for (i = 0; i < 4; i++) {
         if ((owner->flags_0C & (1u << i)) != 0) {
             f32 value = (f32)(((i + 1) << 6) + 0x3D);
-            entry = (Fn80171484Record *)
+            entry = (CharacterScreenPlaceRowsRecord *)
                 (menu_screen_table[35 + i]->payload_24 + 0x8);
             panel_record_start_two_axis(entry, 6, -1, lbl_8034ADC8, value);
             if (owner->selected_04 == i) {
@@ -85,7 +85,7 @@ void character_screen_place_rows(void)
         break;
     }
     for (j = 0; j < count; j++) {
-        entry = (Fn80171484Record *)
+        entry = (CharacterScreenPlaceRowsRecord *)
             (menu_screen_table[base + j + 4]->payload_24 + 0x8);
         if (last == j) {
             panel_record_start_two_axis(entry, 6, 4, lbl_8034ADA4, lbl_8034ADA8);
@@ -98,7 +98,7 @@ void character_screen_place_rows(void)
     }
     if (game_progress[owner->field_24 + 0x328] == 0 &&
         field_menu_feature_always_on() != 0 && owner->state_44 == 0) {
-        entry = (Fn80171484Record *)(menu_screen_table[54]->payload_24 + 0x8);
+        entry = (CharacterScreenPlaceRowsRecord *)(menu_screen_table[54]->payload_24 + 0x8);
         panel_record_start_two_axis(entry, 6, 4, lbl_8034ADA4, lbl_8034ADAC);
         panel_record_set_animation_state(entry, 0xF, 5);
     }

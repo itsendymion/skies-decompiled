@@ -1,16 +1,16 @@
 typedef unsigned char u8;
 
-typedef struct Fn8012C744State {
+typedef struct ShipCommandWheelTaskState {
     u8 pad_00[0x18];
     u8 flags_18;
     u8 state_19;
-} Fn8012C744State;
+} ShipCommandWheelTaskState;
 
 extern void ship_command_wheel_load_resources(void);
 extern void ship_command_wheel_layout(void);
-extern int ship_command_wheel_resource_step(Fn8012C744State *state);
+extern int ship_command_wheel_resource_step(ShipCommandWheelTaskState *state);
 
-void ship_command_wheel_task(Fn8012C744State *state) {
+void ship_command_wheel_task(ShipCommandWheelTaskState *state) {
     switch (state->state_19) {
     case 0:
     case 0xFE:

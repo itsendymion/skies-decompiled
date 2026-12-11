@@ -5,32 +5,32 @@ typedef unsigned short u16;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn8016DBACGrid {
+typedef struct WorldMapMarkCellsExploredGrid {
     f32 origin_x;
     f32 origin_y;
     f32 scale_x;
     f32 scale_y;
     f32 wrap_x;
     f32 wrap_y;
-} Fn8016DBACGrid;
+} WorldMapMarkCellsExploredGrid;
 
-typedef struct Fn8016DBACCell {
+typedef struct WorldMapMarkCellsExploredCell {
     s32 x;
     s32 y;
-} Fn8016DBACCell;
+} WorldMapMarkCellsExploredCell;
 
-typedef struct Fn8016DBACPosition {
+typedef struct WorldMapMarkCellsExploredPosition {
     f32 x;
     f32 y;
     f32 z;
-} Fn8016DBACPosition;
+} WorldMapMarkCellsExploredPosition;
 
 extern u8 script_byte_variables[];
 extern u32 event_flag_bits[];
-extern Fn8016DBACGrid worldmap_cell_grids[3];
+extern WorldMapMarkCellsExploredGrid worldmap_cell_grids[3];
 extern u16 worldmap_zoom1_reveal_mask[12];
 
-extern void world_map_grid_cell_at(Fn8016DBACCell *output, Fn8016DBACGrid *grid, f32 x, f32 y);
+extern void world_map_grid_cell_at(WorldMapMarkCellsExploredCell *output, WorldMapMarkCellsExploredGrid *grid, f32 x, f32 y);
 
 /* Sets the explored flag (event bit 0x520 + y * 14 + x) of a 14x12 map cell. */
 static inline void reveal_cell(s32 x, s32 y)
@@ -45,13 +45,13 @@ static inline void reveal_cell(s32 x, s32 y)
 /* Marks the map cells under a position and its four corner offsets explored.
    On the zoom-1 map, before story bit 0x200000 of word 0x31 is set, only the
    cells that worldmap_zoom1_reveal_mask marks as land are revealed. */
-void world_map_mark_cells_explored(Fn8016DBACCell *cell, Fn8016DBACPosition *position)
+void world_map_mark_cells_explored(WorldMapMarkCellsExploredCell *cell, WorldMapMarkCellsExploredPosition *position)
 {
     u32 zoom = *(s8 *)&script_byte_variables[0x30];
-    Fn8016DBACGrid *grid;
+    WorldMapMarkCellsExploredGrid *grid;
     f32 dz;
     f32 dx;
-    Fn8016DBACCell corner;
+    WorldMapMarkCellsExploredCell corner;
 
     if (zoom >= 3) {
         zoom = 2;

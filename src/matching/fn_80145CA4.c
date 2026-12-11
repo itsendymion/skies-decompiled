@@ -1,13 +1,13 @@
 typedef signed short s16;
 typedef unsigned char u8;
 
-typedef struct Fn80145CA4Record {
+typedef struct ShipStatusCounterPositiveRecord {
     u8 pad_00[0x50];
     s16 field_50;
     s16 field_52;
     s16 field_54;
     s16 field_56;
-} Fn80145CA4Record;
+} ShipStatusCounterPositiveRecord;
 
 extern u8 *ship_party_record(void);
 extern u8 *ship_side_records(void);
@@ -17,12 +17,12 @@ extern u8 *ship_side_records(void);
 int ship_status_counter_positive(int mode, int index, int kind)
 {
     int result = 0;
-    Fn80145CA4Record *record;
+    ShipStatusCounterPositiveRecord *record;
 
     if (mode == 0) {
-        record = (Fn80145CA4Record *)(ship_party_record() + 0x238);
+        record = (ShipStatusCounterPositiveRecord *)(ship_party_record() + 0x238);
     } else {
-        record = (Fn80145CA4Record *)(ship_side_records() + index * 0x10C);
+        record = (ShipStatusCounterPositiveRecord *)(ship_side_records() + index * 0x10C);
     }
 
     switch (kind) {

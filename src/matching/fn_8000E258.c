@@ -5,7 +5,7 @@ typedef unsigned int u32;
 typedef signed short s16;
 typedef float f32;
 
-typedef struct Context8000E258 {
+typedef struct BattleStageDrawFadedContext {
     u32 flags_00;
     u32 word_04;
     u32 flags_08;
@@ -16,24 +16,24 @@ typedef struct Context8000E258 {
     u32 word_1C;
     u32 word_20;
     u32 word_24;
-} Context8000E258;
+} BattleStageDrawFadedContext;
 
-typedef struct SubObject8000E258 {
+typedef struct BattleStageDrawFadedSubObject {
     char pad_00[8];
     f32 x;
     f32 y;
     f32 z;
     char pad_14[0x18];
-    struct SubObject8000E258 *field_2C;
-} SubObject8000E258;
+    struct BattleStageDrawFadedSubObject *field_2C;
+} BattleStageDrawFadedSubObject;
 
-typedef struct Object8000E258 {
-    SubObject8000E258 *field_00;
+typedef struct BattleStageDrawFadedObject {
+    BattleStageDrawFadedSubObject *field_00;
     char pad_04[4];
     void *field_08;
-} Object8000E258;
+} BattleStageDrawFadedObject;
 
-typedef struct Work8000E258 {
+typedef struct BattleStageDrawFadedWork {
     char pad_00[0x0C];
     f32 value_0C;
     f32 value_10;
@@ -49,10 +49,10 @@ typedef struct Work8000E258 {
     f32 value_48;
     void *field_4C;
     int flags_50;
-} Work8000E258;
+} BattleStageDrawFadedWork;
 
-typedef struct Inner8000E258 {
-    SubObject8000E258 *object;
+typedef struct BattleStageDrawFadedInner {
+    BattleStageDrawFadedSubObject *object;
     char pad_04[4];
     void *field_08;
     char pad_0C[0xC];
@@ -62,35 +62,35 @@ typedef struct Inner8000E258 {
     char pad_28[0x1C];
     u8 kind_44;
     char pad_45[7];
-    Work8000E258 *work;
-} Inner8000E258;
+    BattleStageDrawFadedWork *work;
+} BattleStageDrawFadedInner;
 
-typedef struct State8000E258 {
+typedef struct BattleStageDrawFadedState {
     char pad_00[0x18];
     u8 flags;
     u8 state;
     char pad_1A[0x0A];
-    Inner8000E258 *inner;
-} State8000E258;
+    BattleStageDrawFadedInner *inner;
+} BattleStageDrawFadedState;
 
-typedef struct Global8000E258 {
+typedef struct BattleStageDrawFadedGlobal {
     u16 sequence;
     char pad_02[6];
     u32 flags;
     char pad_0C[0xC];
     u32 field_18;
     f32 value_1C;
-} Global8000E258;
+} BattleStageDrawFadedGlobal;
 
-extern Global8000E258 battle_stage_state;
+extern BattleStageDrawFadedGlobal battle_stage_state;
 
-extern int battle_model_fade_channel_step(State8000E258 *state, s16 mode);
-extern void draw_context_init_default(Context8000E258 *context);
-extern int draw_context_push(Context8000E258 *context);
-extern int battle_object_operation_return_one(void *object, SubObject8000E258 **output);
+extern int battle_model_fade_channel_step(BattleStageDrawFadedState *state, s16 mode);
+extern void draw_context_init_default(BattleStageDrawFadedContext *context);
+extern int draw_context_push(BattleStageDrawFadedContext *context);
+extern int battle_object_operation_return_one(void *object, BattleStageDrawFadedSubObject **output);
 extern int battle_stage_edge_approach_factor(Vec3 *vector, f32 *out, u8 mode);
 extern void battle_model_tree_fade_vertex_alpha(void *field, void *object, f32 fade);
-extern void battle_stage_object_draw(Inner8000E258 *object);
+extern void battle_stage_object_draw(BattleStageDrawFadedInner *object);
 extern int battle_render_get_secondary_mode(void);
 extern void battle_render_set_secondary_mode(int value);
 extern void battle_character_pop_draw_context(void);
@@ -98,16 +98,16 @@ extern void battle_object_submit_glow(void *work);
 extern int render_texture_select_list(void *value);
 extern void fog_turn_off(void);
 
-void battle_stage_draw_faded(State8000E258 *state)
+void battle_stage_draw_faded(BattleStageDrawFadedState *state)
 {
-    Inner8000E258 *inner;
-    Work8000E258 *work;
+    BattleStageDrawFadedInner *inner;
+    BattleStageDrawFadedWork *work;
     int visible;
     int collision;
-    Context8000E258 context;
+    BattleStageDrawFadedContext context;
     Vec3 position;
     Vec3 world;
-    SubObject8000E258 *target;
+    BattleStageDrawFadedSubObject *target;
     f32 amount;
 
     collision = 0;

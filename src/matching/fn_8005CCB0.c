@@ -3,33 +3,33 @@ typedef signed short s16;
 typedef unsigned char u8;
 typedef float f32;
 
-typedef struct Fn8005CCB0Resource {
+typedef struct BattleCommandAllFadeOutTaskResource {
     u8 pad_00[0x14];
     s16 threshold_14;
     s16 threshold_16;
-} Fn8005CCB0Resource;
+} BattleCommandAllFadeOutTaskResource;
 
-typedef struct Fn8005CCB0Payload {
+typedef struct BattleCommandAllFadeOutTaskPayload {
     u8 pad_00[0x04];
     s16 count_04;
     u8 pad_06[0x02];
-    Fn8005CCB0Resource *resource_08;
-} Fn8005CCB0Payload;
+    BattleCommandAllFadeOutTaskResource *resource_08;
+} BattleCommandAllFadeOutTaskPayload;
 
-typedef struct Fn8005CCB0Task {
+typedef struct BattleCommandAllFadeOutTaskTask {
     u8 pad_00[0x18];
     u8 flags_18;
     u8 state_19;
     u8 pad_1A[0x0A];
-    Fn8005CCB0Payload *payload_24;
-} Fn8005CCB0Task;
+    BattleCommandAllFadeOutTaskPayload *payload_24;
+} BattleCommandAllFadeOutTaskTask;
 
-typedef struct Fn8005CCB0Globals {
+typedef struct BattleCommandAllFadeOutTaskGlobals {
     u8 pad_00[0x1C4];
     s32 pending_1C4;
-} Fn8005CCB0Globals;
+} BattleCommandAllFadeOutTaskGlobals;
 
-extern Fn8005CCB0Globals battle_state;
+extern BattleCommandAllFadeOutTaskGlobals battle_state;
 extern void *lbl_80347394;
 extern s32 screen_fading;
 extern f32 fade_level;
@@ -42,8 +42,8 @@ extern void fade_start_to_black(f32 value);
 extern void fade_start_from_black(f32 value);
 extern void fade_request_step_flag(void);
 
-void battle_command_all_fade_out_task(Fn8005CCB0Task *task) {
-    Fn8005CCB0Payload *payload = task->payload_24;
+void battle_command_all_fade_out_task(BattleCommandAllFadeOutTaskTask *task) {
+    BattleCommandAllFadeOutTaskPayload *payload = task->payload_24;
 
     switch (task->state_19) {
     case 0:

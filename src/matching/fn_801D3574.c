@@ -18,43 +18,43 @@ typedef struct Vec2 {
     f32 y;
 } Vec2;
 
-typedef struct Fn801D3574Corner {
+typedef struct GroundGridNearestTriangleCorner {
     u16 vertex_00;
     s16 flags_02;
-} Fn801D3574Corner;
+} GroundGridNearestTriangleCorner;
 
-typedef struct Fn801D3574Mesh {
+typedef struct GroundGridNearestTriangleMesh {
     Vec3 origin_00;
     f32 *vertices_0C;
-    Fn801D3574Corner *corners_10;
+    GroundGridNearestTriangleCorner *corners_10;
     u8 pad_14[4];
-} Fn801D3574Mesh;
+} GroundGridNearestTriangleMesh;
 
-typedef struct Fn801D3574Ref {
+typedef struct GroundGridNearestTriangleRef {
     s16 mesh_00;
     s16 corner_02;
-} Fn801D3574Ref;
+} GroundGridNearestTriangleRef;
 
-typedef struct Fn801D3574Cell {
+typedef struct GroundGridNearestTriangleCell {
     s32 count_00;
-    Fn801D3574Ref *refs_04;
-} Fn801D3574Cell;
+    GroundGridNearestTriangleRef *refs_04;
+} GroundGridNearestTriangleCell;
 
-typedef struct Fn801D3574Grid {
-    Fn801D3574Mesh *meshes_00;
-    Fn801D3574Cell *cells_04;
+typedef struct GroundGridNearestTriangleGrid {
+    GroundGridNearestTriangleMesh *meshes_00;
+    GroundGridNearestTriangleCell *cells_04;
     f32 origin_x_08;
     f32 origin_z_0C;
     s16 columns_10;
     s16 rows_12;
     s16 cell_width_14;
     s16 cell_depth_16;
-} Fn801D3574Grid;
+} GroundGridNearestTriangleGrid;
 
-typedef struct Fn801D3574Hit {
+typedef struct GroundGridNearestTriangleHit {
     Vec3 corners_00[3];
     u16 flags_24;
-} Fn801D3574Hit;
+} GroundGridNearestTriangleHit;
 
 extern double __fabs(double value);
 extern void render_matrix_push(void);
@@ -69,7 +69,7 @@ extern void geometry_three_point_normal(Vec3 *a, Vec3 *b, Vec3 *c, Vec3 *normal)
 extern const f32 lbl_8034BDB4;
 extern const f32 lbl_8034BDBC;
 
-s32 ground_grid_nearest_triangle(Vec3 *position, Fn801D3574Grid *grid, Fn801D3574Hit *hit)
+s32 ground_grid_nearest_triangle(Vec3 *position, GroundGridNearestTriangleGrid *grid, GroundGridNearestTriangleHit *hit)
 {
     Vec3 first;
     Vec3 second;
@@ -82,17 +82,17 @@ s32 ground_grid_nearest_triangle(Vec3 *position, Fn801D3574Grid *grid, Fn801D357
     Vec3 *saved_second;
     Vec3 *saved_third;
     s32 count;
-    Fn801D3574Ref *ref;
+    GroundGridNearestTriangleRef *ref;
     u32 v0;
     u32 v1;
     u32 v2;
-    Fn801D3574Corner *corner;
-    Fn801D3574Mesh *mesh;
+    GroundGridNearestTriangleCorner *corner;
+    GroundGridNearestTriangleMesh *mesh;
     f32 *c;
     s32 column;
     s32 row;
-    Fn801D3574Corner *best_corner;
-    Fn801D3574Mesh *best_mesh;
+    GroundGridNearestTriangleCorner *best_corner;
+    GroundGridNearestTriangleMesh *best_mesh;
     f32 *a;
     f32 *b;
     s32 columns;

@@ -2,16 +2,16 @@ typedef unsigned char u8;
 typedef signed char s8;
 typedef unsigned int u32;
 
-typedef struct Fn8003DFE0Pool {
+typedef struct BattleStvReleaseCachedBankPool {
     u8 pad_00[0x72];
     s8 marker_72;
     u8 pad_73[1];
     u32 sizes_74[2];
     void *handles_7C[2];
     u8 buffers_84[2][0x20];
-} Fn8003DFE0Pool;
+} BattleStvReleaseCachedBankPool;
 
-extern Fn8003DFE0Pool battle_state;
+extern BattleStvReleaseCachedBankPool battle_state;
 extern void sound_track_load_and_wait(void *buffer, void *handle, u32 size);
 
 /*

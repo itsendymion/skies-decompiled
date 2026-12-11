@@ -6,10 +6,10 @@ typedef struct {
     short field_e;
     char pad10[0xc];
     unsigned int flags;
-} Obj8002D60C;
+} BattleEffectHandlerKind7Obj;
 
-extern Obj8002D60C* battle_members[];
-extern void battle_record_zero_modifiers(Obj8002D60C* obj);
+extern BattleEffectHandlerKind7Obj* battle_members[];
+extern void battle_record_zero_modifiers(BattleEffectHandlerKind7Obj* obj);
 
 /*
  * Effect handler for kind 7 of battle_effect_handlers, called by
@@ -17,7 +17,7 @@ extern void battle_record_zero_modifiers(Obj8002D60C* obj);
  * sets 0x4000 and byte +0x4 = 3, and resets the stat modifiers.
  */
 void battle_effect_handler_kind_7(void* unused, short index) {
-    Obj8002D60C* obj;
+    BattleEffectHandlerKind7Obj* obj;
     unsigned int flags;
 
     (void)unused;

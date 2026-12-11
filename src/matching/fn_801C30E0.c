@@ -2,7 +2,7 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef float f32;
 
-typedef struct Fn801C30E0Record {
+typedef struct PanelRecordFinishAnimationRecord {
     u8 pad_00[4];
     f32 x_04;
     f32 y_08;
@@ -20,7 +20,7 @@ typedef struct Fn801C30E0Record {
     u16 counter_42;
     u16 timer_44;
     u16 state_46;
-} Fn801C30E0Record;
+} PanelRecordFinishAnimationRecord;
 
 extern const f32 lbl_8034BBA8;
 extern const f32 lbl_8034BBAC;
@@ -28,7 +28,7 @@ extern const f32 lbl_8034BBB0;
 extern const f32 lbl_8034BBB4;
 extern const f32 lbl_8034BBB8;
 
-static inline void fn_801C30E0_hide(Fn801C30E0Record *record)
+static inline void fn_801C30E0_hide(PanelRecordFinishAnimationRecord *record)
 {
     record->width_1C = lbl_8034BBA8;
     record->height_20 = lbl_8034BBA8;
@@ -38,7 +38,7 @@ static inline void fn_801C30E0_hide(Fn801C30E0Record *record)
     }
 }
 
-static inline void fn_801C30E0_show(Fn801C30E0Record *record)
+static inline void fn_801C30E0_show(PanelRecordFinishAnimationRecord *record)
 {
     record->width_1C = lbl_8034BBB0;
     record->height_20 = lbl_8034BBB4;
@@ -48,7 +48,7 @@ static inline void fn_801C30E0_show(Fn801C30E0Record *record)
     }
 }
 
-static inline void fn_801C30E0_settle(Fn801C30E0Record *record)
+static inline void fn_801C30E0_settle(PanelRecordFinishAnimationRecord *record)
 {
     record->x_04 = record->target_x_0C;
     record->y_08 = record->target_y_10;
@@ -58,7 +58,7 @@ static inline void fn_801C30E0_settle(Fn801C30E0Record *record)
     record->state_46 = 0;
 }
 
-void panel_record_finish_animation(Fn801C30E0Record *record)
+void panel_record_finish_animation(PanelRecordFinishAnimationRecord *record)
 {
     if (record == 0) {
         return;

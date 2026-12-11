@@ -3,11 +3,11 @@ typedef unsigned short u16;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn801A53D4Payload24 {
+typedef struct SaveDisplaySlotRowCreatePayload24 {
     u8 field_00;
-} Fn801A53D4Payload24;
+} SaveDisplaySlotRowCreatePayload24;
 
-typedef struct Fn801A53D4Payload28 {
+typedef struct SaveDisplaySlotRowCreatePayload28 {
     f32 field_00;
     f32 field_04;
     f32 field_08;
@@ -19,31 +19,31 @@ typedef struct Fn801A53D4Payload28 {
     u8 field_40;
     u8 pad_41[0x13];
     u16 field_54;
-} Fn801A53D4Payload28;
+} SaveDisplaySlotRowCreatePayload28;
 
-typedef struct Fn801A53D4Task {
+typedef struct SaveDisplaySlotRowCreateTask {
     u8 pad_00[0x24];
-    Fn801A53D4Payload24 *payload_24;
-    Fn801A53D4Payload28 *payload_28;
-} Fn801A53D4Task;
+    SaveDisplaySlotRowCreatePayload24 *payload_24;
+    SaveDisplaySlotRowCreatePayload28 *payload_28;
+} SaveDisplaySlotRowCreateTask;
 
-typedef struct Fn801A53D4Entry {
+typedef struct SaveDisplaySlotRowCreateEntry {
     f32 field_00;
     f32 field_04;
     f32 field_08;
     f32 field_0c;
     f32 field_10;
     f32 field_14;
-} Fn801A53D4Entry;
+} SaveDisplaySlotRowCreateEntry;
 
-extern const Fn801A53D4Entry lbl_802B690C[];
+extern const SaveDisplaySlotRowCreateEntry lbl_802B690C[];
 
-extern void save_display_draw_six_item_row(Fn801A53D4Task *task);
-extern Fn801A53D4Task *task_create_after_parent(void *owner, void (*callback)(Fn801A53D4Task *task));
+extern void save_display_draw_six_item_row(SaveDisplaySlotRowCreateTask *task);
+extern SaveDisplaySlotRowCreateTask *task_create_after_parent(void *owner, void (*callback)(SaveDisplaySlotRowCreateTask *task));
 extern void *arena_allocate_counted_flagged_list0(u32 count, u32 size);
 
-Fn801A53D4Task *save_display_slot_row_create(void *owner, u16 value) {
-    Fn801A53D4Task *task = task_create_after_parent(owner, save_display_draw_six_item_row);
+SaveDisplaySlotRowCreateTask *save_display_slot_row_create(void *owner, u16 value) {
+    SaveDisplaySlotRowCreateTask *task = task_create_after_parent(owner, save_display_draw_six_item_row);
 
     task->payload_24 = arena_allocate_counted_flagged_list0(1, 0x58);
     task->payload_28 = arena_allocate_counted_flagged_list0(1, 0x6c);

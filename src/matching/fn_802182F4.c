@@ -14,14 +14,14 @@ typedef struct VaList {
 #define va_start(arguments, last) ((void)last, __builtin_va_info(&arguments))
 #define VA_INT(arguments) (*(int *)__va_arg((arguments), 1))
 
-typedef struct Fn802182F4Request {
+typedef struct MusicQueueRequestListRequest {
     s32 field_00;
     s32 count_04;
     u8 pairs_08[16][2];
-} Fn802182F4Request;
+} MusicQueueRequestListRequest;
 
-extern Fn802182F4Request music_request_pending;
-extern Fn802182F4Request music_request_current;
+extern MusicQueueRequestListRequest music_request_pending;
+extern MusicQueueRequestListRequest music_request_current;
 extern u32 music_sequence_handle;
 
 void *memset(void *destination, s32 value, u32 length);
@@ -31,7 +31,7 @@ extern void words_copy_block(void *destination, const void *source, s32 size);
 extern void fn_8026DBD4(u32 handle);
 extern void fn_8026DCE4(s32 arg0, s32 arg1, u32 handle, s32 arg3);
 
-static inline s32 submit_request(Fn802182F4Request *request)
+static inline s32 submit_request(MusicQueueRequestListRequest *request)
 {
     u32 handle;
 
@@ -51,8 +51,8 @@ static inline s32 submit_request(Fn802182F4Request *request)
 
 s32 music_queue_request_list(s32 owner, s32 count, s8 kind, s8 mode, ...)
 {
-    Fn802182F4Request request;
-    Fn802182F4Request single;
+    MusicQueueRequestListRequest request;
+    MusicQueueRequestListRequest single;
     VaList arguments;
     s32 i;
 

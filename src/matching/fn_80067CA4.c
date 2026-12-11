@@ -4,67 +4,67 @@ typedef signed int s32;
 typedef unsigned char u8;
 typedef float f32;
 
-typedef struct Fn80067CA4Record {
+typedef struct BattleEffectCharacterCreateRecord {
     u8 pad_00[4];
     s16 kind_04;
     u8 pad_06[0x0A];
     f32 value_10;
     f32 value_14;
-} Fn80067CA4Record;
+} BattleEffectCharacterCreateRecord;
 
-typedef struct Fn80067CA4Data {
+typedef struct BattleEffectCharacterCreateData {
     u8 words_00[0x4C];
-} Fn80067CA4Data;
+} BattleEffectCharacterCreateData;
 
-typedef struct Fn80067CA4Source {
+typedef struct BattleEffectCharacterCreateSource {
     u8 pad_00[4];
-    Fn80067CA4Data *data_04;
-} Fn80067CA4Source;
+    BattleEffectCharacterCreateData *data_04;
+} BattleEffectCharacterCreateSource;
 
-typedef struct Fn80067CA4Context {
+typedef struct BattleEffectCharacterCreateContext {
     u8 pad_00[4];
-    Fn80067CA4Source *source_04;
+    BattleEffectCharacterCreateSource *source_04;
     u8 pad_08[4];
-    Fn80067CA4Record *records_0C;
-} Fn80067CA4Context;
+    BattleEffectCharacterCreateRecord *records_0C;
+} BattleEffectCharacterCreateContext;
 
-typedef struct Fn80067CA4State {
+typedef struct BattleEffectCharacterCreateState {
     s8 slot_00;
     u8 pad_01;
     s16 counter_02;
     u8 pad_04[0xD8];
-    Fn80067CA4Record *records_DC;
+    BattleEffectCharacterCreateRecord *records_DC;
     u8 pad_E0[0x48];
     f32 value_128;
     f32 value_12C;
-} Fn80067CA4State;
+} BattleEffectCharacterCreateState;
 
-typedef struct Fn80067CA4Inner {
-    Fn80067CA4Data data_00;
-    Fn80067CA4State *state_4C;
-} Fn80067CA4Inner;
+typedef struct BattleEffectCharacterCreateInner {
+    BattleEffectCharacterCreateData data_00;
+    BattleEffectCharacterCreateState *state_4C;
+} BattleEffectCharacterCreateInner;
 
-typedef struct Fn80067CA4Object {
+typedef struct BattleEffectCharacterCreateObject {
     u8 pad_00[0x24];
-    Fn80067CA4Inner *inner_24;
-} Fn80067CA4Object;
+    BattleEffectCharacterCreateInner *inner_24;
+} BattleEffectCharacterCreateObject;
 
 extern void *task_layer4;
 extern void *lbl_80347394;
-extern Fn80067CA4Object *battle_character_tasks[12];
+extern BattleEffectCharacterCreateObject *battle_character_tasks[12];
 extern void (*effect_character_kind_callbacks[])(void *);
 
-extern s16 battle_record_table_first_type0(Fn80067CA4Record *records);
-extern Fn80067CA4Object *task_set_task(void *pool, void (*callback)(void *));
+extern s16 battle_record_table_first_type0(BattleEffectCharacterCreateRecord *records);
+extern BattleEffectCharacterCreateObject *task_set_task(void *pool, void (*callback)(void *));
 extern void arena_allocate_filled(void *slot, s32 size, s32 flags);
 
-void battle_effect_character_create(Fn80067CA4Context *context)
+void battle_effect_character_create(BattleEffectCharacterCreateContext *context)
 {
-    Fn80067CA4Record *records;
-    Fn80067CA4Object *object;
-    Fn80067CA4Inner *inner;
-    Fn80067CA4Source *source;
-    Fn80067CA4State *state;
+    BattleEffectCharacterCreateRecord *records;
+    BattleEffectCharacterCreateObject *object;
+    BattleEffectCharacterCreateInner *inner;
+    BattleEffectCharacterCreateSource *source;
+    BattleEffectCharacterCreateState *state;
     s16 index;
     s8 i;
 

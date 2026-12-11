@@ -4,18 +4,18 @@ typedef unsigned int u32;
 typedef unsigned char u8;
 typedef float f32;
 
-typedef struct Fn800BA04CResource {
+typedef struct PutmodelExAdvanceClockResource {
     u8 pad_00[4];
     u32 value_04;
-} Fn800BA04CResource;
+} PutmodelExAdvanceClockResource;
 
-typedef struct Fn800BA04COwner {
+typedef struct PutmodelExAdvanceClockOwner {
     u8 pad_00[0x50];
     f32 value_50;
     f32 value_54;
     f32 value_58;
     u8 pad_5c[0x8c];
-    Fn800BA04CResource *resource_e8;
+    PutmodelExAdvanceClockResource *resource_e8;
     u8 pad_ec[0x30];
     f32 value_11c;
     f32 value_120;
@@ -27,9 +27,9 @@ typedef struct Fn800BA04COwner {
     s16 state_1fc;
     u8 pad_1fe[0x1f];
     u8 mode_21d;
-} Fn800BA04COwner;
+} PutmodelExAdvanceClockOwner;
 
-typedef struct Fn800BA04CContext {
+typedef struct PutmodelExAdvanceClockContext {
     u32 flags_00;
     u8 pad_04[8];
     s32 count_0c;
@@ -37,14 +37,14 @@ typedef struct Fn800BA04CContext {
     u32 value_14;
     u8 pad_18[0xe2];
     s16 limit_fa;
-} Fn800BA04CContext;
+} PutmodelExAdvanceClockContext;
 
 extern f32 lbl_80348F70;
 extern f32 lbl_80348F80;
 extern f32 lbl_80348FAC;
 extern double lbl_80348FB0;
 
-void putmodel_ex_advance_clock(Fn800BA04COwner *owner, Fn800BA04CContext *context) {
+void putmodel_ex_advance_clock(PutmodelExAdvanceClockOwner *owner, PutmodelExAdvanceClockContext *context) {
     if (context->count_0c >= context->limit_fa && owner->state_1fc == 0) {
         if (context->flags_00 & 0x400) {
             context->count_0c = 0;

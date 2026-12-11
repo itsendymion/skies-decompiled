@@ -28,13 +28,13 @@ typedef struct {
     s16 field_c8[16];
     s16 field_e8[5];
     s16 field_f2[6];
-} Obj8002D72C;
+} BattleRecordRecomputeDerivedStatsObj;
 
 /*
  * Recomputes a battle record's derived stats as clamp(modifier + base).
  * Each sum is truncated to s16 (s8 for +0x5) before it is clamped.
  */
-void battle_record_recompute_derived_stats(Obj8002D72C* obj) {
+void battle_record_recompute_derived_stats(BattleRecordRecomputeDerivedStatsObj* obj) {
     s16 value;
     s8 byte_value;
     int i;

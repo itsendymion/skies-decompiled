@@ -2,11 +2,11 @@ typedef unsigned char u8;
 typedef unsigned int u32;
 typedef signed short s16;
 
-typedef struct Fn80192888State {
+typedef struct ShipEquipmentRemoveFromInventoryState {
     u8 pad_00[0x18];
     s16 first_18[5];
     s16 second_22[3];
-} Fn80192888State;
+} ShipEquipmentRemoveFromInventoryState;
 
 extern u8 menu_screen_table[];
 extern u8 *field_menu_root;
@@ -33,7 +33,7 @@ extern void field_menu_set_help_text(void *value);
 
 int two_tab_list_run(void)
 {
-    Fn80192888State *table;
+    ShipEquipmentRemoveFromInventoryState *table;
     u8 *global;
     int result;
     u8 *state;
@@ -41,7 +41,7 @@ int two_tab_list_run(void)
 
     global = menu_screen_table;
     state = *(u8 **)(*(u8 **)(field_menu_root + 0x24));
-    table = (Fn80192888State *)*(u8 **)(global + 4);
+    table = (ShipEquipmentRemoveFromInventoryState *)*(u8 **)(global + 4);
 
     switch (*(u32 *)(global + 0x320)) {
     case 0:

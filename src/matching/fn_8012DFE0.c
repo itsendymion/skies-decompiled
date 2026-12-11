@@ -1,7 +1,7 @@
 typedef unsigned char u8;
 typedef signed char s8;
 
-typedef struct Fn8012DFE0Inner {
+typedef struct ShipCommandWheelLoadResourcesInner {
     u8 field_00;
     u8 field_01;
     u8 field_02;
@@ -22,9 +22,9 @@ typedef struct Fn8012DFE0Inner {
     u8 pad_50[0x0e];
     s8 field_5e;
     u8 field_5f[8];
-} Fn8012DFE0Inner;
+} ShipCommandWheelLoadResourcesInner;
 
-typedef struct Fn8012DFE0Resources {
+typedef struct ShipCommandWheelLoadResourcesResources {
     void *field_00;
     void *field_04;
     void *field_08;
@@ -43,30 +43,30 @@ typedef struct Fn8012DFE0Resources {
     void *field_3c;
     void *field_40;
     void *field_44;
-} Fn8012DFE0Resources;
+} ShipCommandWheelLoadResourcesResources;
 
-typedef struct Fn8012DFE0Root {
+typedef struct ShipCommandWheelLoadResourcesRoot {
     u8 pad_00[0x24];
-    Fn8012DFE0Inner *inner;
-    Fn8012DFE0Resources *resources;
-} Fn8012DFE0Root;
+    ShipCommandWheelLoadResourcesInner *inner;
+    ShipCommandWheelLoadResourcesResources *resources;
+} ShipCommandWheelLoadResourcesRoot;
 
-typedef struct Fn8012DFE0LoopCursor {
+typedef struct ShipCommandWheelLoadResourcesLoopCursor {
     s8 index;
     int offset;
-} Fn8012DFE0LoopCursor;
+} ShipCommandWheelLoadResourcesLoopCursor;
 
-extern Fn8012DFE0Root *ship_command_wheel;
+extern ShipCommandWheelLoadResourcesRoot *ship_command_wheel;
 extern void *ship_hud_sprites2;
 extern const float lbl_8034A430;
 extern const float lbl_8034A434;
 extern const float lbl_8034A438;
 
-extern Fn8012DFE0Resources *arena_allocate_tracked(int size);
+extern ShipCommandWheelLoadResourcesResources *arena_allocate_tracked(int size);
 extern void *sprite_file_find_group(void *table, int index);
 
 void ship_command_wheel_load_resources(void) {
-    Fn8012DFE0LoopCursor cursor;
+    ShipCommandWheelLoadResourcesLoopCursor cursor;
     void *resource;
 
     ship_command_wheel->resources = arena_allocate_tracked(0x48);

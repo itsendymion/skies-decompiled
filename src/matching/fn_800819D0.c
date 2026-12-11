@@ -2,7 +2,7 @@ typedef signed short s16;
 typedef unsigned char u8;
 typedef unsigned int u32;
 
-typedef struct Fn800819D0Object {
+typedef struct BattleSlotTryStatusOnTargetObject {
     char pad_00[0x1C];
     u32 flags_1C;
     char pad_20[0x8E];
@@ -11,9 +11,9 @@ typedef struct Fn800819D0Object {
     s16 chance_B4;
     char pad_B6[4];
     s16 enabled_BA;
-} Fn800819D0Object;
+} BattleSlotTryStatusOnTargetObject;
 
-extern Fn800819D0Object *battle_members[];
+extern BattleSlotTryStatusOnTargetObject *battle_members[];
 extern signed char battle_slots[][0x10];
 extern u8 battle_command_records[][0x20];
 extern int game_rand(void);
@@ -21,8 +21,8 @@ extern int game_rand(void);
 int battle_slot_try_status_on_target(s16 source, int target)
 {
     s16 target_index = (s16)target;
-    Fn800819D0Object *object = battle_members[target_index];
-    Fn800819D0Object **objects = battle_members;
+    BattleSlotTryStatusOnTargetObject *object = battle_members[target_index];
+    BattleSlotTryStatusOnTargetObject **objects = battle_members;
 
     if ((object->flags_1C & 0x6D00) != 0) {
         return 0;

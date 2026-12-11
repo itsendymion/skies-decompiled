@@ -6,50 +6,50 @@ typedef signed int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn8000B320Point {
+typedef struct BattleStageWaveVerticesPoint {
     f32 x;
     f32 y;
     f32 z;
-} Fn8000B320Point;
+} BattleStageWaveVerticesPoint;
 
-typedef struct Fn8000B320Object {
+typedef struct BattleStageWaveVerticesObject {
     u8 pad_00[0x0C];
     f32 speed_0C;
     f32 scale_10;
     f32 *values_14;
     u8 pad_18[4];
     f32 lower_1C;
-    Fn8000B320Point *points_20;
+    BattleStageWaveVerticesPoint *points_20;
     u8 pad_24;
     s8 axis_25;
     u8 pad_26[6];
     f32 upper_2C;
-} Fn8000B320Object;
+} BattleStageWaveVerticesObject;
 
-typedef struct Fn8000B320Descriptor {
+typedef struct BattleStageWaveVerticesDescriptor {
     s16 kind;
     s16 count;
     s16 field_04;
     u8 pad_06[2];
     f32 *values;
     void *owner;
-} Fn8000B320Descriptor;
+} BattleStageWaveVerticesDescriptor;
 
 extern u8 battle_stage_vertex_strides[];
 extern const f32 lbl_80348128;
 
-extern s32 chunk_edit_describe_vertex_chunk(void *input, Fn8000B320Descriptor *descriptor);
-extern s32 chunk_edit_test_vertex_bands(Fn8000B320Object *object, s32 index, f32 value);
+extern s32 chunk_edit_describe_vertex_chunk(void *input, BattleStageWaveVerticesDescriptor *descriptor);
+extern s32 chunk_edit_test_vertex_bands(BattleStageWaveVerticesObject *object, s32 index, f32 value);
 extern f32 angle_sine_16bit(s32 angle);
 extern double __fabs(double value);
 
-s32 battle_stage_wave_vertices(void *input, Fn8000B320Object *object, f32 delta)
+s32 battle_stage_wave_vertices(void *input, BattleStageWaveVerticesObject *object, f32 delta)
 {
-    Fn8000B320Descriptor descriptor;
+    BattleStageWaveVerticesDescriptor descriptor;
     f32 value;
     f32 rate;
     f32 wave;
-    Fn8000B320Point *target;
+    BattleStageWaveVerticesPoint *target;
     f32 *cursor;
     f32 x;
     f32 y;
@@ -92,21 +92,21 @@ s32 battle_stage_wave_vertices(void *input, Fn8000B320Object *object, f32 delta)
                     stride = battle_stage_vertex_strides[(u8)descriptor.kind - 0x20];
                     cursor = descriptor.values;
                     cursor += stride * slot;
-                    target = (Fn8000B320Point *)cursor;
+                    target = (BattleStageWaveVerticesPoint *)cursor;
                     target->y = rate * (wave * object->scale_10) + object->points_20[index].y;
                     break;
                 case 1:
                     stride = battle_stage_vertex_strides[(u8)descriptor.kind - 0x20];
                     cursor = descriptor.values;
                     cursor += stride * slot;
-                    target = (Fn8000B320Point *)cursor;
+                    target = (BattleStageWaveVerticesPoint *)cursor;
                     target->x = rate * (wave * object->scale_10) + object->points_20[index].x;
                     break;
                 case 2:
                     stride = battle_stage_vertex_strides[(u8)descriptor.kind - 0x20];
                     cursor = descriptor.values;
                     cursor += stride * slot;
-                    target = (Fn8000B320Point *)cursor;
+                    target = (BattleStageWaveVerticesPoint *)cursor;
                     target->z = rate * (wave * object->scale_10) + object->points_20[index].z;
                     break;
                 }
@@ -114,7 +114,7 @@ s32 battle_stage_wave_vertices(void *input, Fn8000B320Object *object, f32 delta)
                 return 2;
             }
         } else {
-            Fn8000B320Point *points = object->points_20;
+            BattleStageWaveVerticesPoint *points = object->points_20;
             if (points != 0) {
                 stride = battle_stage_vertex_strides[(u8)descriptor.kind - 0x20];
                 cursor = (f32 *)&points[index];

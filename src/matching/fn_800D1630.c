@@ -10,7 +10,7 @@ typedef struct Vec3 {
     f32 z;
 } Vec3;
 
-typedef struct Fn800D1630Route {
+typedef struct FieldShipRouteUpdateRoute {
     u8 pad_000[0x38];
     Vec3 position_038;
     s32 field_044;
@@ -24,14 +24,14 @@ typedef struct Fn800D1630Route {
     f32 field_10C;
     u8 pad_110[0x54];
     f32 field_164;
-} Fn800D1630Route;
+} FieldShipRouteUpdateRoute;
 
-typedef struct Fn800D1630Task {
+typedef struct FieldShipRouteUpdateTask {
     u8 pad_00[0x24];
-    Fn800D1630Route *route_24;
-} Fn800D1630Task;
+    FieldShipRouteUpdateRoute *route_24;
+} FieldShipRouteUpdateTask;
 
-typedef struct Fn800D1630Transform {
+typedef struct FieldShipRouteUpdateTransform {
     u8 pad_00[0x54];
     f32 field_054;
     f32 field_058;
@@ -39,18 +39,18 @@ typedef struct Fn800D1630Transform {
     u32 field_060;
     u32 field_064;
     u32 field_068;
-} Fn800D1630Transform;
+} FieldShipRouteUpdateTransform;
 
-typedef struct Fn800D1630Controller {
+typedef struct FieldShipRouteUpdateController {
     u8 pad_00[8];
     u32 flags_08;
-} Fn800D1630Controller;
+} FieldShipRouteUpdateController;
 
-typedef struct Fn800D1630MenuState {
+typedef struct FieldShipRouteUpdateMenuState {
     s32 field_00;
     s32 field_04;
     u8 pad_08[0xC];
-} Fn800D1630MenuState;
+} FieldShipRouteUpdateMenuState;
 
 __declspec(section ".sdata2") extern const f32 lbl_80349310;
 __declspec(section ".sdata2") extern const f32 lbl_8034931C;
@@ -67,35 +67,35 @@ extern s32 player_script_held;
 extern s32 player_control_locked;
 extern s32 player_input_diverted;
 extern s32 active_pad_index;
-extern Fn800D1630Transform field_persistent_state;
-extern Fn800D1630Controller *pad_record_table[];
-extern Fn800D1630MenuState party_route;
+extern FieldShipRouteUpdateTransform field_persistent_state;
+extern FieldShipRouteUpdateController *pad_record_table[];
+extern FieldShipRouteUpdateMenuState party_route;
 
 extern void altitude_panel_set_target(f32 value);
 extern void camera_angle_panel_set_first_target(u32 value);
 extern void camera_angle_panel_set_second_target(u32 value);
 extern void camera_angle_panel_set_second_channel(u32 first, u32 second);
-extern s32 script_actor_step(Fn800D1630Route *route);
-extern void player_apply_route_command(Fn800D1630Route *route);
-extern void field_ship_motion_step_sway(Fn800D1630Route *route);
+extern s32 script_actor_step(FieldShipRouteUpdateRoute *route);
+extern void player_apply_route_command(FieldShipRouteUpdateRoute *route);
+extern void field_ship_motion_step_sway(FieldShipRouteUpdateRoute *route);
 extern s32 field_mode11_not_two(void);
 extern s32 encounter_scene_task_start(s32 value);
 extern void world_map_reveal_cells_under_ship(Vec3 *position);
-extern void field_ship_steering_step(Fn800D1630Route *route);
-extern void field_ship_push_axes(Vec3 *position, Fn800D1630Route *route);
-extern void field_ship_settle_position(Fn800D1630Route *route, Vec3 *current,
+extern void field_ship_steering_step(FieldShipRouteUpdateRoute *route);
+extern void field_ship_push_axes(Vec3 *position, FieldShipRouteUpdateRoute *route);
+extern void field_ship_settle_position(FieldShipRouteUpdateRoute *route, Vec3 *current,
                         Vec3 *target);
-extern void field_ship_push_out_volumes(Fn800D1630Route *route);
-extern s32 field_ship_may_hold(Fn800D1630Route *route);
-extern void *player_ground_against_collision(Fn800D1630Route *route);
-extern s32 player_scan_touch_volumes(Fn800D1630Route *route);
+extern void field_ship_push_out_volumes(FieldShipRouteUpdateRoute *route);
+extern s32 field_ship_may_hold(FieldShipRouteUpdateRoute *route);
+extern void *player_ground_against_collision(FieldShipRouteUpdateRoute *route);
+extern s32 player_scan_touch_volumes(FieldShipRouteUpdateRoute *route);
 
-void field_ship_route_update(Fn800D1630Task *task) {
+void field_ship_route_update(FieldShipRouteUpdateTask *task) {
     s32 mode;
     Vec3 target;
     Vec3 initial;
     s32 previous;
-    Fn800D1630Route *route = task->route_24;
+    FieldShipRouteUpdateRoute *route = task->route_24;
 
     altitude_panel_set_target(route->position_038.y);
     camera_angle_panel_set_first_target(*(u32 *)((u8 *)route + 0x6C));
@@ -117,7 +117,7 @@ void field_ship_route_update(Fn800D1630Task *task) {
         target.z = route->position_038.z;
 
         if (player_input_diverted != 1) {
-            Fn800D1630Controller *controller =
+            FieldShipRouteUpdateController *controller =
                 pad_record_table[active_pad_index];
             u32 flags = controller->flags_08;
 

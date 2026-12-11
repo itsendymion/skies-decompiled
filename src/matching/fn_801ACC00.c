@@ -3,13 +3,13 @@ typedef unsigned short u16;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn801ACC00Payload24 {
+typedef struct ShopWantedListWindowCreatePayload24 {
     u8 field_00;
     u8 pad_01[0x07];
     u32 field_08;
-} Fn801ACC00Payload24;
+} ShopWantedListWindowCreatePayload24;
 
-typedef struct Fn801ACC00Payload28 {
+typedef struct ShopWantedListWindowCreatePayload28 {
     f32 field_00;
     f32 field_04;
     f32 field_08;
@@ -23,26 +23,26 @@ typedef struct Fn801ACC00Payload28 {
     f32 field_38;
     u8 pad_3c[0x04];
     u8 field_40;
-} Fn801ACC00Payload28;
+} ShopWantedListWindowCreatePayload28;
 
-typedef struct Fn801ACC00Payload30 {
+typedef struct ShopWantedListWindowCreatePayload30 {
     u8 pad_00[0x18];
     u16 field_18;
     u16 field_1a;
     u8 pad_1c[0x02];
     u8 field_1e;
     u8 field_1f;
-} Fn801ACC00Payload30;
+} ShopWantedListWindowCreatePayload30;
 
-typedef struct Fn801ACC00Task {
+typedef struct ShopWantedListWindowCreateTask {
     u8 pad_00[0x24];
-    Fn801ACC00Payload24 *payload_24;
-    Fn801ACC00Payload28 *payload_28;
+    ShopWantedListWindowCreatePayload24 *payload_24;
+    ShopWantedListWindowCreatePayload28 *payload_28;
     u32 field_2c;
-    Fn801ACC00Payload30 *payload_30;
+    ShopWantedListWindowCreatePayload30 *payload_30;
     u8 pad_34[0x04];
     void *payload_38;
-} Fn801ACC00Task;
+} ShopWantedListWindowCreateTask;
 
 extern const f32 lbl_8034B878;
 extern const f32 lbl_8034B8A4;
@@ -50,16 +50,16 @@ extern const f32 lbl_8034B8E4;
 extern const f32 lbl_8034B8E8;
 extern const f32 lbl_8034B8EC;
 
-extern void shop_wanted_list_window_task(Fn801ACC00Task *task);
-extern Fn801ACC00Task *task_create_after_parent(
+extern void shop_wanted_list_window_task(ShopWantedListWindowCreateTask *task);
+extern ShopWantedListWindowCreateTask *task_create_after_parent(
     void *owner,
-    void (*callback)(Fn801ACC00Task *task)
+    void (*callback)(ShopWantedListWindowCreateTask *task)
 );
 extern void *arena_allocate_counted_flagged_list0(u32 count, u32 size);
-extern void panel_record_reset_to_lower(Fn801ACC00Payload28 *payload);
+extern void panel_record_reset_to_lower(ShopWantedListWindowCreatePayload28 *payload);
 
-Fn801ACC00Task *shop_wanted_list_window_create(void *owner, u16 value) {
-    Fn801ACC00Task *task = task_create_after_parent(owner, shop_wanted_list_window_task);
+ShopWantedListWindowCreateTask *shop_wanted_list_window_create(void *owner, u16 value) {
+    ShopWantedListWindowCreateTask *task = task_create_after_parent(owner, shop_wanted_list_window_task);
 
     task->payload_24 = arena_allocate_counted_flagged_list0(1, 0x58);
     task->payload_28 = arena_allocate_counted_flagged_list0(1, 0x6c);

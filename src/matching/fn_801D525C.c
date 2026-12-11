@@ -1,17 +1,17 @@
 typedef unsigned char u8;
 
-typedef struct Fn801D525CInner {
+typedef struct SpriteGroupEmitMenuSecondInner {
     u8 pad_00[0x20];
     void *value_20;
-} Fn801D525CInner;
+} SpriteGroupEmitMenuSecondInner;
 
-typedef struct Fn801D525COwner {
+typedef struct SpriteGroupEmitMenuSecondOwner {
     u8 pad_00[4];
-    Fn801D525CInner *inner_04;
-} Fn801D525COwner;
+    SpriteGroupEmitMenuSecondInner *inner_04;
+} SpriteGroupEmitMenuSecondOwner;
 
 extern const float lbl_8034BDC0;
-extern Fn801D525COwner *menu_sprite_model;
+extern SpriteGroupEmitMenuSecondOwner *menu_sprite_model;
 
 extern void sprite_group_emit_to_ring_state(void *arg0, void *arg1, void *arg2, void *arg3,
                         float value0, float value1, float value2,

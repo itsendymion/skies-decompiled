@@ -5,7 +5,7 @@ typedef unsigned char u8;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn800E7D0CRecord {
+typedef struct LevelUpQueueDrawRecord {
     s16 flags_00;
     u8 pad_02[2];
     u32 value_04;
@@ -15,66 +15,66 @@ typedef struct Fn800E7D0CRecord {
     s16 field_12;
     s16 field_14;
     s16 field_16;
-} Fn800E7D0CRecord;
+} LevelUpQueueDrawRecord;
 
-typedef struct Fn800E7D0CObject {
+typedef struct LevelUpQueueDrawObject {
     u8 pad_00[4];
     f32 x_04;
     f32 y_08;
     u8 pad_0C[0x60];
-} Fn800E7D0CObject;
+} LevelUpQueueDrawObject;
 
-typedef struct Fn800E7D0CQueue {
+typedef struct LevelUpQueueDrawQueue {
     s16 busy_00[2];
     u8 pad_04[4];
     s8 shift_08;
     s8 slots_09[99];
     s8 current_6C[2];
-} Fn800E7D0CQueue;
+} LevelUpQueueDrawQueue;
 
-typedef struct Fn800E7D0CEntry {
+typedef struct LevelUpQueueDrawEntry {
     s16 side_00;
     s8 shown_02[2];
     s16 kind_04[2];
     s16 index_08[2];
     f32 value_0C[2];
-} Fn800E7D0CEntry;
+} LevelUpQueueDrawEntry;
 
-typedef struct Fn800E7D0CState {
+typedef struct LevelUpQueueDrawState {
     u8 pad_000[0x370];
-    Fn800E7D0CRecord records_370[21];
+    LevelUpQueueDrawRecord records_370[21];
     u8 pad_568[0x18];
-    Fn800E7D0CObject objects_580[0x16];
-    Fn800E7D0CQueue queues_EC8[4];
-    Fn800E7D0CEntry entries_1080[4];
-    Fn800E7D0CRecord records_10D0[8];
-    Fn800E7D0CObject objects_1190[10];
+    LevelUpQueueDrawObject objects_580[0x16];
+    LevelUpQueueDrawQueue queues_EC8[4];
+    LevelUpQueueDrawEntry entries_1080[4];
+    LevelUpQueueDrawRecord records_10D0[8];
+    LevelUpQueueDrawObject objects_1190[10];
     u8 pad_15C8[0x30];
     u8 table_15F8[1];
-} Fn800E7D0CState;
+} LevelUpQueueDrawState;
 
-typedef struct Fn800E7D0CChild {
+typedef struct LevelUpQueueDrawChild {
     u8 pad_00[0x14];
     void *asset_14;
-} Fn800E7D0CChild;
+} LevelUpQueueDrawChild;
 
-typedef struct Fn800E7D0CResource {
+typedef struct LevelUpQueueDrawResource {
     s32 flags_00;
-    Fn800E7D0CChild *child_04;
+    LevelUpQueueDrawChild *child_04;
     u32 width_08;
     s32 value_0C;
     s16 value_10;
     s16 value_12;
     f32 x_14;
     f32 y_18;
-} Fn800E7D0CResource;
+} LevelUpQueueDrawResource;
 
-extern Fn800E7D0CState *battle_results_state;
+extern LevelUpQueueDrawState *battle_results_state;
 
 extern void colour_fade_record_step(void *fade);
 extern void panel_record_step(void *cursor);
-extern Fn800E7D0CResource *sprite_file_find_group(void *table, s32 index);
-extern void sprite_group_draw_quads_state2_default(Fn800E7D0CResource *resource, s32 arg1, s32 arg2, s32 arg3, f32 value0, f32 value1, f32 value2, f32 value3);
+extern LevelUpQueueDrawResource *sprite_file_find_group(void *table, s32 index);
+extern void sprite_group_draw_quads_state2_default(LevelUpQueueDrawResource *resource, s32 arg1, s32 arg2, s32 arg3, f32 value0, f32 value1, f32 value2, f32 value3);
 extern f32 text_style_get_depth(void);
 extern void text_style_set_depth(f32 value);
 extern void text_style_set_colour(s32 value);
@@ -85,7 +85,7 @@ extern void text_queue_number(s16 x, s16 y, s32 value, s32 format);
 
 static inline f32 draw_part(s32 id, f32 x, f32 y, f32 depth)
 {
-    Fn800E7D0CResource *resource;
+    LevelUpQueueDrawResource *resource;
 
     resource = sprite_file_find_group(battle_results_state->table_15F8, id);
     resource->x_14 = x;
@@ -96,7 +96,7 @@ static inline f32 draw_part(s32 id, f32 x, f32 y, f32 depth)
 
 static inline f32 draw_swapped(s32 id, f32 x, f32 y, f32 depth, void *asset, s32 mode)
 {
-    Fn800E7D0CResource *resource;
+    LevelUpQueueDrawResource *resource;
     void *saved;
 
     resource = sprite_file_find_group(battle_results_state->table_15F8, id);
@@ -123,13 +123,13 @@ static inline void draw_number(s16 x, s16 y, s32 value)
     }
 }
 
-void level_up_queue_draw(s16 row, Fn800E7D0CEntry *entry, s16 side)
+void level_up_queue_draw(s16 row, LevelUpQueueDrawEntry *entry, s16 side)
 {
     s32 icons[6] = { 0x20, 0x21, 0x23, 0x22, 0x24, 0x25 };
-    Fn800E7D0CRecord *primary_record;
-    Fn800E7D0CRecord *secondary_record;
-    Fn800E7D0CObject *primary;
-    Fn800E7D0CObject *secondary;
+    LevelUpQueueDrawRecord *primary_record;
+    LevelUpQueueDrawRecord *secondary_record;
+    LevelUpQueueDrawObject *primary;
+    LevelUpQueueDrawObject *secondary;
     s16 primary_index;
     s16 secondary_index;
     s16 x;

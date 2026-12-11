@@ -1,22 +1,22 @@
 typedef signed short s16;
 typedef unsigned char u8;
 
-typedef struct Fn8008A738State {
+typedef struct BattleEnemySlotFreeForSummonState {
     u8 pad_00[0x56];
     s16 value_56;
-} Fn8008A738State;
+} BattleEnemySlotFreeForSummonState;
 
-typedef struct Fn8008A738Record {
+typedef struct BattleEnemySlotFreeForSummonRecord {
     u8 pad_00[0x110];
-    Fn8008A738State *state_110;
-} Fn8008A738Record;
+    BattleEnemySlotFreeForSummonState *state_110;
+} BattleEnemySlotFreeForSummonRecord;
 
-extern Fn8008A738Record *battle_members[];
+extern BattleEnemySlotFreeForSummonRecord *battle_members[];
 extern void *battle_piece_tasks[];
 
 int battle_enemy_slot_free_for_summon(void) {
     int index;
-    Fn8008A738Record *record;
+    BattleEnemySlotFreeForSummonRecord *record;
     s16 total = 0;
 
     for (index = 4; index < 12; index++) {

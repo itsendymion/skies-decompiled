@@ -4,11 +4,11 @@ typedef unsigned int u32;
 typedef signed int s32;
 typedef float f32;
 
-typedef struct Fn801AC48CPayload24 {
+typedef struct ShopWantedListWindowTaskPayload24 {
     u8 mode;
-} Fn801AC48CPayload24;
+} ShopWantedListWindowTaskPayload24;
 
-typedef struct Fn801AC48CPayload28 {
+typedef struct ShopWantedListWindowTaskPayload28 {
     f32 field_00;
     f32 field_04;
     f32 field_08;
@@ -22,9 +22,9 @@ typedef struct Fn801AC48CPayload28 {
     f32 field_38;
     u8 pad_3c[0x04];
     u8 field_40;
-} Fn801AC48CPayload28;
+} ShopWantedListWindowTaskPayload28;
 
-typedef struct Fn801AC48CPayload30 {
+typedef struct ShopWantedListWindowTaskPayload30 {
     f32 field_00;
     f32 field_04;
     f32 field_08;
@@ -37,18 +37,18 @@ typedef struct Fn801AC48CPayload30 {
     u8 pad_1c[0x02];
     u8 field_1e;
     u8 field_1f;
-} Fn801AC48CPayload30;
+} ShopWantedListWindowTaskPayload30;
 
-typedef struct Fn801AC48CTask {
+typedef struct ShopWantedListWindowTaskTask {
     u8 pad_00[0x18];
     u8 flags_18;
     u8 state_19;
     u8 pad_1a[0x0a];
-    Fn801AC48CPayload24 *payload_24;
-    Fn801AC48CPayload28 *payload_28;
+    ShopWantedListWindowTaskPayload24 *payload_24;
+    ShopWantedListWindowTaskPayload28 *payload_28;
     u32 field_2c;
-    Fn801AC48CPayload30 *payload_30;
-} Fn801AC48CTask;
+    ShopWantedListWindowTaskPayload30 *payload_30;
+} ShopWantedListWindowTaskTask;
 
 extern char lbl_803082D0[];
 extern char lbl_802B6EE8[];
@@ -60,7 +60,7 @@ extern const f32 lbl_8034B8B4;
 extern const f32 lbl_8034B8D0;
 extern u32 lbl_80347198;
 
-extern void panel_record_step(Fn801AC48CPayload28 *payload);
+extern void panel_record_step(ShopWantedListWindowTaskPayload28 *payload);
 extern void menu_sprites_draw_run(void *arg0, void *arg1, void *arg2,
                         f32 arg3, f32 arg4, f32 arg5, void *arg6);
 extern void menu_sprites_draw_placed_list(void *arg0, void *arg1, s32 arg2,
@@ -73,12 +73,12 @@ extern void text_style_set_colour(s32 value);
 extern void text_colour_stack_pop(s32 amount);
 extern void text_colour_stack_push(void);
 extern f32 angle_cosine_16bit(s32 angle);
-extern void menu_draw_eight_entry_column(Fn801AC48CTask *self);
+extern void menu_draw_eight_entry_column(ShopWantedListWindowTaskTask *self);
 
 #pragma fp_contract on
-void shop_wanted_list_window_task(Fn801AC48CTask *self) {
-    Fn801AC48CPayload30 *state;
-    Fn801AC48CPayload28 *payload;
+void shop_wanted_list_window_task(ShopWantedListWindowTaskTask *self) {
+    ShopWantedListWindowTaskPayload30 *state;
+    ShopWantedListWindowTaskPayload28 *payload;
     void *renderer;
     f32 saved;
 

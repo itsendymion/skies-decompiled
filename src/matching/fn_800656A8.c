@@ -1,35 +1,35 @@
 typedef signed short s16;
 typedef unsigned int u32;
 
-typedef struct Fn800656A8List {
+typedef struct BattleCutCopyTextureEntryList {
     char pad_00[8];
     u32 field_08;
-} Fn800656A8List;
+} BattleCutCopyTextureEntryList;
 
-typedef struct Fn800656A8Handle {
-    Fn800656A8List* entries;
-} Fn800656A8Handle;
+typedef struct BattleCutCopyTextureEntryHandle {
+    BattleCutCopyTextureEntryList* entries;
+} BattleCutCopyTextureEntryHandle;
 
-typedef struct Fn800656A8Slot {
+typedef struct BattleCutCopyTextureEntrySlot {
     char pad_00[8];
-    Fn800656A8Handle* dst;
+    BattleCutCopyTextureEntryHandle* dst;
     char pad_0C[0x3c];
-    Fn800656A8Handle* source;
-} Fn800656A8Slot;
+    BattleCutCopyTextureEntryHandle* source;
+} BattleCutCopyTextureEntrySlot;
 
-typedef struct Fn800656A8Root {
+typedef struct BattleCutCopyTextureEntryRoot {
     char pad_00[0x24];
-    Fn800656A8Slot* slot;
-} Fn800656A8Root;
+    BattleCutCopyTextureEntrySlot* slot;
+} BattleCutCopyTextureEntryRoot;
 
-typedef struct Fn800656A8State {
-    Fn800656A8Root* root;
-} Fn800656A8State;
+typedef struct BattleCutCopyTextureEntryState {
+    BattleCutCopyTextureEntryRoot* root;
+} BattleCutCopyTextureEntryState;
 
-extern Fn800656A8State* battle_cut_record;
+extern BattleCutCopyTextureEntryState* battle_cut_record;
 extern char battle_cut_texture_prefixes[];
 
-s16 battle_texture_find_by_prefix(Fn800656A8Handle* handle, char* text);
+s16 battle_texture_find_by_prefix(BattleCutCopyTextureEntryHandle* handle, char* text);
 
 /*
  * Look up the "tw01000x" entry selected by `arg0` in the slot's source
@@ -37,7 +37,7 @@ s16 battle_texture_find_by_prefix(Fn800656A8Handle* handle, char* text);
  */
 void battle_cut_copy_texture_entry(s16 arg0) {
     char* base = battle_cut_texture_prefixes;
-    Fn800656A8Slot* slot = battle_cut_record->root->slot;
+    BattleCutCopyTextureEntrySlot* slot = battle_cut_record->root->slot;
     s16 index;
 
     switch (arg0) {

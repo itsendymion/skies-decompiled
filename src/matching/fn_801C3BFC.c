@@ -1,15 +1,15 @@
-typedef struct Vec3_801C3BFC {
+typedef struct MenuDrawNumberSpritesAtVec3 {
     float x;
     float y;
     float z;
-} Vec3_801C3BFC;
+} MenuDrawNumberSpritesAtVec3;
 
-extern void menu_draw_number_sprites(Vec3_801C3BFC *vector, void *object,
+extern void menu_draw_number_sprites(MenuDrawNumberSpritesAtVec3 *vector, void *object,
                         int first, int second, float value);
 
 void menu_draw_number_sprites_at(void *object, int first, int second,
                  float x, float y, float z, float value) {
-    Vec3_801C3BFC vector;
+    MenuDrawNumberSpritesAtVec3 vector;
 
     vector.x = x;
     vector.y = y;

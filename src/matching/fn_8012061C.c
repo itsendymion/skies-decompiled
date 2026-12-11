@@ -3,12 +3,12 @@ typedef unsigned int u32;
 typedef signed int s32;
 typedef float f32;
 
-typedef struct Fn8012061CInput {
+typedef struct DiscoveryParticlesSpawnInput {
     u8 pad_00[0x38];
     f32 position_38[3];
-} Fn8012061CInput;
+} DiscoveryParticlesSpawnInput;
 
-typedef struct Fn8012061COutput {
+typedef struct DiscoveryParticlesSpawnOutput {
     f32 position_00[3];
     f32 acceleration_0C[3];
     u8 pad_18[4];
@@ -16,16 +16,16 @@ typedef struct Fn8012061COutput {
     s32 frame_28;
     u8 pad_2C[0x28];
     u8 rgba_54[4];
-} Fn8012061COutput;
+} DiscoveryParticlesSpawnOutput;
 
-typedef struct Fn8012061CState {
+typedef struct DiscoveryParticlesSpawnState {
     u32 flags_00;
     u8 pad_04[0x1C];
-    Fn8012061COutput *output_20;
+    DiscoveryParticlesSpawnOutput *output_20;
     s32 count_24;
     u8 pad_28[0x18];
-    Fn8012061CInput *input_40;
-} Fn8012061CState;
+    DiscoveryParticlesSpawnInput *input_40;
+} DiscoveryParticlesSpawnState;
 
 extern const f32 lbl_802B326C[3];
 extern const f32 lbl_802B3290[3];
@@ -34,12 +34,12 @@ extern int game_rand(void);
 
 #pragma fp_contract on
 
-void discovery_particles_spawn(Fn8012061CState *state)
+void discovery_particles_spawn(DiscoveryParticlesSpawnState *state)
 {
     s32 count = state->count_24;
     f32 *position = state->input_40->position_38;
     const f32 *acceleration = lbl_802B326C;
-    Fn8012061COutput *output = state->output_20;
+    DiscoveryParticlesSpawnOutput *output = state->output_20;
     f32 max = 5.0f;
     f32 inverse;
     f32 x, y, z;

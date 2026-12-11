@@ -4,78 +4,78 @@ typedef unsigned int u32;
 typedef signed int s32;
 typedef signed short s16;
 
-typedef struct Fn800A39E0Entry {
+typedef struct SyncSequenceTaskEntry {
     u32 offset;
     u32 index;
-} Fn800A39E0Entry;
+} SyncSequenceTaskEntry;
 
-typedef struct Fn800A39E0List {
+typedef struct SyncSequenceTaskList {
     s32 count;
     u32 value_04;
-    Fn800A39E0Entry entries[1];
-} Fn800A39E0List;
+    SyncSequenceTaskEntry entries[1];
+} SyncSequenceTaskList;
 
-typedef struct Fn800A39E0Group {
+typedef struct SyncSequenceTaskGroup {
     u8 pad_00[0x04];
     u32 value_04;
     u8 pad_08[0x08];
-    Fn800A39E0List *list_10;
-} Fn800A39E0Group;
+    SyncSequenceTaskList *list_10;
+} SyncSequenceTaskGroup;
 
-typedef struct Fn800A39E0Child {
+typedef struct SyncSequenceTaskChild {
     u8 pad_000[0x1C8];
-    Fn800A39E0Group *group_1C8;
+    SyncSequenceTaskGroup *group_1C8;
     void *resource_1CC;
     u8 pad_1D0[0x2C];
     s16 index_1FC;
     u16 limit_1FE;
     u8 pad_200[0x6C];
     u8 payload_26C;
-} Fn800A39E0Child;
+} SyncSequenceTaskChild;
 
-typedef struct Fn800A39E0Object {
+typedef struct SyncSequenceTaskObject {
     u8 pad_00[0x18];
     u8 flags_18;
     u8 state_19;
     u8 pad_1A[0x0A];
-    Fn800A39E0Child *child_24;
-} Fn800A39E0Object;
+    SyncSequenceTaskChild *child_24;
+} SyncSequenceTaskObject;
 
-typedef struct Fn800A39E0RecordPayload {
+typedef struct SyncSequenceTaskRecordPayload {
     s32 mode_00;
     void *value_04;
-} Fn800A39E0RecordPayload;
+} SyncSequenceTaskRecordPayload;
 
-typedef struct Fn800A39E0Record {
+typedef struct SyncSequenceTaskRecord {
     u32 kind_00;
     u32 id_04;
     u32 packed_08;
-    Fn800A39E0RecordPayload *payload_0C;
-} Fn800A39E0Record;
+    SyncSequenceTaskRecordPayload *payload_0C;
+} SyncSequenceTaskRecord;
 
-typedef struct Fn800A39E0Global {
+typedef struct SyncSequenceTaskGlobal {
     s32 previous_route_id_00;
     s32 route_id_04;
     u8 route_letter_08;
     u8 pad_09[0xB];
-} Fn800A39E0Global;
+} SyncSequenceTaskGlobal;
 
-extern void actor_script_state_create(Fn800A39E0Object *object);
-extern Fn800A39E0Record *field_record_find_lowest(s32 kind, u32 id);
+extern void actor_script_state_create(SyncSequenceTaskObject *object);
+extern SyncSequenceTaskRecord *field_record_find_lowest(s32 kind, u32 id);
 extern void script_task_destruct(void *value);
-extern void switch_objects_restart(Fn800A39E0Child *child);
-extern void script_actor_step(Fn800A39E0Child *child);
-extern s32 switch_objects_advance(Fn800A39E0Child *child, s32 value);
-extern s32 actor_poll_sync_record(Fn800A39E0Child *child);
-extern void actor_script_state_free(Fn800A39E0Child *child);
-extern Fn800A39E0Global party_route;
-extern void switch_objects_kill_restart(Fn800A39E0Child *child);
+extern void switch_objects_restart(SyncSequenceTaskChild *child);
+extern void script_actor_step(SyncSequenceTaskChild *child);
+extern s32 switch_objects_advance(SyncSequenceTaskChild *child, s32 value);
+extern s32 actor_poll_sync_record(SyncSequenceTaskChild *child);
+extern void actor_script_state_free(SyncSequenceTaskChild *child);
+extern SyncSequenceTaskGlobal party_route;
+extern void switch_objects_kill_restart(SyncSequenceTaskChild *child);
 extern void field_data_drop_node(void *resource);
 extern void arena_free_list0(void *resource);
 
-static inline void initialize_sequence_bounds(Fn800A39E0Child *child) {
-    Fn800A39E0List *list;
-    Fn800A39E0Entry *entry;
+static inline void initialize_sequence_bounds(SyncSequenceTaskChild *child) {
+    SyncSequenceTaskList *list;
+    SyncSequenceTaskEntry *entry;
     u32 max;
     s32 limit;
     s32 i;
@@ -95,9 +95,9 @@ static inline void initialize_sequence_bounds(Fn800A39E0Child *child) {
     child->limit_1FE = max + 1;
 }
 
-void sync_sequence_task(Fn800A39E0Object *object) {
-    Fn800A39E0Object *self = object;
-    Fn800A39E0Child *child = self->child_24;
+void sync_sequence_task(SyncSequenceTaskObject *object) {
+    SyncSequenceTaskObject *self = object;
+    SyncSequenceTaskChild *child = self->child_24;
     switch (self->state_19) {
     case 0: {
         initialize_sequence_bounds(self->child_24);
@@ -107,8 +107,8 @@ void sync_sequence_task(Fn800A39E0Object *object) {
     }
     /* Initialization falls through to resource setup. */
     case 1: {
-        Fn800A39E0Record *record;
-        Fn800A39E0RecordPayload *payload;
+        SyncSequenceTaskRecord *record;
+        SyncSequenceTaskRecordPayload *payload;
         s32 state;
 
         record = field_record_find_lowest(9, child->group_1C8->value_04 & 0xFFFF);

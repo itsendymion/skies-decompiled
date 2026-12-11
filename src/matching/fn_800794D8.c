@@ -5,7 +5,7 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
 
-typedef struct Fn800794D8Record {
+typedef struct BattleSlotRefundPendingCostRecord {
     s32 type;
     u8 selected;
     u8 pad_05;
@@ -19,68 +19,68 @@ typedef struct Fn800794D8Record {
     u8 pad_19[3];
     s8 choice_1C;
     u8 pad_1D[3];
-} Fn800794D8Record;
+} BattleSlotRefundPendingCostRecord;
 
-typedef struct Fn800794D8Object {
+typedef struct BattleSlotRefundPendingCostObject {
     u8 pad_00[0x18];
     u8 flags_18;
     u8 state_19;
     u8 pad_1A[0x0A];
     void *data_24;
-} Fn800794D8Object;
+} BattleSlotRefundPendingCostObject;
 
-typedef struct Fn800794D8Data {
+typedef struct BattleSlotRefundPendingCostData {
     s8 count;
     u8 pad_01[2];
     s8 selected;
     u8 pad_04[0x84];
-} Fn800794D8Data;
+} BattleSlotRefundPendingCostData;
 
-typedef struct Fn800794D8Input {
+typedef struct BattleSlotRefundPendingCostInput {
     u8 pad_00[8];
     u32 flags_08;
     u32 direction_flags_0C;
     u8 pad_10[0x14];
-} Fn800794D8Input;
+} BattleSlotRefundPendingCostInput;
 
-typedef struct Fn800794D8Player {
+typedef struct BattleSlotRefundPendingCostPlayer {
     u8 pad_00[0xAE];
     s16 flags_AE;
     u8 pad_B0[0x4E];
     u8 count_FE;
-} Fn800794D8Player;
+} BattleSlotRefundPendingCostPlayer;
 
-typedef struct Fn800794D8Item {
+typedef struct BattleSlotRefundPendingCostItem {
     u8 pad_00[0x14];
     s8 active_14;
     u8 pad_15[0x0F];
-} Fn800794D8Item;
+} BattleSlotRefundPendingCostItem;
 
-typedef struct Fn800794D8Shared {
+typedef struct BattleSlotRefundPendingCostShared {
     u8 pad_00[0x0A];
     s16 amount_0A;
-} Fn800794D8Shared;
+} BattleSlotRefundPendingCostShared;
 
-extern Fn800794D8Record battle_command_records[];
-extern Fn800794D8Player *battle_members[];
-extern Fn800794D8Input lbl_8030A6D4[];
-extern const Fn800794D8Item item_records[];
+extern BattleSlotRefundPendingCostRecord battle_command_records[];
+extern BattleSlotRefundPendingCostPlayer *battle_members[];
+extern BattleSlotRefundPendingCostInput lbl_8030A6D4[];
+extern const BattleSlotRefundPendingCostItem item_records[];
 extern s8 battle_item_target_flags[8];
 extern s32 battle_party_left_to_act;
 extern s32 battle_previous_selected_slot;
 extern s32 battle_turn_slot;
 extern s32 current_battle_phase_step;
-extern Fn800794D8Object *battle_skill_menu;
-extern Fn800794D8Object *battle_category_menu;
-extern Fn800794D8Object *battle_refund_task;
-extern Fn800794D8Object *lbl_80347314;
-extern Fn800794D8Object *command_ring_task;
-extern Fn800794D8Shared *party_spirit;
+extern BattleSlotRefundPendingCostObject *battle_skill_menu;
+extern BattleSlotRefundPendingCostObject *battle_category_menu;
+extern BattleSlotRefundPendingCostObject *battle_refund_task;
+extern BattleSlotRefundPendingCostObject *lbl_80347314;
+extern BattleSlotRefundPendingCostObject *command_ring_task;
+extern BattleSlotRefundPendingCostShared *party_spirit;
 extern s32 active_pad_index;
 
 extern s32 battle_slot_is_able(s8 index);
 extern void battle_id_table_add(s16 value);
-extern void battle_menu_task_finish(Fn800794D8Object *object);
+extern void battle_menu_task_finish(BattleSlotRefundPendingCostObject *object);
 extern void *arena_allocate_tracked(s32 size);
 extern void sound_effect_play(s32 first, s32 second, s32 third);
 
@@ -89,7 +89,7 @@ static inline void release_pending(s32 index)
 {
     s8 pending;
     s16 resource;
-    const Fn800794D8Item *entry;
+    const BattleSlotRefundPendingCostItem *entry;
 
     pending = battle_command_records[index].amount_0D;
     if (pending <= 0) {
@@ -148,7 +148,7 @@ static inline s32 find_target(s32 target)
 }
 
 /* Publishes whether any player slot from index through 3 is still active and closes the menu. */
-static inline void finish_menu(Fn800794D8Object *object, s32 index)
+static inline void finish_menu(BattleSlotRefundPendingCostObject *object, s32 index)
 {
     s32 available;
 
@@ -167,9 +167,9 @@ static inline void finish_menu(Fn800794D8Object *object, s32 index)
     battle_refund_task = 0;
 }
 
-void battle_slot_refund_pending_cost(Fn800794D8Object *object) {
+void battle_slot_refund_pending_cost(BattleSlotRefundPendingCostObject *object) {
     s32 current;
-    Fn800794D8Data *data;
+    BattleSlotRefundPendingCostData *data;
     s32 type;
     s32 choice;
     s32 index;

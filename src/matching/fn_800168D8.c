@@ -3,39 +3,39 @@ typedef signed int s32;
 typedef unsigned char u8;
 typedef unsigned int u32;
 
-typedef struct Fn800168D8Record {
+typedef struct BattleQueueEndOfTurnTaskRecord {
     char pad_00[0x1C];
     u32 flags_1C;
-} Fn800168D8Record;
+} BattleQueueEndOfTurnTaskRecord;
 
-typedef struct Fn800168D8Object {
+typedef struct BattleQueueEndOfTurnTaskObject {
     s8 index_00;
-} Fn800168D8Object;
+} BattleQueueEndOfTurnTaskObject;
 
-typedef struct Fn800168D8Inner {
+typedef struct BattleQueueEndOfTurnTaskInner {
     char pad_00[0x4C];
-    Fn800168D8Object *object_4C;
-} Fn800168D8Inner;
+    BattleQueueEndOfTurnTaskObject *object_4C;
+} BattleQueueEndOfTurnTaskInner;
 
-typedef struct Fn800168D8Root {
+typedef struct BattleQueueEndOfTurnTaskRoot {
     char pad_00[0x24];
-    Fn800168D8Inner *inner_24;
-} Fn800168D8Root;
+    BattleQueueEndOfTurnTaskInner *inner_24;
+} BattleQueueEndOfTurnTaskRoot;
 
-typedef struct Fn800168D8Payload {
+typedef struct BattleQueueEndOfTurnTaskPayload {
     char pad_00[4];
     void *value_04;
     u8 group_08;
-} Fn800168D8Payload;
+} BattleQueueEndOfTurnTaskPayload;
 
-typedef struct Fn800168D8Node {
+typedef struct BattleQueueEndOfTurnTaskNode {
     char pad_00[0x24];
-    Fn800168D8Payload *payload_24;
-} Fn800168D8Node;
+    BattleQueueEndOfTurnTaskPayload *payload_24;
+} BattleQueueEndOfTurnTaskNode;
 
-extern Fn800168D8Record *battle_members[];
-extern Fn800168D8Root *battle_character_find_by_id(s32 index);
-extern Fn800168D8Node *battle_task_node_create_counted(void (*callback)(void));
+extern BattleQueueEndOfTurnTaskRecord *battle_members[];
+extern BattleQueueEndOfTurnTaskRoot *battle_character_find_by_id(s32 index);
+extern BattleQueueEndOfTurnTaskNode *battle_task_node_create_counted(void (*callback)(void));
 extern void arena_allocate_filled(void *out, int size, int value);
 extern void battle_end_of_turn_drain_task(void);
 extern void battle_end_of_turn_regeneration_task(void);
@@ -60,10 +60,10 @@ s32 battle_queue_end_of_turn_task(s32 mask, void *value, u8 group)
     end = end_temp;
 
     for (; (s8)start < end; start++) {
-        Fn800168D8Root *root = battle_character_find_by_id(start);
+        BattleQueueEndOfTurnTaskRoot *root = battle_character_find_by_id(start);
 
         if (root != 0) {
-            Fn800168D8Object *object = root->inner_24->object_4C;
+            BattleQueueEndOfTurnTaskObject *object = root->inner_24->object_4C;
 
             if (object->index_00 < 12) {
                 matched = battle_members[object->index_00]->flags_1C & mask;
@@ -72,8 +72,8 @@ s32 battle_queue_end_of_turn_task(s32 mask, void *value, u8 group)
             }
 
             if (matched != 0) {
-                Fn800168D8Node *node;
-                Fn800168D8Payload *payload;
+                BattleQueueEndOfTurnTaskNode *node;
+                BattleQueueEndOfTurnTaskPayload *payload;
 
                 switch (mask) {
                 case 0x00000080:

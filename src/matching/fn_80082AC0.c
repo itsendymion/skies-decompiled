@@ -3,14 +3,14 @@ typedef signed char s8;
 typedef signed short s16;
 typedef signed int s32;
 
-typedef struct Fn80082AC0Actor {
+typedef struct BattleBoardFormationFitsActor {
     u8 pad_00[0xAC];
     s8 size_AC;
     u8 pad_AD[0x01];
     s16 flags_AE;
-} Fn80082AC0Actor;
+} BattleBoardFormationFitsActor;
 
-extern Fn80082AC0Actor *battle_members[];
+extern BattleBoardFormationFitsActor *battle_members[];
 
 s32 battle_board_formation_fits(s8 x, s8 y, u8 *grid, s32 index)
 {

@@ -3,14 +3,14 @@ typedef unsigned short u16;
 typedef unsigned char u8;
 typedef float f32;
 
-typedef struct Fn800971A8State {
+typedef struct CameraRequestSetLimitState {
     u8 pad0[0x2];
     s16 flags;
     u8 pad4[0x58];
     f32 scalar;
-} Fn800971A8State;
+} CameraRequestSetLimitState;
 
-extern Fn800971A8State camera_request;
+extern CameraRequestSetLimitState camera_request;
 
 /* Request setter on camera_request (see camera_view_request_start): limit at +0x5C, option bit 0x800. */
 void camera_request_set_limit(f32 scalar) {

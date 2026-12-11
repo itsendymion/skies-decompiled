@@ -1,37 +1,37 @@
 typedef signed char s8;
 typedef signed short s16;
 
-typedef struct Fn8001C12CData {
+typedef struct BattleSideWithCharactersLeftData {
     char pad_00[0x06];
     s16 state_06;
-} Fn8001C12CData;
+} BattleSideWithCharactersLeftData;
 
-typedef struct Fn8001C12CInner {
+typedef struct BattleSideWithCharactersLeftInner {
     char pad_00[0x10];
     char *path_10;
     char pad_14[0x38];
-    Fn8001C12CData *data_4C;
-} Fn8001C12CInner;
+    BattleSideWithCharactersLeftData *data_4C;
+} BattleSideWithCharactersLeftInner;
 
-typedef struct Fn8001C12CObject {
+typedef struct BattleSideWithCharactersLeftObject {
     char pad_00[0x24];
-    Fn8001C12CInner *inner_24;
-} Fn8001C12CObject;
+    BattleSideWithCharactersLeftInner *inner_24;
+} BattleSideWithCharactersLeftObject;
 
-extern Fn8001C12CObject *battle_character_tasks[12];
+extern BattleSideWithCharactersLeftObject *battle_character_tasks[12];
 extern s8 battle_name_classify_six_pairs(char *path);
 
 int battle_side_with_characters_left(void) {
-    Fn8001C12CData *data;
+    BattleSideWithCharactersLeftData *data;
     s8 index;
     s8 negative_count = 0;
     s8 nonnegative_count = 0;
 
     for (index = 0; index < 12; index++) {
-        Fn8001C12CObject *object = battle_character_tasks[index];
+        BattleSideWithCharactersLeftObject *object = battle_character_tasks[index];
 
         if (object != 0) {
-            Fn8001C12CInner *inner = object->inner_24;
+            BattleSideWithCharactersLeftInner *inner = object->inner_24;
             data = inner->data_4C;
 
             if (battle_name_classify_six_pairs(inner->path_10 + 0xC) < 0) {

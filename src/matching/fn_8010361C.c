@@ -5,60 +5,60 @@ typedef unsigned short u16;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn8010361CSpec {
+typedef struct RouteSpawnerTaskSpec {
     u8 pad_00[0x28];
     u32 depth_28;
     u32 speed_2C;
     s32 count_30;
-} Fn8010361CSpec;
+} RouteSpawnerTaskSpec;
 
-typedef struct Fn8010361CController {
+typedef struct RouteSpawnerTaskController {
     u8 pad_00[0x10];
-    Fn8010361CSpec *spec_10;
-} Fn8010361CController;
+    RouteSpawnerTaskSpec *spec_10;
+} RouteSpawnerTaskController;
 
-typedef struct Fn8010361CChild {
+typedef struct RouteSpawnerTaskChild {
     u8 pad_00[0x3C];
     f32 y_3C;
-} Fn8010361CChild;
+} RouteSpawnerTaskChild;
 
-typedef struct Fn8010361CEntry {
+typedef struct RouteSpawnerTaskEntry {
     u8 pad_00[0x24];
-    Fn8010361CChild *child_24;
-} Fn8010361CEntry;
+    RouteSpawnerTaskChild *child_24;
+} RouteSpawnerTaskEntry;
 
-typedef struct Fn8010361CRoute {
+typedef struct RouteSpawnerTaskRoute {
     u8 pad_000[0x180];
     s32 timer_180;
     u8 pad_184[0x44];
-    Fn8010361CController *controller_1C8;
+    RouteSpawnerTaskController *controller_1C8;
     u8 pad_1CC[0x60];
     u16 next_22C;
     u16 count_22E;
     u8 pad_230[0x2C];
-    Fn8010361CEntry **entries_25C;
-} Fn8010361CRoute;
+    RouteSpawnerTaskEntry **entries_25C;
+} RouteSpawnerTaskRoute;
 
-typedef struct Fn8010361CTask {
+typedef struct RouteSpawnerTaskTask {
     u8 pad_00[0x19];
     u8 state_19;
     u8 pad_1A[0xA];
-    Fn8010361CRoute *route_24;
-} Fn8010361CTask;
+    RouteSpawnerTaskRoute *route_24;
+} RouteSpawnerTaskTask;
 
 extern const f32 lbl_80349B34;
 extern const f32 lbl_80349B38;
 
-extern s32 route_parameter_count_at_least(Fn8010361CRoute *route, s32 id);
-extern Fn8010361CEntry **menu_allocate_pointer_array(s32 count);
-extern void menu_release_route_tasks(Fn8010361CEntry **entries, s32 count);
+extern s32 route_parameter_count_at_least(RouteSpawnerTaskRoute *route, s32 id);
+extern RouteSpawnerTaskEntry **menu_allocate_pointer_array(s32 count);
+extern void menu_release_route_tasks(RouteSpawnerTaskEntry **entries, s32 count);
 extern void menu_free_optional_block(void *resource);
-extern Fn8010361CEntry *route_spawner_spawn_falling_child(Fn8010361CTask *task, s32 index, s32 count);
+extern RouteSpawnerTaskEntry *route_spawner_spawn_falling_child(RouteSpawnerTaskTask *task, s32 index, s32 count);
 extern f32 math_round_away_from_zero(f32 value);
-extern s32 actor_poll_sync_record(Fn8010361CRoute *route);
-extern void route_task_release(Fn8010361CTask *task);
+extern s32 actor_poll_sync_record(RouteSpawnerTaskRoute *route);
+extern void route_task_release(RouteSpawnerTaskTask *task);
 
-static inline s32 route_count(Fn8010361CRoute *route)
+static inline s32 route_count(RouteSpawnerTaskRoute *route)
 {
     s32 count = 0;
 
@@ -68,7 +68,7 @@ static inline s32 route_count(Fn8010361CRoute *route)
     return count;
 }
 
-static inline f32 route_speed(Fn8010361CRoute *route)
+static inline f32 route_speed(RouteSpawnerTaskRoute *route)
 {
     f32 speed = lbl_80349B34;
 
@@ -78,7 +78,7 @@ static inline f32 route_speed(Fn8010361CRoute *route)
     return speed;
 }
 
-static inline f32 route_depth(Fn8010361CRoute *route)
+static inline f32 route_depth(RouteSpawnerTaskRoute *route)
 {
     f32 depth = lbl_80349B34;
 
@@ -88,7 +88,7 @@ static inline f32 route_depth(Fn8010361CRoute *route)
     return depth;
 }
 
-static inline s32 spawn_interval(Fn8010361CRoute *route)
+static inline s32 spawn_interval(RouteSpawnerTaskRoute *route)
 {
     s32 frames = 0;
 
@@ -116,10 +116,10 @@ static inline s32 spawn_interval(Fn8010361CRoute *route)
    state 2 respawns one missing entry per interval (or resets the table on
    route state 2). States 4 and 0xFF release the table and the task. The bare
    "case 5" shares the default body: retail's compare tree keeps that label. */
-void route_spawner_task(Fn8010361CTask *task)
+void route_spawner_task(RouteSpawnerTaskTask *task)
 {
-    Fn8010361CRoute *route;
-    Fn8010361CEntry *entry;
+    RouteSpawnerTaskRoute *route;
+    RouteSpawnerTaskEntry *entry;
     f32 speed;
     f32 step;
     s32 remaining;

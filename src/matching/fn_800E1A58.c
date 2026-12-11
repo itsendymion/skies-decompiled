@@ -2,30 +2,30 @@ typedef unsigned short u16;
 typedef unsigned int u32;
 typedef signed int s32;
 
-typedef struct Fn800E1A58TypeData {
+typedef struct MapTextureCopyVisitedTypeData {
     s32 count;
     u32 params[16];
-} Fn800E1A58TypeData;
+} MapTextureCopyVisitedTypeData;
 
-typedef struct Fn800E1A58Container {
+typedef struct MapTextureCopyVisitedContainer {
     char pad_00[0x10];
-    Fn800E1A58TypeData *type_data;
-} Fn800E1A58Container;
+    MapTextureCopyVisitedTypeData *type_data;
+} MapTextureCopyVisitedContainer;
 
-typedef struct Fn800E1A58Texture {
+typedef struct MapTextureCopyVisitedTexture {
     char pad_00[0xC];
     u32 width;
-} Fn800E1A58Texture;
+} MapTextureCopyVisitedTexture;
 
-typedef struct Fn800E1A58State {
+typedef struct MapTextureCopyVisitedState {
     char pad_000[0x1C8];
-    Fn800E1A58Container *container;
+    MapTextureCopyVisitedContainer *container;
     char pad_1CC[0x70];
-    Fn800E1A58Texture *texture;
+    MapTextureCopyVisitedTexture *texture;
     char pad_240[0x20];
     u16 *dest;
     u16 *source;
-} Fn800E1A58State;
+} MapTextureCopyVisitedState;
 
 /* One flag bit per 16x16 map cell, set by map_cells_mark_visited. */
 extern u32 event_flag_bits[];
@@ -38,9 +38,9 @@ extern u32 event_flag_bits[];
  * destination image.  The cell flags start at parameter 16 of the state's type
  * data (0 when the list is shorter); each cell covers (width / 16) square pixels.
  */
-void map_texture_copy_visited(Fn800E1A58State *state)
+void map_texture_copy_visited(MapTextureCopyVisitedState *state)
 {
-    Fn800E1A58Texture *texture;
+    MapTextureCopyVisitedTexture *texture;
     s32 column;
     s32 row;
     s32 x;

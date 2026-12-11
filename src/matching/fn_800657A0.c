@@ -2,57 +2,57 @@ typedef signed short s16;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn800657A0Entry {
+typedef struct BattleCutAdvanceAnimationFrameEntry {
     char pad_00[8];
     u32 flags;
     char pad_0C[8];
     f32 step;
-} Fn800657A0Entry;
+} BattleCutAdvanceAnimationFrameEntry;
 
-typedef struct Fn800657A0Count {
+typedef struct BattleCutAdvanceAnimationFrameCount {
     char pad_00[4];
     u32 value;
-} Fn800657A0Count;
+} BattleCutAdvanceAnimationFrameCount;
 
-typedef struct Fn800657A0Object {
+typedef struct BattleCutAdvanceAnimationFrameObject {
     char pad_00[0x5c];
-    Fn800657A0Count* count;
+    BattleCutAdvanceAnimationFrameCount* count;
     char pad_60[8];
     f32 position;
     char pad_6C[4];
     u32 changed;
     char pad_74[0x68];
-    Fn800657A0Entry* entries;
+    BattleCutAdvanceAnimationFrameEntry* entries;
     char pad_E0[0xc];
     u32 flags;
-} Fn800657A0Object;
+} BattleCutAdvanceAnimationFrameObject;
 
-typedef struct Fn800657A0Inner {
+typedef struct BattleCutAdvanceAnimationFrameInner {
     char pad_00[0x4c];
-    Fn800657A0Object* object;
-} Fn800657A0Inner;
+    BattleCutAdvanceAnimationFrameObject* object;
+} BattleCutAdvanceAnimationFrameInner;
 
-typedef struct Fn800657A0Arg {
+typedef struct BattleCutAdvanceAnimationFrameArg {
     char pad_00[0x24];
-    Fn800657A0Inner* inner;
-} Fn800657A0Arg;
+    BattleCutAdvanceAnimationFrameInner* inner;
+} BattleCutAdvanceAnimationFrameArg;
 
-typedef struct Fn800657A0State {
+typedef struct BattleCutAdvanceAnimationFrameState {
     char pad_00[0x7c];
     u32 flags;
     char pad_80[8];
     s16 mode;
     s16 lower;
     s16 upper;
-} Fn800657A0State;
+} BattleCutAdvanceAnimationFrameState;
 
-extern Fn800657A0State* battle_cut_record;
+extern BattleCutAdvanceAnimationFrameState* battle_cut_record;
 extern f32 lbl_803488E8;
 extern f32 lbl_803488F0;
 extern f32 lbl_8034892C;
 
-void battle_cut_advance_animation_frame(Fn800657A0Arg* arg0, s16 index) {
-    Fn800657A0Object* object = arg0->inner->object;
+void battle_cut_advance_animation_frame(BattleCutAdvanceAnimationFrameArg* arg0, s16 index) {
+    BattleCutAdvanceAnimationFrameObject* object = arg0->inner->object;
     f32 step = object->entries[index].step;
 
     if (battle_cut_record->flags & 0x08000000) {

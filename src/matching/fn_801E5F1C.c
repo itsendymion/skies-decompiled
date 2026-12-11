@@ -1,7 +1,7 @@
 typedef signed short s16;
 typedef unsigned short u16;
 
-typedef struct RouteAnimState801E5F1C {
+typedef struct RouteObjectSetAnimationDirectionRouteAnimState {
     u16 value_00;
     s16 count_02;
     int* table_04;
@@ -10,19 +10,19 @@ typedef struct RouteAnimState801E5F1C {
     s16 timer_0E;
     s16 period_10;
     s16 step_12;
-} RouteAnimState801E5F1C;
+} RouteObjectSetAnimationDirectionRouteAnimState;
 
-typedef struct RouteObject801E5F1C {
+typedef struct RouteObjectSetAnimationDirectionRouteObject {
     char pad_000[0x1B0];
-    RouteAnimState801E5F1C* anim_1B0;
-} RouteObject801E5F1C;
+    RouteObjectSetAnimationDirectionRouteAnimState* anim_1B0;
+} RouteObjectSetAnimationDirectionRouteObject;
 
 /*
  * Sets a route animation's step direction and restarts it at the first
  * (step >= 0) or last frame-table entry.
  */
-void route_object_set_animation_direction(RouteObject801E5F1C* route, s16 step) {
-    RouteAnimState801E5F1C* anim = route->anim_1B0;
+void route_object_set_animation_direction(RouteObjectSetAnimationDirectionRouteObject* route, s16 step) {
+    RouteObjectSetAnimationDirectionRouteAnimState* anim = route->anim_1B0;
 
     if (anim == 0) {
         return;

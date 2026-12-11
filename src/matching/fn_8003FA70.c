@@ -1,43 +1,43 @@
 typedef signed char s8;
 
-typedef struct Fn8003FA70Inner {
+typedef struct BattleVoiceIsReadyInner {
     s8 entry_state;
     char inner_01[0x05];
     signed short state_06;
-} Fn8003FA70Inner;
+} BattleVoiceIsReadyInner;
 
-typedef struct Fn8003FA70Payload {
+typedef struct BattleVoiceIsReadyPayload {
     char payload_00[0x4C];
-    Fn8003FA70Inner *inner;
-} Fn8003FA70Payload;
+    BattleVoiceIsReadyInner *inner;
+} BattleVoiceIsReadyPayload;
 
-typedef struct Fn8003FA70Object {
+typedef struct BattleVoiceIsReadyObject {
     char object_00[0x24];
-    Fn8003FA70Payload *payload;
-} Fn8003FA70Object;
+    BattleVoiceIsReadyPayload *payload;
+} BattleVoiceIsReadyObject;
 
-typedef struct Fn8003FA70Slot {
+typedef struct BattleVoiceIsReadySlot {
     void *resource;
     s8 state;
     char reserved_05[0x0B];
-} Fn8003FA70Slot;
+} BattleVoiceIsReadySlot;
 
-typedef struct Fn8003FA70Global {
+typedef struct BattleVoiceIsReadyGlobal {
     char global_00[0x72];
     s8 state;
     char global_73[0x09];
     void *resource_7C;
     void *resource_80;
     char global_84[0x48];
-    Fn8003FA70Slot slots[2];
-} Fn8003FA70Global;
+    BattleVoiceIsReadySlot slots[2];
+} BattleVoiceIsReadyGlobal;
 
-extern Fn8003FA70Global battle_state;
+extern BattleVoiceIsReadyGlobal battle_state;
 extern int audio_stream_always_ready(void *resource);
 
-int battle_voice_is_ready(Fn8003FA70Object *object) {
-    Fn8003FA70Inner *inner = object->payload->inner;
-    Fn8003FA70Global *global = &battle_state;
+int battle_voice_is_ready(BattleVoiceIsReadyObject *object) {
+    BattleVoiceIsReadyInner *inner = object->payload->inner;
+    BattleVoiceIsReadyGlobal *global = &battle_state;
     s8 index;
     s8 matches = 0;
 

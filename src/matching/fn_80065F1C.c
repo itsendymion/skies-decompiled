@@ -1,7 +1,7 @@
 typedef signed short s16;
 typedef unsigned int u32;
 
-typedef struct Fn80065F1CPayload {
+typedef struct BattleCutObjectTaskPayload {
     char pad_00[0x12];
     s16 state;
     char pad_14[0xd0];
@@ -13,28 +13,28 @@ typedef struct Fn80065F1CPayload {
     s16 field_138;
     char pad_13a[0xbe];
     s16 field_1f8;
-} Fn80065F1CPayload;
+} BattleCutObjectTaskPayload;
 
-typedef struct Fn80065F1CNested {
+typedef struct BattleCutObjectTaskNested {
     char pad_00[0x30];
     void* field_30;
-} Fn80065F1CNested;
+} BattleCutObjectTaskNested;
 
-typedef struct Fn80065F1CContainer {
+typedef struct BattleCutObjectTaskContainer {
     char pad_00[0x10];
-    Fn80065F1CNested* field_10;
+    BattleCutObjectTaskNested* field_10;
     char pad_14[0x38];
-    Fn80065F1CPayload* field_4c;
-} Fn80065F1CContainer;
+    BattleCutObjectTaskPayload* field_4c;
+} BattleCutObjectTaskContainer;
 
-typedef struct Fn80065F1CArg {
+typedef struct BattleCutObjectTaskArg {
     char pad_00[0x24];
-    Fn80065F1CContainer* field_24;
-} Fn80065F1CArg;
+    BattleCutObjectTaskContainer* field_24;
+} BattleCutObjectTaskArg;
 
-extern void battle_character_restart_looping_motion(const Fn80065F1CArg *object);
-extern void battle_match_dispatch_entry_table(const Fn80065F1CArg* arg0, void* arg1);
-extern void battle_cut_draw_character(const Fn80065F1CArg* arg0, s16 arg1);
+extern void battle_character_restart_looping_motion(const BattleCutObjectTaskArg *object);
+extern void battle_match_dispatch_entry_table(const BattleCutObjectTaskArg* arg0, void* arg1);
+extern void battle_cut_draw_character(const BattleCutObjectTaskArg* arg0, s16 arg1);
 
 /*
  * Kind-15 battle object task (effect_character_kind_callbacks entry 15): steps states
@@ -42,8 +42,8 @@ extern void battle_cut_draw_character(const Fn80065F1CArg* arg0, s16 arg1);
  * 0x40000) -> 4 -> 7, counts down in state 9, and draws each frame
  * through battle_cut_draw_character.
  */
-void battle_cut_object_task(const Fn80065F1CArg* arg0) {
-    Fn80065F1CPayload* payload = arg0->field_24->field_4c;
+void battle_cut_object_task(const BattleCutObjectTaskArg* arg0) {
+    BattleCutObjectTaskPayload* payload = arg0->field_24->field_4c;
 
     switch (payload->state) {
         case 0:

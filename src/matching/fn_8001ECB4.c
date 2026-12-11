@@ -4,7 +4,7 @@ typedef unsigned char u8;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn8001ECB4Record {
+typedef struct BattleActorChooseRecordForMotionRecord {
     s16 kind_00;
     s16 type_02;
     u8 pad_04[8];
@@ -12,39 +12,39 @@ typedef struct Fn8001ECB4Record {
     u8 pad_0E[2];
     f32 weight_10;
     u8 pad_14[4];
-} Fn8001ECB4Record;
+} BattleActorChooseRecordForMotionRecord;
 
-typedef struct Fn8001ECB4State {
+typedef struct BattleActorChooseRecordForMotionState {
     u8 pad_00[0x5C];
     void *owner_5C;
     u8 pad_60[4];
     s16 current_64;
     u8 pad_66[0x76];
-    Fn8001ECB4Record *records_DC;
+    BattleActorChooseRecordForMotionRecord *records_DC;
     u8 pad_E0[0x10];
     u32 flags_F0;
     u8 pad_F4[0x110];
     s16 override_204;
-} Fn8001ECB4State;
+} BattleActorChooseRecordForMotionState;
 
-typedef struct Fn8001ECB4Middle {
+typedef struct BattleActorChooseRecordForMotionMiddle {
     u8 pad_00[0x4C];
-    Fn8001ECB4State *state_4C;
-} Fn8001ECB4Middle;
+    BattleActorChooseRecordForMotionState *state_4C;
+} BattleActorChooseRecordForMotionMiddle;
 
-typedef struct Fn8001ECB4Object {
+typedef struct BattleActorChooseRecordForMotionObject {
     u8 pad_00[0x24];
-    Fn8001ECB4Middle *middle_24;
-} Fn8001ECB4Object;
+    BattleActorChooseRecordForMotionMiddle *middle_24;
+} BattleActorChooseRecordForMotionObject;
 
 extern const f32 lbl_803482D0;
 
-extern s32 battle_actor_state_allows_mode(Fn8001ECB4Object *object);
-extern s16 battle_character_action_motion_id(Fn8001ECB4Object *object, s16 kind, s16 value);
+extern s32 battle_actor_state_allows_mode(BattleActorChooseRecordForMotionObject *object);
+extern s16 battle_character_action_motion_id(BattleActorChooseRecordForMotionObject *object, s16 kind, s16 value);
 
-static inline s16 fn_8001ECB4_find(Fn8001ECB4State *state, s16 kind, s16 value)
+static inline s16 fn_8001ECB4_find(BattleActorChooseRecordForMotionState *state, s16 kind, s16 value)
 {
-    Fn8001ECB4Record *records;
+    BattleActorChooseRecordForMotionRecord *records;
     s16 i;
 
     records = state->records_DC;
@@ -62,9 +62,9 @@ static inline s16 fn_8001ECB4_find(Fn8001ECB4State *state, s16 kind, s16 value)
     return -1;
 }
 
-s32 battle_actor_choose_record_for_motion(Fn8001ECB4Object *object, s16 kind, s16 *out, s16 value)
+s32 battle_actor_choose_record_for_motion(BattleActorChooseRecordForMotionObject *object, s16 kind, s16 *out, s16 value)
 {
-    Fn8001ECB4State *state;
+    BattleActorChooseRecordForMotionState *state;
     s16 index;
     s16 result;
     f32 weight;

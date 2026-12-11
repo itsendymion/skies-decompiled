@@ -1,10 +1,10 @@
 typedef signed int s32;
 typedef unsigned char u8;
 
-typedef struct Fn80226670Task {
+typedef struct TaskCreateAtHeadTask {
     void *callback_00;
-    struct Fn80226670Task *next_04;
-    struct Fn80226670Task *parent_08;
+    struct TaskCreateAtHeadTask *next_04;
+    struct TaskCreateAtHeadTask *parent_08;
     void *field_0c;
     void *field_10;
     s32 index_14;
@@ -13,26 +13,26 @@ typedef struct Fn80226670Task {
     u8 child_count_1b;
     u8 pad_1c[0x04];
     float value_20;
-} Fn80226670Task;
+} TaskCreateAtHeadTask;
 
 extern char task_scheduler_root[];
 extern float lbl_8034C5B8;
 
-extern Fn80226670Task *arena_allocate_counted_flagged_list0(s32 count, s32 size);
+extern TaskCreateAtHeadTask *arena_allocate_counted_flagged_list0(s32 count, s32 size);
 
 /*
  * Creates a 0x40-byte child of parent linked after the scheduler anchor
  * (task_scheduler_root word 0), which then points at it. Inherits the parent's index;
  * depth +0x1B = parent's + 1.
  */
-Fn80226670Task *task_create_at_head(Fn80226670Task *parent, void *callback) {
-    Fn80226670Task *task = arena_allocate_counted_flagged_list0(1, 0x40);
+TaskCreateAtHeadTask *task_create_at_head(TaskCreateAtHeadTask *parent, void *callback) {
+    TaskCreateAtHeadTask *task = arena_allocate_counted_flagged_list0(1, 0x40);
 
     if (task != 0) {
         task->value_20 = lbl_8034C5B8;
         {
-            Fn80226670Task **head_slot = (Fn80226670Task **)task_scheduler_root;
-            Fn80226670Task *head = *head_slot;
+            TaskCreateAtHeadTask **head_slot = (TaskCreateAtHeadTask **)task_scheduler_root;
+            TaskCreateAtHeadTask *head = *head_slot;
             u8 zero = 0;
 
             task->next_04 = head->next_04;

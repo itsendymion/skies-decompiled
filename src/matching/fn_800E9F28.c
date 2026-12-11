@@ -4,13 +4,13 @@ typedef unsigned char u8;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn800E9F28Cursor {
+typedef struct BattleResultsDrawNumberPanelCursor {
     u8 pad_00[0x04];
     f32 x_04;
     f32 y_08;
-} Fn800E9F28Cursor;
+} BattleResultsDrawNumberPanelCursor;
 
-typedef struct Fn800E9F28Resource {
+typedef struct BattleResultsDrawNumberPanelResource {
     s32 flags_00;
     s32 value_04;
     u32 width_08;
@@ -19,9 +19,9 @@ typedef struct Fn800E9F28Resource {
     s16 value_12;
     f32 x_14;
     f32 y_18;
-} Fn800E9F28Resource;
+} BattleResultsDrawNumberPanelResource;
 
-typedef struct Fn800E9F28Screen {
+typedef struct BattleResultsDrawNumberPanelScreen {
     u8 pad_000[0x04];
     u32 mode_004;
     u32 flag_008;
@@ -34,12 +34,12 @@ typedef struct Fn800E9F28Screen {
     u8 fade_550[0x08];
     s32 highlight_558;
     u8 pad_55C[0x894];
-    Fn800E9F28Cursor cursor_DF0;
+    BattleResultsDrawNumberPanelCursor cursor_DF0;
     u8 pad_DFC[0x7FC];
     u8 table_15F8[1];
-} Fn800E9F28Screen;
+} BattleResultsDrawNumberPanelScreen;
 
-extern Fn800E9F28Screen *battle_results_state;
+extern BattleResultsDrawNumberPanelScreen *battle_results_state;
 extern const f32 lbl_803497B0;
 
 extern f32 text_style_get_depth(void);
@@ -49,16 +49,16 @@ extern void text_colour_stack_pop(s32 value);
 extern void text_colour_stack_push(void);
 extern void colour_fade_record_step(void *fade);
 extern void panel_record_step(void *cursor);
-extern Fn800E9F28Resource *sprite_file_find_group(void *table, s32 index);
-extern void sprite_group_draw_quads_state2_default(Fn800E9F28Resource *resource, s32 arg1, s32 arg2, s32 arg3, f32 value0, f32 value1, f32 value2, f32 value3);
+extern BattleResultsDrawNumberPanelResource *sprite_file_find_group(void *table, s32 index);
+extern void sprite_group_draw_quads_state2_default(BattleResultsDrawNumberPanelResource *resource, s32 arg1, s32 arg2, s32 arg3, f32 value0, f32 value1, f32 value2, f32 value3);
 extern void text_queue_number(s16 x, s16 y, s32 value, s32 format);
 
 void battle_results_draw_number_panel(s32 first, u32 second, s32 third)
 {
-    Fn800E9F28Cursor *cursor;
+    BattleResultsDrawNumberPanelCursor *cursor;
     s16 x;
     s16 y;
-    Fn800E9F28Resource *resource;
+    BattleResultsDrawNumberPanelResource *resource;
     f32 value;
     f32 saved;
     f32 top;

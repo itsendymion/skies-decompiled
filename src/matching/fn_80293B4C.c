@@ -2,14 +2,14 @@ typedef unsigned short u16;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn80293B4CInput {
+typedef struct MotionStartRecordInput {
     u32 word0;
     u32 word4;
     u16 half8;
     u16 halfA;
-} Fn80293B4CInput;
+} MotionStartRecordInput;
 
-typedef struct Fn80293B4CState {
+typedef struct MotionStartRecordState {
     u32 word0;
     u32 word4;
     u32 word8;
@@ -23,10 +23,10 @@ typedef struct Fn80293B4CState {
     u32 word28;
     u32 word2C;
     u32 word30;
-} Fn80293B4CState;
+} MotionStartRecordState;
 
-extern Fn80293B4CInput lbl_802DAD38;
-extern Fn80293B4CState *motion_dispatch;
+extern MotionStartRecordInput lbl_802DAD38;
+extern MotionStartRecordState *motion_dispatch;
 extern u32 motion_vector_interpolators[2];
 extern u32 motion_s32_angle_interpolators[2];
 extern u32 motion_one_angle_interpolators;
@@ -46,7 +46,7 @@ static inline void finish_state(u32 selector)
     motion_dispatch->word30 = motion_s16_angle_readers[selector];
 }
 
-void motion_start_record(Fn80293B4CInput *input, f32 value)
+void motion_start_record(MotionStartRecordInput *input, f32 value)
 {
     u32 step;
     u32 selector;

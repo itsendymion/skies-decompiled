@@ -3,11 +3,11 @@ typedef unsigned short u16;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn801A5BE8Payload24 {
+typedef struct SaveDisplayCreateTitledBoxTaskPayload24 {
     u8 field_00;
-} Fn801A5BE8Payload24;
+} SaveDisplayCreateTitledBoxTaskPayload24;
 
-typedef struct Fn801A5BE8Payload28 {
+typedef struct SaveDisplayCreateTitledBoxTaskPayload28 {
     f32 field_00;
     f32 field_04;
     f32 field_08;
@@ -20,13 +20,13 @@ typedef struct Fn801A5BE8Payload28 {
     u8 pad_41[0x0B];
     const char *field_4c;
     u8 pad_50[0x18];
-} Fn801A5BE8Payload28;
+} SaveDisplayCreateTitledBoxTaskPayload28;
 
-typedef struct Fn801A5BE8Object {
+typedef struct SaveDisplayCreateTitledBoxTaskObject {
     u8 pad_00[0x24];
-    Fn801A5BE8Payload24 *payload_24;
-    Fn801A5BE8Payload28 *payload_28;
-} Fn801A5BE8Object;
+    SaveDisplayCreateTitledBoxTaskPayload24 *payload_24;
+    SaveDisplayCreateTitledBoxTaskPayload28 *payload_28;
+} SaveDisplayCreateTitledBoxTaskObject;
 
 extern const f32 lbl_8034B6B4;
 extern const f32 lbl_8034B764;
@@ -37,16 +37,16 @@ extern const f32 lbl_8034B774;
 __declspec(section ".sdata") extern const char lbl_80346808[];
 __declspec(section ".sdata") extern const char lbl_8034680C[];
 
-extern void save_display_draw_titled_box(Fn801A5BE8Object *object);
-extern Fn801A5BE8Object *task_create_after_parent(
+extern void save_display_draw_titled_box(SaveDisplayCreateTitledBoxTaskObject *object);
+extern SaveDisplayCreateTitledBoxTaskObject *task_create_after_parent(
     void *owner,
-    void (*callback)(Fn801A5BE8Object *)
+    void (*callback)(SaveDisplayCreateTitledBoxTaskObject *)
 );
 extern void *arena_allocate_counted_flagged_list0(u32 count, u32 size);
-extern void panel_record_reset_to_lower(Fn801A5BE8Payload28 *payload);
+extern void panel_record_reset_to_lower(SaveDisplayCreateTitledBoxTaskPayload28 *payload);
 
-Fn801A5BE8Object *save_display_create_titled_box_task(void *owner, u16 selector) {
-    Fn801A5BE8Object *object = task_create_after_parent(owner, save_display_draw_titled_box);
+SaveDisplayCreateTitledBoxTaskObject *save_display_create_titled_box_task(void *owner, u16 selector) {
+    SaveDisplayCreateTitledBoxTaskObject *object = task_create_after_parent(owner, save_display_draw_titled_box);
 
     object->payload_24 = arena_allocate_counted_flagged_list0(1, 0x58);
     object->payload_28 = arena_allocate_counted_flagged_list0(1, 0x6c);

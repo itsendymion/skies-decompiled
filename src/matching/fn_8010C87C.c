@@ -1,18 +1,18 @@
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn8010C87CVertex {
+typedef struct MessageWindowDrawFilledRectVertex {
     f32 x;
     f32 y;
     f32 z;
     u32 color;
-} Fn8010C87CVertex;
+} MessageWindowDrawFilledRectVertex;
 
 extern f32 screen_depth_map_range(f32 value);
-extern void primitive_coloured_strip_2d(Fn8010C87CVertex *vertices, int count, int mode);
+extern void primitive_coloured_strip_2d(MessageWindowDrawFilledRectVertex *vertices, int count, int mode);
 
 void message_window_draw_filled_rect(u32 color, f32 x, f32 y, f32 width, f32 height, f32 depth) {
-    Fn8010C87CVertex vertices[4];
+    MessageWindowDrawFilledRectVertex vertices[4];
     f32 z;
     f32 x1;
     f32 y1;

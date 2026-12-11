@@ -2,26 +2,26 @@ typedef signed int s32;
 typedef unsigned char u8;
 typedef unsigned short u16;
 
-typedef struct Fn801A20ACPanel {
+typedef struct CardMenuHighlightSlotButtonsPanel {
     char pad_00[0x28];
     void *node_28;
-} Fn801A20ACPanel;
+} CardMenuHighlightSlotButtonsPanel;
 
-typedef struct Fn801A20ACData {
+typedef struct CardMenuHighlightSlotButtonsData {
     char pad_00[0x04];
     u8 state_04;
     char pad_05[0x218 - 0x05];
-    Fn801A20ACPanel *left_218;
-    Fn801A20ACPanel *right_21C;
+    CardMenuHighlightSlotButtonsPanel *left_218;
+    CardMenuHighlightSlotButtonsPanel *right_21C;
     char pad_220[0x25C - 0x220];
     s32 left_ready_25C;
     s32 right_ready_260;
-} Fn801A20ACData;
+} CardMenuHighlightSlotButtonsData;
 
-typedef struct Fn801A20ACObject {
+typedef struct CardMenuHighlightSlotButtonsObject {
     char pad_00[0x24];
-    Fn801A20ACData *data_24;
-} Fn801A20ACObject;
+    CardMenuHighlightSlotButtonsData *data_24;
+} CardMenuHighlightSlotButtonsObject;
 
 extern void panel_record_set_animation_state(void *node, u16 icon, s32 mode);
 
@@ -35,11 +35,11 @@ static inline s32 select_icon(u8 state, u8 wanted)
     return icon;
 }
 
-void card_menu_highlight_slot_buttons(Fn801A20ACObject *object)
+void card_menu_highlight_slot_buttons(CardMenuHighlightSlotButtonsObject *object)
 {
     s32 second = 0;
     s32 first = 0;
-    Fn801A20ACData *data;
+    CardMenuHighlightSlotButtonsData *data;
     void *node;
     u16 icon;
 

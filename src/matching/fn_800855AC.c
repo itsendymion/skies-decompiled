@@ -2,32 +2,32 @@ typedef signed char s8;
 typedef unsigned char u8;
 typedef unsigned int u32;
 
-typedef struct Fn800855ACRecord {
+typedef struct BattlePartySlotChooseTargetRecord {
     char pad_00[0x1C];
     u32 flags;
-} Fn800855ACRecord;
+} BattlePartySlotChooseTargetRecord;
 
-typedef struct Fn800855ACStatus {
+typedef struct BattlePartySlotChooseTargetStatus {
     int state;
     s8 value;
     char pad_05;
     short timer;
     char pad_08[0x18];
-} Fn800855ACStatus;
+} BattlePartySlotChooseTargetStatus;
 
-typedef struct Fn800855ACState {
+typedef struct BattlePartySlotChooseTargetState {
     char pad_00[0x14];
     s8 state;
-} Fn800855ACState;
+} BattlePartySlotChooseTargetState;
 
-typedef struct Fn800855ACObject {
+typedef struct BattlePartySlotChooseTargetObject {
     char pad_00[0x24];
-    Fn800855ACState* state;
-} Fn800855ACObject;
+    BattlePartySlotChooseTargetState* state;
+} BattlePartySlotChooseTargetObject;
 
-extern Fn800855ACRecord* battle_members[];
-extern Fn800855ACStatus battle_command_records[];
-extern Fn800855ACObject* battle_piece_tasks[];
+extern BattlePartySlotChooseTargetRecord* battle_members[];
+extern BattlePartySlotChooseTargetStatus battle_command_records[];
+extern BattlePartySlotChooseTargetObject* battle_piece_tasks[];
 
 extern int battle_board_pick_first_valid_candidate(int index, int mode);
 extern int battle_slot_is_able(int index);

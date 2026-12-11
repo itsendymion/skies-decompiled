@@ -4,31 +4,31 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
 
-typedef struct Fn80072318Record16 {
+typedef struct BattleAnimationTrackCopyRecord16 {
     u32 words_00[4];
-} Fn80072318Record16;
+} BattleAnimationTrackCopyRecord16;
 
-typedef struct Fn80072318Record24 {
+typedef struct BattleAnimationTrackCopyRecord24 {
     u32 words_00[6];
-} Fn80072318Record24;
+} BattleAnimationTrackCopyRecord24;
 
-typedef struct Fn80072318Set {
+typedef struct BattleAnimationTrackCopySet {
     void *entries_00;
     u32 word_04;
     u16 half_08;
     u16 format_0A;
-} Fn80072318Set;
+} BattleAnimationTrackCopySet;
 
 extern s32 arena_allocate_filled(void **entries, s32 size, u8 mode);
 
-void battle_animation_track_copy(Fn80072318Set *source, Fn80072318Set *destination, s16 count)
+void battle_animation_track_copy(BattleAnimationTrackCopySet *source, BattleAnimationTrackCopySet *destination, s16 count)
 {
     s32 i;
     u32 format;
-    Fn80072318Record16 *dst16;
-    Fn80072318Record16 *src16;
-    Fn80072318Record24 *dst24;
-    Fn80072318Record24 *src24;
+    BattleAnimationTrackCopyRecord16 *dst16;
+    BattleAnimationTrackCopyRecord16 *src16;
+    BattleAnimationTrackCopyRecord24 *dst24;
+    BattleAnimationTrackCopyRecord24 *src24;
 
     format = source->format_0A & 0xF;
     *destination = *source;

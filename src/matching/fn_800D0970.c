@@ -11,32 +11,32 @@ typedef struct Vec3f {
     f32 z;
 } Vec3f;
 
-typedef struct Fn800D0970Entry {
+typedef struct FieldShipWindSoundEntry {
     f32 value_00;
     s32 field_04;
     s16 sound_08;
     s16 variant_0A;
     s32 field_0C;
     void *objects_10[4];
-} Fn800D0970Entry;
+} FieldShipWindSoundEntry;
 
 
-typedef struct Fn800D0970Owner {
+typedef struct FieldShipWindSoundOwner {
     u8 pad_00[0x18];
     s16 period_18;
-} Fn800D0970Owner;
+} FieldShipWindSoundOwner;
 
-typedef struct Fn800D0970Sound {
+typedef struct FieldShipWindSoundSound {
     s16 active_00;
     u8 pad_02[2];
     f32 volume_04;
     u8 pad_08[0x20 - 0x08];
-    Fn800D0970Owner *owner_20;
+    FieldShipWindSoundOwner *owner_20;
     s16 *counter_24;
     s32 timer_28;
-} Fn800D0970Sound;
+} FieldShipWindSoundSound;
 
-typedef struct Fn800D0970State {
+typedef struct FieldShipWindSoundState {
     u8 pad_000[0x38];
     Vec3f position_38;
     u8 pad_044[0x5C - 0x44];
@@ -47,12 +47,12 @@ typedef struct Fn800D0970State {
     f32 speed_164;
     u8 pad_168[0x248 - 0x168];
     void *handle_248;
-} Fn800D0970State;
+} FieldShipWindSoundState;
 
-typedef struct Fn800D0970Route {
+typedef struct FieldShipWindSoundRoute {
     u8 pad_00[6];
     s8 index_06;
-} Fn800D0970Route;
+} FieldShipWindSoundRoute;
 
 
 extern u8 script_byte_variables[];
@@ -83,7 +83,7 @@ extern char lbl_802B1568[];
 static f32 ship_push_velocity[3] = { 0.0f, 0.0f, 0.0f };
 static f32 ship_collision_offset[3] = { 0.0f, 0.0f, 0.0f };
 static f32 lbl_802E1130[9] = { 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f };
-static Fn800D0970Entry bridge_ship_records[17] = {
+static FieldShipWindSoundEntry bridge_ship_records[17] = {
     { 3.0f, 0x00, -1, -1, 0x46, { 0, 0, 0, 0 } },
     { 3.0f, 0x00, -1, -1, 0x47, { 0, 0, 0, 0 } },
     { 3.0f, 0x00, -1, -1, 0x49, { 0, 0, 0, 0 } },
@@ -123,7 +123,7 @@ static inline f32 wind_length_squared(const f32 *wind)
 
 static inline f32 length3(f32 x, f32 y, f32 z) { return math_signed_sqrt(x * x + y * y + z * z); }
 
-void field_ship_wind_sound(Fn800D0970State *state, Fn800D0970Sound *sound)
+void field_ship_wind_sound(FieldShipWindSoundState *state, FieldShipWindSoundSound *sound)
 {
     f32 target;
     f32 speed;
@@ -132,7 +132,7 @@ void field_ship_wind_sound(Fn800D0970State *state, Fn800D0970Sound *sound)
     f32 drift;
     s32 difference;
     s16 active;
-    Fn800D0970Owner *owner;
+    FieldShipWindSoundOwner *owner;
     s16 *counter;
 
 
@@ -198,7 +198,7 @@ void field_ship_wind_sound(Fn800D0970State *state, Fn800D0970Sound *sound)
     }
     sound->active_00 = active;
     if (sound->active_00 != 0) {
-        Fn800D0970Entry *entry = &bridge_ship_records[(s8)script_byte_variables[6]];
+        FieldShipWindSoundEntry *entry = &bridge_ship_records[(s8)script_byte_variables[6]];
         if (entry->sound_08 < 0) {
             return;
         }

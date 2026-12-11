@@ -6,58 +6,58 @@ typedef unsigned short u16;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn801818ECQuery {
+typedef struct ItemUseScreenInputQuery {
     u8 pad_00[4];
     s32 status_04;
     u8 pad_08;
     s8 limit_09;
     u8 pad_0A[6];
     u8 flags_10[0x78];
-} Fn801818ECQuery;
+} ItemUseScreenInputQuery;
 
-typedef struct Fn801818ECFlag {
+typedef struct ItemUseScreenInputFlag {
     s8 value_00;
     u8 pad_01[0x13];
-} Fn801818ECFlag;
+} ItemUseScreenInputFlag;
 
-typedef struct Fn801818ECKind {
+typedef struct ItemUseScreenInputKind {
     s16 value_00;
     u8 pad_02[0x12];
-} Fn801818ECKind;
+} ItemUseScreenInputKind;
 
-typedef struct Fn801818ECItem {
+typedef struct ItemUseScreenInputItem {
     s16 value_00;
     u8 pad_02[0x12];
-} Fn801818ECItem;
+} ItemUseScreenInputItem;
 
-typedef struct Fn801818ECEntry {
+typedef struct ItemUseScreenInputEntry {
     u8 pad_00[4];
     s32 index_04;
     u8 pad_08[0x0C];
     s32 row_14;
     u8 pad_18[0x2C];
     s32 column_44;
-} Fn801818ECEntry;
+} ItemUseScreenInputEntry;
 
-typedef struct Fn801818ECState {
+typedef struct ItemUseScreenInputState {
     u8 pad_00[4];
     s32 cursor_04;
     s32 previous_08;
     u32 mask_0C;
-} Fn801818ECState;
+} ItemUseScreenInputState;
 
-typedef struct Fn801818ECActor {
+typedef struct ItemUseScreenInputActor {
     u8 pad_00[0x24];
     u8 *inner_24;
-} Fn801818ECActor;
+} ItemUseScreenInputActor;
 
-typedef struct Fn801818ECCategory {
+typedef struct ItemUseScreenInputCategory {
     u8 pad_00[0x12];
     s8 kind_12;
     u8 pad_13[0x11];
-} Fn801818ECCategory;
+} ItemUseScreenInputCategory;
 
-typedef struct Fn801818ECConfig {
+typedef struct ItemUseScreenInputConfig {
     u8 pad_000[0x7C];
     s32 slot_7C;
     u8 pad_080[0xEC];
@@ -68,44 +68,44 @@ typedef struct Fn801818ECConfig {
     s32 flag_35C;
     u8 pad_360[0x2C];
     s32 value_38C;
-} Fn801818ECConfig;
+} ItemUseScreenInputConfig;
 
-typedef struct Fn801818ECRoot {
+typedef struct ItemUseScreenInputRoot {
     u8 pad_00[0x24];
-    Fn801818ECState **state_24;
-} Fn801818ECRoot;
+    ItemUseScreenInputState **state_24;
+} ItemUseScreenInputRoot;
 
-extern Fn801818ECConfig menu_page_records;
-extern Fn801818ECActor *menu_screen_table[];
+extern ItemUseScreenInputConfig menu_page_records;
+extern ItemUseScreenInputActor *menu_screen_table[];
 extern s8 game_progress[];
-extern Fn801818ECRoot *field_menu_root;
+extern ItemUseScreenInputRoot *field_menu_root;
 extern void *lbl_80347154;
-extern Fn801818ECCategory item_records[];
+extern ItemUseScreenInputCategory item_records[];
 extern const f32 lbl_8034B1C8;
 extern const f32 lbl_8034B1CC;
 
-extern Fn801818ECEntry *field_menu_build_current_query(Fn801818ECQuery *query);
+extern ItemUseScreenInputEntry *field_menu_build_current_query(ItemUseScreenInputQuery *query);
 extern void field_menu_resolve_resource_slot(s32 slot);
 extern s32 menu_input_fires(void *manager, s32 slot);
 extern s32 menu_mask_next_enabled(u32 mask, s32 step, s32 value, s32 minimum, s32 maximum);
 extern void panel_record_set_animation_state(void *record, s32 field_42, s32 field_48);
-extern void inventory_query_run(Fn801818ECQuery *query, s32 selector, s32 value, s32 flags, s32 mode);
+extern void inventory_query_run(ItemUseScreenInputQuery *query, s32 selector, s32 value, s32 flags, s32 mode);
 extern void item_use_screen_apply_to_target(void);
 extern void item_use_screen_reset_selection(void);
 extern s32 inventory_query_row_count(s32 selector, s8 row, s32 mode, s8 column);
 
-#define QUERY_FLAGS(query) ((Fn801818ECFlag *)((u8 *)(query) + 0x10))
-#define QUERY_KINDS(query) ((Fn801818ECKind *)((u8 *)(query) + 0x14))
-#define QUERY_ITEMS(query) ((Fn801818ECItem *)((u8 *)(query) + 0x16))
+#define QUERY_FLAGS(query) ((ItemUseScreenInputFlag *)((u8 *)(query) + 0x10))
+#define QUERY_KINDS(query) ((ItemUseScreenInputKind *)((u8 *)(query) + 0x14))
+#define QUERY_ITEMS(query) ((ItemUseScreenInputItem *)((u8 *)(query) + 0x16))
 
 s32 item_use_screen_input(void)
 {
-    Fn801818ECQuery query;
-    Fn801818ECQuery scan;
-    Fn801818ECConfig *config;
-    Fn801818ECState *state;
-    Fn801818ECEntry *entry;
-    Fn801818ECActor **actors;
+    ItemUseScreenInputQuery query;
+    ItemUseScreenInputQuery scan;
+    ItemUseScreenInputConfig *config;
+    ItemUseScreenInputState *state;
+    ItemUseScreenInputEntry *entry;
+    ItemUseScreenInputActor **actors;
     s16 item;
     s32 result;
     s32 flag;

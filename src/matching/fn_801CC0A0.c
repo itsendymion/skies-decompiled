@@ -1,11 +1,11 @@
-typedef struct Fn801CC0A0Owner {
+typedef struct FileRequestTakeResultOwner {
     void *field_00;
     void *field_04;
-} Fn801CC0A0Owner;
+} FileRequestTakeResultOwner;
 
-extern void arena_free_list2(Fn801CC0A0Owner *owner);
+extern void arena_free_list2(FileRequestTakeResultOwner *owner);
 
-void *file_request_take_result(Fn801CC0A0Owner *owner) {
+void *file_request_take_result(FileRequestTakeResultOwner *owner) {
     void *result;
 
     if (owner->field_00 != 0) {

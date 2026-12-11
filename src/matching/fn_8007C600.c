@@ -3,32 +3,32 @@ typedef signed int s32;
 typedef signed char s8;
 typedef unsigned char u8;
 
-typedef struct Fn8007C600Record {
+typedef struct BattleMenuDispatchModeRecord {
     s32 state;
     u8 value;
     u8 pad_05;
     s16 field_06;
     u8 pad_08[0x18];
-} Fn8007C600Record;
+} BattleMenuDispatchModeRecord;
 
-typedef struct Fn8007C600Object {
+typedef struct BattleMenuDispatchModeObject {
     u8 pad[0x19];
     u8 field_19;
-} Fn8007C600Object;
+} BattleMenuDispatchModeObject;
 
 extern s8 *battle_wheel_flags;
-extern Fn8007C600Record battle_command_records[];
-extern Fn8007C600Object *command_ring_task;
-extern Fn8007C600Object *lbl_80347314;
-extern Fn8007C600Object *battle_refund_task;
-extern Fn8007C600Object *battle_category_menu;
-extern Fn8007C600Object *battle_skill_menu;
-extern Fn8007C600Object *battle_special_menu_running;
+extern BattleMenuDispatchModeRecord battle_command_records[];
+extern BattleMenuDispatchModeObject *command_ring_task;
+extern BattleMenuDispatchModeObject *lbl_80347314;
+extern BattleMenuDispatchModeObject *battle_refund_task;
+extern BattleMenuDispatchModeObject *battle_category_menu;
+extern BattleMenuDispatchModeObject *battle_skill_menu;
+extern BattleMenuDispatchModeObject *battle_special_menu_running;
 extern s32 battle_turn_slot;
 extern s32 current_battle_phase_step;
 extern s32 current_battle_phase;
 
-extern Fn8007C600Object *task_set_task(void *, void (*)(void));
+extern BattleMenuDispatchModeObject *task_set_task(void *, void (*)(void));
 extern void battle_special_menu_task(void);
 extern void battle_slot_refund_pending_cost(void);
 extern void battle_skill_category_menu_task(void);
@@ -37,7 +37,7 @@ extern void battle_skill_menu_task(void);
 extern void battle_menu_tasks_finish(void);
 
 void battle_menu_dispatch_mode(s32 index) {
-    Fn8007C600Record *record;
+    BattleMenuDispatchModeRecord *record;
     s32 current;
 
     if (battle_wheel_flags[index] == 0) {

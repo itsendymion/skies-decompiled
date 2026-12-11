@@ -4,7 +4,7 @@ typedef signed short s16;
 typedef signed int s32;
 typedef unsigned int u32;
 
-typedef struct MenuState801377C0 {
+typedef struct ShipCommandMenuOptionMenuState {
     u8 pad_00;
     s8 state;
     s8 player;
@@ -18,34 +18,34 @@ typedef struct MenuState801377C0 {
     s8 values[6];
     s16 amount;
     s16 costs[4];
-} MenuState801377C0;
+} ShipCommandMenuOptionMenuState;
 
-typedef struct InputState801377C0 {
+typedef struct ShipCommandMenuOptionInputState {
     u8 pad_00[8];
     u32 buttons;
-} InputState801377C0;
+} ShipCommandMenuOptionInputState;
 
-typedef struct Availability801377C0 {
+typedef struct ShipCommandMenuOptionAvailability {
     u8 pad_00[0x58];
     u32 mask;
-} Availability801377C0;
+} ShipCommandMenuOptionAvailability;
 
-typedef struct Definition801377C0 {
+typedef struct ShipCommandMenuOptionDefinition {
     u8 pad_00[0x17];
     s8 cost;
     u8 pad_18[0x0C];
-} Definition801377C0;
+} ShipCommandMenuOptionDefinition;
 
-typedef struct SelectionRequest801377C0 {
+typedef struct ShipCommandMenuOptionSelectionRequest {
     s8 value;
     s8 player;
     s8 mode;
     s8 first;
     s8 second;
-} SelectionRequest801377C0;
+} ShipCommandMenuOptionSelectionRequest;
 
-extern InputState801377C0 *pad_record_table[6];
-extern Definition801377C0 crew_records[];
+extern ShipCommandMenuOptionInputState *pad_record_table[6];
+extern ShipCommandMenuOptionDefinition crew_records[];
 extern void *lbl_802F7298[];
 extern u8 lbl_8034A690;
 
@@ -62,13 +62,13 @@ extern void ship_name_caption_set_text(const void *value);
 extern void ship_name_caption_set_hidden(s32 value);
 extern void ship_rank_panel_set_selection(s8 value);
 extern void ship_grid_panel_set_byte_02(s32 value);
-extern void ship_choice_grid_set_slot_and_row(SelectionRequest801377C0 *request);
+extern void ship_choice_grid_set_slot_and_row(ShipCommandMenuOptionSelectionRequest *request);
 extern u8 *ship_party_record(void);
 extern s32 ship_command_row_available(s32 first, s32 second, s32 mode, s32 value, s32 count);
 extern s32 ship_option_can_choose(s8 *values, s32 index, s32 amount);
 extern void ship_option_record_placement(s32 first, s32 second, s8 *values, s32 index);
 extern s32 ship_option_select_and_navigate(s32 first, s32 second, s8 *values, s32 index);
-extern void ship_option_menu_navigate(MenuState801377C0 *data);
+extern void ship_option_menu_navigate(ShipCommandMenuOptionMenuState *data);
 extern s32 ship_option_page_collect(s8 *values, s32 page);
 extern void ship_option_page_publish(s32 amount, s8 page, s8 *values);
 extern void ship_command_column_replay(s32 player, s32 count);
@@ -104,11 +104,11 @@ static inline s32 option_valid(s32 value)
 
 static inline s32 option_owned(s32 value)
 {
-    Availability801377C0 *availability;
+    ShipCommandMenuOptionAvailability *availability;
     s32 owned;
 
     owned = 0;
-    availability = (Availability801377C0 *)(ship_party_record() + 0x238);
+    availability = (ShipCommandMenuOptionAvailability *)(ship_party_record() + 0x238);
     if (availability != 0) {
         if (option_valid(value) != 0) {
             owned = (availability->mask & (1 << value)) != 0;
@@ -146,7 +146,7 @@ static inline s32 page_count(void)
     return pages;
 }
 
-static inline s32 selection_owned(MenuState801377C0 *data)
+static inline s32 selection_owned(ShipCommandMenuOptionMenuState *data)
 {
     s32 available;
     s32 value;
@@ -161,7 +161,7 @@ static inline s32 selection_owned(MenuState801377C0 *data)
     return available;
 }
 
-static inline s32 definition_cost(Definition801377C0 *definition)
+static inline s32 definition_cost(ShipCommandMenuOptionDefinition *definition)
 {
     s32 cost;
 
@@ -172,9 +172,9 @@ static inline s32 definition_cost(Definition801377C0 *definition)
     return cost;
 }
 
-static inline s32 selection_cost(MenuState801377C0 *data)
+static inline s32 selection_cost(ShipCommandMenuOptionMenuState *data)
 {
-    Definition801377C0 *definitions;
+    ShipCommandMenuOptionDefinition *definitions;
     s32 cost;
     s32 value;
 
@@ -209,7 +209,7 @@ static inline s32 party_size(void)
     return party_count();
 }
 
-static inline void hide_details(MenuState801377C0 *data)
+static inline void hide_details(ShipCommandMenuOptionMenuState *data)
 {
     if (data != 0) {
         data->active = 0;
@@ -217,7 +217,7 @@ static inline void hide_details(MenuState801377C0 *data)
     ship_name_caption_set_hidden(1);
 }
 
-static inline void show_details(MenuState801377C0 *data)
+static inline void show_details(ShipCommandMenuOptionMenuState *data)
 {
     s32 slot;
     s32 side;
@@ -246,7 +246,7 @@ static inline void show_details(MenuState801377C0 *data)
     ship_name_caption_set_hidden(0);
 }
 
-static inline s32 close_details(MenuState801377C0 *data)
+static inline s32 close_details(ShipCommandMenuOptionMenuState *data)
 {
     s32 closed;
 
@@ -259,7 +259,7 @@ static inline s32 close_details(MenuState801377C0 *data)
     return closed;
 }
 
-static inline s32 first_target(MenuState801377C0 *data, s32 option)
+static inline s32 first_target(ShipCommandMenuOptionMenuState *data, s32 option)
 {
     s32 count;
     s32 player;
@@ -280,12 +280,12 @@ static inline s32 first_target(MenuState801377C0 *data, s32 option)
     return value;
 }
 
-static inline void set_first_target(MenuState801377C0 *data, s32 option)
+static inline void set_first_target(ShipCommandMenuOptionMenuState *data, s32 option)
 {
     data->opponent = first_target(data, option);
 }
 
-static inline void show_list(MenuState801377C0 *data)
+static inline void show_list(ShipCommandMenuOptionMenuState *data)
 {
     s32 selected;
     s32 page;
@@ -303,10 +303,10 @@ static inline void show_list(MenuState801377C0 *data)
     ship_option_page_publish(amount, page, data->values);
 }
 
-static inline void reset_targets(MenuState801377C0 *data, s32 count)
+static inline void reset_targets(ShipCommandMenuOptionMenuState *data, s32 count)
 {
-    SelectionRequest801377C0 secondary;
-    SelectionRequest801377C0 primary;
+    ShipCommandMenuOptionSelectionRequest secondary;
+    ShipCommandMenuOptionSelectionRequest primary;
 
     if (data != 0) {
         s32 player;
@@ -331,7 +331,7 @@ static inline void reset_targets(MenuState801377C0 *data, s32 count)
     }
 }
 
-static inline void clear_targets(MenuState801377C0 *data)
+static inline void clear_targets(ShipCommandMenuOptionMenuState *data)
 {
     s32 count;
 
@@ -339,9 +339,9 @@ static inline void clear_targets(MenuState801377C0 *data)
     reset_targets(data, count);
 }
 
-s32 ship_command_menu_option(MenuState801377C0 *data)
+s32 ship_command_menu_option(ShipCommandMenuOptionMenuState *data)
 {
-    InputState801377C0 *input;
+    ShipCommandMenuOptionInputState *input;
     s32 option;
     s32 result;
     s32 cost;

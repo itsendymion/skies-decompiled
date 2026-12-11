@@ -3,7 +3,7 @@ typedef signed int s32;
 typedef unsigned short u16;
 typedef float f32;
 
-typedef struct Fn801E2DB4Header {
+typedef struct TextQueueLimitedHeader {
     s32 field_00;
     f32 field_04;
     f32 field_08;
@@ -14,24 +14,24 @@ typedef struct Fn801E2DB4Header {
     f32 field_1C;
     f32 field_20;
     f32 field_24;
-} Fn801E2DB4Header;
+} TextQueueLimitedHeader;
 
-typedef struct Fn801E2DB4Node {
-    Fn801E2DB4Header header;
+typedef struct TextQueueLimitedNode {
+    TextQueueLimitedHeader header;
     s32 state;
-    struct Fn801E2DB4Node *next;
+    struct TextQueueLimitedNode *next;
     u16 length;
     u16 text[1];
-} Fn801E2DB4Node;
+} TextQueueLimitedNode;
 
-extern Fn801E2DB4Node *text_allocate_record(const char *text, s32 limit);
-extern Fn801E2DB4Header text_style;
+extern TextQueueLimitedNode *text_allocate_record(const char *text, s32 limit);
+extern TextQueueLimitedHeader text_style;
 extern s32 text_queue_count;
-extern Fn801E2DB4Node *text_queue_tail;
-extern Fn801E2DB4Node *text_queue_head;
+extern TextQueueLimitedNode *text_queue_tail;
+extern TextQueueLimitedNode *text_queue_head;
 
-Fn801E2DB4Node *text_queue_limited(s32 x, s32 y, const char *text, s32 limit) {
-    Fn801E2DB4Node *node;
+TextQueueLimitedNode *text_queue_limited(s32 x, s32 y, const char *text, s32 limit) {
+    TextQueueLimitedNode *node;
 
     if (text == 0) {
         node = 0;

@@ -4,50 +4,50 @@ typedef signed int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn800470F0Vec3 {
+typedef struct BattleDrawFadedQuadVec3 {
     f32 x;
     f32 y;
     f32 z;
-} Fn800470F0Vec3;
+} BattleDrawFadedQuadVec3;
 
-typedef struct Fn800470F0Color {
+typedef struct BattleDrawFadedQuadColor {
     u8 red;
     u8 green;
     u8 blue;
     u8 alpha;
-} Fn800470F0Color;
+} BattleDrawFadedQuadColor;
 
-typedef struct Fn800470F0Texcoord {
+typedef struct BattleDrawFadedQuadTexcoord {
     s16 u;
     s16 v;
-} Fn800470F0Texcoord;
+} BattleDrawFadedQuadTexcoord;
 
-typedef struct Fn800470F0Input {
+typedef struct BattleDrawFadedQuadInput {
     u8 pad_00[4];
-    Fn800470F0Vec3 positions[4];
+    BattleDrawFadedQuadVec3 positions[4];
     s16 index_34;
     u8 pad_36[2];
     u32 field_38;
-    Fn800470F0Color colors[4];
-    Fn800470F0Texcoord texcoords[4];
+    BattleDrawFadedQuadColor colors[4];
+    BattleDrawFadedQuadTexcoord texcoords[4];
     void *resource;
-} Fn800470F0Input;
+} BattleDrawFadedQuadInput;
 
-typedef struct Fn800470F0Object {
+typedef struct BattleDrawFadedQuadObject {
     u8 pad_00[0x6C];
-    Fn800470F0Color colors_6C[4];
+    BattleDrawFadedQuadColor colors_6C[4];
     u8 pad_7C[4];
     u32 field_80;
-} Fn800470F0Object;
+} BattleDrawFadedQuadObject;
 
 extern const f32 lbl_803486A4;
 
 extern void battle_render_set_blend_from_flags(u32 arg);
-extern void battle_draw_quad_record(Fn800470F0Input *input);
+extern void battle_draw_quad_record(BattleDrawFadedQuadInput *input);
 
-void battle_draw_faded_quad(Fn800470F0Object *object, Fn800470F0Vec3 *position, void *resource, Fn800470F0Texcoord *texcoords, f32 fade, Fn800470F0Vec3 *scales)
+void battle_draw_faded_quad(BattleDrawFadedQuadObject *object, BattleDrawFadedQuadVec3 *position, void *resource, BattleDrawFadedQuadTexcoord *texcoords, f32 fade, BattleDrawFadedQuadVec3 *scales)
 {
-    Fn800470F0Input input;
+    BattleDrawFadedQuadInput input;
     s16 i;
     s16 offset;
     s16 red;
@@ -57,10 +57,10 @@ void battle_draw_faded_quad(Fn800470F0Object *object, Fn800470F0Vec3 *position, 
     input.resource = resource;
     offset = (s16)(lbl_803486A4 * fade);
     for (i = 0; i < 4; i++) {
-        Fn800470F0Vec3 *scale = &scales[i];
-        Fn800470F0Vec3 *out = &input.positions[i];
-        Fn800470F0Texcoord *uv = &input.texcoords[i];
-        Fn800470F0Texcoord *in = &texcoords[i];
+        BattleDrawFadedQuadVec3 *scale = &scales[i];
+        BattleDrawFadedQuadVec3 *out = &input.positions[i];
+        BattleDrawFadedQuadTexcoord *uv = &input.texcoords[i];
+        BattleDrawFadedQuadTexcoord *in = &texcoords[i];
 
         out->x = position->x * scale->x;
         out->y = position->y * scale->y;

@@ -5,13 +5,13 @@ typedef unsigned short u16;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn80168398Task Fn80168398Task;
-typedef struct Fn80168398Payload Fn80168398Payload;
+typedef struct PositionalSfxStartTask PositionalSfxStartTask;
+typedef struct PositionalSfxStartPayload PositionalSfxStartPayload;
 
-struct Fn80168398Task {
+struct PositionalSfxStartTask {
     void *callback_00;
-    Fn80168398Task *next_04;
-    Fn80168398Task *parent_08;
+    PositionalSfxStartTask *next_04;
+    PositionalSfxStartTask *parent_08;
     void *field_0c;
     s32 size_10;
     s32 index_14;
@@ -24,10 +24,10 @@ struct Fn80168398Task {
     u8 field_1e;
     u8 field_1f;
     f32 value_20;
-    Fn80168398Payload *payload_24;
+    PositionalSfxStartPayload *payload_24;
 };
 
-struct Fn80168398Payload {
+struct PositionalSfxStartPayload {
     u32 field_00;
     u32 field_04;
     s32 value_08;
@@ -43,23 +43,23 @@ struct Fn80168398Payload {
     f32 value_20;
     f32 value_24;
     f32 value_28;
-    Fn80168398Task *field_2c;
-    Fn80168398Task *previous_30;
-    Fn80168398Task *next_34;
+    PositionalSfxStartTask *field_2c;
+    PositionalSfxStartTask *previous_30;
+    PositionalSfxStartTask *next_34;
 };
 
-extern Fn80168398Task *task_layer1;
-extern Fn80168398Task *sound_emitter_list;
-extern void positional_sfx_task_run(Fn80168398Task *task);
-extern Fn80168398Task *task_create_after_parent(Fn80168398Task *parent,
-                                   void (*callback)(Fn80168398Task *));
-extern Fn80168398Payload *arena_allocate_counted_flagged_list0(s32 count, s32 size);
+extern PositionalSfxStartTask *task_layer1;
+extern PositionalSfxStartTask *sound_emitter_list;
+extern void positional_sfx_task_run(PositionalSfxStartTask *task);
+extern PositionalSfxStartTask *task_create_after_parent(PositionalSfxStartTask *parent,
+                                   void (*callback)(PositionalSfxStartTask *));
+extern PositionalSfxStartPayload *arena_allocate_counted_flagged_list0(s32 count, s32 size);
 
 void positional_sfx_start(s32 value_08, u8 value_0c, u8 value_0d, u8 value_18,
                  u16 packed_high, u8 packed_middle, f32 value_1c,
                  f32 value_20, f32 value_24, f32 value_28)
 {
-    Fn80168398Task *task = task_create_after_parent(task_layer1, positional_sfx_task_run);
+    PositionalSfxStartTask *task = task_create_after_parent(task_layer1, positional_sfx_task_run);
 
     task->payload_24 = arena_allocate_counted_flagged_list0(1, 0x4c);
     task->payload_24->field_00 = 0;

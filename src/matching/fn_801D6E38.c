@@ -1,11 +1,11 @@
 typedef signed int s32;
 
-typedef struct Fn801D6E38State {
+typedef struct RumbleChannelAvailableState {
     s32 available;
     unsigned char pad4[0x18];
-} Fn801D6E38State;
+} RumbleChannelAvailableState;
 
-extern Fn801D6E38State rumble_state;
+extern RumbleChannelAvailableState rumble_state;
 
 /* Returns the rumble-available word for pad channel 0, and 0 for any other
    channel. */

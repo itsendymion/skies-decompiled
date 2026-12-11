@@ -3,28 +3,28 @@ typedef signed char s8;
 typedef signed short s16;
 typedef signed int s32;
 
-typedef struct Fn80081648Ship {
+typedef struct BattlePieceTracePathShip {
     u8 pad_00[0xAC];
     s8 size_AC;
-} Fn80081648Ship;
+} BattlePieceTracePathShip;
 
-typedef struct Fn80081648Piece {
+typedef struct BattlePieceTracePathPiece {
     u8 pad_00[0x0C];
     s8 x_0C;
     s8 y_0D;
     s8 previous_x_0E;
     s8 previous_y_0F;
-} Fn80081648Piece;
+} BattlePieceTracePathPiece;
 
-extern Fn80081648Ship *battle_members[];
+extern BattlePieceTracePathShip *battle_members[];
 
-extern void battle_board_copy_grid_and_mark_piece(Fn80081648Piece *piece, s16 slot, s16 size, s8 x, s8 y);
+extern void battle_board_copy_grid_and_mark_piece(BattlePieceTracePathPiece *piece, s16 slot, s16 size, s8 x, s8 y);
 
 extern s32 __abs(s32 value);
 
 /* Walk a piece's footprint from its previous square toward its current one,
  * restoring each intermediate square and stamping the current square. */
-void battle_piece_trace_path(Fn80081648Piece *piece, s16 slot)
+void battle_piece_trace_path(BattlePieceTracePathPiece *piece, s16 slot)
 {
     s8 x;
     s8 y;

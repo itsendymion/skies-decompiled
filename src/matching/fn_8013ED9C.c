@@ -10,20 +10,20 @@ typedef struct Item {
     u8 other;
 } Item;
 
-typedef struct Fn80131658Command {
+typedef struct ShipChoiceGridSetSlotAndRowCommand {
     s8 row;
     s8 column;
     s8 slot;
     s8 value;
     s8 row_value;
-} Fn80131658Command;
+} ShipChoiceGridSetSlotAndRowCommand;
 
 typedef struct BattleMenuHeader {
     s8 state_00;
     s8 command_state_01;
 } BattleMenuHeader;
 
-typedef struct Fn8013ED9CMenu {
+typedef struct ShipCommandMenuItemMenu {
     BattleMenuHeader header;
     s8 column_02;
     u8 pad_03[2];
@@ -35,14 +35,14 @@ typedef struct Fn8013ED9CMenu {
     s8 flag_0A;
     u8 pad_0B[5];
     s8 slots_10[6];
-} Fn8013ED9CMenu;
+} ShipCommandMenuItemMenu;
 
-typedef struct Fn8013ED9CController {
+typedef struct ShipCommandMenuItemController {
     u8 pad_00[8];
     u32 flags_08;
-} Fn8013ED9CController;
+} ShipCommandMenuItemController;
 
-extern Fn8013ED9CController *pad_record_table[];
+extern ShipCommandMenuItemController *pad_record_table[];
 extern char *item_descriptions[];
 extern char *ship_item_descriptions[];
 extern char lbl_8034A690[1];
@@ -50,7 +50,7 @@ extern char lbl_8034A690[1];
 extern s8 *ship_party_record(void);
 extern s32 ship_command_row_available(s32 slot, s32 column, s32 kind, s32 value, s32 count);
 extern s32 ship_party_row_cursor_step(s32 slot, s32 column, s32 kind, s32 value, s32 limit);
-extern void ship_choice_grid_set_slot_and_row(Fn80131658Command *command);
+extern void ship_choice_grid_set_slot_and_row(ShipChoiceGridSetSlotAndRowCommand *command);
 extern void ship_command_column_replay(s32 index, s32 count);
 extern void ship_name_caption_set_hidden(s32 mode);
 extern void ship_rank_panel_set_selection(s8 selection);
@@ -58,7 +58,7 @@ extern void ship_grid_panel_set_byte_02(s32 mode);
 extern void *sound_effect_play(s32 first, s32 second, s32 third);
 extern s32 ship_item_usable_index(s32 mode, Item *items, s32 index);
 extern s8 ship_item_list_mode_first_usable(void);
-extern void ship_item_menu_cursor_step(Fn8013ED9CMenu *menu);
+extern void ship_item_menu_cursor_step(ShipCommandMenuItemMenu *menu);
 extern s32 ship_item_page_collect(s8 *slots, s32 mode, s32 page);
 extern void ship_item_menu_publish(s32 mode, s32 page, s32 cursor, s8 *slots);
 extern void ship_item_record_placement(s32 column, s32 selected, s32 mode, s8 *slots, s32 cursor);
@@ -105,7 +105,7 @@ static inline s32 slot_item(s32 mode, s8 *slots, s32 index) {
     return id;
 }
 
-static inline void set_active(Fn8013ED9CMenu *menu, s32 active) {
+static inline void set_active(ShipCommandMenuItemMenu *menu, s32 active) {
     if (menu != 0)
         menu->flag_0A = active;
     ship_name_caption_set_hidden(!active);
@@ -136,7 +136,7 @@ static inline s32 first_free(s32 column, s32 kind, s32 count) {
     return slot;
 }
 
-static inline s32 first_free_slot(Fn8013ED9CMenu *menu, s32 kind) {
+static inline s32 first_free_slot(ShipCommandMenuItemMenu *menu, s32 kind) {
     s32 count;
     s32 slot;
     s32 column;
@@ -185,12 +185,12 @@ static inline void show_description(s32 mode, s8 *slots, s32 cursor) {
     ship_name_caption_set_text(text);
 }
 
-static inline void describe(Fn8013ED9CMenu *menu) {
+static inline void describe(ShipCommandMenuItemMenu *menu) {
     if (menu != 0)
         show_description(menu->mode_05, menu->slots_10, menu->cursor_07);
 }
 
-static inline s32 close_description(Fn8013ED9CMenu *menu) {
+static inline s32 close_description(ShipCommandMenuItemMenu *menu) {
     s32 closed = 0;
     if (pad_record_table[0]->flags_08 & 0xF0F) {
         set_active(menu, 0);
@@ -201,8 +201,8 @@ static inline s32 close_description(Fn8013ED9CMenu *menu) {
 }
 
 static inline void clear_cells(s32 column, s32 selected) {
-    Fn80131658Command clear_last;
-    Fn80131658Command clear_first;
+    ShipChoiceGridSetSlotAndRowCommand clear_last;
+    ShipChoiceGridSetSlotAndRowCommand clear_first;
 
     clear_first.row = selected;
     clear_first.column = column;
@@ -216,7 +216,7 @@ static inline void clear_cells(s32 column, s32 selected) {
     ship_choice_grid_set_slot_and_row(&clear_last);
 }
 
-static inline void clear_selection(Fn8013ED9CMenu *menu, s32 count) {
+static inline void clear_selection(ShipCommandMenuItemMenu *menu, s32 count) {
     if (menu != 0) {
         s32 column = menu->column_02;
         clear_cells(column, menu->selected_08);
@@ -226,7 +226,7 @@ static inline void clear_selection(Fn8013ED9CMenu *menu, s32 count) {
 }
 
 s32 ship_command_menu_item(BattleMenuHeader *entry) {
-    Fn8013ED9CMenu *menu = (Fn8013ED9CMenu *)entry;
+    ShipCommandMenuItemMenu *menu = (ShipCommandMenuItemMenu *)entry;
     s32 result;
     result = 0;
     switch (entry->command_state_01) {

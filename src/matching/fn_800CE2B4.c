@@ -2,28 +2,28 @@ typedef unsigned char u8;
 typedef signed char s8;
 typedef float f32;
 
-typedef struct Fn800CE2B4Entry {
+typedef struct FieldShipBridgeScriptStartEntry {
     f32 value_00;
     int field_04;
     unsigned int flags_08;
     int field_0C;
     void *objects_10[4];
-} Fn800CE2B4Entry;
+} FieldShipBridgeScriptStartEntry;
 
-typedef struct Fn800CE2B4Context {
+typedef struct FieldShipBridgeScriptStartContext {
     u8 pad_00[0x38];
     f32 x_38;
     f32 y_3C;
     f32 z_40;
     u8 pad_44[4];
     unsigned int angle_48;
-} Fn800CE2B4Context;
+} FieldShipBridgeScriptStartContext;
 
 extern u8 script_byte_variables[];
 extern u8 party_route[];
 extern u8 game_progress[];
 extern u8 field_script_state[];
-extern Fn800CE2B4Context *player_actor;
+extern FieldShipBridgeScriptStartContext *player_actor;
 extern f32 lbl_803492F8;
 extern f32 lbl_803492FC;
 extern f32 lbl_80349300;
@@ -41,7 +41,7 @@ extern char lbl_802B1568[];
 static f32 ship_push_velocity[3] = { 0.0f, 0.0f, 0.0f };
 static f32 ship_collision_offset[3] = { 0.0f, 0.0f, 0.0f };
 static f32 lbl_802E1130[9] = { 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f };
-static Fn800CE2B4Entry bridge_ship_records[17] = {
+static FieldShipBridgeScriptStartEntry bridge_ship_records[17] = {
     { 3.0f, 0x00, 0xFFFFFFFF, 0x46, { 0, 0, 0, 0 } },
     { 3.0f, 0x00, 0xFFFFFFFF, 0x47, { 0, 0, 0, 0 } },
     { 3.0f, 0x00, 0xFFFFFFFF, 0x49, { 0, 0, 0, 0 } },
@@ -82,7 +82,7 @@ extern void selection_screen_dispatch(int arg0);
 void field_ship_bridge_script_start(void)
 {
     u8 local[0x14];
-    Fn800CE2B4Entry *entry = &bridge_ship_records[(s8)script_byte_variables[6]];
+    FieldShipBridgeScriptStartEntry *entry = &bridge_ship_records[(s8)script_byte_variables[6]];
     int kind = 0;
     int result;
     int count;

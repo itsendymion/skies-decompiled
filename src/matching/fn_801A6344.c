@@ -2,11 +2,11 @@ typedef signed int s32;
 typedef unsigned char u8;
 typedef float f32;
 
-typedef struct Fn801A6344Payload24 {
+typedef struct SaveDisplayDrawThreeItemBoxPayload24 {
     u8 mode;
-} Fn801A6344Payload24;
+} SaveDisplayDrawThreeItemBoxPayload24;
 
-typedef struct Fn801A6344Payload28 {
+typedef struct SaveDisplayDrawThreeItemBoxPayload28 {
     f32 field_00;
     f32 field_04;
     f32 field_08;
@@ -20,28 +20,28 @@ typedef struct Fn801A6344Payload28 {
     void *field_4c;
     u8 pad_50[0x04];
     unsigned short field_54;
-} Fn801A6344Payload28;
+} SaveDisplayDrawThreeItemBoxPayload28;
 
-typedef struct Fn801A6344ParentPayload {
+typedef struct SaveDisplayDrawThreeItemBoxParentPayload {
     u8 pad_00[0x18];
     f32 field_18;
-} Fn801A6344ParentPayload;
+} SaveDisplayDrawThreeItemBoxParentPayload;
 
-typedef struct Fn801A6344Parent {
+typedef struct SaveDisplayDrawThreeItemBoxParent {
     u8 pad_00[0x24];
-    Fn801A6344ParentPayload *payload_24;
-} Fn801A6344Parent;
+    SaveDisplayDrawThreeItemBoxParentPayload *payload_24;
+} SaveDisplayDrawThreeItemBoxParent;
 
-typedef struct Fn801A6344Object {
+typedef struct SaveDisplayDrawThreeItemBoxObject {
     u8 pad_00[0x08];
-    Fn801A6344Parent *parent_08;
+    SaveDisplayDrawThreeItemBoxParent *parent_08;
     u8 pad_0c[0x0C];
     u8 flags_18;
     u8 state_19;
     u8 pad_1a[0x0A];
-    Fn801A6344Payload24 *payload_24;
-    Fn801A6344Payload28 *payload_28;
-} Fn801A6344Object;
+    SaveDisplayDrawThreeItemBoxPayload24 *payload_24;
+    SaveDisplayDrawThreeItemBoxPayload28 *payload_28;
+} SaveDisplayDrawThreeItemBoxObject;
 
 extern const f32 lbl_8034B6B4;
 extern const f32 lbl_8034B710;
@@ -50,7 +50,7 @@ extern const f32 lbl_8034B750;
 extern char lbl_803082D0[];
 extern char lbl_802B4A28[];
 
-extern void panel_record_step(Fn801A6344Payload28 *payload);
+extern void panel_record_step(SaveDisplayDrawThreeItemBoxPayload28 *payload);
 extern void menu_sprites_draw_run(
     void *arg0,
     void *arg1,
@@ -66,8 +66,8 @@ extern void text_style_set_colour(s32 value);
 extern void text_colour_stack_pop(s32 amount);
 extern void text_colour_stack_push(void);
 
-void save_display_draw_three_item_box(Fn801A6344Object *self) {
-    Fn801A6344Payload28 *payload;
+void save_display_draw_three_item_box(SaveDisplayDrawThreeItemBoxObject *self) {
+    SaveDisplayDrawThreeItemBoxPayload28 *payload;
     f32 x;
     f32 y;
     f32 saved;

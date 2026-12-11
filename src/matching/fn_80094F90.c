@@ -5,60 +5,60 @@ typedef signed int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Vec3f80094F90 {
+typedef struct CameraGazePointVec3f {
     f32 x;
     f32 y;
     f32 z;
-} Vec3f80094F90;
+} CameraGazePointVec3f;
 
-typedef struct GazeObject80094F90 {
+typedef struct CameraGazePointGazeObject {
     u8 pad_000[0x38];
-    Vec3f80094F90 position_038;
+    CameraGazePointVec3f position_038;
     s32 rotation_044[3];
     u8 pad_050[0x64];
-    Vec3f80094F90 offset_0B4;
+    CameraGazePointVec3f offset_0B4;
     s32 offset_rotation_0C0[3];
     u8 pad_0CC[0xA0];
     s16 attached_16C;
     u8 pad_16E[0x0C];
     u16 id_17A;
     u8 pad_17C[0x5C];
-    struct GazeLink80094F90 *link_1D8;
-} GazeObject80094F90;
+    struct CameraGazePointGazeLink *link_1D8;
+} CameraGazePointGazeObject;
 
-typedef struct GazeLink80094F90 {
+typedef struct CameraGazePointGazeLink {
     u8 pad_00[0x08];
-    GazeObject80094F90 *target_08;
-} GazeLink80094F90;
+    CameraGazePointGazeObject *target_08;
+} CameraGazePointGazeLink;
 
-typedef struct GazeResource80094F90 {
+typedef struct CameraGazePointGazeResource {
     u8 pad_00[0x18];
     u8 flags_18;
     u8 pad_19[0x0B];
-    GazeObject80094F90 *object_24;
-} GazeResource80094F90;
+    CameraGazePointGazeObject *object_24;
+} CameraGazePointGazeResource;
 
-typedef struct Camera80094F90 {
+typedef struct CameraGazePointCamera {
     u8 pad_00[0xE8];
     u32 gaze_id_E8;
-    GazeResource80094F90 *gaze_EC;
-} Camera80094F90;
+    CameraGazePointGazeResource *gaze_EC;
+} CameraGazePointCamera;
 
-extern GazeResource80094F90 *field_record_spawned_object(u32 id);
-extern s32 actor_has_script_target(GazeObject80094F90 *object);
+extern CameraGazePointGazeResource *field_record_spawned_object(u32 id);
+extern s32 actor_has_script_target(CameraGazePointGazeObject *object);
 extern void debug_print_compiled_out(char *format, ...);
 extern void render_matrix_set_identity(void *matrix);
 extern void render_matrix_translate(void *matrix, f32 x, f32 y, f32 z);
 extern void render_matrix_rotate_yxz(void *matrix, s32 x, s32 y, s32 z);
-extern void render_matrix_transform_point(void *matrix, Vec3f80094F90 *input, Vec3f80094F90 *output);
+extern void render_matrix_transform_point(void *matrix, CameraGazePointVec3f *input, CameraGazePointVec3f *output);
 
-void camera_gaze_point(Vec3f80094F90 *out, Camera80094F90 *camera)
+void camera_gaze_point(CameraGazePointVec3f *out, CameraGazePointCamera *camera)
 {
-    Vec3f80094F90 origin = { 0.0f, 0.0f, 0.0f };
+    CameraGazePointVec3f origin = { 0.0f, 0.0f, 0.0f };
     f32 matrix[4][4];
-    GazeResource80094F90 *gaze;
-    GazeObject80094F90 *object;
-    GazeLink80094F90 *link;
+    CameraGazePointGazeResource *gaze;
+    CameraGazePointGazeObject *object;
+    CameraGazePointGazeLink *link;
 
     gaze = camera->gaze_EC;
     if (gaze != 0) {

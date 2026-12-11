@@ -1,12 +1,12 @@
 typedef signed int s32;
 typedef float f32;
 
-typedef struct Fn801CA8D8Value {
+typedef struct ClipPlanesPopValue {
     f32 first;
     f32 second;
-} Fn801CA8D8Value;
+} ClipPlanesPopValue;
 
-extern Fn801CA8D8Value clip_planes_stack[];
+extern ClipPlanesPopValue clip_planes_stack[];
 extern s32 clip_planes_depth;
 extern f32 view_near;
 extern f32 view_far;

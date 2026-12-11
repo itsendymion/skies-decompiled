@@ -1,20 +1,20 @@
 typedef signed int s32;
 typedef unsigned char u8;
 
-typedef struct Fn8009D5BCBlock {
+typedef struct ModelUvTableBuildBlock {
     s32 recordCount;
     void *records;
     void *owner;
-} Fn8009D5BCBlock;
+} ModelUvTableBuildBlock;
 
 extern void ninja_tree_count_uvs(void *owner, s32 *recordCount, s32 *offsetCount);
 extern void ninja_tree_record_uvs(void *owner, void **writeStart, void **writeEnd);
 extern void *arena_allocate_tracked(s32 size);
 
-Fn8009D5BCBlock *model_uv_table_build(void *owner) {
+ModelUvTableBuildBlock *model_uv_table_build(void *owner) {
     s32 recordCount;
     s32 offsetCount;
-    Fn8009D5BCBlock *block;
+    ModelUvTableBuildBlock *block;
     void *writeStart;
     void *writeEnd;
 

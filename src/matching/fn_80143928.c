@@ -6,7 +6,7 @@ typedef unsigned short u16;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn80143928Card {
+typedef struct ShipPartyPlayCardCard {
     s8 kind_00;
     u8 byte_01;
     s8 slot_02;
@@ -23,9 +23,9 @@ typedef struct Fn80143928Card {
     s16 value_12;
     s16 value_14;
     u8 pad_16[0x3E - 0x16];
-} Fn80143928Card;
+} ShipPartyPlayCardCard;
 
-typedef struct Fn80143928Output {
+typedef struct ShipPartyPlayCardOutput {
     u8 byte_00;
     u8 byte_01;
     u8 byte_02;
@@ -37,155 +37,155 @@ typedef struct Fn80143928Output {
     s16 value_08;
     s16 value_0A;
     s32 value_0C;
-} Fn80143928Output;
+} ShipPartyPlayCardOutput;
 
-typedef struct Fn80143928Block {
+typedef struct ShipPartyPlayCardBlock {
     u8 pad_00[0x0C];
     s32 total_0C;
-    Fn80143928Output outputs_10[8];
-} Fn80143928Block;
+    ShipPartyPlayCardOutput outputs_10[8];
+} ShipPartyPlayCardBlock;
 
-typedef struct Fn80143928Entry {
+typedef struct ShipPartyPlayCardEntry {
     u8 pad_000[0x126];
     s16 value_126;
-} Fn80143928Entry;
+} ShipPartyPlayCardEntry;
 
-typedef struct Fn80143928Actor {
+typedef struct ShipPartyPlayCardActor {
     u8 pad_00[6];
     s16 cost_06;
     u8 pad_08[0x88];
-} Fn80143928Actor;
+} ShipPartyPlayCardActor;
 
-typedef struct Fn80143928Status {
+typedef struct ShipPartyPlayCardStatus {
     s16 state_00;
     u8 pad_02[6];
     s16 value_08;
     u8 pad_0A[0x3E - 0x0A];
-} Fn80143928Status;
+} ShipPartyPlayCardStatus;
 
-typedef struct Fn80143928Result {
+typedef struct ShipPartyPlayCardResult {
     u8 pad_00[7];
     s8 state_07;
-} Fn80143928Result;
+} ShipPartyPlayCardResult;
 
-typedef struct Fn80143928Target {
+typedef struct ShipPartyPlayCardTarget {
     u8 pad_00[0x5C];
     u32 flags_5C;
-} Fn80143928Target;
+} ShipPartyPlayCardTarget;
 
-typedef struct Fn80143928Table {
+typedef struct ShipPartyPlayCardTable {
     s16 flags_00;
     u8 pad_02[2];
     s16 busy_04;
     u8 pad_06[0x1A];
-    Fn80143928Target *first_20;
+    ShipPartyPlayCardTarget *first_20;
     void *second_24;
     u8 pad_28;
     u8 flags_29;
     u8 flags_2A;
-} Fn80143928Table;
+} ShipPartyPlayCardTable;
 
-typedef struct Fn80143928Source {
+typedef struct ShipPartyPlayCardSource {
     u8 pad_00[0x34];
     f32 limit_34;
     f32 limit_38;
-} Fn80143928Source;
+} ShipPartyPlayCardSource;
 
-typedef struct Fn80143928Slot {
+typedef struct ShipPartyPlayCardSlot {
     s16 id_00;
     s8 count_02;
     u8 pad_03;
-} Fn80143928Slot;
+} ShipPartyPlayCardSlot;
 
-typedef struct Fn80143928Party {
+typedef struct ShipPartyPlayCardParty {
     u8 pad_000[6];
     s16 value_06;
     s16 value_08;
     u8 pad_00A[4];
-    Fn80143928Slot items_00E[0x50];
-    Fn80143928Slot spells_14E[0x1E];
+    ShipPartyPlayCardSlot items_00E[0x50];
+    ShipPartyPlayCardSlot spells_14E[0x1E];
     u8 pad_1C6[0x0E];
     struct {
         u8 count_00;
         u8 pad_01[0x1B];
     } uses_1D4[1];
-} Fn80143928Party;
+} ShipPartyPlayCardParty;
 
-typedef struct Fn80143928Weapon {
+typedef struct ShipPartyPlayCardWeapon {
     u8 pad_00[0x24];
     s8 flag_24;
     u8 pad_25;
     s16 kind_26;
     s8 cost_28;
     u8 pad_29[7];
-} Fn80143928Weapon;
+} ShipPartyPlayCardWeapon;
 
-typedef struct Fn80143928Item {
+typedef struct ShipPartyPlayCardItem {
     u8 pad_00[0x14];
     s8 chance_14;
     u8 pad_15[0x0F];
-} Fn80143928Item;
+} ShipPartyPlayCardItem;
 
-typedef struct Fn80143928Spell {
+typedef struct ShipPartyPlayCardSpell {
     u8 pad_00[0x12];
     u8 kind_12;
     u8 pad_13;
     s8 chance_14;
     u8 pad_15[0x0F];
-} Fn80143928Spell;
+} ShipPartyPlayCardSpell;
 
-typedef struct Fn80143928Special {
+typedef struct ShipPartyPlayCardSpecial {
     u8 pad_00[0x17];
     s8 cost_17;
     u8 pad_18[0x0C];
-} Fn80143928Special;
+} ShipPartyPlayCardSpecial;
 
-typedef struct Fn80143928Class {
+typedef struct ShipPartyPlayCardClass {
     u8 pad_00[6];
     s16 bonus_06;
     u8 pad_08[0x70];
-} Fn80143928Class;
+} ShipPartyPlayCardClass;
 
 extern u8 *ship_battle_table;
 extern s32 ship_card_play_kind;
-extern Fn80143928Source *ship_route_entry;
-extern Fn80143928Weapon magic_records[];
-extern Fn80143928Item item_records[];
-extern Fn80143928Spell ship_item_records[];
-extern Fn80143928Special crew_records[];
-extern Fn80143928Class party_derived_stats[];
+extern ShipPartyPlayCardSource *ship_route_entry;
+extern ShipPartyPlayCardWeapon magic_records[];
+extern ShipPartyPlayCardItem item_records[];
+extern ShipPartyPlayCardSpell ship_item_records[];
+extern ShipPartyPlayCardSpecial crew_records[];
+extern ShipPartyPlayCardClass party_derived_stats[];
 
-extern Fn80143928Party *ship_party_record(void);
-extern void ship_record_party_attack(Fn80143928Card *card, s32 outer, s32 inner);
+extern ShipPartyPlayCardParty *ship_party_record(void);
+extern void ship_record_party_attack(ShipPartyPlayCardCard *card, s32 outer, s32 inner);
 extern s32 ship_roll_run_away(void *result, void *first, void *second);
-extern void ship_command_records_process_64_75(Fn80143928Output *output, s32 index);
+extern void ship_command_records_process_64_75(ShipPartyPlayCardOutput *output, s32 index);
 extern s32 game_rand(void);
 
 void ship_party_play_card(s32 slot)
 {
-    Fn80143928Party *party;
-    Fn80143928Card *card;
-    Fn80143928Block *block;
+    ShipPartyPlayCardParty *party;
+    ShipPartyPlayCardCard *card;
+    ShipPartyPlayCardBlock *block;
     s32 limit;
     s32 extra;
     s32 i;
-    Fn80143928Output *output;
+    ShipPartyPlayCardOutput *output;
     u8 *state;
-    Fn80143928Status *status;
-    Fn80143928Table *table;
+    ShipPartyPlayCardStatus *status;
+    ShipPartyPlayCardTable *table;
     s32 cost;
-    Fn80143928Slot *slots;
+    ShipPartyPlayCardSlot *slots;
 
     extra = 0;
-    card = (Fn80143928Card *)(ship_battle_table + slot * 0x3E + 0x3A);
+    card = (ShipPartyPlayCardCard *)(ship_battle_table + slot * 0x3E + 0x3A);
     party = ship_party_record();
     card->cost_10 = party->value_08;
-    table = (Fn80143928Table *)ship_battle_table;
-    block = (Fn80143928Block *)(ship_battle_table + slot * 0x90 + 0x5A4);
+    table = (ShipPartyPlayCardTable *)ship_battle_table;
+    block = (ShipPartyPlayCardBlock *)(ship_battle_table + slot * 0x90 + 0x5A4);
 
     switch (card->kind_00) {
     case 6:
-        cost = ((Fn80143928Actor *)(ship_battle_table + 0x120))[slot].cost_06;
+        cost = ((ShipPartyPlayCardActor *)(ship_battle_table + 0x120))[slot].cost_06;
         extra = party_derived_stats[card->byte_03].bonus_06 * 2;
         if (party->value_06 < party->value_08 + cost + extra) {
             extra = party->value_06 - party->value_08 - cost;
@@ -213,13 +213,13 @@ void ship_party_play_card(s32 slot)
     case 0:
         ship_roll_run_away(ship_battle_table + slot * 0x90 + slot * 0x10 + 0x134, table->first_20, table->second_24);
         if ((s8)*(ship_battle_table + slot * 0x90 + slot * 0x10 + 0x13B) == 1) {
-            ((Fn80143928Table *)ship_battle_table)->busy_04 = 2;
+            ((ShipPartyPlayCardTable *)ship_battle_table)->busy_04 = 2;
             ship_card_play_kind = 2;
         } else {
             card->flags_0E |= 2;
             i = slot;
             while (i < 4) {
-                ((Fn80143928Card *)(ship_battle_table + i * 0x3E + 0x3A))->kind_00 = 3;
+                ((ShipPartyPlayCardCard *)(ship_battle_table + i * 0x3E + 0x3A))->kind_00 = 3;
                 i++;
             }
         }
@@ -241,7 +241,7 @@ void ship_party_play_card(s32 slot)
         output->value_0A = card->value_14;
 
         state = ship_battle_table;
-        status = (Fn80143928Status *)(state + 0x2C);
+        status = (ShipPartyPlayCardStatus *)(state + 0x2C);
         if (status[slot].state_00 == 1) {
             limit = (s32)ship_route_entry->limit_34;
         } else {
@@ -250,20 +250,20 @@ void ship_party_play_card(s32 slot)
 
         switch (card->kind_00) {
         case 5:
-            ((Fn80143928Actor *)(ship_battle_table + 0x120))[slot].cost_06 -= magic_records[card->value_0C].cost_28;
+            ((ShipPartyPlayCardActor *)(ship_battle_table + 0x120))[slot].cost_06 -= magic_records[card->value_0C].cost_28;
             party->uses_1D4[card->slot_02].count_00--;
             if ((limit & 2) && (magic_records[card->value_0C].kind_26 == 0x6A ||
                                 magic_records[card->value_0C].kind_26 == 0x6B ||
                                 magic_records[card->value_0C].kind_26 == 0x74)) {
                 output->state_07 = 4;
-            } else if (((Fn80143928Table *)ship_battle_table)->flags_2A & 4) {
+            } else if (((ShipPartyPlayCardTable *)ship_battle_table)->flags_2A & 4) {
                 if (magic_records[card->value_0C].flag_24 == 0) {
                     output->state_07 = 0;
                 }
-            } else if (((Fn80143928Table *)ship_battle_table)->flags_00 & 8) {
+            } else if (((ShipPartyPlayCardTable *)ship_battle_table)->flags_00 & 8) {
                 output->state_07 = 0;
             } else {
-                if (((Fn80143928Status *)(ship_battle_table + 0x2C))[slot].value_08 == 0xFF) {
+                if (((ShipPartyPlayCardStatus *)(ship_battle_table + 0x2C))[slot].value_08 == 0xFF) {
                     output->state_07 = 0;
                 }
             }
@@ -310,19 +310,19 @@ void ship_party_play_card(s32 slot)
             break;
         }
         case 7:
-            ((Fn80143928Actor *)(ship_battle_table + 0x120))[slot].cost_06 -= (s32)crew_records[card->value_0C].cost_17;
-            ((Fn80143928Table *)ship_battle_table)->first_20->flags_5C |= 1 << card->value_0C;
+            ((ShipPartyPlayCardActor *)(ship_battle_table + 0x120))[slot].cost_06 -= (s32)crew_records[card->value_0C].cost_17;
+            ((ShipPartyPlayCardTable *)ship_battle_table)->first_20->flags_5C |= 1 << card->value_0C;
             break;
         }
         break;
     }
 
-    if (((Fn80143928Table *)ship_battle_table)->flags_29 & 0x20) {
-        ((Fn80143928Actor *)(ship_battle_table + 0x120))[slot].cost_06 /= 2;
+    if (((ShipPartyPlayCardTable *)ship_battle_table)->flags_29 & 0x20) {
+        ((ShipPartyPlayCardActor *)(ship_battle_table + 0x120))[slot].cost_06 /= 2;
     }
-    ((Fn80143928Actor *)(ship_battle_table + 0x120))[slot].cost_06 += extra;
-    ((Fn80143928Card *)(ship_battle_table + 0x3A))[slot].value_12 =
-        ((Fn80143928Card *)(ship_battle_table + 0x3A))[slot].cost_10;
+    ((ShipPartyPlayCardActor *)(ship_battle_table + 0x120))[slot].cost_06 += extra;
+    ((ShipPartyPlayCardCard *)(ship_battle_table + 0x3A))[slot].value_12 =
+        ((ShipPartyPlayCardCard *)(ship_battle_table + 0x3A))[slot].cost_10;
     for (i = 0; i < 8; i++) {
         ship_command_records_process_64_75(&block->outputs_10[i], slot);
         block->total_0C += block->outputs_10[i].value_0C;

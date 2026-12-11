@@ -5,21 +5,21 @@ typedef unsigned short u16;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn800A1EB0Input {
+typedef struct EffectQuadDrawProjectedInput {
     f32 *positions;
     u8 *colors;
     s16 *rotations;
     s32 count;
-} Fn800A1EB0Input;
+} EffectQuadDrawProjectedInput;
 
-typedef struct Fn800A1EB0Geometry {
+typedef struct EffectQuadDrawProjectedGeometry {
     f32 *vertices;
     u8 *colors;
     s16 *rotations;
     s32 count;
-} Fn800A1EB0Geometry;
+} EffectQuadDrawProjectedGeometry;
 
-typedef struct Fn800A1EB0State {
+typedef struct EffectQuadDrawProjectedState {
     u8 pad_00[0x08];
     s16 index_08;
     s16 x_0A;
@@ -34,7 +34,7 @@ typedef struct Fn800A1EB0State {
     s16 offset_x_24;
     s16 offset_y_26;
     void *texture_28;
-} Fn800A1EB0State;
+} EffectQuadDrawProjectedState;
 
 extern const double lbl_80348D78;
 extern const f32 lbl_80348D88;
@@ -46,18 +46,18 @@ extern void render_matrix_push(void);
 extern void light_bank1_to_view_space(void);
 extern void light_bank2_to_view_space(void);
 extern void render_matrix_set_identity(s32 matrix);
-extern void effect_draw_strip_or_loop(Fn800A1EB0Geometry *geometry, s32 count, u32 mode, s32 flags, void *texture,
+extern void effect_draw_strip_or_loop(EffectQuadDrawProjectedGeometry *geometry, s32 count, u32 mode, s32 flags, void *texture,
                         s32 index);
 extern void render_matrix_pop(void);
 
-void effect_quad_draw_projected(f32 depth, Fn800A1EB0State *self, f32 *positions, s32 flags)
+void effect_quad_draw_projected(f32 depth, EffectQuadDrawProjectedState *self, f32 *positions, s32 flags)
 {
-    Fn800A1EB0Input input;
+    EffectQuadDrawProjectedInput input;
     u8 colors[16];
     s16 rotations[8];
     f32 vertices[12];
-    Fn800A1EB0Geometry geometry;
-    Fn800A1EB0Input *descriptor;
+    EffectQuadDrawProjectedGeometry geometry;
+    EffectQuadDrawProjectedInput *descriptor;
     s32 base;
     u8 color;
     f32 scale;

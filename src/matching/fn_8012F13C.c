@@ -1,10 +1,10 @@
-typedef struct Fn8012F13CState {
+typedef struct ShipBattleListLoadResourcesState {
     unsigned char pad[0x28];
     void **field_28;
-} Fn8012F13CState;
+} ShipBattleListLoadResourcesState;
 
 extern void *ship_hud_sprites2;
-extern Fn8012F13CState *ship_battle_list;
+extern ShipBattleListLoadResourcesState *ship_battle_list;
 
 void *arena_allocate_tracked(int size);
 void *sprite_file_find_group(void *table, int index);

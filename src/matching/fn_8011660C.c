@@ -10,7 +10,7 @@ typedef struct Vec3f {
     f32 z;
 } Vec3f;
 
-typedef struct Fn8011660CObj {
+typedef struct PlayerStickMovePitchedObj {
     u8 pad_00[0x38];
     Vec3f pos_38;
     u8 pad_44[0x4];
@@ -21,27 +21,27 @@ typedef struct Fn8011660CObj {
     Vec3f field_104;
     u8 pad_110[0x78];
     u32 mode_188;
-} Fn8011660CObj;
+} PlayerStickMovePitchedObj;
 
-typedef struct Fn8011660CController {
+typedef struct PlayerStickMovePitchedController {
     u8 pad_00[0x14];
     s16 field_14;
     s16 field_16;
-} Fn8011660CController;
+} PlayerStickMovePitchedController;
 
-typedef struct Fn8011660CFlags {
+typedef struct PlayerStickMovePitchedFlags {
     u8 pad_00[0x84];
     u32 flags_84;
-} Fn8011660CFlags;
+} PlayerStickMovePitchedFlags;
 
-typedef struct Fn8011660CGlobals {
+typedef struct PlayerStickMovePitchedGlobals {
     u8 pad_00[0x20];
     u32 field_20;
-} Fn8011660CGlobals;
+} PlayerStickMovePitchedGlobals;
 
-extern Fn8011660CController *pad_record_table[];
-extern Fn8011660CFlags event_flag_bits;
-extern Fn8011660CGlobals live_camera;
+extern PlayerStickMovePitchedController *pad_record_table[];
+extern PlayerStickMovePitchedFlags event_flag_bits;
+extern PlayerStickMovePitchedGlobals live_camera;
 extern f32 player_stick_speed_scale;
 extern f32 lbl_80349E18;
 extern f32 lbl_80349E1C;
@@ -58,11 +58,11 @@ extern void render_matrix_transform_point(void *matrix, Vec3f *arg1, Vec3f *arg2
 extern s32 words_blocks_equal(Vec3f *arg0, Vec3f *arg1, s32 size);
 extern s32 camera_yaw_between_points(Vec3f *arg0, Vec3f *arg1);
 
-f32 player_stick_move_pitched(Fn8011660CObj *arg0, Vec3f *arg1) {
+f32 player_stick_move_pitched(PlayerStickMovePitchedObj *arg0, Vec3f *arg1) {
     u8 matrix[0x40];
     Vec3f transformed;
     Vec3f delta;
-    Fn8011660CController *controller;
+    PlayerStickMovePitchedController *controller;
     f32 distance;
     f32 angle;
     f32 result;

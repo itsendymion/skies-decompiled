@@ -6,28 +6,28 @@ typedef unsigned short u16;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn8020BEE8State {
+typedef struct ScriptCmdGrantPickupState {
     u8 pad_00[0x1C];
     u32 cursor_1C;
-} Fn8020BEE8State;
+} ScriptCmdGrantPickupState;
 
-typedef struct Fn8020BEE8Global {
+typedef struct ScriptCmdGrantPickupGlobal {
     u8 pad_0000[0x15C8];
     s32 field_15C8;
     u8 pad_15CC[0x2AE];
     s16 count_187A;
     u32 stack_187C[1];
-} Fn8020BEE8Global;
+} ScriptCmdGrantPickupGlobal;
 
-typedef struct Fn8020BEE8Vec {
+typedef struct ScriptCmdGrantPickupVec {
     f32 x;
     f32 y;
     f32 z;
-} Fn8020BEE8Vec;
+} ScriptCmdGrantPickupVec;
 
 extern char lbl_802D5648[];
 extern u8 game_progress[];
-extern Fn8020BEE8Global field_script_state;
+extern ScriptCmdGrantPickupGlobal field_script_state;
 extern u32 event_flag_bits[];
 extern u8 live_camera[];
 extern char script_award_message_text[];
@@ -47,7 +47,7 @@ extern s32 fn_8025CB24(char *destination, const char *format, ...);
 extern void script_message_show_text(char *text);
 extern void script_object_queue_tag12(u32 identifier, s32 a, s32 b, s32 c);
 extern void script_object_queue_tag20(f32 value, u32 identifier, s32 a, s32 b, s32 c, s32 d);
-extern s32 script_object_queue_tag0a(u32 identifier, const Fn8020BEE8Vec *position,
+extern s32 script_object_queue_tag0a(u32 identifier, const ScriptCmdGrantPickupVec *position,
                        u32 first, u32 second, u32 third, s32 amount);
 extern void script_object_queue_tag03(u32 identifier, s32 a);
 extern void script_object_queue_tag13(u32 identifier, s32 a, s32 b, s32 c);
@@ -58,12 +58,12 @@ static inline s32 flag_set(u32 word, u32 slot)
     return owned != 0;
 }
 
-s32 script_cmd_grant_pickup(u32 flags, Fn8020BEE8State *state)
+s32 script_cmd_grant_pickup(u32 flags, ScriptCmdGrantPickupState *state)
 {
     char *message_base;
     char amount[24];
     char text[24];
-    Fn8020BEE8Vec position;
+    ScriptCmdGrantPickupVec position;
     u8 *cursor;
     s32 value;
     s32 first;

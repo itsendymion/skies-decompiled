@@ -1,22 +1,22 @@
 typedef float f32;
 typedef unsigned int u32;
 
-typedef struct Fn8022975CResource {
+typedef struct TitleSubmitSpriteResource {
     char pad_00[0x20];
     void *field_20;
-} Fn8022975CResource;
+} TitleSubmitSpriteResource;
 
-typedef struct Fn8022975CHolder {
+typedef struct TitleSubmitSpriteHolder {
     char pad_00[0x4];
-    Fn8022975CResource *resource;
-} Fn8022975CHolder;
+    TitleSubmitSpriteResource *resource;
+} TitleSubmitSpriteHolder;
 
-typedef struct Fn8022975CRoot {
+typedef struct TitleSubmitSpriteRoot {
     char pad_00[0x35c];
-    Fn8022975CHolder *holder;
-} Fn8022975CRoot;
+    TitleSubmitSpriteHolder *holder;
+} TitleSubmitSpriteRoot;
 
-extern Fn8022975CRoot *lbl_8034784C;
+extern TitleSubmitSpriteRoot *lbl_8034784C;
 extern const f32 lbl_8034C640;
 extern const f32 lbl_8034C65C;
 

@@ -4,16 +4,16 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef signed int s32;
 
-typedef struct Fn80126F70Entry {
+typedef struct ShipMenuCursorHoldStepEntry {
     s8 kind_00;
     s8 up_01;
     s8 down_02;
     s8 pad_03;
     s8 limit_04;
     char pad_05[0x0F];
-} Fn80126F70Entry;
+} ShipMenuCursorHoldStepEntry;
 
-typedef struct Fn80126F70State {
+typedef struct ShipMenuCursorHoldStepState {
     char pad_00[0x05];
     s8 current_05;
     char pad_06[0x06];
@@ -25,21 +25,21 @@ typedef struct Fn80126F70State {
     s8 row_17;
     char pad_18[0x54];
     s8 table_6C[0x48];
-    Fn80126F70Entry entries_B4[1];
-} Fn80126F70State;
+    ShipMenuCursorHoldStepEntry entries_B4[1];
+} ShipMenuCursorHoldStepState;
 
-void ship_menu_cursor_hold_step(void *unused, Fn80126F70State *state)
+void ship_menu_cursor_hold_step(void *unused, ShipMenuCursorHoldStepState *state)
 {
     s32 current;
     s8 *table;
     s32 up;
     s32 down;
     short selected;
-    Fn80126F70Entry *entry;
+    ShipMenuCursorHoldStepEntry *entry;
     s32 limit;
     current = state->current_05;
     table = state->table_6C;
-    entry = (Fn80126F70Entry *)(table + state->page_11 * 0x14 + 0x48);
+    entry = (ShipMenuCursorHoldStepEntry *)(table + state->page_11 * 0x14 + 0x48);
     selected = table[state->row_17 * 0xE];
     up = entry->up_01;
     down = entry->down_02;

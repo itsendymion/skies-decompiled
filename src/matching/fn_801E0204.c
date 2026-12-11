@@ -7,33 +7,33 @@ typedef struct Vec3f {
     f32 z;
 } Vec3f;
 
-typedef struct Fn801E0204Output {
+typedef struct VertexSetMoveTowardPointOutput {
     f32 distance;
     Vec3f position;
     Vec3f direction;
-} Fn801E0204Output;
+} VertexSetMoveTowardPointOutput;
 
-typedef struct Fn801E0204Point {
+typedef struct VertexSetMoveTowardPointPoint {
     Vec3f position;
     Vec3f direction;
-} Fn801E0204Point;
+} VertexSetMoveTowardPointPoint;
 
-typedef struct Fn801E0204Bounds {
+typedef struct VertexSetMoveTowardPointBounds {
     Vec3f minimum;
     Vec3f maximum;
     f32 radius;
-} Fn801E0204Bounds;
+} VertexSetMoveTowardPointBounds;
 
 extern void render_matrix_transform_point(const void *matrix, Vec3f *input, Vec3f *output);
 extern void geometry_point_plane_distance(Vec3f *input, Vec3f *matrix, Vec3f *output);
 extern f32 vector_normalise(f32 *vector);
 extern void render_matrix_transform_direction(void *matrix, f32 *source, Vec3f *destination);
 extern f32 math_signed_sqrt(double value);
-extern f32 vertex_set_box_attenuation(Vec3f *position, Fn801E0204Bounds *bounds);
+extern f32 vertex_set_box_attenuation(Vec3f *position, VertexSetMoveTowardPointBounds *bounds);
 extern const f32 lbl_8034BF28;
 
-void vertex_set_move_toward_point(Fn801E0204Output *output, Fn801E0204Point *point, void *matrix,
-                 Fn801E0204Bounds *bounds)
+void vertex_set_move_toward_point(VertexSetMoveTowardPointOutput *output, VertexSetMoveTowardPointPoint *point, void *matrix,
+                 VertexSetMoveTowardPointBounds *bounds)
 {
     Vec3f transformed;
     Vec3f intersection;

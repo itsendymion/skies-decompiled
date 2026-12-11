@@ -1,9 +1,9 @@
 typedef struct {
     char pad0[0x14];
     int field_14;
-} Obj8002DA88;
+} BattleEffectHandlerKind5Obj;
 
-extern Obj8002DA88* battle_members[];
+extern BattleEffectHandlerKind5Obj* battle_members[];
 extern void battle_member_retire_defeated(short index);
 
 /*
@@ -12,7 +12,7 @@ extern void battle_member_retire_defeated(short index);
  * battle_member_retire_defeated.
  */
 void battle_effect_handler_kind_5(void* unused, short index) {
-    Obj8002DA88* obj;
+    BattleEffectHandlerKind5Obj* obj;
 
     (void)unused;
 

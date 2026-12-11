@@ -2,20 +2,20 @@ typedef signed short s16;
 typedef unsigned short u16;
 typedef unsigned int u32;
 
-typedef struct Fn8015854CState {
+typedef struct ShipDisplaySlotAddStatusState {
     u32 flags;
     char pad_04[0x38];
     u16 field_3c;
     u16 field_3e;
-} Fn8015854CState;
+} ShipDisplaySlotAddStatusState;
 
-extern Fn8015854CState *ship_display_slots[];
+extern ShipDisplaySlotAddStatusState *ship_display_slots[];
 
 /*
  * Adds status bits to a display slot: +0x3E = latest bits, +0x3C |= bits.
  */
 void ship_display_slot_add_status(int slot, u16 value) {
-    Fn8015854CState *state = ship_display_slots[(s16)slot];
+    ShipDisplaySlotAddStatusState *state = ship_display_slots[(s16)slot];
 
     if (state == 0) {
         return;

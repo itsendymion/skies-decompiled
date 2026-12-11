@@ -1,40 +1,40 @@
 typedef signed int s32;
 typedef unsigned char u8;
 
-typedef struct Fn8006D524Node {
+typedef struct BattleResourcesFinishCleanupNode {
     s32 count;
     s32 pending;
     u8 pad_08[8];
-    struct Fn8006D524Node *next;
-} Fn8006D524Node;
+    struct BattleResourcesFinishCleanupNode *next;
+} BattleResourcesFinishCleanupNode;
 
-typedef struct Fn8006D524Entry {
+typedef struct BattleResourcesFinishCleanupEntry {
     u8 pad_00[8];
     void *payload;
     char name[0x20];
     void *auxiliary;
     u8 pad_30[8];
-    struct Fn8006D524Entry *next;
-} Fn8006D524Entry;
+    struct BattleResourcesFinishCleanupEntry *next;
+} BattleResourcesFinishCleanupEntry;
 
-extern Fn8006D524Node *battle_mld_references;
-extern Fn8006D524Entry *battle_loaded_resources;
+extern BattleResourcesFinishCleanupNode *battle_mld_references;
+extern BattleResourcesFinishCleanupEntry *battle_loaded_resources;
 
 extern void battle_resource_id_format_name(s32 identifier, char *destination);
 extern int fn_8025EF88(const char *left, const char *right);
-extern void battle_resource_node_destroy(Fn8006D524Entry *entry, s32 destroyChildren);
+extern void battle_resource_node_destroy(BattleResourcesFinishCleanupEntry *entry, s32 destroyChildren);
 extern void battle_mld_free_released(void);
 extern void arena_free_list0_clone(void *allocation);
 
 static inline s32 fn_8006D524_all_clear(void)
 {
-    Fn8006D524Node *node = battle_mld_references;
+    BattleResourcesFinishCleanupNode *node = battle_mld_references;
 
     if (node == 0) {
         return 0;
     }
     for (;;) {
-        Fn8006D524Node *next;
+        BattleResourcesFinishCleanupNode *next;
 
         if (node->pending != 0 && node->count > 0) {
             return 0;
@@ -48,9 +48,9 @@ static inline s32 fn_8006D524_all_clear(void)
     return 1;
 }
 
-static inline Fn8006D524Entry *fn_8006D524_find(const char *name)
+static inline BattleResourcesFinishCleanupEntry *fn_8006D524_find(const char *name)
 {
-    Fn8006D524Entry *entry = battle_loaded_resources;
+    BattleResourcesFinishCleanupEntry *entry = battle_loaded_resources;
 
     if (entry->payload == 0) {
         return 0;
@@ -69,7 +69,7 @@ static inline Fn8006D524Entry *fn_8006D524_find(const char *name)
 
 s32 battle_resources_finish_cleanup(void)
 {
-    Fn8006D524Node *node;
+    BattleResourcesFinishCleanupNode *node;
     s32 identifier;
     s32 hundreds;
     s32 keep;
@@ -82,7 +82,7 @@ s32 battle_resources_finish_cleanup(void)
         return 0;
     }
     for (;;) {
-        Fn8006D524Node *next;
+        BattleResourcesFinishCleanupNode *next;
 
         if (node->pending == 0 && node->count > 0) {
             identifier = node->count;
@@ -119,7 +119,7 @@ s32 battle_resources_finish_cleanup(void)
             }
             if (keep == 0) {
                 char name[0x20];
-                Fn8006D524Entry *entry;
+                BattleResourcesFinishCleanupEntry *entry;
 
                 battle_resource_id_format_name(identifier, name);
                 entry = fn_8006D524_find(name);
@@ -128,7 +128,7 @@ s32 battle_resources_finish_cleanup(void)
                 }
             } else {
                 char name[0x20];
-                Fn8006D524Entry *entry;
+                BattleResourcesFinishCleanupEntry *entry;
 
                 battle_resource_id_format_name(identifier, name);
                 entry = fn_8006D524_find(name);

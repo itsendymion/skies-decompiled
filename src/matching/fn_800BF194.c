@@ -154,16 +154,16 @@ extern f32 model_extent_scaled(s32, void *, f32 *);
 extern f64 fn_8026216C(f64);
 extern void *slot_list_allocate(s32);
 
-typedef enum Bool800BF194 {
+typedef enum EmitterRebuildStateBool {
     BOOL_800BF194_FALSE,
     BOOL_800BF194_TRUE
-} Bool800BF194;
+} EmitterRebuildStateBool;
 
 static inline s32 is_nonzero(f32 value) {
     return value != lbl_80348F80;
 }
 
-static inline Bool800BF194 logical_not(s32 value) {
+static inline EmitterRebuildStateBool logical_not(s32 value) {
     return !value;
 }
 

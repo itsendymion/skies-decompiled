@@ -1,48 +1,48 @@
 typedef unsigned char u8;
 typedef signed short s16;
 
-typedef struct Fn80062444Resource {
+typedef struct BattleCommandNomdamageTaskResource {
     u8 pad_00[6];
     s16 value_06;
-} Fn80062444Resource;
+} BattleCommandNomdamageTaskResource;
 
-typedef struct Fn80062444Inner {
+typedef struct BattleCommandNomdamageTaskInner {
     u8 pad_00[0x4C];
-    Fn80062444Resource *value_4C;
-} Fn80062444Inner;
+    BattleCommandNomdamageTaskResource *value_4C;
+} BattleCommandNomdamageTaskInner;
 
-typedef struct Fn80062444Context {
+typedef struct BattleCommandNomdamageTaskContext {
     u8 pad_00[0x24];
-    Fn80062444Inner *inner_24;
-} Fn80062444Context;
+    BattleCommandNomdamageTaskInner *inner_24;
+} BattleCommandNomdamageTaskContext;
 
-typedef struct Fn80062444Payload {
-    Fn80062444Context *context_00;
+typedef struct BattleCommandNomdamageTaskPayload {
+    BattleCommandNomdamageTaskContext *context_00;
     s16 value_04;
     u8 pad_06[2];
-} Fn80062444Payload;
+} BattleCommandNomdamageTaskPayload;
 
-typedef struct Fn80062444Task {
+typedef struct BattleCommandNomdamageTaskTask {
     u8 pad_00[0x18];
     u8 flags_18;
     u8 state_19;
     u8 pad_1A[0x0A];
-    Fn80062444Payload *payload_24;
-} Fn80062444Task;
+    BattleCommandNomdamageTaskPayload *payload_24;
+} BattleCommandNomdamageTaskTask;
 
-typedef struct Fn80062444SharedState {
+typedef struct BattleCommandNomdamageTaskSharedState {
     u8 pad_00[0x88];
     s16 value_88;
     s16 value_8A;
     s16 value_8C;
-} Fn80062444SharedState;
+} BattleCommandNomdamageTaskSharedState;
 
-extern Fn80062444SharedState *battle_cut_record;
-extern int battle_character_start_action_motion(Fn80062444Context *context, int action, int slot);
+extern BattleCommandNomdamageTaskSharedState *battle_cut_record;
+extern int battle_character_start_action_motion(BattleCommandNomdamageTaskContext *context, int action, int slot);
 
-void battle_command_nomdamage_task(Fn80062444Task *task)
+void battle_command_nomdamage_task(BattleCommandNomdamageTaskTask *task)
 {
-    Fn80062444Payload *payload = task->payload_24;
+    BattleCommandNomdamageTaskPayload *payload = task->payload_24;
 
     if (payload->context_00->inner_24->value_4C->value_06 != payload->value_04) {
         task->state_19 = 2;

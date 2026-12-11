@@ -5,46 +5,46 @@ typedef unsigned int u32;
 typedef unsigned char u8;
 typedef float f32;
 
-typedef struct Fn80034AF0Vector {
+typedef struct BattleModelReferenceDrawAttachedVector {
     f32 x;
     f32 y;
     f32 z;
-} Fn80034AF0Vector;
+} BattleModelReferenceDrawAttachedVector;
 
-typedef struct Fn80034AF0Entry {
+typedef struct BattleModelReferenceDrawAttachedEntry {
     u32 field_00;
     u32 field_04;
     u32 field_08;
-} Fn80034AF0Entry;
+} BattleModelReferenceDrawAttachedEntry;
 
-typedef struct Fn80034AF0Table {
-    Fn80034AF0Entry *entries;
+typedef struct BattleModelReferenceDrawAttachedTable {
+    BattleModelReferenceDrawAttachedEntry *entries;
     u32 count;
-} Fn80034AF0Table;
+} BattleModelReferenceDrawAttachedTable;
 
-typedef struct Fn80034AF0Packet {
+typedef struct BattleModelReferenceDrawAttachedPacket {
     void *resource_00;
     u32 field_04;
-    Fn80034AF0Table *table_08;
+    BattleModelReferenceDrawAttachedTable *table_08;
     u8 pad_0c[0x10];
-    Fn80034AF0Vector position_1c;
+    BattleModelReferenceDrawAttachedVector position_1c;
     s32 rotation_28[3];
-    Fn80034AF0Vector scale_34;
+    BattleModelReferenceDrawAttachedVector scale_34;
     u8 pad_40[4];
     u8 mode_44;
-} Fn80034AF0Packet;
+} BattleModelReferenceDrawAttachedPacket;
 
 extern void *battle_secondary_render_flags;
 extern void render_matrix_push(void);
 extern void light_bank1_to_view_space(void);
 extern void light_bank2_to_view_space(void);
-extern void battle_vector_copy(const Fn80034AF0Vector *source,
-                        Fn80034AF0Vector *destination);
+extern void battle_vector_copy(const BattleModelReferenceDrawAttachedVector *source,
+                        BattleModelReferenceDrawAttachedVector *destination);
 extern void battle_vector_copy_words(const u32 *source, u32 *destination);
-extern void battle_context_apply_vector_pair(void *rotation, const Fn80034AF0Vector *position,
+extern void battle_context_apply_vector_pair(void *rotation, const BattleModelReferenceDrawAttachedVector *position,
                         void *matrix);
-extern void battle_point_transform_optional(const Fn80034AF0Vector *source,
-                        Fn80034AF0Vector *destination, void *matrix);
+extern void battle_point_transform_optional(const BattleModelReferenceDrawAttachedVector *source,
+                        BattleModelReferenceDrawAttachedVector *destination, void *matrix);
 extern void render_matrix_multiply(s32 destination, void *source);
 extern void render_matrix_translate(s32 matrix, f32 x, f32 y, f32 z);
 extern void render_matrix_rotate_yxz(s32 matrix, s32 x, s32 y, s32 z);
@@ -63,11 +63,11 @@ extern void render_command_run_00000080(void *, void *);
 extern void render_command_run_00000010(void *, void *);
 extern void render_command_run_00000020(void *, void *);
 
-void battle_model_reference_draw_attached(Fn80034AF0Packet *packet, s16 index, void *matrix,
+void battle_model_reference_draw_attached(BattleModelReferenceDrawAttachedPacket *packet, s16 index, void *matrix,
                  void *value0, void *value1, s32 apply_matrix, f32 amount) {
     u32 rotation[3];
-    Fn80034AF0Vector position;
-    Fn80034AF0Entry saved;
+    BattleModelReferenceDrawAttachedVector position;
+    BattleModelReferenceDrawAttachedEntry saved;
 
     render_matrix_push();
     light_bank1_to_view_space();
@@ -93,7 +93,7 @@ void battle_model_reference_draw_attached(Fn80034AF0Packet *packet, s16 index, v
 
     if (index >= 0) {
         if ((u16)index < packet->table_08->count) {
-            Fn80034AF0Table *table = packet->table_08;
+            BattleModelReferenceDrawAttachedTable *table = packet->table_08;
 
             saved = table->entries[0];
             table->entries[0] = table->entries[(u16)index];
@@ -136,7 +136,7 @@ void battle_model_reference_draw_attached(Fn80034AF0Packet *packet, s16 index, v
 
     if (index >= 0) {
         if ((u16)index < packet->table_08->count) {
-            Fn80034AF0Table *table = packet->table_08;
+            BattleModelReferenceDrawAttachedTable *table = packet->table_08;
 
             saved = table->entries[0];
             table->entries[0] = table->entries[(u16)index];

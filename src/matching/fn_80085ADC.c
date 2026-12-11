@@ -4,39 +4,39 @@ typedef signed int s32;
 typedef unsigned char u8;
 typedef unsigned int u32;
 
-typedef struct Fn80085ADCRecord {
+typedef struct BattleCommandFocusRecord {
     char pad_00[0x1C];
     u32 flags_1C;
-} Fn80085ADCRecord;
+} BattleCommandFocusRecord;
 
-typedef struct Fn80085ADCStatus {
+typedef struct BattleCommandFocusStatus {
     char pad_00[0x08];
     s8 value_08;
     s8 value_09;
     char pad_0A[6];
-} Fn80085ADCStatus;
+} BattleCommandFocusStatus;
 
-typedef struct Fn80085ADCData {
+typedef struct BattleCommandFocusData {
     s16 index_00;
     char pad_02[2];
     u32 flags_04;
     char pad_08[0x34];
     s32 value_3C;
-} Fn80085ADCData;
+} BattleCommandFocusData;
 
-typedef struct Fn80085ADCObject Fn80085ADCObject;
+typedef struct BattleCommandFocusObject BattleCommandFocusObject;
 
-struct Fn80085ADCObject {
+struct BattleCommandFocusObject {
     void (*callback)(void);
     char pad_04[0x15];
     u8 state_19;
     char pad_1A[0x0A];
-    Fn80085ADCData* data_24;
+    BattleCommandFocusData* data_24;
 };
 
-extern Fn80085ADCRecord* battle_members[];
-extern Fn80085ADCStatus battle_slots[];
-extern Fn80085ADCObject* battle_piece_tasks[];
+extern BattleCommandFocusRecord* battle_members[];
+extern BattleCommandFocusStatus battle_slots[];
+extern BattleCommandFocusObject* battle_piece_tasks[];
 
 extern int battle_slot_readiness_filter(s16 index, int mode);
 extern void battle_slot_pick_idle_state(s16 index, int mode);
@@ -45,10 +45,10 @@ extern int battle_party_slot_record_value_1c(s16 index);
 extern void battle_effect_apply_to_slot(s16 index, int mode, int value);
 extern void battle_piece_task_idle_forward(void);
 
-void battle_command_focus(Fn80085ADCObject* object)
+void battle_command_focus(BattleCommandFocusObject* object)
 {
     s16 index;
-    Fn80085ADCData* data = object->data_24;
+    BattleCommandFocusData* data = object->data_24;
     index = data->index_00;
 
     switch (object->state_19) {

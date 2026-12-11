@@ -8,21 +8,21 @@ typedef float f32;
 
 #pragma fp_contract on
 
-typedef struct Fn800EFAF4Point {
+typedef struct RouteMarkerDrawCoordinatorPoint {
     f32 x;
     f32 y;
-} Fn800EFAF4Point;
+} RouteMarkerDrawCoordinatorPoint;
 
-typedef struct Fn800EFAF4Object {
+typedef struct RouteMarkerDrawCoordinatorObject {
     u8 pad_00[8];
     u32 count_08;
     f32 width_0C;
     f32 height_10;
     f32 x_14;
     f32 y_18;
-} Fn800EFAF4Object;
+} RouteMarkerDrawCoordinatorObject;
 
-typedef struct Fn800EFAF4State {
+typedef struct RouteMarkerDrawCoordinatorState {
     s32 route_00;
     u8 pad_04[0x10];
     s32 count_14;
@@ -37,35 +37,35 @@ typedef struct Fn800EFAF4State {
     u8 pad_44[0x2D0];
     s8 active_314[29];
     u8 pad_331[3];
-    Fn800EFAF4Point marks_334[29];
+    RouteMarkerDrawCoordinatorPoint marks_334[29];
     u8 pad_41C[0x8C4];
     f32 scale_CE0;
     u8 pad_CE4[4];
     f32 offset_CE8;
     u8 pad_CEC[0x10C];
     void *table_DF8;
-} Fn800EFAF4State;
+} RouteMarkerDrawCoordinatorState;
 
-typedef struct Fn800EFAF4Clock {
+typedef struct RouteMarkerDrawCoordinatorClock {
     u8 pad_00[0x48];
     u32 angle_48;
-} Fn800EFAF4Clock;
+} RouteMarkerDrawCoordinatorClock;
 
-typedef struct Fn800EFAF4Holder {
+typedef struct RouteMarkerDrawCoordinatorHolder {
     u8 pad_00[0x20];
     s32 resource_20;
-} Fn800EFAF4Holder;
+} RouteMarkerDrawCoordinatorHolder;
 
-typedef struct Fn800EFAF4Owner {
+typedef struct RouteMarkerDrawCoordinatorOwner {
     u8 pad_00[4];
-    Fn800EFAF4Holder *holder_04;
-} Fn800EFAF4Owner;
+    RouteMarkerDrawCoordinatorHolder *holder_04;
+} RouteMarkerDrawCoordinatorOwner;
 
-extern Fn800EFAF4State *worldmap_screen_state;
-extern Fn800EFAF4Owner *worldmap_screen_model;
+extern RouteMarkerDrawCoordinatorState *worldmap_screen_state;
+extern RouteMarkerDrawCoordinatorOwner *worldmap_screen_model;
 extern f32 worldmap_sprite_rotation;
-extern Fn800EFAF4Clock *player_actor;
-extern Fn800EFAF4Point worldmap_screen_marker_positions[][29];
+extern RouteMarkerDrawCoordinatorClock *player_actor;
+extern RouteMarkerDrawCoordinatorPoint worldmap_screen_marker_positions[][29];
 extern u8 lbl_802E725C[];
 extern u8 lbl_802E72AC[];
 extern u8 lbl_802E72FC[];
@@ -98,8 +98,8 @@ void route_marker_draw_coordinator(void)
     u8 *marker;
     f32 cx;
     f32 cy;
-    Fn800EFAF4State *state;
-    Fn800EFAF4Object *object;
+    RouteMarkerDrawCoordinatorState *state;
+    RouteMarkerDrawCoordinatorObject *object;
     s32 draw;
     s32 i;
 

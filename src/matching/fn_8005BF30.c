@@ -5,60 +5,60 @@ typedef unsigned short u16;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn8005BF30Curve {
+typedef struct BattleCommandCameraEffectTaskCurve {
     f32 a;
     f32 b;
     f32 c;
     f32 d;
     f32 e;
-} Fn8005BF30Curve;
+} BattleCommandCameraEffectTaskCurve;
 
-typedef struct Fn8005BF30Source {
+typedef struct BattleCommandCameraEffectTaskSource {
     u8 pad_00[0x14];
     u32 flags_14;
     s16 first_frame_18;
     s16 last_frame_1A;
     f32 position_1C[3];
-} Fn8005BF30Source;
+} BattleCommandCameraEffectTaskSource;
 
-typedef struct Fn8005BF30Payload {
+typedef struct BattleCommandCameraEffectTaskPayload {
     s16 frame_00;
     u8 pad_02[0x06];
     s16 curve_index_08;
     u8 pad_0A[0x02];
-    Fn8005BF30Curve curve_0C;
+    BattleCommandCameraEffectTaskCurve curve_0C;
     u16 curve_count_20;
     u8 pad_22[0x02];
-    Fn8005BF30Source *source_24;
-} Fn8005BF30Payload;
+    BattleCommandCameraEffectTaskSource *source_24;
+} BattleCommandCameraEffectTaskPayload;
 
-typedef struct Fn8005BF30Task {
+typedef struct BattleCommandCameraEffectTaskTask {
     u8 pad_00[0x18];
     u8 flags_18;
     u8 state_19;
     u8 pad_1A[0x0A];
-    Fn8005BF30Payload *payload_24;
-} Fn8005BF30Task;
+    BattleCommandCameraEffectTaskPayload *payload_24;
+} BattleCommandCameraEffectTaskTask;
 
-typedef struct Fn8005BF30Globals {
+typedef struct BattleCommandCameraEffectTaskGlobals {
     u8 pad_00[0x1C4];
     s32 pending_1C4;
-} Fn8005BF30Globals;
+} BattleCommandCameraEffectTaskGlobals;
 
-extern Fn8005BF30Globals battle_state;
+extern BattleCommandCameraEffectTaskGlobals battle_state;
 extern const f32 lbl_80348820;
 extern const f32 lbl_80348864;
-extern s32 oscillation_count_settle_steps(const Fn8005BF30Curve *curve);
-extern s32 oscillation_after_steps(const Fn8005BF30Curve *curve, s16 index, f32 *value);
+extern s32 oscillation_count_settle_steps(const BattleCommandCameraEffectTaskCurve *curve);
+extern s32 oscillation_after_steps(const BattleCommandCameraEffectTaskCurve *curve, s16 index, f32 *value);
 extern void battle_camera_shake_set_offset(f32 *value);
 extern void battle_camera_shake_set_angles(f32 *value);
-extern void battle_command_task_abort_check(Fn8005BF30Source *source, u8 *state);
+extern void battle_command_task_abort_check(BattleCommandCameraEffectTaskSource *source, u8 *state);
 
-void battle_command_camera_effect_task(Fn8005BF30Task *task) {
+void battle_command_camera_effect_task(BattleCommandCameraEffectTaskTask *task) {
     f32 value;
     f32 first[3] = {0.0f, 0.0f, 0.0f};
     f32 second[3] = {0.0f, 0.0f, 0.0f};
-    Fn8005BF30Payload *payload = task->payload_24;
+    BattleCommandCameraEffectTaskPayload *payload = task->payload_24;
 
     switch (task->state_19) {
     case 0: {

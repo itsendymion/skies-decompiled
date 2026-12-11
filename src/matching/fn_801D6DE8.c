@@ -1,7 +1,7 @@
 typedef signed int s32;
 typedef unsigned int u32;
 
-typedef struct Fn801D6DE8State {
+typedef struct RumbleSetDurationState {
     s32 available;
     u32 motorOn;
     u32 pulseAccumulator;
@@ -9,12 +9,12 @@ typedef struct Fn801D6DE8State {
     u32 startTick;
     u32 durationTicks;
     u32 level;
-} Fn801D6DE8State;
+} RumbleSetDurationState;
 
 /* rumble_state is the pad-0 rumble state; controller_read_pads stops the motor once
    OSGetTick() - startTick reaches durationTicks. */
 
-extern Fn801D6DE8State rumble_state;
+extern RumbleSetDurationState rumble_state;
 
 /* Sets the rumble duration to (durationSteps + 1) * 250 ms, in timer ticks.
    The channel argument is not read. */

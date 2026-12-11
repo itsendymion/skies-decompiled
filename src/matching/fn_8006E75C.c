@@ -1,16 +1,16 @@
 typedef signed short s16;
 
-typedef struct Fn8006E75CEntry {
+typedef struct BattleRegistryRegisterNameEntry {
     int kind;
     void *payload;
     char name[0x10];
     void *owner;
-} Fn8006E75CEntry;
+} BattleRegistryRegisterNameEntry;
 
 extern int fn_8025EF88(char *left, char *right);
 extern char *fn_8025F120(char *destination, char *source);
 
-void battle_registry_register_name(Fn8006E75CEntry *entries, char *name, void *owner)
+void battle_registry_register_name(BattleRegistryRegisterNameEntry *entries, char *name, void *owner)
 {
     s16 index;
 

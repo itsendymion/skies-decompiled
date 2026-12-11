@@ -3,23 +3,23 @@ typedef signed short s16;
 typedef signed int s32;
 typedef unsigned int u32;
 
-typedef struct Fn801C8A0CEntry {
+typedef struct ModelChunkFindNameEntry {
     s8 first_00;
     char pad_01[0x0F];
     s16 length_10;
     s16 suffixes_12;
     s8 suffix_14[0x04];
     s32 value_18;
-} Fn801C8A0CEntry;
+} ModelChunkFindNameEntry;
 
-extern Fn801C8A0CEntry collision_volume_names[];
+extern ModelChunkFindNameEntry collision_volume_names[];
 
 extern s32 fn_8025EF48(const s8 *left, const s8 *right, u32 count);
 extern s32 fn_8025EF88(const s8 *left, const s8 *right);
 
 s32 model_chunk_find_name(s8 *name)
 {
-    Fn801C8A0CEntry *entry = collision_volume_names;
+    ModelChunkFindNameEntry *entry = collision_volume_names;
     s8 *cursor = name;
     s32 remaining = 0x37;
     s32 length;

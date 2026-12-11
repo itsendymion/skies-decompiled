@@ -2,7 +2,7 @@ typedef unsigned char u8;
 typedef signed short s16;
 typedef unsigned int u32;
 
-typedef struct Fn8021026CRecord {
+typedef struct ScriptMessageShowTextRecord {
     u32 field_00;
     u8 pad_04[0x0C];
     unsigned short field_10;
@@ -11,33 +11,33 @@ typedef struct Fn8021026CRecord {
     u32 field_1C;
     u8 pad_20[0x10];
     void *field_30;
-} Fn8021026CRecord;
+} ScriptMessageShowTextRecord;
 
-typedef struct Fn8021026CObject {
+typedef struct ScriptMessageShowTextObject {
     u32 field_00;
     u32 field_04;
     char *field_08;
-} Fn8021026CObject;
+} ScriptMessageShowTextObject;
 
-typedef struct Fn8021026CGlobal {
+typedef struct ScriptMessageShowTextGlobal {
     u8 pad_00[8];
     s16 field_08;
     u8 pad_0A[0x15BE];
     u32 field_15C8;
-} Fn8021026CGlobal;
+} ScriptMessageShowTextGlobal;
 
 extern char script_message_text_copy[];
-extern Fn8021026CGlobal field_script_state;
+extern ScriptMessageShowTextGlobal field_script_state;
 extern void fn_8025F120(char *dest, const char *source);
-extern Fn8021026CObject *arena_allocate_counted_list0(u32 count, u32 size);
-extern void script_command_post_object_unlinked(Fn8021026CRecord *record, u32 type, u32 arg2,
-                        u32 arg3, s16 value, Fn8021026CObject *object);
-extern void script_task_record_insert(Fn8021026CRecord *record);
+extern ScriptMessageShowTextObject *arena_allocate_counted_list0(u32 count, u32 size);
+extern void script_command_post_object_unlinked(ScriptMessageShowTextRecord *record, u32 type, u32 arg2,
+                        u32 arg3, s16 value, ScriptMessageShowTextObject *object);
+extern void script_task_record_insert(ScriptMessageShowTextRecord *record);
 
 int script_message_show_text(const char *source)
 {
-    Fn8021026CRecord record;
-    Fn8021026CObject *object;
+    ScriptMessageShowTextRecord record;
+    ScriptMessageShowTextObject *object;
 
     if (source == 0) {
         return 0;

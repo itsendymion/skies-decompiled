@@ -4,14 +4,14 @@ typedef signed short s16;
 typedef signed int s32;
 typedef float f32;
 
-typedef struct Fn801B5644Payload {
+typedef struct ShopPointDetailWindowAtItemPayload {
     f32 field_00;
-} Fn801B5644Payload;
+} ShopPointDetailWindowAtItemPayload;
 
-typedef struct Fn801B5644State {
+typedef struct ShopPointDetailWindowAtItemState {
     char pad_00[0x28];
-    Fn801B5644Payload *payload;
-} Fn801B5644State;
+    ShopPointDetailWindowAtItemPayload *payload;
+} ShopPointDetailWindowAtItemState;
 
 extern const f32 lbl_8034B8F4;
 extern const f32 lbl_8034B9F4;
@@ -21,7 +21,7 @@ extern void panel_record_start_transition(void *payload, s16 duration, s16 targe
 extern void panel_record_set_animation_state(void *payload, s16 duration, s16 target_id);
 extern s16 item_category(s16 value);
 
-void shop_point_detail_window_at_item(Fn801B5644State *self, u16 value) {
+void shop_point_detail_window_at_item(ShopPointDetailWindowAtItemState *self, u16 value) {
     u8 category;
 
     panel_record_start_transition(self->payload, 6, -1, lbl_8034B9F4);

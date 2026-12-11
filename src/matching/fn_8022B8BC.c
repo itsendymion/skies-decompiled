@@ -2,16 +2,16 @@ typedef signed int s32;
 typedef unsigned int u32;
 typedef unsigned char u8;
 
-typedef struct Fn8022B8BCDispatch {
+typedef struct StorageScreenSendScriptPayloadDispatch {
     u8 pad_00[0x08];
     s32 payload_08;
-} Fn8022B8BCDispatch;
+} StorageScreenSendScriptPayloadDispatch;
 
 extern u8 event_flag_bits[];
-extern Fn8022B8BCDispatch lbl_802F92D8;
+extern StorageScreenSendScriptPayloadDispatch lbl_802F92D8;
 
 extern s32 rumble_default_channel(void);
-extern void *ship_handle_sequence_task_create(s32 handle, Fn8022B8BCDispatch *source);
+extern void *ship_handle_sequence_task_create(s32 handle, StorageScreenSendScriptPayloadDispatch *source);
 
 void storage_screen_send_script_payload(s32 mode, s32 payload) {
     s32 handle;

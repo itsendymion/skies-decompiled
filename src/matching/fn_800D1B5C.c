@@ -6,7 +6,7 @@ typedef signed int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn800D1B5CRender {
+typedef struct FieldShipActorSetupRender {
     u8 pad_00[0x8];
     void *field_08;
     u8 pad_0C[4];
@@ -16,14 +16,14 @@ typedef struct Fn800D1B5CRender {
     f32 *position_18;
     u8 pad_1C[4];
     u32 *angles_20;
-} Fn800D1B5CRender;
+} FieldShipActorSetupRender;
 
-typedef struct Fn800D1B5CModel {
+typedef struct FieldShipActorSetupModel {
     u8 pad_00[4];
     void *field_04;
-} Fn800D1B5CModel;
+} FieldShipActorSetupModel;
 
-typedef struct Fn800D1B5CRoute {
+typedef struct FieldShipActorSetupRoute {
     u8 pad_000[0xC];
     f32 field_00C;
     f32 field_010;
@@ -60,37 +60,37 @@ typedef struct Fn800D1B5CRoute {
     u8 pad_16A[0x4E];
     void *field_1B8;
     u8 pad_1BC[4];
-    Fn800D1B5CRender *render_1C0;
+    FieldShipActorSetupRender *render_1C0;
     void *field_1C4;
-    Fn800D1B5CModel *model_1C8;
+    FieldShipActorSetupModel *model_1C8;
     u8 pad_1CC[0x7C];
     void *field_248;
     u8 pad_24C[0x10];
     void *player_model_25C;
-} Fn800D1B5CRoute;
+} FieldShipActorSetupRoute;
 
-typedef struct Fn800D1B5CTask {
+typedef struct FieldShipActorSetupTask {
     u8 pad_00[0x24];
-    Fn800D1B5CRoute *route_24;
-} Fn800D1B5CTask;
+    FieldShipActorSetupRoute *route_24;
+} FieldShipActorSetupTask;
 
-typedef struct Fn800D1B5CShip {
+typedef struct FieldShipActorSetupShip {
     f32 value_00;
     s32 field_04;
     u32 flags_08;
     s32 field_0C;
     const char *names_10[4];
-} Fn800D1B5CShip;
+} FieldShipActorSetupShip;
 
-typedef struct Fn800D1B5CFrame {
+typedef struct FieldShipActorSetupFrame {
     u8 pad_00[0x64];
     u32 field_64;
-} Fn800D1B5CFrame;
+} FieldShipActorSetupFrame;
 
-typedef struct Fn800D1B5CSight {
+typedef struct FieldShipActorSetupSight {
     u8 pad_00[0x8];
     s32 field_08;
-} Fn800D1B5CSight;
+} FieldShipActorSetupSight;
 
 extern char lbl_802B14D8[];
 extern char lbl_802B14E4[];
@@ -105,7 +105,7 @@ extern char lbl_802B1568[];
 static f32 ship_push_velocity[3] = { 0.0f, 0.0f, 0.0f };
 static f32 ship_collision_offset[3] = { 0.0f, 0.0f, 0.0f };
 static f32 lbl_802E1130[9] = { 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f };
-static Fn800D1B5CShip bridge_ship_records[17] = {
+static FieldShipActorSetupShip bridge_ship_records[17] = {
     { 3.0f, 0x00, 0xFFFFFFFF, 0x46, { 0, 0, 0, 0 } },
     { 3.0f, 0x00, 0xFFFFFFFF, 0x47, { 0, 0, 0, 0 } },
     { 3.0f, 0x00, 0xFFFFFFFF, 0x49, { 0, 0, 0, 0 } },
@@ -137,10 +137,10 @@ static f32 lbl_802E1374[8][3] = {
 
 extern s8 script_byte_variables[];
 extern f32 world_map_warp_position[3];
-extern Fn800D1B5CFrame field_persistent_state;
+extern FieldShipActorSetupFrame field_persistent_state;
 extern u8 player_floor_probe_offsets[];
 extern f32 ship_barrier_normal[3];
-extern Fn800D1B5CSight floor_mesh_id_pair;
+extern FieldShipActorSetupSight floor_mesh_id_pair;
 extern s32 player_ship_placed;
 extern s32 world_map_warp_pending;
 extern s32 player_input_diverted;
@@ -155,19 +155,19 @@ extern void field_camera_task_create(void);
 extern void sailing_panels_create_for_ship(s8 value);
 extern void *ground_probe_state_new(u32 first, u32 second, s32 kind);
 extern void words_copy_block(void *destination, const void *source, s32 size);
-extern Fn800D1B5CRender *collision_list_new_box(const void *vertices);
-extern void collision_list_update_world(Fn800D1B5CRender *render);
-extern void player_apply_route_command(Fn800D1B5CRoute *route);
-extern void actor_entry_table_build(Fn800D1B5CRoute *route);
+extern FieldShipActorSetupRender *collision_list_new_box(const void *vertices);
+extern void collision_list_update_world(FieldShipActorSetupRender *render);
+extern void player_apply_route_command(FieldShipActorSetupRoute *route);
+extern void actor_entry_table_build(FieldShipActorSetupRoute *route);
 extern void *arena_allocate_tracked(s32 size);
-extern void actor_script_state_create(Fn800D1B5CTask *task);
-extern void script_handler_install(Fn800D1B5CRoute *route, s32 kind, void *callback);
+extern void actor_script_state_create(FieldShipActorSetupTask *task);
+extern void script_handler_install(FieldShipActorSetupRoute *route, s32 kind, void *callback);
 extern void field_ship_motion_init(void);
 extern void route_callback_copy_heading(void);
 
-s32 field_ship_actor_setup(Fn800D1B5CTask *task) {
-    Fn800D1B5CRoute *route = task->route_24;
-    Fn800D1B5CShip *ship;
+s32 field_ship_actor_setup(FieldShipActorSetupTask *task) {
+    FieldShipActorSetupRoute *route = task->route_24;
+    FieldShipActorSetupShip *ship;
     s32 index;
 
     player_input_diverted = 0;

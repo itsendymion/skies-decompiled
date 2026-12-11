@@ -6,38 +6,38 @@ typedef unsigned short u16;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn800CDA38Route Fn800CDA38Route;
+typedef struct LobbedProjectileTaskRoute LobbedProjectileTaskRoute;
 
-typedef struct Fn800CDA38State {
+typedef struct LobbedProjectileTaskState {
     u8 pad_00[0x18];
     u8 flags_18;
     u8 pad_19[0x0B];
-    Fn800CDA38Route *route_24;
-} Fn800CDA38State;
+    LobbedProjectileTaskRoute *route_24;
+} LobbedProjectileTaskState;
 
-typedef struct Fn800CDA38Task {
+typedef struct LobbedProjectileTaskTask {
     u8 pad_00[0x08];
-    Fn800CDA38State *state_08;
+    LobbedProjectileTaskState *state_08;
     u8 pad_0C[0x0D];
     u8 status_19;
     u8 pad_1A[0x0A];
-    Fn800CDA38Route *route_24;
-} Fn800CDA38Task;
+    LobbedProjectileTaskRoute *route_24;
+} LobbedProjectileTaskTask;
 
-typedef struct Fn800CDA38Spec {
+typedef struct LobbedProjectileTaskSpec {
     u8 pad_00[0x2C];
     s32 speed_2C;
     s32 x_30;
     s32 y_34;
     s32 z_38;
-} Fn800CDA38Spec;
+} LobbedProjectileTaskSpec;
 
-typedef struct Fn800CDA38Resource {
+typedef struct LobbedProjectileTaskResource {
     u8 pad_00[0x10];
-    Fn800CDA38Spec *spec_10;
-} Fn800CDA38Resource;
+    LobbedProjectileTaskSpec *spec_10;
+} LobbedProjectileTaskResource;
 
-struct Fn800CDA38Route {
+struct LobbedProjectileTaskRoute {
     u8 pad_000[0x38];
     f32 x_038;
     f32 y_03C;
@@ -65,7 +65,7 @@ struct Fn800CDA38Route {
     s32 ier_180;
     s32 done_184;
     u8 pad_188[0x40];
-    Fn800CDA38Resource *resource_1C8;
+    LobbedProjectileTaskResource *resource_1C8;
     u8 pad_1CC[0x30];
     s16 count_1FC;
     s16 field_1FE;
@@ -87,27 +87,27 @@ extern const f32 lbl_803492E0;
 extern const f32 lbl_803492EC;
 extern const f32 lbl_803492F0;
 
-extern void route_task_release_models(Fn800CDA38Task *task);
-extern void object_textures_register(Fn800CDA38Route *route);
-extern void field_object_select_model(Fn800CDA38Route *route, s32 index);
-extern void lobbed_fragment_task(Fn800CDA38Task *task);
-extern void lobbed_projectile_flame_task(Fn800CDA38Task *task);
-extern void lobbed_projectile_trail_task(Fn800CDA38Task *task);
-extern void lobbed_burst_part_task(Fn800CDA38Task *task);
-extern Fn800CDA38Task *route_task_spawn_with_object(Fn800CDA38Task *task, void (*callback)(Fn800CDA38Task *), u16 id, Fn800CDA38Resource *resource);
+extern void route_task_release_models(LobbedProjectileTaskTask *task);
+extern void object_textures_register(LobbedProjectileTaskRoute *route);
+extern void field_object_select_model(LobbedProjectileTaskRoute *route, s32 index);
+extern void lobbed_fragment_task(LobbedProjectileTaskTask *task);
+extern void lobbed_projectile_flame_task(LobbedProjectileTaskTask *task);
+extern void lobbed_projectile_trail_task(LobbedProjectileTaskTask *task);
+extern void lobbed_burst_part_task(LobbedProjectileTaskTask *task);
+extern LobbedProjectileTaskTask *route_task_spawn_with_object(LobbedProjectileTaskTask *task, void (*callback)(LobbedProjectileTaskTask *), u16 id, LobbedProjectileTaskResource *resource);
 extern void bound_sfx_start(s32 value_08, u8 value_0c, u8 value_0d, s8 value_18, void *field_2c, f32 value_1c, f32 value_20, f32 value_24, f32 value_28);
 extern void angle_pitch_and_yaw_of_vector(s32 rotation[3], f32 *direction);
-extern void route_object_draw_plain_wrapped(Fn800CDA38Route *route);
+extern void route_object_draw_plain_wrapped(LobbedProjectileTaskRoute *route);
 extern s32 game_rand(void);
 extern f32 math_signed_sqrt(double value);
 
-void lobbed_projectile_task(Fn800CDA38Task *task)
+void lobbed_projectile_task(LobbedProjectileTaskTask *task)
 {
     s32 i;
-    Fn800CDA38Route *route;
-    Fn800CDA38Route *source;
-    Fn800CDA38Task *child;
-    Fn800CDA38Spec *spec;
+    LobbedProjectileTaskRoute *route;
+    LobbedProjectileTaskRoute *source;
+    LobbedProjectileTaskTask *child;
+    LobbedProjectileTaskSpec *spec;
     s32 saved;
     f32 scale;
 

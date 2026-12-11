@@ -3,17 +3,17 @@ typedef unsigned int u32;
 typedef unsigned short u16;
 typedef float f32;
 
-typedef struct Fn801502B8Angles {
+typedef struct ShipBlendThreeAnglesAngles {
     s32 x;
     s32 y;
     s32 z;
-} Fn801502B8Angles;
+} ShipBlendThreeAnglesAngles;
 
-typedef struct Fn801502B8Frame {
+typedef struct ShipBlendThreeAnglesFrame {
     f32 x_00;
     f32 y_04;
     f32 z_08;
-    Fn801502B8Angles angles_0C;
+    ShipBlendThreeAnglesAngles angles_0C;
     f32 field_18;
     f32 pad_1C[3];
     f32 field_28;
@@ -22,24 +22,24 @@ typedef struct Fn801502B8Frame {
     f32 field_34;
     f32 field_38;
     f32 field_3C;
-    Fn801502B8Angles angles_40;
-} Fn801502B8Frame;
+    ShipBlendThreeAnglesAngles angles_40;
+} ShipBlendThreeAnglesFrame;
 
-typedef struct Fn801502B8Anim {
+typedef struct ShipBlendThreeAnglesAnim {
     s32 from_00;
     s32 to_04;
     s32 total_08;
     s32 elapsed_0C;
     s32 pad_10;
-    Fn801502B8Frame *frames_14[0x80];
-    Fn801502B8Frame current_214;
-} Fn801502B8Anim;
+    ShipBlendThreeAnglesFrame *frames_14[0x80];
+    ShipBlendThreeAnglesFrame current_214;
+} ShipBlendThreeAnglesAnim;
 
 extern void *memcpy(void *destination, const void *source, u32 length);
 
 /* Blends three 16-bit angles: out = wrap(base) + wrap(from - origin) * weight, where wrap
    maps an angle into [-0x8000, 0x7FFF]. */
-static inline void fn_801502B8_blend(Fn801502B8Angles *out, Fn801502B8Angles *base, Fn801502B8Angles *from, Fn801502B8Angles *origin, f32 weight)
+static inline void fn_801502B8_blend(ShipBlendThreeAnglesAngles *out, ShipBlendThreeAnglesAngles *base, ShipBlendThreeAnglesAngles *from, ShipBlendThreeAnglesAngles *origin, f32 weight)
 {
     s32 base_a;
     s32 base_b;
@@ -82,11 +82,11 @@ static inline void fn_801502B8_blend(Fn801502B8Angles *out, Fn801502B8Angles *ba
     out->z = base_c + (s32)((f32)delta_c * weight);
 }
 
-void ship_blend_three_angles(Fn801502B8Anim *anim)
+void ship_blend_three_angles(ShipBlendThreeAnglesAnim *anim)
 {
-    Fn801502B8Frame *current;
-    Fn801502B8Frame *from;
-    Fn801502B8Frame *to;
+    ShipBlendThreeAnglesFrame *current;
+    ShipBlendThreeAnglesFrame *from;
+    ShipBlendThreeAnglesFrame *to;
     f32 t;
     f32 eased;
     f32 weight;

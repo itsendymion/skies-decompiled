@@ -4,30 +4,30 @@ typedef signed int s32;
 typedef unsigned char u8;
 typedef float f32;
 
-typedef struct Fn800D8014Pair {
+typedef struct ShipMenuResetForModePair {
     f32 first;
     f32 second;
-} Fn800D8014Pair;
+} ShipMenuResetForModePair;
 
-typedef struct Fn800D8014State {
+typedef struct ShipMenuResetForModeState {
     s16 remaining_00;
     s16 mode_02;
     s32 selected_04;
     f32 level_08;
     s16 enabled_0C[3];
     char pad_12[0x02];
-    Fn800D8014Pair pairs_14[6];
-} Fn800D8014State;
+    ShipMenuResetForModePair pairs_14[6];
+} ShipMenuResetForModeState;
 
-typedef struct Fn800D8014InputRow {
+typedef struct ShipMenuResetForModeInputRow {
     char pad_00[0x02];
     s8 field_02;
     s8 field_03;
     char pad_04[8];
-} Fn800D8014InputRow;
+} ShipMenuResetForModeInputRow;
 
 extern s8 script_byte_variables[];
-extern Fn800D8014InputRow pad_button_hold_frames[];
+extern ShipMenuResetForModeInputRow pad_button_hold_frames[];
 extern s32 active_pad_index;
 extern char lbl_802B15BC[];
 extern char lbl_802B15CC[];
@@ -40,7 +40,7 @@ extern const f32 lbl_80349560;
 extern s32 field_ship_has_bridge_script(void);
 extern void debug_print_compiled_out(const char *format, ...);
 
-void ship_menu_reset_for_mode(Fn800D8014State *state)
+void ship_menu_reset_for_mode(ShipMenuResetForModeState *state)
 {
     s8 mode = script_byte_variables[0x11];
     s32 i;

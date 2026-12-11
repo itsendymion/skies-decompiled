@@ -1,10 +1,10 @@
-typedef struct Fn8008B948State {
+typedef struct BattleAiHpAtMostTenthState {
     unsigned char pad[0x14];
     int value0;
     int value1;
-} Fn8008B948State;
+} BattleAiHpAtMostTenthState;
 
-int battle_ai_hp_at_most_tenth(int unused, Fn8008B948State *state) {
+int battle_ai_hp_at_most_tenth(int unused, BattleAiHpAtMostTenthState *state) {
     int value1 = state->value1;
     int value0 = state->value0;
 

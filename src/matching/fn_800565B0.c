@@ -12,14 +12,14 @@ typedef struct Vec3f {
     f32 z;
 } Vec3f;
 
-typedef struct Fn800565B0Color {
+typedef struct BattleCommandSweepingHitAreaTaskColor {
     u8 red;
     u8 green;
     u8 blue;
     u8 alpha;
-} Fn800565B0Color;
+} BattleCommandSweepingHitAreaTaskColor;
 
-typedef struct Fn800565B0Config {
+typedef struct BattleCommandSweepingHitAreaTaskConfig {
     u8 pad_00[6];
     s16 flags_06;
     u8 pad_08[8];
@@ -32,9 +32,9 @@ typedef struct Fn800565B0Config {
     f32 speed_28;
     u32 flags_2C;
     f32 scale_30;
-} Fn800565B0Config;
+} BattleCommandSweepingHitAreaTaskConfig;
 
-typedef struct Fn800565B0Actor {
+typedef struct BattleCommandSweepingHitAreaTaskActor {
     s8 id_00;
     u8 pad_01[0x59];
     s8 target_5A;
@@ -42,22 +42,22 @@ typedef struct Fn800565B0Actor {
     u32 flags_EC;
     u8 pad_F0[0x64];
     void *model_154;
-} Fn800565B0Actor;
+} BattleCommandSweepingHitAreaTaskActor;
 
-typedef struct Fn800565B0Inner {
+typedef struct BattleCommandSweepingHitAreaTaskInner {
     u8 pad_00[0x4C];
-    Fn800565B0Actor *actor_4C;
-} Fn800565B0Inner;
+    BattleCommandSweepingHitAreaTaskActor *actor_4C;
+} BattleCommandSweepingHitAreaTaskInner;
 
-typedef struct Fn800565B0Object {
+typedef struct BattleCommandSweepingHitAreaTaskObject {
     u8 pad_00[0x24];
-    Fn800565B0Inner *inner_24;
-} Fn800565B0Object;
+    BattleCommandSweepingHitAreaTaskInner *inner_24;
+} BattleCommandSweepingHitAreaTaskObject;
 
-typedef struct Fn800565B0Payload {
+typedef struct BattleCommandSweepingHitAreaTaskPayload {
     u16 tick_00;
     u8 pad_02[2];
-    Fn800565B0Object *object_04;
+    BattleCommandSweepingHitAreaTaskObject *object_04;
     void *controller_08;
     s8 seen_0C[14];
     s16 x_1A;
@@ -65,67 +65,67 @@ typedef struct Fn800565B0Payload {
     u8 pad_1E[2];
     Vec3f ends_20[2];
     Vec3f velocity_38;
-    Fn800565B0Config *config_44;
-} Fn800565B0Payload;
+    BattleCommandSweepingHitAreaTaskConfig *config_44;
+} BattleCommandSweepingHitAreaTaskPayload;
 
-typedef struct Fn800565B0Task {
+typedef struct BattleCommandSweepingHitAreaTaskTask {
     u8 pad_00[0x18];
     u8 flags_18;
     u8 state_19;
     u8 pad_1A[0x0A];
-    Fn800565B0Payload *payload_24;
-} Fn800565B0Task;
+    BattleCommandSweepingHitAreaTaskPayload *payload_24;
+} BattleCommandSweepingHitAreaTaskTask;
 
-typedef struct Fn800565B0Grid {
+typedef struct BattleCommandSweepingHitAreaTaskGrid {
     u8 pad_000[0x1C4];
     s32 count_1C4;
     u8 pad_1C8[4];
     u32 flags_1CC;
-} Fn800565B0Grid;
+} BattleCommandSweepingHitAreaTaskGrid;
 
-typedef struct Fn800565B0Debug {
+typedef struct BattleCommandSweepingHitAreaTaskDebug {
     u8 pad_00[0x3C];
     u32 flags_3C;
-} Fn800565B0Debug;
+} BattleCommandSweepingHitAreaTaskDebug;
 
-typedef struct Fn800565B0DebugOwner {
+typedef struct BattleCommandSweepingHitAreaTaskDebugOwner {
     u8 pad_00[0x24];
-    Fn800565B0Debug *debug_24;
-} Fn800565B0DebugOwner;
+    BattleCommandSweepingHitAreaTaskDebug *debug_24;
+} BattleCommandSweepingHitAreaTaskDebugOwner;
 
-extern Fn800565B0Grid battle_state;
-extern Fn800565B0DebugOwner *lbl_80347394;
+extern BattleCommandSweepingHitAreaTaskGrid battle_state;
+extern BattleCommandSweepingHitAreaTaskDebugOwner *lbl_80347394;
 extern u32 lbl_803472F4;
 extern const f32 lbl_803487D8;
 
 extern void battle_characters_clear_control_flag(void);
-extern void battle_actor_effective_mode(Fn800565B0Object *object, s16 *x, s16 *y);
+extern void battle_actor_effective_mode(BattleCommandSweepingHitAreaTaskObject *object, s16 *x, s16 *y);
 extern void *arena_allocate_tracked(u32 size);
 extern s32 battle_motion_matrix_push(void *controller, void *model, u16 kind, u8 state);
 extern void battle_vector_copy(Vec3f *source, Vec3f *destination);
 extern void battle_spread_to_xz_direction(Vec3f *out, f32 value);
 extern void battle_point_transform_optional(Vec3f *input, Vec3f *output, void *controller);
-extern void battle_object_local_to_world(Vec3f *input, Vec3f *output, Fn800565B0Object *object);
+extern void battle_object_local_to_world(Vec3f *input, Vec3f *output, BattleCommandSweepingHitAreaTaskObject *object);
 extern s32 battle_point_xz_within_67_5(Vec3f *point);
 extern s8 battle_grid_collect_triangle(Vec3f *a, Vec3f *b, Vec3f *c, s8 *output);
-extern s32 battle_actor_state_byte_equals(s8 target, Fn800565B0Object *object);
-extern void battle_character_enable_action_state(Fn800565B0Object *object);
-extern void battle_object_prepare_update(Fn800565B0Object *object, s16 x, s16 y, s32 option);
-extern s32 battle_characters_on_opposite_sides(s8 target, Fn800565B0Object *object);
-extern void battle_draw_coloured_line(const Vec3f *first, const Vec3f *second, const Fn800565B0Color *color_a,
-                        const Fn800565B0Color *color_b);
-extern void battle_character_finish_history_entry(Fn800565B0Actor *actor);
+extern s32 battle_actor_state_byte_equals(s8 target, BattleCommandSweepingHitAreaTaskObject *object);
+extern void battle_character_enable_action_state(BattleCommandSweepingHitAreaTaskObject *object);
+extern void battle_object_prepare_update(BattleCommandSweepingHitAreaTaskObject *object, s16 x, s16 y, s32 option);
+extern s32 battle_characters_on_opposite_sides(s8 target, BattleCommandSweepingHitAreaTaskObject *object);
+extern void battle_draw_coloured_line(const Vec3f *first, const Vec3f *second, const BattleCommandSweepingHitAreaTaskColor *color_a,
+                        const BattleCommandSweepingHitAreaTaskColor *color_b);
+extern void battle_character_finish_history_entry(BattleCommandSweepingHitAreaTaskActor *actor);
 extern void battle_motion_matrix_remove_by_node(void *controller, void *model, u16 kind);
 extern void arena_free_list0_clone(void *block);
 
-void battle_command_sweeping_hit_area_task(Fn800565B0Task *task) {
+void battle_command_sweeping_hit_area_task(BattleCommandSweepingHitAreaTaskTask *task) {
     s16 i;
     s8 found;
     Vec3f *third;
     s16 k;
     s8 id;
-    Fn800565B0Payload *payload;
-    Fn800565B0Actor *actor;
+    BattleCommandSweepingHitAreaTaskPayload *payload;
+    BattleCommandSweepingHitAreaTaskActor *actor;
     s16 count;
     s32 option;
     Vec3f transformed[2];
@@ -133,8 +133,8 @@ void battle_command_sweeping_hit_area_task(Fn800565B0Task *task) {
     s8 targets[14];
     Vec3f reference;
     Vec3f output;
-    Fn800565B0Color color_a;
-    Fn800565B0Color color_b;
+    BattleCommandSweepingHitAreaTaskColor color_a;
+    BattleCommandSweepingHitAreaTaskColor color_b;
 
     option = 0;
     payload = task->payload_24;

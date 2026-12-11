@@ -11,7 +11,7 @@ typedef struct Vec3f {
     f32 z;
 } Vec3f;
 
-typedef struct State800121D8 {
+typedef struct BattleCameraOverviewModeState {
     s8 mode_00;
     s8 previous_mode_01;
     s16 selected_02;
@@ -22,51 +22,51 @@ typedef struct State800121D8 {
     u8 index_2E;
     u8 pad_2F;
     s16 substate_30;
-} State800121D8;
+} BattleCameraOverviewModeState;
 
-typedef struct Inner800121D8 {
+typedef struct BattleCameraOverviewModeInner {
     u8 pad_00[0x20];
     Vec3f current_20;
     Vec3f context_2C;
     Vec3f previous_38;
     u8 pad_44[0x24];
     u32 flags_68;
-    State800121D8 *state_6C;
-} Inner800121D8;
+    BattleCameraOverviewModeState *state_6C;
+} BattleCameraOverviewModeInner;
 
-typedef struct Object800121D8 {
+typedef struct BattleCameraOverviewModeObject {
     u8 pad_00[0x18];
     u8 flags_18;
     u8 lifecycle_19;
     u8 pad_1A[0xA];
-    Inner800121D8 *inner_24;
-} Object800121D8;
+    BattleCameraOverviewModeInner *inner_24;
+} BattleCameraOverviewModeObject;
 
-typedef struct ActorData800121D8 {
+typedef struct BattleCameraOverviewModeActorData {
     u8 pad_00[0xF0];
     u32 flags_F0;
     u8 pad_F4[0x70];
     f32 value_164;
     u8 pad_168[0x84];
     u32 flags_1EC;
-} ActorData800121D8;
+} BattleCameraOverviewModeActorData;
 
-typedef struct ActorBody800121D8 {
+typedef struct BattleCameraOverviewModeActorBody {
     u8 pad_00[0x4C];
-    ActorData800121D8 *data_4C;
-} ActorBody800121D8;
+    BattleCameraOverviewModeActorData *data_4C;
+} BattleCameraOverviewModeActorBody;
 
-typedef struct Actor800121D8 {
+typedef struct BattleCameraOverviewModeActor {
     u8 pad_00[0x24];
-    ActorBody800121D8 *body_24;
-} Actor800121D8;
+    BattleCameraOverviewModeActorBody *body_24;
+} BattleCameraOverviewModeActor;
 
-typedef struct ActorLoop800121D8 {
+typedef struct BattleCameraOverviewModeActorLoop {
     s8 index;
-    Actor800121D8 **position;
-} ActorLoop800121D8;
+    BattleCameraOverviewModeActor **position;
+} BattleCameraOverviewModeActorLoop;
 
-typedef struct Global800121D8 {
+typedef struct BattleCameraOverviewModeGlobal {
     u8 pad_000[0x40];
     void *primary_040;
     void *secondary_044;
@@ -82,11 +82,11 @@ typedef struct Global800121D8 {
     f32 height_160;
     u8 pad_164[0x36];
     s16 mode_19A;
-} Global800121D8;
+} BattleCameraOverviewModeGlobal;
 
 
-extern Global800121D8 battle_camera_globals;
-extern Actor800121D8 *battle_character_tasks[14];
+extern BattleCameraOverviewModeGlobal battle_camera_globals;
+extern BattleCameraOverviewModeActor *battle_character_tasks[14];
 extern struct { u8 reserved[0x6C]; u32 flags; } battle_state;
 extern const f32 lbl_803481B8, lbl_80348210, lbl_803481C8;
 extern void battle_characters_bounding_square(Vec3f *, f32 *, f32 *, int);
@@ -95,11 +95,11 @@ extern void battle_random_camera_angle(f32 *);
 extern void vector_z_rotate_by_mode(Vec3f *, s8, f32, f32, f32);
 extern void direction_angles_from_a_to_b(Vec3f *, Vec3f *, Vec3f *);
 extern void battle_camera_install_body(int, void *);
-extern void battle_camera_proximity_speed_limit(int, int, int);
+extern void battle_camera_fade_characters_near_eye(int, int, int);
 extern void battle_actor_mask_set_low(void), battle_status_window_reset_forward(void), battle_members_copy_colours(void);
 extern int battle_slots_any_masked_state_set(int), battle_slots_any_state_above_reference(int);
 extern void battle_stv_start_next_load(void), battle_actor_mask_clear_low(void), battle_opening_status_task(void);
-extern Object800121D8 *battle_task_node_create_counted(void (*)(void));
+extern BattleCameraOverviewModeObject *battle_task_node_create_counted(void (*)(void));
 extern void arena_allocate_filled(void *, int, int);
 static inline int RestoreCameraHeight(f32 distance, Vec3f *position, f32 *height) {
     switch (battle_camera_globals.mode_19A) {
@@ -115,10 +115,10 @@ static inline int RestoreCameraHeight(f32 distance, Vec3f *position, f32 *height
     }
     return 0;
 }
-void battle_camera_overview_mode(Object800121D8 *object) {
-    Inner800121D8 *inner = object->inner_24;
-    State800121D8 *state = inner->state_6C;
-    ActorLoop800121D8 actors;
+void battle_camera_overview_mode(BattleCameraOverviewModeObject *object) {
+    BattleCameraOverviewModeInner *inner = object->inner_24;
+    BattleCameraOverviewModeState *state = inner->state_6C;
+    BattleCameraOverviewModeActorLoop actors;
     switch (state->substate_30) {
     case 0: {
         Vec3f vector;
@@ -146,7 +146,7 @@ void battle_camera_overview_mode(Object800121D8 *object) {
         actors.position = &battle_character_tasks[actors.index];
         for (; actors.index < 14; actors.position++, actors.index++) {
             if (*actors.position) {
-                ActorData800121D8 *data = (*actors.position)->body_24->data_4C;
+                BattleCameraOverviewModeActorData *data = (*actors.position)->body_24->data_4C;
                 if (!(data->flags_F0 & 0x80000000)) {
                     data->value_164 = lbl_803481B8;
                     data->flags_1EC |= 0x20000000U;
@@ -154,7 +154,7 @@ void battle_camera_overview_mode(Object800121D8 *object) {
             }
         }
         break;
-    case 3: battle_camera_proximity_speed_limit(-1, -1, 0); break;
+    case 3: battle_camera_fade_characters_near_eye(-1, -1, 0); break;
     case 4:
         if (!(battle_state.flags & 0x80000000)) {
             if (battle_state.flags & 0x200) return;
@@ -163,7 +163,7 @@ void battle_camera_overview_mode(Object800121D8 *object) {
         break;
     case 5:
         if (!(battle_state.flags & 0x80000000)) {
-            Object800121D8 *task = battle_task_node_create_counted(battle_opening_status_task);
+            BattleCameraOverviewModeObject *task = battle_task_node_create_counted(battle_opening_status_task);
             arena_allocate_filled(&task->inner_24, 8, 0);
             state->substate_30 = 2;
         }
@@ -183,7 +183,7 @@ void battle_camera_overview_mode(Object800121D8 *object) {
         actors.position = &battle_character_tasks[actors.index];
         for (; actors.index < 14; actors.position++, actors.index++) {
         if (*actors.position) {
-            ActorData800121D8 *data = (*actors.position)->body_24->data_4C;
+            BattleCameraOverviewModeActorData *data = (*actors.position)->body_24->data_4C;
             data->value_164 = lbl_803481B8;
             data->flags_1EC |= 0x20000000U;
         }

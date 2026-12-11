@@ -1,9 +1,9 @@
-typedef struct Fn80153428Entry {
+typedef struct ShipSmodeEffectNumberEntry {
     void *field0;
-} Fn80153428Entry;
+} ShipSmodeEffectNumberEntry;
 
-extern Fn80153428Entry *ship_smode_records[];
-extern Fn80153428Entry *ship_smode_effects[];
+extern ShipSmodeEffectNumberEntry *ship_smode_records[];
+extern ShipSmodeEffectNumberEntry *ship_smode_effects[];
 extern char ship_smode_error[];
 extern void ship_diagnostic_format(char *message, int index);
 

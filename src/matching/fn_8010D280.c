@@ -5,30 +5,30 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
 
-typedef struct Fn8010D280Controller {
+typedef struct MessageWindowStateRevealTextController {
     u8 pad_00[8];
     u32 flags_08;
-} Fn8010D280Controller;
+} MessageWindowStateRevealTextController;
 
-typedef struct Fn8010D280Object {
+typedef struct MessageWindowStateRevealTextObject {
     u16 flags_00;
     s16 mode_02;
     u8 pad_04[0x32];
     s16 limit_36;
     s16 index_38;
     s16 delay_3A;
-} Fn8010D280Object;
+} MessageWindowStateRevealTextObject;
 
 typedef struct Fn8010D280Event Fn8010D280Event;
 
-extern Fn8010D280Controller *pad_record_table[];
+extern MessageWindowStateRevealTextController *pad_record_table[];
 extern s32 active_pad_index;
 extern Fn8010D280Event *field_record_find_lowest(s32 kind, s32 id);
-extern s32 message_window_take_posted(Fn8010D280Object *object, Fn8010D280Event *event);
-extern s32 message_window_show_up_to(Fn8010D280Object *object, s16 index);
-extern Fn8010D280Object *message_window_to_draw;
+extern s32 message_window_take_posted(MessageWindowStateRevealTextObject *object, Fn8010D280Event *event);
+extern s32 message_window_show_up_to(MessageWindowStateRevealTextObject *object, s16 index);
+extern MessageWindowStateRevealTextObject *message_window_to_draw;
 
-s32 message_window_state_reveal_text(Fn8010D280Object *object)
+s32 message_window_state_reveal_text(MessageWindowStateRevealTextObject *object)
 {
     s32 result = 3;
 

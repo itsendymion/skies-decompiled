@@ -1,24 +1,24 @@
 typedef void (*Fn801C83B4Callback)(void *value);
 
-typedef struct Fn801C83B4Entry {
+typedef struct FrameCallbacksRemoveEntry {
     Fn801C83B4Callback callback_00;
     Fn801C83B4Callback callback_04;
     Fn801C83B4Callback callback_08;
     Fn801C83B4Callback callback_0C;
     Fn801C83B4Callback callback_10;
     Fn801C83B4Callback callback_14;
-} Fn801C83B4Entry;
+} FrameCallbacksRemoveEntry;
 
-typedef struct Fn801C83B4SearchState {
+typedef struct FrameCallbacksRemoveSearchState {
     int index;
-} Fn801C83B4SearchState;
+} FrameCallbacksRemoveSearchState;
 
-extern Fn801C83B4Entry frame_callback_registry[8];
+extern FrameCallbacksRemoveEntry frame_callback_registry[8];
 extern const char lbl_802C3BE8[];
 extern void debug_print_compiled_out(const char *format, ...);
 
 void frame_callbacks_remove(Fn801C83B4Callback callback) {
-    Fn801C83B4SearchState search;
+    FrameCallbacksRemoveSearchState search;
 
     if (callback == 0) {
         debug_print_compiled_out(lbl_802C3BE8);

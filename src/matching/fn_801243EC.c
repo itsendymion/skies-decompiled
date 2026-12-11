@@ -1,11 +1,11 @@
 typedef signed char s8;
 
-typedef struct Fn801243ECState {
+typedef struct ShipEffectIdentifierClassifyState {
     char pad_0[0xC0];
     s8 flag; /* shared selection mirrored by ship_selector_update_work_record */
-} Fn801243ECState;
+} ShipEffectIdentifierClassifyState;
 
-extern Fn801243ECState script_byte_variables;
+extern ShipEffectIdentifierClassifyState script_byte_variables;
 
 /* Classifies an effect identifier: 0x1C -> 1; 0x1D -> 2 while the shared
    selection byte script_byte_variables[0xC0] is 0; otherwise 0. */

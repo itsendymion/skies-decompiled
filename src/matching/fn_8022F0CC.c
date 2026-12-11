@@ -1,17 +1,17 @@
 typedef unsigned char u8;
 typedef signed int s32;
 
-typedef struct Fn8022F0CCNode Fn8022F0CCNode;
+typedef struct ChunkEditWriteMaterialTreeNode ChunkEditWriteMaterialTreeNode;
 
-struct Fn8022F0CCNode {
+struct ChunkEditWriteMaterialTreeNode {
     char pad_00[0x2C];
-    Fn8022F0CCNode *child_2c;
-    Fn8022F0CCNode *sibling_30;
+    ChunkEditWriteMaterialTreeNode *child_2c;
+    ChunkEditWriteMaterialTreeNode *sibling_30;
 };
 
-extern void chunk_edit_write_material_list(Fn8022F0CCNode *node, s32 value, u8 mode);
+extern void chunk_edit_write_material_list(ChunkEditWriteMaterialTreeNode *node, s32 value, u8 mode);
 
-void chunk_edit_write_material_tree(Fn8022F0CCNode *node, s32 value, u8 mode) {
+void chunk_edit_write_material_tree(ChunkEditWriteMaterialTreeNode *node, s32 value, u8 mode) {
     chunk_edit_write_material_list(node, value, mode);
 
     if (node->child_2c != 0) {

@@ -3,16 +3,16 @@ typedef unsigned int u32;
 typedef unsigned char u8;
 typedef float f32;
 
-typedef struct Fn8015FF98Route {
+typedef struct ActorRouteAnimationIfNewRoute {
     u32 pad_00;
     u32 value_04;
-} Fn8015FF98Route;
+} ActorRouteAnimationIfNewRoute;
 
-typedef struct Fn8015FF98State {
+typedef struct ActorRouteAnimationIfNewState {
     u8 pad_000[0xE8];
-    Fn8015FF98Route *current_E8;
+    ActorRouteAnimationIfNewRoute *current_E8;
     u8 pad_0EC[4];
-    Fn8015FF98Route *previous_F0;
+    ActorRouteAnimationIfNewRoute *previous_F0;
     u8 pad_0F4[0x18C - 0xF4];
     f32 value_18C;
     f32 value_190;
@@ -22,15 +22,15 @@ typedef struct Fn8015FF98State {
     f32 value_1A0;
     f32 value_1A4;
     f32 value_1A8;
-} Fn8015FF98State;
+} ActorRouteAnimationIfNewState;
 
 extern const f32 lbl_8034AA80;
 extern const f32 lbl_8034AA88;
 extern const f32 lbl_8034AA8C;
-extern Fn8015FF98Route *route_chain_list_word(Fn8015FF98State *state, s32 index);
+extern ActorRouteAnimationIfNewRoute *route_chain_list_word(ActorRouteAnimationIfNewState *state, s32 index);
 
-s32 actor_route_animation_if_new(s32 index, Fn8015FF98State *state, f32 value) {
-    Fn8015FF98Route *current = route_chain_list_word(state, index);
+s32 actor_route_animation_if_new(s32 index, ActorRouteAnimationIfNewState *state, f32 value) {
+    ActorRouteAnimationIfNewRoute *current = route_chain_list_word(state, index);
 
     if (current == 0) {
         state->previous_F0 = state->current_E8;

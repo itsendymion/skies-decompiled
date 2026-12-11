@@ -4,13 +4,13 @@ typedef unsigned short u16;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct RouteAnimState801E6148 {
+typedef struct RouteObjectDrawScrollSlotMotionRouteAnimState {
     s16 value_00;
     s16 count_02;
     int *table_04;
-} RouteAnimState801E6148;
+} RouteObjectDrawScrollSlotMotionRouteAnimState;
 
-typedef struct RouteRenderState801E6148 {
+typedef struct RouteObjectDrawScrollSlotMotionRouteRenderState {
     char pad_000[0x1C];
     f32 field_01C;
     char pad_020[0x18];
@@ -36,10 +36,10 @@ typedef struct RouteRenderState801E6148 {
     s32 field_198;
     char pad_19C[0x10];
     void *field_1AC;
-    RouteAnimState801E6148 *anim_1B0;
-} RouteRenderState801E6148;
+    RouteObjectDrawScrollSlotMotionRouteAnimState *anim_1B0;
+} RouteObjectDrawScrollSlotMotionRouteRenderState;
 
-extern void route_object_push_draw_context(RouteRenderState801E6148 *state);
+extern void route_object_push_draw_context(RouteObjectDrawScrollSlotMotionRouteRenderState *state);
 extern f32 lbl_8034C000;
 extern void texture_slot_draw_model_with_motion(u16 field_176, void *field_1AC, s16 value,
                         void *field_0E8, f32 frame);
@@ -58,7 +58,7 @@ extern void camera_rotate_matrix_with_angles(s32 matrix, s32 x, s32 y, s32 z);
 extern void draw_context_pop(s32 arg0);
 extern void render_matrix_pop(void);
 
-void route_object_draw_scroll_slot_motion(RouteRenderState801E6148 *state) {
+void route_object_draw_scroll_slot_motion(RouteObjectDrawScrollSlotMotionRouteRenderState *state) {
     if (state->field_1AC == 0) {
         return;
     }
@@ -154,7 +154,7 @@ void route_object_draw_scroll_slot_motion(RouteRenderState801E6148 *state) {
                 state->scale_050[2]);
 
     if (state->field_0E8 != 0) {
-        RouteAnimState801E6148 *anim = state->anim_1B0;
+        RouteObjectDrawScrollSlotMotionRouteAnimState *anim = state->anim_1B0;
         if (anim != 0) {
             texture_slot_draw_model_with_motion(state->field_176, state->field_1AC, anim->value_00,
                         state->field_0E8, state->frame_18C);
@@ -163,7 +163,7 @@ void route_object_draw_scroll_slot_motion(RouteRenderState801E6148 *state) {
                         state->field_0E8, state->frame_18C);
         }
     } else {
-        RouteAnimState801E6148 *anim = state->anim_1B0;
+        RouteObjectDrawScrollSlotMotionRouteAnimState *anim = state->anim_1B0;
         if (anim != 0) {
             texture_slot_draw_model(state->field_176, state->field_1AC, anim->value_00);
         } else {

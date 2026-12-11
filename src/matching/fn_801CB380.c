@@ -2,11 +2,11 @@ typedef unsigned short u16;
 typedef unsigned char u8;
 typedef signed int s32;
 
-typedef struct Fn801DFB7CRecord {
+typedef struct VertexSetCopyPositionsRecord {
     u8 *source;
     float *destination;
     s32 count;
-} Fn801DFB7CRecord;
+} VertexSetCopyPositionsRecord;
 
 extern s32 ninja_vertex_stride_words(u8 type);
 

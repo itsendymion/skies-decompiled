@@ -1,22 +1,22 @@
-typedef struct ResourceOwner8000AA58 {
+typedef struct BattlePortraitLoadModelResourceOwner {
     char pad_00[0x20];
     void *model_20;
-} ResourceOwner8000AA58;
+} BattlePortraitLoadModelResourceOwner;
 
-typedef struct ResourceHandle8000AA58 {
+typedef struct BattlePortraitLoadModelResourceHandle {
     char pad_00[4];
-    ResourceOwner8000AA58 *owner_04;
-} ResourceHandle8000AA58;
+    BattlePortraitLoadModelResourceOwner *owner_04;
+} BattlePortraitLoadModelResourceHandle;
 
-extern ResourceHandle8000AA58 *portrait_model_file;
+extern BattlePortraitLoadModelResourceHandle *portrait_model_file;
 extern char battle_portrait_textures;
 
-extern ResourceHandle8000AA58 *model_load_from_aram_cache(int kind);
+extern BattlePortraitLoadModelResourceHandle *model_load_from_aram_cache(int kind);
 extern void texture_cache_register_list(void *model);
 extern int texture_slot_manager_create(void *manager, int count);
 
 void battle_portrait_load_model(void) {
-    ResourceHandle8000AA58 *handle = model_load_from_aram_cache(4);
+    BattlePortraitLoadModelResourceHandle *handle = model_load_from_aram_cache(4);
 
     portrait_model_file = handle;
     texture_cache_register_list(handle->owner_04->model_20);

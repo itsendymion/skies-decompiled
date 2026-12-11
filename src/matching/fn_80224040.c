@@ -6,39 +6,39 @@ typedef unsigned int u32;
 
 /* One ground record of a loaded collision block. links_08 is a count-prefixed
    list: word 0 is the link count, the following words are record ids. */
-typedef struct GroundRecord80224040 {
+typedef struct GroundLinksWireGroundRecord {
     u32 id_00;
     s32 number_04;
     u32 *links_08;
     u8 pad_0C[0xC];
     void **data_18;
     u8 pad_1C[0x4C];
-} GroundRecord80224040;
+} GroundLinksWireGroundRecord;
 
-typedef struct GroundBlock80224040 {
+typedef struct GroundLinksWireGroundBlock {
     s32 count_00;
-    GroundRecord80224040 *records_04;
-} GroundBlock80224040;
+    GroundLinksWireGroundRecord *records_04;
+} GroundLinksWireGroundBlock;
 
 /* The link spec read by ground_resource_set_links. */
-typedef struct GroundSpec80224040 {
+typedef struct GroundLinksWireGroundSpec {
     u16 number_00;
     s16 link_count_02;
     u16 links_04[16];
-} GroundSpec80224040;
+} GroundLinksWireGroundSpec;
 
 extern char lbl_802D95D4[]; /* "False GrdLink (%d:%d)" */
 extern char lbl_802D9608[]; /* "Ground(%d) Link Max 16" */
 
-extern s16 ground_pool_register(s32 pool, GroundBlock80224040 *block);
-extern void *ground_resource_set_links(s32 pool, GroundSpec80224040 *spec);
+extern s16 ground_pool_register(s32 pool, GroundLinksWireGroundBlock *block);
+extern void *ground_resource_set_links(s32 pool, GroundLinksWireGroundSpec *spec);
 extern void debug_print_compiled_out(char *format, ...);
 
 /* Looks a record up by id: ids are normally their own index, otherwise the
    whole table is scanned. Ids at or beyond the record count are never found. */
-static inline GroundRecord80224040 *find_record(GroundBlock80224040 *block, u32 id)
+static inline GroundLinksWireGroundRecord *find_record(GroundLinksWireGroundBlock *block, u32 id)
 {
-    GroundRecord80224040 *records;
+    GroundLinksWireGroundRecord *records;
     s32 count;
 
     if (block->count_00 > id) {
@@ -58,17 +58,17 @@ static inline GroundRecord80224040 *find_record(GroundBlock80224040 *block, u32 
     return 0;
 }
 
-s16 ground_links_wire(s32 pool, GroundBlock80224040 *block)
+s16 ground_links_wire(s32 pool, GroundLinksWireGroundBlock *block)
 {
-    GroundRecord80224040 *record;
+    GroundLinksWireGroundRecord *record;
     u32 *links;
     u32 id;
     u32 *ids;
     s16 result;
     s32 i;
     s32 j;
-    GroundSpec80224040 spec;
-    GroundRecord80224040 *records;
+    GroundLinksWireGroundSpec spec;
+    GroundLinksWireGroundRecord *records;
 
     result = ground_pool_register(pool, block);
     records = block->records_04;
@@ -87,7 +87,7 @@ s16 ground_links_wire(s32 pool, GroundBlock80224040 *block)
             ids = &links[1];
             j = 0;
             do {
-                GroundRecord80224040 *target;
+                GroundLinksWireGroundRecord *target;
 
                 id = *ids;
                 target = find_record(block, id);

@@ -5,92 +5,92 @@ typedef unsigned int u32;
 typedef unsigned char u8;
 typedef float f32;
 
-typedef struct Fn800A0028Vec3f {
+typedef struct AttachedActorPoseVec3f {
     f32 x, y, z;
-} Fn800A0028Vec3f;
+} AttachedActorPoseVec3f;
 
-typedef struct Fn800A0028Vec3i {
+typedef struct AttachedActorPoseVec3i {
     s32 x, y, z;
-} Fn800A0028Vec3i;
+} AttachedActorPoseVec3i;
 
-typedef struct Fn800A0028Resource {
+typedef struct AttachedActorPoseResource {
     u8 pad_00[0x18];
     u8 flags;
     u8 kind;
     u8 pad_1A[0xA];
-    struct Fn800A0028Object *active;
-} Fn800A0028Resource;
+    struct AttachedActorPoseObject *active;
+} AttachedActorPoseResource;
 
-typedef struct Fn800A0028Object Fn800A0028Object;
+typedef struct AttachedActorPoseObject AttachedActorPoseObject;
 
-typedef struct Fn800A0028Link {
+typedef struct AttachedActorPoseLink {
     void *field_00;
-    Fn800A0028Resource *resource;
-    Fn800A0028Object *object;
-} Fn800A0028Link;
+    AttachedActorPoseResource *resource;
+    AttachedActorPoseObject *object;
+} AttachedActorPoseLink;
 
-typedef struct Fn800A0028Name {
+typedef struct AttachedActorPoseName {
     u8 pad_00[0x24];
     char name[1];
-} Fn800A0028Name;
+} AttachedActorPoseName;
 
-struct Fn800A0028Object {
+struct AttachedActorPoseObject {
     u8 pad_000[0x38];
-    Fn800A0028Vec3f position;
-    Fn800A0028Vec3i rotation;
+    AttachedActorPoseVec3f position;
+    AttachedActorPoseVec3i rotation;
     u8 pad_050[0x64];
-    Fn800A0028Vec3f position_2;
-    Fn800A0028Vec3i rotation_2;
+    AttachedActorPoseVec3f position_2;
+    AttachedActorPoseVec3i rotation_2;
     u8 pad_0CC[0x1C];
     u32 cache_word;
     u8 pad_0EC[0x18];
-    Fn800A0028Vec3f state_position;
-    Fn800A0028Vec3i state_rotation;
+    AttachedActorPoseVec3f state_position;
+    AttachedActorPoseVec3i state_rotation;
     u8 pad_11C[0x50];
     s16 enabled;
     u8 pad_16E[0x1E];
     f32 cache_float;
     u8 pad_190[0x38];
-    Fn800A0028Name *name_resource;
+    AttachedActorPoseName *name_resource;
     u8 pad_1CC[0x0C];
-    Fn800A0028Link *link;
+    AttachedActorPoseLink *link;
 };
 
-typedef struct Fn800A0028Child {
+typedef struct AttachedActorPoseChild {
     u8 pad_000[4];
-    Fn800A0028Resource *status;
-    Fn800A0028Object *destination;
+    AttachedActorPoseResource *status;
+    AttachedActorPoseObject *destination;
     u8 pad_00C[0x16C];
     s32 state;
     u32 resource_and_class;
     u32 mode;
-    Fn800A0028Vec3f position;
-    Fn800A0028Vec3i rotation;
-} Fn800A0028Child;
+    AttachedActorPoseVec3f position;
+    AttachedActorPoseVec3i rotation;
+} AttachedActorPoseChild;
 
-typedef struct Fn800A0028Root {
+typedef struct AttachedActorPoseRoot {
     u8 pad_000[0x1D8];
-    Fn800A0028Child *child;
+    AttachedActorPoseChild *child;
     s32 field_1dc;
     u8 pad_1E0[0x8C];
     u8 mode_26c;
-} Fn800A0028Root;
+} AttachedActorPoseRoot;
 
-typedef struct Fn800A0028Cache {
-    Fn800A0028Resource *resource;
-    Fn800A0028Object *object;
+typedef struct AttachedActorPoseCache {
+    AttachedActorPoseResource *resource;
+    AttachedActorPoseObject *object;
     u32 resource_id;
     u32 mode;
-    Fn800A0028Vec3f position;
-    Fn800A0028Vec3i rotation;
+    AttachedActorPoseVec3f position;
+    AttachedActorPoseVec3i rotation;
     f32 object_float;
     u32 object_word;
-} Fn800A0028Cache;
+} AttachedActorPoseCache;
 
-extern Fn800A0028Cache actor_pose_cache;
+extern AttachedActorPoseCache actor_pose_cache;
 extern s32 actor_pose_cache_users;
 extern u32 actor_model_class;
-extern Fn800A0028Object *player_actor;
+extern AttachedActorPoseObject *player_actor;
 extern s32 party_route[];
 extern const char lbl_802B0E30[];
 extern const f32 lbl_80348D70;
@@ -99,12 +99,12 @@ __declspec(section ".sdata2") extern const char lbl_80348DA0[];
 __declspec(section ".sdata2") extern const char lbl_80348DA8[];
 __declspec(section ".sdata2") extern const char lbl_80348DB0[];
 
-extern Fn800A0028Resource *field_index_spawned_object(u32 resource_id);
-extern s32 actor_has_script_target(Fn800A0028Root *root);
+extern AttachedActorPoseResource *field_index_spawned_object(u32 resource_id);
+extern s32 actor_has_script_target(AttachedActorPoseRoot *root);
 extern s32 fn_8025EF88(const char *name, const char *resource);
-extern void actor_node_pose_sample(Fn800A0028Object *object, u32 mode,
-                        Fn800A0028Vec3f *position,
-                        Fn800A0028Vec3i *rotation);
+extern void actor_node_pose_sample(AttachedActorPoseObject *object, u32 mode,
+                        AttachedActorPoseVec3f *position,
+                        AttachedActorPoseVec3i *rotation);
 extern void render_matrix_push(void);
 extern void light_bank1_to_view_space(void);
 extern void light_bank2_to_view_space(void);
@@ -119,12 +119,12 @@ extern void matrix_rotation_angles_yxz(s32 matrix, void *output);
 /* Same body as actor_pose_cache_clear (pose cache reset), expanded inline here. */
 static inline void ClearCache(void)
 {
-    Fn800A0028Cache *cache = &actor_pose_cache;
+    AttachedActorPoseCache *cache = &actor_pose_cache;
     int zero = 0;
     float fzero = lbl_80348D70;
 
-    cache->resource = (Fn800A0028Resource *)zero;
-    cache->object = (Fn800A0028Object *)zero;
+    cache->resource = (AttachedActorPoseResource *)zero;
+    cache->object = (AttachedActorPoseObject *)zero;
     cache->mode = zero;
     cache->resource_id = zero;
     cache->position.z = fzero;
@@ -161,7 +161,7 @@ static inline s32 IsSpecialScene(void)
     return special;
 }
 
-static inline void Classify(Fn800A0028Object *object, const char *table)
+static inline void Classify(AttachedActorPoseObject *object, const char *table)
 {
     const char *name = object->name_resource->name;
 
@@ -199,15 +199,15 @@ static inline void Classify(Fn800A0028Object *object, const char *table)
     }
 }
 
-static inline void ClassifyChild(Fn800A0028Child *child,
-                                 Fn800A0028Object *object, const char *table)
+static inline void ClassifyChild(AttachedActorPoseChild *child,
+                                 AttachedActorPoseObject *object, const char *table)
 {
     Classify(object, table);
     child->resource_and_class = (u16)child->resource_and_class;
     child->resource_and_class |= actor_model_class << 16;
 }
 
-static inline s32 GetStatus(Fn800A0028Root *root, Fn800A0028Child *child)
+static inline s32 GetStatus(AttachedActorPoseRoot *root, AttachedActorPoseChild *child)
 {
     if (root != 0 && child != 0 && child->status != 0) {
         switch (child->status->kind) {
@@ -222,18 +222,18 @@ static inline s32 GetStatus(Fn800A0028Root *root, Fn800A0028Child *child)
     return 2;
 }
 
-void attached_actor_pose(Fn800A0028Root *root)
+void attached_actor_pose(AttachedActorPoseRoot *root)
 {
     const char *table = lbl_802B0E30;
-    Fn800A0028Vec3f position;
-    Fn800A0028Vec3f saved_position;
-    Fn800A0028Vec3i rotation;
-    Fn800A0028Vec3i saved_rotation;
-    Fn800A0028Cache *cache;
-    Fn800A0028Child *child;
-    Fn800A0028Object *object;
-    Fn800A0028Object *destination;
-    Fn800A0028Resource *resource;
+    AttachedActorPoseVec3f position;
+    AttachedActorPoseVec3f saved_position;
+    AttachedActorPoseVec3i rotation;
+    AttachedActorPoseVec3i saved_rotation;
+    AttachedActorPoseCache *cache;
+    AttachedActorPoseChild *child;
+    AttachedActorPoseObject *object;
+    AttachedActorPoseObject *destination;
+    AttachedActorPoseResource *resource;
     u16 id;
     s32 cached = 0;
 
@@ -311,7 +311,7 @@ void attached_actor_pose(Fn800A0028Root *root)
     if (actor_has_script_target(root) != 0) {
         destination = child->destination;
     } else {
-        destination = (Fn800A0028Object *)root;
+        destination = (AttachedActorPoseObject *)root;
     }
 
     destination->position_2 = child->position;

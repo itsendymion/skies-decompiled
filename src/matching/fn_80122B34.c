@@ -2,52 +2,52 @@ typedef signed int s32;
 typedef signed char s8;
 typedef unsigned char u8;
 
-typedef struct Fn80122B34Task Fn80122B34Task;
-typedef struct Fn80122B34Owner Fn80122B34Owner;
-typedef struct Fn80122B34Data Fn80122B34Data;
-typedef struct Fn80122B34Node Fn80122B34Node;
-typedef struct Fn80122B34Sub Fn80122B34Sub;
+typedef struct ShipPadVibrationScriptTaskTask ShipPadVibrationScriptTaskTask;
+typedef struct ShipPadVibrationScriptTaskOwner ShipPadVibrationScriptTaskOwner;
+typedef struct ShipPadVibrationScriptTaskData ShipPadVibrationScriptTaskData;
+typedef struct ShipPadVibrationScriptTaskNode ShipPadVibrationScriptTaskNode;
+typedef struct ShipPadVibrationScriptTaskSub ShipPadVibrationScriptTaskSub;
 
-struct Fn80122B34Task {
+struct ShipPadVibrationScriptTaskTask {
     u8 pad_00[0x18];
     u8 flags_18;
     u8 state_19;
     u8 pad_1A;
     u8 timer_1B;
     u8 pad_1C[0x24 - 0x1C];
-    Fn80122B34Owner *owner_24;
+    ShipPadVibrationScriptTaskOwner *owner_24;
 };
 
 typedef struct AnimationState { u8 pad0[10]; unsigned short count; } AnimationState;
-struct Fn80122B34Data {
+struct ShipPadVibrationScriptTaskData {
     void *handle;
     void *entries;
     AnimationState *state;
-    Fn80122B34Task *task;
+    ShipPadVibrationScriptTaskTask *task;
 };
 typedef struct Script { u8 pad0[0x24]; void *handle; u8 entries[1]; } Script;
 typedef struct ScriptOwner { u8 pad0[0x10]; Script *script; } ScriptOwner;
 
-struct Fn80122B34Node {
+struct ShipPadVibrationScriptTaskNode {
     u8 pad_00[0x24];
-    Fn80122B34Data *data_24;
+    ShipPadVibrationScriptTaskData *data_24;
 };
 
-struct Fn80122B34Sub {
+struct ShipPadVibrationScriptTaskSub {
     u8 pad_000[0x1A0];
     s32 field_1A0;
 };
 
-struct Fn80122B34Owner {
+struct ShipPadVibrationScriptTaskOwner {
     u8 pad_000[0x1C8];
     ScriptOwner *script_owner;
     u8 pad_1CC[12];
-    Fn80122B34Sub *sub_1D8;
+    ShipPadVibrationScriptTaskSub *sub_1D8;
     u8 pad_1DC[0x1FA - 0x1DC];
     s8 byte_1FA;
     s8 byte_1FB;
     u8 pad_1FC[0x25C - 0x1FC];
-    Fn80122B34Data *data_25C;
+    ShipPadVibrationScriptTaskData *data_25C;
     u8 pad_260[0x26C - 0x260];
     u8 byte_26C;
 };
@@ -56,23 +56,23 @@ extern void *active_pad_index;
 
 extern void *task_layer6;
 
-extern Fn80122B34Data *arena_allocate_counted_list0(s32 heap, s32 size);
+extern ShipPadVibrationScriptTaskData *arena_allocate_counted_list0(s32 heap, s32 size);
 extern void arena_free_list0(void *resource);
-extern s32 fade_wipe_build_params(Fn80122B34Owner *owner, Fn80122B34Data *data);
-extern void fade_wipe_draw_step(Fn80122B34Node *node);
-extern void actor_script_state_create(Fn80122B34Task *task);
-extern void script_handler_install(Fn80122B34Owner *owner, s32 id, void (*callback)(void));
-extern s32 script_actor_step(Fn80122B34Owner *owner);
-extern void actor_script_state_free(Fn80122B34Owner *owner);
+extern s32 fade_wipe_build_params(ShipPadVibrationScriptTaskOwner *owner, ShipPadVibrationScriptTaskData *data);
+extern void fade_wipe_draw_step(ShipPadVibrationScriptTaskNode *node);
+extern void actor_script_state_create(ShipPadVibrationScriptTaskTask *task);
+extern void script_handler_install(ShipPadVibrationScriptTaskOwner *owner, s32 id, void (*callback)(void));
+extern s32 script_actor_step(ShipPadVibrationScriptTaskOwner *owner);
+extern void actor_script_state_free(ShipPadVibrationScriptTaskOwner *owner);
 extern void ship_pad_vibration_callback_0_true(void);
 extern void ship_pad_vibration_callback_13_true(void);
-extern void *ship_pad_vibration_pattern_start(void *, Fn80122B34Data *);
-extern Fn80122B34Node *task_create_payload_after_parent(void *allocator, void *callback, s32 size);
+extern void *ship_pad_vibration_pattern_start(void *, ShipPadVibrationScriptTaskData *);
+extern ShipPadVibrationScriptTaskNode *task_create_payload_after_parent(void *allocator, void *callback, s32 size);
 
-void ship_pad_vibration_script_task(Fn80122B34Task *task) {
-    Fn80122B34Owner *owner;
-    Fn80122B34Data *data;
-    Fn80122B34Node *node;
+void ship_pad_vibration_script_task(ShipPadVibrationScriptTaskTask *task) {
+    ShipPadVibrationScriptTaskOwner *owner;
+    ShipPadVibrationScriptTaskData *data;
+    ShipPadVibrationScriptTaskNode *node;
     s32 state;
 
     owner = task->owner_24;

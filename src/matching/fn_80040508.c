@@ -3,7 +3,7 @@ typedef unsigned char u8;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn80040508Inner {
+typedef struct BattleParticleSpawnTrailingCopyInner {
     s16 field_00;
     s16 field_02;
     s16 field_04;
@@ -19,27 +19,27 @@ typedef struct Fn80040508Inner {
     char pad_44[0x05];
     u8 byte_49;
     char pad_4A[0x1A6];
-} Fn80040508Inner;
+} BattleParticleSpawnTrailingCopyInner;
 
-typedef struct Fn80040508Payload {
+typedef struct BattleParticleSpawnTrailingCopyPayload {
     char pad_00[0x4C];
-    Fn80040508Inner *inner_4C;
-} Fn80040508Payload;
+    BattleParticleSpawnTrailingCopyInner *inner_4C;
+} BattleParticleSpawnTrailingCopyPayload;
 
-typedef struct Fn80040508Node {
+typedef struct BattleParticleSpawnTrailingCopyNode {
     char pad_00[0x24];
-    Fn80040508Payload *payload_24;
-} Fn80040508Node;
+    BattleParticleSpawnTrailingCopyPayload *payload_24;
+} BattleParticleSpawnTrailingCopyNode;
 
 extern const f32 lbl_80348638;
 extern const f32 lbl_80348658;
 extern void battle_falling_particle_task(void);
-extern Fn80040508Node *battle_task_node_create_counted(void (*callback)(void));
+extern BattleParticleSpawnTrailingCopyNode *battle_task_node_create_counted(void (*callback)(void));
 extern void arena_allocate_filled(void *out, int size, int value);
 
-void battle_particle_spawn_trailing_copy(Fn80040508Inner *record, s16 value) {
-    Fn80040508Node *node = battle_task_node_create_counted(battle_falling_particle_task);
-    Fn80040508Inner *inner;
+void battle_particle_spawn_trailing_copy(BattleParticleSpawnTrailingCopyInner *record, s16 value) {
+    BattleParticleSpawnTrailingCopyNode *node = battle_task_node_create_counted(battle_falling_particle_task);
+    BattleParticleSpawnTrailingCopyInner *inner;
 
     arena_allocate_filled(&node->payload_24, 0x58, 0);
     arena_allocate_filled(&node->payload_24->inner_4C, 0x1F0, 0);

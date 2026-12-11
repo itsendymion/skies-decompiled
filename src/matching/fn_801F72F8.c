@@ -3,7 +3,7 @@ typedef signed int s32;
 typedef unsigned char u8;
 typedef unsigned int u32;
 
-typedef struct Fn801F72F8Scene {
+typedef struct FieldScriptSceneTeardownScene {
     void *model_00;
     u8 pad_04[4];
     s16 cursor_08;
@@ -26,31 +26,31 @@ typedef struct Fn801F72F8Scene {
     s32 mask_15D0;
     u8 pad_15D4[0x191C - 0x15D4];
     s32 flag_191C;
-} Fn801F72F8Scene;
+} FieldScriptSceneTeardownScene;
 
-typedef struct Fn801F72F8Runtime {
+typedef struct FieldScriptSceneTeardownRuntime {
     u8 pad_00[0x80];
     u32 flags_80;
     u32 flags_84;
     u32 flags_88;
     u8 pad_8C[0xE8 - 0x8C];
     s32 counters_E8[6];
-} Fn801F72F8Runtime;
+} FieldScriptSceneTeardownRuntime;
 
-typedef struct Fn801F72F8State {
+typedef struct FieldScriptSceneTeardownState {
     u8 pad_00[0x80];
     u8 slots_80[128];
-} Fn801F72F8State;
+} FieldScriptSceneTeardownState;
 
-typedef struct Fn801F72F8Game {
+typedef struct FieldScriptSceneTeardownGame {
     u8 pad_00[0x348];
     s16 level_348;
-} Fn801F72F8Game;
+} FieldScriptSceneTeardownGame;
 
-extern Fn801F72F8Scene field_script_state;
-extern Fn801F72F8Runtime event_flag_bits;
-extern Fn801F72F8State script_byte_variables;
-extern Fn801F72F8Game game_progress;
+extern FieldScriptSceneTeardownScene field_script_state;
+extern FieldScriptSceneTeardownRuntime event_flag_bits;
+extern FieldScriptSceneTeardownState script_byte_variables;
+extern FieldScriptSceneTeardownGame game_progress;
 extern s32 field_left_for_stage;
 
 extern void screen_transition_release_and_clear(void);

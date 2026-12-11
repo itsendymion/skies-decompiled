@@ -1,33 +1,33 @@
 typedef signed int s32;
 typedef float f32;
 
-typedef struct RouteEntry801DE8C0 {
+typedef struct RoutePathPlaceObjectsRouteEntry {
     f32 position[3];
     f32 position_step[3];
     f32 rotation[3];
     f32 rotation_step[3];
     f32 scale[4];
     f32 scale_step[4];
-} RouteEntry801DE8C0;
+} RoutePathPlaceObjectsRouteEntry;
 
-typedef struct RoutePath801DE8C0 {
-    RouteEntry801DE8C0 *entries;
+typedef struct RoutePathPlaceObjectsRoutePath {
+    RoutePathPlaceObjectsRouteEntry *entries;
     s32 count;
-} RoutePath801DE8C0;
+} RoutePathPlaceObjectsRoutePath;
 
-typedef struct RouteObject801DE8C0 {
+typedef struct RoutePathPlaceObjectsRouteObject {
     char pad_000[0x1C];
     f32 position[4];
     char pad_02C[0x24];
     f32 rotation[3];
     char pad_05C[0x58];
     f32 scale[3];
-} RouteObject801DE8C0;
+} RoutePathPlaceObjectsRouteObject;
 
-extern void route_object_draw_plain_wrapped(RouteObject801DE8C0 *route);
+extern void route_object_draw_plain_wrapped(RoutePathPlaceObjectsRouteObject *route);
 
-void route_path_place_objects(RouteObject801DE8C0 *route, RoutePath801DE8C0 *path) {
-    RouteEntry801DE8C0 *entry;
+void route_path_place_objects(RoutePathPlaceObjectsRouteObject *route, RoutePathPlaceObjectsRoutePath *path) {
+    RoutePathPlaceObjectsRouteEntry *entry;
     s32 count;
 
     entry = path->entries;

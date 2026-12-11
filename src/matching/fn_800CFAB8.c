@@ -2,27 +2,27 @@ typedef signed int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn800CFAB8Vector {
+typedef struct ShipReverseSpeedStepVector {
     f32 x;
     f32 y;
     f32 z;
-} Fn800CFAB8Vector;
+} ShipReverseSpeedStepVector;
 
-typedef struct Fn800CFAB8State {
+typedef struct ShipReverseSpeedStepState {
     char pad_000[0x44];
     u32 field_044;
     char pad_048[0x24];
     u32 field_06C;
     char pad_070[0xF4];
     f32 field_164;
-} Fn800CFAB8State;
+} ShipReverseSpeedStepState;
 
-typedef struct Fn800CFAB8Input {
+typedef struct ShipReverseSpeedStepInput {
     char pad_000[0x8];
     f32 field_008;
     f32 field_00C;
     f32 field_010;
-} Fn800CFAB8Input;
+} ShipReverseSpeedStepInput;
 
 extern const f32 lbl_80349310;
 extern const f32 lbl_8034931C;
@@ -34,11 +34,11 @@ extern const f32 lbl_80349360;
 
 extern double __fabs(double value);
 extern s32 angle_ease_toward(s32 target, s32 current, f32 step);
-extern void rotation_length_vector(Fn800CFAB8Vector *output,
+extern void rotation_length_vector(ShipReverseSpeedStepVector *output,
                         const s32 rotation[3], f32 angle);
 
-f32 ship_reverse_speed_step(Fn800CFAB8Vector *output, Fn800CFAB8State *state,
-                 f32 step_scale, Fn800CFAB8Input *input) {
+f32 ship_reverse_speed_step(ShipReverseSpeedStepVector *output, ShipReverseSpeedStepState *state,
+                 f32 step_scale, ShipReverseSpeedStepInput *input) {
     f32 value;
     f32 scale;
 

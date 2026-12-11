@@ -2,38 +2,38 @@ typedef signed int s32;
 typedef float f32;
 typedef double f64;
 
-typedef struct Vec3f801222A8 {
+typedef struct ShipObjectScreenExtentVec3f {
     f32 x;
     f32 y;
     f32 z;
-} Vec3f801222A8;
+} ShipObjectScreenExtentVec3f;
 
 typedef f32 Fn801222A8Matrix[4][4];
 
-typedef struct Fn801222A8Input {
+typedef struct ShipObjectScreenExtentInput {
     char pad_00[0x38];
-    Vec3f801222A8 bounds_38;
-} Fn801222A8Input;
+    ShipObjectScreenExtentVec3f bounds_38;
+} ShipObjectScreenExtentInput;
 
-typedef struct Fn801222A8Output {
+typedef struct ShipObjectScreenExtentOutput {
     char pad_00[0x14];
     f32 x_14;
     f32 y_18;
     f32 z_1C;
-} Fn801222A8Output;
+} ShipObjectScreenExtentOutput;
 
 extern f32 projection_state[];
 
 extern void render_matrix_copy_current_out(Fn801222A8Matrix matrix);
-extern void render_matrix_transform_direction(Fn801222A8Matrix matrix, const Vec3f801222A8 *source, Vec3f801222A8 *destination);
-extern void render_matrix_get_translation(Fn801222A8Matrix matrix, Vec3f801222A8 *translation);
+extern void render_matrix_transform_direction(Fn801222A8Matrix matrix, const ShipObjectScreenExtentVec3f *source, ShipObjectScreenExtentVec3f *destination);
+extern void render_matrix_get_translation(Fn801222A8Matrix matrix, ShipObjectScreenExtentVec3f *translation);
 
-void ship_object_screen_extent(Fn801222A8Output *output, Fn801222A8Input *input)
+void ship_object_screen_extent(ShipObjectScreenExtentOutput *output, ShipObjectScreenExtentInput *input)
 {
     Fn801222A8Matrix matrix;
-    Vec3f801222A8 projected;
-    Vec3f801222A8 translation;
-    Vec3f801222A8 *bounds = &input->bounds_38;
+    ShipObjectScreenExtentVec3f projected;
+    ShipObjectScreenExtentVec3f translation;
+    ShipObjectScreenExtentVec3f *bounds = &input->bounds_38;
     f32 scale = projection_state[3];
     f32 ratio;
     f32 spread;

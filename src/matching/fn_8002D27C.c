@@ -9,11 +9,11 @@ typedef struct {
     short field_a0[6];
     char padac[0x46];
     short field_f2[6];
-} Obj8002D27C;
+} BattleEffectHandlerKind16Obj;
 
-extern Obj8002D27C* battle_members[];
-extern void battle_record_zero_modifiers(Obj8002D27C* obj);
-extern void battle_record_recompute_derived_stats(Obj8002D27C* obj);
+extern BattleEffectHandlerKind16Obj* battle_members[];
+extern void battle_record_zero_modifiers(BattleEffectHandlerKind16Obj* obj);
+extern void battle_record_recompute_derived_stats(BattleEffectHandlerKind16Obj* obj);
 
 /*
  * Effect handler for kind 16 of battle_effect_handlers, called by
@@ -21,7 +21,7 @@ extern void battle_record_recompute_derived_stats(Obj8002D27C* obj);
  * the kind-26 penalty while flag 0x80000 is set.
  */
 void battle_effect_handler_kind_16(void* unused, short index) {
-    Obj8002D27C* obj;
+    BattleEffectHandlerKind16Obj* obj;
     unsigned int flags2;
     int delta;
 

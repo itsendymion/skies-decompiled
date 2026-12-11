@@ -5,27 +5,27 @@ typedef unsigned short u16;
 typedef unsigned int u32;
 typedef signed int s32;
 
-typedef struct Fn80014BA8Record {
+typedef struct BattleObjectsDispatchMissingCapabilitiesRecord {
     u8 pad_00[0x1C];
     u32 flags_1C;
-} Fn80014BA8Record;
+} BattleObjectsDispatchMissingCapabilitiesRecord;
 
-typedef struct Fn80014BA8Object {
+typedef struct BattleObjectsDispatchMissingCapabilitiesObject {
     s8 index_00;
-} Fn80014BA8Object;
+} BattleObjectsDispatchMissingCapabilitiesObject;
 
-typedef struct Fn80014BA8Child {
+typedef struct BattleObjectsDispatchMissingCapabilitiesChild {
     u8 pad_00[0x4C];
-    Fn80014BA8Object *object_4C;
-} Fn80014BA8Child;
+    BattleObjectsDispatchMissingCapabilitiesObject *object_4C;
+} BattleObjectsDispatchMissingCapabilitiesChild;
 
-typedef struct Fn80014BA8Root {
+typedef struct BattleObjectsDispatchMissingCapabilitiesRoot {
     u8 pad_00[0x24];
-    Fn80014BA8Child *child_24;
-} Fn80014BA8Root;
+    BattleObjectsDispatchMissingCapabilitiesChild *child_24;
+} BattleObjectsDispatchMissingCapabilitiesRoot;
 
-extern Fn80014BA8Record *battle_members[];
-extern Fn80014BA8Root *battle_character_find_by_id(s8 index);
+extern BattleObjectsDispatchMissingCapabilitiesRecord *battle_members[];
+extern BattleObjectsDispatchMissingCapabilitiesRoot *battle_character_find_by_id(s8 index);
 extern void battle_status_window_clear_or_latch_mask(s16 index, u16 mask, s32 mode);
 
 void battle_objects_dispatch_missing_capabilities(void)
@@ -33,7 +33,7 @@ void battle_objects_dispatch_missing_capabilities(void)
     s8 index;
 
     for (index = 0; index < 12; index++) {
-        Fn80014BA8Root *root = battle_character_find_by_id(index);
+        BattleObjectsDispatchMissingCapabilitiesRoot *root = battle_character_find_by_id(index);
 
         if (root != 0) {
             s8 object_index = root->child_24->object_4C->index_00;

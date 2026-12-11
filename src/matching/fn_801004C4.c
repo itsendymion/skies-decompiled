@@ -1,18 +1,18 @@
 typedef signed int s32;
 typedef signed char s8;
 
-typedef struct Fn801004C4Record {
+typedef struct WarpHeadNameParseRecord {
     s32 first_00;
     s32 second_04;
     s8 letter_08;
-} Fn801004C4Record;
+} WarpHeadNameParseRecord;
 
 extern s8 lbl_802B2308[];
 
 extern void debug_print_compiled_out(s8 *format, ...);
 extern s32 fn_8025F2B4(s8 *text, s8 **end, s32 base);
 
-void warp_head_name_parse(Fn801004C4Record *record, s8 *cursor)
+void warp_head_name_parse(WarpHeadNameParseRecord *record, s8 *cursor)
 {
     s8 *messages = lbl_802B2308;
     s8 *text = cursor;

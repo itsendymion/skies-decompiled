@@ -2,12 +2,12 @@ typedef signed short s16;
 typedef signed int s32;
 typedef unsigned int u32;
 
-typedef struct ParserState801F5BD0 {
+typedef struct ScriptCmdReturnParserState {
     u32 fields_00[7];
     u32 cursor;
-} ParserState801F5BD0;
+} ScriptCmdReturnParserState;
 
-typedef struct BattleRouteState801F5BD0 {
+typedef struct ScriptCmdReturnBattleRouteState {
     unsigned char pad_0000[0xA];
     s16 field_000A;
     unsigned char pad_000C[0x1868];
@@ -15,13 +15,13 @@ typedef struct BattleRouteState801F5BD0 {
     unsigned char pad_1878[2];
     s16 return_depth_187A;
     u32 return_cursors[0x21];
-} BattleRouteState801F5BD0;
+} ScriptCmdReturnBattleRouteState;
 
-extern BattleRouteState801F5BD0 field_script_state;
+extern ScriptCmdReturnBattleRouteState field_script_state;
 
-int script_cmd_return(void *unused, ParserState801F5BD0 *state)
+int script_cmd_return(void *unused, ScriptCmdReturnParserState *state)
 {
-    BattleRouteState801F5BD0 *route = &field_script_state;
+    ScriptCmdReturnBattleRouteState *route = &field_script_state;
     u32 cursor = state->cursor;
 
     if (route->return_depth_187A <= 0) {

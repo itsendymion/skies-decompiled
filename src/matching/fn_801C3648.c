@@ -1,7 +1,7 @@
 typedef float f32;
 typedef unsigned char u8;
 
-typedef struct Fn801C3648Record {
+typedef struct PanelRecordUpdateCornersRecord {
     u8 pad0[0x4];
     f32 x;
     f32 y;
@@ -12,13 +12,13 @@ typedef struct Fn801C3648Record {
     f32 top;
     f32 right_b;
     f32 bottom;
-} Fn801C3648Record;
+} PanelRecordUpdateCornersRecord;
 
 /*
  * Computes the two right-hand corners of a box from its centre (+0x04/+0x08)
  * and half-extents (+0x1C/+0x20): (x + hw, y - hh) and (x + hw, y + hh).
  */
-void panel_record_update_corners(Fn801C3648Record *arg0) {
+void panel_record_update_corners(PanelRecordUpdateCornersRecord *arg0) {
     arg0->right_a = arg0->x + arg0->half_width;
     arg0->top = arg0->y - arg0->half_height;
     arg0->right_b = arg0->x + arg0->half_width;

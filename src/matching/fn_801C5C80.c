@@ -2,22 +2,22 @@ typedef signed int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn801C5C80Controller {
+typedef struct RouteTableValueFractionController {
     char pad_00[0x10];
     s32 *table;
-} Fn801C5C80Controller;
+} RouteTableValueFractionController;
 
-typedef struct Fn801C5C80Route {
+typedef struct RouteTableValueFractionRoute {
     char pad_00[0x1c8];
-    Fn801C5C80Controller *controller;
-} Fn801C5C80Route;
+    RouteTableValueFractionController *controller;
+} RouteTableValueFractionRoute;
 
 extern const f32 lbl_8034BBE0;
 extern f32 lbl_8034BBE8;
 
-f32 route_table_value_fraction(Fn801C5C80Route *route, u32 index) {
+f32 route_table_value_fraction(RouteTableValueFractionRoute *route, u32 index) {
     f32 result;
-    Fn801C5C80Controller *controller;
+    RouteTableValueFractionController *controller;
     s32 *table;
     s32 valid;
 

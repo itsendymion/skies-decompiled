@@ -3,11 +3,11 @@ typedef signed int s32;
 typedef unsigned short u16;
 typedef unsigned char u8;
 
-typedef struct Vec3f800C48C4 {
+typedef struct CameraKind6SetupVec3f {
     float x;
     float y;
     float z;
-} Vec3f800C48C4;
+} CameraKind6SetupVec3f;
 
 extern const float lbl_80349058;
 extern const float lbl_80349078;
@@ -53,10 +53,10 @@ void camera_kind6_setup(u8 *object, u8 *config)
         if (*(s16 *)(config + 2) & 0x100) {
             *(float *)(object + 0xCC) = *(float *)(config + 0x54);
         } else {
-            Vec3f800C48C4 *base = (Vec3f800C48C4 *)(object + 0x0C);
-            Vec3f800C48C4 *offset = (Vec3f800C48C4 *)(object + 0x30);
-            Vec3f800C48C4 *target = (Vec3f800C48C4 *)(object + 0x64);
-            Vec3f800C48C4 delta;
+            CameraKind6SetupVec3f *base = (CameraKind6SetupVec3f *)(object + 0x0C);
+            CameraKind6SetupVec3f *offset = (CameraKind6SetupVec3f *)(object + 0x30);
+            CameraKind6SetupVec3f *target = (CameraKind6SetupVec3f *)(object + 0x64);
+            CameraKind6SetupVec3f delta;
 
             delta.x = (base->x + offset->x) - target->x;
             delta.y = (base->y + offset->y) - target->y;

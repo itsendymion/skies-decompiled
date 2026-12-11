@@ -1,6 +1,6 @@
 typedef unsigned char u8;
 
-typedef struct Fn801C5030Output {
+typedef struct MenuSpriteQuadSetUvsOutput {
     float field_00;
     float field_04;
     float field_08;
@@ -25,17 +25,17 @@ typedef struct Fn801C5030Output {
     float field_54;
     float field_58;
     unsigned int field_5C;
-} Fn801C5030Output;
+} MenuSpriteQuadSetUvsOutput;
 
-typedef struct Fn801C5030Source {
+typedef struct MenuSpriteQuadSetUvsSource {
     unsigned int field_00;
     float field_04;
     float field_08;
     float field_0C;
     float field_10;
-} Fn801C5030Source;
+} MenuSpriteQuadSetUvsSource;
 
-void menu_sprite_quad_set_uvs(Fn801C5030Output *output, Fn801C5030Source *source,
+void menu_sprite_quad_set_uvs(MenuSpriteQuadSetUvsOutput *output, MenuSpriteQuadSetUvsSource *source,
                  u8 mode) {
     switch (mode) {
     case 0:

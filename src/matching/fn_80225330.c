@@ -4,40 +4,40 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
 
-typedef struct State80225330 {
+typedef struct GroundFloorPoolPositionState {
     u8 pad_00[0x2A];
     u16 selector_2A;
     u8 pad_2C[2];
     s16 resource_index_2E;
     u16 flags_30;
-} State80225330;
+} GroundFloorPoolPositionState;
 
-typedef struct Resource80225330 {
+typedef struct GroundFloorPoolPositionResource {
     u8 pad_00[0x6C];
     s16 child_indices_6C[16];
     s16 child_count_8C;
     u16 selector_8E;
-} Resource80225330;
+} GroundFloorPoolPositionResource;
 
-typedef struct PoolEntry80225330 {
-    Resource80225330 *allocation_00;
+typedef struct GroundFloorPoolPositionPoolEntry {
+    GroundFloorPoolPositionResource *allocation_00;
     u8 pad_04[4];
     u16 selector_08;
     s16 resource_count_0A;
     u32 field_0C;
-} PoolEntry80225330;
+} GroundFloorPoolPositionPoolEntry;
 
-extern s32 ground_probe_nearest(PoolEntry80225330 *entry, void *position,
-                       State80225330 *state);
-extern s32 ground_test_position(Resource80225330 *resource, void *position,
-                       State80225330 *state);
-extern s32 triangle_plane_height_at(State80225330 *state, void *position,
+extern s32 ground_probe_nearest(GroundFloorPoolPositionPoolEntry *entry, void *position,
+                       GroundFloorPoolPositionState *state);
+extern s32 ground_test_position(GroundFloorPoolPositionResource *resource, void *position,
+                       GroundFloorPoolPositionState *state);
+extern s32 triangle_plane_height_at(GroundFloorPoolPositionState *state, void *position,
                        float x, float z);
 
-s32 ground_floor_pool_position(PoolEntry80225330 *entry, void *position,
-                State80225330 *state)
+s32 ground_floor_pool_position(GroundFloorPoolPositionPoolEntry *entry, void *position,
+                GroundFloorPoolPositionState *state)
 {
-    Resource80225330 *resource;
+    GroundFloorPoolPositionResource *resource;
     s32 result;
     s32 index;
     s16 selected_index;
@@ -49,7 +49,7 @@ s32 ground_floor_pool_position(PoolEntry80225330 *entry, void *position,
         return ground_probe_nearest(entry, position, state);
     } else {
         if (state->resource_index_2E < 0) {
-            Resource80225330 *cursor;
+            GroundFloorPoolPositionResource *cursor;
 
             index = 0;
             cursor = entry->allocation_00;

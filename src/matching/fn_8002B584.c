@@ -9,22 +9,22 @@ typedef struct {
     void *table;
     u8 pad78[0x180];
     s16 state;
-} Fn8002B584Object;
+} BattleDrawSlotPanelsObject;
 
 typedef struct {
     u8 pad0[0x100];
     u8 color0;
     u8 pad101[0xF];
     void *color_table;
-} Fn8002B584Record;
+} BattleDrawSlotPanelsRecord;
 
 typedef struct {
     u32 words[10];
-} Fn8002B584Context;
+} BattleDrawSlotPanelsContext;
 
 extern s16 battle_slot_characters[];
-extern Fn8002B584Object *battle_status_windows[];
-extern Fn8002B584Record *battle_members[];
+extern BattleDrawSlotPanelsObject *battle_status_windows[];
+extern BattleDrawSlotPanelsRecord *battle_members[];
 extern u32 battle_slot_panel_texts[];
 extern u32 battle_slot_panel_colors[][2];
 extern void *lbl_80346BB0;
@@ -60,7 +60,7 @@ extern void battle_draw_textured_quad(float *arg0, float *arg1, u32 color, float
 
 void battle_draw_slot_panels(int alternate)
 {
-    Fn8002B584Context context;
+    BattleDrawSlotPanelsContext context;
     float draw[4];
     float vertices[8];
     float step;
@@ -68,8 +68,8 @@ void battle_draw_slot_panels(int alternate)
     float middle;
     int selected;
     s16 *kind_ptr;
-    Fn8002B584Object **object_ptr;
-    Fn8002B584Record **record_ptr;
+    BattleDrawSlotPanelsObject **object_ptr;
+    BattleDrawSlotPanelsRecord **record_ptr;
     int i;
     int limit;
     int start;

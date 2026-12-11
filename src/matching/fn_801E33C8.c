@@ -1,17 +1,17 @@
 typedef unsigned char u8;
 typedef unsigned int u32;
 
-typedef struct RelocEntry801E33C8 {
+typedef struct FontRelocateRelocEntry {
     void *target;
     u32 count;
-} RelocEntry801E33C8;
+} FontRelocateRelocEntry;
 
-typedef struct RelocHeader801E33C8 {
+typedef struct FontRelocateRelocHeader {
     u8 magic[4];
     u32 pad04;
-    RelocEntry801E33C8 *entries;
+    FontRelocateRelocEntry *entries;
     u32 entry_count;
-} RelocHeader801E33C8;
+} FontRelocateRelocHeader;
 
 extern u32 lbl_8034BF80;
 
@@ -19,7 +19,7 @@ extern u32 lbl_8034BF80;
  * Relocates a loaded "AFNT" font image in place: turns the entry-table,
  * entry-target and child +0x04 offsets into absolute pointers. Not idempotent.
  */
-void font_relocate(RelocHeader801E33C8 *header) {
+void font_relocate(FontRelocateRelocHeader *header) {
     u32 magic;
     int matched;
     u8 *magic_bytes;
@@ -42,13 +42,13 @@ void font_relocate(RelocHeader801E33C8 *header) {
     if (matched != 0) {
         u32 i;
         u32 j;
-        RelocEntry801E33C8 *entry;
+        FontRelocateRelocEntry *entry;
 
-        header->entries = (RelocEntry801E33C8 *)((u8 *)header->entries + (u32)header);
+        header->entries = (FontRelocateRelocEntry *)((u8 *)header->entries + (u32)header);
         entry = header->entries;
 
         for (i = 0; i < header->entry_count; entry++, i++) {
-            RelocEntry801E33C8 *child;
+            FontRelocateRelocEntry *child;
 
             entry->target = (void *)((u8 *)entry->target + (u32)header);
             child = entry->target;

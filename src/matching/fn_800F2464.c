@@ -11,28 +11,28 @@ typedef struct Vec3f {
     f32 z;
 } Vec3f;
 
-typedef struct Fn800F2464AnimList {
+typedef struct WanderingActorMachineAnimList {
     s32 count;
     void *entries[1];
-} Fn800F2464AnimList;
+} WanderingActorMachineAnimList;
 
-typedef struct Fn800F2464State {
+typedef struct WanderingActorMachineState {
     u8 pad_00[0x28];
     s32 mode_28;
     u8 pad_2C[0x0C];
     u32 busy_38;
-} Fn800F2464State;
+} WanderingActorMachineState;
 
-typedef struct Fn800F2464Controller {
+typedef struct WanderingActorMachineController {
     u8 pad_00[0x10];
-    Fn800F2464State *state_10;
+    WanderingActorMachineState *state_10;
     u8 pad_14[0x08];
-    Fn800F2464AnimList *anims_1C;
+    WanderingActorMachineAnimList *anims_1C;
     u8 pad_20[0x24];
     Vec3f point_44;
-} Fn800F2464Controller;
+} WanderingActorMachineController;
 
-typedef struct Fn800F2464Object {
+typedef struct WanderingActorMachineObject {
     u8 pad_000[0x38];
     Vec3f position_38;
     s32 rotation_44[3];
@@ -66,7 +66,7 @@ typedef struct Fn800F2464Object {
     u8 pad_1A8[0x10];
     void *collision_1B8;
     u8 pad_1BC[0x0C];
-    Fn800F2464Controller *controller_1C8;
+    WanderingActorMachineController *controller_1C8;
     u8 pad_1CC[0x32];
     s16 timer_1FE;
     s16 timer_200;
@@ -76,7 +76,7 @@ typedef struct Fn800F2464Object {
     u8 return_state_21D;
     u8 pad_21E[0x36];
     f32 value_254;
-} Fn800F2464Object;
+} WanderingActorMachineObject;
 
 extern f32 route_actor_move_probe_step[3];
 extern Vec3f lbl_802B221C;
@@ -86,29 +86,29 @@ extern f32 lbl_80349A38;
 extern f32 lbl_80349A40;
 extern f32 lbl_80349A58;
 
-extern s32 controller_table_nonempty(Fn800F2464Object *object);
-extern s32 route_parameter_count_at_least(Fn800F2464Object *object, s32 value);
-extern void follower_place_beside_ship(Fn800F2464Object *object);
-extern void route_object_draw_by_state(Fn800F2464Object *object);
-extern void route_object_draw_with_textures(Fn800F2464Object *object);
-extern void route_object_draw_plain_wrapped(Fn800F2464Object *object);
-extern void actor_record_motion_restart(Fn800F2464Object *object, u32 index);
+extern s32 controller_table_nonempty(WanderingActorMachineObject *object);
+extern s32 route_parameter_count_at_least(WanderingActorMachineObject *object, s32 value);
+extern void follower_place_beside_ship(WanderingActorMachineObject *object);
+extern void route_object_draw_by_state(WanderingActorMachineObject *object);
+extern void route_object_draw_with_textures(WanderingActorMachineObject *object);
+extern void route_object_draw_plain_wrapped(WanderingActorMachineObject *object);
+extern void actor_record_motion_restart(WanderingActorMachineObject *object, u32 index);
 extern void menu_rotate_length_vector(u32 *arg0, Vec3f *velocity, f32 speed);
-extern void actor_publish_collision_transform(Fn800F2464Object *object);
-extern s32 route_actor_probe_move(Fn800F2464Object *object, s32 *rotation, void *direction);
-extern void route_actor_corner_point(Fn800F2464Object *object, u8 index, Vec3f *output);
-extern void actor_record_rotation_angles(Fn800F2464Object *object, s32 *rotation);
+extern void actor_publish_collision_transform(WanderingActorMachineObject *object);
+extern s32 route_actor_probe_move(WanderingActorMachineObject *object, s32 *rotation, void *direction);
+extern void route_actor_corner_point(WanderingActorMachineObject *object, u8 index, Vec3f *output);
+extern void actor_record_rotation_angles(WanderingActorMachineObject *object, s32 *rotation);
 extern s32 point_is_behind_direction_xz(Vec3f *position, Vec3f *target, Vec3f *velocity);
 extern s32 points_within_xz_distance(Vec3f *position, Vec3f *target, f32 range);
-extern u32 actor_record_motion_entry(Fn800F2464Object *object, u32 index);
-extern void route_object_clear_draw_state(Fn800F2464Object *object);
+extern u32 actor_record_motion_entry(WanderingActorMachineObject *object, u32 index);
+extern void route_object_clear_draw_state(WanderingActorMachineObject *object);
 extern void record_rotation_between_points(Vec3f *position, Vec3f *target, s32 *rotation);
 extern int ground_floor_position(Vec3f *position, void *collision);
-extern void route_actor_begin_height_move(Fn800F2464Object *object, s32 target, s32 speed, f32 *previous);
+extern void route_actor_begin_height_move(WanderingActorMachineObject *object, s32 target, s32 speed, f32 *previous);
 extern int game_rand(void);
 extern int fn_8025A1A4(float value);
 
-static inline s32 is_ready(Fn800F2464Object *object)
+static inline s32 is_ready(WanderingActorMachineObject *object)
 {
     s32 ready = 0;
 
@@ -118,7 +118,7 @@ static inline s32 is_ready(Fn800F2464Object *object)
     return ready;
 }
 
-static inline void play_idle(Fn800F2464Object *object)
+static inline void play_idle(WanderingActorMachineObject *object)
 {
     if (object != 0) {
         follower_place_beside_ship(object);
@@ -126,7 +126,7 @@ static inline void play_idle(Fn800F2464Object *object)
     }
 }
 
-static inline void play_move(Fn800F2464Object *object)
+static inline void play_move(WanderingActorMachineObject *object)
 {
     if (object != 0) {
         follower_place_beside_ship(object);
@@ -134,7 +134,7 @@ static inline void play_move(Fn800F2464Object *object)
     }
 }
 
-static inline void animate(Fn800F2464Object *object)
+static inline void animate(WanderingActorMachineObject *object)
 {
     if (object != 0) {
         if (route_parameter_count_at_least(object, 14) != 0 && object->controller_1C8->state_10->busy_38 == 0) {
@@ -145,7 +145,7 @@ static inline void animate(Fn800F2464Object *object)
     }
 }
 
-static inline void set_anim(Fn800F2464Object *object, int anim)
+static inline void set_anim(WanderingActorMachineObject *object, int anim)
 {
     if (object != 0 && anim != object->anim_170 && object != 0) {
         object->anim_170 = anim;
@@ -153,7 +153,7 @@ static inline void set_anim(Fn800F2464Object *object, int anim)
     }
 }
 
-static inline void set_idle_anim(Fn800F2464Object *object, u8 anim)
+static inline void set_idle_anim(WanderingActorMachineObject *object, u8 anim)
 {
     if (object != 0 && anim != object->anim_170 && object != 0) {
         object->anim_170 = anim;
@@ -162,7 +162,7 @@ static inline void set_idle_anim(Fn800F2464Object *object, u8 anim)
 }
 
 
-static inline u8 idle_anim(Fn800F2464Object *object)
+static inline u8 idle_anim(WanderingActorMachineObject *object)
 {
     u8 anim = 1;
 
@@ -180,7 +180,7 @@ static inline void collide(Vec3f *position, void *collision)
     }
 }
 
-static inline void advance_rotation(Fn800F2464Object *object, s32 *done)
+static inline void advance_rotation(WanderingActorMachineObject *object, s32 *done)
 {
     if (object != 0) {
         s16 remaining;
@@ -198,7 +198,7 @@ static inline void advance_rotation(Fn800F2464Object *object, s32 *done)
     actor_publish_collision_transform(object);
 }
 
-static inline void slow_turn(Fn800F2464Object *object)
+static inline void slow_turn(WanderingActorMachineObject *object)
 {
     if (object != 0 && object->turn_6C != 0) {
         s32 turn = object->turn_6C;
@@ -220,7 +220,7 @@ static inline void slow_turn(Fn800F2464Object *object)
         (field) = value; \
     } while (0)
 
-static inline void start_anim(Fn800F2464Object *object, u16 anim)
+static inline void start_anim(WanderingActorMachineObject *object, u16 anim)
 {
     if (object != 0) {
         object->anim_170 = anim;
@@ -228,7 +228,7 @@ static inline void start_anim(Fn800F2464Object *object, u16 anim)
     }
 }
 
-static inline void stop_with_anim(Fn800F2464Object *object, u8 anim)
+static inline void stop_with_anim(WanderingActorMachineObject *object, u8 anim)
 {
     if (object != 0) {
         f32 zero = 0.0f;
@@ -240,7 +240,7 @@ static inline void stop_with_anim(Fn800F2464Object *object, u8 anim)
     }
 }
 
-static inline void follow_rotation(Fn800F2464Object *object)
+static inline void follow_rotation(WanderingActorMachineObject *object)
 {
     if (object != 0 && object->rotation_44 != 0) {
         menu_rotate_length_vector((u32 *)object->rotation_44, &object->velocity_5C, object->speed_164);
@@ -248,7 +248,7 @@ static inline void follow_rotation(Fn800F2464Object *object)
     }
 }
 
-static inline s32 move_toward(Fn800F2464Object *object, f32 speed, s32 *rotation)
+static inline s32 move_toward(WanderingActorMachineObject *object, f32 speed, s32 *rotation)
 {
     s32 moved = 0;
 
@@ -261,7 +261,7 @@ static inline s32 move_toward(Fn800F2464Object *object, f32 speed, s32 *rotation
     return moved;
 }
 
-static inline void try_turn(Fn800F2464Object *object, s32 direction, u8 steps, s32 *turned)
+static inline void try_turn(WanderingActorMachineObject *object, s32 direction, u8 steps, s32 *turned)
 {
     *turned = 0;
     if (object != 0 && object->controller_1C8 != 0) {
@@ -277,7 +277,7 @@ static inline void try_turn(Fn800F2464Object *object, s32 direction, u8 steps, s
     }
 }
 
-static inline void turn_step(Fn800F2464Object *object, u8 steps, s32 *turned)
+static inline void turn_step(WanderingActorMachineObject *object, u8 steps, s32 *turned)
 {
     if (object != 0 && route_parameter_count_at_least(object, 14) != 0) {
         s32 direction;
@@ -299,7 +299,7 @@ static inline void turn_step(Fn800F2464Object *object, u8 steps, s32 *turned)
     }
 }
 
-static inline void reset_anim(Fn800F2464Object *object, u8 anim)
+static inline void reset_anim(WanderingActorMachineObject *object, u8 anim)
 {
     if (object != 0) {
         if (anim != object->anim_170) {
@@ -323,7 +323,7 @@ static inline void reset_anim(Fn800F2464Object *object, u8 anim)
     }
 }
 
-static inline void face_waypoint(Fn800F2464Object *object, u8 waypoint)
+static inline void face_waypoint(WanderingActorMachineObject *object, u8 waypoint)
 {
     if (object != 0) {
         s32 rotation[3];
@@ -334,7 +334,7 @@ static inline void face_waypoint(Fn800F2464Object *object, u8 waypoint)
     }
 }
 
-static inline u8 next_waypoint(Fn800F2464Object *object, char waypoint)
+static inline u8 next_waypoint(WanderingActorMachineObject *object, char waypoint)
 {
     u8 next = 4;
 
@@ -353,7 +353,7 @@ static inline u8 next_waypoint(Fn800F2464Object *object, char waypoint)
     return next;
 }
 
-static inline void turn_update(Fn800F2464Object *object, s32 *done, f32 previous)
+static inline void turn_update(WanderingActorMachineObject *object, s32 *done, f32 previous)
 {
     if (object != 0) {
         advance_rotation(object, done);
@@ -365,12 +365,12 @@ static inline void turn_update(Fn800F2464Object *object, s32 *done, f32 previous
     }
 }
 
-void wandering_actor_machine(Fn800F2464Object *arg)
+void wandering_actor_machine(WanderingActorMachineObject *arg)
 {
-    Fn800F2464Object *object = arg;
+    WanderingActorMachineObject *object = arg;
     f32 previous;
     s32 moved;
-    Fn800F2464Controller *controller;
+    WanderingActorMachineController *controller;
 
     if (object == 0) {
         return;

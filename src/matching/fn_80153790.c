@@ -4,7 +4,7 @@ typedef signed int s32;
 typedef unsigned char u8;
 typedef float f32;
 
-typedef struct Fn80153790Entry {
+typedef struct ShipNumberedEffectSpawnEntry {
     u8 pad_00[5];
     s8 slot_05;
     s8 mode_06;
@@ -17,9 +17,9 @@ typedef struct Fn80153790Entry {
     s8 flag_0E;
     s8 value_0F;
     s8 timer_10;
-} Fn80153790Entry;
+} ShipNumberedEffectSpawnEntry;
 
-extern Fn80153790Entry *ship_numbered_effects[];
+extern ShipNumberedEffectSpawnEntry *ship_numbered_effects[];
 extern s8 ship_effect_flags_previous[];
 extern s8 ship_effect_flags_current[];
 
@@ -44,7 +44,7 @@ static inline s32 mark_activity(s32 index)
 void *ship_numbered_effect_spawn(s32 number, void *context, s16 quiet)
 {
     void *result = 0;
-    Fn80153790Entry *entry;
+    ShipNumberedEffectSpawnEntry *entry;
     s32 index;
 
     index = (number - 10000) / 100;

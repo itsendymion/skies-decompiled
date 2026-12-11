@@ -5,41 +5,41 @@ typedef unsigned short u16;
 typedef unsigned int u32;
 typedef signed int s32;
 
-typedef union Fn80015020Index {
+typedef union BattleSlotDispatchMissingCapabilitiesIndex {
     u8 raw;
     s8 signed_value;
-} Fn80015020Index;
+} BattleSlotDispatchMissingCapabilitiesIndex;
 
-typedef struct Fn80015020Record {
+typedef struct BattleSlotDispatchMissingCapabilitiesRecord {
     u8 pad_00[0x1C];
     u32 flags_1C;
-} Fn80015020Record;
+} BattleSlotDispatchMissingCapabilitiesRecord;
 
-typedef struct Fn80015020Object {
-    Fn80015020Index index_00;
+typedef struct BattleSlotDispatchMissingCapabilitiesObject {
+    BattleSlotDispatchMissingCapabilitiesIndex index_00;
     u8 pad_01[0x43];
     u32 flags_44;
-} Fn80015020Object;
+} BattleSlotDispatchMissingCapabilitiesObject;
 
-typedef struct Fn80015020Child {
+typedef struct BattleSlotDispatchMissingCapabilitiesChild {
     u8 pad_00[0x4C];
-    Fn80015020Object *object_4C;
-} Fn80015020Child;
+    BattleSlotDispatchMissingCapabilitiesObject *object_4C;
+} BattleSlotDispatchMissingCapabilitiesChild;
 
-typedef struct Fn80015020Root {
+typedef struct BattleSlotDispatchMissingCapabilitiesRoot {
     u8 pad_00[0x24];
-    Fn80015020Child *child_24;
-} Fn80015020Root;
+    BattleSlotDispatchMissingCapabilitiesChild *child_24;
+} BattleSlotDispatchMissingCapabilitiesRoot;
 
-extern Fn80015020Record *battle_members[];
-extern Fn80015020Root *battle_character_find_by_id(s32 index);
+extern BattleSlotDispatchMissingCapabilitiesRecord *battle_members[];
+extern BattleSlotDispatchMissingCapabilitiesRoot *battle_character_find_by_id(s32 index);
 extern void battle_status_window_clear_or_latch_mask(s16 index, u16 mask, s32 mode);
 
 void battle_slot_dispatch_missing_capabilities(s32 index)
 {
-    Fn80015020Root *root;
-    Fn80015020Child *child;
-    Fn80015020Object *object;
+    BattleSlotDispatchMissingCapabilitiesRoot *root;
+    BattleSlotDispatchMissingCapabilitiesChild *child;
+    BattleSlotDispatchMissingCapabilitiesObject *object;
     u32 flags;
     u16 mask = 0;
 

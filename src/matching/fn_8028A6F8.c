@@ -8,14 +8,14 @@ typedef union PPCWGPipe {
     f32 f32;
 } PPCWGPipe;
 
-typedef struct Fn8028A6F8Vertex {
+typedef struct PrimitiveDrawTexturedStrip3dVertex {
     f32 x;
     f32 y;
     f32 z;
     f32 s;
     f32 t;
     u32 color;
-} Fn8028A6F8Vertex;
+} PrimitiveDrawTexturedStrip3dVertex;
 
 volatile PPCWGPipe GXWGFifo : 0xCC008000;
 
@@ -42,7 +42,7 @@ static inline void GXTexCoord2f32(f32 s, f32 t)
 /* Emits `count` textured, coloured vertices as a GX triangle strip (0x98)
    through vertex format 0: position, colour rotated left by 8 bits, then
    the texture coordinate. */
-void primitive_draw_textured_strip_3d(Fn8028A6F8Vertex *vertex, int count)
+void primitive_draw_textured_strip_3d(PrimitiveDrawTexturedStrip3dVertex *vertex, int count)
 {
     int index;
 

@@ -4,62 +4,62 @@ typedef unsigned int u32;
 typedef signed int s32;
 typedef signed short s16;
 
-typedef struct Fn801491CCEntry {
+typedef struct ShipSequenceTaskEntry {
     u32 offset;
     u32 index;
-} Fn801491CCEntry;
+} ShipSequenceTaskEntry;
 
-typedef struct Fn801491CCList {
+typedef struct ShipSequenceTaskList {
     s32 count;
     u32 value_04;
-    Fn801491CCEntry entries[1];
-} Fn801491CCList;
+    ShipSequenceTaskEntry entries[1];
+} ShipSequenceTaskList;
 
-typedef struct Fn801491CCGroup {
+typedef struct ShipSequenceTaskGroup {
     u8 pad_00[0x04];
     u32 value_04;
     u8 pad_08[0x08];
-    Fn801491CCList *list_10;
-} Fn801491CCGroup;
+    ShipSequenceTaskList *list_10;
+} ShipSequenceTaskGroup;
 
-typedef struct Fn801491CCChild {
+typedef struct ShipSequenceTaskChild {
     u8 pad_000[0x1C8];
-    Fn801491CCGroup *group_1C8;
+    ShipSequenceTaskGroup *group_1C8;
     void *resource_1CC;
     u8 pad_1D0[0x2C];
     s16 index_1FC;
     u16 limit_1FE;
     u8 pad_200[0x6C];
     u8 payload_26C;
-} Fn801491CCChild;
+} ShipSequenceTaskChild;
 
-typedef struct Fn801491CCObject {
+typedef struct ShipSequenceTaskObject {
     u8 pad_00[0x18];
     u8 flags_18;
     u8 state_19;
     u8 pad_1A[0x0A];
-    Fn801491CCChild *child_24;
-} Fn801491CCObject;
+    ShipSequenceTaskChild *child_24;
+} ShipSequenceTaskObject;
 
-typedef struct Fn801491CCRecordPayload {
+typedef struct ShipSequenceTaskRecordPayload {
     s32 mode_00;
     void *value_04;
-} Fn801491CCRecordPayload;
+} ShipSequenceTaskRecordPayload;
 
-typedef struct Fn801491CCRecord {
+typedef struct ShipSequenceTaskRecord {
     u32 kind_00;
     u32 id_04;
     u32 packed_08;
-    Fn801491CCRecordPayload *payload_0C;
-} Fn801491CCRecord;
+    ShipSequenceTaskRecordPayload *payload_0C;
+} ShipSequenceTaskRecord;
 
-extern Fn801491CCRecord *field_record_find_lowest(s32 kind, u32 id);
+extern ShipSequenceTaskRecord *field_record_find_lowest(s32 kind, u32 id);
 extern void script_task_destruct(void *value);
-extern void actor_script_state_free(Fn801491CCChild *child);
+extern void actor_script_state_free(ShipSequenceTaskChild *child);
 
-static inline void initialize_sequence_bounds(Fn801491CCChild *child) {
-    Fn801491CCList *list;
-    Fn801491CCEntry *entry;
+static inline void initialize_sequence_bounds(ShipSequenceTaskChild *child) {
+    ShipSequenceTaskList *list;
+    ShipSequenceTaskEntry *entry;
     u32 max;
     s32 limit;
     s32 i;
@@ -79,13 +79,13 @@ static inline void initialize_sequence_bounds(Fn801491CCChild *child) {
     child->limit_1FE = max + 1;
 }
 
-extern void ship_actor_create_script_state(Fn801491CCObject *);
-extern void ship_sequence_start_ships(Fn801491CCChild *);
-extern s32 ship_sequence_advance_ships(Fn801491CCChild *, s32);
-static inline s32 query_state(Fn801491CCChild *child) {
-    Fn801491CCGroup *group;
-    Fn801491CCRecord *record;
-    Fn801491CCRecordPayload *payload;
+extern void ship_actor_create_script_state(ShipSequenceTaskObject *);
+extern void ship_sequence_start_ships(ShipSequenceTaskChild *);
+extern s32 ship_sequence_advance_ships(ShipSequenceTaskChild *, s32);
+static inline s32 query_state(ShipSequenceTaskChild *child) {
+    ShipSequenceTaskGroup *group;
+    ShipSequenceTaskRecord *record;
+    ShipSequenceTaskRecordPayload *payload;
     s32 result;
     if (child == 0)
         goto fail;
@@ -104,9 +104,9 @@ static inline s32 query_state(Fn801491CCChild *child) {
 fail:
     return 0;
 }
-void ship_sequence_task(Fn801491CCObject *object) {
-    Fn801491CCObject *self = object;
-    Fn801491CCChild *child = self->child_24;
+void ship_sequence_task(ShipSequenceTaskObject *object) {
+    ShipSequenceTaskObject *self = object;
+    ShipSequenceTaskChild *child = self->child_24;
     switch (self->state_19) {
     case 0:
         initialize_sequence_bounds(self->child_24);

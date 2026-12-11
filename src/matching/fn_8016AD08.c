@@ -1,19 +1,19 @@
 typedef unsigned char u8;
 
-typedef struct Fn8016AD08Nested {
+typedef struct ResourceSlotsReleaseModelsNested {
     u8 pad_00[0x20];
     void *resource_20;
-} Fn8016AD08Nested;
+} ResourceSlotsReleaseModelsNested;
 
-typedef struct Fn8016AD08Owner {
+typedef struct ResourceSlotsReleaseModelsOwner {
     u8 pad_00[4];
-    Fn8016AD08Nested *nested_04;
-} Fn8016AD08Owner;
+    ResourceSlotsReleaseModelsNested *nested_04;
+} ResourceSlotsReleaseModelsOwner;
 
-extern Fn8016AD08Owner *resource_slot0;
-extern Fn8016AD08Owner *resource_slot1;
-extern Fn8016AD08Owner *resource_slot2;
-extern Fn8016AD08Owner *resource_slot3;
+extern ResourceSlotsReleaseModelsOwner *resource_slot0;
+extern ResourceSlotsReleaseModelsOwner *resource_slot1;
+extern ResourceSlotsReleaseModelsOwner *resource_slot2;
+extern ResourceSlotsReleaseModelsOwner *resource_slot3;
 
 extern void texture_cache_release_list(void *resource, int mode);
 extern void arena_free_list0_clone(void *resource);

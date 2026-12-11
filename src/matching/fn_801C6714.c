@@ -3,14 +3,14 @@ typedef unsigned char u8;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn801C6714Header {
+typedef struct LoaderStepAklzHeader {
     u8 tag_00[4];
     u32 magic_04;
     f32 version_08;
     s32 size_0C;
-} Fn801C6714Header;
+} LoaderStepAklzHeader;
 
-typedef struct Fn801C6714Reader {
+typedef struct LoaderStepAklzReader {
     s32 state_00;
     u8 file_04[0x34];
     u32 length_38;
@@ -32,12 +32,12 @@ typedef struct Fn801C6714Reader {
     void *chunk_70;
     s32 window_74;
     union {
-        Fn801C6714Header *header;
+        LoaderStepAklzHeader *header;
         u8 *bytes;
     } buffer_78;
     u8 pad_7C[4];
     s32 field_80;
-} Fn801C6714Reader;
+} LoaderStepAklzReader;
 
 __declspec(section ".sdata2") extern const char lbl_8034BC14[];
 extern f32 lbl_8034BC1C;
@@ -52,9 +52,9 @@ extern s32 fn_8023CD10(void *file);
 extern void fn_8023CE18(void *file, s32 mode);
 extern void *arena_allocate_tracked(u32 size);
 extern void arena_free_list0_clone(void *block);
-extern void aklz_decode_slice(Fn801C6714Reader *reader);
+extern void aklz_decode_slice(LoaderStepAklzReader *reader);
 
-static inline void clear_window(Fn801C6714Reader *reader)
+static inline void clear_window(LoaderStepAklzReader *reader)
 {
     s32 i;
 
@@ -63,7 +63,7 @@ static inline void clear_window(Fn801C6714Reader *reader)
     }
 }
 
-s32 loader_step_aklz(Fn801C6714Reader *reader)
+s32 loader_step_aklz(LoaderStepAklzReader *reader)
 {
     s32 status;
     s32 ready;
@@ -71,7 +71,7 @@ s32 loader_step_aklz(Fn801C6714Reader *reader)
     s32 i;
     s32 chunk;
     u32 aligned;
-    Fn801C6714Header *header;
+    LoaderStepAklzHeader *header;
 
     if (reader->state_00 == 4 || reader->state_00 == 0) {
         return reader->state_00;

@@ -3,54 +3,54 @@ typedef unsigned short u16;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn8019EAD4Resource {
+typedef struct CardMenuSlotListResource {
     u8 pad_00[0x28];
     void *value_28;
-} Fn8019EAD4Resource;
+} CardMenuSlotListResource;
 
-typedef struct Fn8019EAD4Payload {
+typedef struct CardMenuSlotListPayload {
     u8 pad_00[4];
     u8 mode_04;
     u8 pad_05[2];
     u8 index_07;
     u8 state_08;
     u8 pad_09[0x203];
-    Fn8019EAD4Resource *resources[7];
+    CardMenuSlotListResource *resources[7];
     u8 pad_228[0x34];
     int slots_25c[16];
-} Fn8019EAD4Payload;
+} CardMenuSlotListPayload;
 
-typedef struct Fn8019EAD4Object {
+typedef struct CardMenuSlotListObject {
     u8 pad_00[0x19];
     u8 state_19;
     u8 pad_1a[0x0a];
-    Fn8019EAD4Payload *payload_24;
-} Fn8019EAD4Object;
+    CardMenuSlotListPayload *payload_24;
+} CardMenuSlotListObject;
 
-typedef struct Fn8019EAD4Controller {
+typedef struct CardMenuSlotListController {
     u8 pad_00[8];
     u32 flags_08;
-} Fn8019EAD4Controller;
+} CardMenuSlotListController;
 
 typedef struct DisplayLoopState {
     int index;
 } DisplayLoopState;
 
-extern Fn8019EAD4Controller *pad_record_table[];
+extern CardMenuSlotListController *pad_record_table[];
 extern const u8 lbl_802B494C[];
 extern const f32 lbl_8034B644;
 extern const f32 lbl_8034B650;
 extern const f32 lbl_8034B654;
 
-extern int card_menu_any_display_animating(Fn8019EAD4Object *object);
+extern int card_menu_any_display_animating(CardMenuSlotListObject *object);
 extern int memory_card_probe_status(u8 mode);
 extern void menu_sound_play(int value);
-extern void card_menu_set_help_text(Fn8019EAD4Object *object, int index);
+extern void card_menu_set_help_text(CardMenuSlotListObject *object, int index);
 extern void save_display_draw_blinking_cursor(void *resource);
 extern int panel_record_start_if_target_changed(void *target, u16 duration, u16 target_id, f32 value);
 extern void panel_record_set_animation_state(void *target, u16 value, u16 arg2);
-extern void save_display_fade_create(Fn8019EAD4Object *object, int mode);
-extern void *save_display_create_titled_box_task(Fn8019EAD4Object *owner, u16 selector);
+extern void save_display_fade_create(CardMenuSlotListObject *object, int mode);
+extern void *save_display_create_titled_box_task(CardMenuSlotListObject *owner, u16 selector);
 extern void panel_record_start_transition(void *target, u16 duration, u16 target_id, f32 value);
 
 #define UPDATE_DISPLAY(index)                                                \
@@ -65,7 +65,7 @@ extern void panel_record_start_transition(void *target, u16 duration, u16 target
         }                                                                    \
     } while (0)
 
-void card_menu_slot_list(Fn8019EAD4Object *object) {
+void card_menu_slot_list(CardMenuSlotListObject *object) {
     DisplayLoopState display;
     int result;
 

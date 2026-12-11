@@ -1,15 +1,15 @@
 typedef float f32;
 typedef unsigned int u32;
 
-typedef struct Fn801CBA60Record {
+typedef struct FadeQueueOverlayQuadRecord {
     f32 opacity_00;
     u32 color_04;
     f32 depth_08;
-} Fn801CBA60Record;
+} FadeQueueOverlayQuadRecord;
 
 extern int fade_quad_count;
 extern u32 fade_colour;
-extern Fn801CBA60Record fade_quads[];
+extern FadeQueueOverlayQuadRecord fade_quads[];
 
 /* Queues an overlay quad (up to four entries in fade_quads) with the given
    opacity and depth in the current overlay colour fade_colour. */

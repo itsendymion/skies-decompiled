@@ -3,27 +3,27 @@ typedef unsigned char u8;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn8028B498Vector {
+typedef struct LightBank2ToViewSpaceVector {
     f32 x;
     f32 y;
     f32 z;
-} Fn8028B498Vector;
+} LightBank2ToViewSpaceVector;
 
-typedef struct Fn8028B498Entry {
+typedef struct LightBank2ToViewSpaceEntry {
     s32 flag_00;
     u8 pad_04[0x04];
     s32 flag_08;
     s32 bits_0C;
     s32 state_10;
     s32 mode_14;
-    Fn8028B498Vector position_18;
+    LightBank2ToViewSpaceVector position_18;
     u8 pad_24[0x0C];
-    Fn8028B498Vector direction_30;
+    LightBank2ToViewSpaceVector direction_30;
     u8 pad_3C[0x24];
-} Fn8028B498Entry;
+} LightBank2ToViewSpaceEntry;
 
-typedef struct Fn8028B498State {
-    Fn8028B498Entry entries[8];
+typedef struct LightBank2ToViewSpaceState {
+    LightBank2ToViewSpaceEntry entries[8];
     u8 pad_300[0x0C];
     s32 active_30C;
     s32 field_310;
@@ -31,16 +31,16 @@ typedef struct Fn8028B498State {
     s32 pending_318;
     s32 field_31C;
     s32 field_320;
-} Fn8028B498State;
+} LightBank2ToViewSpaceState;
 
-extern Fn8028B498State light_bank2;
+extern LightBank2ToViewSpaceState light_bank2;
 extern void *matrix_stack_top;
 
-extern void fn_802390B4(void *context, Fn8028B498Vector *position, Fn8028B498Vector *direction);
+extern void fn_802390B4(void *context, LightBank2ToViewSpaceVector *position, LightBank2ToViewSpaceVector *direction);
 
 void light_bank2_to_view_space(void)
 {
-    Fn8028B498Entry *entry;
+    LightBank2ToViewSpaceEntry *entry;
     s32 *active;
     s32 i;
 

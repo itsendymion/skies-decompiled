@@ -2,12 +2,12 @@ typedef signed int s32;
 typedef unsigned int u32;
 typedef unsigned char u8;
 
-typedef struct Fn8022B4D8Controller {
+typedef struct StorageState2CardErrorController {
     u8 pad_00[0x08];
     u32 flags_08;
-} Fn8022B4D8Controller;
+} StorageState2CardErrorController;
 
-typedef struct Fn8022B4D8Descriptor {
+typedef struct StorageState2CardErrorDescriptor {
     s32 state_00;
     u8 pad_04[0x04];
     s32 field_08;
@@ -16,21 +16,21 @@ typedef struct Fn8022B4D8Descriptor {
     s32 field_14;
     u8 pad_18[0x04];
     s32 field_1C;
-} Fn8022B4D8Descriptor;
+} StorageState2CardErrorDescriptor;
 
-typedef enum Fn8022B4D8Text {
+typedef enum StorageState2CardErrorText {
     FN8022B4D8_TEXT_INPUT_1 = 0x10,
     FN8022B4D8_TEXT_DEFAULT = 0x11,
     FN8022B4D8_TEXT_INVALID = 0x7FFFFFFF
-} Fn8022B4D8Text;
+} StorageState2CardErrorText;
 
 extern void *lbl_802F9238[];
-extern Fn8022B4D8Controller *pad_record_table[];
+extern StorageState2CardErrorController *pad_record_table[];
 
 extern s32 memory_card_poll_both_slots(void *arg0);
 extern void text_queue_at_position(s32 arg0, s32 arg1, void *arg2);
 
-void storage_state2_card_error(Fn8022B4D8Descriptor *descriptor) {
+void storage_state2_card_error(StorageState2CardErrorDescriptor *descriptor) {
     s32 *state;
     s32 y;
 

@@ -4,12 +4,12 @@ typedef unsigned char u8;
 
 extern u8 battle_round_counter;
 
-typedef struct Fn8008B0CCRecord {
+typedef struct BattleAiPendingBit7Record {
     char pad[0x10];
     u32 flags;
-} Fn8008B0CCRecord;
+} BattleAiPendingBit7Record;
 
-extern Fn8008B0CCRecord* battle_members[];
+extern BattleAiPendingBit7Record* battle_members[];
 
 /* AI condition (ai_tests[37]): the round counter battle_round_counter is at
  * least 5.

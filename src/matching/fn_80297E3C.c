@@ -1,7 +1,7 @@
 typedef unsigned int u32;
 typedef unsigned char u8;
 
-typedef struct Fn80297E3CObject {
+typedef struct RenderTexturePackHardwareWordsObject {
     u32 field_00;
     u32 kind_04;
     u32 field_08;
@@ -11,14 +11,14 @@ typedef struct Fn80297E3CObject {
     u32 field_18;
     u32 flags_1C;
     u32 address_20;
-} Fn80297E3CObject;
+} RenderTexturePackHardwareWordsObject;
 
-typedef struct Fn80297E3CEntry {
+typedef struct RenderTexturePackHardwareWordsEntry {
     u32 size_code_00;
     u32 control_04;
     u32 mode_08;
-    Fn80297E3CObject *object_0C;
-} Fn80297E3CEntry;
+    RenderTexturePackHardwareWordsObject *object_0C;
+} RenderTexturePackHardwareWordsEntry;
 
 #define SET_REG_FIELD(reg, size, shift, value) \
     do { \
@@ -54,7 +54,7 @@ static inline u32 size_code(u32 size) {
     return code;
 }
 
-void render_texture_pack_hardware_words(Fn80297E3CEntry *entry) {
+void render_texture_pack_hardware_words(RenderTexturePackHardwareWordsEntry *entry) {
     u32 code;
     u32 width_code;
     u32 height_code;
@@ -62,7 +62,7 @@ void render_texture_pack_hardware_words(Fn80297E3CEntry *entry) {
     u32 inverted;
     u32 control;
     int kind;
-    Fn80297E3CObject *object;
+    RenderTexturePackHardwareWordsObject *object;
 
     object = entry->object_0C;
 

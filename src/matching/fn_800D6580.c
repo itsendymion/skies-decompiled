@@ -1,34 +1,34 @@
 typedef signed short s16;
 typedef float f32;
 
-typedef struct Fn800D6580Vec {
+typedef struct RouteNodesOrderByDistanceVec {
     f32 x;
     f32 y;
     f32 z;
-} Fn800D6580Vec;
+} RouteNodesOrderByDistanceVec;
 
-typedef struct Fn800D6580Context {
+typedef struct RouteNodesOrderByDistanceContext {
     char pad_00[0x38];
     f32 x_38;
     f32 y_3C;
     f32 z_40;
-} Fn800D6580Context;
+} RouteNodesOrderByDistanceContext;
 
-typedef struct Fn800D6580Node {
+typedef struct RouteNodesOrderByDistanceNode {
     char pad_00[0x04];
-    struct Fn800D6580Node *link_04;
+    struct RouteNodesOrderByDistanceNode *link_04;
     char pad_08[0x0E];
     s16 rank_16;
-    Fn800D6580Vec *position_18;
-} Fn800D6580Node;
+    RouteNodesOrderByDistanceVec *position_18;
+} RouteNodesOrderByDistanceNode;
 
-extern Fn800D6580Context *player_actor;
+extern RouteNodesOrderByDistanceContext *player_actor;
 
-void route_nodes_order_by_distance(Fn800D6580Node *first, Fn800D6580Node *second)
+void route_nodes_order_by_distance(RouteNodesOrderByDistanceNode *first, RouteNodesOrderByDistanceNode *second)
 {
-    Fn800D6580Vec *first_position = first->position_18;
-    Fn800D6580Context *context = player_actor;
-    Fn800D6580Vec *second_position;
+    RouteNodesOrderByDistanceVec *first_position = first->position_18;
+    RouteNodesOrderByDistanceContext *context = player_actor;
+    RouteNodesOrderByDistanceVec *second_position;
     f32 dx;
     f32 dy;
     f32 dz;

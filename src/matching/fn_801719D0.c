@@ -2,22 +2,22 @@ typedef signed char s8;
 typedef unsigned char u8;
 typedef unsigned int u32;
 
-typedef struct Fn801719D0State {
+typedef struct CharacterScreenActivateNodesState {
     u32 active;
-} Fn801719D0State;
+} CharacterScreenActivateNodesState;
 
-typedef struct Fn801719D0Node {
+typedef struct CharacterScreenActivateNodesNode {
     u8 pad_00[0x24];
-    Fn801719D0State *state_24;
-} Fn801719D0Node;
+    CharacterScreenActivateNodesState *state_24;
+} CharacterScreenActivateNodesNode;
 
-typedef struct Fn801719D0Selection {
+typedef struct CharacterScreenActivateNodesSelection {
     u8 pad_00[0x7C];
     u32 index_7C;
-} Fn801719D0Selection;
+} CharacterScreenActivateNodesSelection;
 
-extern Fn801719D0Node *menu_screen_table[];
-extern Fn801719D0Selection menu_page_records;
+extern CharacterScreenActivateNodesNode *menu_screen_table[];
+extern CharacterScreenActivateNodesSelection menu_page_records;
 extern void field_menu_release_node_boxes_and_modes(void);
 extern int field_menu_feature_always_on(void);
 

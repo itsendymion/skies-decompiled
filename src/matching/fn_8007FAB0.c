@@ -4,40 +4,40 @@ typedef unsigned char u8;
 typedef unsigned int u32;
 typedef int s32;
 
-typedef struct Fn8007FAB0State {
+typedef struct BattleSlotResolveCommandAgainstTargetState {
     u32 state_00;
     char pad_04[2];
     s16 value_06;
     char pad_08[0x18];
-} Fn8007FAB0State;
+} BattleSlotResolveCommandAgainstTargetState;
 
-typedef struct Fn8007FAB0Inner {
+typedef struct BattleSlotResolveCommandAgainstTargetInner {
     char pad_00[4];
     u32 flags_04;
     char pad_08[0x48];
     s8 state_50;
-} Fn8007FAB0Inner;
+} BattleSlotResolveCommandAgainstTargetInner;
 
-typedef struct Fn8007FAB0Outer {
+typedef struct BattleSlotResolveCommandAgainstTargetOuter {
     char pad_00[0x24];
-    Fn8007FAB0Inner *inner_24;
-} Fn8007FAB0Outer;
+    BattleSlotResolveCommandAgainstTargetInner *inner_24;
+} BattleSlotResolveCommandAgainstTargetOuter;
 
-typedef struct Fn8007FAB0Record {
+typedef struct BattleSlotResolveCommandAgainstTargetRecord {
     char pad_00[0x1C];
     u32 flags_1C;
-} Fn8007FAB0Record;
+} BattleSlotResolveCommandAgainstTargetRecord;
 
-typedef struct Fn8007FAB0Slot {
+typedef struct BattleSlotResolveCommandAgainstTargetSlot {
     char pad_00[9];
     u8 field_09;
     char pad_0A[6];
-} Fn8007FAB0Slot;
+} BattleSlotResolveCommandAgainstTargetSlot;
 
-extern Fn8007FAB0State battle_command_records[];
-extern Fn8007FAB0Outer *battle_piece_tasks[];
-extern Fn8007FAB0Slot battle_slots[];
-extern Fn8007FAB0Record *battle_members[];
+extern BattleSlotResolveCommandAgainstTargetState battle_command_records[];
+extern BattleSlotResolveCommandAgainstTargetOuter *battle_piece_tasks[];
+extern BattleSlotResolveCommandAgainstTargetSlot battle_slots[];
+extern BattleSlotResolveCommandAgainstTargetRecord *battle_members[];
 
 extern s32 battle_weapon_class_byte(s32 index);
 extern s32 battle_move_targeting_code(s32 index);

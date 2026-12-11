@@ -3,7 +3,7 @@ typedef signed int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn80212084Global {
+typedef struct ScriptRumbleStateResetGlobal {
     u8 pad_0000[0x828];
     s32 handle;
     s32 field_082C;
@@ -16,9 +16,9 @@ typedef struct Fn80212084Global {
     u8 field_0C4A;
     u8 field_0C4B;
     u8 field_0C4C;
-} Fn80212084Global;
+} ScriptRumbleStateResetGlobal;
 
-extern Fn80212084Global field_script_state;
+extern ScriptRumbleStateResetGlobal field_script_state;
 extern s32 active_pad_index;
 extern s32 rumble_channel_available(s32 handle);
 extern void rumble_stop_and_clear(s32 handle);
@@ -26,7 +26,7 @@ extern void *memset(void *destination, s32 value, u32 size);
 
 void script_rumble_state_reset(void)
 {
-    Fn80212084Global *global;
+    ScriptRumbleStateResetGlobal *global;
     s32 handle;
 
     if (rumble_channel_available(active_pad_index) != 0) {

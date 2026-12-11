@@ -4,7 +4,7 @@ typedef signed int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn80132458Record {
+typedef struct ShipThirdPanelTaskRecord {
     s8 phase_00;
     s8 pad_01;
     s8 field_02;
@@ -37,40 +37,40 @@ typedef struct Fn80132458Record {
     u8 pad_68[4];
     void *field_6C;
     s32 field_70;
-} Fn80132458Record;
+} ShipThirdPanelTaskRecord;
 
-typedef struct Fn80132458Root {
+typedef struct ShipThirdPanelTaskRoot {
     u8 pad_00[0x24];
-    Fn80132458Record *record_24;
+    ShipThirdPanelTaskRecord *record_24;
     u32 *handles_28;
-} Fn80132458Root;
+} ShipThirdPanelTaskRoot;
 
-typedef struct Fn80132458Source {
+typedef struct ShipThirdPanelTaskSource {
     u8 pad_00[0x20];
     void *value_20;
-} Fn80132458Source;
+} ShipThirdPanelTaskSource;
 
-typedef struct Fn80132458Owner {
+typedef struct ShipThirdPanelTaskOwner {
     u8 pad_00[4];
-    Fn80132458Source *source_04;
-} Fn80132458Owner;
+    ShipThirdPanelTaskSource *source_04;
+} ShipThirdPanelTaskOwner;
 
-typedef struct Fn80132458Task {
+typedef struct ShipThirdPanelTaskTask {
     u8 pad_00[0x18];
     u8 flags_18;
     u8 state_19;
-} Fn80132458Task;
+} ShipThirdPanelTaskTask;
 
-extern Fn80132458Root *ship_third_panel;
+extern ShipThirdPanelTaskRoot *ship_third_panel;
 extern void *ship_hud_sprites1;
-extern Fn80132458Owner *ship_hud_model6;
+extern ShipThirdPanelTaskOwner *ship_hud_model6;
 extern const f32 lbl_8034A5C8;
 
 extern void *arena_allocate_tracked(s32 size);
 extern u32 sprite_file_find_group(void *table, s32 index);
 extern void ship_third_panel_draw(void);
 
-void ship_third_panel_task(Fn80132458Task *task)
+void ship_third_panel_task(ShipThirdPanelTaskTask *task)
 {
     switch (task->state_19) {
     case 0:

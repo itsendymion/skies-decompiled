@@ -4,23 +4,23 @@ typedef unsigned char u8;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn8016BF54Item {
+typedef struct CameraAnglePanelDisplayItem {
     u8 pad_00[0x14];
     f32 x_14;
     f32 y_18;
-} Fn8016BF54Item;
+} CameraAnglePanelDisplayItem;
 
-typedef struct Fn8016BF54Arg {
-    Fn8016BF54Item *list;
+typedef struct CameraAnglePanelDisplayArg {
+    CameraAnglePanelDisplayItem *list;
     f32 x;
     f32 y;
     u32 flags;
     u32 mode;
     f32 scale_x;
     f32 scale_y;
-} Fn8016BF54Arg;
+} CameraAnglePanelDisplayArg;
 
-typedef struct Fn8016BF54Record {
+typedef struct CameraAnglePanelDisplayRecord {
     s8 visible_00;
     u8 pad_01[3];
     f32 x_04;
@@ -29,15 +29,15 @@ typedef struct Fn8016BF54Record {
     s32 rise_24;
     u8 pad_28[0x14];
     s32 drop_3C;
-} Fn8016BF54Record;
+} CameraAnglePanelDisplayRecord;
 
-typedef struct Fn8016BF54Owner {
+typedef struct CameraAnglePanelDisplayOwner {
     u8 pad_00[0x24];
-    Fn8016BF54Record *record_24;
-    Fn8016BF54Item **items_28;
-} Fn8016BF54Owner;
+    CameraAnglePanelDisplayRecord *record_24;
+    CameraAnglePanelDisplayItem **items_28;
+} CameraAnglePanelDisplayOwner;
 
-extern Fn8016BF54Owner *camera_angle_panel_node;
+extern CameraAnglePanelDisplayOwner *camera_angle_panel_node;
 extern s32 pursuer_ship_marker_angle;
 extern void *pursuer_ship_marker_texture;
 extern const f32 lbl_8034AC04;
@@ -50,10 +50,10 @@ extern const f32 lbl_8034AC2C;
 extern const f32 lbl_8034AC30;
 extern const f32 lbl_8034AC34;
 
-extern void sprite_group_draw_slot0(Fn8016BF54Arg *arg);
-extern void sprite_group_draw_slot1(Fn8016BF54Arg *arg);
-extern void sprite_group_draw_slot2(Fn8016BF54Arg *arg);
-extern void sprite_group_draw_slot3(Fn8016BF54Arg *arg);
+extern void sprite_group_draw_slot0(CameraAnglePanelDisplayArg *arg);
+extern void sprite_group_draw_slot1(CameraAnglePanelDisplayArg *arg);
+extern void sprite_group_draw_slot2(CameraAnglePanelDisplayArg *arg);
+extern void sprite_group_draw_slot3(CameraAnglePanelDisplayArg *arg);
 extern void draw_context_init_default(void *context);
 extern void draw_context_push(void *context);
 extern f32 angle_sine_16bit(s32 angle);
@@ -64,9 +64,9 @@ extern void draw_context_pop(s32 mode);
 
 void camera_angle_panel_display(void)
 {
-    Fn8016BF54Arg arg;
+    CameraAnglePanelDisplayArg arg;
     u8 context[0x2C];
-    Fn8016BF54Owner *owner;
+    CameraAnglePanelDisplayOwner *owner;
     f32 saved_x;
     f32 saved_y;
     s32 i;

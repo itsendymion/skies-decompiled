@@ -4,7 +4,7 @@ typedef unsigned short u16;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn802951D4Node {
+typedef struct MotionResolveNodeNode {
     u32 flags;
     u32 field_4;
     f32 pos[3];
@@ -16,9 +16,9 @@ typedef struct Fn802951D4Node {
     u32 field_2C;
     u32 field_30;
     f32 quat_w;
-} Fn802951D4Node;
+} MotionResolveNodeNode;
 
-typedef struct Fn802951D4Dispatch {
+typedef struct MotionResolveNodeDispatch {
     u32 field_0;
     u32 field_4;
     u32 field_8;
@@ -37,17 +37,17 @@ typedef struct Fn802951D4Dispatch {
     s32 (*read_scale)(f32 *);
     s32 (*read_rot)(f32 *);
     s32 (*read_short_angles)(s16 *);
-} Fn802951D4Dispatch;
+} MotionResolveNodeDispatch;
 
-extern Fn802951D4Dispatch *motion_dispatch;
+extern MotionResolveNodeDispatch *motion_dispatch;
 extern s32 motion_has_visibility;
 extern u16 motion_node_visibility;
 
 extern s32 motion_read_s16_nearest(void *arg0);
 extern void motion_step_record(void);
 
-s32 motion_resolve_node(Fn802951D4Node *node, f32 *pos, s32 *angles, f32 *scale, f32 *rot) {
-    Fn802951D4Dispatch *state;
+s32 motion_resolve_node(MotionResolveNodeNode *node, f32 *pos, s32 *angles, f32 *scale, f32 *rot) {
+    MotionResolveNodeDispatch *state;
     s32 (*read_angles)(s32 *);
     s32 (*read_short_angles)(s16 *);
     s32 (*read_rot)(f32 *);

@@ -1,18 +1,18 @@
-typedef struct Fn8015F180Child {
+typedef struct ActorScriptTargetChild {
     char pad_0[8];
     void *value;
-} Fn8015F180Child;
+} ActorScriptTargetChild;
 
-typedef struct Fn8015F180Root {
+typedef struct ActorScriptTargetRoot {
     char pad_0[0x1d8];
-    Fn8015F180Child *child;
-} Fn8015F180Root;
+    ActorScriptTargetChild *child;
+} ActorScriptTargetRoot;
 
 /*
  * Returns the actor's script target (+0x1D8 -> +0x08), or the actor itself.
  */
-void *actor_script_target(Fn8015F180Root *root) {
-    Fn8015F180Child *child = root->child;
+void *actor_script_target(ActorScriptTargetRoot *root) {
+    ActorScriptTargetChild *child = root->child;
 
     if (child == 0) {
         return root;

@@ -15,13 +15,13 @@ typedef struct Vec3s32 {
     s32 z;
 } Vec3s32;
 
-typedef struct Resource80222838 Resource80222838;
+typedef struct CollisionListUpdateWorldResource CollisionListUpdateWorldResource;
 
-typedef struct ResourceEntry80222838 {
+typedef struct CollisionListUpdateWorldResourceEntry {
     s32 type;
-} ResourceEntry80222838;
+} CollisionListUpdateWorldResourceEntry;
 
-struct Resource80222838 {
+struct CollisionListUpdateWorldResource {
     u8 pad_00[0x0C];
     s16 count_0C;
     u8 pad_0E[0x0A];
@@ -31,19 +31,19 @@ struct Resource80222838 {
     Vec3f *position2_24;
     Vec3s32 *rotation2_28;
     u8 pad_2C[0x08];
-    ResourceEntry80222838 entries_34[1];
+    CollisionListUpdateWorldResourceEntry entries_34[1];
 };
 
 extern void render_matrix_set_identity(void *matrix);
 extern void render_matrix_translate(void *matrix, f32 x, f32 y, f32 z);
 extern void render_matrix_rotate_yxz(void *matrix, s32 x, s32 y, s32 z);
 extern void *collision_shape_to_world(void *matrix, Vec3f *scale,
-                         ResourceEntry80222838 *entry);
+                         CollisionListUpdateWorldResourceEntry *entry);
 
-void collision_list_update_world(Resource80222838 *resource)
+void collision_list_update_world(CollisionListUpdateWorldResource *resource)
 {
     u8 matrix[0x40];
-    ResourceEntry80222838 *entry;
+    CollisionListUpdateWorldResourceEntry *entry;
     s32 index;
 
     render_matrix_set_identity(matrix);

@@ -4,26 +4,26 @@ typedef signed short s16;
 typedef signed int s32;
 typedef unsigned int u32;
 
-typedef struct Fn800483ECSource Fn800483ECSource;
+typedef struct BattleFragmentsCountInTreeSource BattleFragmentsCountInTreeSource;
 
-struct Fn800483ECSource {
+struct BattleFragmentsCountInTreeSource {
     u32 value_00;
     void *value_04;
     u8 padding_08[0x24];
-    Fn800483ECSource *child_2C;
-    Fn800483ECSource *child_30;
+    BattleFragmentsCountInTreeSource *child_2C;
+    BattleFragmentsCountInTreeSource *child_30;
 };
 
-typedef struct Fn800483ECNode {
+typedef struct BattleFragmentsCountInTreeNode {
     u32 count;
     void *records;
-} Fn800483ECNode;
+} BattleFragmentsCountInTreeNode;
 
 extern s32 chunk_edit_find_next_chunk(u8 kind, void *source, void **cursor,
                        void **next_cursor, s32 first, s32 arg5, s32 arg6);
 extern s32 battle_fragments_count_strip_triangles(void *entry);
 
-void battle_fragments_count_in_tree(Fn800483ECSource *source, Fn800483ECNode *node)
+void battle_fragments_count_in_tree(BattleFragmentsCountInTreeSource *source, BattleFragmentsCountInTreeNode *node)
 {
     s16 count;
     s16 index;

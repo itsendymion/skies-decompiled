@@ -2,7 +2,7 @@ typedef signed char s8;
 typedef signed short s16;
 typedef unsigned int u32;
 
-typedef struct Fn80010B64Record {
+typedef struct BattleRollHitBetweenRecordsRecord {
   char pad_00[0x1C];
   u32 flags_1C;
   char pad_20[0x66];
@@ -12,7 +12,7 @@ typedef struct Fn80010B64Record {
   s16 field_9C;
   char pad_9E[0x10];
   s16 field_AE;
-} Fn80010B64Record;
+} BattleRollHitBetweenRecordsRecord;
 
 extern char vyse_titles[];
 typedef struct {
@@ -22,7 +22,7 @@ typedef struct {
 } Slot;
 extern Slot battle_command_records[];
 extern char game_progress[];
-extern Fn80010B64Record *battle_members[];
+extern BattleRollHitBetweenRecordsRecord *battle_members[];
 
 extern int party_work_out_vyse_title(void);
 extern int game_rand(void);

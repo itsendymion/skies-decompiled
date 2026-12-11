@@ -6,57 +6,57 @@ typedef unsigned short u16;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn801AC87CPayload24 {
+typedef struct DiscoveryListDrawPagePayload24 {
     u8 pad_00[0x08];
     u32 field_08;
-} Fn801AC87CPayload24;
+} DiscoveryListDrawPagePayload24;
 
-typedef struct Fn801AC87CPayload28 {
+typedef struct DiscoveryListDrawPagePayload28 {
     f32 field_00;
     f32 x_04;
     f32 y_08;
-} Fn801AC87CPayload28;
+} DiscoveryListDrawPagePayload28;
 
-typedef struct Fn801AC87CPayload30 {
+typedef struct DiscoveryListDrawPagePayload30 {
     u8 pad_00[0x18];
     u16 page_18;
-} Fn801AC87CPayload30;
+} DiscoveryListDrawPagePayload30;
 
-typedef struct Fn801AC87CTask {
+typedef struct DiscoveryListDrawPageTask {
     u8 pad_00[0x24];
-    Fn801AC87CPayload24 *payload_24;
-    Fn801AC87CPayload28 *payload_28;
+    DiscoveryListDrawPagePayload24 *payload_24;
+    DiscoveryListDrawPagePayload28 *payload_28;
     u8 pad_2c[0x04];
-    Fn801AC87CPayload30 *payload_30;
-} Fn801AC87CTask;
+    DiscoveryListDrawPagePayload30 *payload_30;
+} DiscoveryListDrawPageTask;
 
-typedef struct Fn801AC87CSlot {
+typedef struct DiscoveryListDrawPageSlot {
     s8 kind_00;
     s8 flag_01;
     s16 index_02;
     u8 pad_04[0x02];
-} Fn801AC87CSlot;
+} DiscoveryListDrawPageSlot;
 
-typedef struct Fn801AC87CState {
+typedef struct DiscoveryListDrawPageState {
     u8 pad_00[0x06];
     u16 count_06;
-    Fn801AC87CSlot slots_08[1];
-} Fn801AC87CState;
+    DiscoveryListDrawPageSlot slots_08[1];
+} DiscoveryListDrawPageState;
 
-typedef struct Fn801AC87CRoot {
+typedef struct DiscoveryListDrawPageRoot {
     u8 pad_00[0x2c];
-    Fn801AC87CState *state_2c;
-} Fn801AC87CRoot;
+    DiscoveryListDrawPageState *state_2c;
+} DiscoveryListDrawPageRoot;
 
-typedef struct Fn801AC87CEntry {
+typedef struct DiscoveryListDrawPageEntry {
     u8 pad_00[0x04];
     void *text_04;
     u8 pad_08[0x20];
-} Fn801AC87CEntry;
+} DiscoveryListDrawPageEntry;
 
-extern Fn801AC87CRoot *shop_screen_task;
+extern DiscoveryListDrawPageRoot *shop_screen_task;
 extern void *lbl_802EC04C[];
-extern Fn801AC87CEntry discovery_entries[];
+extern DiscoveryListDrawPageEntry discovery_entries[];
 extern const f32 lbl_8034B8D4;
 extern const f32 lbl_8034B8D8;
 extern const f32 lbl_8034B8DC;
@@ -68,7 +68,7 @@ extern void text_queue_number(s32 x, s32 y, s32 value, s32 format);
 extern void *discovery_choose_description(u16 index);
 extern s32 discovery_entry_text(u16 index, u16 kind);
 
-void discovery_list_draw_page(Fn801AC87CTask *self)
+void discovery_list_draw_page(DiscoveryListDrawPageTask *self)
 {
     s32 index;
     s32 i;

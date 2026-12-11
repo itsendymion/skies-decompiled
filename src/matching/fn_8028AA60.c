@@ -1,19 +1,19 @@
 typedef unsigned int u32;
 
-typedef struct Fn8028AA60State {
+typedef struct ChunkCpuDrawTreeLitBank2State {
     u32 flags;
-} Fn8028AA60State;
+} ChunkCpuDrawTreeLitBank2State;
 
 extern int light_bank2[];
 extern int draw_pass;
 extern int motion_tree_scan_enabled;
 
-void chunk_cpu_walk_tree_without_motion(Fn8028AA60State* arg0, void (*arg1)(void));
+void chunk_cpu_walk_tree_without_motion(ChunkCpuDrawTreeLitBank2State* arg0, void (*arg1)(void));
 void chunk_cpu_draw_model_lit_bank2(void);
 void chunk_gpu_draw_model_bank2(void);
 void chunk_scan_note_tree_features(void *state);
 
-void chunk_cpu_draw_tree_lit_bank2(Fn8028AA60State* arg0) {
+void chunk_cpu_draw_tree_lit_bank2(ChunkCpuDrawTreeLitBank2State* arg0) {
     u32 flags;
 
     light_bank2[0] = 1;

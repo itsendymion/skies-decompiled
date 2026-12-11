@@ -11,7 +11,7 @@ typedef struct Vec3f {
     f32 z;
 } Vec3f;
 
-typedef struct State800136DC {
+typedef struct BattleCameraTargetTaskState {
     s8 mode_00;
     s8 previous_mode_01;
     s16 selected_02;
@@ -22,51 +22,51 @@ typedef struct State800136DC {
     u8 index_2E;
     u8 pad_2F;
     s16 substate_30;
-} State800136DC;
+} BattleCameraTargetTaskState;
 
-typedef struct Inner800136DC {
+typedef struct BattleCameraTargetTaskInner {
     u8 pad_00[0x20];
     Vec3f current_20;
     Vec3f context_2C;
     Vec3f previous_38;
     u8 pad_44[0x24];
     u32 flags_68;
-    State800136DC *state_6C;
-} Inner800136DC;
+    BattleCameraTargetTaskState *state_6C;
+} BattleCameraTargetTaskInner;
 
-typedef struct Object800136DC {
+typedef struct BattleCameraTargetTaskObject {
     u8 pad_00[0x18];
     u8 flags_18;
     u8 lifecycle_19;
     u8 pad_1A[0xA];
-    Inner800136DC *inner_24;
-} Object800136DC;
+    BattleCameraTargetTaskInner *inner_24;
+} BattleCameraTargetTaskObject;
 
-typedef struct ActorData800136DC {
+typedef struct BattleCameraTargetTaskActorData {
     u8 pad_00[0xF0];
     u32 flags_F0;
     u8 pad_F4[0x70];
     f32 value_164;
     u8 pad_168[0x84];
     u32 flags_1EC;
-} ActorData800136DC;
+} BattleCameraTargetTaskActorData;
 
-typedef struct ActorBody800136DC {
+typedef struct BattleCameraTargetTaskActorBody {
     u8 pad_00[0x4C];
-    ActorData800136DC *data_4C;
-} ActorBody800136DC;
+    BattleCameraTargetTaskActorData *data_4C;
+} BattleCameraTargetTaskActorBody;
 
-typedef struct Actor800136DC {
+typedef struct BattleCameraTargetTaskActor {
     u8 pad_00[0x24];
-    ActorBody800136DC *body_24;
-} Actor800136DC;
+    BattleCameraTargetTaskActorBody *body_24;
+} BattleCameraTargetTaskActor;
 
-typedef struct ActorLoop800136DC {
+typedef struct BattleCameraTargetTaskActorLoop {
     s8 index;
-    Actor800136DC **position;
-} ActorLoop800136DC;
+    BattleCameraTargetTaskActor **position;
+} BattleCameraTargetTaskActorLoop;
 
-typedef struct Global800136DC {
+typedef struct BattleCameraTargetTaskGlobal {
     u8 pad_000[0x40];
     void *primary_040;
     void *secondary_044;
@@ -82,16 +82,16 @@ typedef struct Global800136DC {
     f32 height_160;
     u8 pad_164[0x36];
     s16 mode_19A;
-} Global800136DC;
+} BattleCameraTargetTaskGlobal;
 
-typedef struct FlagRecord800136DC {
+typedef struct BattleCameraTargetTaskFlagRecord {
     u8 pad_00[0x20];
     u32 flags_20;
-} FlagRecord800136DC;
+} BattleCameraTargetTaskFlagRecord;
 
-extern Global800136DC battle_camera_globals;
-extern Actor800136DC *battle_character_tasks[14];
-extern FlagRecord800136DC lbl_8030A6D4[4];
+extern BattleCameraTargetTaskGlobal battle_camera_globals;
+extern BattleCameraTargetTaskActor *battle_character_tasks[14];
+extern BattleCameraTargetTaskFlagRecord lbl_8030A6D4[4];
 extern void *lbl_80347394;
 extern u32 current_battle_phase;
 extern s32 battle_mode_state;
@@ -99,19 +99,19 @@ extern const f32 lbl_803481B8;
 extern const f32 lbl_80348210;
 
 extern void battle_mode_history_and_colours(s8 mode, s8 update);
-extern void battle_camera_setup_sequence_step(Object800136DC *object);
-extern void battle_camera_overview(Object800136DC *object);
-extern void battle_camera_idle_drift(Object800136DC *object);
-extern void battle_camera_target_mode(Object800136DC *object);
-extern void battle_camera_select_behaviour(Object800136DC *object);
-extern void battle_camera_overview_mode(Object800136DC *object);
+extern void battle_camera_setup_sequence_step(BattleCameraTargetTaskObject *object);
+extern void battle_camera_overview(BattleCameraTargetTaskObject *object);
+extern void battle_camera_idle_drift(BattleCameraTargetTaskObject *object);
+extern void battle_camera_target_mode(BattleCameraTargetTaskObject *object);
+extern void battle_camera_select_behaviour(BattleCameraTargetTaskObject *object);
+extern void battle_camera_overview_mode(BattleCameraTargetTaskObject *object);
 extern void battle_characters_bounding_square(Vec3f *vector, f32 *first, f32 *second, int mode);
 extern void battle_vector_copy(Vec3f *source, Vec3f *destination);
 extern void battle_random_camera_angle(f32 *value);
 extern void vector_z_rotate_by_mode(Vec3f *value, s8 mode, f32 x, f32 z, f32 y);
 extern void direction_angles_from_a_to_b(Vec3f *context, Vec3f *previous, Vec3f *current);
 extern void battle_camera_install_body(int index, void *payload);
-extern void battle_camera_proximity_speed_limit(int arg0, int arg1, int arg2);
+extern void battle_camera_fade_characters_near_eye(int arg0, int arg1, int arg2);
 extern void battle_status_window_reset_forward(void);
 extern void battle_vector_copy_words(u32 *source, u32 *destination);
 extern void battle_slots_refresh_unless_suppressed(void);
@@ -119,13 +119,13 @@ extern int battle_mld_all_released(void);
 extern u8 battle_character_pick_random_by_class(int value);
 extern void battle_resources_finish_cleanup(void);
 extern void battle_party_start_turn_poses(u8 index);
-extern void arena_free_list0_clone(State800136DC *state);
+extern void arena_free_list0_clone(BattleCameraTargetTaskState *state);
 
-void battle_camera_target_task(Object800136DC *object)
+void battle_camera_target_task(BattleCameraTargetTaskObject *object)
 {
-    ActorLoop800136DC actors;
-    Inner800136DC *inner = object->inner_24;
-    State800136DC *state = inner->state_6C;
+    BattleCameraTargetTaskActorLoop actors;
+    BattleCameraTargetTaskInner *inner = object->inner_24;
+    BattleCameraTargetTaskState *state = inner->state_6C;
 
     switch (object->lifecycle_19) {
     case 0: {
@@ -182,7 +182,7 @@ void battle_camera_target_task(Object800136DC *object)
             {
             Vec3f *working;
             Vec3f *previous_again;
-            Inner800136DC *case_inner;
+            BattleCameraTargetTaskInner *case_inner;
             case_inner = object->inner_24;
             state = case_inner->state_6C;
             switch (state->substate_30) {
@@ -219,13 +219,13 @@ void battle_camera_target_task(Object800136DC *object)
                 break;
             }
             case 1:
-                battle_camera_proximity_speed_limit(-1, -1, 0);
+                battle_camera_fade_characters_near_eye(-1, -1, 0);
                 break;
             }
             {
                 f32 saved_distance = state->distance_0C;
                 f32 saved_height = state->height_08;
-                Global800136DC *globals = &battle_camera_globals;
+                BattleCameraTargetTaskGlobal *globals = &battle_camera_globals;
                 globals->mode_19A = 11;
                 globals->distance_110 = saved_distance;
                 battle_vector_copy(&case_inner->previous_38, &globals->target_0C0);
@@ -245,9 +245,9 @@ void battle_camera_target_task(Object800136DC *object)
                 actors.position = &battle_character_tasks[actors.index];
                 for (; actors.index < 14;
                      actors.position++, actors.index++) {
-                    Actor800136DC *actor = *actors.position;
+                    BattleCameraTargetTaskActor *actor = *actors.position;
                     if (actor != 0) {
-                        ActorData800136DC *data = actor->body_24->data_4C;
+                        BattleCameraTargetTaskActorData *data = actor->body_24->data_4C;
                         if (!(data->flags_F0 & 0x80000000U)) {
                             data->value_164 = lbl_803481B8;
                             data->flags_1EC |= 0x20000000U;
@@ -255,7 +255,7 @@ void battle_camera_target_task(Object800136DC *object)
                     }
                 }
             }
-            battle_camera_proximity_speed_limit(-1, -1, 0);
+            battle_camera_fade_characters_near_eye(-1, -1, 0);
             break;
         case 7:
             if (!(battle_camera_globals.flags_048 & 0x08000000U)) {
@@ -268,9 +268,9 @@ void battle_camera_target_task(Object800136DC *object)
                 actors.position = &battle_character_tasks[actors.index];
                 for (; actors.index < 14;
                      actors.position++, actors.index++) {
-                    Actor800136DC *actor = *actors.position;
+                    BattleCameraTargetTaskActor *actor = *actors.position;
                     if (actor != 0) {
-                        ActorData800136DC *data = actor->body_24->data_4C;
+                        BattleCameraTargetTaskActorData *data = actor->body_24->data_4C;
                         if (!(data->flags_F0 & 0x80000000U)) {
                             data->value_164 = lbl_803481B8;
                             data->flags_1EC |= 0x20000000U;
@@ -278,13 +278,13 @@ void battle_camera_target_task(Object800136DC *object)
                     }
                 }
             }
-            battle_camera_proximity_speed_limit(-1, -1, 1);
+            battle_camera_fade_characters_near_eye(-1, -1, 1);
             battle_slots_refresh_unless_suppressed();
             break;
         case 2:
             battle_camera_select_behaviour(object);
             if (battle_camera_globals.primary_040 == 0) {
-                battle_camera_proximity_speed_limit(-1, -1, 0);
+                battle_camera_fade_characters_near_eye(-1, -1, 0);
             }
             break;
         case 5:
@@ -307,9 +307,9 @@ void battle_camera_target_task(Object800136DC *object)
                     actors.position = &battle_character_tasks[actors.index];
                     for (; actors.index < 14;
                          actors.position++, actors.index++) {
-                        Actor800136DC *actor = *actors.position;
+                        BattleCameraTargetTaskActor *actor = *actors.position;
                         if (actor != 0) {
-                            ActorData800136DC *data = actor->body_24->data_4C;
+                            BattleCameraTargetTaskActorData *data = actor->body_24->data_4C;
                             data->value_164 = lbl_803481B8;
                             data->flags_1EC |= 0x20000000U;
                         }
@@ -317,7 +317,7 @@ void battle_camera_target_task(Object800136DC *object)
                 }
                 /* fall through */
             case 2:
-                battle_camera_proximity_speed_limit(state->index_2E, -1, 1);
+                battle_camera_fade_characters_near_eye(state->index_2E, -1, 1);
                 break;
             }
             battle_vector_copy(&battle_camera_globals.current_04C, &inner->current_20);
@@ -334,7 +334,7 @@ void battle_camera_target_task(Object800136DC *object)
             case 1:
                 break;
             }
-            battle_camera_proximity_speed_limit(-1, -1, 0);
+            battle_camera_fade_characters_near_eye(-1, -1, 0);
             break;
         case 9:
             battle_camera_overview_mode(object);
@@ -345,7 +345,7 @@ void battle_camera_target_task(Object800136DC *object)
                 battle_vector_copy(&battle_camera_globals.current_04C, &inner->current_20);
                 battle_vector_copy(&battle_camera_globals.previous_058, &inner->previous_38);
                 battle_vector_copy_words(battle_camera_globals.context_064, (u32 *)&inner->context_2C);
-                battle_camera_proximity_speed_limit(-1, -1, 0);
+                battle_camera_fade_characters_near_eye(-1, -1, 0);
                 battle_status_window_reset_forward();
                 break;
             default:

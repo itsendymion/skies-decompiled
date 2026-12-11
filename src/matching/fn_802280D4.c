@@ -1,44 +1,44 @@
 typedef signed int s32;
 typedef unsigned int u32;
 
-typedef struct Fn802280D4Child {
+typedef struct TextureCacheReleaseAllButCaptureChild {
     u32 field_00;
-} Fn802280D4Child;
+} TextureCacheReleaseAllButCaptureChild;
 
-typedef struct Fn802280D4State {
+typedef struct TextureCacheReleaseAllButCaptureState {
     s32 field_00;
     s32 field_04;
     s32 field_08;
-    Fn802280D4Child *child_0C;
+    TextureCacheReleaseAllButCaptureChild *child_0C;
     s32 field_10;
     s32 field_14;
-} Fn802280D4State;
+} TextureCacheReleaseAllButCaptureState;
 
-typedef struct Fn802280D4ListNode {
+typedef struct TextureCacheReleaseAllButCaptureListNode {
     unsigned char pad_00[0x30];
-    struct Fn802280D4ListNode *next_30;
-} Fn802280D4ListNode;
+    struct TextureCacheReleaseAllButCaptureListNode *next_30;
+} TextureCacheReleaseAllButCaptureListNode;
 
-extern Fn802280D4State *texture_cache_records;
+extern TextureCacheReleaseAllButCaptureState *texture_cache_records;
 extern s32 text_heap;
 extern s32 render_texture_live_count;
 extern s32 texture_serial;
 extern s32 loaded_texture_count;
-extern Fn802280D4ListNode *loaded_texture_list;
+extern TextureCacheReleaseAllButCaptureListNode *loaded_texture_list;
 
-extern s32 render_texture_free_slot_image(Fn802280D4State *state);
-extern void texture_cache_clear_record(Fn802280D4State *state);
+extern s32 render_texture_free_slot_image(TextureCacheReleaseAllButCaptureState *state);
+extern void texture_cache_clear_record(TextureCacheReleaseAllButCaptureState *state);
 extern void heap_free(s32 heap, void *allocation);
 
 void texture_cache_release_all_but_capture(void) {
     u32 scratchWord = -0x10;
     s32 index = 0;
-    Fn802280D4State *state = texture_cache_records;
+    TextureCacheReleaseAllButCaptureState *state = texture_cache_records;
     s32 last = -1;
-    Fn802280D4ListNode *node;
+    TextureCacheReleaseAllButCaptureListNode *node;
 
     do {
-        Fn802280D4Child *child = state->child_0C;
+        TextureCacheReleaseAllButCaptureChild *child = state->child_0C;
 
         if (child != 0) {
             u32 value = child->field_00;
@@ -61,7 +61,7 @@ void texture_cache_release_all_but_capture(void) {
         while (node != 0) {
             scratchWord = (u32)node->next_30;
             heap_free(text_heap, node);
-            node = (Fn802280D4ListNode *)scratchWord;
+            node = (TextureCacheReleaseAllButCaptureListNode *)scratchWord;
         }
         loaded_texture_list = 0;
     }

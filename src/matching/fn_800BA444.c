@@ -3,16 +3,16 @@ typedef unsigned int u32;
 typedef float f32;
 typedef short s16;
 
-typedef struct Fn800BA444Node Fn800BA444Node;
+typedef struct PutmodelExDrawSpriteAfterimagesNode PutmodelExDrawSpriteAfterimagesNode;
 
-typedef struct Fn800BA444Output {
+typedef struct PutmodelExDrawSpriteAfterimagesOutput {
     f32 value_00;
     f32 value_04;
     u8 pad_08[0x0c];
     u8 value_14;
-} Fn800BA444Output;
+} PutmodelExDrawSpriteAfterimagesOutput;
 
-struct Fn800BA444Node {
+struct PutmodelExDrawSpriteAfterimagesNode {
     u8 pad_00[0x18];
     f32 value_18;
     f32 value_1c;
@@ -22,15 +22,15 @@ struct Fn800BA444Node {
     u8 pad_2c[0x2];
     s16 value_2e;
     u8 pad_30[0x4];
-    Fn800BA444Node *next_34;
+    PutmodelExDrawSpriteAfterimagesNode *next_34;
 };
 
-typedef struct Fn800BA444Owner {
+typedef struct PutmodelExDrawSpriteAfterimagesOwner {
     u8 pad_000[0x260];
-    Fn800BA444Node *nodes_260;
-} Fn800BA444Owner;
+    PutmodelExDrawSpriteAfterimagesNode *nodes_260;
+} PutmodelExDrawSpriteAfterimagesOwner;
 
-typedef struct Fn800BA444Context {
+typedef struct PutmodelExDrawSpriteAfterimagesContext {
     u8 pad_000[0x70];
     u8 output_070[0x15];
     u8 pad_085[0x8b];
@@ -38,24 +38,24 @@ typedef struct Fn800BA444Context {
     u8 pad_112[0x6];
     u32 color_118;
     f32 gate_11c;
-} Fn800BA444Context;
+} PutmodelExDrawSpriteAfterimagesContext;
 
 extern const f32 lbl_80348F80;
 extern void fog_set_linear(u32 color, f32 scale);
 extern u8 negative_float_to_alpha(f32 value);
-extern void effect_quad_draw_offset(Fn800BA444Output *output, Fn800BA444Node *node,
+extern void effect_quad_draw_offset(PutmodelExDrawSpriteAfterimagesOutput *output, PutmodelExDrawSpriteAfterimagesNode *node,
                         void *payload);
 extern void arena_free_list0(void *resource);
 extern void fog_turn_off(void);
 
-void putmodel_ex_draw_sprite_afterimages(Fn800BA444Owner *owner, Fn800BA444Context *context) {
-    Fn800BA444Output *output;
-    Fn800BA444Node *current;
-    Fn800BA444Node *previous;
-    Fn800BA444Node *next;
+void putmodel_ex_draw_sprite_afterimages(PutmodelExDrawSpriteAfterimagesOwner *owner, PutmodelExDrawSpriteAfterimagesContext *context) {
+    PutmodelExDrawSpriteAfterimagesOutput *output;
+    PutmodelExDrawSpriteAfterimagesNode *current;
+    PutmodelExDrawSpriteAfterimagesNode *previous;
+    PutmodelExDrawSpriteAfterimagesNode *next;
 
     previous = 0;
-    output = (Fn800BA444Output *)context->output_070;
+    output = (PutmodelExDrawSpriteAfterimagesOutput *)context->output_070;
     current = owner->nodes_260;
     if (context->gate_11c != lbl_80348F80) {
         fog_set_linear(context->color_118, context->gate_11c);

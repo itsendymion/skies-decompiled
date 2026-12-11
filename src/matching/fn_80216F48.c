@@ -2,36 +2,36 @@ typedef signed int s32;
 typedef unsigned char u8;
 typedef unsigned int u32;
 
-typedef struct Fn80216F48Stream {
+typedef struct SoundHandleIsPlayingStream {
     u8 used_00;
     u8 pad_01[3];
     u32 id_04;
     u8 pad_08[0x68];
     s32 playing_70;
     u8 pad_74[0x0C];
-} Fn80216F48Stream;
+} SoundHandleIsPlayingStream;
 
-typedef struct Fn80216F48Pool {
-    Fn80216F48Stream slots_00[4];
+typedef struct SoundHandleIsPlayingPool {
+    SoundHandleIsPlayingStream slots_00[4];
     u32 next_200;
     u32 saved_interrupts_204;
     u32 lock_depth_208;
-} Fn80216F48Pool;
+} SoundHandleIsPlayingPool;
 
-typedef struct Fn80216F48Slot {
+typedef struct SoundHandleIsPlayingSlot {
     u32 handle_00;
     s32 index_04;
     s32 age_08;
     s32 state_0C;
     u8 volume_10;
     u8 pad_11[3];
-} Fn80216F48Slot;
+} SoundHandleIsPlayingSlot;
 
 /* Two of the stream module's translation-unit-local objects (the stream slot
  * pool and the six playback slots); with only two referenced objects retail
  * addresses them by name. */
-static Fn80216F48Pool audio_stream_pool;
-static Fn80216F48Slot sound_effect_slots[6];
+static SoundHandleIsPlayingPool audio_stream_pool;
+static SoundHandleIsPlayingSlot sound_effect_slots[6];
 
 extern u32 audio_stream_channel_handles[2];
 extern u32 music_sequence_handle;
@@ -40,14 +40,14 @@ extern u32 OSDisableInterrupts(void);
 extern void OSRestoreInterrupts(u32 enabled);
 extern u32 fn_8026DB6C(u32 handle);
 
-static inline void lock_pool(Fn80216F48Pool *pool)
+static inline void lock_pool(SoundHandleIsPlayingPool *pool)
 {
     if (pool->lock_depth_208++ == 0) {
         audio_stream_pool.saved_interrupts_204 = OSDisableInterrupts();
     }
 }
 
-static inline void unlock_pool(Fn80216F48Pool *pool)
+static inline void unlock_pool(SoundHandleIsPlayingPool *pool)
 {
     if (pool->lock_depth_208 != 0) {
         if (--pool->lock_depth_208 == 0) {
@@ -89,7 +89,7 @@ u32 sound_handle_is_playing(u32 handle)
 {
     u32 id;
     u32 result;
-    Fn80216F48Slot *slot;
+    SoundHandleIsPlayingSlot *slot;
     s32 i;
 
     if (handle == 1) {

@@ -4,39 +4,39 @@ typedef signed int s32;
 typedef unsigned char u8;
 typedef float f32;
 
-typedef struct Fn8008178CShip {
+typedef struct BattlePieceTryMoveFootprintShip {
     u8 pad_00[0xAC];
     s8 size_AC;
-} Fn8008178CShip;
+} BattlePieceTryMoveFootprintShip;
 
-typedef struct Fn8008178CPiece {
+typedef struct BattlePieceTryMoveFootprintPiece {
     u8 pad_00[0x0C];
     s8 x_0C;
     s8 y_0D;
     s8 previous_x_0E;
     s8 previous_y_0F;
-} Fn8008178CPiece;
+} BattlePieceTryMoveFootprintPiece;
 
 
-typedef struct Fn8008178CPlacement {
+typedef struct BattlePieceTryMoveFootprintPlacement {
     f32 x_00;
     f32 y_04;
     u8 pad_08[8];
-} Fn8008178CPlacement;
+} BattlePieceTryMoveFootprintPlacement;
 
-typedef struct Fn8008178CBoard {
+typedef struct BattlePieceTryMoveFootprintBoard {
     u8 pad_00[0x1C];
-    Fn8008178CPlacement slots_1C[8];
-} Fn8008178CBoard;
+    BattlePieceTryMoveFootprintPlacement slots_1C[8];
+} BattlePieceTryMoveFootprintBoard;
 
-extern Fn8008178CShip *battle_members[];
+extern BattlePieceTryMoveFootprintShip *battle_members[];
 extern s8 *board_grid;
-extern Fn8008178CBoard battle_setup;
+extern BattlePieceTryMoveFootprintBoard battle_setup;
 
 extern f32 battle_board_cell_position(s8 x, s8 size);
 extern f32 battle_board_cell_coordinate(s8 y, s8 size);
 
-s32 battle_piece_try_move_footprint(Fn8008178CPiece *piece, s8 x, s8 y, s16 slot)
+s32 battle_piece_try_move_footprint(BattlePieceTryMoveFootprintPiece *piece, s8 x, s8 y, s16 slot)
 {
     s32 i;
     s32 j;

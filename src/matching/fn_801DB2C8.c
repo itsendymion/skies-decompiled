@@ -3,39 +3,39 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
 
-typedef struct Fn801DB2C8Resource {
+typedef struct ModelLoadBackgroundTaskResource {
     u8 data_00[0x10];
     u32 tableOffset_10;
-} Fn801DB2C8Resource;
+} ModelLoadBackgroundTaskResource;
 
-typedef struct Fn801DB2C8State {
+typedef struct ModelLoadBackgroundTaskState {
     void *operation_00;
     char *name_04;
-    Fn801DB2C8Resource *resource_08;
+    ModelLoadBackgroundTaskResource *resource_08;
     s32 scanIndex_0C;
     s32 cancel_10;
     s32 status_14;
     s32 completion_18;
     u16 value_1C;
-} Fn801DB2C8State;
+} ModelLoadBackgroundTaskState;
 
-typedef struct Fn801DB2C8Task {
+typedef struct ModelLoadBackgroundTaskTask {
     u8 data_00[0x18];
     u8 flags_18;
     u8 state_19;
     u8 data_1A[0xA];
-    Fn801DB2C8State *work_24;
-} Fn801DB2C8Task;
+    ModelLoadBackgroundTaskState *work_24;
+} ModelLoadBackgroundTaskTask;
 
-extern Fn801DB2C8Task *model_load_tasks[16];
+extern ModelLoadBackgroundTaskTask *model_load_tasks[16];
 extern s32 model_loads_pending;
 extern char lbl_802C44C0[];
 
 extern void *file_request_queue_read(char *name);
 extern s32 file_request_is_complete(void *operation);
-extern Fn801DB2C8Resource *file_request_take_result(void *operation);
+extern ModelLoadBackgroundTaskResource *file_request_take_result(void *operation);
 extern void file_request_cancel_owner(void *operation);
-extern s32 texture_cache_register_archive_texture(s32 index, Fn801DB2C8Resource *resource);
+extern s32 texture_cache_register_archive_texture(s32 index, ModelLoadBackgroundTaskResource *resource);
 extern void *arena_resize_any_list(void *value, u32 size);
 extern void model_load_relocate_mld(void *resource);
 extern void field_data_publish_memory(void *resource, char *name, u16 value);
@@ -43,9 +43,9 @@ extern void texture_cache_release_archive(void *resource, s32 value);
 extern void arena_free_list0_clone(void *resource);
 extern void debug_print_compiled_out(char *message, ...);
 
-void model_load_background_task(Fn801DB2C8Task *task)
+void model_load_background_task(ModelLoadBackgroundTaskTask *task)
 {
-    Fn801DB2C8State *work = task->work_24;
+    ModelLoadBackgroundTaskState *work = task->work_24;
 
     switch (task->state_19) {
     case 0:

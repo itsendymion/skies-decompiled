@@ -12,7 +12,7 @@ typedef struct Vec3f {
     f32 z;
 } Vec3f;
 
-typedef struct Fn80096DA4Defaults {
+typedef struct FieldCameraTaskDefaults {
     u8 pad00[0x10];
     f32 x;
     f32 y;
@@ -20,16 +20,16 @@ typedef struct Fn80096DA4Defaults {
     u32 a;
     u32 b;
     u32 c;
-} Fn80096DA4Defaults;
+} FieldCameraTaskDefaults;
 
-typedef struct Fn80096DA4CameraRequest {
+typedef struct FieldCameraTaskCameraRequest {
     s8 mode_00;
     u8 flag_01;
     s16 value_02;
     u8 pad_04[0x6C];
-} Fn80096DA4CameraRequest;
+} FieldCameraTaskCameraRequest;
 
-typedef struct Fn80096DA4State {
+typedef struct FieldCameraTaskState {
     s16 kind;
     s16 flags;
     u8 pad04[0x4];
@@ -44,32 +44,32 @@ typedef struct Fn80096DA4State {
     u8 pad10C[0x1C];
     void *marker_128;
     s16 field_12C;
-} Fn80096DA4State;
+} FieldCameraTaskState;
 
-typedef struct Fn80096DA4Object {
+typedef struct FieldCameraTaskObject {
     u8 pad_00[0x18];
     u8 flags_18;
     u8 state_19;
     u8 pad_1A[0x0A];
-    Fn80096DA4State *state_24;
-} Fn80096DA4Object;
+    FieldCameraTaskState *state_24;
+} FieldCameraTaskObject;
 
-extern Fn80096DA4Defaults live_camera;
-extern Fn80096DA4CameraRequest camera_request;
-extern void (*field_camera_kind_updates[])(Fn80096DA4State *);
+extern FieldCameraTaskDefaults live_camera;
+extern FieldCameraTaskCameraRequest camera_request;
+extern void (*field_camera_kind_updates[])(FieldCameraTaskState *);
 extern s16 camera_task_stopped;
 extern s16 field_camera_init_state;
 extern u8 *player_actor;
 
-extern void camera_state_init(Fn80096DA4Object *object, Fn80096DA4State *state);
-extern void camera_apply_view_request(Fn80096DA4State *state, Fn80096DA4CameraRequest *request);
-extern void camera_state_update(Fn80096DA4State *state);
+extern void camera_state_init(FieldCameraTaskObject *object, FieldCameraTaskState *state);
+extern void camera_apply_view_request(FieldCameraTaskState *state, FieldCameraTaskCameraRequest *request);
+extern void camera_state_update(FieldCameraTaskState *state);
 extern s32 camera_submit_request(Vec3f *position, void *context, const void *input);
 extern void collision_sorted_node_remove(void *resource);
 extern void arena_free_list0_clone(void *resource);
 
-void field_camera_task(Fn80096DA4Object *object) {
-    Fn80096DA4State *state = object->state_24;
+void field_camera_task(FieldCameraTaskObject *object) {
+    FieldCameraTaskState *state = object->state_24;
     s16 mode;
 
     if (camera_task_stopped != 0) {

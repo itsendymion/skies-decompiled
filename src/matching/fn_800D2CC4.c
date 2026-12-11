@@ -3,45 +3,45 @@ typedef signed int s32;
 typedef unsigned char u8;
 typedef unsigned short u16;
 
-typedef struct Fn800D2CC4List {
+typedef struct LightAreaSwitchRecordList {
     s32 count_00;
     s32 first_04;
-} Fn800D2CC4List;
+} LightAreaSwitchRecordList;
 
-typedef struct Fn800D2CC4Table {
+typedef struct LightAreaSwitchRecordTable {
     char pad_00[0x04];
     s32 id_04;
     char pad_08[0x04];
     s32 *targets_0C;
-    Fn800D2CC4List *entries_10;
+    LightAreaSwitchRecordList *entries_10;
     char pad_14[0x20];
     s32 generation_34;
-} Fn800D2CC4Table;
+} LightAreaSwitchRecordTable;
 
-typedef struct Fn800D2CC4State {
+typedef struct LightAreaSwitchRecordState {
     char pad_00[0x28];
     u16 id_28;
     u16 secondary_id_2A;
-    Fn800D2CC4Table *primary_2C;
-    Fn800D2CC4Table *current_30;
+    LightAreaSwitchRecordTable *primary_2C;
+    LightAreaSwitchRecordTable *current_30;
     void *primary_container_34;
     void *container_38;
     s32 generation_3C;
-} Fn800D2CC4State;
+} LightAreaSwitchRecordState;
 
 extern u8 fade_layer_request[];
-extern Fn800D2CC4State fade_layer_current;
+extern LightAreaSwitchRecordState fade_layer_current;
 
-extern Fn800D2CC4Table *field_record_find_from_file_twin(u16 id, void **container);
-extern Fn800D2CC4Table *field_record_find_from_file(u16 id, void **container);
+extern LightAreaSwitchRecordTable *field_record_find_from_file_twin(u16 id, void **container);
+extern LightAreaSwitchRecordTable *field_record_find_from_file(u16 id, void **container);
 extern void light_area_mark_targets(s32 generation, void *container, s32 *targets);
 
 void light_area_switch_record(void)
 {
     void *container;
     void *secondary_container;
-    Fn800D2CC4Table *table;
-    Fn800D2CC4Table *secondary;
+    LightAreaSwitchRecordTable *table;
+    LightAreaSwitchRecordTable *secondary;
     s32 id;
     void **container_slot = &fade_layer_current.container_38;
     u8 *input = fade_layer_request;

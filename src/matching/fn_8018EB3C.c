@@ -5,13 +5,13 @@ typedef unsigned char u8;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn8018EB3CText {
+typedef struct ShipStatusDrawPanelText {
     u8 pad_00[0x14];
     f32 x_14;
     f32 y_18;
-} Fn8018EB3CText;
+} ShipStatusDrawPanelText;
 
-typedef struct Fn8018EB3CMenu {
+typedef struct ShipStatusDrawPanelMenu {
     u8 pad_00[0x2C];
     f32 x_2C;
     f32 y_30;
@@ -25,20 +25,20 @@ typedef struct Fn8018EB3CMenu {
     u8 pad_84[0x8C - 0x84];
     f32 width_8C;
     f32 extra_90;
-} Fn8018EB3CMenu;
+} ShipStatusDrawPanelMenu;
 
-typedef struct Fn8018EB3CRecord {
+typedef struct ShipStatusDrawPanelRecord {
     u8 pad_00[0x20];
     s32 value_20;
-} Fn8018EB3CRecord;
+} ShipStatusDrawPanelRecord;
 
-typedef struct Fn8018EB3CGlobal {
+typedef struct ShipStatusDrawPanelGlobal {
     u8 pad_00[4];
     void *party_04;
-    Fn8018EB3CRecord *record_08;
-} Fn8018EB3CGlobal;
+    ShipStatusDrawPanelRecord *record_08;
+} ShipStatusDrawPanelGlobal;
 
-extern Fn8018EB3CGlobal menu_screen_table;
+extern ShipStatusDrawPanelGlobal menu_screen_table;
 extern void *field_menu_sprites3;
 extern const f32 lbl_8034B428;
 __declspec(section ".sdata2") extern const char lbl_8034B42C[];
@@ -46,7 +46,7 @@ __declspec(section ".sdata2") extern const char lbl_8034B42C[];
 extern s32 ship_stats_active_selectors(s8 *output);
 extern s32 ship_stats_value_1a_capped_99(void *party, s8 *selection);
 extern s32 ship_stats_value_18_capped_99(void *party, s8 *selection);
-extern Fn8018EB3CText *sprite_file_find_group(void *table, u32 index);
+extern ShipStatusDrawPanelText *sprite_file_find_group(void *table, u32 index);
 extern void sprite_group_emit_menu_fourth(void *text, f32 depth, f32 left, u32 flags_a, u32 flags_b, f32 scale, f32 amount);
 extern void menu_draw_eight_digit_number(f32 x, f32 y, f32 depth, s32 value, u32 color, s32 mode);
 extern f32 text_style_get_depth(void);
@@ -56,15 +56,15 @@ extern void text_style_set_colour(s32 color);
 extern void *text_queue_at_position(s16 x, s16 y, const char *text);
 extern void text_colour_stack_pop(s32 amount);
 
-void ship_status_draw_panel(Fn8018EB3CMenu *menu)
+void ship_status_draw_panel(ShipStatusDrawPanelMenu *menu)
 {
     s8 selection[0x18];
-    Fn8018EB3CText *text;
+    ShipStatusDrawPanelText *text;
     s16 x;
     s16 y;
     s32 text_x;
     void *party;
-    Fn8018EB3CRecord *record;
+    ShipStatusDrawPanelRecord *record;
     s32 text_y;
     f32 depth;
     f32 saved;

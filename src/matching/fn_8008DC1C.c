@@ -4,47 +4,47 @@ typedef signed int s32;
 typedef unsigned char u8;
 typedef unsigned int u32;
 
-typedef struct Fn8008DC1CStatus {
+typedef struct BattleTargetValidityForActorStatus {
     s32 type_00;
     s8 partner_04;
     u8 pad_05;
     s16 value_06;
     u8 pad_08[0x18];
-} Fn8008DC1CStatus;
+} BattleTargetValidityForActorStatus;
 
-typedef struct Fn8008DC1CData {
+typedef struct BattleTargetValidityForActorData {
     u8 pad_00[2];
     s16 id_02;
-} Fn8008DC1CData;
+} BattleTargetValidityForActorData;
 
-typedef struct Fn8008DC1CObject {
+typedef struct BattleTargetValidityForActorObject {
     u8 pad_00[0x24];
-    Fn8008DC1CData *data_24;
-} Fn8008DC1CObject;
+    BattleTargetValidityForActorData *data_24;
+} BattleTargetValidityForActorObject;
 
-typedef struct Fn8008DC1CEntity {
+typedef struct BattleTargetValidityForActorEntity {
     u8 pad_00[0x1C];
     u32 flags_1C;
-} Fn8008DC1CEntity;
+} BattleTargetValidityForActorEntity;
 
-typedef struct Fn8008DC1CMiddle {
+typedef struct BattleTargetValidityForActorMiddle {
     u8 pad_00[0x4C];
-    Fn8008DC1CData *state_4C;
-} Fn8008DC1CMiddle;
+    BattleTargetValidityForActorData *state_4C;
+} BattleTargetValidityForActorMiddle;
 
-typedef struct Fn8008DC1CActor {
+typedef struct BattleTargetValidityForActorActor {
     u8 pad_00[0x24];
-    Fn8008DC1CMiddle *middle_24;
-} Fn8008DC1CActor;
+    BattleTargetValidityForActorMiddle *middle_24;
+} BattleTargetValidityForActorActor;
 
-extern Fn8008DC1CStatus battle_command_records[];
-extern Fn8008DC1CObject *battle_piece_tasks[];
-extern Fn8008DC1CEntity *battle_members[];
+extern BattleTargetValidityForActorStatus battle_command_records[];
+extern BattleTargetValidityForActorObject *battle_piece_tasks[];
+extern BattleTargetValidityForActorEntity *battle_members[];
 extern s8 acting_battle_slot;
 
 extern u8 battle_move_targeting_code(s32 index);
 extern s32 flags_count_set_of_22(void);
-extern Fn8008DC1CActor *battle_character_find_by_id_or_first(s8 index);
+extern BattleTargetValidityForActorActor *battle_character_find_by_id_or_first(s8 index);
 
 s32 battle_target_validity_for_actor(s16 target)
 {

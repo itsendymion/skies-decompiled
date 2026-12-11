@@ -1,6 +1,6 @@
 typedef float f32;
 
-typedef struct Fn802A20DCState {
+typedef struct SimpleLight1SetColourState {
     unsigned char pad00[0xC];
     f32 neg_x;
     f32 value_y;
@@ -8,9 +8,9 @@ typedef struct Fn802A20DCState {
     f32 x;
     f32 y;
     f32 z;
-} Fn802A20DCState;
+} SimpleLight1SetColourState;
 
-extern Fn802A20DCState simple_light1_drawer;
+extern SimpleLight1SetColourState simple_light1_drawer;
 
 void simple_light1_set_colour(f32 x, f32 y, f32 z) {
     simple_light1_drawer.x = x;

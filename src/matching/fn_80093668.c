@@ -24,14 +24,14 @@ typedef struct CollisionSample {
     u8 pad_30[0x18];
 } CollisionSample;
 
-typedef struct Fn80093668Object {
+typedef struct CameraSteerAroundObjectsObject {
     u8 pad_00[0xF0];
     Vec3f position_f0;
     u8 pad_FC[0x2C];
     CollisionResource *resource_128;
     u8 pad_12C[0x9C];
     CollisionSample samples_1C8[2];
-} Fn80093668Object;
+} CameraSteerAroundObjectsObject;
 
 extern const f32 lbl_80348B58;
 extern const f32 lbl_80348B84;
@@ -70,7 +70,7 @@ static inline int collides(CollisionResource *resource)
     return (hit | -hit) >> 31;
 }
 
-s32 camera_steer_around_objects(s32 unused, s32 transform, const Vec3f *point, Fn80093668Object *object)
+s32 camera_steer_around_objects(s32 unused, s32 transform, const Vec3f *point, CameraSteerAroundObjectsObject *object)
 {
     s32 index;
     Vec3f delta;

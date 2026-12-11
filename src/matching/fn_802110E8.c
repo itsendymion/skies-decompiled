@@ -5,7 +5,7 @@ typedef unsigned int u32;
 
 typedef struct Fn802110E8Object Fn802110E8Object;
 
-typedef struct Fn802110E8Destination {
+typedef struct ScriptCommandPostObjectUnlinkedDestination {
     u8 pad_00[8];
     void *handle;
     Fn802110E8Object *object_0C;
@@ -14,18 +14,18 @@ typedef struct Fn802110E8Destination {
     u32 identifier;
     u32 taggedId;
     Fn802110E8Object *object_2C;
-} Fn802110E8Destination;
+} ScriptCommandPostObjectUnlinkedDestination;
 
-typedef struct Fn802110E8Global {
+typedef struct ScriptCommandPostObjectUnlinkedGlobal {
     u8 pad_00[8];
     s16 nextId;
-} Fn802110E8Global;
+} ScriptCommandPostObjectUnlinkedGlobal;
 
-extern Fn802110E8Global field_script_state;
+extern ScriptCommandPostObjectUnlinkedGlobal field_script_state;
 extern void *field_message_post(u32 type, u32 identifier, u32 taggedId,
                          Fn802110E8Object *object);
 
-void script_command_post_object_unlinked(Fn802110E8Destination *destination, u32 type,
+void script_command_post_object_unlinked(ScriptCommandPostObjectUnlinkedDestination *destination, u32 type,
                  u32 identifier, u32 tag, u32 instance,
                  Fn802110E8Object *object)
 {

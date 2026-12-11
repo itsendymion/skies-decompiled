@@ -2,20 +2,20 @@ typedef unsigned char u8;
 typedef unsigned int u32;
 typedef signed short s16;
 
-typedef struct Fn8017CD88Table {
+typedef struct TwoTabListInputTable {
     u8 pad_00[0x18];
     s16 first_18[5];
     s16 second_22[3];
-} Fn8017CD88Table;
+} TwoTabListInputTable;
 
-typedef struct Fn8017CD88Global {
+typedef struct TwoTabListInputGlobal {
     u8 pad_00[4];
-    Fn8017CD88Table *table;
+    TwoTabListInputTable *table;
     u8 pad_08[8];
     u8 *entries[0x100];
-} Fn8017CD88Global;
+} TwoTabListInputGlobal;
 
-extern Fn8017CD88Global menu_screen_table;
+extern TwoTabListInputGlobal menu_screen_table;
 extern u8 menu_page_records[];
 extern u8 *field_menu_root;
 extern void *lbl_80347154;
@@ -48,7 +48,7 @@ int two_tab_list_input(void)
 {
     int j; /* second loop index: its own web, ranked first */
     u8 *config;
-    Fn8017CD88Table *table;
+    TwoTabListInputTable *table;
     void *record;
     int value;
     int base;

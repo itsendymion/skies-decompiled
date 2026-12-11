@@ -6,25 +6,25 @@ typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn801D8F18Vec4 {
+typedef struct TitleMenuSetupVec4 {
     f32 x;
     f32 y;
     f32 z;
     f32 w;
-} Fn801D8F18Vec4;
+} TitleMenuSetupVec4;
 
-typedef struct Fn801D8F18Record {
+typedef struct TitleMenuSetupRecord {
     u32 flags;
-    Fn801D8F18Vec4 source;
-    Fn801D8F18Vec4 target;
-    Fn801D8F18Vec4 input;
-    Fn801D8F18Vec4 current;
+    TitleMenuSetupVec4 source;
+    TitleMenuSetupVec4 target;
+    TitleMenuSetupVec4 input;
+    TitleMenuSetupVec4 current;
     u32 duration;
     u32 elapsed;
     s32 delay;
-} Fn801D8F18Record;
+} TitleMenuSetupRecord;
 
-typedef struct Fn801D8F18Controls {
+typedef struct TitleMenuSetupControls {
     u8 flags_00;
     s8 selector;
     u8 ready_02;
@@ -38,17 +38,17 @@ typedef struct Fn801D8F18Controls {
     s32 field_0C;
     s16 selector_max;
     u16 selector_state;
-} Fn801D8F18Controls;
+} TitleMenuSetupControls;
 
-typedef struct Fn801D8F18State {
-    Fn801D8F18Controls controls;
-    Fn801D8F18Record primary;
-    Fn801D8F18Record records_a[3];
-    Fn801D8F18Record records_b[3];
+typedef struct TitleMenuSetupState {
+    TitleMenuSetupControls controls;
+    TitleMenuSetupRecord primary;
+    TitleMenuSetupRecord records_a[3];
+    TitleMenuSetupRecord records_b[3];
     u32 tick;
-} Fn801D8F18State;
+} TitleMenuSetupState;
 
-extern Fn801D8F18State *lbl_8034765C;
+extern TitleMenuSetupState *lbl_8034765C;
 extern f32 lbl_80311DF0[3];
 
 extern void stepped_values_start_four(void *record, u32 duration, s32 delay,

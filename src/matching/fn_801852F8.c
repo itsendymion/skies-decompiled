@@ -1,30 +1,30 @@
 typedef unsigned char u8;
 typedef unsigned int u32;
 
-typedef struct Fn801852F8Record {
+typedef struct FormationScreenInputRecord {
     u32 field_00;
     u32 field_04;
     u32 field_08;
     u32 field_0C;
-} Fn801852F8Record;
+} FormationScreenInputRecord;
 
-typedef struct Fn801852F8Owner {
+typedef struct FormationScreenInputOwner {
     u8 pad_00[0x24];
-    Fn801852F8Record **slot_24;
-} Fn801852F8Owner;
+    FormationScreenInputRecord **slot_24;
+} FormationScreenInputOwner;
 
-typedef struct Fn801852F8Entry {
+typedef struct FormationScreenInputEntry {
     u8 pad_00[0x24];
     u8 *payload_24;
-} Fn801852F8Entry;
+} FormationScreenInputEntry;
 
-typedef struct Fn801852F8Global {
+typedef struct FormationScreenInputGlobal {
     u8 pad_00[0x10];
-    Fn801852F8Entry *entries[0x100];
-} Fn801852F8Global;
+    FormationScreenInputEntry *entries[0x100];
+} FormationScreenInputGlobal;
 
-extern Fn801852F8Global menu_screen_table;
-extern Fn801852F8Owner *field_menu_root;
+extern FormationScreenInputGlobal menu_screen_table;
+extern FormationScreenInputOwner *field_menu_root;
 extern void *lbl_80347154;
 extern int lbl_803470C8;
 
@@ -39,7 +39,7 @@ int formation_screen_input(void)
 {
     int index;
     u8 *ui_record;
-    Fn801852F8Record *record = field_menu_root->slot_24[0];
+    FormationScreenInputRecord *record = field_menu_root->slot_24[0];
 
     formation_screen_follow_mode_change();
     if (lbl_803470C8 == 1) {

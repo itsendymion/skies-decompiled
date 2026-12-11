@@ -5,7 +5,7 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
 
-typedef struct Fn801BDEF4Entry {
+typedef struct DiscoveryEntryTextEntry {
     u8 pad_00[0x0E];
     u8 low_0E;
     u8 high_0F;
@@ -15,9 +15,9 @@ typedef struct Fn801BDEF4Entry {
     s32 text_1C;
     s32 text_20;
     u8 pad_24[4];
-} Fn801BDEF4Entry;
+} DiscoveryEntryTextEntry;
 
-extern Fn801BDEF4Entry discovery_entries[];
+extern DiscoveryEntryTextEntry discovery_entries[];
 extern u32 event_flag_bits[];
 extern u8 lbl_803473BE;
 

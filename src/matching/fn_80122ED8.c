@@ -3,60 +3,60 @@ typedef signed int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn80122ED8Vec3 {
+typedef struct ShipRopeTrailResetVec3 {
     f32 x;
     f32 y;
     f32 z;
-} Fn80122ED8Vec3;
+} ShipRopeTrailResetVec3;
 
-typedef struct Fn80122ED8Trail {
-    Fn80122ED8Vec3 points_000[50];
-    Fn80122ED8Vec3 copies_258[50];
-    Fn80122ED8Vec3 colors_4B0[50];
-    Fn80122ED8Vec3 start_708;
+typedef struct ShipRopeTrailResetTrail {
+    ShipRopeTrailResetVec3 points_000[50];
+    ShipRopeTrailResetVec3 copies_258[50];
+    ShipRopeTrailResetVec3 colors_4B0[50];
+    ShipRopeTrailResetVec3 start_708;
     u8 pad_714[0x0C];
-    Fn80122ED8Vec3 end_720;
+    ShipRopeTrailResetVec3 end_720;
     u8 pad_72C[0x10];
     void *start_object_73C;
     void *end_object_740;
-} Fn80122ED8Trail;
+} ShipRopeTrailResetTrail;
 
-typedef struct Fn80122ED8Spec {
+typedef struct ShipRopeTrailResetSpec {
     u8 pad_00[0x28];
     s32 start_mode_28;
     f32 start_offset_2C[4];
     s32 end_mode_3C;
     f32 end_offset_40[4];
-} Fn80122ED8Spec;
+} ShipRopeTrailResetSpec;
 
-typedef struct Fn80122ED8Subsystem {
+typedef struct ShipRopeTrailResetSubsystem {
     u8 pad_00[0x10];
-    Fn80122ED8Spec *spec_10;
-} Fn80122ED8Subsystem;
+    ShipRopeTrailResetSpec *spec_10;
+} ShipRopeTrailResetSubsystem;
 
-typedef struct Fn80122ED8Data {
+typedef struct ShipRopeTrailResetData {
     u8 pad_000[0x1C8];
-    Fn80122ED8Subsystem *subsystem_1C8;
+    ShipRopeTrailResetSubsystem *subsystem_1C8;
     u8 pad_1CC[0x90];
-    Fn80122ED8Trail *trail_25C;
-} Fn80122ED8Data;
+    ShipRopeTrailResetTrail *trail_25C;
+} ShipRopeTrailResetData;
 
 extern void *actor_node_pose_sample_at(void *object, s32 mode, f32 *first, s32 first_mode, f32 *second,
                          s32 *second_mode, u32 final_mode);
 
-void ship_rope_trail_reset(Fn80122ED8Data *data)
+void ship_rope_trail_reset(ShipRopeTrailResetData *data)
 {
-    Fn80122ED8Spec *spec;
-    Fn80122ED8Trail *trail;
-    Fn80122ED8Vec3 *start;
-    Fn80122ED8Vec3 *end;
+    ShipRopeTrailResetSpec *spec;
+    ShipRopeTrailResetTrail *trail;
+    ShipRopeTrailResetVec3 *start;
+    ShipRopeTrailResetVec3 *end;
     f32 dx;
     f32 dy;
     f32 dz;
     f32 t;
-    Fn80122ED8Vec3 *color;
-    Fn80122ED8Vec3 *copy;
-    Fn80122ED8Vec3 *point;
+    ShipRopeTrailResetVec3 *color;
+    ShipRopeTrailResetVec3 *copy;
+    ShipRopeTrailResetVec3 *point;
     s32 i;
 
     trail = data->trail_25C;

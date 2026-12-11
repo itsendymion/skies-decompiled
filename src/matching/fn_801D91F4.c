@@ -7,25 +7,25 @@ typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn801D91F4Vec4 {
+typedef struct TitleMenuInputVec4 {
     f32 x;
     f32 y;
     f32 z;
     f32 w;
-} Fn801D91F4Vec4;
+} TitleMenuInputVec4;
 
-typedef struct Fn801D91F4Record {
+typedef struct TitleMenuInputRecord {
     u32 flags;
-    Fn801D91F4Vec4 source;
-    Fn801D91F4Vec4 target;
-    Fn801D91F4Vec4 input;
-    Fn801D91F4Vec4 current;
+    TitleMenuInputVec4 source;
+    TitleMenuInputVec4 target;
+    TitleMenuInputVec4 input;
+    TitleMenuInputVec4 current;
     u32 duration;
     u32 elapsed;
     s32 delay;
-} Fn801D91F4Record;
+} TitleMenuInputRecord;
 
-typedef struct Fn801D91F4Controls {
+typedef struct TitleMenuInputControls {
     u8 flags_00;
     s8 selector;
     u8 ready_02;
@@ -39,17 +39,17 @@ typedef struct Fn801D91F4Controls {
     s32 field_0C;
     s16 selector_max;
     u16 selector_state;
-} Fn801D91F4Controls;
+} TitleMenuInputControls;
 
-typedef struct Fn801D91F4State {
-    Fn801D91F4Controls controls;
-    Fn801D91F4Record primary;
-    Fn801D91F4Record records_a[3];
-    Fn801D91F4Record records_b[3];
+typedef struct TitleMenuInputState {
+    TitleMenuInputControls controls;
+    TitleMenuInputRecord primary;
+    TitleMenuInputRecord records_a[3];
+    TitleMenuInputRecord records_b[3];
     u32 tick;
-} Fn801D91F4State;
+} TitleMenuInputState;
 
-extern Fn801D91F4State *lbl_8034765C;
+extern TitleMenuInputState *lbl_8034765C;
 extern f32 lbl_80311DF0[3];
 
 extern void stepped_values_start_four(void *record, u32 duration, s32 delay,

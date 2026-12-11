@@ -4,37 +4,37 @@ typedef signed int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn801D7C44Vertex {
+typedef struct SpriteDrawTexturedQuadVertex {
     f32 x;
     f32 y;
     f32 z;
     f32 u;
     f32 v;
     u32 color;
-} Fn801D7C44Vertex;
+} SpriteDrawTexturedQuadVertex;
 
-typedef struct Fn801D7C44Texture {
+typedef struct SpriteDrawTexturedQuadTexture {
     void *data_00;
     u8 pad_04[0x0C];
     u32 width_10;
     u32 height_14;
-} Fn801D7C44Texture;
+} SpriteDrawTexturedQuadTexture;
 
-typedef struct Fn801D7C44Entry {
+typedef struct SpriteDrawTexturedQuadEntry {
     u8 pad_00[0x0C];
-    Fn801D7C44Texture *texture_0C;
-} Fn801D7C44Entry;
+    SpriteDrawTexturedQuadTexture *texture_0C;
+} SpriteDrawTexturedQuadEntry;
 
-typedef struct Fn801D7C44Header {
+typedef struct SpriteDrawTexturedQuadHeader {
     u8 pad_00[8];
-    Fn801D7C44Entry *entries_08;
-} Fn801D7C44Header;
+    SpriteDrawTexturedQuadEntry *entries_08;
+} SpriteDrawTexturedQuadHeader;
 
-typedef struct Fn801D7C44Resource {
-    Fn801D7C44Header *header_00;
-} Fn801D7C44Resource;
+typedef struct SpriteDrawTexturedQuadResource {
+    SpriteDrawTexturedQuadHeader *header_00;
+} SpriteDrawTexturedQuadResource;
 
-typedef struct Fn801D7C44Sprite {
+typedef struct SpriteDrawTexturedQuadSprite {
     u16 enabled_00;
     u8 pad_02[6];
     f32 depth_08;
@@ -51,17 +51,17 @@ typedef struct Fn801D7C44Sprite {
     f32 height_40;
     f32 x_44;
     f32 y_48;
-} Fn801D7C44Sprite;
+} SpriteDrawTexturedQuadSprite;
 
 extern const f32 lbl_8034BE18;
 
 extern void draw_context_init_default(u32 *record);
 extern s32 draw_context_push(u32 *record);
-extern void render_texture_select_list(Fn801D7C44Resource *resource);
+extern void render_texture_select_list(SpriteDrawTexturedQuadResource *resource);
 extern void render_texture_bind_by_key(void *data);
 extern void packed_colour_scale_bytes(u32 color, u8 *bytes, f32 rgb, f32 alpha);
 extern f32 screen_depth_map_range(f32 value);
-extern void primitive_textured_strip_2d(Fn801D7C44Vertex *vertices, u32 count, u32 mode);
+extern void primitive_textured_strip_2d(SpriteDrawTexturedQuadVertex *vertices, u32 count, u32 mode);
 extern void draw_context_pop(s32 mode);
 extern void draw_context_reapply_full(void);
 
@@ -70,17 +70,17 @@ static inline u32 fn_801D7C44_pack(const u8 *bytes)
     return ((u32)bytes[0] << 24) + ((u32)bytes[1] << 16) + ((u32)bytes[2] << 8) + bytes[3];
 }
 
-static inline Fn801D7C44Texture *fn_801D7C44_texture(Fn801D7C44Resource *resource)
+static inline SpriteDrawTexturedQuadTexture *fn_801D7C44_texture(SpriteDrawTexturedQuadResource *resource)
 {
     return resource->header_00->entries_08->texture_0C;
 }
 
-void sprite_draw_textured_quad(Fn801D7C44Resource *resource, Fn801D7C44Sprite *sprite)
+void sprite_draw_textured_quad(SpriteDrawTexturedQuadResource *resource, SpriteDrawTexturedQuadSprite *sprite)
 {
     u8 bytes[4];
     u32 record[10];
-    Fn801D7C44Vertex vertices[4];
-    Fn801D7C44Texture *texture;
+    SpriteDrawTexturedQuadVertex vertices[4];
+    SpriteDrawTexturedQuadTexture *texture;
     u32 color0;
     u32 color1;
     u32 color2;

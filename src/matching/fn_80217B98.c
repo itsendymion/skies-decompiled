@@ -5,16 +5,16 @@ typedef struct {
     u8 pad_04[4];
     int timeout_08;
     u8 pad_0C[8];
-} Fn80217B98Entry;
+} SoundSlotsStopEntry;
 
-extern Fn80217B98Entry sound_effect_slots[6];
+extern SoundSlotsStopEntry sound_effect_slots[6];
 extern void *music_sequence_handle;
 
 extern void fn_8026DBD4(void *handle);
 
 void sound_slots_stop(void)
 {
-    Fn80217B98Entry *entry = sound_effect_slots;
+    SoundSlotsStopEntry *entry = sound_effect_slots;
     int index;
 
     for (index = 0; index < 6; index++, entry++) {

@@ -1,10 +1,10 @@
 typedef signed int s32;
 
-typedef struct Fn801E84C0Node {
+typedef struct TexcoordTableBuildNode {
     s32 count;
     void *cursor;
     void *owner;
-} Fn801E84C0Node;
+} TexcoordTableBuildNode;
 
 extern void texcoord_count_ninja_tree(void *arg0, s32 *count, s32 *size);
 extern void *arena_allocate_tracked(s32 size);
@@ -13,7 +13,7 @@ extern void texcoord_record_ninja_tree(void *arg0, void **cursor, void **end);
 void *texcoord_table_build(void *arg0) {
     s32 count;
     s32 size;
-    Fn801E84C0Node *result;
+    TexcoordTableBuildNode *result;
     void *cursor;
     void *end;
 

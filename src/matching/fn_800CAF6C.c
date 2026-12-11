@@ -9,7 +9,7 @@ typedef struct Vec3 {
     f32 z;
 } Vec3;
 
-typedef struct Fn800CAF6CObject {
+typedef struct FallingParticleMoveObject {
     char pad_000[0x38];
     f32 x_038;
     f32 y_03c;
@@ -36,7 +36,7 @@ typedef struct Fn800CAF6CObject {
     void *pending_1b8;
     char pad_1bc[0x90];
     f32 field_24c;
-} Fn800CAF6CObject;
+} FallingParticleMoveObject;
 
 extern const f32 lbl_80349260;
 extern const f32 lbl_80349264;
@@ -46,12 +46,12 @@ extern void rotation_length_vector(Vec3 *destination, const s32 rotation[3], f32
 extern s32 angle_difference_wrapped(s32 angle, s32 offset);
 extern int ground_floor_position(Vec3 *position, void *collision);
 extern void arena_free_list0_clone(void *value);
-extern int fade_layer_object_shown(Fn800CAF6CObject *object);
-extern void route_object_draw_plain_wrapped(Fn800CAF6CObject *object);
+extern int fade_layer_object_shown(FallingParticleMoveObject *object);
+extern void route_object_draw_plain_wrapped(FallingParticleMoveObject *object);
 
 #pragma fp_contract on
 
-void falling_particle_move(Fn800CAF6CObject *object)
+void falling_particle_move(FallingParticleMoveObject *object)
 {
     Vec3 direction;
     s32 angle;

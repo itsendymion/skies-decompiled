@@ -5,25 +5,25 @@ typedef signed int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn80084570Ship {
+typedef struct BattleBoardPlaceAllPiecesShip {
     u8 pad_00[0xAC];
     s8 width_AC;
     s8 height_AD;
     s16 flags_AE;
-} Fn80084570Ship;
+} BattleBoardPlaceAllPiecesShip;
 
-typedef struct Fn80084570Start {
+typedef struct BattleBoardPlaceAllPiecesStart {
     u8 used_00;
     s8 x_01;
     s8 y_02;
-} Fn80084570Start;
+} BattleBoardPlaceAllPiecesStart;
 
-typedef struct Fn80084570StartTable {
+typedef struct BattleBoardPlaceAllPiecesStartTable {
     u8 pad_00[2];
-    Fn80084570Start starts_02[12];
-} Fn80084570StartTable;
+    BattleBoardPlaceAllPiecesStart starts_02[12];
+} BattleBoardPlaceAllPiecesStartTable;
 
-typedef struct Fn80084570Placement {
+typedef struct BattleBoardPlaceAllPiecesPlacement {
     u8 pad_00;
     s8 x_01;
     s8 y_02;
@@ -31,16 +31,16 @@ typedef struct Fn80084570Placement {
     f32 x_04;
     f32 y_08;
     s32 field_0C;
-} Fn80084570Placement;
+} BattleBoardPlaceAllPiecesPlacement;
 
-typedef struct Fn80084570Board {
+typedef struct BattleBoardPlaceAllPiecesBoard {
     u8 pad_00[0x18];
-    Fn80084570Placement slots_18[12];
-} Fn80084570Board;
+    BattleBoardPlaceAllPiecesPlacement slots_18[12];
+} BattleBoardPlaceAllPiecesBoard;
 
-extern Fn80084570Board battle_setup;
-extern Fn80084570Ship *battle_members[];
-extern Fn80084570StartTable *battle_formation;
+extern BattleBoardPlaceAllPiecesBoard battle_setup;
+extern BattleBoardPlaceAllPiecesShip *battle_members[];
+extern BattleBoardPlaceAllPiecesStartTable *battle_formation;
 extern s8 *board_grid;
 extern s32 battle_initiative;
 
@@ -57,7 +57,7 @@ void battle_board_place_all_pieces(void)
     s8 cell;
     s32 i;
     s32 attempts;
-    Fn80084570Start *start;
+    BattleBoardPlaceAllPiecesStart *start;
     s16 mask;
     s8 x;
     s8 width;

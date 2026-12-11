@@ -1,26 +1,26 @@
 typedef signed short s16;
 typedef unsigned int u32;
 
-typedef struct Fn80065608State {
+typedef struct BattleTargetClassifyRecordFlagsState {
     char pad_00[0x8e];
     s16 result;
     s16 index;
-} Fn80065608State;
+} BattleTargetClassifyRecordFlagsState;
 
-typedef struct Fn80065608Record {
+typedef struct BattleTargetClassifyRecordFlagsRecord {
     char pad_00[0x1c];
     u32 flags;
-} Fn80065608Record;
+} BattleTargetClassifyRecordFlagsRecord;
 
-extern Fn80065608State* battle_cut_record;
-extern Fn80065608Record* battle_members[];
+extern BattleTargetClassifyRecordFlagsState* battle_cut_record;
+extern BattleTargetClassifyRecordFlagsRecord* battle_members[];
 
 /*
  * Classify the current battle target's record flags into
  * battle_cut_record->result (+0x8E); the first matching bit wins, else -1.
  */
 void battle_target_classify_record_flags(void) {
-    Fn80065608State* state = battle_cut_record;
+    BattleTargetClassifyRecordFlagsState* state = battle_cut_record;
     u32 flags = battle_members[state->index]->flags;
 
     if (flags & 0x4000) {

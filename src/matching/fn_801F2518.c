@@ -5,7 +5,7 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
 
-typedef struct Fn801F2518Entry {
+typedef struct InventoryQuerySpecialArtsEntry {
     char name_00[0x11];
     s8 category_11;
     s16 value_12;
@@ -14,9 +14,9 @@ typedef struct Fn801F2518Entry {
     u8 cost_16;
     s8 member_17;
     u8 pad_18[0x18];
-} Fn801F2518Entry;
+} InventoryQuerySpecialArtsEntry;
 
-typedef struct Fn801F2518Result {
+typedef struct InventoryQuerySpecialArtsResult {
     u8 enabled_00;
     s8 kind_01;
     u8 pad_02[2];
@@ -26,35 +26,35 @@ typedef struct Fn801F2518Result {
     s16 value_0A;
     const char *name_0C;
     u32 metadata_10;
-} Fn801F2518Result;
+} InventoryQuerySpecialArtsResult;
 
-typedef struct Fn801F2518Record {
+typedef struct InventoryQuerySpecialArtsRecord {
     u8 pad_00[0x16];
     s16 rank_16;
     u8 pad_18[0x14];
     s8 learned_2C[8];
     u8 pad_34[0x28];
-} Fn801F2518Record;
+} InventoryQuerySpecialArtsRecord;
 
-typedef struct Fn801F2518Table {
+typedef struct InventoryQuerySpecialArtsTable {
     u8 pad_000[0xAF8];
     s8 pairs_AF8[0x3E][2];
-} Fn801F2518Table;
+} InventoryQuerySpecialArtsTable;
 
-typedef struct Fn801F2518Menu {
+typedef struct InventoryQuerySpecialArtsMenu {
     s32 member_00;
     s32 category_04;
     u8 pad_08[2];
     u8 active_0A;
     s8 best_gap_0B;
     s32 best_0C;
-    Fn801F2518Result results_10[6];
-} Fn801F2518Menu;
+    InventoryQuerySpecialArtsResult results_10[6];
+} InventoryQuerySpecialArtsMenu;
 
 extern u8 game_progress[];
-extern const Fn801F2518Entry magic_records[];
+extern const InventoryQuerySpecialArtsEntry magic_records[];
 extern u32 magic_descriptions[];
-extern Fn801F2518Table *growth_tables;
+extern InventoryQuerySpecialArtsTable *growth_tables;
 extern const char lbl_8034C138[8];
 
 extern void game_qsort(void *base, u32 count, u32 size, s32 (*compare)(const void *, const void *));
@@ -71,9 +71,9 @@ static inline s32 fn_801F2518_owns(s8 *learned, s8 index)
     return 0;
 }
 
-void inventory_query_special_arts(Fn801F2518Menu *menu)
+void inventory_query_special_arts(InventoryQuerySpecialArtsMenu *menu)
 {
-    Fn801F2518Record *record;
+    InventoryQuerySpecialArtsRecord *record;
     s32 member;
     s32 first;
     s32 last;
@@ -81,13 +81,13 @@ void inventory_query_special_arts(Fn801F2518Menu *menu)
     s32 k;
     s32 count;
     s32 gap;
-    const Fn801F2518Entry *entry;
+    const InventoryQuerySpecialArtsEntry *entry;
     s8 have;
 
     menu->active_0A = 1;
     menu->best_0C = -1;
     member = menu->member_00;
-    record = (Fn801F2518Record *)(game_progress + member * 0x5C);
+    record = (InventoryQuerySpecialArtsRecord *)(game_progress + member * 0x5C);
     for (k = 0; k < 6; k++) {
         menu->results_10[k].selector_06 = -1;
         menu->results_10[k].enabled_00 = 0;

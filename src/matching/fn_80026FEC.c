@@ -6,26 +6,26 @@ typedef float f32;
 
 #pragma fp_contract on
 
-typedef struct Fn80026FECText {
+typedef struct TitleTextStepText {
     u8 pad_00[0x14];
     f32 value_14;
     f32 value_18;
-} Fn80026FECText;
+} TitleTextStepText;
 
-typedef struct Fn80026FECEntry {
+typedef struct TitleTextStepEntry {
     s8 *flags_00;
     s8 count_04;
-} Fn80026FECEntry;
+} TitleTextStepEntry;
 
-typedef struct Fn80026FECMenu {
-    Fn80026FECEntry *entry_00;
-} Fn80026FECMenu;
+typedef struct TitleTextStepMenu {
+    TitleTextStepEntry *entry_00;
+} TitleTextStepMenu;
 
-typedef struct Fn80026FECScreen {
+typedef struct TitleTextStepScreen {
     u8 pad_00[0x24];
-    Fn80026FECMenu *menu_24;
-    Fn80026FECText **texts_28;
-} Fn80026FECScreen;
+    TitleTextStepMenu *menu_24;
+    TitleTextStepText **texts_28;
+} TitleTextStepScreen;
 
 extern void *lbl_80347628;
 extern s32 battle_title_text_frames;
@@ -41,16 +41,16 @@ extern const f32 lbl_8034844C;
 
 extern void sprite_arena_release(void *allocation);
 extern void *sprite_copy_draw_context_head(void *resource);
-extern Fn80026FECText *sprite_file_find_group(void *table, u32 index);
+extern TitleTextStepText *sprite_file_find_group(void *table, u32 index);
 extern void sprite_group_emit_battle_menu(void *text, u32 arg1, u32 arg2, f32 x, f32 y, f32 width, f32 height);
-extern void title_text_radial_layout(Fn80026FECText **texts, s32 count, f32 *offsets);
+extern void title_text_radial_layout(TitleTextStepText **texts, s32 count, f32 *offsets);
 extern u8 *sound_effect_play(s32 priority, s8 index, s8 variant);
 
-s32 title_text_step(Fn80026FECScreen *screen, s32 *state)
+s32 title_text_step(TitleTextStepScreen *screen, s32 *state)
 {
     s32 result = 0;
     s32 i;
-    Fn80026FECText *text;
+    TitleTextStepText *text;
 
     switch (*state) {
     case 0:

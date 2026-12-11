@@ -1,47 +1,47 @@
 typedef unsigned char u8;
 typedef unsigned int u32;
 
-typedef struct Fn800B2B34Task Fn800B2B34Task;
-typedef struct Fn800B2B34Owner Fn800B2B34Owner;
-typedef struct Fn800B2B34Clock Fn800B2B34Clock;
-typedef struct Fn800B2B34ClockHolder Fn800B2B34ClockHolder;
-typedef struct Fn800B2B34Sub Fn800B2B34Sub;
+typedef struct RadialMeshState0Task RadialMeshState0Task;
+typedef struct RadialMeshState0Owner RadialMeshState0Owner;
+typedef struct RadialMeshState0Clock RadialMeshState0Clock;
+typedef struct RadialMeshState0ClockHolder RadialMeshState0ClockHolder;
+typedef struct RadialMeshState0Sub RadialMeshState0Sub;
 typedef struct Fn800B2B34Record Fn800B2B34Record;
 
-struct Fn800B2B34Task {
+struct RadialMeshState0Task {
     u8 pad_00[0x18];
     u8 flags_18;
     u8 state_19;
     u8 pad_1a;
     u8 timer_1b;
     u8 pad_1c[0x24 - 0x1c];
-    Fn800B2B34Owner *owner_24;
+    RadialMeshState0Owner *owner_24;
 };
 
-struct Fn800B2B34Clock {
+struct RadialMeshState0Clock {
     u32 frame_00;
 };
 
-struct Fn800B2B34ClockHolder {
+struct RadialMeshState0ClockHolder {
     u8 pad_00[0x10];
-    Fn800B2B34Clock *clock_10;
+    RadialMeshState0Clock *clock_10;
 };
 
-struct Fn800B2B34Sub {
+struct RadialMeshState0Sub {
     u8 pad_000[0x1a0];
     u32 field_1a0;
 };
 
-struct Fn800B2B34Owner {
+struct RadialMeshState0Owner {
     u32 field_000;
     u8 pad_004[0x08 - 0x04];
     u32 field_008;
     u8 pad_00c[0x18 - 0x0c];
     u32 flags_018;
     u8 pad_01c[0x1c8 - 0x1c];
-    Fn800B2B34ClockHolder *clock_holder_1c8;
+    RadialMeshState0ClockHolder *clock_holder_1c8;
     u8 pad_1cc[0x1d8 - 0x1cc];
-    Fn800B2B34Sub *sub_1d8;
+    RadialMeshState0Sub *sub_1d8;
     u8 pad_1dc[0x1fa - 0x1dc];
     u8 byte_1fa;
     u8 pad_1fb[0x25c - 0x1fb];
@@ -53,12 +53,12 @@ struct Fn800B2B34Owner {
 
 extern void effect_callback0_empty(void);
 extern void particle_emitter_callback13(void);
-extern void radial_ring_mesh_build(Fn800B2B34Owner *owner, Fn800B2B34Record *record);
-extern void actor_script_state_create(Fn800B2B34Task *task);
-extern void script_handler_install(Fn800B2B34Owner *owner, int route, void *callback);
+extern void radial_ring_mesh_build(RadialMeshState0Owner *owner, Fn800B2B34Record *record);
+extern void actor_script_state_create(RadialMeshState0Task *task);
+extern void script_handler_install(RadialMeshState0Owner *owner, int route, void *callback);
 extern Fn800B2B34Record *arena_allocate_counted_list0(int heap, u32 size);
 
-void radial_mesh_state0(Fn800B2B34Task *task, Fn800B2B34Owner *owner) {
+void radial_mesh_state0(RadialMeshState0Task *task, RadialMeshState0Owner *owner) {
     if (owner->clock_holder_1c8->clock_10->frame_00 < 0x33) {
         task->state_19 = 4;
         return;

@@ -4,39 +4,39 @@ typedef signed int s32;
 typedef unsigned int u32;
 typedef unsigned char u8;
 
-typedef struct Fn800D1324Backref Fn800D1324Backref;
-typedef struct Fn800D1324TypeList Fn800D1324TypeList;
-typedef struct Fn800D1324ValueList Fn800D1324ValueList;
+typedef struct ActorEntryTableBuildBackref ActorEntryTableBuildBackref;
+typedef struct ActorEntryTableBuildTypeList ActorEntryTableBuildTypeList;
+typedef struct ActorEntryTableBuildValueList ActorEntryTableBuildValueList;
 
-typedef struct Fn800D1324Owner {
+typedef struct ActorEntryTableBuildOwner {
     u8 pad_000[0x1C8];
-    Fn800D1324Backref *backref_1C8;
+    ActorEntryTableBuildBackref *backref_1C8;
     u8 pad_1CC[0x4C];
     s32 count_218;
     u8 pad_21C[0x40];
     void *entries_25C;
-} Fn800D1324Owner;
+} ActorEntryTableBuildOwner;
 
-struct Fn800D1324Backref {
+struct ActorEntryTableBuildBackref {
     u8 pad_00[0x10];
-    Fn800D1324TypeList *types_10;
+    ActorEntryTableBuildTypeList *types_10;
     void *list_14;
     u8 pad_18[0x4];
-    Fn800D1324ValueList *values_1C;
+    ActorEntryTableBuildValueList *values_1C;
 };
 
-struct Fn800D1324TypeList {
+struct ActorEntryTableBuildTypeList {
     s32 count_00;
     u8 pad_04[0x20];
     s32 types_24[1];
 };
 
-struct Fn800D1324ValueList {
+struct ActorEntryTableBuildValueList {
     s32 count_00;
     s32 values_04[1];
 };
 
-typedef struct Fn800D1324Entry {
+typedef struct ActorEntryTableBuildEntry {
     s16 state_00;
     s16 type_02;
     float field_04;
@@ -49,9 +49,9 @@ typedef struct Fn800D1324Entry {
     void *field_20;
     void *field_24;
     u8 pad_28[0x4];
-} Fn800D1324Entry;
+} ActorEntryTableBuildEntry;
 
-typedef struct Fn800D1324Header {
+typedef struct ActorEntryTableBuildHeader {
     s16 field_00;
     s16 count_02;
     s32 mode_04;
@@ -59,13 +59,13 @@ typedef struct Fn800D1324Header {
     float field_0C;
     float field_10;
     float field_14;
-    Fn800D1324Entry entries_18[1];
-} Fn800D1324Header;
+    ActorEntryTableBuildEntry entries_18[1];
+} ActorEntryTableBuildHeader;
 
-typedef struct Fn800D1324Point {
+typedef struct ActorEntryTableBuildPoint {
     s16 x;
     s16 y;
-} Fn800D1324Point;
+} ActorEntryTableBuildPoint;
 
 extern s8 script_byte_variables[];
 extern u8 bridge_ship_records[];
@@ -76,24 +76,24 @@ extern char lbl_802B1538[];
 extern char uv_manager;
 
 extern void *arena_allocate_tracked(s32 size);
-extern void *field_record_model_textures(void **out, Fn800D1324Backref *backref, s32 index);
+extern void *field_record_model_textures(void **out, ActorEntryTableBuildBackref *backref, s32 index);
 extern void texture_cache_register_list(void *model);
 extern void hierarchy_level_mask_flags(void *arg0, s32 arg1, s32 arg2, s32 arg3);
-extern void *texture_slot_acquire(void *manager, void *key, void *resource, void *other, Fn800D1324Point *point);
+extern void *texture_slot_acquire(void *manager, void *key, void *resource, void *other, ActorEntryTableBuildPoint *point);
 extern void *texture_slot_allocate_placeholder(void);
 extern void debug_print_compiled_out(char *format, ...);
 
-void actor_entry_table_build(Fn800D1324Owner *owner) {
+void actor_entry_table_build(ActorEntryTableBuildOwner *owner) {
     s32 count;
     s32 i;
     s32 type_count;
     s32 value_count;
     s32 value_index;
-    Fn800D1324Backref *backref;
-    Fn800D1324Header *header;
-    Fn800D1324Entry *entry;
-    Fn800D1324TypeList *types;
-    Fn800D1324ValueList *values;
+    ActorEntryTableBuildBackref *backref;
+    ActorEntryTableBuildHeader *header;
+    ActorEntryTableBuildEntry *entry;
+    ActorEntryTableBuildTypeList *types;
+    ActorEntryTableBuildValueList *values;
     s32 *type_cursor;
     s32 *value_cursor;
 
@@ -102,7 +102,7 @@ void actor_entry_table_build(Fn800D1324Owner *owner) {
     count = *(s32 *)backref->list_14;
 
     if (count > 0) {
-        header = arena_allocate_tracked(((count - 1) * sizeof(Fn800D1324Entry)) + sizeof(Fn800D1324Header));
+        header = arena_allocate_tracked(((count - 1) * sizeof(ActorEntryTableBuildEntry)) + sizeof(ActorEntryTableBuildHeader));
         if (header != 0) {
             header->field_00 = 0;
             header->count_02 = count;
@@ -179,7 +179,7 @@ void actor_entry_table_build(Fn800D1324Owner *owner) {
                         entry->field_24 = 0;
                         break;
                     case 3: {
-                        Fn800D1324Point point;
+                        ActorEntryTableBuildPoint point;
 
                         entry->state_00 = 0;
                         entry->field_04 = lbl_80349338;

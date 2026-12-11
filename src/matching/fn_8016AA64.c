@@ -1,7 +1,7 @@
 typedef float f32;
 typedef signed int s32;
 
-typedef struct Fn8016AA64State {
+typedef struct InterpolationTargetSetSixState {
     f32 currentX;
     f32 currentY;
     f32 targetX;
@@ -9,10 +9,10 @@ typedef struct Fn8016AA64State {
     f32 stepX;
     f32 stepY;
     s32 remainingSteps;
-} Fn8016AA64State;
+} InterpolationTargetSetSixState;
 
 /* Set a new interpolation target reached in six equal steps. */
-void interpolation_target_set_six(Fn8016AA64State *state, f32 targetX, f32 targetY)
+void interpolation_target_set_six(InterpolationTargetSetSixState *state, f32 targetX, f32 targetY)
 {
     f32 dx;
     f32 dy;

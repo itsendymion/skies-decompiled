@@ -4,11 +4,11 @@ typedef signed int s32;
 typedef unsigned char u8;
 typedef unsigned int u32;
 
-typedef struct Fn8001CAA8State Fn8001CAA8State;
-typedef struct Fn8001CAA8Inner Fn8001CAA8Inner;
-typedef struct Fn8001CAA8Owner Fn8001CAA8Owner;
+typedef struct BattleActorRouteDispatchState BattleActorRouteDispatchState;
+typedef struct BattleActorRouteDispatchInner BattleActorRouteDispatchInner;
+typedef struct BattleActorRouteDispatchOwner BattleActorRouteDispatchOwner;
 
-struct Fn8001CAA8State {
+struct BattleActorRouteDispatchState {
     s8 value_00;
     u8 pad_01[5];
     s16 coordinate_06;
@@ -29,47 +29,47 @@ struct Fn8001CAA8State {
     void *field_298;
 };
 
-struct Fn8001CAA8Inner {
+struct BattleActorRouteDispatchInner {
     u8 pad_00[0x10];
     void *field_10;
     u8 pad_14[0x38];
-    Fn8001CAA8State *state_4C;
+    BattleActorRouteDispatchState *state_4C;
 };
 
-struct Fn8001CAA8Owner {
+struct BattleActorRouteDispatchOwner {
     u8 pad_00[0x24];
-    Fn8001CAA8Inner *inner_24;
+    BattleActorRouteDispatchInner *inner_24;
 };
 
-typedef struct Fn8001CAA8GlobalState {
+typedef struct BattleActorRouteDispatchGlobalState {
     u8 pad_00[0x3C];
     u32 flags_3C;
-} Fn8001CAA8GlobalState;
+} BattleActorRouteDispatchGlobalState;
 
-typedef struct Fn8001CAA8Global {
+typedef struct BattleActorRouteDispatchGlobal {
     u8 pad_00[0x24];
-    Fn8001CAA8GlobalState *state_24;
-} Fn8001CAA8Global;
+    BattleActorRouteDispatchGlobalState *state_24;
+} BattleActorRouteDispatchGlobal;
 
 extern void *battle_state[];
-extern Fn8001CAA8Global *lbl_80347394;
-extern s32 battle_actor_state_allows_mode(Fn8001CAA8Owner *owner);
-extern s16 battle_match_dispatch_list_nodes(Fn8001CAA8Owner *owner, s32 arg1, s32 arg2, s32 arg3,
+extern BattleActorRouteDispatchGlobal *lbl_80347394;
+extern s32 battle_actor_state_allows_mode(BattleActorRouteDispatchOwner *owner);
+extern s16 battle_match_dispatch_list_nodes(BattleActorRouteDispatchOwner *owner, s32 arg1, s32 arg2, s32 arg3,
                        void *arg4);
-extern void battle_field_transition_start(Fn8001CAA8Owner *owner);
+extern void battle_field_transition_start(BattleActorRouteDispatchOwner *owner);
 extern u32 battle_route_key_classify(s16 selector, s16 value);
-extern s32 battle_character_action_motion_id(Fn8001CAA8Owner *owner, s16 mode, s16 value);
+extern s32 battle_character_action_motion_id(BattleActorRouteDispatchOwner *owner, s16 mode, s16 value);
 extern s32 battle_move_targeting_code(s32 value);
-extern s32 battle_command_source_classify(Fn8001CAA8Owner *owner);
-extern void battle_actor_start_follow_up_route(Fn8001CAA8Owner *owner);
-extern void battle_object_response_flags(Fn8001CAA8Owner *owner, u32 *result);
-extern s8 battle_slot_status_code(u32 flags, Fn8001CAA8State *state);
+extern s32 battle_command_source_classify(BattleActorRouteDispatchOwner *owner);
+extern void battle_actor_start_follow_up_route(BattleActorRouteDispatchOwner *owner);
+extern void battle_object_response_flags(BattleActorRouteDispatchOwner *owner, u32 *result);
+extern s8 battle_slot_status_code(u32 flags, BattleActorRouteDispatchState *state);
 extern s32 battle_match_table_count(void *path, s32 arg1, s32 arg2, s16 arg3, s16 arg4);
-extern void battle_work_task_create_derived(Fn8001CAA8Owner *owner);
+extern void battle_work_task_create_derived(BattleActorRouteDispatchOwner *owner);
 
-static inline int coordinate_match(Fn8001CAA8Owner *owner)
+static inline int coordinate_match(BattleActorRouteDispatchOwner *owner)
 {
-    Fn8001CAA8State *current;
+    BattleActorRouteDispatchState *current;
     s16 first;
     s16 second;
     int valid;
@@ -112,10 +112,10 @@ static inline int coordinate_match(Fn8001CAA8Owner *owner)
     return valid;
 }
 
-void battle_actor_route_dispatch(Fn8001CAA8Owner *owner)
+void battle_actor_route_dispatch(BattleActorRouteDispatchOwner *owner)
 {
     u32 flags = 0;
-    Fn8001CAA8State *state = owner->inner_24->state_4C;
+    BattleActorRouteDispatchState *state = owner->inner_24->state_4C;
     int valid;
     s32 first;
     s32 second;

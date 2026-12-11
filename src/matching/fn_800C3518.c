@@ -1,19 +1,19 @@
 typedef unsigned char u8;
 
-typedef struct Fn800C3518Inner {
+typedef struct ObjectTexturesRegisterInner {
     u8 pad0[0x4];
     void *field_04;
-} Fn800C3518Inner;
+} ObjectTexturesRegisterInner;
 
-typedef struct Fn800C3518Outer {
+typedef struct ObjectTexturesRegisterOuter {
     u8 pad0[0x100];
-    Fn800C3518Inner *inner;
-} Fn800C3518Outer;
+    ObjectTexturesRegisterInner *inner;
+} ObjectTexturesRegisterOuter;
 
-extern void texture_cache_register_list(Fn800C3518Inner *inner);
+extern void texture_cache_register_list(ObjectTexturesRegisterInner *inner);
 
-int object_textures_register(Fn800C3518Outer *outer) {
-    Fn800C3518Inner *inner = outer->inner;
+int object_textures_register(ObjectTexturesRegisterOuter *outer) {
+    ObjectTexturesRegisterInner *inner = outer->inner;
 
     if (inner != 0 && inner->field_04 != 0) {
         texture_cache_register_list(inner);

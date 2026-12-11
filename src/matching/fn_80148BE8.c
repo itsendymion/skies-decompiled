@@ -1,13 +1,13 @@
 typedef signed int s32;
 
-typedef struct Fn80148BE8Entry {
+typedef struct ShipRouteEntriesAllocateEntry {
     s32 count_00;
     s32 pad_04;
     s32 *payload_08;
-} Fn80148BE8Entry;
+} ShipRouteEntriesAllocateEntry;
 
 extern s32 ship_pending_route;
-extern Fn80148BE8Entry ship_route_table[];
+extern ShipRouteEntriesAllocateEntry ship_route_table[];
 extern char ship_route_entries_error[];
 extern char ship_route_entries_error2[];
 

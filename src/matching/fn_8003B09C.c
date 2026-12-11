@@ -1,43 +1,43 @@
 typedef unsigned int u32;
 
-typedef struct { char pad0[0x8]; void *unk8; } Fn8003B09COwner;
-typedef struct { char pad0[0xC]; Fn8003B09COwner *unkC; } Fn8003B09CArg0;
-typedef struct { char pad0[0x4C]; void *unk4C; } Fn8003B09CInner;
-typedef struct { char pad0[0x24]; Fn8003B09CInner *unk24; } Fn8003B09CArg1;
-typedef struct { char pad0[0x1C4]; int unk1C4; } Fn8003B09CGlobals;
-typedef struct { char pad0[0x4C]; } Fn8003B09CCopy;
+typedef struct { char pad0[0x8]; void *unk8; } BattleCommandTexscreenStartOwner;
+typedef struct { char pad0[0xC]; BattleCommandTexscreenStartOwner *unkC; } BattleCommandTexscreenStartArg0;
+typedef struct { char pad0[0x4C]; void *unk4C; } BattleCommandTexscreenStartInner;
+typedef struct { char pad0[0x24]; BattleCommandTexscreenStartInner *unk24; } BattleCommandTexscreenStartArg1;
+typedef struct { char pad0[0x1C4]; int unk1C4; } BattleCommandTexscreenStartGlobals;
+typedef struct { char pad0[0x4C]; } BattleCommandTexscreenStartCopy;
 typedef struct {
     char pad0[0x4];
-    Fn8003B09CArg1 *unk4;
+    BattleCommandTexscreenStartArg1 *unk4;
     char pad8[0xC];
     void *unk14;
-} Fn8003B09CInnerPayload;
+} BattleCommandTexscreenStartInnerPayload;
 typedef struct {
-    Fn8003B09CCopy copy;
-    Fn8003B09CInnerPayload *unk4C;
-} Fn8003B09CPayload;
-typedef struct { char pad0[0x24]; Fn8003B09CPayload *unk24; } Fn8003B09CNode;
+    BattleCommandTexscreenStartCopy copy;
+    BattleCommandTexscreenStartInnerPayload *unk4C;
+} BattleCommandTexscreenStartPayload;
+typedef struct { char pad0[0x24]; BattleCommandTexscreenStartPayload *unk24; } BattleCommandTexscreenStartNode;
 
 extern void *task_layer4;
-extern Fn8003B09CGlobals battle_state;
+extern BattleCommandTexscreenStartGlobals battle_state;
 extern char battle_task_null_message[];
 extern char battle_task_misaligned_message[];
 
 extern int battle_command_params_apply_to_actor(void *arg0, void *arg1);
-extern int battle_model_reference_load_by_id(void *arg0, Fn8003B09CCopy *arg1);
+extern int battle_model_reference_load_by_id(void *arg0, BattleCommandTexscreenStartCopy *arg1);
 extern void *memset(void *ptr, int value, unsigned long size);
 extern void battle_texture_flash_task(void);
-extern Fn8003B09CNode *task_set_task(void *arg0, void (*arg1)(void));
+extern BattleCommandTexscreenStartNode *task_set_task(void *arg0, void (*arg1)(void));
 extern void debug_print_compiled_out(char *fmt, ...);
 extern void arena_allocate_filled(void *arg0, int arg1, int arg2);
 
-int battle_command_texscreen_start(Fn8003B09CArg0 *arg0, Fn8003B09CArg1 *arg1) {
+int battle_command_texscreen_start(BattleCommandTexscreenStartArg0 *arg0, BattleCommandTexscreenStartArg1 *arg1) {
     void *unk4C = arg1->unk24->unk4C;
-    Fn8003B09COwner *unkC = arg0->unkC;
+    BattleCommandTexscreenStartOwner *unkC = arg0->unkC;
 
     if (battle_command_params_apply_to_actor(unkC, unk4C) != 0) {
-        Fn8003B09CCopy copy;
-        Fn8003B09CNode *node;
+        BattleCommandTexscreenStartCopy copy;
+        BattleCommandTexscreenStartNode *node;
 
         if ((int)unkC->unk8 != 0) {
             battle_model_reference_load_by_id(unkC->unk8, &copy);
@@ -57,11 +57,11 @@ int battle_command_texscreen_start(Fn8003B09CArg0 *arg0, Fn8003B09CArg1 *arg1) {
         battle_state.unk1C4++;
         arena_allocate_filled(&node->unk24, 0x58, 0);
         {
-            Fn8003B09CPayload *payload = node->unk24;
+            BattleCommandTexscreenStartPayload *payload = node->unk24;
             payload->copy = copy;
             arena_allocate_filled(&payload->unk4C, 0x1C, 0);
             {
-                Fn8003B09CInnerPayload *inner = payload->unk4C;
+                BattleCommandTexscreenStartInnerPayload *inner = payload->unk4C;
                 inner->unk14 = unkC;
                 inner->unk4 = arg1;
             }

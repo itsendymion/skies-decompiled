@@ -4,40 +4,40 @@ typedef signed int s32;
 typedef unsigned char u8;
 
 /* Combatant stats; 0x22-byte skill entries start at +0x76 (rate at entry +4). */
-typedef struct Fn80145E0CStats {
+typedef struct ShipRollCardMissStats {
     u8 pad_00[0x40];
     s16 defense_40;
-} Fn80145E0CStats;
+} ShipRollCardMissStats;
 
-typedef struct Fn80145E0CSlot {
+typedef struct ShipRollCardMissSlot {
     u8 pad_00[6];
     s16 enemy_power_06;
     s16 party_power_08;
     u8 pad_0A[0x34];
-} Fn80145E0CSlot;
+} ShipRollCardMissSlot;
 
-typedef struct Fn80145E0CBattle {
+typedef struct ShipRollCardMissBattle {
     u8 pad_00[0x20];
-    Fn80145E0CStats *stats_20;
-    Fn80145E0CStats *stats_24;
+    ShipRollCardMissStats *stats_20;
+    ShipRollCardMissStats *stats_24;
     u8 pad_28[4];
-    Fn80145E0CSlot slots_2C[1];
-} Fn80145E0CBattle;
+    ShipRollCardMissSlot slots_2C[1];
+} ShipRollCardMissBattle;
 
-typedef struct Fn80145E0CArt {
+typedef struct ShipRollCardMissArt {
     s16 power_00;
     s16 cost_02;
     s16 rate_04;
     u8 pad_06[4];
-} Fn80145E0CArt;
+} ShipRollCardMissArt;
 
-typedef struct Fn80145E0CArts {
+typedef struct ShipRollCardMissArts {
     u8 pad_00[0x32];
-    Fn80145E0CArt arts_32[7];
+    ShipRollCardMissArt arts_32[7];
     u8 pad_78[0x78 - 0x32 - 7 * 10];
-} Fn80145E0CArts;
+} ShipRollCardMissArts;
 
-typedef struct Fn80145E0CAction {
+typedef struct ShipRollCardMissAction {
     u8 pad_00[0x01];
     s8 target_01;
     u8 pad_02[0x01];
@@ -46,14 +46,14 @@ typedef struct Fn80145E0CAction {
     s8 level_05;
     u8 pad_06[0x01];
     s8 flag_07;
-} Fn80145E0CAction;
+} ShipRollCardMissAction;
 
-extern Fn80145E0CBattle *ship_battle_table;
-extern Fn80145E0CArts ship_templates[];
+extern ShipRollCardMissBattle *ship_battle_table;
+extern ShipRollCardMissArts ship_templates[];
 
 extern s32 game_rand(void);
 
-s32 ship_roll_card_miss(Fn80145E0CAction *action, s32 index)
+s32 ship_roll_card_miss(ShipRollCardMissAction *action, s32 index)
 {
     s32 power;
     s32 rate;

@@ -2,13 +2,13 @@ typedef signed int s32;
 typedef unsigned char u8;
 typedef unsigned int u32;
 
-typedef struct Fn801DB1A4Resource {
+typedef struct ModelLoadFromAramCacheResource {
     u8 data_00[0x10];
     u32 tableOffset_10;
-} Fn801DB1A4Resource;
+} ModelLoadFromAramCacheResource;
 
 extern s32 aram_cache_has_resource(s32 resourceIndex);
-extern Fn801DB1A4Resource *aram_cache_read_back(s32 resourceIndex);
+extern ModelLoadFromAramCacheResource *aram_cache_read_back(s32 resourceIndex);
 extern void fn_80250850(void);
 extern s32 texture_cache_register_archive_texture(s32 index, void *resource);
 extern void *arena_resize_any_list(void *value, u32 size);
@@ -16,7 +16,7 @@ extern void model_load_relocate_mld(void *resource);
 
 void *model_load_from_aram_cache(s32 resourceIndex) {
     s32 index;
-    Fn801DB1A4Resource *resource;
+    ModelLoadFromAramCacheResource *resource;
 
     if (aram_cache_has_resource(resourceIndex) != 0) {
         resource = aram_cache_read_back(resourceIndex);

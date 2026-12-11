@@ -5,7 +5,7 @@ typedef signed int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn802A4C20Vertex {
+typedef struct StripsDirectNormalStreamUv28Vertex {
     f32 x;
     f32 y;
     f32 z;
@@ -13,7 +13,7 @@ typedef struct Fn802A4C20Vertex {
     f32 ny;
     f32 nz;
     u32 word18; /* not submitted by this emitter */
-} Fn802A4C20Vertex;
+} StripsDirectNormalStreamUv28Vertex;
 
 typedef union {
     u8 u8;
@@ -53,14 +53,14 @@ extern void fn_8024DA00(s32 attr, const void *base, u8 stride);
 extern void fn_8024E6DC(s32 mode);
 extern void fn_8024E478(u8 primitive, u8 format, u16 count);
 
-void strips_direct_normal_stream_uv_28(f32 type, s16 *stream, Fn802A4C20Vertex *vertices, s32 header, s32 mode)
+void strips_direct_normal_stream_uv_28(f32 type, s16 *stream, StripsDirectNormalStreamUv28Vertex *vertices, s32 header, s32 mode)
 {
     s32 extra;
     s32 count;
     u32 total;
     u8 format;
     u32 cull;
-    Fn802A4C20Vertex *v;
+    StripsDirectNormalStreamUv28Vertex *v;
     s32 index;
 
     cull = (u32)-1;

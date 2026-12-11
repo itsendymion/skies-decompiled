@@ -3,41 +3,41 @@ typedef signed short s16;
 typedef signed int s32;
 typedef unsigned char u8;
 
-typedef struct Fn8007B958State {
+typedef struct BattleCommandStoreAndOpenCursorState {
     u8 pad_00[0x4];
     u8 selector_04;
     u8 pad_05[1];
     s16 value_06;
     u8 pad_08[0x18];
-} Fn8007B958State;
+} BattleCommandStoreAndOpenCursorState;
 
-typedef struct Fn8007B958Object {
+typedef struct BattleCommandStoreAndOpenCursorObject {
     u8 pad_00[0x19];
     u8 field_19;
-} Fn8007B958Object;
+} BattleCommandStoreAndOpenCursorObject;
 
-extern Fn8007B958State battle_command_records[];
+extern BattleCommandStoreAndOpenCursorState battle_command_records[];
 extern s32 current_battle_phase_step;
-extern Fn8007B958Object *lbl_8034730C;
-extern Fn8007B958Object *battle_refund_task;
-extern Fn8007B958Object *lbl_80347314;
-extern Fn8007B958Object *battle_skill_menu;
-extern Fn8007B958Object *battle_category_menu;
-extern Fn8007B958Object *battle_special_menu_running;
+extern BattleCommandStoreAndOpenCursorObject *lbl_8034730C;
+extern BattleCommandStoreAndOpenCursorObject *battle_refund_task;
+extern BattleCommandStoreAndOpenCursorObject *lbl_80347314;
+extern BattleCommandStoreAndOpenCursorObject *battle_skill_menu;
+extern BattleCommandStoreAndOpenCursorObject *battle_category_menu;
+extern BattleCommandStoreAndOpenCursorObject *battle_special_menu_running;
 extern s16 *party_spirit;
 extern u8 magic_records[];
 
 extern s32 battle_slot_pending_item_reservation(s32 index, s8 value, s32 type);
 extern s32 battle_move_targeting_code(s32 index);
-extern void battle_menu_task_finish(Fn8007B958Object *object);
+extern void battle_menu_task_finish(BattleCommandStoreAndOpenCursorObject *object);
 extern void battle_item_menu_task(void);
 extern void battle_slot_refund_pending_cost(void);
-extern Fn8007B958Object *task_set_task(void *object, void (*callback)(void));
+extern BattleCommandStoreAndOpenCursorObject *task_set_task(void *object, void (*callback)(void));
 
-void battle_command_store_and_open_cursor(Fn8007B958Object *object, s32 index, s16 value, s32 type) {
+void battle_command_store_and_open_cursor(BattleCommandStoreAndOpenCursorObject *object, s32 index, s16 value, s32 type) {
     s32 state;
     s16 command;
-    Fn8007B958Object *target;
+    BattleCommandStoreAndOpenCursorObject *target;
     s32 slot;
     s32 mode;
     s32 offset;

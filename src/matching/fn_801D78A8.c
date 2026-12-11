@@ -1,4 +1,4 @@
-typedef struct Record801D78A8 {
+typedef struct SpriteFillBoxRecord {
     int kind;
     float first;
     int enabled;
@@ -11,9 +11,9 @@ typedef struct Record801D78A8 {
     float y1;
     float y2;
     float y3;
-} Record801D78A8;
+} SpriteFillBoxRecord;
 
-void sprite_fill_box(Record801D78A8 *record, int value, float first,
+void sprite_fill_box(SpriteFillBoxRecord *record, int value, float first,
                  float x, float y, float width, float height) {
     float right = x + width;
     float bottom = y + height;

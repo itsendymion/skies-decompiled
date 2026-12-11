@@ -5,30 +5,30 @@ typedef signed short s16;
 typedef float f32;
 typedef double f64;
 
-typedef struct Fn8004AD38State Fn8004AD38State;
-typedef struct Fn8004AD38Entry Fn8004AD38Entry;
-typedef struct Fn8004AD38Payload Fn8004AD38Payload;
-typedef struct Fn8004AD38Node Fn8004AD38Node;
+typedef struct BattleCommandWeaponContTaskState BattleCommandWeaponContTaskState;
+typedef struct BattleCommandWeaponContTaskEntry BattleCommandWeaponContTaskEntry;
+typedef struct BattleCommandWeaponContTaskPayload BattleCommandWeaponContTaskPayload;
+typedef struct BattleCommandWeaponContTaskNode BattleCommandWeaponContTaskNode;
 
-struct Fn8004AD38State {
+struct BattleCommandWeaponContTaskState {
     u8 pad_00[0xF0];
     u32 flags_F0;
     u8 pad_F4[0x70];
     f32 value_164;
 };
 
-struct Fn8004AD38Entry {
+struct BattleCommandWeaponContTaskEntry {
     u8 pad_00[0x24];
     struct {
         u8 pad_00[0x4C];
-        Fn8004AD38State *state_4C;
+        BattleCommandWeaponContTaskState *state_4C;
     } *middle_24;
 };
 
-struct Fn8004AD38Payload {
+struct BattleCommandWeaponContTaskPayload {
     u16 count_00;
     u8 pad_02[6];
-    Fn8004AD38Entry *entry_08;
+    BattleCommandWeaponContTaskEntry *entry_08;
     f32 delta_0C;
     f32 delta_10;
     u8 pad_14[0x1C];
@@ -38,31 +38,31 @@ struct Fn8004AD38Payload {
     s16 duration_34;
 };
 
-struct Fn8004AD38Node {
+struct BattleCommandWeaponContTaskNode {
     u8 pad_00[0x18];
     u8 flags_18;
     u8 state_19;
     u8 pad_1A[0xA];
-    Fn8004AD38Payload *payload_24;
+    BattleCommandWeaponContTaskPayload *payload_24;
 };
 
 typedef struct {
     u8 pad_00[0x1C4];
     u32 active_count_1C4;
-} Fn8004AD38Globals;
+} BattleCommandWeaponContTaskGlobals;
 
 extern f32 lbl_80348698;
 extern f32 lbl_8034869C;
 extern f32 lbl_803486A0;
 extern f64 lbl_803486A8;
-extern Fn8004AD38Globals battle_state;
-extern int battle_ma_model_find_first(Fn8004AD38Entry **out);
+extern BattleCommandWeaponContTaskGlobals battle_state;
+extern int battle_ma_model_find_first(BattleCommandWeaponContTaskEntry **out);
 extern void battle_command_task_abort_check(void *object, u8 *state);
 
-void battle_command_weapon_cont_task(Fn8004AD38Node *node) {
-    Fn8004AD38Payload *payload = node->payload_24;
+void battle_command_weapon_cont_task(BattleCommandWeaponContTaskNode *node) {
+    BattleCommandWeaponContTaskPayload *payload = node->payload_24;
     s16 duration;
-    Fn8004AD38State *state;
+    BattleCommandWeaponContTaskState *state;
 
     switch (node->state_19) {
     case 0:

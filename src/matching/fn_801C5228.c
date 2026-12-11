@@ -1,24 +1,24 @@
-typedef struct Fn801C5228ChildData {
+typedef struct MenuResourceRootLoadChildData {
     char pad_00[0x20];
     void *field_20;
-} Fn801C5228ChildData;
+} MenuResourceRootLoadChildData;
 
-typedef struct Fn801C5228Child {
+typedef struct MenuResourceRootLoadChild {
     void *field_00;
-    Fn801C5228ChildData *data_04;
-} Fn801C5228Child;
+    MenuResourceRootLoadChildData *data_04;
+} MenuResourceRootLoadChild;
 
-typedef struct Fn801C5228Root {
-    Fn801C5228Child *child_00;
+typedef struct MenuResourceRootLoadRoot {
+    MenuResourceRootLoadChild *child_00;
     void *field_04;
     void *field_08;
     void *field_0C;
     void *field_10;
     void *slots_14[4];
     void *resource_24;
-} Fn801C5228Root;
+} MenuResourceRootLoadRoot;
 
-extern Fn801C5228Root lbl_803082D0;
+extern MenuResourceRootLoadRoot lbl_803082D0;
 extern void *default_texture_list;
 
 extern void *archive_load_whole(const char *path);
@@ -28,7 +28,7 @@ extern void *arena_allocate_tracked(int size);
 extern void *archive_member_data(void *resource, int index);
 extern void words_copy_block(void *destination, void *source, int size);
 extern void *arena_allocate_or_move_list0(void *resource, int size);
-extern Fn801C5228Child *model_load_register_textures(void *resource);
+extern MenuResourceRootLoadChild *model_load_register_textures(void *resource);
 extern void texture_cache_register_list(void *value);
 extern void sprite_file_index(void *entry, void *descriptor);
 

@@ -1,15 +1,15 @@
 typedef unsigned char u8;
 
-typedef struct Fn80133114State {
+typedef struct ShipMenuPanelSetStepState {
     unsigned char pad[0x24];
     u8 *bytes;
-} Fn80133114State;
+} ShipMenuPanelSetStepState;
 
-extern Fn80133114State *ship_menu_panel;
+extern ShipMenuPanelSetStepState *ship_menu_panel;
 
 /* Set the menu-panel step byte +1 (0x11 makes ship_results_panel_task run ship_results_panel_swap_headers). */
 void ship_menu_panel_set_step(u8 value) {
-    Fn80133114State *state = ship_menu_panel;
+    ShipMenuPanelSetStepState *state = ship_menu_panel;
 
     if (state != 0) {
         state->bytes[1] = value;

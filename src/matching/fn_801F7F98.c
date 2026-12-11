@@ -5,7 +5,7 @@ typedef unsigned int u32;
 typedef unsigned char u8;
 typedef float f32;
 
-typedef struct Fn801F7F98Block {
+typedef struct ScriptCmdPostParamBlockBlock {
     u32 field_00;
     u8 pad_04[0x14];
     u16 field_18;
@@ -17,9 +17,9 @@ typedef struct Fn801F7F98Block {
     f32 field_2C;
     f32 field_30;
     u32 field_34;
-} Fn801F7F98Block;
+} ScriptCmdPostParamBlockBlock;
 
-typedef struct Fn801F7F98State {
+typedef struct ScriptCmdPostParamBlockState {
     u8 pad_00[0x8];
     s32 field_08;
     u8 pad_0C[0x4];
@@ -30,25 +30,25 @@ typedef struct Fn801F7F98State {
     void *field_24;
     void *field_28;
     void *field_2C;
-    Fn801F7F98Block *block_30;
-} Fn801F7F98State;
+    ScriptCmdPostParamBlockBlock *block_30;
+} ScriptCmdPostParamBlockState;
 
-typedef struct Fn801F7F98Global {
+typedef struct ScriptCmdPostParamBlockGlobal {
     u8 pad_00[0x8];
     s16 field_08;
-} Fn801F7F98Global;
+} ScriptCmdPostParamBlockGlobal;
 
 __declspec(section ".sdata2") extern const f32 lbl_8034C1A0;
-extern Fn801F7F98Global field_script_state;
+extern ScriptCmdPostParamBlockGlobal field_script_state;
 extern f32 script_eval_expression(u8 **cursor);
-extern Fn801F7F98Block *arena_allocate_counted_list0(s32 heap, u32 size);
+extern ScriptCmdPostParamBlockBlock *arena_allocate_counted_list0(s32 heap, u32 size);
 extern s32 field_message_post(void *arg0, void *arg1, void *arg2, void *arg3);
-extern void script_command_post_object(Fn801F7F98State *state, u32 type, u32 identifier,
-                        u32 tag, u32 instance, Fn801F7F98Block *block);
+extern void script_command_post_object(ScriptCmdPostParamBlockState *state, u32 type, u32 identifier,
+                        u32 tag, u32 instance, ScriptCmdPostParamBlockBlock *block);
 
-s32 script_cmd_post_param_block(u32 flags, Fn801F7F98State *state) {
+s32 script_cmd_post_param_block(u32 flags, ScriptCmdPostParamBlockState *state) {
     u8 *cursor;
-    Fn801F7F98Block *block;
+    ScriptCmdPostParamBlockBlock *block;
     s32 value;
     u16 flag_bits;
 

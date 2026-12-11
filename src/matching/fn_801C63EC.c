@@ -1,7 +1,7 @@
 typedef int s32;
 typedef unsigned char u8;
 
-typedef struct Fn801C63ECOwner {
+typedef struct LoaderOpenSteppedOwner {
     s32 state;
     char subobject_04[0x34];
     s32 field_38;
@@ -21,7 +21,7 @@ typedef struct Fn801C63ECOwner {
     void *field_78;
     char pad_7C[0x8];
     s32 field_84;
-} Fn801C63ECOwner;
+} LoaderOpenSteppedOwner;
 
 __declspec(section ".sdata2") extern const char lbl_8034BC14[];
 
@@ -36,8 +36,8 @@ extern s32 fn_8023A7A4(s32 handle, void *out);
  * 0x1000-byte header/window buffer; returns null if the path or open fails.
  * loader_step_aklz then steps the load.
  */
-Fn801C63ECOwner *loader_open_stepped(const char *path) {
-    Fn801C63ECOwner *owner;
+LoaderOpenSteppedOwner *loader_open_stepped(const char *path) {
+    LoaderOpenSteppedOwner *owner;
     s32 handle;
 
     owner = arena_allocate_tracked(0xA0);

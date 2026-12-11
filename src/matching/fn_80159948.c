@@ -4,7 +4,7 @@ typedef signed int s32;
 typedef unsigned char u8;
 typedef unsigned int u32;
 
-typedef struct Fn80159948Entry {
+typedef struct ShipSideClassifyCardEntry {
     s8 kind_00;
     u8 pad_01[3];
     s8 sub_04;
@@ -13,12 +13,12 @@ typedef struct Fn80159948Entry {
     s16 id_08;
     u8 pad_0A[2];
     void *value_0C;
-} Fn80159948Entry;
+} ShipSideClassifyCardEntry;
 
-typedef struct Fn80159948Owner {
+typedef struct ShipSideClassifyCardOwner {
     u8 pad_00[8];
     void *value_08;
-} Fn80159948Owner;
+} ShipSideClassifyCardOwner;
 
 extern s8 ship_card_kinds[];
 extern s8 ship_command_pool_tail[];
@@ -40,7 +40,7 @@ static inline s32 flag_result(s8 flag)
     return -1;
 }
 
-s32 ship_side_classify_card(s32 slot, Fn80159948Owner *owner, Fn80159948Entry *entry)
+s32 ship_side_classify_card(s32 slot, ShipSideClassifyCardOwner *owner, ShipSideClassifyCardEntry *entry)
 {
     s8 flag;
     s8 sub;

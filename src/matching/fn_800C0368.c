@@ -4,7 +4,7 @@ typedef signed int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct RouteKey800C0368 {
+typedef struct LightTrackPositionNowRouteKey {
     f32 x_00;
     f32 y_04;
     f32 z_08;
@@ -12,20 +12,20 @@ typedef struct RouteKey800C0368 {
     u32 duration_18;
     f32 u_1C;
     f32 v_20;
-} RouteKey800C0368;
+} LightTrackPositionNowRouteKey;
 
-typedef struct Route800C0368 {
-    RouteKey800C0368 keys_00[8];
-} Route800C0368;
+typedef struct LightTrackPositionNowRoute {
+    LightTrackPositionNowRouteKey keys_00[8];
+} LightTrackPositionNowRoute;
 
-typedef struct Runtime800C0368 {
+typedef struct LightTrackPositionNowRuntime {
     u8 pad_0000[0xC8A];
     u16 key_counts_C8A[11];
     u32 remaining_CA0[227];
-    Route800C0368 routes_102C[1];
-} Runtime800C0368;
+    LightTrackPositionNowRoute routes_102C[1];
+} LightTrackPositionNowRuntime;
 
-extern Runtime800C0368 field_script_state;
+extern LightTrackPositionNowRuntime field_script_state;
 
 #define ROUTE_KEY(route, index) field_script_state.routes_102C[route].keys_00[index]
 

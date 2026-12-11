@@ -2,7 +2,7 @@ typedef signed int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn801DA1C0Body {
+typedef struct SceneLightSetDefaultsBody {
     f32 x0;
     f32 y0;
     f32 z0;
@@ -11,15 +11,15 @@ typedef struct Fn801DA1C0Body {
     f32 z1;
     f32 x2;
     f32 y2;
-} Fn801DA1C0Body;
+} SceneLightSetDefaultsBody;
 
-typedef struct Fn801DA1C0Record {
+typedef struct SceneLightSetDefaultsRecord {
     u32 header;
     u32 enabled;
-    Fn801DA1C0Body body;
-} Fn801DA1C0Record;
+    SceneLightSetDefaultsBody body;
+} SceneLightSetDefaultsRecord;
 
-extern Fn801DA1C0Record scene_lights[12];
+extern SceneLightSetDefaultsRecord scene_lights[12];
 extern s32 scene_light_save_depth;
 
 extern void light_bank1_set_second_word(s32 mode);
@@ -28,7 +28,7 @@ extern void scene_light_give_all(void);
 
 void scene_light_set_defaults(void)
 {
-    Fn801DA1C0Record *records = scene_lights;
+    SceneLightSetDefaultsRecord *records = scene_lights;
 
     scene_light_save_depth = 0;
     records[0].body.x0 = 1.0f;

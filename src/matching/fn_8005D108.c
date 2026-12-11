@@ -9,49 +9,49 @@ typedef struct {
     f32 x;
     f32 y;
     f32 z;
-} Fn8005D108Vec3;
+} BattleCameraMode1OrbitFromParamsVec3;
 
-typedef struct Fn8005D108Settings {
+typedef struct BattleCameraMode1OrbitFromParamsSettings {
     u8 pad_00[0x10];
     u32 flags_10;
     s16 start_14;
     u8 pad_16[0x02];
     s16 duration_18;
     u8 pad_1A[0x02];
-    Fn8005D108Vec3 origin_1C;
-    Fn8005D108Vec3 offset_28;
-    Fn8005D108Vec3 target_34;
-    Fn8005D108Vec3 shift_40;
+    BattleCameraMode1OrbitFromParamsVec3 origin_1C;
+    BattleCameraMode1OrbitFromParamsVec3 offset_28;
+    BattleCameraMode1OrbitFromParamsVec3 target_34;
+    BattleCameraMode1OrbitFromParamsVec3 shift_40;
     f32 angle_4C;
     u8 pad_50[0x18];
     u8 path_68[0x0C];
     f32 angle_step_74;
-} Fn8005D108Settings;
+} BattleCameraMode1OrbitFromParamsSettings;
 
-typedef struct Fn8005D108Record {
+typedef struct BattleCameraMode1OrbitFromParamsRecord {
     s8 kind_00;
-} Fn8005D108Record;
+} BattleCameraMode1OrbitFromParamsRecord;
 
-typedef struct Fn8005D108Model {
+typedef struct BattleCameraMode1OrbitFromParamsModel {
     u8 pad_00[0x4C];
-    Fn8005D108Record *record_4C;
-} Fn8005D108Model;
+    BattleCameraMode1OrbitFromParamsRecord *record_4C;
+} BattleCameraMode1OrbitFromParamsModel;
 
-typedef struct Fn8005D108Object {
+typedef struct BattleCameraMode1OrbitFromParamsObject {
     u8 pad_00[0x24];
-    Fn8005D108Model *payload_24;
-} Fn8005D108Object;
+    BattleCameraMode1OrbitFromParamsModel *payload_24;
+} BattleCameraMode1OrbitFromParamsObject;
 
-typedef struct Fn8005D108Task {
+typedef struct BattleCameraMode1OrbitFromParamsTask {
     u8 pad_00[0x20];
-    Fn8005D108Vec3 output_20;
-    Fn8005D108Vec3 context_2C;
-    Fn8005D108Vec3 position_38;
+    BattleCameraMode1OrbitFromParamsVec3 output_20;
+    BattleCameraMode1OrbitFromParamsVec3 context_2C;
+    BattleCameraMode1OrbitFromParamsVec3 position_38;
     u8 pad_44[0x2C];
     s16 frame_70;
     s16 state_72;
     u8 pad_74[0x04];
-    Fn8005D108Object *object_78;
+    BattleCameraMode1OrbitFromParamsObject *object_78;
     void *handle_7C;
     f32 start_80;
     f32 end_84;
@@ -63,27 +63,27 @@ typedef struct Fn8005D108Task {
     u8 pad_9C[0x10];
     f32 depth_step_AC;
     u8 pad_B0[0x04];
-    Fn8005D108Settings *settings_B4;
-} Fn8005D108Task;
+    BattleCameraMode1OrbitFromParamsSettings *settings_B4;
+} BattleCameraMode1OrbitFromParamsTask;
 
-extern Fn8005D108Vec3 battle_orbit_camera_origin;
+extern BattleCameraMode1OrbitFromParamsVec3 battle_orbit_camera_origin;
 extern f32 lbl_8034886C;
 
 extern void battle_camera_install_body(s32 selector, void *object);
-extern f32 battle_distance_xz(Fn8005D108Vec3 *origin, Fn8005D108Vec3 *point);
-extern void battle_object_copy_position_1c(Fn8005D108Object *object, Fn8005D108Vec3 *result);
+extern f32 battle_distance_xz(BattleCameraMode1OrbitFromParamsVec3 *origin, BattleCameraMode1OrbitFromParamsVec3 *point);
+extern void battle_object_copy_position_1c(BattleCameraMode1OrbitFromParamsObject *object, BattleCameraMode1OrbitFromParamsVec3 *result);
 extern s32 game_rand(void);
-extern void battle_character_scaled_position(f32 angle, f32 distance, Fn8005D108Vec3 *output, s32 kind);
-extern void battle_point_transform_optional(void *path, Fn8005D108Vec3 *position, void *handle);
-extern void battle_object_local_to_world(Fn8005D108Vec3 *input, Fn8005D108Vec3 *output, Fn8005D108Object *object);
-extern void direction_angles_from_a_to_b(Fn8005D108Vec3 *context, Fn8005D108Vec3 *previous, Fn8005D108Vec3 *current);
+extern void battle_character_scaled_position(f32 angle, f32 distance, BattleCameraMode1OrbitFromParamsVec3 *output, s32 kind);
+extern void battle_point_transform_optional(void *path, BattleCameraMode1OrbitFromParamsVec3 *position, void *handle);
+extern void battle_object_local_to_world(BattleCameraMode1OrbitFromParamsVec3 *input, BattleCameraMode1OrbitFromParamsVec3 *output, BattleCameraMode1OrbitFromParamsObject *object);
+extern void direction_angles_from_a_to_b(BattleCameraMode1OrbitFromParamsVec3 *context, BattleCameraMode1OrbitFromParamsVec3 *previous, BattleCameraMode1OrbitFromParamsVec3 *current);
 
-void battle_camera_mode1_orbit_from_params(Fn8005D108Task *task)
+void battle_camera_mode1_orbit_from_params(BattleCameraMode1OrbitFromParamsTask *task)
 {
-    Fn8005D108Record *record;
-    Fn8005D108Settings *settings;
-    Fn8005D108Vec3 origin;
-    Fn8005D108Vec3 probe;
+    BattleCameraMode1OrbitFromParamsRecord *record;
+    BattleCameraMode1OrbitFromParamsSettings *settings;
+    BattleCameraMode1OrbitFromParamsVec3 origin;
+    BattleCameraMode1OrbitFromParamsVec3 probe;
 
     origin = battle_orbit_camera_origin;
     record = task->object_78->payload_24->record_4C;

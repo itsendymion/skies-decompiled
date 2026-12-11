@@ -6,24 +6,24 @@ typedef struct {
     s16 chance;
     s16 value0;
     s16 value1;
-} Fn8002BA8CEntry;
+} BattleEnemyRollDropRowEntry;
 
 typedef struct {
     char pad0[0x110];
-    Fn8002BA8CEntry *entries;
-} Fn8002BA8CRecord;
+    BattleEnemyRollDropRowEntry *entries;
+} BattleEnemyRollDropRowRecord;
 
 typedef int (*Fn8002BA8CHandler)(void);
 
-extern Fn8002BA8CRecord *battle_members[];
+extern BattleEnemyRollDropRowRecord *battle_members[];
 extern s16 *party_spirit;
 extern Fn8002BA8CHandler battle_drop_chance_predicates[];
 extern int game_rand(void);
 
 void battle_enemy_roll_drop_row(s16 index) {
-    Fn8002BA8CRecord *record;
-    Fn8002BA8CEntry *entries;
-    Fn8002BA8CEntry *entry;
+    BattleEnemyRollDropRowRecord *record;
+    BattleEnemyRollDropRowEntry *entries;
+    BattleEnemyRollDropRowEntry *entry;
     int i;
 
     record = battle_members[index];
@@ -37,21 +37,21 @@ void battle_enemy_roll_drop_row(s16 index) {
             if (chance <= 100) {
                 if (game_rand() % 100 < chance) {
                     party_spirit[index * 2 - 1] =
-                        ((Fn8002BA8CEntry *)((char *)entries + i * 6))->value0;
+                        ((BattleEnemyRollDropRowEntry *)((char *)entries + i * 6))->value0;
                     party_spirit[index * 2] =
-                        ((Fn8002BA8CEntry *)((char *)entries + i * 6))->value1;
+                        ((BattleEnemyRollDropRowEntry *)((char *)entries + i * 6))->value1;
                     return;
                 }
             } else if (battle_drop_chance_predicates[chance - 101]()) {
                 party_spirit[index * 2 - 1] =
-                    ((Fn8002BA8CEntry *)((char *)entries + i * 6))->value0;
+                    ((BattleEnemyRollDropRowEntry *)((char *)entries + i * 6))->value0;
                 party_spirit[index * 2] =
-                    ((Fn8002BA8CEntry *)((char *)entries + i * 6))->value1;
+                    ((BattleEnemyRollDropRowEntry *)((char *)entries + i * 6))->value1;
                 return;
             }
         }
 
         i++;
-        entry = (Fn8002BA8CEntry *)((char *)entry + 6);
+        entry = (BattleEnemyRollDropRowEntry *)((char *)entry + 6);
     } while (i < 4);
 }

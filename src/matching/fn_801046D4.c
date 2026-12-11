@@ -3,37 +3,37 @@ typedef unsigned short u16;
 typedef unsigned char u8;
 typedef float f32;
 
-typedef struct Fn801046D4Task Fn801046D4Task;
-typedef struct Fn801046D4Route Fn801046D4Route;
-typedef struct Fn801046D4Controller Fn801046D4Controller;
-typedef struct Fn801046D4ControllerRecord Fn801046D4ControllerRecord;
-typedef struct Fn801046D4ControllerValues Fn801046D4ControllerValues;
+typedef struct ScriptedOffsetSpinnerPlainTaskTask ScriptedOffsetSpinnerPlainTaskTask;
+typedef struct ScriptedOffsetSpinnerPlainTaskRoute ScriptedOffsetSpinnerPlainTaskRoute;
+typedef struct ScriptedOffsetSpinnerPlainTaskController ScriptedOffsetSpinnerPlainTaskController;
+typedef struct ScriptedOffsetSpinnerPlainTaskControllerRecord ScriptedOffsetSpinnerPlainTaskControllerRecord;
+typedef struct ScriptedOffsetSpinnerPlainTaskControllerValues ScriptedOffsetSpinnerPlainTaskControllerValues;
 
-struct Fn801046D4Task {
+struct ScriptedOffsetSpinnerPlainTaskTask {
     u8 pad_00[0x19];
     u8 state_19;
     u8 pad_1A[0x06];
     f32 value_20;
-    Fn801046D4Route *route_24;
+    ScriptedOffsetSpinnerPlainTaskRoute *route_24;
 };
 
-struct Fn801046D4ControllerRecord {
+struct ScriptedOffsetSpinnerPlainTaskControllerRecord {
     u8 pad_00[0x24];
     s32 value_24;
     s32 value_28;
 };
 
-struct Fn801046D4ControllerValues {
+struct ScriptedOffsetSpinnerPlainTaskControllerValues {
     s32 direction;
     s32 amount;
 };
 
-struct Fn801046D4Controller {
+struct ScriptedOffsetSpinnerPlainTaskController {
     u8 pad_00[0x10];
-    Fn801046D4ControllerRecord *record_10;
+    ScriptedOffsetSpinnerPlainTaskControllerRecord *record_10;
 };
 
-struct Fn801046D4Route {
+struct ScriptedOffsetSpinnerPlainTaskRoute {
     u8 pad_00[0x74];
     u16 field_74;
     u8 pad_76[0x3E];
@@ -48,7 +48,7 @@ struct Fn801046D4Route {
     u8 pad_16E[0x08];
     u16 field_176;
     u8 pad_178[0x50];
-    Fn801046D4Controller *controller_1C8;
+    ScriptedOffsetSpinnerPlainTaskController *controller_1C8;
     u8 pad_1CC[0x44];
     s32 field_210;
     u8 pad_214[0x08];
@@ -60,24 +60,24 @@ extern const f32 lbl_80349B30;
 extern const f32 lbl_80349B34;
 extern const f32 lbl_80349B7C;
 
-extern s32 route_record100_active(Fn801046D4Route *route);
+extern s32 route_record100_active(ScriptedOffsetSpinnerPlainTaskRoute *route);
 extern void texture_cache_register_list(void *resource);
-extern void object_param_block_set_defaults(s32 value, Fn801046D4Route *route);
-extern s32 route_parameter_count_at_least(Fn801046D4Route *route, s32 id);
-extern void actor_script_state_create(Fn801046D4Task *task);
-extern void ship_route_select_pointer(Fn801046D4Route *route, s32 id);
-extern s32 script_actor_step(Fn801046D4Route *route);
-extern s32 fade_layer_object_shown(Fn801046D4Route *route);
-extern void route_object_draw_plain_wrapped(Fn801046D4Route *route);
-extern void actor_script_state_free(Fn801046D4Route *route);
+extern void object_param_block_set_defaults(s32 value, ScriptedOffsetSpinnerPlainTaskRoute *route);
+extern s32 route_parameter_count_at_least(ScriptedOffsetSpinnerPlainTaskRoute *route, s32 id);
+extern void actor_script_state_create(ScriptedOffsetSpinnerPlainTaskTask *task);
+extern void ship_route_select_pointer(ScriptedOffsetSpinnerPlainTaskRoute *route, s32 id);
+extern s32 script_actor_step(ScriptedOffsetSpinnerPlainTaskRoute *route);
+extern s32 fade_layer_object_shown(ScriptedOffsetSpinnerPlainTaskRoute *route);
+extern void route_object_draw_plain_wrapped(ScriptedOffsetSpinnerPlainTaskRoute *route);
+extern void actor_script_state_free(ScriptedOffsetSpinnerPlainTaskRoute *route);
 extern void texture_cache_release_list(void *resource, s32 value);
-extern void route_task_release(Fn801046D4Task *task);
+extern void route_task_release(ScriptedOffsetSpinnerPlainTaskTask *task);
 
-void scripted_offset_spinner_plain_task(Fn801046D4Task *task) {
-    Fn801046D4Route *route;
+void scripted_offset_spinner_plain_task(ScriptedOffsetSpinnerPlainTaskTask *task) {
+    ScriptedOffsetSpinnerPlainTaskRoute *route;
     s32 state;
-    Fn801046D4ControllerRecord *record;
-    Fn801046D4ControllerValues values;
+    ScriptedOffsetSpinnerPlainTaskControllerRecord *record;
+    ScriptedOffsetSpinnerPlainTaskControllerValues values;
     s32 mapped;
 
     route = task->route_24;

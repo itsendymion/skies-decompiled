@@ -1,29 +1,29 @@
 typedef unsigned char u8;
 typedef signed int s32;
 
-typedef struct Fn8019E33CResource {
+typedef struct CardMenuDropBackdropAndCloseResource {
     u8 pad_00[0x18];
     u8 flags_18;
-} Fn8019E33CResource;
+} CardMenuDropBackdropAndCloseResource;
 
-typedef struct Fn8019E33CInner {
+typedef struct CardMenuDropBackdropAndCloseInner {
     u8 pad_00[0x208];
-    Fn8019E33CResource *resource_208;
-} Fn8019E33CInner;
+    CardMenuDropBackdropAndCloseResource *resource_208;
+} CardMenuDropBackdropAndCloseInner;
 
-typedef struct Fn8019E33CObject {
+typedef struct CardMenuDropBackdropAndCloseObject {
     u8 pad_00[0x19];
     u8 state_19;
     u8 pad_1A[0x0A];
-    Fn8019E33CInner *inner_24;
-} Fn8019E33CObject;
+    CardMenuDropBackdropAndCloseInner *inner_24;
+} CardMenuDropBackdropAndCloseObject;
 
 extern s32 screen_fading;
-extern void card_menu_close_displays(Fn8019E33CObject *object);
+extern void card_menu_close_displays(CardMenuDropBackdropAndCloseObject *object);
 
-void card_menu_drop_backdrop_and_close(Fn8019E33CObject *object) {
+void card_menu_drop_backdrop_and_close(CardMenuDropBackdropAndCloseObject *object) {
     if (screen_fading == 0) {
-        Fn8019E33CResource *resource = object->inner_24->resource_208;
+        CardMenuDropBackdropAndCloseResource *resource = object->inner_24->resource_208;
 
         if (resource != 0) {
             resource->flags_18 |= 0x40;

@@ -17,21 +17,21 @@ typedef struct Vec3i {
     s32 z;
 } Vec3i;
 
-typedef struct Fn801614E0Sample {
+typedef struct ScriptCmdMoveKeyedPathSample {
     Vec3f position_00;
     Vec3f rotation_0C;
     f32 duration_18;
     u8 pad_1C[0x14];
-} Fn801614E0Sample;
+} ScriptCmdMoveKeyedPathSample;
 
-typedef struct Fn801614E0Track {
+typedef struct ScriptCmdMoveKeyedPathTrack {
     u8 pad_00[0x1C];
     s32 sample_count_1C;
-    Fn801614E0Sample *samples_20;
+    ScriptCmdMoveKeyedPathSample *samples_20;
     void *resource_24;
-} Fn801614E0Track;
+} ScriptCmdMoveKeyedPathTrack;
 
-typedef struct Fn801614E0Owner {
+typedef struct ScriptCmdMoveKeyedPathOwner {
     u8 pad_000[0x38];
     Vec3f position_038;
     s32 rotation_044[3];
@@ -46,29 +46,29 @@ typedef struct Fn801614E0Owner {
     s32 saved_rotation_20C[3];
     u8 pad_218[0x34];
     Vec3f saved_position_24C;
-} Fn801614E0Owner;
+} ScriptCmdMoveKeyedPathOwner;
 
-typedef struct Fn801614E0Child {
+typedef struct ScriptCmdMoveKeyedPathChild {
     u8 pad_000[8];
-    Fn801614E0Owner *owner_008;
+    ScriptCmdMoveKeyedPathOwner *owner_008;
     u8 pad_00C[0x0E];
     s16 frame_01A;
     u16 sample_01C;
     u8 pad_01E[0x15A];
     s32 mode_178;
-} Fn801614E0Child;
+} ScriptCmdMoveKeyedPathChild;
 
-typedef struct Fn801614E0Root {
+typedef struct ScriptCmdMoveKeyedPathRoot {
     u8 pad_000[0x1D8];
-    Fn801614E0Child *child_1D8;
-} Fn801614E0Root;
+    ScriptCmdMoveKeyedPathChild *child_1D8;
+} ScriptCmdMoveKeyedPathRoot;
 
-typedef struct Fn801614E0HeightQuery {
+typedef struct ScriptCmdMoveKeyedPathHeightQuery {
     Vec3f position;
     f32 height;
     s16 valid;
     u8 pad_12[6];
-} Fn801614E0HeightQuery;
+} ScriptCmdMoveKeyedPathHeightQuery;
 
 extern const f32 lbl_8034AA98;
 extern const f32 lbl_8034AA9C;
@@ -79,15 +79,15 @@ extern s32 keyed_path_sample(void *resource, s16 frame, Vec3f *position);
 extern s32 ground_snap_point_surface_id(Vec3f *position);
 extern s32 ground_floor_named_mesh(Vec3f *position, void *context, u32 mask, u16 id);
 extern s32 ground_heights_below(u32 mask, Vec3f *position, s32 count);
-extern void actor_sync_collision_list(Fn801614E0Owner *owner);
-extern void actor_copy_motion_state(Fn801614E0Root *root, Fn801614E0Owner *owner);
+extern void actor_sync_collision_list(ScriptCmdMoveKeyedPathOwner *owner);
+extern void actor_copy_motion_state(ScriptCmdMoveKeyedPathRoot *root, ScriptCmdMoveKeyedPathOwner *owner);
 
-s32 script_cmd_move_keyed_path(Fn801614E0Root *root, Fn801614E0Track *track)
+s32 script_cmd_move_keyed_path(ScriptCmdMoveKeyedPathRoot *root, ScriptCmdMoveKeyedPathTrack *track)
 {
-    Fn801614E0Owner *owner = root->child_1D8->owner_008;
-    Fn801614E0Child *child = root->child_1D8;
-    Fn801614E0HeightQuery fallback_query;
-    Fn801614E0HeightQuery sample_query;
+    ScriptCmdMoveKeyedPathOwner *owner = root->child_1D8->owner_008;
+    ScriptCmdMoveKeyedPathChild *child = root->child_1D8;
+    ScriptCmdMoveKeyedPathHeightQuery fallback_query;
+    ScriptCmdMoveKeyedPathHeightQuery sample_query;
     Vec3i rotation_step;
     f32 previous_height;
     s32 sample_index;

@@ -1,21 +1,21 @@
 typedef unsigned char u8;
 
-typedef struct Fn800A35E0Child {
+typedef struct AttachedChildStateCodeChild {
     u8 pad_00[0x19];
     u8 state_19;
-} Fn800A35E0Child;
+} AttachedChildStateCodeChild;
 
-typedef struct Fn800A35E0State {
+typedef struct AttachedChildStateCodeState {
     u8 pad_00[4];
-    Fn800A35E0Child *child_04;
-} Fn800A35E0State;
+    AttachedChildStateCodeChild *child_04;
+} AttachedChildStateCodeState;
 
-typedef struct Fn800A35E0Object {
+typedef struct AttachedChildStateCodeObject {
     u8 pad_00[0x1D8];
-    Fn800A35E0State *state_1D8;
-} Fn800A35E0Object;
+    AttachedChildStateCodeState *state_1D8;
+} AttachedChildStateCodeObject;
 
-int attached_child_state_code(Fn800A35E0Object *object) {
+int attached_child_state_code(AttachedChildStateCodeObject *object) {
     if (object != 0 && object->state_1D8 != 0 &&
         object->state_1D8->child_04 != 0) {
         switch (object->state_1D8->child_04->state_19) {

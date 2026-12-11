@@ -3,38 +3,38 @@ typedef unsigned int u32;
 typedef unsigned short u16;
 typedef float f32;
 
-typedef struct Fn80006DA0State {
+typedef struct MotionSamplerScaleChannelState {
     u32 base;
     u32 *table_a;
     u32 *table_b;
     f32 value;
-} Fn80006DA0State;
+} MotionSamplerScaleChannelState;
 
-typedef struct Fn80006DA0Entry {
+typedef struct MotionSamplerScaleChannelEntry {
     u32 value;
     char pad_04[0xC];
-} Fn80006DA0Entry;
+} MotionSamplerScaleChannelEntry;
 
-typedef struct Fn80006DA0Vector {
+typedef struct MotionSamplerScaleChannelVector {
     f32 x;
     f32 y;
     f32 z;
-} Fn80006DA0Vector;
+} MotionSamplerScaleChannelVector;
 
-typedef void (*Fn80006DA0Callback)(Fn80006DA0Entry *table, u32 index,
-                                   u32 count, Fn80006DA0Vector *out);
+typedef void (*Fn80006DA0Callback)(MotionSamplerScaleChannelEntry *table, u32 index,
+                                   u32 count, MotionSamplerScaleChannelVector *out);
 
 extern u16 motion_channel_mask;
 extern u16 motion_cursor_kind;
-extern Fn80006DA0State motion_sampler_state;
+extern MotionSamplerScaleChannelState motion_sampler_state;
 extern Fn80006DA0Callback motion_f32_interpolators;
 extern const f32 lbl_80348038;
 
 extern u32 fn_8025A1A4(f32 value);
 
-s32 motion_sampler_scale_channel(Fn80006DA0Vector *out, s32 callback_index) {
+s32 motion_sampler_scale_channel(MotionSamplerScaleChannelVector *out, s32 callback_index) {
     u32 selector;
-    Fn80006DA0Entry *table;
+    MotionSamplerScaleChannelEntry *table;
     u32 count;
     u32 low;
     u32 high;
@@ -51,28 +51,28 @@ s32 motion_sampler_scale_channel(Fn80006DA0Vector *out, s32 callback_index) {
 
     switch (motion_cursor_kind) {
     case 1: {
-        Fn80006DA0State *state = &motion_sampler_state;
+        MotionSamplerScaleChannelState *state = &motion_sampler_state;
         u32 base = state->base;
         state->table_a = (u32 *)base;
         state->table_b = (u32 *)(base + 4);
         break;
     }
     case 2: {
-        Fn80006DA0State *state = &motion_sampler_state;
+        MotionSamplerScaleChannelState *state = &motion_sampler_state;
         u32 base = state->base;
         state->table_a = (u32 *)base;
         state->table_b = (u32 *)(base + 8);
         break;
     }
     case 3: {
-        Fn80006DA0State *state = &motion_sampler_state;
+        MotionSamplerScaleChannelState *state = &motion_sampler_state;
         u32 base = state->base;
         state->table_a = (u32 *)base;
         state->table_b = (u32 *)(base + 0xC);
         break;
     }
     case 4: {
-        Fn80006DA0State *state = &motion_sampler_state;
+        MotionSamplerScaleChannelState *state = &motion_sampler_state;
         u32 base = state->base;
         state->table_a = (u32 *)base;
         state->table_b = (u32 *)(base + 0x10);
@@ -81,7 +81,7 @@ s32 motion_sampler_scale_channel(Fn80006DA0Vector *out, s32 callback_index) {
     }
 
     low = 0;
-    table = (Fn80006DA0Entry *)motion_sampler_state.table_a[selector];
+    table = (MotionSamplerScaleChannelEntry *)motion_sampler_state.table_a[selector];
     count = motion_sampler_state.table_b[selector];
     high = count;
     value = fn_8025A1A4(motion_sampler_state.value);

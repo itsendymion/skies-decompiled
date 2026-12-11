@@ -1,27 +1,27 @@
 typedef signed int s32;
 typedef unsigned int u32;
 
-typedef struct Fn80193138GridEntry {
+typedef struct FieldMenuGridCellCountGridEntry {
     s32 field_00[9];
     s32 key_24;
-} Fn80193138GridEntry;
+} FieldMenuGridCellCountGridEntry;
 
-typedef struct Fn80193138Cursor {
+typedef struct FieldMenuGridCellCountCursor {
     s32 row_00;
     s32 column_04;
     s32 direction_08;
     s32 wide_0C;
     s32 index_10;
     s32 found_14;
-} Fn80193138Cursor;
+} FieldMenuGridCellCountCursor;
 
-extern Fn80193138GridEntry discovery_entries[];
+extern FieldMenuGridCellCountGridEntry discovery_entries[];
 extern u32 event_flag_bits[];
 
 #define FN80193138_FLAG(n) (event_flag_bits[(u32)(n) >> 5] & (1 << ((u32)(n) & 0x1F)))
 
 /* Number of grid cells: 0x58 (8 columns x 11 rows) for the wide grid, else 0x18 (6 x 4). */
-static inline s32 fn_80193138_cell_count(Fn80193138Cursor *cursor)
+static inline s32 fn_80193138_cell_count(FieldMenuGridCellCountCursor *cursor)
 {
     s32 count;
 
@@ -49,7 +49,7 @@ static inline s32 fn_80193138_grid_index(s32 target)
 /* Moves the cursor to the next flagged cell (event flag 0xB54 + grid index) in its
  * direction (-1 = backwards), wrapping around the grid; the cell position is
  * recomputed as column + row * columns at each use. */
-void field_menu_grid_cell_count(Fn80193138Cursor *cursor)
+void field_menu_grid_cell_count(FieldMenuGridCellCountCursor *cursor)
 {
     s32 columns;
     s32 count;

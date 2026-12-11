@@ -3,7 +3,7 @@ typedef signed int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn801E6B5CState {
+typedef struct ActorDrawNodeTreeState {
     char pad_000[0x1C];
     f32 field_01C;
     char pad_020[0x18];
@@ -18,7 +18,7 @@ typedef struct Fn801E6B5CState {
     u16 field_176;
     char pad_178[0x0C];
     s32 field_184;
-} Fn801E6B5CState;
+} ActorDrawNodeTreeState;
 
 extern f32 lbl_8034C000;
 
@@ -26,7 +26,7 @@ extern void render_texture_select_list(void *resource);
 extern void render_matrix_push(void);
 extern void light_bank1_to_view_space(void);
 extern void light_bank2_to_view_space(void);
-extern void route_object_push_draw_context(Fn801E6B5CState *state);
+extern void route_object_push_draw_context(ActorDrawNodeTreeState *state);
 extern void render_matrix_translate(s32 matrix, f32 x, f32 y, f32 z);
 extern void render_matrix_rotate_zyx(s32 matrix, s32 x, s32 y, s32 z);
 extern void render_matrix_scale(s32 matrix, f32 x, f32 y, f32 z);
@@ -34,7 +34,7 @@ extern void ninja_tree_draw_staged(s32 x, s32 y, s32 z, u16 field, u32 handle);
 extern void draw_context_pop(s32 arg0);
 extern void render_matrix_pop(void);
 
-void actor_draw_node_tree(Fn801E6B5CState *state) {
+void actor_draw_node_tree(ActorDrawNodeTreeState *state) {
     if (state->handle_0E4 == 0) {
         return;
     }

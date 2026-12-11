@@ -2,12 +2,12 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
 
-typedef struct Fn801A0C3CInterpolator {
+typedef struct CardMenuActOnScanInterpolator {
     u8 pad_00[0x28];
     void *value_28;
-} Fn801A0C3CInterpolator;
+} CardMenuActOnScanInterpolator;
 
-typedef struct Fn801A0C3CState {
+typedef struct CardMenuActOnScanState {
     u8 pad_00[1];
     u8 state_01;
     u8 pad_02[2];
@@ -17,34 +17,34 @@ typedef struct Fn801A0C3CState {
     u8 pad_0A[0x0A];
     void *field_14;
     u8 pad_18[0x1F8];
-    Fn801A0C3CInterpolator *interpolator_210;
+    CardMenuActOnScanInterpolator *interpolator_210;
     u8 pad_214[0x3C];
     int field_250;
     u8 pad_254[8];
     int slot_25C[4];
     u8 field_26C;
-} Fn801A0C3CState;
+} CardMenuActOnScanState;
 
-typedef struct Fn801A0C3CObject {
+typedef struct CardMenuActOnScanObject {
     u8 pad_00[0x19];
     u8 state_19;
     u8 pad_1A[0x0A];
-    Fn801A0C3CState *state;
-} Fn801A0C3CObject;
+    CardMenuActOnScanState *state;
+} CardMenuActOnScanObject;
 
 extern const float lbl_8034B650;
 
-extern void card_menu_show_slot_rows(Fn801A0C3CObject *object, u32 mode);
-extern void card_menu_file_list_entry(Fn801A0C3CObject *object);
-extern void save_display_fade_create(Fn801A0C3CObject *object, u32 mode);
+extern void card_menu_show_slot_rows(CardMenuActOnScanObject *object, u32 mode);
+extern void card_menu_file_list_entry(CardMenuActOnScanObject *object);
+extern void save_display_fade_create(CardMenuActOnScanObject *object, u32 mode);
 extern int save_menu_help_message_index(u8 mode, int resource);
-extern void card_menu_set_help_text(Fn801A0C3CObject *object, int index);
+extern void card_menu_set_help_text(CardMenuActOnScanObject *object, int index);
 extern void menu_sound_play(u32 index);
 extern void panel_record_set_animation_state(void *target, u16 value, u16 arg2);
 extern void panel_record_start_if_target_changed(void *target, u16 duration, u16 target_id,
                         float value);
 
-void card_menu_act_on_scan(Fn801A0C3CObject *object) {
+void card_menu_act_on_scan(CardMenuActOnScanObject *object) {
     int index;
 
     if (object->state->field_250 != 0) {

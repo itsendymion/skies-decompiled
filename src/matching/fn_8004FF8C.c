@@ -6,7 +6,7 @@ typedef unsigned short u16;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn8004FF8CState {
+typedef struct BattleCommandCharaFadeTaskState {
     s8 index_00;
     u8 pad_01[3];
     s8 alternate_index_04;
@@ -17,19 +17,19 @@ typedef struct Fn8004FF8CState {
     f32 intensity_164;
     u8 pad_168[0xA0];
     f32 alternate_intensity_208;
-} Fn8004FF8CState;
+} BattleCommandCharaFadeTaskState;
 
-typedef struct Fn8004FF8CInner {
+typedef struct BattleCommandCharaFadeTaskInner {
     u8 pad_00[0x4C];
-    Fn8004FF8CState *state_4C;
-} Fn8004FF8CInner;
+    BattleCommandCharaFadeTaskState *state_4C;
+} BattleCommandCharaFadeTaskInner;
 
-typedef struct Fn8004FF8CObject {
+typedef struct BattleCommandCharaFadeTaskObject {
     u8 pad_00[0x24];
-    Fn8004FF8CInner *inner_24;
-} Fn8004FF8CObject;
+    BattleCommandCharaFadeTaskInner *inner_24;
+} BattleCommandCharaFadeTaskObject;
 
-typedef struct Fn8004FF8CResource {
+typedef struct BattleCommandCharaFadeTaskResource {
     u8 pad_00[6];
     s16 flags_06;
     u8 pad_08[8];
@@ -41,12 +41,12 @@ typedef struct Fn8004FF8CResource {
     s16 width_1A;
     s16 height_1C;
     u16 flags_1E;
-} Fn8004FF8CResource;
+} BattleCommandCharaFadeTaskResource;
 
-typedef struct Fn8004FF8CPayload {
+typedef struct BattleCommandCharaFadeTaskPayload {
     u16 timer_00;
     u8 pad_02[2];
-    Fn8004FF8CObject *owner_04;
+    BattleCommandCharaFadeTaskObject *owner_04;
     f32 fade_in_step_08;
     f32 fade_out_step_0C;
     union {
@@ -57,50 +57,50 @@ typedef struct Fn8004FF8CPayload {
         } list;
     } selection;
     u8 pad_1E[2];
-    Fn8004FF8CResource *resource_20;
-} Fn8004FF8CPayload;
+    BattleCommandCharaFadeTaskResource *resource_20;
+} BattleCommandCharaFadeTaskPayload;
 
-typedef struct Fn8004FF8CTask {
+typedef struct BattleCommandCharaFadeTaskTask {
     u8 pad_00[0x18];
     u8 flags_18;
     u8 state_19;
     u8 pad_1A[0x0A];
-    Fn8004FF8CPayload *payload_24;
-} Fn8004FF8CTask;
+    BattleCommandCharaFadeTaskPayload *payload_24;
+} BattleCommandCharaFadeTaskTask;
 
-typedef struct Fn8004FF8CGlobals {
+typedef struct BattleCommandCharaFadeTaskGlobals {
     u8 pad_00[0x6C];
     u32 status_6C;
     u8 pad_70[0x154];
     s32 pending_1C4;
-} Fn8004FF8CGlobals;
+} BattleCommandCharaFadeTaskGlobals;
 
-extern Fn8004FF8CObject *battle_character_tasks[14];
-extern Fn8004FF8CGlobals battle_state;
+extern BattleCommandCharaFadeTaskObject *battle_character_tasks[14];
+extern BattleCommandCharaFadeTaskGlobals battle_state;
 extern const f32 lbl_80348704;
 extern const f32 lbl_80348708;
 extern const f32 lbl_80348738;
 
 extern s32 battle_mld_add_reference(s32 count);
 extern void battle_mld_file_id_release(s32 count);
-extern s32 battle_object_is_ma_model(Fn8004FF8CObject *object);
-extern s32 battle_characters_on_opposite_sides(s8 index, Fn8004FF8CObject *owner);
-extern s32 battle_grid_scan_for_tile_with_fallback(Fn8004FF8CObject *owner, s8 state_offset, s8 mode,
+extern s32 battle_object_is_ma_model(BattleCommandCharaFadeTaskObject *object);
+extern s32 battle_characters_on_opposite_sides(s8 index, BattleCommandCharaFadeTaskObject *owner);
+extern s32 battle_grid_scan_for_tile_with_fallback(BattleCommandCharaFadeTaskObject *owner, s8 state_offset, s8 mode,
                        s16 index, s16 width, s16 height);
-extern Fn8004FF8CObject *battle_character_find_by_id_or_first(s8 index);
-extern void battle_actors_zero_speed_not_listed(s8 *indices);
+extern BattleCommandCharaFadeTaskObject *battle_character_find_by_id_or_first(s8 index);
+extern void battle_characters_unfade_not_listed(s8 *indices);
 extern void battle_actors_clear_hidden_flag(s8 *indices, s8 mode, s32 count);
-extern void battle_command_task_abort_check(Fn8004FF8CResource *resource, u8 *state);
+extern void battle_command_task_abort_check(BattleCommandCharaFadeTaskResource *resource, u8 *state);
 
-void battle_command_chara_fade_task(Fn8004FF8CTask *task)
+void battle_command_chara_fade_task(BattleCommandCharaFadeTaskTask *task)
 {
-    Fn8004FF8CTask *self;
-    Fn8004FF8CPayload *payload;
-    Fn8004FF8CState *owner_state;
+    BattleCommandCharaFadeTaskTask *self;
+    BattleCommandCharaFadeTaskPayload *payload;
+    BattleCommandCharaFadeTaskState *owner_state;
     f32 amount;
     s16 i;
     s16 selected_count;
-	Fn8004FF8CState *state;
+	BattleCommandCharaFadeTaskState *state;
 	s8 suppress_fade;
 
     self = task;
@@ -231,7 +231,7 @@ void battle_command_chara_fade_task(Fn8004FF8CTask *task)
                 payload->fade_out_step_0C =
                     lbl_80348738 / payload->resource_20->fade_out_duration_12;
                 if ((payload->resource_20->flags_06 & 0x4000) != 0) {
-                    battle_actors_zero_speed_not_listed(payload->selection.list.ids_10);
+                    battle_characters_unfade_not_listed(payload->selection.list.ids_10);
                 }
             }
             if (payload->timer_00 < payload->resource_20->fade_out_start_10 +
@@ -253,7 +253,7 @@ void battle_command_chara_fade_task(Fn8004FF8CTask *task)
         case 12:
         case 13:
           if (owner_state->index_00 != owner_state->alternate_index_04) {
-            Fn8004FF8CObject *object = battle_character_find_by_id_or_first(owner_state->alternate_index_04);
+            BattleCommandCharaFadeTaskObject *object = battle_character_find_by_id_or_first(owner_state->alternate_index_04);
             object->inner_24->state_4C->intensity_164 = lbl_80348708;
           }
           break;

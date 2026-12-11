@@ -3,29 +3,29 @@ typedef signed short s16;
 typedef signed int s32;
 typedef unsigned char u8;
 
-typedef struct Fn800786C0Slot {
+typedef struct BattleLogMessageStepSlot {
     s32 action_00;
     s8 kind_04;
     u8 pad_05;
     s16 target_06;
     s8 mode_08;
     u8 pad_09[7];
-} Fn800786C0Slot;
+} BattleLogMessageStepSlot;
 
-typedef struct Fn800786C0Message {
+typedef struct BattleLogMessageStepMessage {
     s16 state_00;
     u8 pad_02[2];
     s16 action_04;
     s16 target_06;
     s16 timer_08;
     u8 flag_0A;
-} Fn800786C0Message;
+} BattleLogMessageStepMessage;
 
-extern Fn800786C0Message *battle_log_message;
+extern BattleLogMessageStepMessage *battle_log_message;
 extern s8 acting_battle_slot;
 extern s32 current_battle_phase;
 extern s16 lbl_80347376;
-extern Fn800786C0Slot battle_slots[];
+extern BattleLogMessageStepSlot battle_slots[];
 
 extern void battle_message_banner_text(char *message);
 extern void battle_log_message_submit_for_category(s32 index, s32 target, s32 action);
@@ -33,7 +33,7 @@ extern s32 battle_slot_payload_value_06(s32 kind);
 extern s32 battle_registry_resources_loaded(void);
 extern s32 battle_resources_ready(void);
 
-Fn800786C0Message *battle_log_message_step(void)
+BattleLogMessageStepMessage *battle_log_message_step(void)
 {
     s32 index;
     s32 action;

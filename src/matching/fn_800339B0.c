@@ -1,13 +1,13 @@
 typedef short s16;
 
-typedef struct Fn800339B0Preset {
+typedef struct BattlePresetCopyEightPreset {
     s16 values[8];
-} Fn800339B0Preset;
+} BattlePresetCopyEightPreset;
 
-extern Fn800339B0Preset battle_rectangle_presets[];
+extern BattlePresetCopyEightPreset battle_rectangle_presets[];
 
-void battle_preset_copy_eight(Fn800339B0Preset *destination, s16 preset_index) {
-    Fn800339B0Preset *source;
+void battle_preset_copy_eight(BattlePresetCopyEightPreset *destination, s16 preset_index) {
+    BattlePresetCopyEightPreset *source;
     int i;
 
     if (preset_index >= 4) {

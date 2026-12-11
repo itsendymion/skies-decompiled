@@ -5,9 +5,9 @@ typedef struct {
     char pad0[0x14];
     s16 value14;
     char pad16[0x46];
-} Entry801F4E04;
+} PartyMemberSetAccessoryEntry;
 
-extern Entry801F4E04 game_progress[];
+extern PartyMemberSetAccessoryEntry game_progress[];
 extern void party_refresh_summary(void);
 
 /*

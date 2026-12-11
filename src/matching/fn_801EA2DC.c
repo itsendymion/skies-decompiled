@@ -93,11 +93,11 @@ typedef struct StageInfo {
 
 extern Cage camera_view;
 extern StageInfo *pad_record_table[6];
-typedef struct Fn801EA2DCDescriptor {
+typedef struct FieldPuzzleMarkerTaskDescriptor {
     u32 field_00;
     s32 field_04;
     u32 field_08;
-} Fn801EA2DCDescriptor;
+} FieldPuzzleMarkerTaskDescriptor;
 
 /* Translation-unit statics at field_puzzle_statics (addressed through the .bss section base). */
 static f32 s_tint[3];
@@ -105,7 +105,7 @@ static Vec3f s_camera_previous;
 static Vec3f s_camera_current;
 static Vec3f s_step;
 static Vec3f s_facing;
-static Fn801EA2DCDescriptor s_descriptors[30];
+static FieldPuzzleMarkerTaskDescriptor s_descriptors[30];
 static Vec3f s_positions[30];
 static Vec3f s_slots[30];
 extern s32 encounter_gate;

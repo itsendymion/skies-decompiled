@@ -6,15 +6,15 @@ typedef unsigned short u16;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn800B88F8Task Fn800B88F8Task;
-typedef struct Fn800B88F8Owner Fn800B88F8Owner;
-typedef struct Fn800B88F8Settings Fn800B88F8Settings;
-typedef struct Fn800B88F8Manager Fn800B88F8Manager;
-typedef struct Fn800B88F8Resource Fn800B88F8Resource;
-typedef struct Fn800B88F8Inner Fn800B88F8Inner;
-typedef struct Fn800B88F8Node Fn800B88F8Node;
+typedef struct RibbonTrailTaskTask RibbonTrailTaskTask;
+typedef struct RibbonTrailTaskOwner RibbonTrailTaskOwner;
+typedef struct RibbonTrailTaskSettings RibbonTrailTaskSettings;
+typedef struct RibbonTrailTaskManager RibbonTrailTaskManager;
+typedef struct RibbonTrailTaskResource RibbonTrailTaskResource;
+typedef struct RibbonTrailTaskInner RibbonTrailTaskInner;
+typedef struct RibbonTrailTaskNode RibbonTrailTaskNode;
 
-struct Fn800B88F8Task {
+struct RibbonTrailTaskTask {
     u8 pad_00[0x18];
     u8 flags_18;
     u8 state_19;
@@ -22,10 +22,10 @@ struct Fn800B88F8Task {
     u8 timer_1b;
     u8 pad_1c[0x04];
     f32 field_20;
-    Fn800B88F8Owner *owner_24;
+    RibbonTrailTaskOwner *owner_24;
 };
 
-struct Fn800B88F8Settings {
+struct RibbonTrailTaskSettings {
     u32 kind_00;
     u8 pad_04[0x44];
     u32 mode_48;
@@ -33,21 +33,21 @@ struct Fn800B88F8Settings {
     u32 timer_90;
 };
 
-struct Fn800B88F8Manager {
+struct RibbonTrailTaskManager {
     u8 pad_00[0x10];
-    Fn800B88F8Settings *settings_10;
+    RibbonTrailTaskSettings *settings_10;
 };
 
-struct Fn800B88F8Inner {
+struct RibbonTrailTaskInner {
     u8 pad_00[0x08];
     void *field_08;
 };
 
-struct Fn800B88F8Resource {
-    Fn800B88F8Inner *inner_00;
+struct RibbonTrailTaskResource {
+    RibbonTrailTaskInner *inner_00;
 };
 
-struct Fn800B88F8Data1D8 {
+struct RibbonTrailTaskData1D8 {
     u8 pad_000[0x1a0];
     u32 field_1a0;
     u8 pad_1a4[0xbc];
@@ -56,22 +56,22 @@ struct Fn800B88F8Data1D8 {
     void (*field_31c)(void);
 };
 
-struct Fn800B88F8Node {
+struct RibbonTrailTaskNode {
     u8 pad_00[0x58];
-    Fn800B88F8Node *next_58;
+    RibbonTrailTaskNode *next_58;
 };
 
-struct Fn800B88F8Owner {
+struct RibbonTrailTaskOwner {
     u8 pad_000[0x18];
     u32 flags_18;
     u8 pad_1c[0xe4];
-    Fn800B88F8Resource *data_100;
+    RibbonTrailTaskResource *data_100;
     u8 pad_104[0x80];
     s32 field_184;
     u8 pad_188[0x40];
-    Fn800B88F8Manager *manager_1c8;
+    RibbonTrailTaskManager *manager_1c8;
     u8 pad_1cc[0x0c];
-    struct Fn800B88F8Data1D8 *data_1d8;
+    struct RibbonTrailTaskData1D8 *data_1d8;
     u8 pad_1dc[0x1e];
     s8 byte_1fa;
     s8 byte_1fb;
@@ -81,7 +81,7 @@ struct Fn800B88F8Owner {
     u16 value_20a;
     u8 pad_20c[0x40];
     u8 pad_24c[0x10];
-    Fn800B88F8Node *nodes_25c;
+    RibbonTrailTaskNode *nodes_25c;
     void *data_260;
     void *data_264;
     u8 pad_268[0x04];
@@ -89,35 +89,35 @@ struct Fn800B88F8Owner {
     u8 pad_270[0x14];
 };
 
-extern void actor_script_state_create(Fn800B88F8Task *task);
-extern s32 script_actor_step(Fn800B88F8Owner *owner);
-extern s32 actor_poll_sync_record(Fn800B88F8Owner *owner);
-extern void actor_script_state_free(Fn800B88F8Owner *owner);
+extern void actor_script_state_create(RibbonTrailTaskTask *task);
+extern s32 script_actor_step(RibbonTrailTaskOwner *owner);
+extern s32 actor_poll_sync_record(RibbonTrailTaskOwner *owner);
+extern void actor_script_state_free(RibbonTrailTaskOwner *owner);
 extern void arena_free_list0(void *resource);
 extern void texture_cache_release_list(void *resource, s32 mode);
-extern void route_task_release(Fn800B88F8Task *task);
-extern void *object_texture_list(Fn800B88F8Owner *owner);
+extern void route_task_release(RibbonTrailTaskTask *task);
+extern void *object_texture_list(RibbonTrailTaskOwner *owner);
 extern void texture_cache_register_list(void *resource);
-extern void effect_attach_apply_if_fixed(Fn800B88F8Owner *owner);
-extern void effect_attach_update(Fn800B88F8Owner *owner, void *resource);
-extern void effect_object_resolve_placement(Fn800B88F8Owner *owner);
-extern void ribbon_trail_advance(Fn800B88F8Owner *owner);
-extern void ribbon_segment_texture_index(Fn800B88F8Owner *owner);
-typedef struct Fn800B88F8Vec3 {
+extern void effect_attach_apply_if_fixed(RibbonTrailTaskOwner *owner);
+extern void effect_attach_update(RibbonTrailTaskOwner *owner, void *resource);
+extern void effect_object_resolve_placement(RibbonTrailTaskOwner *owner);
+extern void ribbon_trail_advance(RibbonTrailTaskOwner *owner);
+extern void ribbon_segment_texture_index(RibbonTrailTaskOwner *owner);
+typedef struct RibbonTrailTaskVec3 {
     f32 x;
     f32 y;
     f32 z;
-} Fn800B88F8Vec3;
-extern void render_matrix_transform_point(s32 mode, void *input, Fn800B88F8Vec3 *output);
+} RibbonTrailTaskVec3;
+extern void render_matrix_transform_point(s32 mode, void *input, RibbonTrailTaskVec3 *output);
 extern const f32 lbl_80348F38;
 extern s32 main_mode_states[];
 extern void effect_callback0_empty(void);
 extern void particle_emitter_callback13(void);
 
-void ribbon_trail_task(Fn800B88F8Task *task) {
-    Fn800B88F8Owner *owner;
-    struct Fn800B88F8Data1D8 *record_task;
-    Fn800B88F8Node *node;
+void ribbon_trail_task(RibbonTrailTaskTask *task) {
+    RibbonTrailTaskOwner *owner;
+    struct RibbonTrailTaskData1D8 *record_task;
+    RibbonTrailTaskNode *node;
     s32 state;
 
     owner = task->owner_24;
@@ -190,7 +190,7 @@ state_1:
         node = owner->nodes_25c;
         if (node != 0) {
             while (node != 0) {
-                Fn800B88F8Node *old_node = node;
+                RibbonTrailTaskNode *old_node = node;
                 node = node->next_58;
                 if (old_node != 0) {
                     arena_free_list0(old_node);
@@ -226,7 +226,7 @@ state_2:
         node = owner->nodes_25c;
         if (node != 0) {
             while (node != 0) {
-                Fn800B88F8Node *old_node = node;
+                RibbonTrailTaskNode *old_node = node;
                 node = node->next_58;
                 if (old_node != 0) {
                     arena_free_list0(old_node);
@@ -238,7 +238,7 @@ state_2:
     }
     ribbon_trail_advance(owner);
     {
-        Fn800B88F8Vec3 value;
+        RibbonTrailTaskVec3 value;
         render_matrix_transform_point(0, &owner->pad_24c, &value);
         task->field_20 = lbl_80348F38 + value.z;
         record_task = owner->data_1d8;
@@ -268,7 +268,7 @@ state_cleanup:
     node = owner->nodes_25c;
     if (node != 0) {
         while (node != 0) {
-            Fn800B88F8Node *old_node = node;
+            RibbonTrailTaskNode *old_node = node;
             node = node->next_58;
             if (old_node != 0) {
                 arena_free_list0(old_node);

@@ -5,7 +5,7 @@ extern const float lbl_8034A814;
 extern const float lbl_8034A818;
 extern const float lbl_8034A81C;
 
-typedef struct Fn80150B24Entry {
+typedef struct ShipCameraArmFollowUpShotEntry {
     s32 field_00;
     s32 field_04;
     s32 field_08;
@@ -13,29 +13,29 @@ typedef struct Fn80150B24Entry {
     s32 field_10;
     s32 field_14;
     signed char *field_18;
-} Fn80150B24Entry;
+} ShipCameraArmFollowUpShotEntry;
 
-typedef struct Fn80150B24State {
+typedef struct ShipCameraArmFollowUpShotState {
     s32 field_00;
     s32 field_04;
     s32 field_08;
     s32 field_0C;
     char pad_10[0x0C];
     s32 field_1C;
-    Fn80150B24Entry entries[2];
+    ShipCameraArmFollowUpShotEntry entries[2];
     s32 field_58;
     s32 field_5C;
     s32 field_60;
     s32 field_64;
     s32 field_68;
-} Fn80150B24State;
+} ShipCameraArmFollowUpShotState;
 
 extern float ship_direction_negated_submit(void *first, void *second, float first_angle,
                          float second_angle);
 
-void ship_camera_arm_follow_up_shot(Fn80150B24State *state, s32 index, s32 first, s32 second)
+void ship_camera_arm_follow_up_shot(ShipCameraArmFollowUpShotState *state, s32 index, s32 first, s32 second)
 {
-    Fn80150B24Entry *entry;
+    ShipCameraArmFollowUpShotEntry *entry;
     float limit;
     float distance;
     s32 ticks;

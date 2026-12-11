@@ -1,21 +1,21 @@
 typedef unsigned char u8;
 typedef signed char s8;
 
-typedef struct Fn8012CE60Inner {
+typedef struct ShipCommandWheelReplaceResourcesInner {
     u8 pad_00[4];
     s8 field_04;
     u8 field_05;
     u8 pad_06[0x59];
     s8 field_5f[8];
-} Fn8012CE60Inner;
+} ShipCommandWheelReplaceResourcesInner;
 
-typedef struct Fn8012CE60Root {
+typedef struct ShipCommandWheelReplaceResourcesRoot {
     u8 pad_00[0x24];
-    Fn8012CE60Inner *inner;
+    ShipCommandWheelReplaceResourcesInner *inner;
     void **resources;
-} Fn8012CE60Root;
+} ShipCommandWheelReplaceResourcesRoot;
 
-extern Fn8012CE60Root *ship_command_wheel;
+extern ShipCommandWheelReplaceResourcesRoot *ship_command_wheel;
 extern void *ship_hud_sprites2;
 
 extern void *sprite_file_find_group(void *table, int index);

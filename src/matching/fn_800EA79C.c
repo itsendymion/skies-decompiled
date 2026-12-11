@@ -4,35 +4,35 @@ typedef signed int s32;
 typedef unsigned char u8;
 typedef unsigned int u32;
 
-typedef struct Fn800EA79CRecent {
+typedef struct BattleResultsSoundsStepRecent {
     s16 id_00;
     s16 age_02;
-} Fn800EA79CRecent;
+} BattleResultsSoundsStepRecent;
 
-typedef struct Fn800EA79CRequest {
+typedef struct BattleResultsSoundsStepRequest {
     u32 handle_00;
     s16 type_04;
     s16 delay_06;
     s16 flags_08;
     s16 repeat_0A;
-} Fn800EA79CRequest;
+} BattleResultsSoundsStepRequest;
 
-typedef struct Fn800EA79CSound {
+typedef struct BattleResultsSoundsStepSound {
     u8 pad_00[0x14F4];
     s16 count_14F4;
-    Fn800EA79CRecent recent_14F6[16];
+    BattleResultsSoundsStepRecent recent_14F6[16];
     u8 pad_1536[2];
-    Fn800EA79CRequest requests_1538[16];
-} Fn800EA79CSound;
+    BattleResultsSoundsStepRequest requests_1538[16];
+} BattleResultsSoundsStepSound;
 
-extern Fn800EA79CSound *battle_results_state;
+extern BattleResultsSoundsStepSound *battle_results_state;
 
 extern u32 sound_effect_play(s32 priority, s8 index, s8 variant);
 extern void sound_request_stop_by_id(u32 handle);
 
 static inline u32 fn_800EA79C_play(s32 priority, int type)
 {
-    Fn800EA79CSound *sound;
+    BattleResultsSoundsStepSound *sound;
     s16 k;
 
     sound = battle_results_state;
@@ -51,7 +51,7 @@ void battle_results_sounds_step(void)
     s16 i;
     s16 played;
     s32 priority;
-    Fn800EA79CRequest *request;
+    BattleResultsSoundsStepRequest *request;
 
     battle_results_state->count_14F4 = 0;
     for (i = 0; i < 16; i++) {

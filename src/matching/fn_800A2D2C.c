@@ -5,14 +5,14 @@ typedef unsigned short u16;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn800A2D2CInput {
+typedef struct EffectQuadDrawScrollingInput {
     f32 *positions;
     u8 *colors;
     s16 *rotations;
     s32 count;
-} Fn800A2D2CInput;
+} EffectQuadDrawScrollingInput;
 
-typedef struct Fn800A2D2CState {
+typedef struct EffectQuadDrawScrollingState {
     f32 width_00;
     f32 height_04;
     s16 index_08;
@@ -23,12 +23,12 @@ typedef struct Fn800A2D2CState {
     s16 offset_x_18;
     s16 offset_y_1A;
     void *texture_1C;
-} Fn800A2D2CState;
+} EffectQuadDrawScrollingState;
 
-typedef struct Fn800A2D2CPair {
+typedef struct EffectQuadDrawScrollingPair {
     s16 u;
     s16 v;
-} Fn800A2D2CPair;
+} EffectQuadDrawScrollingPair;
 extern const f32 lbl_80348DCC;
 extern const f32 lbl_80348D70;
 extern const f32 lbl_80348D88;
@@ -40,36 +40,36 @@ extern s32 render_matrix_push_copy(void *source);
 extern s32 render_matrix_pop_several(s32 arg0);
 extern void render_matrix_translate(s32 matrix, f32 x, f32 y, f32 z);
 extern void render_matrix_rotate_yxz(s32 matrix, u32 x, u32 y, void *z);
-extern void battle_effect_quad_build(void *texture, s32 index, Fn800A2D2CInput *input,
+extern void battle_effect_quad_build(void *texture, s32 index, EffectQuadDrawScrollingInput *input,
                         s32 with_rotation, void *arg4);
 
-static inline void fn_800A2D2C_swap(Fn800A2D2CInput *descriptor, s32 a, s32 b)
+static inline void fn_800A2D2C_swap(EffectQuadDrawScrollingInput *descriptor, s32 a, s32 b)
 {
-    Fn800A2D2CPair saved = ((Fn800A2D2CPair *)descriptor->rotations)[a];
+    EffectQuadDrawScrollingPair saved = ((EffectQuadDrawScrollingPair *)descriptor->rotations)[a];
 
-    ((Fn800A2D2CPair *)descriptor->rotations)[a] = ((Fn800A2D2CPair *)descriptor->rotations)[b];
-    ((Fn800A2D2CPair *)descriptor->rotations)[b] = saved;
+    ((EffectQuadDrawScrollingPair *)descriptor->rotations)[a] = ((EffectQuadDrawScrollingPair *)descriptor->rotations)[b];
+    ((EffectQuadDrawScrollingPair *)descriptor->rotations)[b] = saved;
 }
 
-static inline void fn_800A2D2C_rotate(Fn800A2D2CInput *descriptor, s32 a, s32 b, s32 c, s32 d)
+static inline void fn_800A2D2C_rotate(EffectQuadDrawScrollingInput *descriptor, s32 a, s32 b, s32 c, s32 d)
 {
-    Fn800A2D2CPair saved = ((Fn800A2D2CPair *)descriptor->rotations)[a];
+    EffectQuadDrawScrollingPair saved = ((EffectQuadDrawScrollingPair *)descriptor->rotations)[a];
 
-    ((Fn800A2D2CPair *)descriptor->rotations)[a] = ((Fn800A2D2CPair *)descriptor->rotations)[b];
-    ((Fn800A2D2CPair *)descriptor->rotations)[b] = ((Fn800A2D2CPair *)descriptor->rotations)[c];
-    ((Fn800A2D2CPair *)descriptor->rotations)[c] = ((Fn800A2D2CPair *)descriptor->rotations)[d];
-    ((Fn800A2D2CPair *)descriptor->rotations)[d] = saved;
+    ((EffectQuadDrawScrollingPair *)descriptor->rotations)[a] = ((EffectQuadDrawScrollingPair *)descriptor->rotations)[b];
+    ((EffectQuadDrawScrollingPair *)descriptor->rotations)[b] = ((EffectQuadDrawScrollingPair *)descriptor->rotations)[c];
+    ((EffectQuadDrawScrollingPair *)descriptor->rotations)[c] = ((EffectQuadDrawScrollingPair *)descriptor->rotations)[d];
+    ((EffectQuadDrawScrollingPair *)descriptor->rotations)[d] = saved;
 }
 
-void effect_quad_draw_scrolling(Fn800A2D2CState *self, f32 *position, u32 *angles, void *arg3, void *arg4, u32 arg5, s32 arg6) {
-    Fn800A2D2CInput input;
-    Fn800A2D2CPair saved;
+void effect_quad_draw_scrolling(EffectQuadDrawScrollingState *self, f32 *position, u32 *angles, void *arg3, void *arg4, u32 arg5, s32 arg6) {
+    EffectQuadDrawScrollingInput input;
+    EffectQuadDrawScrollingPair saved;
     f32 vertices[12];
     u8 colors[16];
     s16 rotations[8];
     s32 base;
     s32 i;
-    Fn800A2D2CInput *descriptor;
+    EffectQuadDrawScrollingInput *descriptor;
     s16 texture_index;
     f32 depth;
     f32 neg_width;
@@ -128,42 +128,42 @@ void effect_quad_draw_scrolling(Fn800A2D2CState *self, f32 *position, u32 *angle
     if (self->mode_0A != 0) {
     switch (self->mode_0A) {
     case 1:
-        saved = ((Fn800A2D2CPair *)descriptor->rotations)[0];
-        ((Fn800A2D2CPair *)descriptor->rotations)[0] = ((Fn800A2D2CPair *)descriptor->rotations)[1];
-        ((Fn800A2D2CPair *)descriptor->rotations)[1] = saved;
-        saved = ((Fn800A2D2CPair *)descriptor->rotations)[3];
-        ((Fn800A2D2CPair *)descriptor->rotations)[3] = ((Fn800A2D2CPair *)descriptor->rotations)[2];
-        ((Fn800A2D2CPair *)descriptor->rotations)[2] = saved;
+        saved = ((EffectQuadDrawScrollingPair *)descriptor->rotations)[0];
+        ((EffectQuadDrawScrollingPair *)descriptor->rotations)[0] = ((EffectQuadDrawScrollingPair *)descriptor->rotations)[1];
+        ((EffectQuadDrawScrollingPair *)descriptor->rotations)[1] = saved;
+        saved = ((EffectQuadDrawScrollingPair *)descriptor->rotations)[3];
+        ((EffectQuadDrawScrollingPair *)descriptor->rotations)[3] = ((EffectQuadDrawScrollingPair *)descriptor->rotations)[2];
+        ((EffectQuadDrawScrollingPair *)descriptor->rotations)[2] = saved;
         break;
     case 2:
-        saved = ((Fn800A2D2CPair *)descriptor->rotations)[0];
-        ((Fn800A2D2CPair *)descriptor->rotations)[0] = ((Fn800A2D2CPair *)descriptor->rotations)[3];
-        ((Fn800A2D2CPair *)descriptor->rotations)[3] = saved;
-        saved = ((Fn800A2D2CPair *)descriptor->rotations)[1];
-        ((Fn800A2D2CPair *)descriptor->rotations)[1] = ((Fn800A2D2CPair *)descriptor->rotations)[2];
-        ((Fn800A2D2CPair *)descriptor->rotations)[2] = saved;
+        saved = ((EffectQuadDrawScrollingPair *)descriptor->rotations)[0];
+        ((EffectQuadDrawScrollingPair *)descriptor->rotations)[0] = ((EffectQuadDrawScrollingPair *)descriptor->rotations)[3];
+        ((EffectQuadDrawScrollingPair *)descriptor->rotations)[3] = saved;
+        saved = ((EffectQuadDrawScrollingPair *)descriptor->rotations)[1];
+        ((EffectQuadDrawScrollingPair *)descriptor->rotations)[1] = ((EffectQuadDrawScrollingPair *)descriptor->rotations)[2];
+        ((EffectQuadDrawScrollingPair *)descriptor->rotations)[2] = saved;
         break;
     case 3:
-        saved = ((Fn800A2D2CPair *)descriptor->rotations)[0];
-        ((Fn800A2D2CPair *)descriptor->rotations)[0] = ((Fn800A2D2CPair *)descriptor->rotations)[3];
-        ((Fn800A2D2CPair *)descriptor->rotations)[3] = ((Fn800A2D2CPair *)descriptor->rotations)[2];
-        ((Fn800A2D2CPair *)descriptor->rotations)[2] = ((Fn800A2D2CPair *)descriptor->rotations)[1];
-        ((Fn800A2D2CPair *)descriptor->rotations)[1] = saved;
+        saved = ((EffectQuadDrawScrollingPair *)descriptor->rotations)[0];
+        ((EffectQuadDrawScrollingPair *)descriptor->rotations)[0] = ((EffectQuadDrawScrollingPair *)descriptor->rotations)[3];
+        ((EffectQuadDrawScrollingPair *)descriptor->rotations)[3] = ((EffectQuadDrawScrollingPair *)descriptor->rotations)[2];
+        ((EffectQuadDrawScrollingPair *)descriptor->rotations)[2] = ((EffectQuadDrawScrollingPair *)descriptor->rotations)[1];
+        ((EffectQuadDrawScrollingPair *)descriptor->rotations)[1] = saved;
         break;
     case 4:
-        saved = ((Fn800A2D2CPair *)descriptor->rotations)[0];
-        ((Fn800A2D2CPair *)descriptor->rotations)[0] = ((Fn800A2D2CPair *)descriptor->rotations)[2];
-        ((Fn800A2D2CPair *)descriptor->rotations)[2] = saved;
-        saved = ((Fn800A2D2CPair *)descriptor->rotations)[1];
-        ((Fn800A2D2CPair *)descriptor->rotations)[1] = ((Fn800A2D2CPair *)descriptor->rotations)[3];
-        ((Fn800A2D2CPair *)descriptor->rotations)[3] = saved;
+        saved = ((EffectQuadDrawScrollingPair *)descriptor->rotations)[0];
+        ((EffectQuadDrawScrollingPair *)descriptor->rotations)[0] = ((EffectQuadDrawScrollingPair *)descriptor->rotations)[2];
+        ((EffectQuadDrawScrollingPair *)descriptor->rotations)[2] = saved;
+        saved = ((EffectQuadDrawScrollingPair *)descriptor->rotations)[1];
+        ((EffectQuadDrawScrollingPair *)descriptor->rotations)[1] = ((EffectQuadDrawScrollingPair *)descriptor->rotations)[3];
+        ((EffectQuadDrawScrollingPair *)descriptor->rotations)[3] = saved;
         break;
     case 5:
-        saved = ((Fn800A2D2CPair *)descriptor->rotations)[0];
-        ((Fn800A2D2CPair *)descriptor->rotations)[0] = ((Fn800A2D2CPair *)descriptor->rotations)[1];
-        ((Fn800A2D2CPair *)descriptor->rotations)[1] = ((Fn800A2D2CPair *)descriptor->rotations)[2];
-        ((Fn800A2D2CPair *)descriptor->rotations)[2] = ((Fn800A2D2CPair *)descriptor->rotations)[3];
-        ((Fn800A2D2CPair *)descriptor->rotations)[3] = saved;
+        saved = ((EffectQuadDrawScrollingPair *)descriptor->rotations)[0];
+        ((EffectQuadDrawScrollingPair *)descriptor->rotations)[0] = ((EffectQuadDrawScrollingPair *)descriptor->rotations)[1];
+        ((EffectQuadDrawScrollingPair *)descriptor->rotations)[1] = ((EffectQuadDrawScrollingPair *)descriptor->rotations)[2];
+        ((EffectQuadDrawScrollingPair *)descriptor->rotations)[2] = ((EffectQuadDrawScrollingPair *)descriptor->rotations)[3];
+        ((EffectQuadDrawScrollingPair *)descriptor->rotations)[3] = saved;
         break;
     }
     }

@@ -3,28 +3,28 @@ typedef signed int s32;
 typedef unsigned char u8;
 typedef unsigned int u32;
 
-typedef struct Fn8000DB88Vertex {
+typedef struct BattleEffectQuadStepAtlasVertex {
     s16 index_00;
     s16 u_02;
     s16 v_04;
-} Fn8000DB88Vertex;
+} BattleEffectQuadStepAtlasVertex;
 
-typedef struct Fn8000DB88Mesh {
+typedef struct BattleEffectQuadStepAtlasMesh {
     u8 pad_00[0x18];
-    Fn8000DB88Vertex vertices_18[4];
-} Fn8000DB88Mesh;
+    BattleEffectQuadStepAtlasVertex vertices_18[4];
+} BattleEffectQuadStepAtlasMesh;
 
-typedef struct Fn8000DB88Object {
+typedef struct BattleEffectQuadStepAtlasObject {
     u8 pad_00[4];
-    Fn8000DB88Mesh *mesh_04;
-} Fn8000DB88Object;
+    BattleEffectQuadStepAtlasMesh *mesh_04;
+} BattleEffectQuadStepAtlasObject;
 
-typedef struct Fn8000DB88Owner {
+typedef struct BattleEffectQuadStepAtlasOwner {
     u8 pad_00[4];
-    Fn8000DB88Object *object_04;
-} Fn8000DB88Owner;
+    BattleEffectQuadStepAtlasObject *object_04;
+} BattleEffectQuadStepAtlasOwner;
 
-typedef struct Fn8000DB88Payload {
+typedef struct BattleEffectQuadStepAtlasPayload {
     s16 width_00;
     s16 height_02;
     s16 extent_04;
@@ -32,31 +32,31 @@ typedef struct Fn8000DB88Payload {
     s16 delay_08;
     s16 tick_0A;
     s16 frame_0C;
-} Fn8000DB88Payload;
+} BattleEffectQuadStepAtlasPayload;
 
-typedef struct Fn8000DB88Inner {
-    Fn8000DB88Owner *owner_00;
+typedef struct BattleEffectQuadStepAtlasInner {
+    BattleEffectQuadStepAtlasOwner *owner_00;
     u8 pad_04[0x48];
-    Fn8000DB88Payload *payload_4C;
-} Fn8000DB88Inner;
+    BattleEffectQuadStepAtlasPayload *payload_4C;
+} BattleEffectQuadStepAtlasInner;
 
-typedef struct Fn8000DB88Task {
+typedef struct BattleEffectQuadStepAtlasTask {
     u8 pad_00[0x18];
     u8 flags_18;
     u8 state_19;
     u8 pad_1A[0xA];
-    Fn8000DB88Inner *inner_24;
-} Fn8000DB88Task;
+    BattleEffectQuadStepAtlasInner *inner_24;
+} BattleEffectQuadStepAtlasTask;
 
 extern void fn_80232E94(void *address, u32 length);
 extern void fn_8024DA8C(void);
 
-void battle_effect_quad_step_atlas(Fn8000DB88Task *task)
+void battle_effect_quad_step_atlas(BattleEffectQuadStepAtlasTask *task)
 {
-    Fn8000DB88Inner *inner = task->inner_24;
-    Fn8000DB88Payload *payload = inner->payload_4C;
-    Fn8000DB88Owner *owner = inner->owner_00;
-    Fn8000DB88Mesh *mesh;
+    BattleEffectQuadStepAtlasInner *inner = task->inner_24;
+    BattleEffectQuadStepAtlasPayload *payload = inner->payload_4C;
+    BattleEffectQuadStepAtlasOwner *owner = inner->owner_00;
+    BattleEffectQuadStepAtlasMesh *mesh;
     s16 previous;
     s16 frame;
     s32 per_row;

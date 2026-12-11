@@ -1,13 +1,13 @@
 typedef signed short s16;
 
-typedef struct Fn8000AA98State {
+typedef struct BattleSharedStateReleaseEntriesState {
     s16 count_0;
     char pad_2[0x402];
     void *owned_404[32];
     void *slots_484[32];
-} Fn8000AA98State;
+} BattleSharedStateReleaseEntriesState;
 
-extern Fn8000AA98State battle_stage_files;
+extern BattleSharedStateReleaseEntriesState battle_stage_files;
 extern void arena_free_list2(void *object);
 
 void battle_shared_state_release_entries(void) {

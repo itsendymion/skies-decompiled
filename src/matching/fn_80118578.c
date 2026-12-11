@@ -1,6 +1,6 @@
 typedef int s32;
 
-typedef struct Record80118578 {
+typedef struct RouteCommandPublishKind1Record {
     s32 kind_00;
     s32 value_04;
     float value_08;
@@ -9,9 +9,9 @@ typedef struct Record80118578 {
     float value_14;
     float value_18;
     float value_1c;
-} Record80118578;
+} RouteCommandPublishKind1Record;
 
-extern Record80118578 placement_command_block;
+extern RouteCommandPublishKind1Record placement_command_block;
 extern const float lbl_80349E90;
 
 /*

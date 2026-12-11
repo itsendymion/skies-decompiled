@@ -12,13 +12,13 @@ typedef union PPCWGPipe {
     f32 f32;
 } PPCWGPipe;
 
-typedef struct Fn80231360Vertex {
+typedef struct ChunkDrawSendStripsVertex {
     f32 x;
     f32 y;
     f32 z;
     u8 pad_0c[0x0C];
     u32 color_18;
-} Fn80231360Vertex;
+} ChunkDrawSendStripsVertex;
 
 extern s32 chunk_draw_face_pass;
 extern s32 frame_vertex_count;
@@ -56,9 +56,9 @@ static inline void GXTexCoord1x16(u16 index)
     GXWGFifo.u16 = index;
 }
 
-void chunk_draw_send_strips(s16 *stream, Fn80231360Vertex *vertices, s32 count, f32 *normal)
+void chunk_draw_send_strips(s16 *stream, ChunkDrawSendStripsVertex *vertices, s32 count, f32 *normal)
 {
-    Fn80231360Vertex *vertex;
+    ChunkDrawSendStripsVertex *vertex;
     s32 extra;
     s32 total;
     s16 length;

@@ -2,7 +2,7 @@ typedef signed int s32;
 typedef unsigned short u16;
 typedef unsigned int u32;
 
-typedef struct Fn80210064Record {
+typedef struct ScriptPrerequisiteQueueRecord {
     s32 active;
     u32 field_04;
     u32 field_08;
@@ -17,13 +17,13 @@ typedef struct Fn80210064Record {
     u32 field_28;
     u32 field_2C;
     u32 field_30;
-} Fn80210064Record;
+} ScriptPrerequisiteQueueRecord;
 
-extern void* script_slot_object_post(Fn80210064Record* record, u32 identifier);
-extern void script_task_record_insert(Fn80210064Record* record);
+extern void* script_slot_object_post(ScriptPrerequisiteQueueRecord* record, u32 identifier);
+extern void script_task_record_insert(ScriptPrerequisiteQueueRecord* record);
 
 s32 script_prerequisite_queue(u32 identifier) {
-    Fn80210064Record record;
+    ScriptPrerequisiteQueueRecord record;
 
     if (script_slot_object_post(&record, (u16)identifier) == 0) {
         return 0;

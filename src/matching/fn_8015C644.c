@@ -1,13 +1,13 @@
 typedef signed char s8;
 typedef unsigned int u32;
 
-typedef struct Fn8015C644FormatState {
+typedef struct ShipRouteFileLoadFormatState {
     unsigned char pad_00[4];
     u32 value_04;
     s8 value_08;
-} Fn8015C644FormatState;
+} ShipRouteFileLoadFormatState;
 
-extern Fn8015C644FormatState party_route;
+extern ShipRouteFileLoadFormatState party_route;
 extern char ship_route_file_format[];
 extern u32 field_directory;
 extern int fn_8025CB24(char *destination, const char *format, ...);

@@ -1,18 +1,18 @@
 #include "fn_801CD_family_common.h"
 
-typedef struct Fn801CDC68Vertex {
+typedef struct EffectSubmitLinePacketVertex {
     f32 field_00;
     f32 field_04;
     f32 field_08;
-} Fn801CDC68Vertex;
+} EffectSubmitLinePacketVertex;
 
-typedef struct Fn801CDC68Packet {
-    Fn801CDC68Vertex *vertices;
-} Fn801CDC68Packet;
+typedef struct EffectSubmitLinePacketPacket {
+    EffectSubmitLinePacketVertex *vertices;
+} EffectSubmitLinePacketPacket;
 
-extern void line_mesh_draw(Fn801CDC68Packet *packet, s32 count, s32 resource);
+extern void line_mesh_draw(EffectSubmitLinePacketPacket *packet, s32 count, s32 resource);
 
-void effect_submit_line_packet(Fn801CDC68Packet *packet, s32 count, s32 resource, s32 flags) {
+void effect_submit_line_packet(EffectSubmitLinePacketPacket *packet, s32 count, s32 resource, s32 flags) {
     s32 i;
     f32 average;
 

@@ -1,31 +1,31 @@
 typedef unsigned char u8;
 
-typedef struct Vec3f800C4F1C {
+typedef struct CameraKind4UpdateVec3f {
     float x;
     float y;
     float z;
-} Vec3f800C4F1C;
+} CameraKind4UpdateVec3f;
 
-extern void camera_tracked_actor_pose(Vec3f800C4F1C *position, void *rotation);
-extern void camera_kind4_checked_point(Vec3f800C4F1C *output, void *object);
+extern void camera_tracked_actor_pose(CameraKind4UpdateVec3f *position, void *rotation);
+extern void camera_kind4_checked_point(CameraKind4UpdateVec3f *output, void *object);
 extern const float lbl_80349098;
 extern const float lbl_8034909C;
-extern void vector_step_toward(Vec3f800C4F1C *current,
-                        Vec3f800C4F1C *target, float first, float second);
+extern void vector_step_toward(CameraKind4UpdateVec3f *current,
+                        CameraKind4UpdateVec3f *target, float first, float second);
 extern void camera_rotation_from_basis(void *transform, void *position,
                         void *basis, void *output);
 
 void camera_kind4_update(u8 *object)
 {
-    Vec3f800C4F1C output;
-    Vec3f800C4F1C current;
-    Vec3f800C4F1C target;
+    CameraKind4UpdateVec3f output;
+    CameraKind4UpdateVec3f current;
+    CameraKind4UpdateVec3f target;
 
     current.x = *(float *)(object + 0x4C) - *(float *)(object + 0x0C);
     current.y = *(float *)(object + 0x50) - *(float *)(object + 0x10);
     current.z = *(float *)(object + 0x54) - *(float *)(object + 0x14);
 
-    camera_tracked_actor_pose((Vec3f800C4F1C *)(object + 0x0C), 0);
+    camera_tracked_actor_pose((CameraKind4UpdateVec3f *)(object + 0x0C), 0);
     camera_kind4_checked_point(&output, object);
 
     target.x = output.x - *(float *)(object + 0x0C);

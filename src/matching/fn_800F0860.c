@@ -4,45 +4,45 @@ typedef unsigned short u16;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn800F0860Child {
+typedef struct TextObjectDrawChild {
     u8 pad_00[0x14];
     u32 mode_14;
-} Fn800F0860Child;
+} TextObjectDrawChild;
 
-typedef struct Fn800F0860Object {
+typedef struct TextObjectDrawObject {
     u8 pad_00[4];
-    Fn800F0860Child *child_04;
+    TextObjectDrawChild *child_04;
     u32 count_08;
     u8 pad_0C[8];
     f32 x_14;
     f32 y_18;
-} Fn800F0860Object;
+} TextObjectDrawObject;
 
-typedef struct Fn800F0860Holder {
+typedef struct TextObjectDrawHolder {
     u8 pad_00[0x20];
     void *resource_20;
-} Fn800F0860Holder;
+} TextObjectDrawHolder;
 
-typedef struct Fn800F0860Owner {
+typedef struct TextObjectDrawOwner {
     u8 pad_00[4];
-    Fn800F0860Holder *holder_04;
-} Fn800F0860Owner;
+    TextObjectDrawHolder *holder_04;
+} TextObjectDrawOwner;
 
-extern Fn800F0860Owner *worldmap_screen_model;
-extern Fn800F0860Owner *worldmap_screen_slot_model;
+extern TextObjectDrawOwner *worldmap_screen_model;
+extern TextObjectDrawOwner *worldmap_screen_slot_model;
 extern f32 worldmap_sprite_rotation;
 
-extern void sprite_group_draw_quads_state2_default(Fn800F0860Object *object, s32 arg1, u32 arg2, u32 flags, f32 value0, f32 value1,
+extern void sprite_group_draw_quads_state2_default(TextObjectDrawObject *object, s32 arg1, u32 arg2, u32 flags, f32 value0, f32 value1,
                         f32 value2, f32 value3);
-extern void sprite_group_emit_menu_fourth(Fn800F0860Object *object, s32 arg1, u32 arg2, f32 value0, f32 value1,
+extern void sprite_group_emit_menu_fourth(TextObjectDrawObject *object, s32 arg1, u32 arg2, f32 value0, f32 value1,
                         f32 value2, f32 value3);
-extern void sprite_group_forward_marker_draw(Fn800F0860Object *object, s32 arg1, u32 arg2, u32 arg3, void *resource,
+extern void sprite_group_forward_marker_draw(TextObjectDrawObject *object, s32 arg1, u32 arg2, u32 arg3, void *resource,
                         f32 value0, f32 value1, f32 value2, f32 value3);
-extern void sprite_group_emit_to_ring_logo(Fn800F0860Object *object, f32 value0, f32 value1, f32 value2, f32 value3,
+extern void sprite_group_emit_to_ring_logo(TextObjectDrawObject *object, f32 value0, f32 value1, f32 value2, f32 value3,
                         s32 arg1, u32 arg2, f32 value4, f32 value5, void *resource);
 
 f32 text_object_draw(f32 x, f32 y, f32 left, f32 width, f32 height, u16 flags,
-                Fn800F0860Object *object, u32 style, u32 mode)
+                TextObjectDrawObject *object, u32 style, u32 mode)
 {
     u32 saved;
     f32 scale;

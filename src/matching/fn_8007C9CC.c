@@ -4,16 +4,16 @@ typedef signed int s32;
 typedef unsigned char u8;
 typedef unsigned int u32;
 
-typedef struct Fn8007C9CCRecord {
+typedef struct BattleMenuReadinessScoreRecord {
     u8 unused_00[0x1C];
     u32 flags_1C;
-} Fn8007C9CCRecord;
+} BattleMenuReadinessScoreRecord;
 
 extern u8 event_flag_bits[];
 extern u8 game_progress[];
 extern s32 battle_turn_slot;
 extern s16 *party_spirit;
-extern Fn8007C9CCRecord *battle_members[];
+extern BattleMenuReadinessScoreRecord *battle_members[];
 
 extern s32 battle_slot_is_able(s8 index);
 extern s32 flags_count_set_of_22(void);

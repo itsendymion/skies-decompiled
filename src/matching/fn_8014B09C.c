@@ -6,38 +6,38 @@ typedef unsigned short u16;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn8014B09CVec {
+typedef struct ShipSmokeDrawParticleVec {
     f32 x;
     f32 y;
     f32 z;
-} Fn8014B09CVec;
+} ShipSmokeDrawParticleVec;
 
-typedef struct Fn8014B09CWords {
+typedef struct ShipSmokeDrawParticleWords {
     u32 x;
     u32 y;
     u32 z;
-} Fn8014B09CWords;
+} ShipSmokeDrawParticleWords;
 
-typedef struct Fn8014B09CConfig {
+typedef struct ShipSmokeDrawParticleConfig {
     u8 pad_00[0x10];
     u32 word_10;
     u8 pad_14[4];
-    Fn8014B09CVec vector_18;
+    ShipSmokeDrawParticleVec vector_18;
     u8 pad_24[0x0C];
     s16 half_30;
     u8 pad_32[2];
     void *table_34;
-} Fn8014B09CConfig;
+} ShipSmokeDrawParticleConfig;
 
-typedef struct Fn8014B09CInput {
+typedef struct ShipSmokeDrawParticleInput {
     f32 x_00;
     f32 y_04;
     u16 index_08;
     u8 pad_0A[0x0A];
     u8 alpha_14;
-} Fn8014B09CInput;
+} ShipSmokeDrawParticleInput;
 
-typedef struct Fn8014B09CState {
+typedef struct ShipSmokeDrawParticleState {
     u32 flags_00;
     u8 pad_04[0x0C];
     u32 word_10;
@@ -49,44 +49,44 @@ typedef struct Fn8014B09CState {
     u8 pad_30[8];
     s32 scale_38;
     f32 fade_3C;
-    Fn8014B09CInput input_40;
-} Fn8014B09CState;
+    ShipSmokeDrawParticleInput input_40;
+} ShipSmokeDrawParticleState;
 
-typedef struct Fn8014B09CResource {
+typedef struct ShipSmokeDrawParticleResource {
     u8 pad_00[4];
     u32 handle_04;
-} Fn8014B09CResource;
+} ShipSmokeDrawParticleResource;
 
-typedef struct Fn8014B09CObject {
+typedef struct ShipSmokeDrawParticleObject {
     u8 pad_000[0x1C];
     f32 level_1C;
     u8 pad_020[0x18];
-    Fn8014B09CVec origin_38;
-    Fn8014B09CVec position_44;
+    ShipSmokeDrawParticleVec origin_38;
+    ShipSmokeDrawParticleVec position_44;
     f32 f_50;
     f32 f_54;
     u8 pad_058[0xA8];
-    Fn8014B09CResource *resource_100;
+    ShipSmokeDrawParticleResource *resource_100;
     u8 pad_104[0x108];
-    Fn8014B09CVec offset_20C;
+    ShipSmokeDrawParticleVec offset_20C;
     u8 pad_218[0x34];
-    Fn8014B09CVec target_24C;
+    ShipSmokeDrawParticleVec target_24C;
     u8 pad_258[8];
-    Fn8014B09CConfig *config_260;
-} Fn8014B09CObject;
+    ShipSmokeDrawParticleConfig *config_260;
+} ShipSmokeDrawParticleObject;
 
-typedef struct Fn8014B09COther {
+typedef struct ShipSmokeDrawParticleOther {
     u8 pad_000[0x260];
-    Fn8014B09CState *state_260;
-} Fn8014B09COther;
+    ShipSmokeDrawParticleState *state_260;
+} ShipSmokeDrawParticleOther;
 
-typedef struct Fn8014B09CDefaults {
+typedef struct ShipSmokeDrawParticleDefaults {
     u8 pad_00[0x1C];
     u32 x_1C;
     u32 y_20;
-} Fn8014B09CDefaults;
+} ShipSmokeDrawParticleDefaults;
 
-extern Fn8014B09CDefaults live_camera;
+extern ShipSmokeDrawParticleDefaults live_camera;
 extern const f32 lbl_8034A6EC;
 extern const f32 lbl_8034A738;
 
@@ -99,22 +99,22 @@ extern void render_matrix_current_rotate_euler(void *vector, s32 mode);
 extern void matrix_rotation_angles_yxz(s32 mode, void *vector);
 extern void render_matrix_pop(void);
 extern void render_matrix_current_translate(void *vector);
-extern void effect_rotation_from_points(Fn8014B09CVec *from, Fn8014B09CVec *to, void *out, s8 mode, u32 mask);
+extern void effect_rotation_from_points(ShipSmokeDrawParticleVec *from, ShipSmokeDrawParticleVec *to, void *out, s8 mode, u32 mask);
 extern void ship_smoke_billboard(void *input);
-extern void effect_object_draw_offset(Fn8014B09CObject *object, u32 index, u32 resource);
+extern void effect_object_draw_offset(ShipSmokeDrawParticleObject *object, u32 index, u32 resource);
 
-void ship_smoke_draw_particle(Fn8014B09CObject *self, Fn8014B09COther *other)
+void ship_smoke_draw_particle(ShipSmokeDrawParticleObject *self, ShipSmokeDrawParticleOther *other)
 {
     s32 origin;
-    Fn8014B09CState *state;
-    Fn8014B09CConfig *config;
+    ShipSmokeDrawParticleState *state;
+    ShipSmokeDrawParticleConfig *config;
     s32 offset;
-    Fn8014B09CWords vector;
-    Fn8014B09CWords second;
-    Fn8014B09CWords third;
-    Fn8014B09CWords fourth;
+    ShipSmokeDrawParticleWords vector;
+    ShipSmokeDrawParticleWords second;
+    ShipSmokeDrawParticleWords third;
+    ShipSmokeDrawParticleWords fourth;
     u32 resource;
-    Fn8014B09CInput *input;
+    ShipSmokeDrawParticleInput *input;
 
     state = other->state_260;
     config = self->config_260;

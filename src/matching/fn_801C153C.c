@@ -3,30 +3,30 @@ typedef unsigned char u8;
 typedef signed short s16;
 typedef signed int s32;
 
-typedef struct Fn801C153CGear {
+typedef struct ShipSlotPartStatusGear {
     u8 pad_00[0x11];
     s8 mask_11;
     u8 pad_12[0x16];
-} Fn801C153CGear;
+} ShipSlotPartStatusGear;
 
-typedef struct Fn801C153CShipPart {
+typedef struct ShipSlotPartStatusShipPart {
     u8 pad_00[0x11];
     s8 mask_11;
     u8 slot_12;
     u8 pad_13[0x11];
-} Fn801C153CShipPart;
+} ShipSlotPartStatusShipPart;
 
-typedef struct Fn801C153CState {
+typedef struct ShipSlotPartStatusState {
     u8 pad_000[0x1568];
     s8 ship_1568;
     u8 pad_1569[0x17];
     s16 ship_parts_1580[5];
     s16 ship_items_158A[3];
-} Fn801C153CState;
+} ShipSlotPartStatusState;
 
-extern Fn801C153CState game_progress;
-extern Fn801C153CShipPart ship_cannon_records[];
-extern Fn801C153CGear ship_accessory_records[];
+extern ShipSlotPartStatusState game_progress;
+extern ShipSlotPartStatusShipPart ship_cannon_records[];
+extern ShipSlotPartStatusGear ship_accessory_records[];
 #define CLASS_ALLOWED(mask, shift) ((((1 << (shift)) & (mask)) != 0 ? 1 : 0) != 0)
 
 extern s32 item_category(s32 id);

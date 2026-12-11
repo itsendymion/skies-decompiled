@@ -1,25 +1,25 @@
 typedef signed char s8;
 typedef signed short s16;
 
-typedef struct Fn80010538Slot {
+typedef struct BattleSlotAdvanceAccumulatorSlot {
     char pad_0[8];
     s8 state_8;
     char pad_9[7];
-} Fn80010538Slot;
+} BattleSlotAdvanceAccumulatorSlot;
 
-typedef struct Fn80010538Record {
+typedef struct BattleSlotAdvanceAccumulatorRecord {
     char pad_0[8];
     s16 delta_8;
     char pad_A[0xAA];
     s16 value_B4;
-} Fn80010538Record;
+} BattleSlotAdvanceAccumulatorRecord;
 
-extern Fn80010538Slot battle_slots[];
-extern Fn80010538Record *battle_members[];
+extern BattleSlotAdvanceAccumulatorSlot battle_slots[];
+extern BattleSlotAdvanceAccumulatorRecord *battle_members[];
 
 void battle_slot_advance_accumulator(s16 index) {
     int state = battle_slots[index].state_8;
-    Fn80010538Record *record;
+    BattleSlotAdvanceAccumulatorRecord *record;
 
     if (state == 0) {
         return;

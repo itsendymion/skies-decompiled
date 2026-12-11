@@ -3,21 +3,21 @@ typedef signed short s16;
 typedef unsigned char u8;
 typedef unsigned int u32;
 
-typedef struct Fn80189958Query {
+typedef struct CommandListEntryFillQuery {
     u8 bytes[0x88];
-} Fn80189958Query;
+} CommandListEntryFillQuery;
 
-typedef struct Fn80189958Descriptor {
+typedef struct CommandListEntryFillDescriptor {
     u8 bytes[0x64];
-} Fn80189958Descriptor;
+} CommandListEntryFillDescriptor;
 
-extern void inventory_query_run(Fn80189958Query *entry, s8 arg1, int arg2,
+extern void inventory_query_run(CommandListEntryFillQuery *entry, s8 arg1, int arg2,
                         int arg3, int mode);
 
-void command_list_entry_fill(Fn80189958Descriptor *descriptor, void *work, s8 arg1,
+void command_list_entry_fill(CommandListEntryFillDescriptor *descriptor, void *work, s8 arg1,
                  int arg2, u8 mode, int arg3)
 {
-    Fn80189958Query query;
+    CommandListEntryFillQuery query;
     u8 *source;
     u8 *destination;
 

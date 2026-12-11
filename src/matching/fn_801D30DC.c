@@ -4,23 +4,23 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef float f32;
 
-typedef struct Fn801D30DCVec3 {
+typedef struct ModelProbeTriangleAtOrBelowVec3 {
     f32 x;
     f32 y;
     f32 z;
-} Fn801D30DCVec3;
+} ModelProbeTriangleAtOrBelowVec3;
 
-typedef struct Fn801D30DCVec2 {
+typedef struct ModelProbeTriangleAtOrBelowVec2 {
     f32 x;
     f32 y;
-} Fn801D30DCVec2;
+} ModelProbeTriangleAtOrBelowVec2;
 
-typedef struct Fn801D30DCCorner {
+typedef struct ModelProbeTriangleAtOrBelowCorner {
     u16 index;
     s16 flag;
-} Fn801D30DCCorner;
+} ModelProbeTriangleAtOrBelowCorner;
 
-typedef struct Fn801D30DCMesh {
+typedef struct ModelProbeTriangleAtOrBelowMesh {
     f32 x_00;
     f32 y_04;
     f32 z_08;
@@ -29,56 +29,56 @@ typedef struct Fn801D30DCMesh {
     s32 strip_count_14;
     u8 pad_18[0x40];
     u16 strips_58[1];
-} Fn801D30DCMesh;
+} ModelProbeTriangleAtOrBelowMesh;
 
-typedef struct Fn801D30DCHit {
-    Fn801D30DCVec3 first_00;
-    Fn801D30DCVec3 second_0C;
-    Fn801D30DCVec3 third_18;
+typedef struct ModelProbeTriangleAtOrBelowHit {
+    ModelProbeTriangleAtOrBelowVec3 first_00;
+    ModelProbeTriangleAtOrBelowVec3 second_0C;
+    ModelProbeTriangleAtOrBelowVec3 third_18;
     u16 flag_24;
     u8 pad_26[0xC];
     s16 selector_32;
-} Fn801D30DCHit;
+} ModelProbeTriangleAtOrBelowHit;
 
-typedef struct Fn801D30DCNode Fn801D30DCNode;
+typedef struct ModelProbeTriangleAtOrBelowNode ModelProbeTriangleAtOrBelowNode;
 
-struct Fn801D30DCNode {
-    Fn801D30DCMesh *mesh_00;
+struct ModelProbeTriangleAtOrBelowNode {
+    ModelProbeTriangleAtOrBelowMesh *mesh_00;
     s16 field_04;
     s16 selector_06;
-    Fn801D30DCVec3 position_08;
+    ModelProbeTriangleAtOrBelowVec3 position_08;
     s32 rotation_14[3];
-    Fn801D30DCVec3 scale_20;
-    Fn801D30DCNode *child_2C;
-    Fn801D30DCNode *next_30;
+    ModelProbeTriangleAtOrBelowVec3 scale_20;
+    ModelProbeTriangleAtOrBelowNode *child_2C;
+    ModelProbeTriangleAtOrBelowNode *next_30;
 };
 
 extern void render_matrix_push(void);
 extern void light_bank1_to_view_space(void);
 extern void light_bank2_to_view_space(void);
-extern void render_matrix_current_translate(Fn801D30DCVec3 *position);
+extern void render_matrix_current_translate(ModelProbeTriangleAtOrBelowVec3 *position);
 extern void render_matrix_current_rotate_euler(s32 *rotation, s32 repeat_z);
-extern void render_matrix_current_scale(Fn801D30DCVec3 *scale);
+extern void render_matrix_current_scale(ModelProbeTriangleAtOrBelowVec3 *scale);
 extern s32 render_matrix_invert(void *matrix);
-extern void render_matrix_transform_point(s32 matrix, Fn801D30DCVec3 *input, Fn801D30DCVec3 *output);
+extern void render_matrix_transform_point(s32 matrix, ModelProbeTriangleAtOrBelowVec3 *input, ModelProbeTriangleAtOrBelowVec3 *output);
 extern void render_matrix_pop(void);
-extern s32 triangle_contains_xz(Fn801D30DCVec2 *point, Fn801D30DCVec3 *first, Fn801D30DCVec3 *second, Fn801D30DCVec3 *third);
+extern s32 triangle_contains_xz(ModelProbeTriangleAtOrBelowVec2 *point, ModelProbeTriangleAtOrBelowVec3 *first, ModelProbeTriangleAtOrBelowVec3 *second, ModelProbeTriangleAtOrBelowVec3 *third);
 
 extern const f32 lbl_8034BDB8;
-extern void geometry_three_point_normal(Fn801D30DCVec3 *first, Fn801D30DCVec3 *second, Fn801D30DCVec3 *third, Fn801D30DCVec3 *normal);
+extern void geometry_three_point_normal(ModelProbeTriangleAtOrBelowVec3 *first, ModelProbeTriangleAtOrBelowVec3 *second, ModelProbeTriangleAtOrBelowVec3 *third, ModelProbeTriangleAtOrBelowVec3 *normal);
 
-s32 model_probe_triangle_at_or_below(Fn801D30DCVec3 *input, Fn801D30DCNode *node, Fn801D30DCHit *hit)
+s32 model_probe_triangle_at_or_below(ModelProbeTriangleAtOrBelowVec3 *input, ModelProbeTriangleAtOrBelowNode *node, ModelProbeTriangleAtOrBelowHit *hit)
 {
-    Fn801D30DCVec3 transformed;
-    Fn801D30DCVec3 normal;
-    Fn801D30DCVec2 point;
-    Fn801D30DCMesh *mesh;
+    ModelProbeTriangleAtOrBelowVec3 transformed;
+    ModelProbeTriangleAtOrBelowVec3 normal;
+    ModelProbeTriangleAtOrBelowVec2 point;
+    ModelProbeTriangleAtOrBelowMesh *mesh;
     s32 strips;
     s32 triangles;
     u16 *p;
-    Fn801D30DCVec3 *first;
-    Fn801D30DCVec3 *second;
-    Fn801D30DCVec3 *third;
+    ModelProbeTriangleAtOrBelowVec3 *first;
+    ModelProbeTriangleAtOrBelowVec3 *second;
+    ModelProbeTriangleAtOrBelowVec3 *third;
     f32 *vertices;
     s32 found;
     s32 a;
@@ -118,13 +118,13 @@ s32 model_probe_triangle_at_or_below(Fn801D30DCVec3 *input, Fn801D30DCNode *node
                         b = p[2];
                         c = p[4];
                         flag = *(s16 *)(p + 5);
-                        second = (Fn801D30DCVec3 *)&vertices[b];
+                        second = (ModelProbeTriangleAtOrBelowVec3 *)&vertices[b];
                         if (flag < 0) {
-                            first = (Fn801D30DCVec3 *)&vertices[c];
-                            third = (Fn801D30DCVec3 *)&vertices[a];
+                            first = (ModelProbeTriangleAtOrBelowVec3 *)&vertices[c];
+                            third = (ModelProbeTriangleAtOrBelowVec3 *)&vertices[a];
                         } else {
-                            first = (Fn801D30DCVec3 *)&vertices[a];
-                            third = (Fn801D30DCVec3 *)&vertices[c];
+                            first = (ModelProbeTriangleAtOrBelowVec3 *)&vertices[a];
+                            third = (ModelProbeTriangleAtOrBelowVec3 *)&vertices[c];
                         }
                         found = triangle_contains_xz(&point, first, second, third);
                         if (found != 0) {

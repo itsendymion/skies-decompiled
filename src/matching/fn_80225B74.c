@@ -4,27 +4,27 @@ typedef signed short s16;
 typedef signed int s32;
 typedef unsigned int u32;
 
-typedef struct CollisionResource80225B74 {
+typedef struct CollisionResourceFindCollisionResource {
     u8 pad_00[0x8E];
     u16 selector_8E;
-} CollisionResource80225B74;
+} CollisionResourceFindCollisionResource;
 
-typedef struct CollisionPoolEntry80225B74 {
-    CollisionResource80225B74 *resources_00;
+typedef struct CollisionResourceFindCollisionPoolEntry {
+    CollisionResourceFindCollisionResource *resources_00;
     u8 pad_04[4];
     u16 selector_08;
     s16 count_0A;
     u8 pad_0C[4];
-} CollisionPoolEntry80225B74;
+} CollisionResourceFindCollisionPoolEntry;
 
 extern s16 collision_pool_count;
-extern CollisionPoolEntry80225B74 *collision_pool_table;
+extern CollisionResourceFindCollisionPoolEntry *collision_pool_table;
 
-extern s16 collision_pool_find(CollisionPoolEntry80225B74 *entries, s32 count, u32 selector);
+extern s16 collision_pool_find(CollisionResourceFindCollisionPoolEntry *entries, s32 count, u32 selector);
 
-static inline s16 fn_80225B74_find(CollisionPoolEntry80225B74 *entry, u16 selector)
+static inline s16 fn_80225B74_find(CollisionResourceFindCollisionPoolEntry *entry, u16 selector)
 {
-    CollisionResource80225B74 *resource;
+    CollisionResourceFindCollisionResource *resource;
     s32 slot;
 
     resource = entry->resources_00;
@@ -36,9 +36,9 @@ static inline s16 fn_80225B74_find(CollisionPoolEntry80225B74 *entry, u16 select
     return -1;
 }
 
-CollisionResource80225B74 *collision_resource_find(u32 pool_selector, u16 resource_selector)
+CollisionResourceFindCollisionResource *collision_resource_find(u32 pool_selector, u16 resource_selector)
 {
-    CollisionPoolEntry80225B74 *entry = collision_pool_table;
+    CollisionResourceFindCollisionPoolEntry *entry = collision_pool_table;
     s32 slot;
     s32 i;
 

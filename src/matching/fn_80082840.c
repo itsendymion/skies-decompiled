@@ -6,9 +6,9 @@ typedef signed int s32;
 typedef struct {
     s8 x;
     s8 y;
-} Fn80082840Cell;
+} BattleBoardClaimCellCell;
 
-extern Fn80082840Cell battle_board_cells[];
+extern BattleBoardClaimCellCell battle_board_cells[];
 extern s16 battle_board_cell_count;
 
 extern s32 battle_board_formation_fits(s8 x, s8 y, u8 *grid, s32 first);

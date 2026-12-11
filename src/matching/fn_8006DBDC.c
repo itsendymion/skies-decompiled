@@ -1,10 +1,10 @@
 typedef unsigned char u8;
 typedef unsigned int u32;
 
-typedef struct Fn8006DBDCDescriptor {
+typedef struct BattleStartResourceTableLoaderDescriptor {
     char pad_0[0x24];
     void *payload;
-} Fn8006DBDCDescriptor;
+} BattleStartResourceTableLoaderDescriptor;
 
 extern u8 battle_state[];
 extern void *battle_resource_registry;
@@ -12,11 +12,11 @@ extern void *task_layer4;
 
 extern void battle_loader_read_registry_files_task(void *);
 extern int arena_allocate_filled(void **out, int size, u8 value);
-extern Fn8006DBDCDescriptor *task_set_task(void *arg0, void (*arg1)(void *));
+extern BattleStartResourceTableLoaderDescriptor *task_set_task(void *arg0, void (*arg1)(void *));
 
 int battle_start_resource_table_loader(void) {
     u32 *flags = (u32 *)(battle_state + 0x6C);
-    Fn8006DBDCDescriptor *descriptor;
+    BattleStartResourceTableLoaderDescriptor *descriptor;
     int claimed;
 
     if ((*flags & 0x80000000) != 0) {

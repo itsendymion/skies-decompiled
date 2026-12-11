@@ -3,12 +3,12 @@ typedef signed short s16;
 typedef signed int s32;
 typedef unsigned char u8;
 
-typedef struct Fn8006AFD0Profile {
+typedef struct BattleActionDamageProfile {
     u8 pad_00[0x17];
     s8 element_17;
-} Fn8006AFD0Profile;
+} BattleActionDamageProfile;
 
-typedef struct Fn8006AFD0Actor {
+typedef struct BattleActionDamageActor {
     u8 pad_00[0x14];
     s32 hp_14;
     u8 pad_18[0x6A];
@@ -20,35 +20,35 @@ typedef struct Fn8006AFD0Actor {
     u8 pad_9A[0x66];
     s8 element_100;
     u8 pad_101[0x0F];
-    Fn8006AFD0Profile *profile_110;
-} Fn8006AFD0Actor;
+    BattleActionDamageProfile *profile_110;
+} BattleActionDamageActor;
 
-typedef struct Fn8006AFD0Result {
+typedef struct BattleActionDamageResult {
     u8 pad_00[0x3C];
     s32 damage_3C;
     u8 pad_40[4];
     s16 value_44;
-} Fn8006AFD0Result;
+} BattleActionDamageResult;
 
-typedef struct Fn8006AFD0Object {
+typedef struct BattleActionDamageObject {
     u8 pad_00[0x24];
-    Fn8006AFD0Result *result_24;
-} Fn8006AFD0Object;
+    BattleActionDamageResult *result_24;
+} BattleActionDamageObject;
 
-typedef struct Fn8006AFD0Slot {
+typedef struct BattleActionDamageSlot {
     u8 pad_00[6];
     s16 resource_06;
     u8 hit_08;
     u8 pad_09[0x17];
-} Fn8006AFD0Slot;
+} BattleActionDamageSlot;
 
-typedef struct Fn8006AFD0Status {
+typedef struct BattleActionDamageStatus {
     u8 pad_00[8];
     u8 state_08;
     u8 pad_09[7];
-} Fn8006AFD0Status;
+} BattleActionDamageStatus;
 
-typedef struct Fn8006AFD0Weapon {
+typedef struct BattleActionDamageWeapon {
     u8 pad_00[0x11];
     s8 element_11;
     u8 pad_12[6];
@@ -56,60 +56,60 @@ typedef struct Fn8006AFD0Weapon {
     u8 pad_19[3];
     s16 power_1C;
     u8 pad_1E[0x12];
-} Fn8006AFD0Weapon;
+} BattleActionDamageWeapon;
 
-typedef struct Fn8006AFD0Attack {
+typedef struct BattleActionDamageAttack {
     u8 pad_00[0x1A];
     s16 power_1A;
     s8 element_1C;
     s8 physical_1D;
     u8 pad_1E[6];
-} Fn8006AFD0Attack;
+} BattleActionDamageAttack;
 
-typedef struct Fn8006AFD0Item {
+typedef struct BattleActionDamageItem {
     u8 pad_00[0x1C];
     s16 power_1C;
     s8 element_1E;
     s8 physical_1F;
     u8 pad_20[4];
-} Fn8006AFD0Item;
+} BattleActionDamageItem;
 
-typedef struct Fn8006AFD0Rank {
+typedef struct BattleActionDamageRank {
     u8 pad_00[0x1C];
     s16 bonus_1C;
     u8 pad_1E[4];
-} Fn8006AFD0Rank;
+} BattleActionDamageRank;
 
-typedef struct Fn8006AFD0Party {
+typedef struct BattleActionDamageParty {
     u8 pad_00[6];
     s16 level_06;
-} Fn8006AFD0Party;
+} BattleActionDamageParty;
 
-extern Fn8006AFD0Actor *battle_members[];
-extern Fn8006AFD0Object *battle_piece_tasks[];
-extern Fn8006AFD0Slot battle_command_records[];
-extern Fn8006AFD0Status battle_slots[];
+extern BattleActionDamageActor *battle_members[];
+extern BattleActionDamageObject *battle_piece_tasks[];
+extern BattleActionDamageSlot battle_command_records[];
+extern BattleActionDamageStatus battle_slots[];
 extern s8 game_progress[];
-extern Fn8006AFD0Party *party_spirit;
-extern Fn8006AFD0Weapon magic_records[];
-extern Fn8006AFD0Attack enemy_moves[];
-extern Fn8006AFD0Item item_records[];
-extern Fn8006AFD0Rank vyse_titles[];
+extern BattleActionDamageParty *party_spirit;
+extern BattleActionDamageWeapon magic_records[];
+extern BattleActionDamageAttack enemy_moves[];
+extern BattleActionDamageItem item_records[];
+extern BattleActionDamageRank vyse_titles[];
 
-extern s32 battle_roll_scaled_amount(s32 power, s32 element, Fn8006AFD0Actor *attacker,
-                       Fn8006AFD0Actor *defender);
+extern s32 battle_roll_scaled_amount(s32 power, s32 element, BattleActionDamageActor *attacker,
+                       BattleActionDamageActor *defender);
 extern s8 party_work_out_vyse_title(void);
 extern s32 flags_count_set_of_22(void);
 
 void battle_action_damage(s16 source, s16 target, s32 kind, s8 value)
 {
-    Fn8006AFD0Actor *attacker;
-    Fn8006AFD0Actor *defender;
+    BattleActionDamageActor *attacker;
+    BattleActionDamageActor *defender;
     s32 element;
-    Fn8006AFD0Weapon *weapon;
-    Fn8006AFD0Attack *attack;
+    BattleActionDamageWeapon *weapon;
+    BattleActionDamageAttack *attack;
     s32 strength;
-    Fn8006AFD0Item *item;
+    BattleActionDamageItem *item;
     s16 style;
     s32 base;
     s32 sum;

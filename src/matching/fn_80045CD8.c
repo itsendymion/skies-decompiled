@@ -4,8 +4,8 @@ typedef signed short s16;
 typedef unsigned int u32;
 
 typedef struct { float x, y, z; } Vec3;
-typedef struct Fn80059D6CState Fn80059D6CState;
-typedef struct Fn80059D6CConfig Fn80059D6CConfig;
+typedef struct BattleAttachedEffectTaskState BattleAttachedEffectTaskState;
+typedef struct BattleAttachedEffectTaskConfig BattleAttachedEffectTaskConfig;
 typedef struct { u32 pad_00; u32 count_04; } Auxiliary;
 typedef struct {
     u8 pad_000[0x154];
@@ -37,7 +37,7 @@ typedef struct {
     u8 pad_40[4];
     u8 output_44;
     u8 pad_45[7];
-    Fn80059D6CState *state_4C;
+    BattleAttachedEffectTaskState *state_4C;
     void *resource_50;
     int marker_54;
 } Payload;
@@ -50,7 +50,7 @@ typedef struct {
     Payload *payload_24;
 } Task;
 
-struct Fn80059D6CState {
+struct BattleAttachedEffectTaskState {
     s16 frame_00;
     s16 gate_count_02;
     Owner *owner_04;
@@ -72,10 +72,10 @@ struct Fn80059D6CState {
     Vec3 working_54;
     u8 pad_60[4];
     int latch_64;
-    Fn80059D6CConfig *config_68;
+    BattleAttachedEffectTaskConfig *config_68;
 };
 
-struct Fn80059D6CConfig {
+struct BattleAttachedEffectTaskConfig {
     u8 pad_000[0x10];
     u32 flags_010;
     s16 start_014;
@@ -147,7 +147,7 @@ extern void battle_command_task_abort_check(void *, u8 *);
 void battle_configured_effect_model_task(Task *task)
 {
     Payload *payload = task->payload_24;
-    Fn80059D6CState *state = payload->state_4C;
+    BattleAttachedEffectTaskState *state = payload->state_4C;
 
     switch (task->state_19) {
     case 0:
@@ -384,7 +384,7 @@ void battle_configured_effect_model_task(Task *task)
             s16 index;
             Owner *handle;
             u32 flags;
-            Fn80059D6CConfig *cleanup_config;
+            BattleAttachedEffectTaskConfig *cleanup_config;
 
             cleanup_config = state->config_68;
             index = cleanup_config->parameter_01E;

@@ -2,7 +2,7 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
 
-typedef struct Fn801B277CPayload24 {
+typedef struct ShopStatComparisonTaskPayload24 {
     u8 mode;
     u8 field_01;
     u8 field_02;
@@ -12,9 +12,9 @@ typedef struct Fn801B277CPayload24 {
     u32 field_08;
     u32 field_0c;
     u32 field_10;
-} Fn801B277CPayload24;
+} ShopStatComparisonTaskPayload24;
 
-typedef struct Fn801B277CPayload28 {
+typedef struct ShopStatComparisonTaskPayload28 {
     u32 field_00;
     u32 field_04;
     u32 field_08;
@@ -40,9 +40,9 @@ typedef struct Fn801B277CPayload28 {
     u16 field_52;
     u16 field_54;
     u16 field_56;
-} Fn801B277CPayload28;
+} ShopStatComparisonTaskPayload28;
 
-typedef struct Fn801B277C {
+typedef struct ShopStatComparisonTaskRecord {
     u32 field_00;
     u32 field_04;
     u32 field_08;
@@ -52,20 +52,20 @@ typedef struct Fn801B277C {
     u8 flags18;
     u8 state19;
     u8 field_1a[0x0a];
-    Fn801B277CPayload24 *payload24;
-    Fn801B277CPayload28 *payload28;
-} Fn801B277C;
+    ShopStatComparisonTaskPayload24 *payload24;
+    ShopStatComparisonTaskPayload28 *payload28;
+} ShopStatComparisonTaskRecord;
 
 extern int reset_in_progress;
 
-extern void panel_record_update_corners(Fn801B277CPayload28 *payload);
-extern void panel_record_step(Fn801B277CPayload28 *payload);
-extern void shop_stat_comparison_page(Fn801B277C *self);
+extern void panel_record_update_corners(ShopStatComparisonTaskPayload28 *payload);
+extern void panel_record_step(ShopStatComparisonTaskPayload28 *payload);
+extern void shop_stat_comparison_page(ShopStatComparisonTaskRecord *self);
 extern int menu_input_fires(void *manager, int slot);
 extern void *menu_sound_play(int index);
-extern void panel_record_empty_stub(Fn801B277C *self);
+extern void panel_record_empty_stub(ShopStatComparisonTaskRecord *self);
 
-void shop_stat_comparison_task(Fn801B277C *self) {
+void shop_stat_comparison_task(ShopStatComparisonTaskRecord *self) {
     if (reset_in_progress != 0) {
         self->state19 = 0xff;
     }

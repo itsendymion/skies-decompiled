@@ -4,38 +4,38 @@ typedef unsigned short u16;
 typedef unsigned char u8;
 typedef float f32;
 
-typedef struct Fn801FDAB8Object {
+typedef struct ScriptCmdWaitButtonObject {
     u8 pad_00[0x1C];
     s32 state;
     s32 remaining;
-} Fn801FDAB8Object;
+} ScriptCmdWaitButtonObject;
 
-typedef struct Fn801FDAB8State {
+typedef struct ScriptCmdWaitButtonState {
     u8 pad_00[0x1C];
     u8 *cursor;
     u8 pad_20[0x10];
-    Fn801FDAB8Object *object;
-} Fn801FDAB8State;
+    ScriptCmdWaitButtonObject *object;
+} ScriptCmdWaitButtonState;
 
-typedef struct Fn801FDAB8Controller {
+typedef struct ScriptCmdWaitButtonController {
     u8 pad_00[0x8];
     u32 flags;
-} Fn801FDAB8Controller;
+} ScriptCmdWaitButtonController;
 
 extern const f32 lbl_8034C1E0;
 extern char lbl_802D4DC0[];
-extern Fn801FDAB8Controller *pad_record_table[];
+extern ScriptCmdWaitButtonController *pad_record_table[];
 extern void *arena_allocate_counted_list0(s32 kind, u32 size);
 extern void debug_print_compiled_out(const char *format, ...);
 extern f32 script_eval_expression(u8 **cursor);
 
-s32 script_cmd_wait_button(u32 flags, Fn801FDAB8State *state)
+s32 script_cmd_wait_button(u32 flags, ScriptCmdWaitButtonState *state)
 {
     u16 local_flags = flags;
 
     if (flags & 1) {
         u8 *cursor = state->cursor + 4;
-        Fn801FDAB8Object *object = arena_allocate_counted_list0(1, 0x44);
+        ScriptCmdWaitButtonObject *object = arena_allocate_counted_list0(1, 0x44);
         s32 value;
 
         if (object == 0) {
@@ -62,7 +62,7 @@ s32 script_cmd_wait_button(u32 flags, Fn801FDAB8State *state)
     }
 
     if (local_flags & 2) {
-        Fn801FDAB8Object *object = state->object;
+        ScriptCmdWaitButtonObject *object = state->object;
 
         if (--object->remaining == 0) {
             return 0;

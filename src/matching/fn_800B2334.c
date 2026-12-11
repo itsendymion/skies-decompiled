@@ -1,23 +1,23 @@
 typedef unsigned char u8;
 typedef unsigned int u32;
 
-typedef struct Fn800B2334Task Fn800B2334Task;
-typedef struct Fn800B2334Owner Fn800B2334Owner;
-typedef struct Fn800B2334Sub Fn800B2334Sub;
-typedef struct Fn800B2334Group Fn800B2334Group;
-typedef struct Fn800B2334GroupData Fn800B2334GroupData;
+typedef struct MotionLightEffectSetupTask MotionLightEffectSetupTask;
+typedef struct MotionLightEffectSetupOwner MotionLightEffectSetupOwner;
+typedef struct MotionLightEffectSetupSub MotionLightEffectSetupSub;
+typedef struct MotionLightEffectSetupGroup MotionLightEffectSetupGroup;
+typedef struct MotionLightEffectSetupGroupData MotionLightEffectSetupGroupData;
 
-struct Fn800B2334Task {
+struct MotionLightEffectSetupTask {
     u8 pad_00[0x18];
     u8 flags_18;
     u8 state_19;
     u8 pad_1a;
     u8 timer_1b;
     u8 pad_1c[0x24 - 0x1c];
-    Fn800B2334Owner *owner_24;
+    MotionLightEffectSetupOwner *owner_24;
 };
 
-struct Fn800B2334Sub {
+struct MotionLightEffectSetupSub {
     u8 pad_000[0x1a0];
     u32 field_1a0;
     u8 pad_1a4[0x260 - 0x1a4];
@@ -26,25 +26,25 @@ struct Fn800B2334Sub {
     void (*callback_31c)(void);
 };
 
-struct Fn800B2334GroupData {
+struct MotionLightEffectSetupGroupData {
     u8 pad_00[0x48];
     u32 field_48;
 };
 
-struct Fn800B2334Group {
+struct MotionLightEffectSetupGroup {
     u8 pad_00[0x10];
-    Fn800B2334GroupData *data_10;
+    MotionLightEffectSetupGroupData *data_10;
 };
 
-struct Fn800B2334Owner {
+struct MotionLightEffectSetupOwner {
     u8 pad_000[0x18];
     u32 flags_018;
     u8 pad_01c[0x100 - 0x1c];
     void *data_100;
     u8 pad_104[0x1c8 - 0x104];
-    Fn800B2334Group *group_1c8;
+    MotionLightEffectSetupGroup *group_1c8;
     u8 pad_1cc[0x1d8 - 0x1cc];
-    Fn800B2334Sub *sub_1d8;
+    MotionLightEffectSetupSub *sub_1d8;
     u8 pad_1dc[0x1fa - 0x1dc];
     u8 byte_1fa;
     u8 byte_1fb;
@@ -56,15 +56,15 @@ struct Fn800B2334Owner {
 
 extern void effect_callback0_empty(void);
 extern void particle_emitter_callback13(void);
-extern void actor_script_state_create(Fn800B2334Task *task);
-extern void *object_texture_list(Fn800B2334Owner *owner);
+extern void actor_script_state_create(MotionLightEffectSetupTask *task);
+extern void *object_texture_list(MotionLightEffectSetupOwner *owner);
 extern void texture_cache_register_list(void *resource);
-extern void effect_attach_apply_if_fixed(Fn800B2334Owner *owner);
+extern void effect_attach_apply_if_fixed(MotionLightEffectSetupOwner *owner);
 extern void *arena_allocate_counted_list0(int heap, u32 size);
 extern void draw_context_init_default(void *value);
 
-void motion_light_effect_setup(Fn800B2334Task *task, Fn800B2334Owner *owner) {
-    Fn800B2334Sub *sub;
+void motion_light_effect_setup(MotionLightEffectSetupTask *task, MotionLightEffectSetupOwner *owner) {
+    MotionLightEffectSetupSub *sub;
     void *data;
 
     task->timer_1b = 0xfa;

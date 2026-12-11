@@ -3,25 +3,25 @@ typedef unsigned int u32;
 typedef unsigned char u8;
 typedef float f32;
 
-typedef struct Fn8022A46CModelOwner {
+typedef struct TitleBootScreenWaitTimerModelOwner {
     u8 pad_00[0x20];
     void* model_20;
-} Fn8022A46CModelOwner;
+} TitleBootScreenWaitTimerModelOwner;
 
-typedef struct Fn8022A46CResource {
+typedef struct TitleBootScreenWaitTimerResource {
     u8 pad_00[0x04];
-    Fn8022A46CModelOwner* owner_04;
-} Fn8022A46CResource;
+    TitleBootScreenWaitTimerModelOwner* owner_04;
+} TitleBootScreenWaitTimerResource;
 
-typedef struct Fn8022A46CState {
+typedef struct TitleBootScreenWaitTimerState {
     u8 pad_00[0x0C];
     s32 field_0C;
-} Fn8022A46CState;
+} TitleBootScreenWaitTimerState;
 
-typedef struct Fn8022A46CTransform {
+typedef struct TitleBootScreenWaitTimerTransform {
     u8 pad_00[0x14];
     f32 field_14;
-} Fn8022A46CTransform;
+} TitleBootScreenWaitTimerTransform;
 
 extern f32 lbl_8034C640;
 extern f32 lbl_8034C648;
@@ -30,16 +30,16 @@ extern f32 lbl_8034C698;
 extern f32 lbl_8034C69C;
 extern char boot_screen_quad[];
 extern char lbl_803165A0[];
-extern Fn8022A46CState main_mode_states;
-extern Fn8022A46CTransform lbl_802F8FE8;
+extern TitleBootScreenWaitTimerState main_mode_states;
+extern TitleBootScreenWaitTimerTransform lbl_802F8FE8;
 extern s32 lbl_80347820;
 extern u32 lbl_80347824;
-extern Fn8022A46CResource* lbl_80347854;
+extern TitleBootScreenWaitTimerResource* lbl_80347854;
 
 extern void draw_context_pop(char* arg0);
 extern void draw_context_push(char* arg0);
 extern s32 font_loader_step(void);
-extern void sprite_group_emit_to_ring_logo(Fn8022A46CTransform* arg0, s32 arg1, s32 arg2,
+extern void sprite_group_emit_to_ring_logo(TitleBootScreenWaitTimerTransform* arg0, s32 arg1, s32 arg2,
                         void* arg3, f32 arg4, f32 arg5, f32 arg6, f32 arg7,
                         f32 arg8, f32 arg9);
 extern void primitive_coloured_strip_2d(char* arg0, s32 arg1, s32 arg2);
@@ -47,8 +47,8 @@ extern void render_set_texture_filter(s32 arg0);
 extern s32 title_front_fade_screen(s32* state, u32* counter, u32 limit);
 
 void title_boot_screen_wait_timer(void) {
-    Fn8022A46CTransform* transform;
-    Fn8022A46CState* state;
+    TitleBootScreenWaitTimerTransform* transform;
+    TitleBootScreenWaitTimerState* state;
     s32 ready;
     s32 zero;
     f32 value;

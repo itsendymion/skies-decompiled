@@ -4,18 +4,18 @@ typedef unsigned short u16;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn800C69CCBlock {
+typedef struct FieldObjectSpawnFlashesBlock {
     f32 value_38;
     f32 value_3C;
     u8 pad_40[0x10];
     f32 value_50;
     f32 value_54;
     f32 value_58;
-} Fn800C69CCBlock;
+} FieldObjectSpawnFlashesBlock;
 
-typedef struct Fn800C69CCRoute {
+typedef struct FieldObjectSpawnFlashesRoute {
     u8 pad_00[0x38];
-    Fn800C69CCBlock block_38;
+    FieldObjectSpawnFlashesBlock block_38;
     u8 pad_5C[0xA4];
     void *resource_100;
     u8 pad_104[0x64];
@@ -26,42 +26,42 @@ typedef struct Fn800C69CCRoute {
     s32 count_180;
     u8 pad_184[0x44];
     void *group_1C8;
-} Fn800C69CCRoute;
+} FieldObjectSpawnFlashesRoute;
 
-typedef struct Fn800C69CCObject {
+typedef struct FieldObjectSpawnFlashesObject {
     u8 pad_00[0x19];
     u8 status_19;
     u8 pad_1A[0xA];
-    Fn800C69CCRoute *route_24;
-} Fn800C69CCObject;
+    FieldObjectSpawnFlashesRoute *route_24;
+} FieldObjectSpawnFlashesObject;
 
-typedef struct Fn800C69CCController {
+typedef struct FieldObjectSpawnFlashesController {
     u32 value_00;
     u32 value_04;
     u32 flags_08;
-} Fn800C69CCController;
+} FieldObjectSpawnFlashesController;
 
-typedef struct Fn800C69CCGlobal {
+typedef struct FieldObjectSpawnFlashesGlobal {
     u8 pad_00[0x38];
-    Fn800C69CCBlock block_38;
-} Fn800C69CCGlobal;
+    FieldObjectSpawnFlashesBlock block_38;
+} FieldObjectSpawnFlashesGlobal;
 
-extern Fn800C69CCController *pad_record_table[];
-extern Fn800C69CCGlobal *player_actor;
+extern FieldObjectSpawnFlashesController *pad_record_table[];
+extern FieldObjectSpawnFlashesGlobal *player_actor;
 extern const f32 lbl_80349160;
 extern const f32 lbl_8034915C;
 
 extern void texture_cache_register_list(void *resource);
 extern void texture_cache_release_list(void *resource, s32 mode);
-extern Fn800C69CCObject *route_actor_task_spawn(void *allocator, void (*kind)(void));
+extern FieldObjectSpawnFlashesObject *route_actor_task_spawn(void *allocator, void (*kind)(void));
 extern void words_copy_block(void *destination, const void *source, s32 length);
-extern void route_task_release(Fn800C69CCObject *object);
+extern void route_task_release(FieldObjectSpawnFlashesObject *object);
 extern void field_object_flash_sequence(void);
 
-void field_object_spawn_flashes(Fn800C69CCObject *object)
+void field_object_spawn_flashes(FieldObjectSpawnFlashesObject *object)
 {
-    Fn800C69CCObject *task;
-    Fn800C69CCRoute *route;
+    FieldObjectSpawnFlashesObject *task;
+    FieldObjectSpawnFlashesRoute *route;
 
     switch (object->status_19) {
     case 0:

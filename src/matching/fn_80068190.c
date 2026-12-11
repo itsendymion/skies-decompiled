@@ -1,22 +1,22 @@
 typedef signed short s16;
 
-typedef struct Fn80068190Inner {
+typedef struct BattleCupilModelNameInner {
     s16 type;
     s16 state;
-} Fn80068190Inner;
+} BattleCupilModelNameInner;
 
-typedef struct Fn80068190Outer {
+typedef struct BattleCupilModelNameOuter {
     unsigned char pad_00[0x24];
-    Fn80068190Inner *inner;
-} Fn80068190Outer;
+    BattleCupilModelNameInner *inner;
+} BattleCupilModelNameOuter;
 
-typedef struct Fn80068190Record {
+typedef struct BattleCupilModelNameRecord {
     unsigned char pad_00[0xB6];
     s16 model_number;
-} Fn80068190Record;
+} BattleCupilModelNameRecord;
 
-extern Fn80068190Outer *battle_piece_tasks[];
-extern Fn80068190Record *battle_members[];
+extern BattleCupilModelNameOuter *battle_piece_tasks[];
+extern BattleCupilModelNameRecord *battle_members[];
 extern char battle_cut_texture_prefixes[];
 extern char lbl_803489B0;
 
@@ -37,7 +37,7 @@ void battle_cupil_model_name(char *name)
     int index;
 
     for (index = 0; index < 12; index++) {
-        Fn80068190Outer *object = battle_piece_tasks[index];
+        BattleCupilModelNameOuter *object = battle_piece_tasks[index];
 
         /* Active party object (type < 4). */
         if (object != 0 && object->inner->state == 2 &&

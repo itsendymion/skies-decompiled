@@ -2,36 +2,36 @@ typedef signed short s16;
 typedef signed int s32;
 typedef unsigned int u32;
 
-typedef struct Fn80154B6CSlot {
+typedef struct ShipCombinationQueueStepSlot {
     s32 active;
     s16 value;
     s16 timer;
-} Fn80154B6CSlot;
+} ShipCombinationQueueStepSlot;
 
-typedef struct Fn80154B6CState {
+typedef struct ShipCombinationQueueStepState {
     char pad_000[0x10];
     u32 count;
     char pad_014[0x174];
-    Fn80154B6CSlot slots[10];
-} Fn80154B6CState;
+    ShipCombinationQueueStepSlot slots[10];
+} ShipCombinationQueueStepState;
 
-typedef struct Fn80154B6CGlobal {
+typedef struct ShipCombinationQueueStepGlobal {
     char pad_000[0x82C];
     s32 field_82c;
-} Fn80154B6CGlobal;
+} ShipCombinationQueueStepGlobal;
 
-extern Fn80154B6CState *ship_combo_queue;
-extern Fn80154B6CGlobal field_script_state;
+extern ShipCombinationQueueStepState *ship_combo_queue;
+extern ShipCombinationQueueStepGlobal field_script_state;
 
 extern s32 rumble_default_channel(void);
 extern s32 rumble_channel_available(s32 value);
 extern void ship_combination_start(s32);
 
 void ship_combination_queue_step(void) {
-    Fn80154B6CState *state = ship_combo_queue;
+    ShipCombinationQueueStepState *state = ship_combo_queue;
     s32 i;
-    Fn80154B6CSlot *slot;
-    Fn80154B6CGlobal *global;
+    ShipCombinationQueueStepSlot *slot;
+    ShipCombinationQueueStepGlobal *global;
 
     if (state == 0) {
         return;
@@ -59,8 +59,8 @@ void ship_combination_queue_step(void) {
 }
 
 void ship_combination_queue_add(s32 value, s32 timer) {
-    Fn80154B6CState *state = ship_combo_queue;
-    Fn80154B6CSlot *slot;
+    ShipCombinationQueueStepState *state = ship_combo_queue;
+    ShipCombinationQueueStepSlot *slot;
     s32 i;
 
     if (state == 0) {

@@ -4,14 +4,14 @@ typedef signed int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn8005D8F8Context {
+typedef struct BattleExtCharaDeferredDrawContext {
     u32 flags_00;
     u8 pad_04[0x08];
     f32 alpha_0C;
     u8 pad_10[0x18];
-} Fn8005D8F8Context;
+} BattleExtCharaDeferredDrawContext;
 
-typedef struct Fn8005D8F8State {
+typedef struct BattleExtCharaDeferredDrawState {
     u8 pad_00[0x5C];
     void *field_5C;
     void *field_60;
@@ -21,9 +21,9 @@ typedef struct Fn8005D8F8State {
     u8 field_74[0x10];
     u8 field_84[0xD0];
     void *field_154;
-} Fn8005D8F8State;
+} BattleExtCharaDeferredDrawState;
 
-typedef struct Fn8005D8F8Inner {
+typedef struct BattleExtCharaDeferredDrawInner {
     void *owner_00;
     u8 pad_04[0x04];
     void *model_08;
@@ -32,16 +32,16 @@ typedef struct Fn8005D8F8Inner {
     void *rotation_28[3];
     f32 scale_34[3];
     u8 pad_40[0x0C];
-    Fn8005D8F8State *state_4C;
-} Fn8005D8F8Inner;
+    BattleExtCharaDeferredDrawState *state_4C;
+} BattleExtCharaDeferredDrawInner;
 
-typedef struct Fn8005D8F8Object {
+typedef struct BattleExtCharaDeferredDrawObject {
     u8 pad_00[0x24];
-    Fn8005D8F8Inner *inner_24;
-} Fn8005D8F8Object;
+    BattleExtCharaDeferredDrawInner *inner_24;
+} BattleExtCharaDeferredDrawObject;
 
-typedef struct Fn8005D8F8Task {
-    Fn8005D8F8Object *object_00;
+typedef struct BattleExtCharaDeferredDrawTask {
+    BattleExtCharaDeferredDrawObject *object_00;
     s8 subtype_04;
     u8 mode_05;
     u8 pad_06[2];
@@ -49,17 +49,17 @@ typedef struct Fn8005D8F8Task {
     u8 pad_0C[4];
     f32 alpha_10;
     s32 value_14;
-} Fn8005D8F8Task;
+} BattleExtCharaDeferredDrawTask;
 
 extern void render_texture_select_list(void *model);
-extern void draw_context_init_default(Fn8005D8F8Context *context);
+extern void draw_context_init_default(BattleExtCharaDeferredDrawContext *context);
 extern void battle_state_set_bit_800(void *unused, u32 *state);
 extern void battle_ninja_tree_write_material_word_forward(void *owner, u32 color, s32 arg2, s32 arg3);
 extern void material_set_blend_override(s32 value);
 extern void render_matrix_push(void);
 extern void light_bank1_to_view_space(void);
 extern void light_bank2_to_view_space(void);
-extern s32 draw_context_push(Fn8005D8F8Context *context);
+extern s32 draw_context_push(BattleExtCharaDeferredDrawContext *context);
 extern void render_matrix_translate(s32 arg0, f32 x, f32 y, f32 z);
 extern void render_matrix_rotate_zyx(s32 arg0, void *x, void *y, void *z);
 extern void render_matrix_scale(s32 arg0, f32 x, f32 y, f32 z);
@@ -70,15 +70,15 @@ extern void battle_model_dispatch_op2_scalar(void *owner, void *arg1, f32 scale,
 extern void battle_model_dispatch_op3_scalar(void *owner, void *arg1, void *arg2, f32 scale, s32 mode);
 extern void battle_model_dispatch_animation(void *owner, void *arg1, f32 scale, s32 mode);
 extern void battle_model_dispatch_op2_scalar_alt(void *owner, void *arg1, f32 scale, s32 mode);
-extern void draw_context_pop(Fn8005D8F8Context *context);
+extern void draw_context_pop(BattleExtCharaDeferredDrawContext *context);
 extern void render_matrix_pop(void);
 
-void battle_ext_chara_deferred_draw(Fn8005D8F8Task *task)
+void battle_ext_chara_deferred_draw(BattleExtCharaDeferredDrawTask *task)
 {
-    Fn8005D8F8Context context;
-    Fn8005D8F8Inner *inner;
-    Fn8005D8F8Object *object;
-    Fn8005D8F8State *state;
+    BattleExtCharaDeferredDrawContext context;
+    BattleExtCharaDeferredDrawInner *inner;
+    BattleExtCharaDeferredDrawObject *object;
+    BattleExtCharaDeferredDrawState *state;
     u8 mode;
     void *owner;
     f32 scale;

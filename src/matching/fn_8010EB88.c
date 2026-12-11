@@ -8,7 +8,7 @@ typedef struct Vec3 {
     f32 z;
 } Vec3;
 
-typedef struct Fn8010EB88Object {
+typedef struct PlayerCarriedMoveByStickObject {
     u8 pad_000[0x38];
     f32 field_038;
     f32 field_03C;
@@ -21,7 +21,7 @@ typedef struct Fn8010EB88Object {
     f32 saved_104;
     f32 saved_108;
     f32 saved_10C;
-} Fn8010EB88Object;
+} PlayerCarriedMoveByStickObject;
 
 extern const f32 lbl_80349D44;
 extern const f32 lbl_80349D58;
@@ -39,7 +39,7 @@ extern void rotation_against_direction_with_roll(s32 rotation[3], const Vec3 *di
                         const Vec3 *source);
 
 #pragma fp_contract on
-f32 player_carried_move_by_stick(Fn8010EB88Object *object)
+f32 player_carried_move_by_stick(PlayerCarriedMoveByStickObject *object)
 {
     f32 scale;
     f32 magnitude_float;

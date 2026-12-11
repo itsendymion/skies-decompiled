@@ -3,7 +3,7 @@ typedef signed int s32;
 typedef unsigned char u8;
 typedef unsigned short u16;
 
-typedef struct Fn801D77B8Controller {
+typedef struct ControllerChooseActivePadController {
     u16 buttons;
     u16 previousButtons;
     u16 pressedButtons;
@@ -11,14 +11,14 @@ typedef struct Fn801D77B8Controller {
     u16 analogState;
     s8 error;
     u8 port;
-} Fn801D77B8Controller;
+} ControllerChooseActivePadController;
 
 extern s32 active_pad_index;
-extern Fn801D77B8Controller *pad_status_current;
+extern ControllerChooseActivePadController *pad_status_current;
 extern s32 active_pad_choice_locked;
 
 s32 controller_choose_active_pad(void) {
-    Fn801D77B8Controller *controller;
+    ControllerChooseActivePadController *controller;
     s32 index;
 
     if (active_pad_choice_locked != 0) {

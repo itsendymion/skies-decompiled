@@ -4,7 +4,7 @@ typedef unsigned char u8;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn8005D614Resource {
+typedef struct BattleCommandExtCharaTaskResource {
     u8 pad_00[0x02];
     s16 kind_02;
     u8 pad_04[0x4C];
@@ -14,19 +14,19 @@ typedef struct Fn8005D614Resource {
     f32 value_164;
     u8 pad_168[0x12E];
     u8 mode_296;
-} Fn8005D614Resource;
+} BattleCommandExtCharaTaskResource;
 
-typedef struct Fn8005D614Middle {
+typedef struct BattleCommandExtCharaTaskMiddle {
     u8 pad_00[0x4C];
-    Fn8005D614Resource *resource_4C;
-} Fn8005D614Middle;
+    BattleCommandExtCharaTaskResource *resource_4C;
+} BattleCommandExtCharaTaskMiddle;
 
-typedef struct Fn8005D614Object {
+typedef struct BattleCommandExtCharaTaskObject {
     u8 pad_00[0x24];
-    Fn8005D614Middle *middle_24;
-} Fn8005D614Object;
+    BattleCommandExtCharaTaskMiddle *middle_24;
+} BattleCommandExtCharaTaskObject;
 
-typedef struct Fn8005D614Config {
+typedef struct BattleCommandExtCharaTaskConfig {
     u8 pad_00[0x10];
     u32 value_10;
     s16 threshold_14;
@@ -39,13 +39,13 @@ typedef struct Fn8005D614Config {
     s16 value_26;
     s16 value_28;
     s16 threshold_2A;
-} Fn8005D614Config;
+} BattleCommandExtCharaTaskConfig;
 
-typedef struct Fn8005D614Payload {
+typedef struct BattleCommandExtCharaTaskPayload {
     s16 count_00;
     u8 pad_02[0x02];
-    Fn8005D614Object *object_04;
-    Fn8005D614Object *object_08;
+    BattleCommandExtCharaTaskObject *object_04;
+    BattleCommandExtCharaTaskObject *object_08;
     u8 value_0C;
     u8 value_0D;
     u8 pad_0E[0x02];
@@ -53,23 +53,23 @@ typedef struct Fn8005D614Payload {
     u8 pad_14[0x04];
     f32 value_18;
     s32 value_1C;
-    Fn8005D614Config *config_20;
-} Fn8005D614Payload;
+    BattleCommandExtCharaTaskConfig *config_20;
+} BattleCommandExtCharaTaskPayload;
 
-typedef struct Fn8005D614Task {
+typedef struct BattleCommandExtCharaTaskTask {
     u8 pad_00[0x18];
     u8 flags_18;
     u8 state_19;
     u8 pad_1A[0x0A];
-    Fn8005D614Payload *payload_24;
-} Fn8005D614Task;
+    BattleCommandExtCharaTaskPayload *payload_24;
+} BattleCommandExtCharaTaskTask;
 
-typedef struct Fn8005D614Globals {
+typedef struct BattleCommandExtCharaTaskGlobals {
     u8 pad_00[0x1C4];
     s32 pending_1C4;
-} Fn8005D614Globals;
+} BattleCommandExtCharaTaskGlobals;
 
-extern Fn8005D614Globals battle_state;
+extern BattleCommandExtCharaTaskGlobals battle_state;
 extern s32 battle_mode_state;
 extern f32 lbl_80348874;
 extern const f32 lbl_80348880;
@@ -80,17 +80,17 @@ extern f32 angle_sine_16bit(s32 angle);
 extern void battle_ext_chara_deferred_draw(void);
 extern void battle_deferred_queue_append(void (*callback)(void), void *argument, s32 flags);
 extern void battle_two_pass_enable(void);
-extern int battle_command_task_abort_check(Fn8005D614Config *config, u8 *state);
+extern int battle_command_task_abort_check(BattleCommandExtCharaTaskConfig *config, u8 *state);
 
 /*
  * "EXT CHARA" task: after the start threshold, queue the battle_ext_chara_deferred_draw
  * model render each frame with a sine-driven alpha, until the config
  * end frame (+0x16, < 900).
  */
-void battle_command_ext_chara_task(Fn8005D614Task *task) {
-    Fn8005D614Payload *payload = task->payload_24;
-    Fn8005D614Object *object = payload->object_04;
-    Fn8005D614Resource *resource = object->middle_24->resource_4C;
+void battle_command_ext_chara_task(BattleCommandExtCharaTaskTask *task) {
+    BattleCommandExtCharaTaskPayload *payload = task->payload_24;
+    BattleCommandExtCharaTaskObject *object = payload->object_04;
+    BattleCommandExtCharaTaskResource *resource = object->middle_24->resource_4C;
 
     switch (task->state_19) {
     case 0:

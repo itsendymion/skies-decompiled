@@ -5,7 +5,7 @@ typedef unsigned char u8;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn8020EAF4Block {
+typedef struct QuestLogLayoutLinesBlock {
     f32 x_00;
     f32 y_04;
     s32 state_08;
@@ -15,14 +15,14 @@ typedef struct Fn8020EAF4Block {
     s16 shown_14;
     s16 progress_16;
     s16 lines_18;
-} Fn8020EAF4Block;
+} QuestLogLayoutLinesBlock;
 
-typedef struct Fn8020EAF4Color {
+typedef struct QuestLogLayoutLinesColor {
     u8 r;
     u8 g;
     u8 b;
     u8 a;
-} Fn8020EAF4Color;
+} QuestLogLayoutLinesColor;
 
 extern u32 event_flag_bits[];
 extern s8 script_byte_variables[];
@@ -31,7 +31,7 @@ extern char vyse_titles[];
 extern const f32 lbl_8034C2B0;
 
 extern s8 party_work_out_vyse_title(void);
-extern Fn8020EAF4Color *text_queue_at_position(s32 x, s16 y, const char *text);
+extern QuestLogLayoutLinesColor *text_queue_at_position(s32 x, s16 y, const char *text);
 
 static inline s32 bit_is_set(u32 bit)
 {
@@ -44,9 +44,9 @@ static inline s32 bit_is_set(u32 bit)
     return flag;
 }
 
-void quest_log_layout_lines(Fn8020EAF4Block *block)
+void quest_log_layout_lines(QuestLogLayoutLinesBlock *block)
 {
-    Fn8020EAF4Color *color;
+    QuestLogLayoutLinesColor *color;
     s16 *entry;
     s32 row;
     s32 i;

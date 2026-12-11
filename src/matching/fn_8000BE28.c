@@ -2,7 +2,7 @@ typedef signed short s16;
 typedef unsigned char u8;
 typedef unsigned int u32;
 
-typedef struct Fn8000BE28Input {
+typedef struct BattleStageEffectCreateKindCInput {
     s16 index;
     s16 field_02;
     s16 field_04;
@@ -14,24 +14,24 @@ typedef struct Fn8000BE28Input {
     s16 field_20;
     s16 field_22;
     s16 field_24;
-} Fn8000BE28Input;
+} BattleStageEffectCreateKindCInput;
 
-typedef struct Fn8000BE28Entry {
+typedef struct BattleStageEffectCreateKindCEntry {
     char pad0[8];
     u32 *value_8;
     u8 limit;
     char padD[3];
     u32 value_10;
-} Fn8000BE28Entry;
+} BattleStageEffectCreateKindCEntry;
 
-typedef struct Fn8000BE28State {
+typedef struct BattleStageEffectCreateKindCState {
     char pad0[0x20];
     int selected;
     char pad24[4];
-    Fn8000BE28Entry *entries;
-} Fn8000BE28State;
+    BattleStageEffectCreateKindCEntry *entries;
+} BattleStageEffectCreateKindCState;
 
-typedef struct Fn8000BE28Payload {
+typedef struct BattleStageEffectCreateKindCPayload {
     u32 value_0;
     u32 value_4;
     s16 field_08;
@@ -43,37 +43,37 @@ typedef struct Fn8000BE28Payload {
     s16 field_24;
     s16 field_26;
     s16 field_28;
-} Fn8000BE28Payload;
+} BattleStageEffectCreateKindCPayload;
 
-typedef struct Fn8000BE28Inner {
+typedef struct BattleStageEffectCreateKindCInner {
     char pad0[0x4C];
-    Fn8000BE28Payload *payload;
-} Fn8000BE28Inner;
+    BattleStageEffectCreateKindCPayload *payload;
+} BattleStageEffectCreateKindCInner;
 
-typedef struct Fn8000BE28Object {
+typedef struct BattleStageEffectCreateKindCObject {
     char pad0[0x24];
-    Fn8000BE28Inner *inner;
-} Fn8000BE28Object;
+    BattleStageEffectCreateKindCInner *inner;
+} BattleStageEffectCreateKindCObject;
 
-typedef struct Fn8000BE28Outer {
+typedef struct BattleStageEffectCreateKindCOuter {
     char pad0[0xC];
-    Fn8000BE28Input *input;
-} Fn8000BE28Outer;
+    BattleStageEffectCreateKindCInput *input;
+} BattleStageEffectCreateKindCOuter;
 
-extern Fn8000BE28State battle_stage_state;
+extern BattleStageEffectCreateKindCState battle_stage_state;
 extern void *task_layer4;
 extern void *battle_stage_task_kind_callback(int arg0);
-extern Fn8000BE28Object *task_set_task(void *arg0, void *arg1);
+extern BattleStageEffectCreateKindCObject *task_set_task(void *arg0, void *arg1);
 extern void arena_allocate_filled(void *out, u32 size, int arg2);
 
-void battle_stage_effect_create_kind_c(Fn8000BE28Outer *arg0) {
-    Fn8000BE28Input *input = arg0->input;
-    Fn8000BE28State *state = &battle_stage_state;
+void battle_stage_effect_create_kind_c(BattleStageEffectCreateKindCOuter *arg0) {
+    BattleStageEffectCreateKindCInput *input = arg0->input;
+    BattleStageEffectCreateKindCState *state = &battle_stage_state;
 
     if (input->index < state->entries[state->selected].limit && input->field_20 != 0) {
-        Fn8000BE28Object *object = task_set_task(task_layer4, battle_stage_task_kind_callback(0xC));
-        Fn8000BE28Inner *inner;
-        Fn8000BE28Payload *payload;
+        BattleStageEffectCreateKindCObject *object = task_set_task(task_layer4, battle_stage_task_kind_callback(0xC));
+        BattleStageEffectCreateKindCInner *inner;
+        BattleStageEffectCreateKindCPayload *payload;
 
         arena_allocate_filled(&object->inner, 0x58, 0);
         inner = object->inner;

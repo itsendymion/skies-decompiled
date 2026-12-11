@@ -4,22 +4,22 @@ typedef unsigned int u32;
 typedef signed int s32;
 typedef float f32;
 
-typedef struct Fn801B1A78Task Fn801B1A78Task;
-typedef struct Fn801B1A78Payload24 Fn801B1A78Payload24;
-typedef struct Fn801B1A78Payload28 Fn801B1A78Payload28;
+typedef struct ShopItemDetailPanelCreateTask ShopItemDetailPanelCreateTask;
+typedef struct ShopItemDetailPanelCreatePayload24 ShopItemDetailPanelCreatePayload24;
+typedef struct ShopItemDetailPanelCreatePayload28 ShopItemDetailPanelCreatePayload28;
 
-struct Fn801B1A78Task {
+struct ShopItemDetailPanelCreateTask {
     u8 pad_00[0x24];
-    Fn801B1A78Payload24 *payload24;
-    Fn801B1A78Payload28 *payload28;
+    ShopItemDetailPanelCreatePayload24 *payload24;
+    ShopItemDetailPanelCreatePayload28 *payload28;
     void *field_2c;
 };
 
-struct Fn801B1A78Payload24 {
+struct ShopItemDetailPanelCreatePayload24 {
     u8 mode;
 };
 
-struct Fn801B1A78Payload28 {
+struct ShopItemDetailPanelCreatePayload28 {
     f32 field_00;
     f32 field_04;
     f32 field_08;
@@ -38,13 +38,13 @@ extern const f32 lbl_8034B990;
 extern const f32 lbl_8034B878;
 extern const f32 lbl_8034B994;
 
-extern Fn801B1A78Task *task_create_after_parent(Fn801B1A78Task *parent,
-                                   void (*callback)(Fn801B1A78Task *));
+extern ShopItemDetailPanelCreateTask *task_create_after_parent(ShopItemDetailPanelCreateTask *parent,
+                                   void (*callback)(ShopItemDetailPanelCreateTask *));
 extern void *arena_allocate_counted_flagged_list0(s32 count, s32 size);
-extern void shop_item_detail_panel(Fn801B1A78Task *task);
+extern void shop_item_detail_panel(ShopItemDetailPanelCreateTask *task);
 
-Fn801B1A78Task *shop_item_detail_panel_create(Fn801B1A78Task *parent) {
-    Fn801B1A78Task *task;
+ShopItemDetailPanelCreateTask *shop_item_detail_panel_create(ShopItemDetailPanelCreateTask *parent) {
+    ShopItemDetailPanelCreateTask *task;
 
     task = task_create_after_parent(parent, shop_item_detail_panel);
     task->payload24 = arena_allocate_counted_flagged_list0(1, 0x58);

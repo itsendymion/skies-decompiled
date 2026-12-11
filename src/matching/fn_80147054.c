@@ -3,40 +3,40 @@ typedef signed short s16;
 typedef signed int s32;
 typedef unsigned char u8;
 
-typedef struct Fn80147054Side {
+typedef struct ShipCardApplyStatSide {
     char pad_00[0x56];
     s16 stat_56;
-} Fn80147054Side;
+} ShipCardApplyStatSide;
 
-typedef struct Fn80147054Row {
+typedef struct ShipCardApplyStatRow {
     s16 flags_00[2];
     char pad_04[0x1C];
-    Fn80147054Side *left_20;
-    Fn80147054Side *right_24;
-} Fn80147054Row;
+    ShipCardApplyStatSide *left_20;
+    ShipCardApplyStatSide *right_24;
+} ShipCardApplyStatRow;
 
-typedef struct Fn80147054Action {
+typedef struct ShipCardApplyStatAction {
     s8 kind_00;
     s8 target_01;
     char pad_02[0x05];
     s8 state_07;
     s16 id_08;
-} Fn80147054Action;
+} ShipCardApplyStatAction;
 
-typedef struct Fn80147054Skill {
+typedef struct ShipCardApplyStatSkill {
     char pad_00[0x13];
     s8 level_13;
     char pad_14[0x10];
-} Fn80147054Skill;
+} ShipCardApplyStatSkill;
 
-extern Fn80147054Row *ship_battle_table;
+extern ShipCardApplyStatRow *ship_battle_table;
 extern const u8 magic_records[];
-extern const Fn80147054Skill ship_item_records[];
+extern const ShipCardApplyStatSkill ship_item_records[];
 
-void ship_card_apply_stat(Fn80147054Action *action)
+void ship_card_apply_stat(ShipCardApplyStatAction *action)
 {
-    Fn80147054Row *row;
-    Fn80147054Side *side;
+    ShipCardApplyStatRow *row;
+    ShipCardApplyStatSide *side;
     s16 *flags;
     s32 index;
 

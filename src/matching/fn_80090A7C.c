@@ -1,8 +1,8 @@
 typedef signed int s32;
 typedef float f32;
-typedef struct { f32 x; f32 y; f32 z; } Fn80090A7CVec3;
+typedef struct { f32 x; f32 y; f32 z; } GridCellCentreVec3;
 
-void grid_cell_centre(const Fn80090A7CVec3 *input, Fn80090A7CVec3 *output)
+void grid_cell_centre(const GridCellCentreVec3 *input, GridCellCentreVec3 *output)
 {
     s32 column;
     s32 row;

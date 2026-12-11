@@ -3,19 +3,19 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef float f32;
 
-typedef struct Fn801601ACResource {
+typedef struct ActorScriptResetFinishResource {
     u8 pad_00[0x24];
     void *callback_arg_24;
-} Fn801601ACResource;
+} ActorScriptResetFinishResource;
 
-typedef struct Fn801601ACOuter {
+typedef struct ActorScriptResetFinishOuter {
     u8 pad_00[0x04];
-    Fn801601ACResource *resource_04;
+    ActorScriptResetFinishResource *resource_04;
     u8 pad_08[0x170];
     s32 state_178;
-} Fn801601ACOuter;
+} ActorScriptResetFinishOuter;
 
-typedef struct Fn801601ACInner {
+typedef struct ActorScriptResetFinishInner {
     u8 pad_00[0xB4];
     f32 value_b4;
     f32 value_b8;
@@ -26,15 +26,15 @@ typedef struct Fn801601ACInner {
     u8 pad_cc[0xA0];
     u16 flag_16c;
     u8 pad_16e[0x6A];
-    Fn801601ACOuter *outer_1d8;
-} Fn801601ACInner;
+    ActorScriptResetFinishOuter *outer_1d8;
+} ActorScriptResetFinishInner;
 
 extern const f32 lbl_8034AA80;
 extern void attached_actor_pose(void *arg);
 
-void actor_script_reset_finish(Fn801601ACInner *inner) {
-    Fn801601ACOuter *outer;
-    Fn801601ACResource *resource;
+void actor_script_reset_finish(ActorScriptResetFinishInner *inner) {
+    ActorScriptResetFinishOuter *outer;
+    ActorScriptResetFinishResource *resource;
     void *callback_arg;
 
     if (inner != 0) {

@@ -4,7 +4,7 @@ typedef unsigned char u8;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn801305E4State {
+typedef struct ShipRankPanelRunState {
     s8 done_00;
     s8 mode_01;
     u8 pad_02[2];
@@ -23,20 +23,20 @@ typedef struct Fn801305E4State {
     u8 pad_A4[4];
     u32 current_A8[8];
     u32 target_C8[8];
-} Fn801305E4State;
+} ShipRankPanelRunState;
 
-typedef struct Fn801305E4Object {
+typedef struct ShipRankPanelRunObject {
     u8 pad_00[0x18];
     void *resource_18;
-} Fn801305E4Object;
+} ShipRankPanelRunObject;
 
-typedef struct Fn801305E4Global {
+typedef struct ShipRankPanelRunGlobal {
     u8 pad_00[0x24];
-    Fn801305E4State *state_24;
-    Fn801305E4Object *object_28;
-} Fn801305E4Global;
+    ShipRankPanelRunState *state_24;
+    ShipRankPanelRunObject *object_28;
+} ShipRankPanelRunGlobal;
 
-extern Fn801305E4Global *ship_rank_panel;
+extern ShipRankPanelRunGlobal *ship_rank_panel;
 extern void *ship_rank_icons[][4];
 extern const f32 lbl_8034A550;
 extern const f32 lbl_8034A554;
@@ -74,8 +74,8 @@ static inline void advance_bars(void)
 
 s32 ship_rank_panel_run(void)
 {
-    Fn801305E4Global *global = ship_rank_panel;
-    Fn801305E4State *state = global->state_24;
+    ShipRankPanelRunGlobal *global = ship_rank_panel;
+    ShipRankPanelRunState *state = global->state_24;
     s32 count = state->count_94;
     s32 row = count - 3;
     s32 i;

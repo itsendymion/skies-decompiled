@@ -17,7 +17,7 @@ typedef struct Vec3i {
     s32 z;
 } Vec3i;
 
-typedef struct Fn80162F24Sample {
+typedef struct ScriptCmdMovePathAnimatingSample {
     Vec3f position_00;
     Vec3f rotation_0C;
     f32 mode_18;
@@ -26,33 +26,33 @@ typedef struct Fn80162F24Sample {
     f32 divisor_24;
     u32 event_28;
     u32 hold_2C;
-} Fn80162F24Sample;
+} ScriptCmdMovePathAnimatingSample;
 
-typedef struct Fn80162F24Path {
+typedef struct ScriptCmdMovePathAnimatingPath {
     u8 pad_00[0xC];
     Vec3f **points_0C;
-} Fn80162F24Path;
+} ScriptCmdMovePathAnimatingPath;
 
-typedef struct Fn80162F24Track {
+typedef struct ScriptCmdMovePathAnimatingTrack {
     u8 pad_00[0x1C];
     s32 sample_count_1C;
-    Fn80162F24Sample *samples_20;
-    Fn80162F24Path *path_24;
-} Fn80162F24Track;
+    ScriptCmdMovePathAnimatingSample *samples_20;
+    ScriptCmdMovePathAnimatingPath *path_24;
+} ScriptCmdMovePathAnimatingTrack;
 
-typedef struct Fn80162F24Animation {
+typedef struct ScriptCmdMovePathAnimatingAnimation {
     u8 pad_00[4];
     u32 frame_count_04;
-} Fn80162F24Animation;
+} ScriptCmdMovePathAnimatingAnimation;
 
-typedef struct Fn80162F24Owner {
+typedef struct ScriptCmdMovePathAnimatingOwner {
     u8 pad_000[0x38];
     Vec3f position_038;
     s32 rotation_044[3];
     u8 pad_050[0x98];
-    Fn80162F24Animation *animation_0E8;
+    ScriptCmdMovePathAnimatingAnimation *animation_0E8;
     void *resource_0EC;
-    Fn80162F24Animation *previous_animation_0F0;
+    ScriptCmdMovePathAnimatingAnimation *previous_animation_0F0;
     void *previous_resource_0F4;
     u8 pad_0F8[0xC];
     Vec3f prior_position_104;
@@ -71,31 +71,31 @@ typedef struct Fn80162F24Owner {
     void *effect_1BC;
     u8 pad_1C0[0x8C];
     Vec3f saved_position_24C;
-} Fn80162F24Owner;
+} ScriptCmdMovePathAnimatingOwner;
 
-typedef struct Fn80162F24Child {
+typedef struct ScriptCmdMovePathAnimatingChild {
     u8 pad_000[8];
-    Fn80162F24Owner *owner_008;
+    ScriptCmdMovePathAnimatingOwner *owner_008;
     u8 pad_00C[0x0E];
     s16 frame_01A;
     u16 sample_01C;
     u8 pad_01E[0x72];
-    Fn80162F24Animation *loop_090;
+    ScriptCmdMovePathAnimatingAnimation *loop_090;
     u8 pad_094[0xE4];
     s32 mode_178;
-} Fn80162F24Child;
+} ScriptCmdMovePathAnimatingChild;
 
-typedef struct Fn80162F24Root {
+typedef struct ScriptCmdMovePathAnimatingRoot {
     u8 pad_000[0x1D8];
-    Fn80162F24Child *child_1D8;
-} Fn80162F24Root;
+    ScriptCmdMovePathAnimatingChild *child_1D8;
+} ScriptCmdMovePathAnimatingRoot;
 
-typedef struct Fn80162F24HeightQuery {
+typedef struct ScriptCmdMovePathAnimatingHeightQuery {
     Vec3f position;
     f32 height;
     s16 valid;
     u8 pad_12[6];
-} Fn80162F24HeightQuery;
+} ScriptCmdMovePathAnimatingHeightQuery;
 
 extern const f32 lbl_8034AA80;
 extern const f32 lbl_8034AA88;
@@ -105,35 +105,35 @@ extern const f32 lbl_8034AAAC;
 extern const f32 lbl_8034AADC;
 
 extern double __fabs(double value);
-extern s32 keyed_path_sample(Fn80162F24Path *path, s16 frame, Vec3f *position);
-extern void actor_route_animation_if_new(u32 selector, Fn80162F24Owner *owner, f32 rate);
-extern void *route_chain_list_word(Fn80162F24Owner *owner, u32 resource);
-extern void actor_snap_to_named_floor(Fn80162F24Owner *owner, u32 event);
+extern s32 keyed_path_sample(ScriptCmdMovePathAnimatingPath *path, s16 frame, Vec3f *position);
+extern void actor_route_animation_if_new(u32 selector, ScriptCmdMovePathAnimatingOwner *owner, f32 rate);
+extern void *route_chain_list_word(ScriptCmdMovePathAnimatingOwner *owner, u32 resource);
+extern void actor_snap_to_named_floor(ScriptCmdMovePathAnimatingOwner *owner, u32 event);
 extern void points_to_rotation(Vec3f *from, Vec3f *to, Vec3i *rotation);
-extern void actor_sync_collision_list(Fn80162F24Owner *owner);
-extern void actor_switch_animation(Fn80162F24Animation *animation, Fn80162F24Owner *owner, f32 speed, f32 delta);
-extern void actor_copy_motion_state(Fn80162F24Root *root, Fn80162F24Owner *owner);
+extern void actor_sync_collision_list(ScriptCmdMovePathAnimatingOwner *owner);
+extern void actor_switch_animation(ScriptCmdMovePathAnimatingAnimation *animation, ScriptCmdMovePathAnimatingOwner *owner, f32 speed, f32 delta);
+extern void actor_copy_motion_state(ScriptCmdMovePathAnimatingRoot *root, ScriptCmdMovePathAnimatingOwner *owner);
 extern void collision_list_update_world(void *effect);
 extern s32 ground_floor_position(Vec3f *position, void *context);
-extern s32 ground_heights_below(u32 mask, Fn80162F24HeightQuery *query, s32 count);
+extern s32 ground_heights_below(u32 mask, ScriptCmdMovePathAnimatingHeightQuery *query, s32 count);
 
-static inline s32 fn_80162F24_child_busy(Fn80162F24Child *child)
+static inline s32 fn_80162F24_child_busy(ScriptCmdMovePathAnimatingChild *child)
 {
     return (child->mode_178 == 1 || child->mode_178 == 3) != 0;
 }
 
-s32 script_cmd_move_path_animating(Fn80162F24Root *root, Fn80162F24Track *track)
+s32 script_cmd_move_path_animating(ScriptCmdMovePathAnimatingRoot *root, ScriptCmdMovePathAnimatingTrack *track)
 {
-    Fn80162F24Owner *owner;
+    ScriptCmdMovePathAnimatingOwner *owner;
     s32 index;
-    Fn80162F24Child *child;
+    ScriptCmdMovePathAnimatingChild *child;
     s32 offset;
     f32 divisor;
     f32 raw_divisor;
     u32 selector;
     u32 event;
-    Fn80162F24HeightQuery query;
-    Fn80162F24HeightQuery target_query;
+    ScriptCmdMovePathAnimatingHeightQuery query;
+    ScriptCmdMovePathAnimatingHeightQuery target_query;
     Vec3i rotation;
     Vec3i facing;
     Vec3f target;

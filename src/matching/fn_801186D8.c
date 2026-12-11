@@ -3,24 +3,24 @@ typedef unsigned int u32;
 typedef unsigned short u16;
 typedef float f32;
 
-typedef struct Object801186D8Inner {
+typedef struct FieldShipSpawnWakeObjectInner {
     char pad_00[0x24];
     u16 flags_24;
-} Object801186D8Inner;
+} FieldShipSpawnWakeObjectInner;
 
-typedef struct Object801186D8Table {
+typedef struct FieldShipSpawnWakeObjectTable {
     char pad_00[0x14];
     void **entries_14;
     char pad_18[0x1C - 0x18];
     void **entries_1C;
-} Object801186D8Table;
+} FieldShipSpawnWakeObjectTable;
 
-typedef struct DataTable801186D8 {
+typedef struct FieldShipSpawnWakeDataTable {
     char pad_00[0x20];
     s32 count_20;
-} DataTable801186D8;
+} FieldShipSpawnWakeDataTable;
 
-typedef struct Object801186D8 {
+typedef struct FieldShipSpawnWakeObject {
     char pad_000[0x38];
     f32 x_038;
     f32 y_03c;
@@ -36,12 +36,12 @@ typedef struct Object801186D8 {
     char pad_194[0x19C - 0x194];
     s32 field_19c;
     char pad_1A0[0x1B8 - 0x1A0];
-    Object801186D8Inner *field_1b8;
+    FieldShipSpawnWakeObjectInner *field_1b8;
     char pad_1BC[0x1C8 - 0x1BC];
-    Object801186D8Table *field_1c8;
-} Object801186D8;
+    FieldShipSpawnWakeObjectTable *field_1c8;
+} FieldShipSpawnWakeObject;
 
-typedef struct RouteObject801186D8 {
+typedef struct FieldShipSpawnWakeRouteObject {
     char pad_000[0x38];
     f32 x_038;
     f32 y_03c;
@@ -67,12 +67,12 @@ typedef struct RouteObject801186D8 {
     f32 field_250;
     f32 field_254;
     f32 field_258;
-} RouteObject801186D8;
+} FieldShipSpawnWakeRouteObject;
 
-typedef struct RouteTask801186D8 {
+typedef struct FieldShipSpawnWakeRouteTask {
     char pad_00[0x24];
-    RouteObject801186D8 *route_24;
-} RouteTask801186D8;
+    FieldShipSpawnWakeRouteObject *route_24;
+} FieldShipSpawnWakeRouteTask;
 
 extern f32 player_step_effects[];
 extern f32 lbl_80349E20;
@@ -81,10 +81,10 @@ extern void *player_task;
 
 extern s32 player_variant_index(void);
 extern void fading_model_task(void);
-extern RouteTask801186D8 *route_actor_task_spawn(void *allocator, void *kind);
+extern FieldShipSpawnWakeRouteTask *route_actor_task_spawn(void *allocator, void *kind);
 
-s32 field_ship_spawn_wake(Object801186D8 *arg0) {
-    Object801186D8 *obj;
+s32 field_ship_spawn_wake(FieldShipSpawnWakeObject *arg0) {
+    FieldShipSpawnWakeObject *obj;
     u16 index;
     u16 state;
     f32 *table;
@@ -93,7 +93,7 @@ s32 field_ship_spawn_wake(Object801186D8 *arg0) {
     f32 *field_bc;
     f32 *threshold_ptr;
     f32 *row_ptr;
-    DataTable801186D8 *base;
+    FieldShipSpawnWakeDataTable *base;
     s32 outer;
     s32 inner;
 
@@ -109,9 +109,9 @@ s32 field_ship_spawn_wake(Object801186D8 *arg0) {
 
     state = obj->state_170;
     if (state == 2) {
-        base = (DataTable801186D8 *)player_step_effects;
+        base = (FieldShipSpawnWakeDataTable *)player_step_effects;
     } else if ((state == 4) || (state == 3)) {
-        base = (DataTable801186D8 *)&player_step_effects[0x1B];
+        base = (FieldShipSpawnWakeDataTable *)&player_step_effects[0x1B];
     } else {
         return index;
     }
@@ -132,8 +132,8 @@ s32 field_ship_spawn_wake(Object801186D8 *arg0) {
             field_bc = row_ptr + 4;
             inner = 0;
             while (inner < base->count_20) {
-                RouteTask801186D8 *task;
-                RouteObject801186D8 *route;
+                FieldShipSpawnWakeRouteTask *task;
+                FieldShipSpawnWakeRouteObject *route;
                 f32 float_value;
 
                 task = route_actor_task_spawn(player_task, fading_model_task);

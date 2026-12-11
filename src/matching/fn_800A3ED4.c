@@ -3,26 +3,26 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef float f32;
 
-typedef struct Fn800A3ED4List {
+typedef struct EffectActorTaskCreateList {
     s32 count_00;
     char pad_04[0x1C - 0x04];
     unsigned int field_1C;
     unsigned int field_20;
-} Fn800A3ED4List;
+} EffectActorTaskCreateList;
 
-typedef struct Fn800A3ED4Table {
+typedef struct EffectActorTaskCreateTable {
     unsigned int count_00;
     s32 field_04;
     s32 field_08;
-} Fn800A3ED4Table;
+} EffectActorTaskCreateTable;
 
-typedef struct Fn800A3ED4Input {
+typedef struct EffectActorTaskCreateInput {
     char pad_00[0x04];
     s32 id_04;
     char pad_08[0x10 - 0x08];
-    Fn800A3ED4List *list_10;
+    EffectActorTaskCreateList *list_10;
     char pad_14[0x1C - 0x14];
-    Fn800A3ED4Table *table_1C;
+    EffectActorTaskCreateTable *table_1C;
     char pad_20[0x38 - 0x20];
     void *task_38;
     char pad_3C[0x44 - 0x3C];
@@ -35,9 +35,9 @@ typedef struct Fn800A3ED4Input {
     f32 field_5C;
     f32 field_60;
     f32 field_64;
-} Fn800A3ED4Input;
+} EffectActorTaskCreateInput;
 
-typedef struct Fn800A3ED4Payload {
+typedef struct EffectActorTaskCreatePayload {
     u16 id_00;
     char pad_02[0x2C - 0x02];
     s32 mode_2C;
@@ -68,32 +68,32 @@ typedef struct Fn800A3ED4Payload {
     char pad_194[0x1A8 - 0x194];
     f32 speed_1A8;
     char pad_1AC[0x1C8 - 0x1AC];
-    Fn800A3ED4Input *input_1C8;
-} Fn800A3ED4Payload;
+    EffectActorTaskCreateInput *input_1C8;
+} EffectActorTaskCreatePayload;
 
-typedef struct Fn800A3ED4Task {
+typedef struct EffectActorTaskCreateTask {
     char pad_00[0x18];
     u8 flags_18;
     char pad_19[0x24 - 0x19];
-    Fn800A3ED4Payload *payload_24;
+    EffectActorTaskCreatePayload *payload_24;
     char pad_28[0x40 - 0x28];
-    Fn800A3ED4Payload payload_40;
-} Fn800A3ED4Task;
+    EffectActorTaskCreatePayload payload_40;
+} EffectActorTaskCreateTask;
 
 extern f32 lbl_80348DD0;
 extern f32 lbl_80348DD4;
 extern f32 lbl_80348DD8;
 
-extern Fn800A3ED4Task *task_create_payload_after_parent(void *allocator, void *kind, s32 size);
-extern void *field_record_model_textures(void **out, Fn800A3ED4Input *input, s32 index);
+extern EffectActorTaskCreateTask *task_create_payload_after_parent(void *allocator, void *kind, s32 size);
+extern void *field_record_model_textures(void **out, EffectActorTaskCreateInput *input, s32 index);
 
 /* Creates a 0x270-byte effect task (callback `kind`) and initialises its
  * inline payload from `input`: position, angles in 16-bit units, id and
  * resource tables. Hangs if the allocation fails. */
-Fn800A3ED4Task *effect_actor_task_create(void *allocator, void *kind, u16 arg2, Fn800A3ED4Input *input) {
-    Fn800A3ED4Task *task;
-    Fn800A3ED4Payload *payload;
-    Fn800A3ED4List *list;
+EffectActorTaskCreateTask *effect_actor_task_create(void *allocator, void *kind, u16 arg2, EffectActorTaskCreateInput *input) {
+    EffectActorTaskCreateTask *task;
+    EffectActorTaskCreatePayload *payload;
+    EffectActorTaskCreateList *list;
     f32 speed;
     f32 scale;
     f32 frame;

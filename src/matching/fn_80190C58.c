@@ -4,7 +4,7 @@ typedef unsigned int u32;
 typedef unsigned char u8;
 typedef float f32;
 
-typedef struct Fn80190C58Panel {
+typedef struct CrewStatPanelDrawShipPartPreviewPanel {
     u8 pad_00[0x2C];
     f32 x_2C;
     f32 y_30;
@@ -18,47 +18,47 @@ typedef struct Fn80190C58Panel {
     u8 pad_84[0x8];
     f32 offset_8C;
     f32 amount_90;
-} Fn80190C58Panel;
+} CrewStatPanelDrawShipPartPreviewPanel;
 
-typedef struct Fn80190C58Values {
+typedef struct CrewStatPanelDrawShipPartPreviewValues {
     u8 pad_00[0x4];
     s16 first_04;
     s16 second_06;
     s16 fourth_08;
     u8 pad_0A[0x10];
     s16 third_1A;
-} Fn80190C58Values;
+} CrewStatPanelDrawShipPartPreviewValues;
 
-typedef struct Fn80190C58Stats {
+typedef struct CrewStatPanelDrawShipPartPreviewStats {
     s16 first;
     s16 second;
     s16 fourth;
     s16 third;
-} Fn80190C58Stats;
+} CrewStatPanelDrawShipPartPreviewStats;
 
-typedef struct Fn80190C58Slots {
+typedef struct CrewStatPanelDrawShipPartPreviewSlots {
     u8 pad_00[0x22];
     s16 slots_22[1];
-} Fn80190C58Slots;
+} CrewStatPanelDrawShipPartPreviewSlots;
 
-typedef struct Fn80190C58State {
+typedef struct CrewStatPanelDrawShipPartPreviewState {
     u8 pad_00[0x4];
-    Fn80190C58Slots *slots_04;
-    Fn80190C58Values *values_08;
-} Fn80190C58State;
+    CrewStatPanelDrawShipPartPreviewSlots *slots_04;
+    CrewStatPanelDrawShipPartPreviewValues *values_08;
+} CrewStatPanelDrawShipPartPreviewState;
 
-typedef struct Fn80190C58Config {
+typedef struct CrewStatPanelDrawShipPartPreviewConfig {
     u8 pad_000[0x52C];
     s32 slot_52C;
-} Fn80190C58Config;
+} CrewStatPanelDrawShipPartPreviewConfig;
 
-typedef struct Fn80190C58Resource {
+typedef struct CrewStatPanelDrawShipPartPreviewResource {
     u8 pad_00[0x14];
     f32 x_14;
     f32 y_18;
-} Fn80190C58Resource;
+} CrewStatPanelDrawShipPartPreviewResource;
 
-extern Fn80190C58State menu_screen_table;
+extern CrewStatPanelDrawShipPartPreviewState menu_screen_table;
 extern u8 menu_page_records[];
 extern void *field_menu_sprites3;
 extern const f32 lbl_8034B440;
@@ -68,8 +68,8 @@ extern char lbl_8034B448[2];
 extern s32 equipment_page_selected_id(void);
 extern void field_menu_recompute_ship_stats(void);
 extern u32 field_menu_stat_comparison_colour(s32 value, s32 previous);
-extern Fn80190C58Resource *sprite_file_find_group(void *pool, s32 index);
-extern void sprite_group_emit_menu_fourth(Fn80190C58Resource *resource, f32 depth, f32 scale, void *arg0, void *arg1,
+extern CrewStatPanelDrawShipPartPreviewResource *sprite_file_find_group(void *pool, s32 index);
+extern void sprite_group_emit_menu_fourth(CrewStatPanelDrawShipPartPreviewResource *resource, f32 depth, f32 scale, void *arg0, void *arg1,
                         f32 factor, f32 amount);
 extern void menu_draw_eight_digit_number(f32 x, f32 y, f32 depth, s32 value, u32 color, s32 flag);
 extern void text_queue_at_position(s32 x, s32 y, void *text);
@@ -79,14 +79,14 @@ extern void text_colour_stack_push(void);
 extern void text_style_set_colour(u32 color);
 extern void text_colour_stack_pop(s32 amount);
 
-void crew_stat_panel_draw_ship_part_preview(Fn80190C58Panel *panel)
+void crew_stat_panel_draw_ship_part_preview(CrewStatPanelDrawShipPartPreviewPanel *panel)
 {
-    Fn80190C58Slots *slots;
-    Fn80190C58Values *values;
+    CrewStatPanelDrawShipPartPreviewSlots *slots;
+    CrewStatPanelDrawShipPartPreviewValues *values;
     s16 previous;
-    Fn80190C58Config *config;
-    Fn80190C58Stats old;
-    Fn80190C58Resource *resource;
+    CrewStatPanelDrawShipPartPreviewConfig *config;
+    CrewStatPanelDrawShipPartPreviewStats old;
+    CrewStatPanelDrawShipPartPreviewResource *resource;
     s32 selected;
     s16 x;
     s16 y;
@@ -96,7 +96,7 @@ void crew_stat_panel_draw_ship_part_preview(Fn80190C58Panel *panel)
     f32 depth;
     u32 color;
 
-    config = (Fn80190C58Config *)menu_page_records;
+    config = (CrewStatPanelDrawShipPartPreviewConfig *)menu_page_records;
     slots = menu_screen_table.slots_04;
     values = menu_screen_table.values_08;
     selected = equipment_page_selected_id();

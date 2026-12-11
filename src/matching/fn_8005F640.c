@@ -4,19 +4,19 @@ typedef signed short s16;
 typedef signed int s32;
 typedef unsigned int u32;
 
-typedef struct Fn8005F640State Fn8005F640State;
-typedef struct Fn8005F640Table Fn8005F640Table;
-typedef struct Fn8005F640Container Fn8005F640Container;
-typedef struct Fn8005F640Link Fn8005F640Link;
-typedef struct Fn8005F640Outer Fn8005F640Outer;
+typedef struct BattleCommandCopyPoseAndTextureTaskState BattleCommandCopyPoseAndTextureTaskState;
+typedef struct BattleCommandCopyPoseAndTextureTaskTable BattleCommandCopyPoseAndTextureTaskTable;
+typedef struct BattleCommandCopyPoseAndTextureTaskContainer BattleCommandCopyPoseAndTextureTaskContainer;
+typedef struct BattleCommandCopyPoseAndTextureTaskLink BattleCommandCopyPoseAndTextureTaskLink;
+typedef struct BattleCommandCopyPoseAndTextureTaskOuter BattleCommandCopyPoseAndTextureTaskOuter;
 
-typedef union Fn8005F640ActorId {
+typedef union BattleCommandCopyPoseAndTextureTaskActorId {
     s8 signed_value;
     u8 unsigned_value;
-} Fn8005F640ActorId;
+} BattleCommandCopyPoseAndTextureTaskActorId;
 
-struct Fn8005F640Table {
-    Fn8005F640ActorId index_00;
+struct BattleCommandCopyPoseAndTextureTaskTable {
+    BattleCommandCopyPoseAndTextureTaskActorId index_00;
     u8 pad_01[7];
     void *left_08;
     u8 pad_0C[0x38];
@@ -25,15 +25,15 @@ struct Fn8005F640Table {
     void *resource_154;
 };
 
-struct Fn8005F640State {
+struct BattleCommandCopyPoseAndTextureTaskState {
     s16 counter_00;
     u8 mode_02;
     u8 pad_03;
     void *left_04;
     void *left_08;
     void *saved_0C;
-    Fn8005F640Link *outer_10;
-    struct Fn8005F640Control {
+    BattleCommandCopyPoseAndTextureTaskLink *outer_10;
+    struct BattleCommandCopyPoseAndTextureTaskControl {
         s16 limit_00;
         u8 pad_02[4];
         s16 flags_06;
@@ -43,36 +43,36 @@ struct Fn8005F640State {
     } *control_14;
 };
 
-struct Fn8005F640Container {
+struct BattleCommandCopyPoseAndTextureTaskContainer {
     void *left_00;
     u8 pad_04[4];
     void *left_08;
     u8 pad_0C[0x38];
     u8 mode_44;
     u8 pad_45[7];
-    Fn8005F640State *state_4C;
+    BattleCommandCopyPoseAndTextureTaskState *state_4C;
 };
 
-struct Fn8005F640Link {
+struct BattleCommandCopyPoseAndTextureTaskLink {
     u8 pad_00[0x24];
-    struct Fn8005F640TableContainer *node_24;
+    struct BattleCommandCopyPoseAndTextureTaskTableContainer *node_24;
 };
 
-struct Fn8005F640TableContainer {
+struct BattleCommandCopyPoseAndTextureTaskTableContainer {
     u8 pad_00[0x08];
     void *left_08;
     u8 pad_0C[0x38];
     u8 mode_44;
     u8 pad_45[7];
-    Fn8005F640Table *table_4C;
+    BattleCommandCopyPoseAndTextureTaskTable *table_4C;
 };
 
-struct Fn8005F640Outer {
+struct BattleCommandCopyPoseAndTextureTaskOuter {
     u8 pad_00[0x18];
     u8 flags_18;
     u8 state_19;
     u8 pad_1A[0x0A];
-    Fn8005F640Container *node_24;
+    BattleCommandCopyPoseAndTextureTaskContainer *node_24;
 };
 
 typedef struct {
@@ -80,23 +80,23 @@ typedef struct {
     s32 active_count_1C4;
     u8 pad_1C8[4];
     u32 flags_1CC;
-} Fn8005F640Globals;
+} BattleCommandCopyPoseAndTextureTaskGlobals;
 
-extern Fn8005F640Globals battle_state;
+extern BattleCommandCopyPoseAndTextureTaskGlobals battle_state;
 extern void *lbl_80347394;
 extern u8 lbl_8030A6D4[];
 extern int battle_slot_status_bits(u8 index, unsigned int mask);
-extern int battle_character_is_acting(s32 value, Fn8005F640Link *link);
+extern int battle_character_is_acting(s32 value, BattleCommandCopyPoseAndTextureTaskLink *link);
 extern void ninja_records_allocate_from_object(void *value, void *scratch);
 extern void battle_character_swap_texture(void *value, int index);
 extern void battle_ninja_trees_swap_models_with_scratch(void *left, void *right, s8 mode, void **scratch_out);
 extern void arena_free_list0_clone(void *value);
 
-void battle_command_copy_pose_and_texture_task(Fn8005F640Outer *outer) {
-    Fn8005F640State *state;
-    Fn8005F640Container *container;
-    Fn8005F640Table *table;
-    struct Fn8005F640TableContainer *node;
+void battle_command_copy_pose_and_texture_task(BattleCommandCopyPoseAndTextureTaskOuter *outer) {
+    BattleCommandCopyPoseAndTextureTaskState *state;
+    BattleCommandCopyPoseAndTextureTaskContainer *container;
+    BattleCommandCopyPoseAndTextureTaskTable *table;
+    struct BattleCommandCopyPoseAndTextureTaskTableContainer *node;
 
     container = outer->node_24;
     state = container->state_4C;

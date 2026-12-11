@@ -5,27 +5,27 @@ typedef unsigned short u16;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn8015C95CVec3 {
+typedef struct ScriptTargetFacePlayerVec3 {
     f32 x;
     f32 y;
     f32 z;
-} Fn8015C95CVec3;
+} ScriptTargetFacePlayerVec3;
 
-typedef struct Fn8015C95CData {
+typedef struct ScriptTargetFacePlayerData {
     s32 count_00;
     u8 pad_04[0x20];
     s32 id_24;
-} Fn8015C95CData;
+} ScriptTargetFacePlayerData;
 
-typedef struct Fn8015C95CChild {
+typedef struct ScriptTargetFacePlayerChild {
     u8 pad_00[0x10];
-    Fn8015C95CData *data_10;
-} Fn8015C95CChild;
+    ScriptTargetFacePlayerData *data_10;
+} ScriptTargetFacePlayerChild;
 
-typedef struct Fn8015C95CInner {
+typedef struct ScriptTargetFacePlayerInner {
     u8 pad_000[0x38];
-    Fn8015C95CVec3 position_38;
-    Fn8015C95CVec3 target_44;
+    ScriptTargetFacePlayerVec3 position_38;
+    ScriptTargetFacePlayerVec3 target_44;
     u8 pad_050[0xC0];
     s32 goal_110;
     s32 goal_114;
@@ -37,61 +37,61 @@ typedef struct Fn8015C95CInner {
     u8 pad_174[0x1C];
     f32 rate_190;
     u8 pad_194[0x34];
-    Fn8015C95CChild *child_1C8;
-} Fn8015C95CInner;
+    ScriptTargetFacePlayerChild *child_1C8;
+} ScriptTargetFacePlayerInner;
 
-typedef struct Fn8015C95COuter {
+typedef struct ScriptTargetFacePlayerOuter {
     u32 flags_00;
     u8 pad_04[4];
-    Fn8015C95CInner *inner_08;
+    ScriptTargetFacePlayerInner *inner_08;
     u8 pad_0C[0x10];
     u16 kind_1C;
     u8 pad_1E[2];
     f32 value_20;
-} Fn8015C95COuter;
+} ScriptTargetFacePlayerOuter;
 
-typedef struct Fn8015C95CSelf {
+typedef struct ScriptTargetFacePlayerSelf {
     u8 pad_000[0x17A];
     u16 id_17A;
     u8 pad_17C[0x5C];
-    Fn8015C95COuter *outer_1D8;
-} Fn8015C95CSelf;
+    ScriptTargetFacePlayerOuter *outer_1D8;
+} ScriptTargetFacePlayerSelf;
 
-typedef struct Fn8015C95CGlobal {
+typedef struct ScriptTargetFacePlayerGlobal {
     u8 pad_00[0x38];
-    Fn8015C95CVec3 position_38;
-} Fn8015C95CGlobal;
+    ScriptTargetFacePlayerVec3 position_38;
+} ScriptTargetFacePlayerGlobal;
 
-extern Fn8015C95CGlobal *player_actor;
+extern ScriptTargetFacePlayerGlobal *player_actor;
 extern char lbl_802B4290[];
 extern const f32 lbl_8034AA20;
 
-extern void actor_switch_motion(s32 motion, Fn8015C95CInner *inner, f32 rate);
-extern void angle_step_minimum(Fn8015C95CInner *inner, void *target, u32 value, void *owner);
-extern void points_to_rotation_checked(Fn8015C95CVec3 *from, Fn8015C95CVec3 *to, s32 *out);
-extern u32 rotation_max_difference_steps(Fn8015C95CVec3 *target, s32 *goal);
+extern void actor_switch_motion(s32 motion, ScriptTargetFacePlayerInner *inner, f32 rate);
+extern void angle_step_minimum(ScriptTargetFacePlayerInner *inner, void *target, u32 value, void *owner);
+extern void points_to_rotation_checked(ScriptTargetFacePlayerVec3 *from, ScriptTargetFacePlayerVec3 *to, s32 *out);
+extern u32 rotation_max_difference_steps(ScriptTargetFacePlayerVec3 *target, s32 *goal);
 extern void *actor_node_pose_sample_at(void *object, s32 mode, f32 *first, s32 first_mode, f32 *second, s32 second_mode, s32 flag);
-extern void direction_to_rotation(Fn8015C95CVec3 *delta, Fn8015C95CVec3 *out);
-extern s32 actor_look_angles_clamp(Fn8015C95CSelf *self, Fn8015C95CVec3 *direction);
+extern void direction_to_rotation(ScriptTargetFacePlayerVec3 *delta, ScriptTargetFacePlayerVec3 *out);
+extern s32 actor_look_angles_clamp(ScriptTargetFacePlayerSelf *self, ScriptTargetFacePlayerVec3 *direction);
 extern void debug_print_compiled_out(char *format, ...);
 extern s32 script_object_queue_tag22(u32 identifier, s32 field_1C, s32 field_38, s32 field_3C, f32 first, f32 second, f32 third);
-extern s32 actor_step_angles_publish(Fn8015C95CInner *inner, f32 value);
+extern s32 actor_step_angles_publish(ScriptTargetFacePlayerInner *inner, f32 value);
 
-s32 script_target_face_player(Fn8015C95CSelf *self)
+s32 script_target_face_player(ScriptTargetFacePlayerSelf *self)
 {
-    Fn8015C95COuter *outer;
-    Fn8015C95CInner *inner;
-    Fn8015C95CData *data;
+    ScriptTargetFacePlayerOuter *outer;
+    ScriptTargetFacePlayerInner *inner;
+    ScriptTargetFacePlayerData *data;
     u32 value;
-    Fn8015C95CVec3 focus;
-    Fn8015C95CVec3 delta;
-    Fn8015C95CVec3 direction;
-    Fn8015C95CVec3 goal;
-    Fn8015C95CVec3 mine;
+    ScriptTargetFacePlayerVec3 focus;
+    ScriptTargetFacePlayerVec3 delta;
+    ScriptTargetFacePlayerVec3 direction;
+    ScriptTargetFacePlayerVec3 goal;
+    ScriptTargetFacePlayerVec3 mine;
 
     outer = self->outer_1D8;
     inner = outer->inner_08;
-    if (player_actor == (Fn8015C95CGlobal *)self) {
+    if (player_actor == (ScriptTargetFacePlayerGlobal *)self) {
         return 0;
     }
     switch (inner->state_168) {

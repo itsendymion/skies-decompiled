@@ -1,10 +1,10 @@
 typedef void (*Fn801C8590Callback)(void *context);
 
-typedef struct Fn801C8590Entry {
+typedef struct FrameCallbacksRun1And4Entry {
     Fn801C8590Callback callbacks[6];
-} Fn801C8590Entry;
+} FrameCallbacksRun1And4Entry;
 
-extern Fn801C8590Entry frame_callback_registry[];
+extern FrameCallbacksRun1And4Entry frame_callback_registry[];
 
 static inline void CallStepCallbacks(void *context)
 {

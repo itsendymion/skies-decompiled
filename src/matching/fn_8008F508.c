@@ -1,18 +1,18 @@
 typedef signed int s32;
 typedef signed short s16;
 
-typedef struct Fn8008F508Node {
-    struct Fn8008F508Node* previous_00;
-    struct Fn8008F508Node* next_04;
-} Fn8008F508Node;
+typedef struct BattleKeyedNodeRemoveNode {
+    struct BattleKeyedNodeRemoveNode* previous_00;
+    struct BattleKeyedNodeRemoveNode* next_04;
+} BattleKeyedNodeRemoveNode;
 
-extern Fn8008F508Node* battle_keyed_lists[];
+extern BattleKeyedNodeRemoveNode* battle_keyed_lists[];
 extern void* battle_keyed_list_values[];
-extern Fn8008F508Node* battle_keyed_node_find(Fn8008F508Node* node, s32 key);
+extern BattleKeyedNodeRemoveNode* battle_keyed_node_find(BattleKeyedNodeRemoveNode* node, s32 key);
 extern void arena_free_list0_clone(void* pointer);
 
 s32 battle_keyed_node_remove(s16 index, s32 key) {
-    Fn8008F508Node* node;
+    BattleKeyedNodeRemoveNode* node;
 
     if (battle_keyed_lists[index] == 0) {
         return 0;

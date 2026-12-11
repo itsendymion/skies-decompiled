@@ -1,20 +1,20 @@
-typedef struct Fn8012AA8CInner {
+typedef struct ShipGaugeGroupReleaseResourcesInner {
     unsigned char pad00[0x20];
     void *field20;
-} Fn8012AA8CInner;
+} ShipGaugeGroupReleaseResourcesInner;
 
-typedef struct Fn8012AA8COwner {
+typedef struct ShipGaugeGroupReleaseResourcesOwner {
     unsigned char pad00[4];
-    Fn8012AA8CInner *field04;
-} Fn8012AA8COwner;
+    ShipGaugeGroupReleaseResourcesInner *field04;
+} ShipGaugeGroupReleaseResourcesOwner;
 
 extern void *ship_hud_sprites0;
 extern void *ship_hud_sprites1;
 extern void *ship_hud_sprites2;
 extern void *ship_hud_sprites3;
-extern Fn8012AA8COwner *ship_hud_model4;
-extern Fn8012AA8COwner *ship_hud_model5;
-extern Fn8012AA8COwner *ship_hud_model6;
+extern ShipGaugeGroupReleaseResourcesOwner *ship_hud_model4;
+extern ShipGaugeGroupReleaseResourcesOwner *ship_hud_model5;
+extern ShipGaugeGroupReleaseResourcesOwner *ship_hud_model6;
 extern void *ship_hud_archive;
 
 extern void sprite_file_release_table(void *);

@@ -2,33 +2,33 @@ typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn801E461CState {
+typedef struct ModelAnimLinearF32KeysState {
     u32 base;
     char pad_04[8];
     f32 value;
-} Fn801E461CState;
+} ModelAnimLinearF32KeysState;
 
-typedef struct Fn801E461CKey {
+typedef struct ModelAnimLinearF32KeysKey {
     u32 time;
     f32 x;
     f32 y;
     f32 z;
-} Fn801E461CKey;
+} ModelAnimLinearF32KeysKey;
 
-typedef union Fn801E461CScale {
+typedef union ModelAnimLinearF32KeysScale {
     u32 word;
     f32 value;
-} Fn801E461CScale;
+} ModelAnimLinearF32KeysScale;
 
-extern Fn801E461CState anim_track_state;
+extern ModelAnimLinearF32KeysState anim_track_state;
 extern u32 lbl_8034BFB0;
 extern u32 lbl_8034BFB4;
 extern const f32 lbl_8034BFD8;
 
-void model_anim_linear_f32_keys(Fn801E461CKey *keys, u32 index, u32 count, f32 *out) {
-    Fn801E461CKey *current;
-    Fn801E461CKey *next;
-    Fn801E461CScale scales[2];
+void model_anim_linear_f32_keys(ModelAnimLinearF32KeysKey *keys, u32 index, u32 count, f32 *out) {
+    ModelAnimLinearF32KeysKey *current;
+    ModelAnimLinearF32KeysKey *next;
+    ModelAnimLinearF32KeysScale scales[2];
     u32 next_index;
     u32 current_offset;
     s32 delta;
@@ -39,9 +39,9 @@ void model_anim_linear_f32_keys(Fn801E461CKey *keys, u32 index, u32 count, f32 *
     scales[1].word = lbl_8034BFB4;
     next_index = index + 1;
     current_offset = index << 4;
-    current = (Fn801E461CKey *)((char *)keys + current_offset);
+    current = (ModelAnimLinearF32KeysKey *)((char *)keys + current_offset);
     count = (u32)&keys[next_index % count];
-    next = (Fn801E461CKey *)count;
+    next = (ModelAnimLinearF32KeysKey *)count;
     delta = next->time - current->time;
     scales[1].value = (f32)(u32)delta;
     t = (anim_track_state.value - (f32)current->time) /

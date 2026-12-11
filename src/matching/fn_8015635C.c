@@ -1,29 +1,29 @@
 typedef signed int s32;
 
-typedef struct Fn8015635CEntry {
+typedef struct ShipLaneBuildingEntry {
     s32 unknown_00;
     void *first;
     void *second;
     char pad_0C[0x4C];
-} Fn8015635CEntry;
+} ShipLaneBuildingEntry;
 
-typedef struct Fn8015635CList {
+typedef struct ShipLaneBuildingList {
     s32 count;
     s32 unknown_04;
-    Fn8015635CEntry *entries;
-} Fn8015635CList;
+    ShipLaneBuildingEntry *entries;
+} ShipLaneBuildingList;
 
-typedef struct Fn8015635CRoot {
+typedef struct ShipLaneBuildingRoot {
     char pad_00[0x10];
     char *object;
-} Fn8015635CRoot;
+} ShipLaneBuildingRoot;
 
-extern Fn8015635CRoot *route_owners[2];
+extern ShipLaneBuildingRoot *route_owners[2];
 extern char *ship_lane_table;
 extern s32 ship_route_sources_applied;
 extern void *ship_route_applied_values[2];
 extern void *ship_route_pending_values[2];
-extern Fn8015635CList *ship_selected_route;
+extern ShipLaneBuildingList *ship_selected_route;
 
 extern void ship_cells_find_change_boundaries(void *self);
 extern s32 ship_resource_slots_refresh(void);
@@ -62,7 +62,7 @@ static inline void apply_pending_sources(void)
     if (ship_route_pending_values[0] != 0) {
         ship_route_applied_values[0] = ship_route_pending_values[0];
         if (ship_selected_route != 0) {
-            Fn8015635CEntry *entry;
+            ShipLaneBuildingEntry *entry;
             s32 count;
             s32 i;
 
@@ -82,7 +82,7 @@ static inline void apply_pending_sources(void)
     if (ship_route_pending_values[1] != 0) {
         ship_route_applied_values[1] = ship_route_pending_values[1];
         if (ship_selected_route != 0) {
-            Fn8015635CEntry *entry;
+            ShipLaneBuildingEntry *entry;
             s32 count;
             s32 i;
 

@@ -5,69 +5,69 @@ typedef unsigned char u8;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn80037AF0Stats {
+typedef struct BattleFieldTransitionTaskStats {
     u8 pad_00[4];
     u32 count_04;
-} Fn80037AF0Stats;
+} BattleFieldTransitionTaskStats;
 
-typedef struct Fn80037AF0Actor {
+typedef struct BattleFieldTransitionTaskActor {
     s8 index_00;
     u8 pad_01[0x5B];
-    Fn80037AF0Stats *stats_5C;
+    BattleFieldTransitionTaskStats *stats_5C;
     u8 pad_60[8];
     f32 limit_68;
-} Fn80037AF0Actor;
+} BattleFieldTransitionTaskActor;
 
-typedef struct Fn80037AF0State {
+typedef struct BattleFieldTransitionTaskState {
     u8 pad_00[0x4C];
-    Fn80037AF0Actor *actor_4C;
-} Fn80037AF0State;
+    BattleFieldTransitionTaskActor *actor_4C;
+} BattleFieldTransitionTaskState;
 
-typedef struct Fn80037AF0Object {
+typedef struct BattleFieldTransitionTaskObject {
     u8 pad_00[0x24];
-    Fn80037AF0State *state_24;
-} Fn80037AF0Object;
+    BattleFieldTransitionTaskState *state_24;
+} BattleFieldTransitionTaskObject;
 
-typedef struct Fn80037AF0Payload {
+typedef struct BattleFieldTransitionTaskPayload {
     s16 counter_00;
     s16 timer_02;
     u8 pad_04[4];
-    Fn80037AF0Object *owner_08;
-} Fn80037AF0Payload;
+    BattleFieldTransitionTaskObject *owner_08;
+} BattleFieldTransitionTaskPayload;
 
-typedef struct Fn80037AF0Task {
+typedef struct BattleFieldTransitionTaskTask {
     u8 pad_00[0x18];
     u8 flags_18;
     u8 state_19;
     u8 pad_1A[0xA];
-    Fn80037AF0Payload *payload_24;
-} Fn80037AF0Task;
+    BattleFieldTransitionTaskPayload *payload_24;
+} BattleFieldTransitionTaskTask;
 
-typedef struct Fn80037AF0Controller {
+typedef struct BattleFieldTransitionTaskController {
     u8 pad_00[8];
     u32 flags_08;
-} Fn80037AF0Controller;
+} BattleFieldTransitionTaskController;
 
-typedef struct Fn80037AF0Global {
+typedef struct BattleFieldTransitionTaskGlobal {
     u8 pad_00[0x1C8];
     s16 field_1C8;
     s16 field_1CA;
     u32 flags_1CC;
-} Fn80037AF0Global;
+} BattleFieldTransitionTaskGlobal;
 
-typedef struct Fn80037AF0Camera {
+typedef struct BattleFieldTransitionTaskCamera {
     u8 pad_00[0x48];
     u32 flags_48;
-} Fn80037AF0Camera;
+} BattleFieldTransitionTaskCamera;
 
-extern Fn80037AF0Controller *pad_record_table[];
-extern Fn80037AF0Global battle_state;
-extern Fn80037AF0Camera battle_camera_globals;
+extern BattleFieldTransitionTaskController *pad_record_table[];
+extern BattleFieldTransitionTaskGlobal battle_state;
+extern BattleFieldTransitionTaskCamera battle_camera_globals;
 extern s32 screen_fading;
 extern f32 fade_level;
 extern s32 current_battle_phase;
 
-extern s32 battle_character_is_acting(s32 index, Fn80037AF0Object *owner);
+extern s32 battle_character_is_acting(s32 index, BattleFieldTransitionTaskObject *owner);
 extern void fade_restart(void);
 extern void fade_start_to_black(f32 value);
 extern void battle_gauge_request_snap(void);
@@ -88,10 +88,10 @@ static inline void fn_80037AF0_clear_flags(void)
     battle_state.flags_1CC &= ~0x10;
 }
 
-void battle_field_transition_task(Fn80037AF0Task *task)
+void battle_field_transition_task(BattleFieldTransitionTaskTask *task)
 {
-    Fn80037AF0Payload *payload;
-    Fn80037AF0Actor *actor;
+    BattleFieldTransitionTaskPayload *payload;
+    BattleFieldTransitionTaskActor *actor;
 
     payload = task->payload_24;
     actor = task->payload_24->owner_08->state_24->actor_4C;

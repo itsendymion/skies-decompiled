@@ -1,26 +1,26 @@
 typedef signed short s16;
 typedef signed int s32;
 
-typedef struct Fn8006D1C4Slot {
+typedef struct BattleResourcesReadySlot {
     s32 count;
     void *payload;
     char pad_8[0x14];
-} Fn8006D1C4Slot;
+} BattleResourcesReadySlot;
 
-typedef struct Fn8006D1C4Node {
+typedef struct BattleResourcesReadyNode {
     s32 count;
     s32 pending;
     char pad_8[8];
-    struct Fn8006D1C4Node *next;
-} Fn8006D1C4Node;
+    struct BattleResourcesReadyNode *next;
+} BattleResourcesReadyNode;
 
-extern Fn8006D1C4Slot *battle_resource_registry;
-extern Fn8006D1C4Node *battle_mld_references;
+extern BattleResourcesReadySlot *battle_resource_registry;
+extern BattleResourcesReadyNode *battle_mld_references;
 
 extern s16 battle_slot_activity_mode(s16 index);
 extern s16 battle_resources_pending_total(s32 arg0);
 
-static inline s16 find_pending(Fn8006D1C4Node *node, s32 count) {
+static inline s16 find_pending(BattleResourcesReadyNode *node, s32 count) {
     if (node == 0) {
         return 0;
     }
@@ -36,7 +36,7 @@ static inline s16 find_pending(Fn8006D1C4Node *node, s32 count) {
 }
 
 s32 battle_resources_ready(void) {
-    Fn8006D1C4Slot *slot;
+    BattleResourcesReadySlot *slot;
     s16 i;
 
     if ((slot = battle_resource_registry) == 0) {

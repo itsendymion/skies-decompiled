@@ -3,11 +3,11 @@ typedef signed short s16;
 typedef signed int s32;
 typedef float f32;
 
-typedef struct Fn80189EA0Sub {
+typedef struct OptionRowDrawSub {
     s32 index;
-} Fn80189EA0Sub;
+} OptionRowDrawSub;
 
-typedef struct Fn80189EA0Payload {
+typedef struct OptionRowDrawPayload {
     s32 mode;
     char pad04[0x28];
     f32 x2C;
@@ -15,18 +15,18 @@ typedef struct Fn80189EA0Payload {
     char pad34[0x40];
     f32 field74;
     char pad78[0x44];
-    Fn80189EA0Sub *subBC;
-} Fn80189EA0Payload;
+    OptionRowDrawSub *subBC;
+} OptionRowDrawPayload;
 
-typedef struct Fn80189EA0Entry {
+typedef struct OptionRowDrawEntry {
     char pad00[0x04];
     void *field04;
     void *field08;
     void *field0C;
     char pad10[0x04];
-} Fn80189EA0Entry;
+} OptionRowDrawEntry;
 
-extern Fn80189EA0Entry settings_options[];
+extern OptionRowDrawEntry settings_options[];
 extern f32 lbl_8034B398;
 
 extern void text_queue_at_position(s16 arg0, s16 arg1, void *arg2);
@@ -37,11 +37,11 @@ extern void text_colour_stack_pop(s32 arg0);
 extern void text_colour_stack_push(void);
 extern s32 field_menu_option_display_byte(s8 arg0);
 
-void option_row_draw(Fn80189EA0Payload *arg0) {
-    Fn80189EA0Payload *payload = arg0;
+void option_row_draw(OptionRowDrawPayload *arg0) {
+    OptionRowDrawPayload *payload = arg0;
     s16 y;
     s16 x;
-    Fn80189EA0Sub *sub = payload->subBC;
+    OptionRowDrawSub *sub = payload->subBC;
     f32 saved;
     x = (s16)payload->x2C;
     y = (s16)payload->y30;

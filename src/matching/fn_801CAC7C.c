@@ -1,16 +1,16 @@
 typedef unsigned int u32;
 
-typedef struct Fn801CAC7CRecord {
+typedef struct DrawContextPushRecord {
     u32 words[10];
-} Fn801CAC7CRecord;
+} DrawContextPushRecord;
 
-extern Fn801CAC7CRecord draw_context_stack[];
+extern DrawContextPushRecord draw_context_stack[];
 extern int draw_context_depth;
 
 extern void block_copy_words(void *destination, const void *source, int word_count);
-extern void draw_context_apply(Fn801CAC7CRecord *record);
+extern void draw_context_apply(DrawContextPushRecord *record);
 
-int draw_context_push(const Fn801CAC7CRecord *source) {
+int draw_context_push(const DrawContextPushRecord *source) {
     if (draw_context_depth < 31) {
         draw_context_depth++;
         block_copy_words(&draw_context_stack[draw_context_depth], source, 10);

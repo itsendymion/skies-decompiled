@@ -7,53 +7,53 @@ typedef float f32;
 
 typedef struct Fn801BC490Visual Fn801BC490Visual;
 
-typedef struct Fn801BC490Object {
+typedef struct ShopWantedPosterViewObject {
     char pad_00[0x28];
     Fn801BC490Visual *field_28;
-} Fn801BC490Object;
+} ShopWantedPosterViewObject;
 
-typedef struct Fn801BC490State {
+typedef struct ShopWantedPosterViewState {
     char pad_00[3];
     u8 mode_03;
     s16 choice_04;
     char pad_06[0x30];
     u8 field_36;
     char pad_37[0x1C1];
-    Fn801BC490Object *object_1F8;
+    ShopWantedPosterViewObject *object_1F8;
     char pad_1FC[0x10];
-    Fn801BC490Object *object_20C;
-} Fn801BC490State;
+    ShopWantedPosterViewObject *object_20C;
+} ShopWantedPosterViewState;
 
-typedef struct Fn801BC490Root {
+typedef struct ShopWantedPosterViewRoot {
     char pad_00[0x19];
     u8 state_19;
     char pad_1A[0x0A];
-    Fn801BC490State *state_24;
-} Fn801BC490Root;
+    ShopWantedPosterViewState *state_24;
+} ShopWantedPosterViewRoot;
 
-typedef struct Fn801BC490Controller {
+typedef struct ShopWantedPosterViewController {
     char pad_00[8];
     u32 flags_08;
-} Fn801BC490Controller;
+} ShopWantedPosterViewController;
 
-typedef struct Fn801BC490Loaded {
+typedef struct ShopWantedPosterViewLoaded {
     char pad_00[4];
-    struct Fn801BC490LoadedInner *inner_04;
-} Fn801BC490Loaded;
+    struct ShopWantedPosterViewLoadedInner *inner_04;
+} ShopWantedPosterViewLoaded;
 
-typedef struct Fn801BC490LoadedInner {
+typedef struct ShopWantedPosterViewLoadedInner {
     char pad_00[0x20];
     void *handle_20;
-} Fn801BC490LoadedInner;
+} ShopWantedPosterViewLoadedInner;
 
 extern s32 reset_in_progress;
-extern Fn801BC490Controller *pad_record_table[];
+extern ShopWantedPosterViewController *pad_record_table[];
 extern s8 script_byte_variables[];
 extern u32 event_flag_bits[];
 extern char lbl_802C398C[];
 extern char lbl_8034BB30;
 extern char lbl_8034BB38;
-extern Fn801BC490Loaded *lbl_803471A0;
+extern ShopWantedPosterViewLoaded *lbl_803471A0;
 extern s16 lbl_803471A4;
 extern s16 lbl_803471A6;
 extern const f32 lbl_8034BB18;
@@ -64,7 +64,7 @@ extern void shop_draw_command_list_panel(s32 x, s32 y, f32 scale, s32 choice, s3
 extern void panel_record_set_animation_state(Fn801BC490Visual *visual, s16 arg1, s16 arg2);
 extern void panel_record_start_transition(Fn801BC490Visual *visual, s16 arg1, f32 arg2, s32 arg3);
 extern void panel_record_start_y_move(Fn801BC490Visual *visual, s16 arg1, f32 arg2, s32 arg3);
-extern Fn801BC490Loaded *model_load_with_textures(char *path);
+extern ShopWantedPosterViewLoaded *model_load_with_textures(char *path);
 extern void arena_free_list0_clone(void *block);
 extern void wanted_list_release_resources(void);
 extern void sound_effect_play(s32 arg0, s32 arg1, s32 arg2);
@@ -73,7 +73,7 @@ extern void texture_cache_release_list(void *handle, s32 arg1);
 extern void fn_8025CB24(char *dst, char *fmt, ...);
 extern void fn_8025F0B0(char *dst, char *suffix);
 
-void shop_wanted_poster_view(Fn801BC490Root *root)
+void shop_wanted_poster_view(ShopWantedPosterViewRoot *root)
 {
     s32 count;
     s32 i;

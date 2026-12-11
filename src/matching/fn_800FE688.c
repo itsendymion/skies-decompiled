@@ -9,34 +9,34 @@ typedef struct Vec3f {
     f32 z;
 } Vec3f;
 
-typedef struct Fn800FE688Config {
+typedef struct PursuerSteerTowardShipConfig {
     unsigned char pad_00[0x2C];
     u32 field_2C;
     s32 field_30;
     s32 field_34;
-} Fn800FE688Config;
+} PursuerSteerTowardShipConfig;
 
-typedef struct Fn800FE688Owner {
+typedef struct PursuerSteerTowardShipOwner {
     unsigned char pad_00[0x10];
-    Fn800FE688Config *field_10;
-} Fn800FE688Owner;
+    PursuerSteerTowardShipConfig *field_10;
+} PursuerSteerTowardShipOwner;
 
-typedef struct Fn800FE688Obj {
+typedef struct PursuerSteerTowardShipObj {
     unsigned char pad_00[0x38];
     Vec3f position;
     s32 angle_44;
     s32 angle_48;
     s32 field_4C;
     unsigned char pad_50[0x178];
-    Fn800FE688Owner *owner_1C8;
+    PursuerSteerTowardShipOwner *owner_1C8;
     unsigned char pad_1CC[0x40];
     s32 angle_20C;
     unsigned char pad_210[0x3C];
     Vec3f direction_24C;
-} Fn800FE688Obj;
+} PursuerSteerTowardShipObj;
 
 extern unsigned char event_flag_bits[];
-extern Fn800FE688Obj *player_actor;
+extern PursuerSteerTowardShipObj *player_actor;
 extern s32 player_ship_placed;
 
 extern f32 lbl_80349A70;
@@ -62,7 +62,7 @@ extern void render_matrix_pop(void);
 /* Mover callback (field_ship_route_saved_task/fn_800FB6F4): turns the heading +0x24C toward
    the player by at most the configured limit, moves the object, then eases
    pitch, sets yaw and filters bank. */
-void pursuer_steer_toward_ship(Fn800FE688Obj *obj) {
+void pursuer_steer_toward_ship(PursuerSteerTowardShipObj *obj) {
     Vec3f delta;
     Vec3f axis;
     f32 length;

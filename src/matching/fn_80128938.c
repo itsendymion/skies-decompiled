@@ -11,7 +11,7 @@ typedef struct OutputRow {
 /* Row configuration filled by the ship_selector_resource_record_init initializer family. Twelve 14-byte
  * rows fit below 0xAC (the byte fields ship_selector_config_init_five_rows writes); the field meanings are
  * not yet recovered, so offsets name them. */
-typedef struct Fn80128938Object {
+typedef struct ShipSelectorConfigInitTwoRowsObject {
     OutputRow rows[12];
     u8 unknown_A8[4];
     u8 value_AC;
@@ -23,7 +23,7 @@ typedef struct Fn80128938Object {
     f32 value_BC;
     f32 value_C0;
     f32 value_C4;
-} Fn80128938Object;
+} ShipSelectorConfigInitTwoRowsObject;
 
 extern const f32 lbl_8034A35C;
 extern const f32 lbl_8034A360;
@@ -37,7 +37,7 @@ extern const f32 lbl_8034A370;
  * seven bytes from each three-byte array: row0[3..6] read uninitialised stack
  * bytes and row1[3..6] read one uninitialised byte plus row0[0..2]. This
  * out-of-bounds read is recovered retail behaviour, not safe C. */
-int ship_selector_config_init_two_rows(Fn80128938Object *object)
+int ship_selector_config_init_two_rows(ShipSelectorConfigInitTwoRowsObject *object)
 {
     u8 kinds[2] = { 0x00, 0x01 };
     u8 row0[3] = { 0x01, 0x33, 0x00 };

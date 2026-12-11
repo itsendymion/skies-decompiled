@@ -3,7 +3,7 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
 
-typedef struct Fn8017C6BCQueryItem {
+typedef struct EquipmentPageResetSelectionQueryItem {
     u8 state_00;
     u8 field_01;
     u8 field_02;
@@ -17,9 +17,9 @@ typedef struct Fn8017C6BCQueryItem {
     u8 field_0B;
     u32 value_0C;
     u32 value_10;
-} Fn8017C6BCQueryItem;
+} EquipmentPageResetSelectionQueryItem;
 
-typedef struct Fn8017C6BCQueryEntry {
+typedef struct EquipmentPageResetSelectionQueryEntry {
     int field_00;
     int field_04;
     u8 field_08;
@@ -27,8 +27,8 @@ typedef struct Fn8017C6BCQueryEntry {
     u8 field_0A;
     u8 field_0B;
     u32 field_0C;
-    Fn8017C6BCQueryItem items[6];
-} Fn8017C6BCQueryEntry;
+    EquipmentPageResetSelectionQueryItem items[6];
+} EquipmentPageResetSelectionQueryEntry;
 
 extern u8 *menu_screen_table[];
 extern u8 menu_page_records[];
@@ -37,7 +37,7 @@ extern u32 lbl_80347128;
 extern const float lbl_8034B09C;
 extern const float lbl_8034B0A0;
 
-extern void inventory_query_run(Fn8017C6BCQueryEntry *entry, s8 arg1, int arg2,
+extern void inventory_query_run(EquipmentPageResetSelectionQueryEntry *entry, s8 arg1, int arg2,
                         int arg3, int mode);
 extern int inventory_query_row_count(s8 arg0, s8 arg1, int mode, s8 arg3);
 extern void menu_record_set_five_flags(u32 *arg0, s8 arg1, s8 arg2, s8 arg3, s8 arg4,
@@ -46,7 +46,7 @@ extern void field_menu_set_help_text(void *value);
 
 void equipment_page_reset_selection(void)
 {
-    Fn8017C6BCQueryEntry entry;
+    EquipmentPageResetSelectionQueryEntry entry;
     u8 *config;
     u8 *state;
     int selector;

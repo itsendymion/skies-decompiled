@@ -3,57 +3,57 @@ typedef signed short s16;
 typedef signed int s32;
 typedef unsigned char u8;
 
-typedef struct Fn800E6C2CStats {
+typedef struct LevelUpFlagPendingTwinStats {
     s8 job_00;
     u8 bonus_01;
     u8 pad_02[2];
     s32 exp_04;
     s32 next_08;
-} Fn800E6C2CStats;
+} LevelUpFlagPendingTwinStats;
 
-typedef struct Fn800E6C2CMember {
+typedef struct LevelUpFlagPendingTwinMember {
     u8 active_00;
     u8 pad_01[0x41];
-} Fn800E6C2CMember;
+} LevelUpFlagPendingTwinMember;
 
-typedef struct Fn800E6C2CStatus {
+typedef struct LevelUpFlagPendingTwinStatus {
     u8 flag_00;
     u8 pad_01[0x6D];
-} Fn800E6C2CStatus;
+} LevelUpFlagPendingTwinStatus;
 
-typedef struct Fn800E6C2CEvent {
+typedef struct LevelUpFlagPendingTwinEvent {
     u8 pad_00[4];
     s16 kind_04;
     s16 value_06;
     s16 flags_08;
     s16 active_0A;
-} Fn800E6C2CEvent;
+} LevelUpFlagPendingTwinEvent;
 
-typedef struct Fn800E6C2CState {
+typedef struct LevelUpFlagPendingTwinState {
     u8 pad_00[0xC];
     s32 count_0C;
     s32 delay_10;
     u8 pad_14[0x20];
     s8 levels_34[4];
     u8 pad_38[0x18];
-    Fn800E6C2CStats stats_50[4];
+    LevelUpFlagPendingTwinStats stats_50[4];
     u8 pad_80[0x140];
-    Fn800E6C2CMember members_1C0[4];
+    LevelUpFlagPendingTwinMember members_1C0[4];
     u8 pad_2C8[0xC08];
-    Fn800E6C2CStatus status_ED0[4];
+    LevelUpFlagPendingTwinStatus status_ED0[4];
     u8 pad_1088[0x46A];
     s16 pending_14F2;
     u8 pad_14F4[0x44];
-    Fn800E6C2CEvent events_1538[16];
-} Fn800E6C2CState;
+    LevelUpFlagPendingTwinEvent events_1538[16];
+} LevelUpFlagPendingTwinState;
 
-typedef struct Fn800E6C2CConfig {
+typedef struct LevelUpFlagPendingTwinConfig {
     u8 pad_00[0x1C];
     s32 (*tables_1C)[99];
-} Fn800E6C2CConfig;
+} LevelUpFlagPendingTwinConfig;
 
-extern Fn800E6C2CState *battle_results_state;
-extern Fn800E6C2CConfig battle_result;
+extern LevelUpFlagPendingTwinState *battle_results_state;
+extern LevelUpFlagPendingTwinConfig battle_result;
 
 /* Flags every pending level-up event once the countdown has run out. */
 static inline void flag_events(void)
@@ -70,7 +70,7 @@ static inline void flag_events(void)
 s32 level_up_flag_pending_twin(s32 count)
 {
     s32 i;
-    Fn800E6C2CConfig *config = &battle_result;
+    LevelUpFlagPendingTwinConfig *config = &battle_result;
 
     for (i = 0; i < count; i++) {
         s32 j;
@@ -78,7 +78,7 @@ s32 level_up_flag_pending_twin(s32 count)
         if (battle_results_state->delay_10 > 0) {
             battle_results_state->delay_10--;
             if (battle_results_state->pending_14F2 == 0) {
-                Fn800E6C2CState *state = battle_results_state;
+                LevelUpFlagPendingTwinState *state = battle_results_state;
 
                 state->events_1538[15].kind_04 = 0x19;
                 state->events_1538[15].value_06 = 0;

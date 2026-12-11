@@ -1,13 +1,13 @@
 typedef signed char s8;
 typedef unsigned char u8;
 
-typedef struct Fn800972E0State {
+typedef struct CameraRequestFlag2SetState {
     u8 value;
     s8 flags;
     u8 pad2[0xA];
-} Fn800972E0State;
+} CameraRequestFlag2SetState;
 
-extern Fn800972E0State camera_request;
+extern CameraRequestFlag2SetState camera_request;
 
 /* Clears request flag 2 when enabled, sets it otherwise. */
 void camera_request_flag2_set(s8 enabled) {

@@ -4,19 +4,19 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
 
-typedef struct Fn801228A0Entry {
+typedef struct ShipHandleSequenceTaskCreateEntry {
     u8 unk0;
     u8 unk1;
     u16 duration;
-} Fn801228A0Entry;
+} ShipHandleSequenceTaskCreateEntry;
 
-typedef struct Fn801228A0SourceEntry {
+typedef struct ShipHandleSequenceTaskCreateSourceEntry {
     u32 unk0;
     u32 unk1;
     u32 duration;
-} Fn801228A0SourceEntry;
+} ShipHandleSequenceTaskCreateSourceEntry;
 
-typedef struct Fn801228A0State {
+typedef struct ShipHandleSequenceTaskCreateState {
     s32 handle;
     u32 counter;
     u16 entry_index;
@@ -29,29 +29,29 @@ typedef struct Fn801228A0State {
     u8 active1;
     u8 unk18;
     u8 pad19[3];
-    Fn801228A0Entry entries[31];
-} Fn801228A0State;
+    ShipHandleSequenceTaskCreateEntry entries[31];
+} ShipHandleSequenceTaskCreateState;
 
-typedef struct Fn801228A0Object {
+typedef struct ShipHandleSequenceTaskCreateObject {
     u8 pad0[0x18];
     u8 flags18;
     u8 pad19[0xB];
-    Fn801228A0State *state;
-} Fn801228A0Object;
+    ShipHandleSequenceTaskCreateState *state;
+} ShipHandleSequenceTaskCreateObject;
 
 extern void *task_layer6;
 
 extern s32 rumble_channel_available(s32 handle);
-extern Fn801228A0Object *task_create_payload_after_parent(void *allocator, void *callback, s32 size);
+extern ShipHandleSequenceTaskCreateObject *task_create_payload_after_parent(void *allocator, void *callback, s32 size);
 extern void *arena_allocate_counted_list0(s32 heap, u32 size);
-extern void ship_pad_vibration_pattern_step(Fn801228A0Object *object);
+extern void ship_pad_vibration_pattern_step(ShipHandleSequenceTaskCreateObject *object);
 
-Fn801228A0Object *ship_handle_sequence_task_create(s32 handle, Fn801228A0SourceEntry *source) {
-    Fn801228A0Object *object;
+ShipHandleSequenceTaskCreateObject *ship_handle_sequence_task_create(s32 handle, ShipHandleSequenceTaskCreateSourceEntry *source) {
+    ShipHandleSequenceTaskCreateObject *object;
     void *raw_state;
     s32 i;
-    Fn801228A0State *state;
-    Fn801228A0Entry *destination;
+    ShipHandleSequenceTaskCreateState *state;
+    ShipHandleSequenceTaskCreateEntry *destination;
 
     if (rumble_channel_available(handle) == 0) {
         return 0;

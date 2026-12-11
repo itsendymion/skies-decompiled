@@ -4,14 +4,14 @@ typedef unsigned int u32;
 typedef signed int s32;
 typedef float f32;
 
-typedef struct Fn80111FC4Vector {
+typedef struct PlayerClimbMotionStepVector {
     f32 x;
     f32 y;
     f32 z;
-} Fn80111FC4Vector;
+} PlayerClimbMotionStepVector;
 
-typedef struct Fn80111FC4Record {
-    Fn80111FC4Vector position;
+typedef struct PlayerClimbMotionStepRecord {
+    PlayerClimbMotionStepVector position;
     f32 field_0C;
     f32 field_10;
     u32 field_14;
@@ -21,23 +21,23 @@ typedef struct Fn80111FC4Record {
     f32 field_24;
     u32 field_28;
     s32 field_2C;
-} Fn80111FC4Record;
+} PlayerClimbMotionStepRecord;
 
-typedef struct Fn80111FC4Resource {
+typedef struct PlayerClimbMotionStepResource {
     u8 pad_00[0x2A];
     u16 identifier;
-} Fn80111FC4Resource;
+} PlayerClimbMotionStepResource;
 
-typedef struct Fn80111FC4State {
+typedef struct PlayerClimbMotionStepState {
     u8 pad_000[0x38];
-    Fn80111FC4Vector position_38;
+    PlayerClimbMotionStepVector position_38;
     s32 rotation_44;
     s32 rotation_48;
     s32 rotation_4C;
     u8 pad_050[0x98];
     void *animation_E8;
     u8 pad_EC[0x18];
-    Fn80111FC4Vector position_104;
+    PlayerClimbMotionStepVector position_104;
     s32 field_110;
     s32 field_114;
     s32 field_118;
@@ -51,55 +51,55 @@ typedef struct Fn80111FC4State {
     s32 field_198;
     s32 field_19C;
     u8 pad_1A0[0x18];
-    Fn80111FC4Resource *resource_1B8;
-} Fn80111FC4State;
+    PlayerClimbMotionStepResource *resource_1B8;
+} PlayerClimbMotionStepState;
 
-typedef struct Fn80111FC4Output {
-    Fn80111FC4Vector position;
+typedef struct PlayerClimbMotionStepOutput {
+    PlayerClimbMotionStepVector position;
     s32 rotation[3];
     u8 pad_18[0x0C];
-} Fn80111FC4Output;
+} PlayerClimbMotionStepOutput;
 
-typedef struct Fn80111FC4Value {
+typedef struct PlayerClimbMotionStepValue {
     u8 pad_00[4];
     u32 value_04;
-} Fn80111FC4Value;
+} PlayerClimbMotionStepValue;
 
-typedef struct Fn80111FC4Descriptor {
+typedef struct PlayerClimbMotionStepDescriptor {
     u8 pad_00[0x18];
-    Fn80111FC4Vector *position_18;
+    PlayerClimbMotionStepVector *position_18;
     u8 pad_1C[4];
-    Fn80111FC4Value *field_20;
-} Fn80111FC4Descriptor;
+    PlayerClimbMotionStepValue *field_20;
+} PlayerClimbMotionStepDescriptor;
 
 extern const f32 lbl_80349D40;
 extern const f32 lbl_80349D44;
 extern const f32 lbl_80349D5C;
 extern const f32 lbl_80349D68;
 extern s32 player_climbing_flag;
-extern Fn80111FC4Descriptor *player_climb_volume;
+extern PlayerClimbMotionStepDescriptor *player_climb_volume;
 
 extern void camera_set_enabled(s32 enabled);
-extern void player_object_draw_with_follower(Fn80111FC4State *state);
+extern void player_object_draw_with_follower(PlayerClimbMotionStepState *state);
 extern void words_copy_block(void *destination, const void *source, s32 size);
-extern void follower_place_beside_ship(Fn80111FC4State *state);
-extern void follower_sample_offset(Fn80111FC4Output *output,
-                        Fn80111FC4State *state,
+extern void follower_place_beside_ship(PlayerClimbMotionStepState *state);
+extern void follower_sample_offset(PlayerClimbMotionStepOutput *output,
+                        PlayerClimbMotionStepState *state,
                         void *animation,
                         f32 frame);
-extern void player_object_draw(Fn80111FC4State *state);
-extern void actor_note_selected_change(s32 event, Fn80111FC4State *state);
+extern void player_object_draw(PlayerClimbMotionStepState *state);
+extern void actor_note_selected_change(s32 event, PlayerClimbMotionStepState *state);
 extern void script_object_queue_path_follow(u16 identifier, s32 count,
-                        const Fn80111FC4Record *record, ...);
-extern s32 script_object_queue_tag0a(u16 identifier, const Fn80111FC4Vector *position,
+                        const PlayerClimbMotionStepRecord *record, ...);
+extern s32 script_object_queue_tag0a(u16 identifier, const PlayerClimbMotionStepVector *position,
                        u32 field_28, u32 field_2C, u32 field_30,
                        s32 amount);
 extern s32 script_task_queue_tag0d(u16 identifier);
 
-void player_climb_motion_step(Fn80111FC4State *state) {
-    Fn80111FC4Vector position;
-    Fn80111FC4Output output;
-    Fn80111FC4Record record;
+void player_climb_motion_step(PlayerClimbMotionStepState *state) {
+    PlayerClimbMotionStepVector position;
+    PlayerClimbMotionStepOutput output;
+    PlayerClimbMotionStepRecord record;
     u8 saved[0x24];
     f32 scale;
 

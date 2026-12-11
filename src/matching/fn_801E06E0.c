@@ -1,13 +1,13 @@
 typedef unsigned char u8;
 typedef unsigned int u32;
 
-typedef struct Fn801E06E0State {
+typedef struct VertexSetRunSecondProjectionState {
     u8 pad_00[4];
     u8 field_04[0x28];
     u8 field_2C[0x1C];
     u32 field_48;
     u32 field_4C;
-} Fn801E06E0State;
+} VertexSetRunSecondProjectionState;
 
 extern void render_matrix_push(void);
 extern void light_bank1_to_view_space(void);
@@ -17,7 +17,7 @@ extern void vertex_set_second_projection_walk(void *field_04, u32 field_48, u32 
                         void *field_2C);
 extern void render_matrix_pop(void);
 
-void vertex_set_run_second_projection(Fn801E06E0State *state)
+void vertex_set_run_second_projection(VertexSetRunSecondProjectionState *state)
 {
     render_matrix_push();
     light_bank1_to_view_space();

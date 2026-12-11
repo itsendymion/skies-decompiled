@@ -7,32 +7,32 @@ typedef struct Vec3f {
     f32 z;
 } Vec3f;
 
-typedef struct Fn8001E6DCState {
+typedef struct BattleCharacterCopyPositionState {
     s8 index_00;
     char pad_01[0x13B];
     Vec3f position_13C;
-} Fn8001E6DCState;
+} BattleCharacterCopyPositionState;
 
-typedef struct Fn8001E6DCMiddle {
+typedef struct BattleCharacterCopyPositionMiddle {
     char pad_00[0x4C];
-    Fn8001E6DCState *state_4C;
-} Fn8001E6DCMiddle;
+    BattleCharacterCopyPositionState *state_4C;
+} BattleCharacterCopyPositionMiddle;
 
-typedef struct Fn8001E6DCObject {
+typedef struct BattleCharacterCopyPositionObject {
     char pad_00[0x24];
-    Fn8001E6DCMiddle *middle_24;
-} Fn8001E6DCObject;
+    BattleCharacterCopyPositionMiddle *middle_24;
+} BattleCharacterCopyPositionObject;
 
-extern Fn8001E6DCObject *battle_character_tasks[];
+extern BattleCharacterCopyPositionObject *battle_character_tasks[];
 extern const f32 lbl_803482D0;
 extern void battle_vector_copy(const Vec3f *source, Vec3f *destination);
 
-static inline Fn8001E6DCObject *find_object(s8 value)
+static inline BattleCharacterCopyPositionObject *find_object(s8 value)
 {
     s8 index;
 
     for (index = 0; index < 14; index++) {
-        Fn8001E6DCObject *object = battle_character_tasks[index];
+        BattleCharacterCopyPositionObject *object = battle_character_tasks[index];
 
         if (object != 0 && object->middle_24->state_4C->index_00 == value) {
             return battle_character_tasks[index];
@@ -44,7 +44,7 @@ static inline Fn8001E6DCObject *find_object(s8 value)
 
 void battle_character_copy_position(Vec3f *destination, s8 index)
 {
-    Fn8001E6DCObject *object;
+    BattleCharacterCopyPositionObject *object;
 
     object = find_object(index);
     object = object != 0 ? object : find_object(0);

@@ -4,12 +4,12 @@ typedef unsigned short u16;
 typedef unsigned char u8;
 typedef float f32;
 
-typedef struct Fn801FD668State {
+typedef struct ScriptCmdSpawnOnActorState {
     u8 pad_00[0x1C];
     u32 cursor;
-} Fn801FD668State;
+} ScriptCmdSpawnOnActorState;
 
-typedef struct Fn801FD668Params {
+typedef struct ScriptCmdSpawnOnActorParams {
     u16 id;
     u16 kind;
     s32 value;
@@ -18,29 +18,29 @@ typedef struct Fn801FD668Params {
     /* Matching-only: retail reserves 0x10 more stack bytes after the offsets
      * (frame 0x70); this call site never writes them. */
     f32 reserved[4];
-} Fn801FD668Params;
+} ScriptCmdSpawnOnActorParams;
 
-typedef struct Fn801FD668Record {
+typedef struct ScriptCmdSpawnOnActorRecord {
     u8 pad_00[0x24];
     void *actor_24;
-} Fn801FD668Record;
+} ScriptCmdSpawnOnActorRecord;
 
 extern char lbl_802D4DA0[];
 extern const f32 lbl_8034C1E0;
 extern const f32 lbl_8034C1F0;
 
 extern f32 script_eval_expression(u8 **cursor);
-extern Fn801FD668Record *field_index_spawned_object(u32 key);
+extern ScriptCmdSpawnOnActorRecord *field_index_spawned_object(u32 key);
 extern void debug_print_compiled_out(char *format, ...);
 extern void pose_link_start(void *root, u32 id, s32 value, f32 *position, s32 *scaled);
 
-s32 script_cmd_spawn_on_actor(u32 flags, Fn801FD668State *state)
+s32 script_cmd_spawn_on_actor(u32 flags, ScriptCmdSpawnOnActorState *state)
 {
     u8 *cursor;
     s32 scaled[3];
-    Fn801FD668Params params;
+    ScriptCmdSpawnOnActorParams params;
     s32 parsed;
-    Fn801FD668Record *record;
+    ScriptCmdSpawnOnActorRecord *record;
 
     if (flags & 1) {
         cursor = (u8 *)(state->cursor + 4);

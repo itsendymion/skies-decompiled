@@ -2,22 +2,22 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef int s32;
 
-typedef struct Fn80148464Entry {
+typedef struct ShipScriptCopyBytePairsEntry {
     u16 first;
     u16 second;
-} Fn80148464Entry;
+} ShipScriptCopyBytePairsEntry;
 
-typedef struct Fn80148464Values {
+typedef struct ShipScriptCopyBytePairsValues {
     s32 index;
     u8 first[8];
     u8 second[8];
-} Fn80148464Values;
+} ShipScriptCopyBytePairsValues;
 
-extern Fn80148464Entry *ship_scene_buffer;
+extern ShipScriptCopyBytePairsEntry *ship_scene_buffer;
 extern char ship_script_byte_pairs_error[];
 extern void debug_print_compiled_out(char *format, ...);
 
-void ship_script_copy_byte_pairs(Fn80148464Values *values)
+void ship_script_copy_byte_pairs(ShipScriptCopyBytePairsValues *values)
 {
     s32 i;
 

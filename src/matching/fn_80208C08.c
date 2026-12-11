@@ -5,15 +5,15 @@ typedef unsigned short u16;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn80208C08Object {
+typedef struct ScriptCmdTextChangeObject {
     u32 state;
     u8 pad_04[0x14];
     u16 identifier;
     u8 pad_1A[2];
     u32 slot;
-} Fn80208C08Object;
+} ScriptCmdTextChangeObject;
 
-typedef struct Fn80208C08State {
+typedef struct ScriptCmdTextChangeState {
     u8 pad_00[8];
     s32 handle;
     u8 pad_0C[4];
@@ -24,26 +24,26 @@ typedef struct Fn80208C08State {
     void *handle_arg1;
     void *handle_arg2;
     void *handle_arg3;
-    Fn80208C08Object *object;
-} Fn80208C08State;
+    ScriptCmdTextChangeObject *object;
+} ScriptCmdTextChangeState;
 
-typedef struct Fn80208C08Global {
+typedef struct ScriptCmdTextChangeGlobal {
     u8 pad_00[8];
     s16 next_id;
-} Fn80208C08Global;
+} ScriptCmdTextChangeGlobal;
 
 __declspec(section ".sdata2") extern const f32 lbl_8034C1E0;
 extern char lbl_802D532C[];
 extern char lbl_802D5348[];
-extern Fn80208C08Global field_script_state;
+extern ScriptCmdTextChangeGlobal field_script_state;
 
 extern f32 script_eval_expression(u8 **cursor);
 extern void debug_print_compiled_out(char *format, ...);
-extern Fn80208C08Object *arena_allocate_counted_list0(u32 count, u32 size);
+extern ScriptCmdTextChangeObject *arena_allocate_counted_list0(u32 count, u32 size);
 extern s32 field_message_post(void *arg0, void *arg1, void *arg2, void *arg3);
-extern void script_command_post_object(Fn80208C08State *state, u32 type,
+extern void script_command_post_object(ScriptCmdTextChangeState *state, u32 type,
                         u32 identifier, u32 tag, u32 instance,
-                        Fn80208C08Object *object);
+                        ScriptCmdTextChangeObject *object);
 
 /*
  * Script command handler (descriptor script_opcode_table[0x64], flags 0): message 1 = parse
@@ -51,11 +51,11 @@ extern void script_command_post_object(Fn80208C08State *state, u32 type,
  * "TextChange": posts a type-6 message (tag 0x10) for a new 0x44-byte object, retries
  * the post each tick while unhandled, and finishes at object state 2.
  */
-s32 script_cmd_text_change(u32 flags, Fn80208C08State *state)
+s32 script_cmd_text_change(u32 flags, ScriptCmdTextChangeState *state)
 {
     u8 *cursor;
     s32 slot;
-    Fn80208C08Object *object;
+    ScriptCmdTextChangeObject *object;
     s32 value;
     u16 identifier;
     u16 flag_bits;

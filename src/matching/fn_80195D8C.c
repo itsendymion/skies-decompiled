@@ -7,12 +7,12 @@ typedef struct {
     int field_4;
     u32 field_8;
     unsigned char pad_c[8];
-} Fn80195D8CEntry;
+} InventoryQueryRowCountEntry;
 
-void inventory_query_equipment(Fn80195D8CEntry *entry);
-void inventory_query_items(Fn80195D8CEntry *entry);
-void inventory_query_arts(Fn80195D8CEntry *entry);
-void inventory_query_special_arts(Fn80195D8CEntry *entry);
+void inventory_query_equipment(InventoryQueryRowCountEntry *entry);
+void inventory_query_items(InventoryQueryRowCountEntry *entry);
+void inventory_query_arts(InventoryQueryRowCountEntry *entry);
+void inventory_query_special_arts(InventoryQueryRowCountEntry *entry);
 
 /* Runs the same menu list query as inventory_query_page_count and returns how many of
  * the six result rows on the page are filled (0 when the category is -1).
@@ -20,7 +20,7 @@ void inventory_query_special_arts(Fn80195D8CEntry *entry);
 int inventory_query_row_count(s8 arg0, s8 arg1, int mode, u8 arg3) {
     /* entries[0] is the query header; entries[1..6] overlay the six
        0x14-byte result rows at +0x10 (field_8 = row +0x0C entry word) */
-    Fn80195D8CEntry entries[7];
+    InventoryQueryRowCountEntry entries[7];
     int ret = 0;
 
     entries[0].field_0 = arg0;

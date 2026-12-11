@@ -9,7 +9,7 @@ typedef struct {
     s16 value14;
     s16 value16;
     char pad18[0x80];
-} Entry801F3E6C;
+} PartyAddMemberWithDefaultsEntry;
 
 typedef struct {
     char pad0[0x10];
@@ -17,7 +17,7 @@ typedef struct {
     s16 value12;
     s16 value14;
     char pad16[0x46];
-} Record801F3E6C;
+} PartyAddMemberWithDefaultsRecord;
 
 extern u32 event_flag_bits[];
 extern u8 game_progress[];
@@ -35,8 +35,8 @@ s32 party_add_member_with_defaults(s32 value) {
     u32 *bitset;
     u32 bit;
     u32 mask;
-    Record801F3E6C *record;
-    Entry801F3E6C *entry;
+    PartyAddMemberWithDefaultsRecord *record;
+    PartyAddMemberWithDefaultsEntry *entry;
 
     bitset = event_flag_bits;
 
@@ -48,8 +48,8 @@ s32 party_add_member_with_defaults(s32 value) {
     mask = 1U << (bit & 0x1F);
     bitset[bit >> 5] |= mask;
 
-    record = (Record801F3E6C *)(game_progress + value * 0x5C);
-    entry = (Entry801F3E6C *)(character_records + value * 0x98);
+    record = (PartyAddMemberWithDefaultsRecord *)(game_progress + value * 0x5C);
+    entry = (PartyAddMemberWithDefaultsEntry *)(character_records + value * 0x98);
 
     inventory_add_category0(entry->value12);
     record->value10 = entry->value12;

@@ -6,7 +6,7 @@ extern float lbl_803481B8;
 
 /* Zeroes the value at +0x164 (speed) of every indexed actor whose state
    index is not in the 12-byte list `arg0`. */
-void battle_actors_zero_speed_not_listed(u8 *arg0) {
+void battle_characters_unfade_not_listed(u8 *arg0) {
     s8 i;
 
     for (i = 0; i < 12; i++) {

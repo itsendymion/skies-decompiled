@@ -1,14 +1,14 @@
 typedef unsigned char u8;
 
-typedef struct Fn80153730State {
+typedef struct ShipModelLoaderFinishWhenReadyState {
     u8 pad_00[4];
     int active;
     int ready;
     u8 pad_0C[0x40];
     void *resource;
-} Fn80153730State;
+} ShipModelLoaderFinishWhenReadyState;
 
-extern Fn80153730State ship_file_loader;
+extern ShipModelLoaderFinishWhenReadyState ship_file_loader;
 extern void *field_data_take_result(void *resource);
 
 void ship_model_loader_finish_when_ready(void)

@@ -4,7 +4,7 @@ typedef signed int s32;
 typedef unsigned char u8;
 typedef unsigned int u32;
 
-typedef struct Fn80030E5CState {
+typedef struct BattlePairTaskCoordinatedState {
     u8 id_00;
     u8 pad_01[3];
     u8 index_04;
@@ -21,44 +21,44 @@ typedef struct Fn80030E5CState {
     u32 flags_F4;
     u8 pad_F8[0x3C];
     u32 value_134;
-} Fn80030E5CState;
+} BattlePairTaskCoordinatedState;
 
-typedef struct Fn80030E5CMiddle {
+typedef struct BattlePairTaskCoordinatedMiddle {
     u8 pad_00[0x4C];
-    Fn80030E5CState *state_4C;
-} Fn80030E5CMiddle;
+    BattlePairTaskCoordinatedState *state_4C;
+} BattlePairTaskCoordinatedMiddle;
 
-typedef struct Fn80030E5CObject {
+typedef struct BattlePairTaskCoordinatedObject {
     u8 pad_00[0x24];
-    Fn80030E5CMiddle *middle_24;
-} Fn80030E5CObject;
+    BattlePairTaskCoordinatedMiddle *middle_24;
+} BattlePairTaskCoordinatedObject;
 
-typedef struct Fn80030E5CGlobals {
+typedef struct BattlePairTaskCoordinatedGlobals {
     u8 pad_00[0x0C];
     s32 value_0C;
     u8 pad_10[0x170];
     s32 value_180;
-} Fn80030E5CGlobals;
+} BattlePairTaskCoordinatedGlobals;
 
-extern Fn80030E5CGlobals battle_state;
+extern BattlePairTaskCoordinatedGlobals battle_state;
 
-extern void *battle_character_resolve_partner(Fn80030E5CObject *object);
-extern s32 battle_actor_state_not_10_17_1d(Fn80030E5CObject *object);
-extern s32 battle_characters_on_opposite_sides(u8 index, Fn80030E5CObject *object);
+extern void *battle_character_resolve_partner(BattlePairTaskCoordinatedObject *object);
+extern s32 battle_actor_state_not_10_17_1d(BattlePairTaskCoordinatedObject *object);
+extern s32 battle_characters_on_opposite_sides(u8 index, BattlePairTaskCoordinatedObject *object);
 extern s32 battle_slot_status_bits(u8 index, s32 mask);
-extern s32 battle_actor_route_state_eligible(Fn80030E5CObject *object);
-extern s32 battle_actor_read_action_flags(Fn80030E5CObject *object);
+extern s32 battle_actor_route_state_eligible(BattlePairTaskCoordinatedObject *object);
+extern s32 battle_actor_read_action_flags(BattlePairTaskCoordinatedObject *object);
 extern void battle_match_dispatch_list_nodes(void *object, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
-extern void battle_character_record_history_value(Fn80030E5CState *state);
+extern void battle_character_record_history_value(BattlePairTaskCoordinatedState *state);
 extern void battle_character_apply_mode_by_id(u8 index, u8 value, s32 mode);
-extern void battle_actor_apply_action_event(Fn80030E5CState *state, u8 index);
-extern void battle_actor_resolve_queued_actions_second(Fn80030E5CObject *object);
+extern void battle_actor_apply_action_event(BattlePairTaskCoordinatedState *state, u8 index);
+extern void battle_actor_resolve_queued_actions_second(BattlePairTaskCoordinatedObject *object);
 
-void battle_pair_task_coordinated(Fn80030E5CObject *object)
+void battle_pair_task_coordinated(BattlePairTaskCoordinatedObject *object)
 {
-    Fn80030E5CObject *partner;
-    Fn80030E5CState *state;
-    Fn80030E5CState *partner_state;
+    BattlePairTaskCoordinatedObject *partner;
+    BattlePairTaskCoordinatedState *state;
+    BattlePairTaskCoordinatedState *partner_state;
     u32 flags;
     s32 initial;
     s32 ready;
@@ -100,7 +100,7 @@ void battle_pair_task_coordinated(Fn80030E5CObject *object)
         break;
     }
     ready = initial;
-    partner = (Fn80030E5CObject *)battle_character_resolve_partner(object);
+    partner = (BattlePairTaskCoordinatedObject *)battle_character_resolve_partner(object);
     index = state->index_04;
     partner_state = partner->middle_24->state_4C;
 

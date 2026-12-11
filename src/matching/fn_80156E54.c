@@ -4,17 +4,17 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef float f32;
 
-typedef struct Fn80156E54FloatState {
+typedef struct ShipActorDrawAnimatedFloatState {
     u8 pad_00[4];
     u32 count_04;
-} Fn80156E54FloatState;
+} ShipActorDrawAnimatedFloatState;
 
-typedef struct Fn80156E54Context {
+typedef struct ShipActorDrawAnimatedContext {
     u8 pad_000[0x1C];
     f32 threshold_01C;
     u8 pad_020[0xE4 - 0x20];
     void *resource_0E4;
-    Fn80156E54FloatState *float_state_0E8;
+    ShipActorDrawAnimatedFloatState *float_state_0E8;
     void *value_0EC;
     u8 pad_0F0[0x100 - 0xF0];
     void *value_100;
@@ -27,7 +27,7 @@ typedef struct Fn80156E54Context {
     f32 step_190;
     u8 pad_194[4];
     s32 wrapped_198;
-} Fn80156E54Context;
+} ShipActorDrawAnimatedContext;
 
 extern const f32 lbl_8034A8F8;
 extern const f32 lbl_8034A900;
@@ -46,7 +46,7 @@ extern void model_draw_with_staged_command(u16 kind, void *resource);
 extern void draw_context_pop(int destination);
 extern void render_matrix_pop(void);
 
-void ship_actor_draw_animated(Fn80156E54Context *context, void *nested)
+void ship_actor_draw_animated(ShipActorDrawAnimatedContext *context, void *nested)
 {
     u32 local[2];
     void *value;

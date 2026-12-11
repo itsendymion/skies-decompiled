@@ -4,45 +4,45 @@ typedef signed int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn80097CECResource {
+typedef struct EffectTransitionDriverResource {
     unsigned char pad_00[8];
     u32 flags_08;
-} Fn80097CECResource;
+} EffectTransitionDriverResource;
 
-typedef struct Fn80097CECTableEntry {
+typedef struct EffectTransitionDriverTableEntry {
     u32 value_00;
     u32 value_04;
-} Fn80097CECTableEntry;
+} EffectTransitionDriverTableEntry;
 
-typedef struct Fn80097CECOutput {
+typedef struct EffectTransitionDriverOutput {
     unsigned char pad_00[8];
     f32 value_08;
-} Fn80097CECOutput;
+} EffectTransitionDriverOutput;
 
-typedef struct Fn80097CECRecord {
+typedef struct EffectTransitionDriverRecord {
     unsigned char pad_00[8];
-    Fn80097CECOutput *output_08;
+    EffectTransitionDriverOutput *output_08;
     unsigned char pad_0C[0x80];
     f32 x_8C;
     f32 y_90;
     f32 value_94;
     unsigned char pad_98[0x1C];
-} Fn80097CECRecord;
+} EffectTransitionDriverRecord;
 
-typedef struct Fn80097CECOwner {
+typedef struct EffectTransitionDriverOwner {
     unsigned char pad_0000[0xBB08];
     s32 field_BB08;
     void *field_BB0C;
     s32 field_BB10;
     s32 count_BB14;
-    Fn80097CECRecord *records_BB18;
-} Fn80097CECOwner;
+    EffectTransitionDriverRecord *records_BB18;
+} EffectTransitionDriverOwner;
 
 extern s32 effect_transition_stage;
-extern Fn80097CECResource effect_transition_draw_context;
+extern EffectTransitionDriverResource effect_transition_draw_context;
 extern unsigned char effect_transition_camera[];
-extern Fn80097CECTableEntry effect_transition_patterns[];
-extern Fn80097CECTableEntry random_battle_transition_patterns[];
+extern EffectTransitionDriverTableEntry effect_transition_patterns[];
+extern EffectTransitionDriverTableEntry random_battle_transition_patterns[];
 extern s32 effect_transition_pattern;
 extern s32 effect_transition_command_delay;
 extern void *effect_transition_command_cursor;
@@ -52,7 +52,7 @@ extern s16 strip_chunk_length;
 extern f32 effect_transition_progress;
 extern void *effect_transition_batch_buffer;
 extern void *effect_transition_vertex_records;
-extern Fn80097CECOwner *effect_transition_buffers;
+extern EffectTransitionDriverOwner *effect_transition_buffers;
 extern void *effect_transition_scatter_params;
 extern f32 lbl_80348BE8;
 extern f32 lbl_80348BEC;
@@ -77,7 +77,7 @@ extern void arena_free_list0_clone(void *block);
 
 static inline s32 fn_80097CEC_body(s32 selection)
 {
-    Fn80097CECTableEntry *entry;
+    EffectTransitionDriverTableEntry *entry;
 
     switch (effect_transition_stage) {
     case 0:
@@ -105,7 +105,7 @@ static inline s32 fn_80097CEC_body(s32 selection)
         effect_transition_buffers_allocate();
         /* fall through */
     case 1: {
-        Fn80097CECOwner *owner;
+        EffectTransitionDriverOwner *owner;
 
         draw_context_push(&effect_transition_draw_context);
         effect_command_stream_run();
@@ -115,14 +115,14 @@ static inline s32 fn_80097CEC_body(s32 selection)
             s32 count = owner->count_BB14;
 
             if (count != 0) {
-                Fn80097CECRecord *record = owner->records_BB18;
+                EffectTransitionDriverRecord *record = owner->records_BB18;
 
                 switch (owner->field_BB10) {
                 case 0: {
                     f32 divisor = lbl_80348BF4;
 
                     while (count > 0) {
-                        Fn80097CECOutput *output = record->output_08;
+                        EffectTransitionDriverOutput *output = record->output_08;
                         f32 x = record->x_8C / divisor;
                         f32 y = record->y_90 / divisor;
                         f32 scale = effect_transition_progress;

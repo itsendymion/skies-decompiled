@@ -5,16 +5,16 @@ typedef struct {
     f32 x;
     f32 y;
     f32 z;
-} Fn8008FFA4Vec3;
+} WorldPositionInCellVec3;
 
 typedef struct {
     s32 x;
     s32 y;
     s32 z;
-} Fn8008FFA4Vec3i;
+} WorldPositionInCellVec3i;
 
 
-void world_position_in_cell(const Fn8008FFA4Vec3 *input, Fn8008FFA4Vec3 *output)
+void world_position_in_cell(const WorldPositionInCellVec3 *input, WorldPositionInCellVec3 *output)
 {
     s32 column;
     s32 row;

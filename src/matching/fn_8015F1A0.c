@@ -1,20 +1,20 @@
 typedef unsigned int u32;
 typedef unsigned short u16;
 
-typedef struct Fn8015F1A0Obj {
+typedef struct ActorFindByIdObj {
     char pad_00[0x24];
     void* route_24;
-} Fn8015F1A0Obj;
+} ActorFindByIdObj;
 
 extern void* player_actor;
-extern Fn8015F1A0Obj* field_index_spawned_object(u32 id);
+extern ActorFindByIdObj* field_index_spawned_object(u32 id);
 
 /*
  * Looks up an actor by 16-bit id: 0xFFFF is the player (player_actor),
  * otherwise the +0x24 object of field_index_spawned_object(id), or 0.
  */
 void* actor_find_by_id(u32 id) {
-    Fn8015F1A0Obj* obj;
+    ActorFindByIdObj* obj;
     void* route;
 
     id = (u16)id;

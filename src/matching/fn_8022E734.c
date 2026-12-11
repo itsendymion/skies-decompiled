@@ -4,18 +4,18 @@ typedef signed int s32;
 typedef unsigned char u8;
 typedef unsigned short u16;
 
-typedef struct Fn8022E734Records {
+typedef struct ChunkEditFindNextChunkRecords {
     s16 *primary_00;
     s16 *secondary_04;
-} Fn8022E734Records;
+} ChunkEditFindNextChunkRecords;
 
-typedef struct Fn8022E734Input {
+typedef struct ChunkEditFindNextChunkInput {
     u8 pad_00[4];
-    Fn8022E734Records *records_04;
-} Fn8022E734Input;
+    ChunkEditFindNextChunkRecords *records_04;
+} ChunkEditFindNextChunkInput;
 
-s32 chunk_edit_find_next_chunk(u8 kind, Fn8022E734Input *input, s16 **out, s16 **next_out, s8 restart, u8 lo, u8 hi) {
-    Fn8022E734Records *records;
+s32 chunk_edit_find_next_chunk(u8 kind, ChunkEditFindNextChunkInput *input, s16 **out, s16 **next_out, s8 restart, u8 lo, u8 hi) {
+    ChunkEditFindNextChunkRecords *records;
     s16 *record;
     s16 code;
     u16 count;

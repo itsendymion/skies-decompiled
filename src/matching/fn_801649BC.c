@@ -12,25 +12,25 @@ typedef struct Rot3 {
     s32 x, y, z;
 } Rot3;
 
-typedef struct Fn801649BCResource {
+typedef struct ScriptCmdAnimateVolumesResource {
     u32 unknown_00;
     u32 value_04;
-} Fn801649BCResource;
+} ScriptCmdAnimateVolumesResource;
 
-typedef struct Fn801649BCTarget {
+typedef struct ScriptCmdAnimateVolumesTarget {
     unsigned char pad_00[0x18];
     Vec3 *position_18;
     unsigned char pad_1C[4];
     Rot3 *rotation_20;
-} Fn801649BCTarget;
+} ScriptCmdAnimateVolumesTarget;
 
-typedef struct Fn801649BCOwner {
+typedef struct ScriptCmdAnimateVolumesOwner {
     unsigned char pad_00[0x38];
     Vec3 position_38;
     Rot3 rotation_44;
     Vec3 scale_50;
     unsigned char pad_5C[0x8C];
-    Fn801649BCResource *resource_e8;
+    ScriptCmdAnimateVolumesResource *resource_e8;
     void *value_ec;
     void *value_f0;
     void *value_f4;
@@ -49,27 +49,27 @@ typedef struct Fn801649BCOwner {
     u32 value_19c;
     f32 value_1a0;
     unsigned char pad_1A4[0x18];
-    Fn801649BCTarget *target_1bc;
+    ScriptCmdAnimateVolumesTarget *target_1bc;
     unsigned char pad_1C0[0x4C];
     Rot3 rotation_20c;
     unsigned char pad_218[0x34];
     Vec3 position_24c;
-} Fn801649BCOwner;
+} ScriptCmdAnimateVolumesOwner;
 
-typedef struct Fn801649BCRoot {
+typedef struct ScriptCmdAnimateVolumesRoot {
     unsigned char pad_00[0x1D8];
     struct {
         unsigned char pad_00[8];
-        Fn801649BCOwner *owner_08;
+        ScriptCmdAnimateVolumesOwner *owner_08;
     } *child_1D8;
-} Fn801649BCRoot;
+} ScriptCmdAnimateVolumesRoot;
 
-typedef struct Fn801649BCEvent {
+typedef struct ScriptCmdAnimateVolumesEvent {
     unsigned char pad_00[0x1C];
     u32 value_1C;
     u32 value_20;
     f32 value_24;
-} Fn801649BCEvent;
+} ScriptCmdAnimateVolumesEvent;
 
 extern const Vec3 lbl_802B4310;
 __declspec(section ".sdata2") extern const f32 lbl_8034AA80;
@@ -77,8 +77,8 @@ __declspec(section ".sdata2") extern const f32 lbl_8034AA88;
 __declspec(section ".sdata2") extern const f32 lbl_8034AA98;
 __declspec(section ".sdata2") extern const f32 lbl_8034AAAC;
 extern double __fabs(double value);
-extern s32 actor_route_animation(u16, Fn801649BCOwner *, f32);
-extern void *route_chain_list_word(Fn801649BCOwner *, s32);
+extern s32 actor_route_animation(u16, ScriptCmdAnimateVolumesOwner *, f32);
+extern void *route_chain_list_word(ScriptCmdAnimateVolumesOwner *, s32);
 extern u32 motion_sample_first_node(void *, Vec3 *, Rot3 *, Vec3 *, f32);
 extern void render_matrix_push(void);
 extern void light_bank1_to_view_space(void);
@@ -91,7 +91,7 @@ extern void matrix_rotation_angles_yxz(void *matrix, Rot3 *rotation);
 extern void render_matrix_pop(void);
 extern void collision_list_update_world(void *resource);
 
-static inline void fn_801649BC_render(Fn801649BCOwner *owner, u16 flags, Vec3 *position,
+static inline void fn_801649BC_render(ScriptCmdAnimateVolumesOwner *owner, u16 flags, Vec3 *position,
                                       Rot3 *rotation)
 {
     Vec3 base;
@@ -142,8 +142,8 @@ static inline void fn_801649BC_render(Fn801649BCOwner *owner, u16 flags, Vec3 *p
     owner->rotation_44.z = saved_rz;
 }
 
-s32 script_cmd_animate_volumes(Fn801649BCRoot *root, Fn801649BCEvent *event) {
-    Fn801649BCOwner *owner = root->child_1D8->owner_08;
+s32 script_cmd_animate_volumes(ScriptCmdAnimateVolumesRoot *root, ScriptCmdAnimateVolumesEvent *event) {
+    ScriptCmdAnimateVolumesOwner *owner = root->child_1D8->owner_08;
 
     switch (owner->state_168) {
     case 0: {

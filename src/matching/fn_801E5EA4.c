@@ -1,6 +1,6 @@
 typedef signed short s16;
 
-typedef struct RouteAnimState801E5EA4 {
+typedef struct RouteObjectRestartFrameAnimationRouteAnimState {
     s16 value_00;
     s16 count_02;
     int* table_04;
@@ -8,19 +8,19 @@ typedef struct RouteAnimState801E5EA4 {
     s16 index_0C;
     s16 timer_0E;
     s16 period_10;
-} RouteAnimState801E5EA4;
+} RouteObjectRestartFrameAnimationRouteAnimState;
 
-typedef struct RouteObject801E5EA4 {
+typedef struct RouteObjectRestartFrameAnimationRouteObject {
     char pad_000[0x1B0];
-    RouteAnimState801E5EA4* anim_1B0;
-} RouteObject801E5EA4;
+    RouteObjectRestartFrameAnimationRouteAnimState* anim_1B0;
+} RouteObjectRestartFrameAnimationRouteObject;
 
 /*
  * Restarts a route object's frame-table animation at index (0 when out
  * of range) and reloads its value and timer.
  */
-void route_object_restart_frame_animation(RouteObject801E5EA4* route, s16 index) {
-    RouteAnimState801E5EA4* anim = route->anim_1B0;
+void route_object_restart_frame_animation(RouteObjectRestartFrameAnimationRouteObject* route, s16 index) {
+    RouteObjectRestartFrameAnimationRouteAnimState* anim = route->anim_1B0;
 
     if (anim == 0) {
         return;

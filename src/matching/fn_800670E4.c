@@ -4,32 +4,32 @@ typedef signed int s32;
 typedef unsigned char u8;
 typedef void (*ActorCallback)(void *);
 
-typedef struct Fn800670E4Entry {
+typedef struct BattleCharacterInstallActionCallbackEntry {
     s16 type_00;
     s16 kind_02;
     s16 callback_index_04;
     u8 pad_06[0x06];
     s16 alternate_0C;
     u8 pad_0E[0x0A];
-} Fn800670E4Entry;
+} BattleCharacterInstallActionCallbackEntry;
 
-typedef struct Fn800670E4Record {
+typedef struct BattleCharacterInstallActionCallbackRecord {
     u8 pad_000[0xDC];
-    Fn800670E4Entry *entries_0DC;
+    BattleCharacterInstallActionCallbackEntry *entries_0DC;
     ActorCallback callback_0E0;
-} Fn800670E4Record;
+} BattleCharacterInstallActionCallbackRecord;
 
-typedef struct Fn800670E4Outer {
+typedef struct BattleCharacterInstallActionCallbackOuter {
     u8 pad_00[0x4C];
-    Fn800670E4Record *record_4C;
-} Fn800670E4Outer;
+    BattleCharacterInstallActionCallbackRecord *record_4C;
+} BattleCharacterInstallActionCallbackOuter;
 
 extern ActorCallback effect_character_kind_callbacks[];
 
 /* Find the entry for (type, alternate) in the record's kind-3-terminated
  * entry table; unless probe_only, install that entry's callback. */
-s32 battle_character_install_action_callback(Fn800670E4Outer *outer, s16 type, s16 alternate, s8 probe_only) {
-    Fn800670E4Record *record = outer->record_4C;
+s32 battle_character_install_action_callback(BattleCharacterInstallActionCallbackOuter *outer, s16 type, s16 alternate, s8 probe_only) {
+    BattleCharacterInstallActionCallbackRecord *record = outer->record_4C;
     s32 index;
 
     for (index = 0; record->entries_0DC[index].kind_02 != 3; index++) {

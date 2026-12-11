@@ -5,88 +5,88 @@ typedef unsigned int u32;
 typedef float f32;
 typedef double f64;
 
-typedef struct Fn80157948Vec3 {
+typedef struct ShipLaneSamplesForRouteVec3 {
     f32 x;
     f32 y;
     f32 z;
-} Fn80157948Vec3;
+} ShipLaneSamplesForRouteVec3;
 
-typedef struct Fn80157948Entry {
-    f32 x;
-    f32 y;
-    f32 z;
-    s32 angle_x;
-    s32 angle_y;
-    s32 angle_z;
-} Fn80157948Entry;
-
-typedef struct Fn80157948Sample {
+typedef struct ShipLaneSamplesForRouteEntry {
     f32 x;
     f32 y;
     f32 z;
     s32 angle_x;
     s32 angle_y;
     s32 angle_z;
-    Fn80157948Vec3 extra_18;
-} Fn80157948Sample;
+} ShipLaneSamplesForRouteEntry;
 
-typedef struct Fn80157948Lane {
-    Fn80157948Entry entries_0000[1411];
+typedef struct ShipLaneSamplesForRouteSample {
+    f32 x;
+    f32 y;
+    f32 z;
+    s32 angle_x;
+    s32 angle_y;
+    s32 angle_z;
+    ShipLaneSamplesForRouteVec3 extra_18;
+} ShipLaneSamplesForRouteSample;
+
+typedef struct ShipLaneSamplesForRouteLane {
+    ShipLaneSamplesForRouteEntry entries_0000[1411];
     u8 pad_8448[0x10];
     s32 count_8458;
     s32 before_845C;
     s32 after_8460;
     s32 total_8464;
-} Fn80157948Lane;
+} ShipLaneSamplesForRouteLane;
 
-typedef struct Fn80157948Track {
-    Fn80157948Lane lanes_00000[4];
+typedef struct ShipLaneSamplesForRouteTrack {
+    ShipLaneSamplesForRouteLane lanes_00000[4];
     s32 pad_211A0;
-} Fn80157948Track;
+} ShipLaneSamplesForRouteTrack;
 
-typedef struct Fn80157948Table {
-    Fn80157948Track tracks_00000[2];
+typedef struct ShipLaneSamplesForRouteTable {
+    ShipLaneSamplesForRouteTrack tracks_00000[2];
     s32 ready_42348;
-} Fn80157948Table;
+} ShipLaneSamplesForRouteTable;
 
-typedef struct Fn80157948Params {
+typedef struct ShipLaneSamplesForRouteParams {
     s32 count_00;
     s32 values_04[15];
-} Fn80157948Params;
+} ShipLaneSamplesForRouteParams;
 
-typedef struct Fn80157948Source {
+typedef struct ShipLaneSamplesForRouteSource {
     u8 pad_00[0x10];
-    Fn80157948Params *params_10;
-} Fn80157948Source;
+    ShipLaneSamplesForRouteParams *params_10;
+} ShipLaneSamplesForRouteSource;
 
-typedef struct Fn80157948Route {
+typedef struct ShipLaneSamplesForRouteRoute {
     u8 pad_000[0x1C8];
-    Fn80157948Source *source_1C8;
-} Fn80157948Route;
+    ShipLaneSamplesForRouteSource *source_1C8;
+} ShipLaneSamplesForRouteRoute;
 
-extern void actor_switch_motion(s32 target, Fn80157948Route *route, f32 phase);
+extern void actor_switch_motion(s32 target, ShipLaneSamplesForRouteRoute *route, f32 phase);
 extern const f32 lbl_8034A8F8;
-extern s32 ship_route_animation_sample(Fn80157948Sample *out, Fn80157948Route *route, f64 frame);
-extern void direction_to_masked_rotation(s32 rotation[3], Fn80157948Vec3 *vector);
+extern s32 ship_route_animation_sample(ShipLaneSamplesForRouteSample *out, ShipLaneSamplesForRouteRoute *route, f64 frame);
+extern void direction_to_masked_rotation(s32 rotation[3], ShipLaneSamplesForRouteVec3 *vector);
 
-void ship_lane_samples_for_route(Fn80157948Table *table, s32 track, s32 lane_index, Fn80157948Route *route, s32 unused, s32 count)
+void ship_lane_samples_for_route(ShipLaneSamplesForRouteTable *table, s32 track, s32 lane_index, ShipLaneSamplesForRouteRoute *route, s32 unused, s32 count)
 {
     s32 rotation[3];
-    Fn80157948Entry *out;
-    Fn80157948Sample sample;
-    Fn80157948Lane *lane;
-    Fn80157948Entry *previous;
-    Fn80157948Entry *current;
-    Fn80157948Entry *last;
-    Fn80157948Params *params;
+    ShipLaneSamplesForRouteEntry *out;
+    ShipLaneSamplesForRouteSample sample;
+    ShipLaneSamplesForRouteLane *lane;
+    ShipLaneSamplesForRouteEntry *previous;
+    ShipLaneSamplesForRouteEntry *current;
+    ShipLaneSamplesForRouteEntry *last;
+    ShipLaneSamplesForRouteParams *params;
     u32 flags;
     s8 kind;
     s32 i;
     s32 k;
     s32 param_count;
     s8 narrow_count;
-    Fn80157948Entry *base;
-    Fn80157948Vec3 direction;
+    ShipLaneSamplesForRouteEntry *base;
+    ShipLaneSamplesForRouteVec3 direction;
     f32 x;
     f32 y;
     f32 z;

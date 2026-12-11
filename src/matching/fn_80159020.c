@@ -1,32 +1,32 @@
 typedef signed short s16;
 typedef unsigned char u8;
 
-typedef struct Fn80159020State {
+typedef struct ShipGaugePayloadUpdateState {
     char pad_00[0x0C];
     float value_0C;
-} Fn80159020State;
+} ShipGaugePayloadUpdateState;
 
-typedef struct Fn80159020Payload {
+typedef struct ShipGaugePayloadUpdatePayload {
     char pad_00[0x10];
     s16 index_10;
     s16 state_12;
-} Fn80159020Payload;
+} ShipGaugePayloadUpdatePayload;
 
-typedef struct Fn80159020Object {
+typedef struct ShipGaugePayloadUpdateObject {
     char pad_00[0x24];
-    Fn80159020Payload *payload;
-} Fn80159020Object;
+    ShipGaugePayloadUpdatePayload *payload;
+} ShipGaugePayloadUpdateObject;
 
-extern Fn80159020State *ship_display_slots[];
+extern ShipGaugePayloadUpdateState *ship_display_slots[];
 extern const float lbl_8034A940;
 extern const float lbl_8034A95C;
 
-extern u8 ship_gauge_payload_build_records(Fn80159020Payload *payload, int mode);
+extern u8 ship_gauge_payload_build_records(ShipGaugePayloadUpdatePayload *payload, int mode);
 
-u8 ship_gauge_payload_update(Fn80159020Object *object)
+u8 ship_gauge_payload_update(ShipGaugePayloadUpdateObject *object)
 {
-    Fn80159020Payload *payload = object->payload;
-    Fn80159020State *state;
+    ShipGaugePayloadUpdatePayload *payload = object->payload;
+    ShipGaugePayloadUpdateState *state;
     u8 result;
 
     if (payload->state_12 != 9) {

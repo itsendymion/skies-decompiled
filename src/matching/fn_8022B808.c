@@ -1,17 +1,17 @@
 typedef signed int s32;
 typedef unsigned char u8;
 
-typedef struct Fn8022B808Inner {
+typedef struct StorageScreenSetupInner {
     u8 pad_00[0x20];
     void* value_20;
-} Fn8022B808Inner;
+} StorageScreenSetupInner;
 
-typedef struct Fn8022B808Resource {
+typedef struct StorageScreenSetupResource {
     u8 pad_00[0x04];
-    Fn8022B808Inner* inner_04;
-} Fn8022B808Resource;
+    StorageScreenSetupInner* inner_04;
+} StorageScreenSetupResource;
 
-typedef struct Fn8022B808State {
+typedef struct StorageScreenSetupState {
     s32 state_00;
     u8 pad_04[0x04];
     s32 mode_08;
@@ -20,19 +20,19 @@ typedef struct Fn8022B808State {
     s32 flag_14;
     s32 flag_18;
     s32 flag_1C;
-} Fn8022B808State;
+} StorageScreenSetupState;
 
 extern char lbl_802D9F9C[];
-extern Fn8022B808Resource* lbl_80347854;
+extern StorageScreenSetupResource* lbl_80347854;
 
 extern void memory_card_reset_poll_state(void);
 extern s32 memory_card_poll_both_slots(void* value);
-extern Fn8022B808Resource* model_load_with_textures(char* name);
+extern StorageScreenSetupResource* model_load_with_textures(char* name);
 extern void texture_cache_register_list(void* value);
 extern void fade_restart_with_idle_dimmer(void);
 extern void fade_set_black_now(void);
 
-void storage_screen_setup(Fn8022B808State* state) {
+void storage_screen_setup(StorageScreenSetupState* state) {
     memory_card_reset_poll_state();
     state->input_state_0C = memory_card_poll_both_slots(state->field_10);
 

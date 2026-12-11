@@ -17,7 +17,7 @@ typedef union {
     f32 f32;
 } PPCWGPipe;
 
-typedef struct Fn802A4FC8Vertex {
+typedef struct StripsDirectNormalStreamUvColour28Vertex {
     f32 x;
     f32 y;
     f32 z;
@@ -25,9 +25,9 @@ typedef struct Fn802A4FC8Vertex {
     f32 ny;
     f32 nz;
     u32 packed;
-} Fn802A4FC8Vertex;
+} StripsDirectNormalStreamUvColour28Vertex;
 
-typedef struct Fn802A52C4Vertex {
+typedef struct StripsDirectNormalCountedUvColour28Vertex {
     f32 x;
     f32 y;
     f32 z;
@@ -35,7 +35,7 @@ typedef struct Fn802A52C4Vertex {
     f32 ny;
     f32 nz;
     u32 colour;
-} Fn802A52C4Vertex;
+} StripsDirectNormalCountedUvColour28Vertex;
 
 extern u32 strip_cull_modes_reversed[][5];
 extern u32 strip_cull_modes[][5];
@@ -85,14 +85,14 @@ static inline void GXColor1u32(u32 colour)
 /* Direct position/normal strips with an embedded 16-bit texcoord-0 index
  * stream and two direct s16 texcoord pairs unpacked from each vertex's packed
  * byte word. */
-void strips_direct_normal_stream_uv_colour_28(f32 type, s16 *stream, Fn802A4FC8Vertex *vertices, s32 header, s32 mode)
+void strips_direct_normal_stream_uv_colour_28(f32 type, s16 *stream, StripsDirectNormalStreamUvColour28Vertex *vertices, s32 header, s32 mode)
 {
     s32 extra;
     s32 count;
     u32 total;
     u8 format;
     u32 cull;
-    Fn802A4FC8Vertex *v;
+    StripsDirectNormalStreamUvColour28Vertex *v;
     s32 index;
 
     cull = (u32)-1;
@@ -163,14 +163,14 @@ void strips_direct_normal_stream_uv_colour_28(f32 type, s16 *stream, Fn802A4FC8V
 
 /* Direct position/normal strips of 28-byte coloured vertices; the texture
  * coordinate index counts up within each strip. Nonzero counts required. */
-void strips_direct_normal_counted_uv_colour_28(f32 type, s16 *stream, Fn802A52C4Vertex *vertices, s32 header, s32 mode)
+void strips_direct_normal_counted_uv_colour_28(f32 type, s16 *stream, StripsDirectNormalCountedUvColour28Vertex *vertices, s32 header, s32 mode)
 {
     s32 extra;
     s32 count;
     u32 total;
     u8 format;
     u32 cull;
-    Fn802A52C4Vertex *v;
+    StripsDirectNormalCountedUvColour28Vertex *v;
     s32 index;
 
     cull = (u32)-1;

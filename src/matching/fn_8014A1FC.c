@@ -154,16 +154,16 @@ extern f32 model_extent_scaled(s32, void *, f32 *);
 extern f64 fn_8026216C(double);
 extern void *slot_list_allocate(s32);
 
-typedef enum Bool8014A1FC {
+typedef enum ShipParticleEmitterSetupRecordBool {
     BOOL_8014A1FC_FALSE,
     BOOL_8014A1FC_TRUE
-} Bool8014A1FC;
+} ShipParticleEmitterSetupRecordBool;
 
 static inline s32 is_nonzero(f32 value) {
     return value != lbl_8034A6E4;
 }
 
-static inline Bool8014A1FC logical_not(s32 value) {
+static inline ShipParticleEmitterSetupRecordBool logical_not(s32 value) {
     return !value;
 }
 

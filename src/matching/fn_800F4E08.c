@@ -3,35 +3,35 @@ typedef unsigned char u8;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn800F4E08Vector {
+typedef struct RouteActorPickOpenDirectionAdjacentVector {
     s32 x;
     s32 y;
     s32 z;
-} Fn800F4E08Vector;
+} RouteActorPickOpenDirectionAdjacentVector;
 
-typedef struct Fn800F4E08Entity {
+typedef struct RouteActorPickOpenDirectionAdjacentEntity {
     u8 pad_000[0x164];
     f32 field_164;
     u8 pad_168[0x1C8 - 0x168];
     void *inner_1C8;
-} Fn800F4E08Entity;
+} RouteActorPickOpenDirectionAdjacentEntity;
 
-typedef struct Fn800F4E08Vec3f {
+typedef struct RouteActorPickOpenDirectionAdjacentVec3f {
     f32 x;
     f32 y;
     f32 z;
-} Fn800F4E08Vec3f;
+} RouteActorPickOpenDirectionAdjacentVec3f;
 
 extern const f32 lbl_80349A50;
 extern const f32 lbl_80349A60;
 
 extern s32 game_rand(void);
 extern u32 fn_8025A1A4(f32 value);
-extern void actor_record_rotation_angles(Fn800F4E08Entity *entity, Fn800F4E08Vector *output);
-extern s32 route_actor_probe_move(Fn800F4E08Entity *entity, Fn800F4E08Vector *angles, Fn800F4E08Vec3f *direction);
-extern Fn800F4E08Vec3f route_actor_move_probe_step;
+extern void actor_record_rotation_angles(RouteActorPickOpenDirectionAdjacentEntity *entity, RouteActorPickOpenDirectionAdjacentVector *output);
+extern s32 route_actor_probe_move(RouteActorPickOpenDirectionAdjacentEntity *entity, RouteActorPickOpenDirectionAdjacentVector *angles, RouteActorPickOpenDirectionAdjacentVec3f *direction);
+extern RouteActorPickOpenDirectionAdjacentVec3f route_actor_move_probe_step;
 
-static inline s32 fn_800F4E08_probe(Fn800F4E08Entity *entity, Fn800F4E08Vector *angles, f32 value)
+static inline s32 fn_800F4E08_probe(RouteActorPickOpenDirectionAdjacentEntity *entity, RouteActorPickOpenDirectionAdjacentVector *angles, f32 value)
 {
     s32 ok = 0;
 
@@ -74,7 +74,7 @@ static inline void fn_800F4E08_collect(u8 *slots, u8 *candidates, unsigned short
     }
 }
 
-u8 route_actor_pick_open_direction_adjacent(Fn800F4E08Entity *entity, u8 index)
+u8 route_actor_pick_open_direction_adjacent(RouteActorPickOpenDirectionAdjacentEntity *entity, u8 index)
 {
     u8 slots[8];
     u8 candidates[8];
@@ -83,7 +83,7 @@ u8 route_actor_pick_open_direction_adjacent(Fn800F4E08Entity *entity, u8 index)
     u32 pick;
     s32 ok;
     u8 result = 8;
-    Fn800F4E08Vector angles;
+    RouteActorPickOpenDirectionAdjacentVector angles;
 
     if (entity != 0 && entity->inner_1C8 != 0 && index < 8) {
         slots[0] = 0;

@@ -3,24 +3,24 @@ typedef signed int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn801863E8Record {
+typedef struct MuralScreenDrawHeaderRecord {
     char pad_00[0x14];
     f32 x_14;
-} Fn801863E8Record;
+} MuralScreenDrawHeaderRecord;
 
-typedef struct Fn801863E8Texture {
+typedef struct MuralScreenDrawHeaderTexture {
     char pad_00[0x20];
     void *data_20;
-} Fn801863E8Texture;
+} MuralScreenDrawHeaderTexture;
 
-typedef struct Fn801863E8Owner {
+typedef struct MuralScreenDrawHeaderOwner {
     char pad_00[4];
-    Fn801863E8Texture *texture_04;
-} Fn801863E8Owner;
+    MuralScreenDrawHeaderTexture *texture_04;
+} MuralScreenDrawHeaderOwner;
 
-extern Fn801863E8Owner *lbl_803470D0;
+extern MuralScreenDrawHeaderOwner *lbl_803470D0;
 extern void *lbl_803470DC;
-extern Fn801863E8Owner *lbl_803470E4;
+extern MuralScreenDrawHeaderOwner *lbl_803470E4;
 extern const f32 lbl_8034B270;
 extern const f32 lbl_8034B274;
 extern const f32 lbl_8034B27C;
@@ -54,7 +54,7 @@ void mural_screen_draw_header(s16 x_offset, s32 member, s32 mode)
     s32 textured[11];
     f32 depth;
     f32 saved;
-    Fn801863E8Record *record;
+    MuralScreenDrawHeaderRecord *record;
     s32 i;
 
     offset = x_offset;
@@ -82,7 +82,7 @@ void mural_screen_draw_header(s16 x_offset, s32 member, s32 mode)
     text_style_set_colour(0xFF201008);
 
     for (i = 0; i < 6; i++) {
-        record = (Fn801863E8Record *)sprite_file_find_group(lbl_803470DC, ids[i]);
+        record = (MuralScreenDrawHeaderRecord *)sprite_file_find_group(lbl_803470DC, ids[i]);
         record->x_14 = (f32)((s32)record->x_14 + offset);
         if (textured[ids[i]] == 0) {
             if (mode > 1 || (mode <= 1 && ids[i] != 9 && ids[i] != 10)) {

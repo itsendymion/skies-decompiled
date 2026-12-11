@@ -8,10 +8,10 @@ typedef struct {
     f32 x, y, z;
 } Vec3;
 
-typedef struct Fn80058E20Task Fn80058E20Task;
-typedef struct Fn80058E20Table Fn80058E20Table;
+typedef struct BattleCommandParticleBurstTaskTask BattleCommandParticleBurstTaskTask;
+typedef struct BattleCommandParticleBurstTaskTable BattleCommandParticleBurstTaskTable;
 
-struct Fn80058E20Task {
+struct BattleCommandParticleBurstTaskTask {
     void *callback;
     char pad04[0x14];
     u8 flags_18;
@@ -26,10 +26,10 @@ typedef struct {
     s16 *slots_04;
     void *owner_08;
     void *handle_0C;
-    Fn80058E20Table *table_10;
-} Fn80058E20Resource;
+    BattleCommandParticleBurstTaskTable *table_10;
+} BattleCommandParticleBurstTaskResource;
 
-struct Fn80058E20Table {
+struct BattleCommandParticleBurstTaskTable {
     char pad00[8];
     u32 model_08;
     char pad0C[4];
@@ -59,14 +59,14 @@ struct Fn80058E20Table {
 
 typedef struct {
     char bytes[0x4C];
-} Fn80058E20Copy;
+} BattleCommandParticleBurstTaskCopy;
 
 typedef struct {
-    Fn80058E20Copy copy;
-    Fn80058E20Resource *resource_4C;
+    BattleCommandParticleBurstTaskCopy copy;
+    BattleCommandParticleBurstTaskResource *resource_4C;
     u32 model_50;
     s32 marker_54;
-} Fn80058E20Object;
+} BattleCommandParticleBurstTaskObject;
 
 typedef struct {
     s16 start_00;
@@ -86,25 +86,25 @@ typedef struct {
     char pad38[4];
     f32 angle_3C;
     char pad40[0x14];
-    Fn80058E20Table *table_54;
-} Fn80058E20Child;
+    BattleCommandParticleBurstTaskTable *table_54;
+} BattleCommandParticleBurstTaskChild;
 
 typedef struct {
-    Fn80058E20Copy copy;
-    Fn80058E20Child *child_4C;
-} Fn80058E20Payload;
+    BattleCommandParticleBurstTaskCopy copy;
+    BattleCommandParticleBurstTaskChild *child_4C;
+} BattleCommandParticleBurstTaskPayload;
 
 typedef struct {
     char pad00[0x24];
-    Fn80058E20Payload *payload_24;
-} Fn80058E20Node;
+    BattleCommandParticleBurstTaskPayload *payload_24;
+} BattleCommandParticleBurstTaskNode;
 
 typedef struct {
     char pad00[0x1C4];
     s32 count_1C4;
-} Fn80058E20Globals;
+} BattleCommandParticleBurstTaskGlobals;
 
-extern Fn80058E20Globals battle_state;
+extern BattleCommandParticleBurstTaskGlobals battle_state;
 extern const f32 lbl_80348820;
 extern const f32 lbl_80348830;
 extern const f32 lbl_80348834;
@@ -112,7 +112,7 @@ extern const f32 lbl_8034883C;
 extern const f32 lbl_80348848;
 
 extern s32 game_rand(void);
-extern Fn80058E20Node *battle_task_node_create_counted(void (*callback)(Fn80058E20Task *));
+extern BattleCommandParticleBurstTaskNode *battle_task_node_create_counted(void (*callback)(BattleCommandParticleBurstTaskTask *));
 extern void arena_allocate_filled(void *destination, s32 size, s32 value);
 extern void battle_point_transform_optional(Vec3 *source, Vec3 *destination, void *handle);
 extern void battle_vector_copy(Vec3 *source, Vec3 *destination);
@@ -120,13 +120,13 @@ extern void battle_mld_add_reference(u32 model);
 extern void battle_mld_file_id_release(u32 model);
 extern void battle_effect_attachment_matrix_create(u32 value, void *owner, s16 index, void *handle);
 extern void battle_effect_attachment_matrix_free(u32 value, void *owner, s16 index, void *handle);
-extern void battle_rising_rotated_particle_task(Fn80058E20Task *task);
+extern void battle_rising_rotated_particle_task(BattleCommandParticleBurstTaskTask *task);
 extern void arena_free_list0_clone(void *resource);
 extern void battle_command_task_abort_check(void *table, u8 *state);
 
-void battle_command_particle_burst_task(Fn80058E20Task *task) {
-    Fn80058E20Object *object = task->payload_24;
-    Fn80058E20Resource *resource = object->resource_4C;
+void battle_command_particle_burst_task(BattleCommandParticleBurstTaskTask *task) {
+    BattleCommandParticleBurstTaskObject *object = task->payload_24;
+    BattleCommandParticleBurstTaskResource *resource = object->resource_4C;
     s16 outer, inner;
     switch (task->state_19) {
     case 0: {
@@ -145,8 +145,8 @@ void battle_command_particle_burst_task(Fn80058E20Task *task) {
         }
         resource->remaining_02 = resource->table_10->limit_146;
         task->state_19 = 1;
-        ((Fn80058E20Object *)task->payload_24)->model_50 = resource->table_10->model_08;
-        ((Fn80058E20Object *)task->payload_24)->marker_54 = -1;
+        ((BattleCommandParticleBurstTaskObject *)task->payload_24)->model_50 = resource->table_10->model_08;
+        ((BattleCommandParticleBurstTaskObject *)task->payload_24)->marker_54 = -1;
         break;
     }
     case 1: {
@@ -183,9 +183,9 @@ void battle_command_particle_burst_task(Fn80058E20Task *task) {
                     index = resource->table_10->variant_40;
                 angle = lbl_80348830 * angle;
                 for (inner = 0; inner < resource->table_10->stride_1E; inner++) {
-                    Fn80058E20Node *node = battle_task_node_create_counted(battle_rising_rotated_particle_task);
-                    Fn80058E20Payload *payload;
-                    Fn80058E20Child *child;
+                    BattleCommandParticleBurstTaskNode *node = battle_task_node_create_counted(battle_rising_rotated_particle_task);
+                    BattleCommandParticleBurstTaskPayload *payload;
+                    BattleCommandParticleBurstTaskChild *child;
                     arena_allocate_filled(&node->payload_24, 0x58, 0);
                     payload = node->payload_24;
                     payload->copy = object->copy;

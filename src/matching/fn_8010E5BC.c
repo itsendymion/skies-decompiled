@@ -14,13 +14,13 @@ typedef unsigned short u16;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn8010E5BCVec {
+typedef struct FieldShipGroundFeetVec {
     f32 x;
     f32 y;
     f32 z;
-} Fn8010E5BCVec;
+} FieldShipGroundFeetVec;
 
-typedef struct Fn8010E5BCQuery {
+typedef struct FieldShipGroundFeetQuery {
     u32 word_00;
     u32 word_04;
     u32 word_08;
@@ -35,39 +35,39 @@ typedef struct Fn8010E5BCQuery {
     u32 word_28;
     u32 word_2C;
     u32 word_30;
-} Fn8010E5BCQuery;
+} FieldShipGroundFeetQuery;
 
-typedef struct Fn8010E5BCSelf {
+typedef struct FieldShipGroundFeetSelf {
     u8 pad_000[0x38];
-    Fn8010E5BCVec position_38;
+    FieldShipGroundFeetVec position_38;
     u8 pad_044[4];
     s32 angle_48;
     u8 pad_04C[0x8C];
-    Fn8010E5BCVec direction_D8;
+    FieldShipGroundFeetVec direction_D8;
     u8 pad_0E4[0xD4];
-    Fn8010E5BCQuery *query_1B8;
-} Fn8010E5BCSelf;
+    FieldShipGroundFeetQuery *query_1B8;
+} FieldShipGroundFeetSelf;
 
-typedef struct Fn8010E5BCTable {
+typedef struct FieldShipGroundFeetTable {
     u8 pad_00[0x60];
-    Fn8010E5BCVec points_60[3];
-} Fn8010E5BCTable;
+    FieldShipGroundFeetVec points_60[3];
+} FieldShipGroundFeetTable;
 
-static Fn8010E5BCVec ship_box[8] = SHIP_BOX;
-static Fn8010E5BCVec foot_left = SHIP_FOOT_LEFT;
-static Fn8010E5BCVec foot_right = SHIP_FOOT_RIGHT;
-static Fn8010E5BCVec foot_rear = SHIP_FOOT_REAR;
+static FieldShipGroundFeetVec ship_box[8] = SHIP_BOX;
+static FieldShipGroundFeetVec foot_left = SHIP_FOOT_LEFT;
+static FieldShipGroundFeetVec foot_right = SHIP_FOOT_RIGHT;
+static FieldShipGroundFeetVec foot_rear = SHIP_FOOT_REAR;
 extern s32 ship_feet_blocked[3];
 extern s32 ship_feet_ground_hits[3];
 
-extern void angle_pitch_and_yaw_of_vector(s32 *transform, const Fn8010E5BCVec *delta);
-extern void rotation_scaled_fixed_vector(Fn8010E5BCVec *destination, const s32 *transform, s32 angle, f32 scale);
-extern s32 ground_probe_segment(Fn8010E5BCVec *hit, Fn8010E5BCVec *start, Fn8010E5BCVec *end, void *query);
-extern void geometry_three_point_normal(Fn8010E5BCVec *a, Fn8010E5BCVec *b, Fn8010E5BCVec *c, Fn8010E5BCVec *normal);
-extern f32 vector_normalise(Fn8010E5BCVec *vector);
+extern void angle_pitch_and_yaw_of_vector(s32 *transform, const FieldShipGroundFeetVec *delta);
+extern void rotation_scaled_fixed_vector(FieldShipGroundFeetVec *destination, const s32 *transform, s32 angle, f32 scale);
+extern s32 ground_probe_segment(FieldShipGroundFeetVec *hit, FieldShipGroundFeetVec *start, FieldShipGroundFeetVec *end, void *query);
+extern void geometry_three_point_normal(FieldShipGroundFeetVec *a, FieldShipGroundFeetVec *b, FieldShipGroundFeetVec *c, FieldShipGroundFeetVec *normal);
+extern f32 vector_normalise(FieldShipGroundFeetVec *vector);
 
 #pragma fp_contract on
-static inline void probe(Fn8010E5BCSelf *self, Fn8010E5BCQuery *query, Fn8010E5BCVec *offset, Fn8010E5BCVec *start, Fn8010E5BCVec *end, Fn8010E5BCVec *hit, s32 *result, s32 *blocked)
+static inline void probe(FieldShipGroundFeetSelf *self, FieldShipGroundFeetQuery *query, FieldShipGroundFeetVec *offset, FieldShipGroundFeetVec *start, FieldShipGroundFeetVec *end, FieldShipGroundFeetVec *hit, s32 *result, s32 *blocked)
 {
     start->x = self->position_38.x + offset->x + 8.0f * self->direction_D8.x;
     start->y = self->position_38.y + offset->y + 8.0f * self->direction_D8.y;
@@ -83,12 +83,12 @@ static inline void probe(Fn8010E5BCSelf *self, Fn8010E5BCQuery *query, Fn8010E5B
     }
 }
 
-void field_ship_ground_feet(Fn8010E5BCSelf *self)
+void field_ship_ground_feet(FieldShipGroundFeetSelf *self)
 {
-    Fn8010E5BCVec hits[3];
-    Fn8010E5BCQuery query;
-    Fn8010E5BCVec start;
-    Fn8010E5BCVec end;
+    FieldShipGroundFeetVec hits[3];
+    FieldShipGroundFeetQuery query;
+    FieldShipGroundFeetVec start;
+    FieldShipGroundFeetVec end;
     s32 transform[3];
 
     query = *self->query_1B8;

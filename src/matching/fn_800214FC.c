@@ -2,29 +2,29 @@ typedef signed char s8;
 typedef signed short s16;
 typedef signed int s32;
 
-typedef struct Fn800214FCState {
+typedef struct BattleCharacterSwitchEventByIdState {
     s8 index_00;
-} Fn800214FCState;
+} BattleCharacterSwitchEventByIdState;
 
-typedef struct Fn800214FCMiddle {
+typedef struct BattleCharacterSwitchEventByIdMiddle {
     char pad_00[0x4C];
-    Fn800214FCState *state_4C;
-} Fn800214FCMiddle;
+    BattleCharacterSwitchEventByIdState *state_4C;
+} BattleCharacterSwitchEventByIdMiddle;
 
-typedef struct Fn800214FCObject {
+typedef struct BattleCharacterSwitchEventByIdObject {
     char pad_00[0x24];
-    Fn800214FCMiddle *middle_24;
-} Fn800214FCObject;
+    BattleCharacterSwitchEventByIdMiddle *middle_24;
+} BattleCharacterSwitchEventByIdObject;
 
-extern Fn800214FCObject *battle_character_tasks[14];
-extern int battle_object_switch_to_event(Fn800214FCObject *object, s16 event, s32 value);
+extern BattleCharacterSwitchEventByIdObject *battle_character_tasks[14];
+extern int battle_object_switch_to_event(BattleCharacterSwitchEventByIdObject *object, s16 event, s32 value);
 
-static inline Fn800214FCObject *find_object(s8 value)
+static inline BattleCharacterSwitchEventByIdObject *find_object(s8 value)
 {
     s8 index;
 
     for (index = 0; index < 14; index++) {
-        Fn800214FCObject *object = battle_character_tasks[index];
+        BattleCharacterSwitchEventByIdObject *object = battle_character_tasks[index];
 
         if (object != 0 && object->middle_24->state_4C->index_00 == value) {
             return battle_character_tasks[index];
@@ -34,9 +34,9 @@ static inline Fn800214FCObject *find_object(s8 value)
     return 0;
 }
 
-static inline Fn800214FCObject *find_object_or_default(s8 value)
+static inline BattleCharacterSwitchEventByIdObject *find_object_or_default(s8 value)
 {
-    Fn800214FCObject *object = find_object(value);
+    BattleCharacterSwitchEventByIdObject *object = find_object(value);
 
     return object != 0 ? object : find_object(0);
 }

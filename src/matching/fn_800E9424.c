@@ -4,34 +4,34 @@ typedef signed int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn800E9424Payload {
+typedef struct BattleResultsDrawExperienceRowPayload {
     u8 pad_00[4];
     f32 x_04;
     f32 y_08;
     u8 pad_0C[0x60];
-} Fn800E9424Payload;
+} BattleResultsDrawExperienceRowPayload;
 
-typedef struct Fn800E9424Sprite {
+typedef struct BattleResultsDrawExperienceRowSprite {
     u8 pad_00[8];
     u32 width_08;
     u8 pad_0C[8];
     f32 x_14;
     f32 y_18;
-} Fn800E9424Sprite;
+} BattleResultsDrawExperienceRowSprite;
 
-typedef struct Fn800E9424Fade {
+typedef struct BattleResultsDrawExperienceRowFade {
     u8 pad_00[0x18];
-} Fn800E9424Fade;
+} BattleResultsDrawExperienceRowFade;
 
-typedef struct Fn800E9424State {
+typedef struct BattleResultsDrawExperienceRowState {
     u8 pad_0000[0x370];
-    Fn800E9424Fade fades_0370[0x16];
-    Fn800E9424Payload payloads_0580[0x16];
+    BattleResultsDrawExperienceRowFade fades_0370[0x16];
+    BattleResultsDrawExperienceRowPayload payloads_0580[0x16];
     u8 pad_0EC8[0x730];
     u8 sprites_15F8[4];
-} Fn800E9424State;
+} BattleResultsDrawExperienceRowState;
 
-extern Fn800E9424State *battle_results_state;
+extern BattleResultsDrawExperienceRowState *battle_results_state;
 extern const char lbl_802B1B44[11];
 extern const char lbl_803497D0[5];
 extern const char lbl_803497D8[8];
@@ -40,9 +40,9 @@ extern f32 text_style_get_depth(void);
 extern void text_colour_stack_push(void);
 extern void text_style_set_colour(s32 color);
 extern void colour_fade_record_step(void *fade);
-extern void panel_record_step(Fn800E9424Payload *payload);
-extern Fn800E9424Sprite *sprite_file_find_group(void *table, s32 index);
-extern void sprite_group_draw_quads_state2_default(Fn800E9424Sprite *sprite, s32 arg1, s32 arg2, s32 arg3, f32 value0, f32 value1, f32 value2, f32 value3);
+extern void panel_record_step(BattleResultsDrawExperienceRowPayload *payload);
+extern BattleResultsDrawExperienceRowSprite *sprite_file_find_group(void *table, s32 index);
+extern void sprite_group_draw_quads_state2_default(BattleResultsDrawExperienceRowSprite *sprite, s32 arg1, s32 arg2, s32 arg3, f32 value0, f32 value1, f32 value2, f32 value3);
 extern void text_style_set_depth(f32 value);
 extern void text_queue_at_position(s16 x, s32 y, const char *text);
 extern void text_queue_number(s16 x, s16 y, s32 value, s32 format);
@@ -51,7 +51,7 @@ extern void text_colour_stack_pop(s32 amount);
 void battle_results_draw_experience_row(s16 row, s32 total, s32 next, s16 slot, f32 scale)
 {
     f32 saved;
-    Fn800E9424Sprite *sprite;
+    BattleResultsDrawExperienceRowSprite *sprite;
     s16 x;
     s16 y;
     s16 line;
@@ -60,7 +60,7 @@ void battle_results_draw_experience_row(s16 row, s32 total, s32 next, s16 slot, 
     s16 text_x;
     s16 num_x;
     s16 num_y;
-    Fn800E9424Payload *payload;
+    BattleResultsDrawExperienceRowPayload *payload;
 
     saved = text_style_get_depth();
     text_colour_stack_push();

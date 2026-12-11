@@ -5,12 +5,12 @@ typedef signed int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn8019F28CDisplay {
+typedef struct CardMenuReturnFromSlotListDisplay {
     u8 pad_00[0x28];
     void *value_28;
-} Fn8019F28CDisplay;
+} CardMenuReturnFromSlotListDisplay;
 
-typedef struct Fn8019F28CPayload {
+typedef struct CardMenuReturnFromSlotListPayload {
     u8 pad_00[4];
     u8 mode_04;
     u8 pad_05[2];
@@ -20,38 +20,38 @@ typedef struct Fn8019F28CPayload {
     u8 pad_0A[2];
     s32 count_0C;
     u8 pad_10[0x1FC];
-    Fn8019F28CDisplay *parts[16];
-} Fn8019F28CPayload;
+    CardMenuReturnFromSlotListDisplay *parts[16];
+} CardMenuReturnFromSlotListPayload;
 
-typedef struct Fn8019F28CObject {
+typedef struct CardMenuReturnFromSlotListObject {
     u8 pad_00[0x19];
     u8 state_19;
     u8 pad_1A[0x0A];
-    Fn8019F28CPayload *payload_24;
-} Fn8019F28CObject;
+    CardMenuReturnFromSlotListPayload *payload_24;
+} CardMenuReturnFromSlotListObject;
 
-typedef struct Fn8019F28CInput {
+typedef struct CardMenuReturnFromSlotListInput {
     u8 pad_00[8];
     u32 flags_08;
-} Fn8019F28CInput;
+} CardMenuReturnFromSlotListInput;
 
 typedef struct DisplayLoopState {
     int index;
 } DisplayLoopState;
 
-extern Fn8019F28CInput *pad_record_table[];
+extern CardMenuReturnFromSlotListInput *pad_record_table[];
 extern const f32 lbl_8034B644;
 extern const f32 lbl_8034B648;
 extern const f32 lbl_8034B650;
 extern const u8 lbl_802B494C[7][6];
 
-extern int card_menu_any_display_animating(Fn8019F28CObject *object);
-extern void save_display_fade_create(Fn8019F28CObject *object, u32 mode);
+extern int card_menu_any_display_animating(CardMenuReturnFromSlotListObject *object);
+extern void save_display_fade_create(CardMenuReturnFromSlotListObject *object, u32 mode);
 extern void panel_record_set_animation_state(void *target, u16 value, u16 arg2);
 extern int panel_record_start_if_target_changed(void *target, u16 duration, u16 target_id, f32 value);
 extern void panel_record_start_transition(void *target, u16 duration, s16 target_id, f32 value);
 
-void card_menu_return_from_slot_list(Fn8019F28CObject *object) {
+void card_menu_return_from_slot_list(CardMenuReturnFromSlotListObject *object) {
     DisplayLoopState display;
     const u8 (*table)[6];
 

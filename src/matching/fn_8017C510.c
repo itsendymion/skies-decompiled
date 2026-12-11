@@ -3,30 +3,30 @@ typedef unsigned char u8;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn8017C510Payload {
+typedef struct EquipmentPageSetupComparePayload {
     u32 enabled_00;
     u8 pad_04[4];
     u8 record_08[1];
-} Fn8017C510Payload;
+} EquipmentPageSetupComparePayload;
 
-typedef struct Fn8017C510Node {
+typedef struct EquipmentPageSetupCompareNode {
     u8 pad_00[0x24];
-    Fn8017C510Payload *payload_24;
-} Fn8017C510Node;
+    EquipmentPageSetupComparePayload *payload_24;
+} EquipmentPageSetupCompareNode;
 
-typedef struct Fn8017C510State {
+typedef struct EquipmentPageSetupCompareState {
     u8 pad_00[0x24];
     u32 value_24;
     u8 pad_28[0x1C];
     u32 page_44;
-} Fn8017C510State;
+} EquipmentPageSetupCompareState;
 
-typedef struct Fn8017C510Owner {
+typedef struct EquipmentPageSetupCompareOwner {
     u8 pad_00[0x24];
-    Fn8017C510State **records_24;
-} Fn8017C510Owner;
+    EquipmentPageSetupCompareState **records_24;
+} EquipmentPageSetupCompareOwner;
 
-typedef struct Fn8017C510Config {
+typedef struct EquipmentPageSetupCompareConfig {
     u8 pad_000[0x1E4];
     u32 slot_1E4;
     u8 pad_1E8[0x1C];
@@ -35,13 +35,13 @@ typedef struct Fn8017C510Config {
     u32 member_52C;
     u8 pad_530[0x1C];
     u32 category_54C;
-} Fn8017C510Config;
+} EquipmentPageSetupCompareConfig;
 
 /* Node table: a 0x10-byte header (four pointer slots) followed by the entries. */
-extern Fn8017C510Node *menu_screen_table[];
-/* Menu configuration block, viewed through Fn8017C510Config. */
+extern EquipmentPageSetupCompareNode *menu_screen_table[];
+/* Menu configuration block, viewed through EquipmentPageSetupCompareConfig. */
 extern u8 menu_page_records[];
-extern Fn8017C510Owner *field_menu_root;
+extern EquipmentPageSetupCompareOwner *field_menu_root;
 extern const f32 lbl_8034B068;
 
 extern void field_menu_release_node_boxes_and_modes(void);
@@ -56,12 +56,12 @@ extern void panel_record_set_brightness(void *record, f32 value);
    entries 0x53..0x59 and shows 0x53, 0x58 and 0x64, hiding 0x69. */
 void equipment_page_setup_compare(void)
 {
-    Fn8017C510Config *config;
-    Fn8017C510State *state;
+    EquipmentPageSetupCompareConfig *config;
+    EquipmentPageSetupCompareState *state;
     int i;
     u8 *record;
 
-    config = (Fn8017C510Config *)menu_page_records;
+    config = (EquipmentPageSetupCompareConfig *)menu_page_records;
     state = field_menu_root->records_24[0];
     field_menu_release_node_boxes_and_modes();
 

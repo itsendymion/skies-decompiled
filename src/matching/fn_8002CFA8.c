@@ -12,9 +12,9 @@ typedef struct {
     char pad4[0x4e];
     short delta_x;
     short delta_y;
-} Obj8002CFA8;
+} BattleEffectHandlerKind21Obj;
 
-extern Obj8002CFA8* battle_members[];
+extern BattleEffectHandlerKind21Obj* battle_members[];
 
 /*
  * Effect handler for kind 21 of battle_effect_handlers, called by
@@ -22,7 +22,7 @@ extern Obj8002CFA8* battle_members[];
  * (flag 0x100000) and adds them to derived +0x94/+0x96.
  */
 void battle_effect_handler_kind_21(void* unused, short index) {
-    Obj8002CFA8* obj;
+    BattleEffectHandlerKind21Obj* obj;
 
     (void)unused;
 

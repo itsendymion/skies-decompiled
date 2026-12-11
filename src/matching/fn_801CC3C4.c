@@ -1,17 +1,17 @@
-typedef struct Fn801CC3C4Owner {
+typedef struct FileLoadWholeOwner {
     char pad_00[0x48];
     void *field_48;
     char pad_4C[0x8];
     int field_54;
-} Fn801CC3C4Owner;
+} FileLoadWholeOwner;
 
-extern Fn801CC3C4Owner *loader_open_sync(const char *path);
-extern void loader_release(Fn801CC3C4Owner *arg0);
-extern void loader_load_sync(Fn801CC3C4Owner *arg0);
+extern FileLoadWholeOwner *loader_open_sync(const char *path);
+extern void loader_release(FileLoadWholeOwner *arg0);
+extern void loader_load_sync(FileLoadWholeOwner *arg0);
 extern void *arena_allocate_tracked(int size);
 
 void *file_load_whole(const char *path) {
-    Fn801CC3C4Owner *owner;
+    FileLoadWholeOwner *owner;
     void *buffer;
 
     owner = loader_open_sync(path);

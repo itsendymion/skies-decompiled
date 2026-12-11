@@ -2,20 +2,20 @@ typedef unsigned char u8;
 typedef signed short s16;
 typedef float f32;
 
-typedef struct Fn800749DCNode Fn800749DCNode;
+typedef struct BattleChainSumFirstChildrenNode BattleChainSumFirstChildrenNode;
 
-struct Fn800749DCNode {
+struct BattleChainSumFirstChildrenNode {
     u8 pad_00[0x0C];
     f32 value_0C;
     u8 pad_10[0x1C];
-    Fn800749DCNode *child_2C;
+    BattleChainSumFirstChildrenNode *child_2C;
     u8 pad_30[4];
 };
 
-void battle_chain_sum_first_children(s16 index, Fn800749DCNode *nodes, f32 *total)
+void battle_chain_sum_first_children(s16 index, BattleChainSumFirstChildrenNode *nodes, f32 *total)
 {
-    Fn800749DCNode *current;
-    Fn800749DCNode *previous;
+    BattleChainSumFirstChildrenNode *current;
+    BattleChainSumFirstChildrenNode *previous;
 
     current = &nodes[index];
     *total = nodes[index].value_0C;

@@ -1,46 +1,46 @@
 typedef signed char s8;
 typedef signed short s16;
 
-typedef struct Fn800316F8Source {
+typedef struct BattleActorStartActionWorkSource {
     char pad_00[0x3C];
     s16 value_3C;
     s16 value_3E;
     s16 value_40;
-} Fn800316F8Source;
+} BattleActorStartActionWorkSource;
 
-typedef struct Fn800316F8Inner {
+typedef struct BattleActorStartActionWorkInner {
     char pad_00[0x4C];
-    Fn800316F8Source *source_4C;
-} Fn800316F8Inner;
+    BattleActorStartActionWorkSource *source_4C;
+} BattleActorStartActionWorkInner;
 
-typedef struct Fn800316F8Context {
+typedef struct BattleActorStartActionWorkContext {
     char pad_00[0x24];
-    Fn800316F8Inner *inner_24;
-} Fn800316F8Context;
+    BattleActorStartActionWorkInner *inner_24;
+} BattleActorStartActionWorkContext;
 
-typedef struct Fn800316F8Payload {
+typedef struct BattleActorStartActionWorkPayload {
     s8 action_00;
     char pad_01;
     s16 value_02;
     s16 value_04;
     s16 value_06;
     char pad_08[4];
-    Fn800316F8Context *context_0C;
-} Fn800316F8Payload;
+    BattleActorStartActionWorkContext *context_0C;
+} BattleActorStartActionWorkPayload;
 
-typedef struct Fn800316F8Node {
+typedef struct BattleActorStartActionWorkNode {
     char pad_00[0x24];
-    Fn800316F8Payload *payload_24;
-} Fn800316F8Node;
+    BattleActorStartActionWorkPayload *payload_24;
+} BattleActorStartActionWorkNode;
 
 extern void battle_actor_action_work_item(void);
-extern Fn800316F8Node *battle_task_node_create_counted(void (*callback)(void));
+extern BattleActorStartActionWorkNode *battle_task_node_create_counted(void (*callback)(void));
 extern void arena_allocate_filled(void *out, int size, int value);
 
-void battle_actor_start_action_work(Fn800316F8Context *context, s8 action) {
-    Fn800316F8Source *source = context->inner_24->source_4C;
-    Fn800316F8Node *node = battle_task_node_create_counted(battle_actor_action_work_item);
-    Fn800316F8Payload *payload;
+void battle_actor_start_action_work(BattleActorStartActionWorkContext *context, s8 action) {
+    BattleActorStartActionWorkSource *source = context->inner_24->source_4C;
+    BattleActorStartActionWorkNode *node = battle_task_node_create_counted(battle_actor_action_work_item);
+    BattleActorStartActionWorkPayload *payload;
 
     arena_allocate_filled(&node->payload_24, 0x10, 0);
     payload = node->payload_24;

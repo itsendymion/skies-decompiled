@@ -6,49 +6,49 @@ typedef unsigned short u16;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn800ADA60Object Fn800ADA60Object;
-typedef struct Fn800ADA60Owner Fn800ADA60Owner;
+typedef struct ParticleBurstEmitterTaskObject ParticleBurstEmitterTaskObject;
+typedef struct ParticleBurstEmitterTaskOwner ParticleBurstEmitterTaskOwner;
 
-typedef struct Fn800ADA60Vec3 {
+typedef struct ParticleBurstEmitterTaskVec3 {
     f32 x;
     f32 y;
     f32 z;
-} Fn800ADA60Vec3;
+} ParticleBurstEmitterTaskVec3;
 
-typedef struct Fn800ADA60Input {
+typedef struct ParticleBurstEmitterTaskInput {
     u32 frame_00;
     u8 pad_04[0x14];
     u32 flags_18;
     u8 pad_1C[0x50];
     u32 delay_6C;
-} Fn800ADA60Input;
+} ParticleBurstEmitterTaskInput;
 
-typedef struct Fn800ADA60Mid {
+typedef struct ParticleBurstEmitterTaskMid {
     u8 pad_00[0x10];
-    Fn800ADA60Input *input_10;
-} Fn800ADA60Mid;
+    ParticleBurstEmitterTaskInput *input_10;
+} ParticleBurstEmitterTaskMid;
 
-typedef struct Fn800ADA60Entry {
-    Fn800ADA60Vec3 offset_00;
+typedef struct ParticleBurstEmitterTaskEntry {
+    ParticleBurstEmitterTaskVec3 offset_00;
     u8 pad_0C[4];
     s32 timer_10;
     u8 pad_14[4];
-} Fn800ADA60Entry;
+} ParticleBurstEmitterTaskEntry;
 
-typedef struct Fn800ADA60Record {
+typedef struct ParticleBurstEmitterTaskRecord {
     u8 pad_00[4];
     void *origin_04;
     void *target_08;
-} Fn800ADA60Record;
+} ParticleBurstEmitterTaskRecord;
 
-typedef struct Fn800ADA60RecordTask {
+typedef struct ParticleBurstEmitterTaskRecordTask {
     u8 pad_000[0x1A0];
     u32 field_1A0;
-} Fn800ADA60RecordTask;
+} ParticleBurstEmitterTaskRecordTask;
 
-struct Fn800ADA60Owner {
+struct ParticleBurstEmitterTaskOwner {
     u8 pad_000[0x38];
-    Fn800ADA60Vec3 position_38;
+    ParticleBurstEmitterTaskVec3 position_38;
     u32 rotation_44;
     u32 rotation_48;
     u32 rotation_4C;
@@ -59,31 +59,31 @@ struct Fn800ADA60Owner {
     u16 field_176;
     u16 value_178;
     u8 pad_17A[0x4E];
-    Fn800ADA60Mid *mid_1C8;
+    ParticleBurstEmitterTaskMid *mid_1C8;
     u8 pad_1CC[0x0C];
-    Fn800ADA60RecordTask *record_task_1D8;
+    ParticleBurstEmitterTaskRecordTask *record_task_1D8;
     u8 pad_1DC[0x1E];
     s8 pending_1FA;
     s8 active_1FB;
     s16 delay_1FC;
     u8 pad_1FE[0x0E];
-    Fn800ADA60Vec3 target_20C;
+    ParticleBurstEmitterTaskVec3 target_20C;
     u8 pad_218[0x14];
     u16 count_22C;
     u16 timer_22E;
     u16 spread_230;
     u16 count_232;
     u8 pad_234[0x18];
-    Fn800ADA60Vec3 origin_24C;
+    ParticleBurstEmitterTaskVec3 origin_24C;
     f32 radius_258;
-    Fn800ADA60Entry *entries_25C;
-    Fn800ADA60Record *record_260;
+    ParticleBurstEmitterTaskEntry *entries_25C;
+    ParticleBurstEmitterTaskRecord *record_260;
     void *field_264;
     u8 pad_268[4];
     u8 field_26C;
 };
 
-struct Fn800ADA60Object {
+struct ParticleBurstEmitterTaskObject {
     u8 pad_00[0x0C];
     void *field_0C;
     u8 pad_10[8];
@@ -92,39 +92,39 @@ struct Fn800ADA60Object {
     u8 pad_1A;
     u8 kind_1B;
     u8 pad_1C[8];
-    Fn800ADA60Owner *owner_24;
+    ParticleBurstEmitterTaskOwner *owner_24;
 };
 
-typedef struct Fn800ADA60Global {
+typedef struct ParticleBurstEmitterTaskGlobal {
     u8 pad_00[0x18];
     s32 state_18;
-} Fn800ADA60Global;
+} ParticleBurstEmitterTaskGlobal;
 
-extern Fn800ADA60Global main_mode_states;
+extern ParticleBurstEmitterTaskGlobal main_mode_states;
 
 extern void *arena_allocate_counted_list0(s32 heap, s32 size);
-extern void particle_burst_emitter_setup(Fn800ADA60Owner *owner, Fn800ADA60Record *record);
-extern void actor_script_state_create(Fn800ADA60Object *self);
-extern void script_handler_install(Fn800ADA60Owner *owner, s32 slot, void (*callback)(void));
+extern void particle_burst_emitter_setup(ParticleBurstEmitterTaskOwner *owner, ParticleBurstEmitterTaskRecord *record);
+extern void actor_script_state_create(ParticleBurstEmitterTaskObject *self);
+extern void script_handler_install(ParticleBurstEmitterTaskOwner *owner, s32 slot, void (*callback)(void));
 extern void particle_burst_spawn_children(void);
 extern void particle_burst_callback13(void);
-extern s32 script_actor_step(Fn800ADA60Owner *owner);
+extern s32 script_actor_step(ParticleBurstEmitterTaskOwner *owner);
 extern s32 game_rand(void);
-extern Fn800ADA60Object *effect_child_spawn(Fn800ADA60Object *self, void (*callback)(void), u16 value, Fn800ADA60Mid *mid);
+extern ParticleBurstEmitterTaskObject *effect_child_spawn(ParticleBurstEmitterTaskObject *self, void (*callback)(void), u16 value, ParticleBurstEmitterTaskMid *mid);
 extern void particle_burst_child_task(void);
-extern void particle_burst_state_copy_jittered(Fn800ADA60Record *src, Fn800ADA60Record *dst);
-extern void point_push_from_origin(Fn800ADA60Vec3 *point, Fn800ADA60Vec3 *origin, f32 distance);
-extern void actor_script_state_free(Fn800ADA60Owner *owner);
+extern void particle_burst_state_copy_jittered(ParticleBurstEmitterTaskRecord *src, ParticleBurstEmitterTaskRecord *dst);
+extern void point_push_from_origin(ParticleBurstEmitterTaskVec3 *point, ParticleBurstEmitterTaskVec3 *origin, f32 distance);
+extern void actor_script_state_free(ParticleBurstEmitterTaskOwner *owner);
 extern void arena_free_list0(void *resource);
-extern void route_task_release(Fn800ADA60Object *self);
+extern void route_task_release(ParticleBurstEmitterTaskObject *self);
 extern void effect_particles_run(void *field);
 
-static inline void fn_800ADA60_spawn(Fn800ADA60Object *self, Fn800ADA60Owner *owner, Fn800ADA60Entry *entry, Fn800ADA60Record *record)
+static inline void fn_800ADA60_spawn(ParticleBurstEmitterTaskObject *self, ParticleBurstEmitterTaskOwner *owner, ParticleBurstEmitterTaskEntry *entry, ParticleBurstEmitterTaskRecord *record)
 {
     u32 rotation_z;
     u32 rotation_y;
     u32 rotation_x;
-    Fn800ADA60Object *child;
+    ParticleBurstEmitterTaskObject *child;
     f32 z;
     f32 y;
     f32 x;
@@ -144,7 +144,7 @@ static inline void fn_800ADA60_spawn(Fn800ADA60Object *self, Fn800ADA60Owner *ow
     record->origin_04 = &owner->origin_24C;
     record->target_08 = &owner->target_20C;
     point_push_from_origin(&child->owner_24->position_38, record->origin_04, owner->radius_258 * (0.000030517578f * (f32)game_rand()));
-    child->owner_24->entries_25C = (Fn800ADA60Entry *)self;
+    child->owner_24->entries_25C = (ParticleBurstEmitterTaskEntry *)self;
     if (owner->mid_1C8->input_10->flags_18 & 0x80000) {
         child->owner_24->field_176 = child->owner_24->mid_1C8->input_10->flags_18;
     }
@@ -157,9 +157,9 @@ static inline void fn_800ADA60_spawn(Fn800ADA60Object *self, Fn800ADA60Owner *ow
     owner->rotation_4C = rotation_z;
 }
 
-void particle_burst_emitter_task(Fn800ADA60Object *self)
+void particle_burst_emitter_task(ParticleBurstEmitterTaskObject *self)
 {
-    Fn800ADA60Owner *owner = self->owner_24;
+    ParticleBurstEmitterTaskOwner *owner = self->owner_24;
 
     owner->field_172 = 0;
     owner->field_170 = 0;
@@ -171,7 +171,7 @@ void particle_burst_emitter_task(Fn800ADA60Object *self)
     }
     switch (self->state_19) {
     case 0: {
-        Fn800ADA60Record *record;
+        ParticleBurstEmitterTaskRecord *record;
         self->kind_1B = 0xFA;
         owner->field_26C = 1;
         if (owner->mid_1C8->input_10->frame_00 < 0x1C) {
@@ -196,8 +196,8 @@ void particle_burst_emitter_task(Fn800ADA60Object *self)
         }
         break;
     case 2: {
-        Fn800ADA60Entry *entry = owner->entries_25C;
-        Fn800ADA60Record *record = owner->record_260;
+        ParticleBurstEmitterTaskEntry *entry = owner->entries_25C;
+        ParticleBurstEmitterTaskRecord *record = owner->record_260;
         if (owner->delay_1FC > 0) {
             owner->delay_1FC--;
         } else if (owner->delay_1FC == 0) {
@@ -235,7 +235,7 @@ void particle_burst_emitter_task(Fn800ADA60Object *self)
     }
     case 3:
     case 0xFF: {
-        Fn800ADA60Record *record;
+        ParticleBurstEmitterTaskRecord *record;
         actor_script_state_free(owner);
         record = owner->record_260;
         if (owner->entries_25C != 0) {

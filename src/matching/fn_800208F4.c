@@ -3,14 +3,14 @@ typedef signed short s16;
 typedef unsigned char u8;
 typedef unsigned int u32;
 
-typedef struct Fn800208F4State Fn800208F4State;
-typedef struct Fn800208F4Inner Fn800208F4Inner;
-typedef struct Fn800208F4Owner Fn800208F4Owner;
-typedef struct Fn800208F4Record Fn800208F4Record;
-typedef struct Fn800208F4FallbackInner Fn800208F4FallbackInner;
-typedef struct Fn800208F4FallbackRoot Fn800208F4FallbackRoot;
+typedef struct BattleActorSubstituteActionState BattleActorSubstituteActionState;
+typedef struct BattleActorSubstituteActionInner BattleActorSubstituteActionInner;
+typedef struct BattleActorSubstituteActionOwner BattleActorSubstituteActionOwner;
+typedef struct BattleActorSubstituteActionRecord BattleActorSubstituteActionRecord;
+typedef struct BattleActorSubstituteActionFallbackInner BattleActorSubstituteActionFallbackInner;
+typedef struct BattleActorSubstituteActionFallbackRoot BattleActorSubstituteActionFallbackRoot;
 
-struct Fn800208F4State {
+struct BattleActorSubstituteActionState {
     s8 index_00;
     u8 pad_01[0x13];
     s16 value_14;
@@ -24,40 +24,40 @@ struct Fn800208F4State {
     s16 value_20E;
 };
 
-struct Fn800208F4Inner {
+struct BattleActorSubstituteActionInner {
     u8 pad_00[0x4C];
-    Fn800208F4State* state_4C;
+    BattleActorSubstituteActionState* state_4C;
 };
 
-struct Fn800208F4Owner {
+struct BattleActorSubstituteActionOwner {
     u8 pad_00[0x24];
-    Fn800208F4Inner* inner_24;
+    BattleActorSubstituteActionInner* inner_24;
 };
 
-struct Fn800208F4Record {
+struct BattleActorSubstituteActionRecord {
     u8 pad_00[0x0E];
     s8 flag_0E;
     u8 pad_0F[0x11];
 };
 
-struct Fn800208F4FallbackInner {
+struct BattleActorSubstituteActionFallbackInner {
     u8 pad_00[0x6E];
     s16 value_6E;
 };
 
-struct Fn800208F4FallbackRoot {
+struct BattleActorSubstituteActionFallbackRoot {
     u8 pad_00[0x24];
-    Fn800208F4FallbackInner* inner_24;
+    BattleActorSubstituteActionFallbackInner* inner_24;
 };
 
 extern u32 battle_route_key_classify(s16 selector, s16 value);
 extern int battle_item_mapped_value(s16 value);
 extern int battle_character_action_motion_id(void* object, s16 mode, s16 value);
-extern Fn800208F4Record battle_command_records[];
-extern Fn800208F4FallbackRoot* lbl_80347394;
+extern BattleActorSubstituteActionRecord battle_command_records[];
+extern BattleActorSubstituteActionFallbackRoot* lbl_80347394;
 
 /* Shared target predicate also recovered in battle_actor_route_state_eligible. */
-static inline int same_target(Fn800208F4Owner *owner, Fn800208F4State *state, s16 first, s16 second) {
+static inline int same_target(BattleActorSubstituteActionOwner *owner, BattleActorSubstituteActionState *state, s16 first, s16 second) {
     int first_result, second_result;
     switch (state->selector_20C) {
     case 0x1D:
@@ -74,13 +74,13 @@ comparison_failed:
     return 0;
 }
 /* Preserve the full-width lookup result; the caller performs the 16-bit store. */
-static inline int resolve_value(Fn800208F4Owner *owner, s16 value) {
+static inline int resolve_value(BattleActorSubstituteActionOwner *owner, s16 value) {
     if (owner->inner_24->state_4C->field_1DC != 0) return battle_item_mapped_value(value);
     if (lbl_80347394 != 0) return lbl_80347394->inner_24->value_6E;
     return 0;
 }
-void battle_actor_substitute_action(s16 *first, s16 *second, Fn800208F4Owner *owner) {
-    Fn800208F4State *state = owner->inner_24->state_4C;
+void battle_actor_substitute_action(s16 *first, s16 *second, BattleActorSubstituteActionOwner *owner) {
+    BattleActorSubstituteActionState *state = owner->inner_24->state_4C;
     if (state->flags_EC & 0x8000) return;
     switch (*first) {
     case 0x18:

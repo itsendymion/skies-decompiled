@@ -5,7 +5,7 @@ typedef unsigned short u16;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn800CBBBCSpec {
+typedef struct SpawnedParticleGridTaskSpec {
     f32 base_00;
     f32 range_04;
     f32 value_08;
@@ -16,25 +16,25 @@ typedef struct Fn800CBBBCSpec {
     s16 value_1A;
     s16 value_1C;
     s16 value_1E;
-} Fn800CBBBCSpec;
+} SpawnedParticleGridTaskSpec;
 
-typedef struct Fn800CBBBCEntry {
+typedef struct SpawnedParticleGridTaskEntry {
     u32 value_00;
-} Fn800CBBBCEntry;
+} SpawnedParticleGridTaskEntry;
 
-typedef struct Fn800CBBBCList {
+typedef struct SpawnedParticleGridTaskList {
     u32 count_00;
-    Fn800CBBBCEntry *entries_04[1];
-} Fn800CBBBCList;
+    SpawnedParticleGridTaskEntry *entries_04[1];
+} SpawnedParticleGridTaskList;
 
-typedef struct Fn800CBBBCNode {
+typedef struct SpawnedParticleGridTaskNode {
     u8 pad_00[0x14];
-    Fn800CBBBCList *list_14;
-} Fn800CBBBCNode;
+    SpawnedParticleGridTaskList *list_14;
+} SpawnedParticleGridTaskNode;
 
 typedef struct Motion { f32 velocity[3]; s32 countdown_0C; } Motion;
 
-typedef struct Fn800CBBBCActor {
+typedef struct SpawnedParticleGridTaskActor {
     u8 pad_000[0x1C];
     f32 timer_01C;
     u8 pad_020[0x18];
@@ -55,7 +55,7 @@ typedef struct Fn800CBBBCActor {
     u8 pad_184[0x34];
     void *handle_1B8;
     u8 pad_1BC[0x0C];
-    Fn800CBBBCNode *node_1C8;
+    SpawnedParticleGridTaskNode *node_1C8;
     u8 pad_1CC[0x30];
     s16 count_1FC;
     u8 pad_1FE[2];
@@ -71,44 +71,44 @@ typedef struct Fn800CBBBCActor {
     u8 pad_258[4];
     Motion *motion_25C;
     u8 pad_260[8];
-    Fn800CBBBCSpec *spec_268;
-} Fn800CBBBCActor;
+    SpawnedParticleGridTaskSpec *spec_268;
+} SpawnedParticleGridTaskActor;
 
-typedef struct Fn800CBBBCOwner {
+typedef struct SpawnedParticleGridTaskOwner {
     u8 pad_000[0x202];
     s16 count_202;
     u8 pad_204[0x28];
     u16 flags_22C;
-} Fn800CBBBCOwner;
+} SpawnedParticleGridTaskOwner;
 
-typedef struct Fn800CBBBCParent {
+typedef struct SpawnedParticleGridTaskParent {
     u8 pad_00[0x18];
     u8 flags_18;
     u8 pad_19[0x0B];
-    Fn800CBBBCOwner *owner_24;
-} Fn800CBBBCParent;
+    SpawnedParticleGridTaskOwner *owner_24;
+} SpawnedParticleGridTaskParent;
 
-typedef struct Fn800CBBBCTask {
+typedef struct SpawnedParticleGridTaskTask {
     u8 pad_00[0x08];
-    Fn800CBBBCParent *parent_08;
+    SpawnedParticleGridTaskParent *parent_08;
     u8 pad_0C[0x0D];
     u8 state_19;
     u8 pad_1A[0x0A];
-    Fn800CBBBCActor *actor_24;
-} Fn800CBBBCTask;
+    SpawnedParticleGridTaskActor *actor_24;
+} SpawnedParticleGridTaskTask;
 
 extern f32 lbl_80349270;
 extern const f32 lbl_80349260;
 
 extern s32 game_rand(void);
 extern void *ground_probe_state_new(s32 arg0, s32 arg1, s32 arg2);
-extern void particle_grid_move_and_release(Fn800CBBBCActor *actor);
-extern void particle_grid_move_draw(Fn800CBBBCActor *actor);
-extern void particle_grid_allocate_sphere(Fn800CBBBCActor *actor);
-extern s32 fade_layer_object_shown(Fn800CBBBCActor *actor);
-extern void route_object_draw_plain_wrapped(Fn800CBBBCActor *actor);
+extern void particle_grid_move_and_release(SpawnedParticleGridTaskActor *actor);
+extern void particle_grid_move_draw(SpawnedParticleGridTaskActor *actor);
+extern void particle_grid_allocate_sphere(SpawnedParticleGridTaskActor *actor);
+extern s32 fade_layer_object_shown(SpawnedParticleGridTaskActor *actor);
+extern void route_object_draw_plain_wrapped(SpawnedParticleGridTaskActor *actor);
 extern void arena_free_list0_clone(void *resource);
-extern void route_task_release(Fn800CBBBCTask *task);
+extern void route_task_release(SpawnedParticleGridTaskTask *task);
 
 /* Matching-only ordering for the shared pool at 80349278; the configured
  * relinker discards these helpers and duplicate literals. */
@@ -119,13 +119,13 @@ static f32 order_fade_step(void) { return 1.0f / 30.0f; }
 /* Task for spawn kind 1 (spawner_emit_particles): a particle grid actor built by
  * particle_grid_allocate_sphere from the key-4 spec at +0x268. State 1 runs until the first
  * particle countdown starts, state 2 until count_1FC reaches 0. */
-void spawned_particle_grid_task(Fn800CBBBCTask *task)
+void spawned_particle_grid_task(SpawnedParticleGridTaskTask *task)
 {
-    Fn800CBBBCActor *actor;
-    Fn800CBBBCSpec *spec;
-    Fn800CBBBCOwner *owner;
-    Fn800CBBBCList *list;
-    Fn800CBBBCEntry *entry;
+    SpawnedParticleGridTaskActor *actor;
+    SpawnedParticleGridTaskSpec *spec;
+    SpawnedParticleGridTaskOwner *owner;
+    SpawnedParticleGridTaskList *list;
+    SpawnedParticleGridTaskEntry *entry;
     s32 index;
 
     actor = task->actor_24;

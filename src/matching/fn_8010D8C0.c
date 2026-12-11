@@ -3,42 +3,42 @@ typedef signed int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn8010D8C0Vec3 {
+typedef struct ShipOrbitingFollowerTaskVec3 {
     f32 x;
     f32 y;
     f32 z;
-} Fn8010D8C0Vec3;
+} ShipOrbitingFollowerTaskVec3;
 
-typedef struct Fn8010D8C0Params {
+typedef struct ShipOrbitingFollowerTaskParams {
     u8 pad_00[0x2C];
     u32 orbit_2C;
     u32 lift_30;
     u32 pull_34;
-} Fn8010D8C0Params;
+} ShipOrbitingFollowerTaskParams;
 
-typedef struct Fn8010D8C0Source {
+typedef struct ShipOrbitingFollowerTaskSource {
     u8 pad_00[0x10];
-    Fn8010D8C0Params *params_10;
-} Fn8010D8C0Source;
+    ShipOrbitingFollowerTaskParams *params_10;
+} ShipOrbitingFollowerTaskSource;
 
-typedef struct Fn8010D8C0Ship {
+typedef struct ShipOrbitingFollowerTaskShip {
     u8 pad_000[0x38];
     f32 position_38[3];
     u8 pad_044[4];
     s32 yaw_48;
     u8 pad_04C[0x78];
     s32 heading_C4;
-} Fn8010D8C0Ship;
+} ShipOrbitingFollowerTaskShip;
 
-typedef struct Fn8010D8C0Route {
+typedef struct ShipOrbitingFollowerTaskRoute {
     u8 pad_000[0x38];
-    Fn8010D8C0Vec3 position_38;
+    ShipOrbitingFollowerTaskVec3 position_38;
     u8 pad_044[4];
     s32 yaw_48;
     u8 pad_04C[0xB4];
     void *model_100;
     u8 pad_104[0xC4];
-    Fn8010D8C0Source *source_1C8;
+    ShipOrbitingFollowerTaskSource *source_1C8;
     u8 pad_1CC[0x40];
     s32 angle_20C;
     u32 orbit_210;
@@ -48,33 +48,33 @@ typedef struct Fn8010D8C0Route {
     u8 pad_248[4];
     f32 drift_24C[3];
     f32 pull_258;
-} Fn8010D8C0Route;
+} ShipOrbitingFollowerTaskRoute;
 
-typedef struct Fn8010D8C0Task {
+typedef struct ShipOrbitingFollowerTaskTask {
     u8 pad_00[0x19];
     u8 state_19;
     u8 pad_1A[0x0A];
-    Fn8010D8C0Route *route_24;
-} Fn8010D8C0Task;
+    ShipOrbitingFollowerTaskRoute *route_24;
+} ShipOrbitingFollowerTaskTask;
 
-extern Fn8010D8C0Ship *player_actor;
+extern ShipOrbitingFollowerTaskShip *player_actor;
 extern s32 player_ship_placed;
 
 extern void *memcpy(void *destination, const void *source, u32 size);
 extern void texture_cache_register_list(void *model);
 extern void texture_cache_release_list(void *model, s32 mode);
-extern void actor_script_state_create(Fn8010D8C0Task *task);
-extern s32 actor_poll_sync_record(Fn8010D8C0Route *route);
-extern s32 script_actor_step(Fn8010D8C0Route *route);
-extern void route_object_draw_with_textures(Fn8010D8C0Route *route);
-extern void actor_script_state_free(Fn8010D8C0Route *route);
-extern void route_task_release(Fn8010D8C0Task *task);
+extern void actor_script_state_create(ShipOrbitingFollowerTaskTask *task);
+extern s32 actor_poll_sync_record(ShipOrbitingFollowerTaskRoute *route);
+extern s32 script_actor_step(ShipOrbitingFollowerTaskRoute *route);
+extern void route_object_draw_with_textures(ShipOrbitingFollowerTaskRoute *route);
+extern void actor_script_state_free(ShipOrbitingFollowerTaskRoute *route);
+extern void route_task_release(ShipOrbitingFollowerTaskTask *task);
 extern f32 angle_cosine_16bit(s32 angle);
 extern f32 angle_sine_16bit(s32 angle);
 
-void ship_orbiting_follower_task(Fn8010D8C0Task *task)
+void ship_orbiting_follower_task(ShipOrbitingFollowerTaskTask *task)
 {
-    Fn8010D8C0Route *route;
+    ShipOrbitingFollowerTaskRoute *route;
     f32 anchor[3];
     f32 scaled[3];
     f32 orbit;

@@ -1,40 +1,40 @@
 typedef signed char s8;
 typedef signed short s16;
 
-typedef struct Fn8003FE54Payload {
+typedef struct BattleSoundIdFromCommandTablePayload {
     char pad_00[0x24];
     s16 value_24;
     s16 value_26;
     s16 value_28;
-} Fn8003FE54Payload;
+} BattleSoundIdFromCommandTablePayload;
 
-typedef struct Fn8003FE54Record {
+typedef struct BattleSoundIdFromCommandTableRecord {
     char pad_00[0x0C];
-    Fn8003FE54Payload *payload;
-} Fn8003FE54Record;
+    BattleSoundIdFromCommandTablePayload *payload;
+} BattleSoundIdFromCommandTableRecord;
 
-typedef struct Fn8003FE54Data {
+typedef struct BattleSoundIdFromCommandTableData {
     char pad_00[0x30];
-    Fn8003FE54Record *records;
-} Fn8003FE54Data;
+    BattleSoundIdFromCommandTableRecord *records;
+} BattleSoundIdFromCommandTableData;
 
-typedef struct Fn8003FE54Middle {
+typedef struct BattleSoundIdFromCommandTableMiddle {
     char pad_00[0x10];
-    Fn8003FE54Data *data_10;
-} Fn8003FE54Middle;
+    BattleSoundIdFromCommandTableData *data_10;
+} BattleSoundIdFromCommandTableMiddle;
 
-typedef struct Fn8003FE54Object {
+typedef struct BattleSoundIdFromCommandTableObject {
     char pad_00[0x24];
-    Fn8003FE54Middle *middle_24;
-} Fn8003FE54Object;
+    BattleSoundIdFromCommandTableMiddle *middle_24;
+} BattleSoundIdFromCommandTableObject;
 
-extern int battle_match_table_find(Fn8003FE54Record *, int, int, s16, s16, s8,
-                       Fn8003FE54Record **);
+extern int battle_match_table_find(BattleSoundIdFromCommandTableRecord *, int, int, s16, s16, s8,
+                       BattleSoundIdFromCommandTableRecord **);
 extern s16 battle_action_sound_ids[];
 
-int battle_sound_id_from_command_table(Fn8003FE54Object *object, int mode) {
-    Fn8003FE54Record *record;
-    Fn8003FE54Payload *payload;
+int battle_sound_id_from_command_table(BattleSoundIdFromCommandTableObject *object, int mode) {
+    BattleSoundIdFromCommandTableRecord *record;
+    BattleSoundIdFromCommandTablePayload *payload;
     s8 mode8 = (s8)mode;
     s16 index;
 

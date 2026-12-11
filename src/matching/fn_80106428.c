@@ -4,26 +4,26 @@ typedef unsigned char u8;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn80106428Task Fn80106428Task;
-typedef struct Fn80106428Record Fn80106428Record;
-typedef struct Fn80106428Resource Fn80106428Resource;
-typedef struct Fn80106428Data Fn80106428Data;
-typedef struct Fn80106428Container Fn80106428Container;
-typedef struct Fn80106428Animation Fn80106428Animation;
+typedef struct RouteIdleWanderTaskTask RouteIdleWanderTaskTask;
+typedef struct RouteIdleWanderTaskRecord RouteIdleWanderTaskRecord;
+typedef struct RouteIdleWanderTaskResource RouteIdleWanderTaskResource;
+typedef struct RouteIdleWanderTaskData RouteIdleWanderTaskData;
+typedef struct RouteIdleWanderTaskContainer RouteIdleWanderTaskContainer;
+typedef struct RouteIdleWanderTaskAnimation RouteIdleWanderTaskAnimation;
 
-typedef struct Fn80106428Point {
+typedef struct RouteIdleWanderTaskPoint {
     s16 x;
     s16 y;
-} Fn80106428Point;
+} RouteIdleWanderTaskPoint;
 
-struct Fn80106428Task {
+struct RouteIdleWanderTaskTask {
     u8 pad_00[0x19];
     u8 state_19;
     u8 pad_1A[0x0A];
-    Fn80106428Record *record_24;
+    RouteIdleWanderTaskRecord *record_24;
 };
 
-struct Fn80106428Data {
+struct RouteIdleWanderTaskData {
     s32 frame_00;
     u8 pad_04[0x24];
     s32 kind_28;
@@ -34,29 +34,29 @@ struct Fn80106428Data {
     s32 table_3C;
 };
 
-struct Fn80106428Container {
+struct RouteIdleWanderTaskContainer {
     u8 pad_00[0x10];
-    Fn80106428Data *data_10;
+    RouteIdleWanderTaskData *data_10;
     u8 pad_14[0x0C];
     void *resource_20;
 };
 
-struct Fn80106428Resource {
+struct RouteIdleWanderTaskResource {
     u8 pad_00[0x08];
     void *field_08;
 };
 
-struct Fn80106428Animation {
+struct RouteIdleWanderTaskAnimation {
     u8 pad_00[0x04];
     s32 value_04;
     s32 state_08;
 };
 
-struct Fn80106428Record {
+struct RouteIdleWanderTaskRecord {
     u8 pad_000[0xEC];
     void *handle_EC;
     u8 pad_0F0[0x10];
-    Fn80106428Resource *resource_100;
+    RouteIdleWanderTaskResource *resource_100;
     u8 pad_104[0x6A];
     s16 half_16E;
     u8 pad_170[0x10];
@@ -68,9 +68,9 @@ struct Fn80106428Record {
     s32 value_198;
     u8 pad_19C[0x10];
     void *resource_1AC;
-    Fn80106428Animation *animation_1B0;
+    RouteIdleWanderTaskAnimation *animation_1B0;
     u8 pad_1B4[0x14];
-    Fn80106428Container *container_1C8;
+    RouteIdleWanderTaskContainer *container_1C8;
 };
 
 extern const f32 lbl_80349B34;
@@ -78,31 +78,31 @@ extern const f32 lbl_80349B70;
 extern const f32 lbl_80349B90;
 __declspec(section ".sdata") extern const char uv_manager[];
 
-extern s32 route_controller_record20_active(Fn80106428Record *record);
-extern s32 route_record100_active(Fn80106428Record *record);
-extern s32 route_parameter_count_above(Fn80106428Record *record, s32 index);
-extern s32 route_parameter_count_at_least(Fn80106428Record *record, s32 index);
-extern void *actor_record_motion_entry(Fn80106428Record *record, s32 index);
-extern f32 route_table_value_fraction_twin(Fn80106428Record *record, s32 index);
-extern void actor_script_state_create(Fn80106428Task *task);
-extern void ship_route_select_pointer(Fn80106428Record *record, s32 index);
-extern s32 script_actor_step(Fn80106428Record *record);
-extern void route_object_restart_frame_animation(Fn80106428Record *record, s16 index);
-extern void route_update_detailed_draw_and_animate(Fn80106428Record *record);
-extern void actor_script_state_free(Fn80106428Record *record);
+extern s32 route_controller_record20_active(RouteIdleWanderTaskRecord *record);
+extern s32 route_record100_active(RouteIdleWanderTaskRecord *record);
+extern s32 route_parameter_count_above(RouteIdleWanderTaskRecord *record, s32 index);
+extern s32 route_parameter_count_at_least(RouteIdleWanderTaskRecord *record, s32 index);
+extern void *actor_record_motion_entry(RouteIdleWanderTaskRecord *record, s32 index);
+extern f32 route_table_value_fraction_twin(RouteIdleWanderTaskRecord *record, s32 index);
+extern void actor_script_state_create(RouteIdleWanderTaskTask *task);
+extern void ship_route_select_pointer(RouteIdleWanderTaskRecord *record, s32 index);
+extern s32 script_actor_step(RouteIdleWanderTaskRecord *record);
+extern void route_object_restart_frame_animation(RouteIdleWanderTaskRecord *record, s16 index);
+extern void route_update_detailed_draw_and_animate(RouteIdleWanderTaskRecord *record);
+extern void actor_script_state_free(RouteIdleWanderTaskRecord *record);
 extern void texture_slot_free_allocation(void *animation);
 extern void texture_slot_release(const char *pool, void *resource);
 extern void texture_cache_register_list(void *resource);
 extern void texture_cache_release_list(void *resource, s32 mode);
 extern s32 game_rand(void);
-extern void route_task_release(Fn80106428Task *task);
-extern s32 route_object_start_texture_animation(Fn80106428Record *record, Fn80106428Point *point,
+extern void route_task_release(RouteIdleWanderTaskTask *task);
+extern s32 route_object_start_texture_animation(RouteIdleWanderTaskRecord *record, RouteIdleWanderTaskPoint *point,
                        s32 frame, s32 step, void *table, void *resource);
-extern void route_object_draw_plain_wrapped(Fn80106428Record *record);
+extern void route_object_draw_plain_wrapped(RouteIdleWanderTaskRecord *record);
 
-void route_idle_wander_task(Fn80106428Task *task) {
-    Fn80106428Record *record;
-    Fn80106428Point point;
+void route_idle_wander_task(RouteIdleWanderTaskTask *task) {
+    RouteIdleWanderTaskRecord *record;
+    RouteIdleWanderTaskPoint point;
     s32 parameter;
     s32 step;
     s32 table;
@@ -160,7 +160,7 @@ state_0:
     if (record != 0) {
         if (&point != 0) {
             if (route_parameter_count_above(record, 0x0B) != 0 && route_parameter_count_above(record, 0x0C) != 0) {
-                Fn80106428Data *point_data;
+                RouteIdleWanderTaskData *point_data;
 
                 point_data = record->container_1C8->data_10;
                 point.x = point_data->point_x_30;

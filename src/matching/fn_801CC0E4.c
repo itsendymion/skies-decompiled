@@ -1,30 +1,30 @@
 typedef int s32;
 
-typedef struct Fn801CC0E4Owner {
+typedef struct FileRequestCancelOwnerOwner {
     char pad_00[0x4];
     void *field_04;
-} Fn801CC0E4Owner;
+} FileRequestCancelOwnerOwner;
 
-typedef struct Fn801CC0E4Node {
+typedef struct FileRequestCancelOwnerNode {
     char pad_00[0x4];
     void *field_04;
     char pad_08[0x8];
     s32 field_10;
     char pad_14[0xC];
     s32 field_20;
-    Fn801CC0E4Owner *owner_24;
+    FileRequestCancelOwnerOwner *owner_24;
     char pad_28[0x8];
-    struct Fn801CC0E4Node *next_30;
-} Fn801CC0E4Node;
+    struct FileRequestCancelOwnerNode *next_30;
+} FileRequestCancelOwnerNode;
 
 extern const char lbl_802C41D0[];
-extern Fn801CC0E4Node *file_request_queue;
+extern FileRequestCancelOwnerNode *file_request_queue;
 __declspec(section ".sdata2") extern const char lbl_8034BD08[];
 
 extern void loader_cancel(void *arg0);
 extern void file_request_pump_queue(void);
 extern void boot_report_fatal_error(const char *file, int line, const char *message, ...);
-extern void arena_free_list2(Fn801CC0E4Owner *arg0);
+extern void arena_free_list2(FileRequestCancelOwnerOwner *arg0);
 extern void arena_free_list0_clone(void *arg0);
 
 /*
@@ -33,8 +33,8 @@ extern void arena_free_list0_clone(void *arg0);
  * queue once, then frees its data buffer and the owner itself.
  */
 #pragma optimize_for_size on
-void file_request_cancel_owner(Fn801CC0E4Owner *arg0) {
-    Fn801CC0E4Node *node;
+void file_request_cancel_owner(FileRequestCancelOwnerOwner *arg0) {
+    FileRequestCancelOwnerNode *node;
 
     if (arg0 == 0) {
         boot_report_fatal_error(lbl_8034BD08, 0x2C7, lbl_802C41D0);

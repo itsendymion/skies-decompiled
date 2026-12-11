@@ -3,7 +3,7 @@ typedef unsigned short u16;
 typedef signed int s32;
 typedef float f32;
 
-typedef struct Fn801B54D4Payload24 {
+typedef struct ShopStatComparisonCreatePayload24 {
     u8 mode;
     u8 pad_01[3];
     u16 field_04;
@@ -11,9 +11,9 @@ typedef struct Fn801B54D4Payload24 {
     s32 field_08;
     s32 field_0c;
     s32 field_10;
-} Fn801B54D4Payload24;
+} ShopStatComparisonCreatePayload24;
 
-typedef struct Fn801B54D4Payload28 {
+typedef struct ShopStatComparisonCreatePayload28 {
     f32 field_00;
     f32 field_04;
     f32 field_08;
@@ -27,16 +27,16 @@ typedef struct Fn801B54D4Payload28 {
     u8 pad_41[0x11];
     u16 field_52;
     u16 field_54;
-} Fn801B54D4Payload28;
+} ShopStatComparisonCreatePayload28;
 
-typedef struct Fn801B54D4Task {
+typedef struct ShopStatComparisonCreateTask {
     u8 pad_00[0x24];
-    Fn801B54D4Payload24 *payload24;
-    Fn801B54D4Payload28 *payload28;
-    Fn801B54D4Payload28 *payload2c;
+    ShopStatComparisonCreatePayload24 *payload24;
+    ShopStatComparisonCreatePayload28 *payload28;
+    ShopStatComparisonCreatePayload28 *payload2c;
     u8 pad_30[0x0c];
     void *payload3c;
-} Fn801B54D4Task;
+} ShopStatComparisonCreateTask;
 
 extern const f32 lbl_8034B878;
 extern const f32 lbl_8034B8F4;
@@ -44,16 +44,16 @@ extern const f32 lbl_8034B900;
 extern const f32 lbl_8034B9EC;
 extern const f32 lbl_8034B9F0;
 
-extern Fn801B54D4Task *task_create_after_parent(
-    Fn801B54D4Task *parent,
-    void (*callback)(Fn801B54D4Task *)
+extern ShopStatComparisonCreateTask *task_create_after_parent(
+    ShopStatComparisonCreateTask *parent,
+    void (*callback)(ShopStatComparisonCreateTask *)
 );
 extern void *arena_allocate_counted_flagged_list0(s32 count, s32 size);
-extern void shop_stat_comparison_task(Fn801B54D4Task *task);
-extern void panel_record_reset_to_lower(Fn801B54D4Payload28 *payload);
+extern void shop_stat_comparison_task(ShopStatComparisonCreateTask *task);
+extern void panel_record_reset_to_lower(ShopStatComparisonCreatePayload28 *payload);
 
-Fn801B54D4Task *shop_stat_comparison_create(Fn801B54D4Task *parent) {
-    Fn801B54D4Task *task;
+ShopStatComparisonCreateTask *shop_stat_comparison_create(ShopStatComparisonCreateTask *parent) {
+    ShopStatComparisonCreateTask *task;
 
     task = task_create_after_parent(parent, shop_stat_comparison_task);
     task->payload24 = arena_allocate_counted_flagged_list0(1, 0x58);

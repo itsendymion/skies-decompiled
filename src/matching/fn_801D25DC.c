@@ -2,35 +2,35 @@ typedef signed short s16;
 typedef signed int s32;
 typedef float f32;
 
-typedef struct Vec3f801D25DC {
+typedef struct ModelProbeStoreMatricesVec3f {
     f32 x;
     f32 y;
     f32 z;
-} Vec3f801D25DC;
+} ModelProbeStoreMatricesVec3f;
 
-typedef struct Fn801D25DCNode Fn801D25DCNode;
+typedef struct ModelProbeStoreMatricesNode ModelProbeStoreMatricesNode;
 
-struct Fn801D25DCNode {
+struct ModelProbeStoreMatricesNode {
     void *value_00;
     s16 field_04;
     s16 selector_06;
-    Vec3f801D25DC position_08;
+    ModelProbeStoreMatricesVec3f position_08;
     s32 rotation_14[3];
-    Vec3f801D25DC scale_20;
-    Fn801D25DCNode *child_2C;
-    Fn801D25DCNode *next_30;
+    ModelProbeStoreMatricesVec3f scale_20;
+    ModelProbeStoreMatricesNode *child_2C;
+    ModelProbeStoreMatricesNode *next_30;
 };
 
 extern void render_matrix_push(void);
 extern void light_bank1_to_view_space(void);
 extern void light_bank2_to_view_space(void);
-extern void render_matrix_current_translate(Vec3f801D25DC *position);
+extern void render_matrix_current_translate(ModelProbeStoreMatricesVec3f *position);
 extern void render_matrix_current_rotate_euler(s32 *rotation, s32 repeat_z);
-extern void render_matrix_current_scale(Vec3f801D25DC *scale);
+extern void render_matrix_current_scale(ModelProbeStoreMatricesVec3f *scale);
 extern void render_matrix_copy_current_out(void *transform);
 extern void render_matrix_pop(void);
 
-void model_probe_store_matrices(Fn801D25DCNode *node) {
+void model_probe_store_matrices(ModelProbeStoreMatricesNode *node) {
     render_matrix_push();
     light_bank1_to_view_space();
     light_bank2_to_view_space();

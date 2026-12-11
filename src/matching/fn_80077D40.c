@@ -1,23 +1,23 @@
 typedef signed char s8;
 typedef signed short s16;
 
-typedef struct Entry80077D40 {
+typedef struct BattleIdTableReleaseEntry {
     s16 id;
     s8 count;
     unsigned char pad_03;
-} Entry80077D40;
+} BattleIdTableReleaseEntry;
 
-typedef struct State80077D40 {
+typedef struct BattleIdTableReleaseState {
     unsigned char pad_00[0x38];
-    Entry80077D40 entries[0x50];
-} State80077D40;
+    BattleIdTableReleaseEntry entries[0x50];
+} BattleIdTableReleaseState;
 
-extern State80077D40 *party_spirit;
+extern BattleIdTableReleaseState *party_spirit;
 
 void battle_id_table_release(s16 id)
 {
-    Entry80077D40 *cursor;
-    Entry80077D40 *base;
+    BattleIdTableReleaseEntry *cursor;
+    BattleIdTableReleaseEntry *base;
     int i;
 
     base = party_spirit->entries;

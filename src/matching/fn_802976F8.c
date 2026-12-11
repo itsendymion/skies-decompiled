@@ -3,7 +3,7 @@ typedef unsigned int u32;
 typedef unsigned short u16;
 typedef unsigned char u8;
 
-typedef struct Fn802976F8State {
+typedef struct RenderTextureFormatAndSizeState {
     u32 type;
     u32 field_04;
     u32 field_08;
@@ -11,11 +11,11 @@ typedef struct Fn802976F8State {
     u32 height;
     u32 offset;
     u32 field_18;
-} Fn802976F8State;
+} RenderTextureFormatAndSizeState;
 
 extern u32 fn_8024FBAC(u16 width, u16 height, u32 format, u32 mipmap, u32 max_lod);
 
-s32 render_texture_format_and_size(Fn802976F8State *state, u32 width, u32 height, u32 flags) {
+s32 render_texture_format_and_size(RenderTextureFormatAndSizeState *state, u32 width, u32 height, u32 flags) {
     u32 zero = 0;
     u32 format = 0;
     u32 packed;

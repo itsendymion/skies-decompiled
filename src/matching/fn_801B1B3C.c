@@ -4,11 +4,11 @@ typedef unsigned int u32;
 typedef signed int s32;
 typedef float f32;
 
-typedef struct Fn801B1B3CPayload24 {
+typedef struct ShopDrawFiveRowPanelPayload24 {
     u8 mode;
-} Fn801B1B3CPayload24;
+} ShopDrawFiveRowPanelPayload24;
 
-typedef struct Fn801B1B3CPayload28 {
+typedef struct ShopDrawFiveRowPanelPayload28 {
     f32 field_00;
     f32 field_04;
     f32 field_08;
@@ -20,9 +20,9 @@ typedef struct Fn801B1B3CPayload28 {
     u8 pad_24[0x10];
     f32 field_34;
     f32 field_38;
-} Fn801B1B3CPayload28;
+} ShopDrawFiveRowPanelPayload28;
 
-typedef struct Fn801B1B3CPayload30 {
+typedef struct ShopDrawFiveRowPanelPayload30 {
     f32 field_00;
     f32 field_04;
     f32 field_08;
@@ -35,9 +35,9 @@ typedef struct Fn801B1B3CPayload30 {
     u16 field_1c;
     u8 field_1e;
     u8 field_1f;
-} Fn801B1B3CPayload30;
+} ShopDrawFiveRowPanelPayload30;
 
-typedef struct Fn801B1B3CPayload38 {
+typedef struct ShopDrawFiveRowPanelPayload38 {
     f32 field_00;
     f32 field_04;
     u16 field_08;
@@ -48,25 +48,25 @@ typedef struct Fn801B1B3CPayload38 {
     u16 field_12;
     u16 field_14;
     u16 field_16;
-} Fn801B1B3CPayload38;
+} ShopDrawFiveRowPanelPayload38;
 
-typedef struct Fn801B1B3CTask {
+typedef struct ShopDrawFiveRowPanelTask {
     u8 pad_00[0x18];
     u8 flags_18;
     u8 state_19;
     u8 pad_1a[0x0a];
-    Fn801B1B3CPayload24 *payload_24;
-    Fn801B1B3CPayload28 *payload_28;
+    ShopDrawFiveRowPanelPayload24 *payload_24;
+    ShopDrawFiveRowPanelPayload28 *payload_28;
     u32 field_2c;
-    Fn801B1B3CPayload30 *payload_30;
+    ShopDrawFiveRowPanelPayload30 *payload_30;
     u8 pad_34[0x04];
-    Fn801B1B3CPayload38 *payload_38;
-} Fn801B1B3CTask;
+    ShopDrawFiveRowPanelPayload38 *payload_38;
+} ShopDrawFiveRowPanelTask;
 
-typedef struct Fn801B1B3CEntry {
+typedef struct ShopDrawFiveRowPanelEntry {
     void *field_00;
     void *field_04;
-} Fn801B1B3CEntry;
+} ShopDrawFiveRowPanelEntry;
 
 extern s32 reset_in_progress;
 extern char lbl_803082D0[];
@@ -78,26 +78,26 @@ static const f32 lbl_8034B8F8 = 0.7f;
 static const f32 lbl_8034B998 = -42.75f;
 static const f32 lbl_8034B99C = 0.25f;
 
-extern void panel_record_step(Fn801B1B3CPayload28 *payload);
+extern void panel_record_step(ShopDrawFiveRowPanelPayload28 *payload);
 extern void menu_sprites_draw_run(void *arg0, const void *arg1, const void *arg2,
                         f32 arg3, f32 arg4, f32 arg5, void *arg6);
 extern void menu_sprites_draw_placed_list(void *arg0, const void *arg1, s32 arg2,
                         f32 arg3, f32 arg4, f32 arg5,
                         void *arg6, u8 arg7);
-extern void panel_record_empty_stub(Fn801B1B3CTask *task);
-extern void menu_panel_draw_anchor_marker(Fn801B1B3CTask *task);
-extern void shop_draw_item_list_page(Fn801B1B3CTask *task);
+extern void panel_record_empty_stub(ShopDrawFiveRowPanelTask *task);
+extern void menu_panel_draw_anchor_marker(ShopDrawFiveRowPanelTask *task);
+extern void shop_draw_item_list_page(ShopDrawFiveRowPanelTask *task);
 extern s32 shop_has_items(void);
 extern u16 shop_item_count_by_category(u32 value);
 extern f32 angle_cosine_16bit(s32 angle);
 
-void shop_draw_five_row_panel(Fn801B1B3CTask *self) {
-    Fn801B1B3CPayload30 *state;
-    Fn801B1B3CPayload28 *payload;
+void shop_draw_five_row_panel(ShopDrawFiveRowPanelTask *self) {
+    ShopDrawFiveRowPanelPayload30 *state;
+    ShopDrawFiveRowPanelPayload28 *payload;
     void *renderer;
     const char *base;
-    const Fn801B1B3CEntry *entries;
-    const Fn801B1B3CEntry *loop_entries;
+    const ShopDrawFiveRowPanelEntry *entries;
+    const ShopDrawFiveRowPanelEntry *loop_entries;
     f32 row_spacing;
     f32 row_position;
     s32 index;
@@ -130,7 +130,7 @@ void shop_draw_five_row_panel(Fn801B1B3CTask *self) {
         row_position = self->payload_28->field_00 + lbl_8034B998;
         if (shop_has_items() != 0) {
             state = self->payload_30;
-            entries = (const Fn801B1B3CEntry *)(base + 0x8ec);
+            entries = (const ShopDrawFiveRowPanelEntry *)(base + 0x8ec);
             menu_sprites_draw_run(
                 renderer,
                 entries[state->field_1c].field_00,
@@ -141,7 +141,7 @@ void shop_draw_five_row_panel(Fn801B1B3CTask *self) {
                 &self->payload_28->field_04);
 
             row_spacing = lbl_8034B99C;
-            loop_entries = (const Fn801B1B3CEntry *)(base + 0x8ec);
+            loop_entries = (const ShopDrawFiveRowPanelEntry *)(base + 0x8ec);
             row_position -= row_spacing;
             for (index = 0; index < 5; index++) {
                 if (self->payload_30->field_1c != index && shop_item_count_by_category((u16)index) != 0) {

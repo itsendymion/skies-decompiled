@@ -4,7 +4,7 @@ typedef signed int s32;
 typedef unsigned short u16;
 typedef unsigned int u32;
 
-typedef struct Fn80210860Object {
+typedef struct ScriptSlotObjectPostObject {
     u32 field_00;
     u8 pad_04[4];
     u16 field_08;
@@ -16,39 +16,39 @@ typedef struct Fn80210860Object {
     u8 pad_1A[2];
     u32 slot;
     u8 pad_20[0x24];
-} Fn80210860Object;
+} ScriptSlotObjectPostObject;
 
-typedef struct Fn80210860Destination {
+typedef struct ScriptSlotObjectPostDestination {
     u8 pad_00[8];
     void *handle;
-    Fn80210860Object *object_0C;
+    ScriptSlotObjectPostObject *object_0C;
     u8 pad_10[0x10];
     u32 type;
     u32 identifier;
     u32 taggedId;
-    Fn80210860Object *object_2C;
-    Fn80210860Object *object_30;
-} Fn80210860Destination;
+    ScriptSlotObjectPostObject *object_2C;
+    ScriptSlotObjectPostObject *object_30;
+} ScriptSlotObjectPostDestination;
 
-typedef struct Fn80210860Global {
+typedef struct ScriptSlotObjectPostGlobal {
     u8 pad_00[8];
     s16 nextId;
-} Fn80210860Global;
+} ScriptSlotObjectPostGlobal;
 
-extern Fn80210860Global field_script_state;
+extern ScriptSlotObjectPostGlobal field_script_state;
 extern char lbl_802D6670[];
 extern char lbl_802D6694[];
-extern Fn80210860Object *arena_allocate_counted_list0(u32 count, u32 size);
+extern ScriptSlotObjectPostObject *arena_allocate_counted_list0(u32 count, u32 size);
 extern s16 script_slot_reserve(u32 identifier);
 extern s16 script_slot_find_by_id(u32 identifier);
 extern void debug_print_compiled_out(char *format, ...);
 extern void *field_message_post(u32 type, u32 identifier, u32 taggedId,
-                         Fn80210860Object *object);
+                         ScriptSlotObjectPostObject *object);
 
-Fn80210860Object *script_slot_object_post(Fn80210860Destination *destination,
+ScriptSlotObjectPostObject *script_slot_object_post(ScriptSlotObjectPostDestination *destination,
                               u32 identifier)
 {
-    Fn80210860Object *object;
+    ScriptSlotObjectPostObject *object;
     u32 taggedId;
     s32 slot;
 

@@ -4,7 +4,7 @@ typedef signed int s32;
 typedef unsigned char u8;
 typedef unsigned int u32;
 
-typedef struct Fn800221FCState {
+typedef struct BattleActorChooseAndQueueCommandState {
     s8 id_00;
     u8 pad_01[3];
     u8 turn_04;
@@ -44,19 +44,19 @@ typedef struct Fn800221FCState {
     s16 queued_alternate_20E;
     s16 queued_target_210;
     s16 queued_target_212;
-} Fn800221FCState;
+} BattleActorChooseAndQueueCommandState;
 
-typedef struct Fn800221FCInner {
+typedef struct BattleActorChooseAndQueueCommandInner {
     u8 pad_00[0x4C];
-    Fn800221FCState *state_4C;
-} Fn800221FCInner;
+    BattleActorChooseAndQueueCommandState *state_4C;
+} BattleActorChooseAndQueueCommandInner;
 
-typedef struct Fn800221FCObject {
+typedef struct BattleActorChooseAndQueueCommandObject {
     u8 pad_00[0x24];
-    Fn800221FCInner *inner_24;
-} Fn800221FCObject;
+    BattleActorChooseAndQueueCommandInner *inner_24;
+} BattleActorChooseAndQueueCommandObject;
 
-typedef struct Fn800221FCStatus {
+typedef struct BattleActorChooseAndQueueCommandStatus {
     s32 rank_00;
     u8 turn_04;
     u8 pad_05;
@@ -64,35 +64,35 @@ typedef struct Fn800221FCStatus {
     u8 pad_08;
     u8 flag_09;
     u8 pad_0A[6];
-} Fn800221FCStatus;
+} BattleActorChooseAndQueueCommandStatus;
 
-typedef struct Fn800221FCGlobal {
+typedef struct BattleActorChooseAndQueueCommandGlobal {
     u8 pad_00[0x68];
     void *resource_68;
-} Fn800221FCGlobal;
+} BattleActorChooseAndQueueCommandGlobal;
 
-extern Fn800221FCStatus battle_slots[];
-extern Fn800221FCObject *battle_character_tasks[14];
-extern Fn800221FCGlobal battle_state;
+extern BattleActorChooseAndQueueCommandStatus battle_slots[];
+extern BattleActorChooseAndQueueCommandObject *battle_character_tasks[14];
+extern BattleActorChooseAndQueueCommandGlobal battle_state;
 extern s32 current_battle_phase;
 extern void *battle_resource_registry;
 
 extern s32 battle_slot_status_bits(s8 player_id, s32 mask);
 extern s16 battle_selector_result_code(u32 type, u32 *flags);
-extern s32 battle_actor_may_start_action(Fn800221FCObject *object, s16 mode);
-extern s16 battle_actor_find_record_with_callback(Fn800221FCInner *inner, s32 type, s32 alternate, s32 arg3);
-extern void battle_actor_substitute_action(s16 *type, s16 *alternate, Fn800221FCObject *object);
-extern s32 battle_character_must_change_motion(Fn800221FCState *state, s16 entry_index, s16 type, s16 alternate);
-extern void battle_actor_derive_request_bits(Fn800221FCObject *object);
+extern s32 battle_actor_may_start_action(BattleActorChooseAndQueueCommandObject *object, s16 mode);
+extern s16 battle_actor_find_record_with_callback(BattleActorChooseAndQueueCommandInner *inner, s32 type, s32 alternate, s32 arg3);
+extern void battle_actor_substitute_action(s16 *type, s16 *alternate, BattleActorChooseAndQueueCommandObject *object);
+extern s32 battle_character_must_change_motion(BattleActorChooseAndQueueCommandState *state, s16 entry_index, s16 type, s16 alternate);
+extern void battle_actor_derive_request_bits(BattleActorChooseAndQueueCommandObject *object);
 extern u32 battle_route_key_classify(s16 type, s16 alternate);
 extern s32 battle_selection_pair_resolved(s16 *id, s16 *other);
 extern void battle_resources_finish_cleanup(void);
-extern s32 battle_action_collect_candidates(Fn800221FCObject *object, void *entries, s16 arg2, s16 arg3);
+extern s32 battle_action_collect_candidates(BattleActorChooseAndQueueCommandObject *object, void *entries, s16 arg2, s16 arg3);
 extern void battle_start_character_file_loader(void);
-extern void battle_character_history_push(Fn800221FCState *state, s8 value);
-extern s8 battle_actor_classify_state_record(Fn800221FCState *state);
+extern void battle_character_history_push(BattleActorChooseAndQueueCommandState *state, s8 value);
+extern s8 battle_actor_classify_state_record(BattleActorChooseAndQueueCommandState *state);
 
-static inline s16 rank_kind(Fn800221FCState *state, s16 kind, s32 rank)
+static inline s16 rank_kind(BattleActorChooseAndQueueCommandState *state, s16 kind, s32 rank)
 {
     if (state->id_00 >= 12) {
         return kind;
@@ -114,7 +114,7 @@ static inline s16 rank_kind(Fn800221FCState *state, s16 kind, s32 rank)
     }
 }
 
-static inline s16 choose_kind(Fn800221FCState *state, s16 kind)
+static inline s16 choose_kind(BattleActorChooseAndQueueCommandState *state, s16 kind)
 {
     s32 rank;
 
@@ -134,12 +134,12 @@ static inline s16 choose_kind(Fn800221FCState *state, s16 kind)
     return kind;
 }
 
-static inline Fn800221FCObject *find_actor(s32 id)
+static inline BattleActorChooseAndQueueCommandObject *find_actor(s32 id)
 {
     s8 index;
 
     for (index = 0; index < 14; index++) {
-        Fn800221FCObject *object = battle_character_tasks[index];
+        BattleActorChooseAndQueueCommandObject *object = battle_character_tasks[index];
 
         if (object != 0 && object->inner_24->state_4C->id_00 == id) {
             return battle_character_tasks[index];
@@ -148,7 +148,7 @@ static inline Fn800221FCObject *find_actor(s32 id)
     return 0;
 }
 
-static inline Fn800221FCObject *find_leader(void)
+static inline BattleActorChooseAndQueueCommandObject *find_leader(void)
 {
     s8 index;
 
@@ -160,9 +160,9 @@ static inline Fn800221FCObject *find_leader(void)
     return 0;
 }
 
-static inline Fn800221FCObject *find_owner(s32 id)
+static inline BattleActorChooseAndQueueCommandObject *find_owner(s32 id)
 {
-    Fn800221FCObject *found;
+    BattleActorChooseAndQueueCommandObject *found;
 
     found = find_actor(id);
     if (found != 0) {
@@ -173,7 +173,7 @@ static inline Fn800221FCObject *find_owner(s32 id)
 
 static inline s32 owns_turn(s16 id)
 {
-    Fn800221FCObject *found;
+    BattleActorChooseAndQueueCommandObject *found;
     s16 owner;
     s16 other;
 
@@ -190,7 +190,7 @@ static inline s32 owns_turn(s16 id)
     return 0;
 }
 
-static inline s32 special_alternate(Fn800221FCState *state)
+static inline s32 special_alternate(BattleActorChooseAndQueueCommandState *state)
 {
     s32 result;
 
@@ -228,12 +228,12 @@ static inline s32 queues_type(s16 type)
     return queue;
 }
 
-s32 battle_actor_choose_and_queue_command(Fn800221FCObject *object)
+s32 battle_actor_choose_and_queue_command(BattleActorChooseAndQueueCommandObject *object)
 {
     s32 id;
-    Fn800221FCState *state;
-    Fn800221FCInner *inner;
-    Fn800221FCState *actor;
+    BattleActorChooseAndQueueCommandState *state;
+    BattleActorChooseAndQueueCommandInner *inner;
+    BattleActorChooseAndQueueCommandState *actor;
     s16 entry;
     s16 type;
     s16 alternate;

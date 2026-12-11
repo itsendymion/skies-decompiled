@@ -3,21 +3,21 @@ typedef unsigned int u32;
 
 typedef int (*Fn8017A6A4Callback)(void);
 
-typedef struct Fn8017A6A4Owner {
+typedef struct SettingsScreenRefreshOptionsOwner {
     unsigned char pad_00[0x24];
     void **slot_24;
-} Fn8017A6A4Owner;
+} SettingsScreenRefreshOptionsOwner;
 
-typedef struct Fn8017A6A4State {
+typedef struct SettingsScreenRefreshOptionsState {
     u32 flags_00;
     u32 pad_04[2];
     u32 flags_0C;
     unsigned char pad_10[0x3C];
     u32 field_4C;
-} Fn8017A6A4State;
+} SettingsScreenRefreshOptionsState;
 
 extern Fn8017A6A4Callback lbl_802E9418[3];
-extern Fn8017A6A4Owner *field_menu_root;
+extern SettingsScreenRefreshOptionsOwner *field_menu_root;
 extern void menu_record_set_five_flags(u32 *flags, s8 arg1, s8 arg2, s8 arg3, s8 arg4,
                         s8 arg5);
 extern void field_menu_set_help_text(void *value);
@@ -27,7 +27,7 @@ void settings_screen_refresh_options(void)
     int i;
     int index;
     u32 mask;
-    Fn8017A6A4State *state;
+    SettingsScreenRefreshOptionsState *state;
     u32 bit;
 
     state = field_menu_root->slot_24[0];

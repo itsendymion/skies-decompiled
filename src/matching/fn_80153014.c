@@ -1,9 +1,9 @@
-typedef struct Fn80153014Entry {
+typedef struct ShipImpactSpellEffectNumberEntry {
     int field0;
-} Fn80153014Entry;
+} ShipImpactSpellEffectNumberEntry;
 
 extern char ship_impact_spell_effect_error[];
-extern Fn80153014Entry *ship_impact_spell_effects[];
+extern ShipImpactSpellEffectNumberEntry *ship_impact_spell_effects[];
 extern void ship_diagnostic_format(char *arg0, int arg1);
 
 /* Returns the effect number (word +0) of impact-spell entry `index`.

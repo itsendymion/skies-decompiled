@@ -1,19 +1,19 @@
 typedef unsigned int u32;
 
-typedef struct Unk802872D4 {
+typedef struct ChunkCpuDrawTreeLitBank1Unk {
     u32 flags;
-} Unk802872D4;
+} ChunkCpuDrawTreeLitBank1Unk;
 
 extern int light_bank1[];
 extern int draw_pass;
 extern int motion_tree_scan_enabled;
 
-void chunk_cpu_walk_tree_without_motion(Unk802872D4* arg0, void (*arg1)(void));
+void chunk_cpu_walk_tree_without_motion(ChunkCpuDrawTreeLitBank1Unk* arg0, void (*arg1)(void));
 void chunk_cpu_draw_model_lit_bank1(void);
 void chunk_gpu_draw_model_bank1(void);
 void chunk_scan_note_tree_features(void *state);
 
-void chunk_cpu_draw_tree_lit_bank1(Unk802872D4* arg0) {
+void chunk_cpu_draw_tree_lit_bank1(ChunkCpuDrawTreeLitBank1Unk* arg0) {
     u32 flags;
 
     light_bank1[0] = 1;

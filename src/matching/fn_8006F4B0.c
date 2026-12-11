@@ -6,37 +6,37 @@ typedef unsigned short u16;
 typedef unsigned int u32;
 
 /* One dropped item stack in the battle result (count, item id). */
-typedef struct Fn8006F4B0Drop {
+typedef struct BattlePhaseVictoryResultsDrop {
     s16 count_00;
     s16 id_02;
-} Fn8006F4B0Drop;
+} BattlePhaseVictoryResultsDrop;
 
 /* Battle outcome block pointed to by party_spirit. */
-typedef struct Fn8006F4B0Battle {
+typedef struct BattlePhaseVictoryResultsBattle {
     u8 pad_00;
     s8 level_01;
     u8 pad_02[0x0A];
     s16 value_0C;
-    Fn8006F4B0Drop drops_0E[8];
+    BattlePhaseVictoryResultsDrop drops_0E[8];
     u8 pad_2E[2];
     s32 exp_30;
     s32 gold_34;
     u8 copy_38[0x140];
-} Fn8006F4B0Battle;
+} BattlePhaseVictoryResultsBattle;
 
 /* Three-byte formation/gear record; entries 4..11 are checked. */
-typedef struct Fn8006F4B0Gear {
+typedef struct BattlePhaseVictoryResultsGear {
     u8 pad_00[2];
     u8 id_02;
-} Fn8006F4B0Gear;
+} BattlePhaseVictoryResultsGear;
 
-typedef struct Fn8006F4B0Item {
+typedef struct BattlePhaseVictoryResultsItem {
     s16 id_00;
     s8 count_02;
     u8 pad_03;
-} Fn8006F4B0Item;
+} BattlePhaseVictoryResultsItem;
 
-typedef struct Fn8006F4B0Entry {
+typedef struct BattlePhaseVictoryResultsEntry {
     s8 slot_00;
     u8 active_01;
     u8 element_02;
@@ -49,27 +49,27 @@ typedef struct Fn8006F4B0Entry {
     s16 deltas_2C[9];
     u8 flags_3E[5];
     u8 pad_43;
-} Fn8006F4B0Entry;
+} BattlePhaseVictoryResultsEntry;
 
-typedef struct Fn8006F4B0Result {
+typedef struct BattlePhaseVictoryResultsResult {
     s32 share_00;
     s32 level_04;
     s32 gold_08;
-    Fn8006F4B0Item items_0C[3];
+    BattlePhaseVictoryResultsItem items_0C[3];
     s16 flags_18;
     u8 pad_1A[2];
     void *field_1C;
-    Fn8006F4B0Entry entries_20[4];
-} Fn8006F4B0Result;
+    BattlePhaseVictoryResultsEntry entries_20[4];
+} BattlePhaseVictoryResultsResult;
 
-typedef struct Fn8006F4B0Slot {
+typedef struct BattlePhaseVictoryResultsSlot {
     u8 pad_00[9];
     u8 field_09;
     u8 pad_0A[6];
-} Fn8006F4B0Slot;
+} BattlePhaseVictoryResultsSlot;
 
 /* Party member record, 0x5C bytes. */
-typedef struct Fn8006F4B0Record {
+typedef struct BattlePhaseVictoryResultsRecord {
     u8 pad_00[0x0B];
     u8 level_0B;
     u8 pad_0C[2];
@@ -86,10 +86,10 @@ typedef struct Fn8006F4B0Record {
     u8 stats_34[6];
     s16 values_3A[5];
     s32 element_exp_44[6];
-} Fn8006F4B0Record;
+} BattlePhaseVictoryResultsRecord;
 
-typedef struct Fn8006F4B0Party {
-    Fn8006F4B0Record records_00[8];
+typedef struct BattlePhaseVictoryResultsParty {
+    BattlePhaseVictoryResultsRecord records_00[8];
     u8 pad_2E0[0x48];
     s8 members_328[4];
     u8 pad_32C[0x18];
@@ -101,36 +101,36 @@ typedef struct Fn8006F4B0Party {
     s32 value_350;
     u8 pad_354[0x3C0];
     u8 copy_714[0x140];
-} Fn8006F4B0Party;
+} BattlePhaseVictoryResultsParty;
 
 /* Per-member status block, 0x78 bytes. */
-typedef struct Fn8006F4B0Status {
+typedef struct BattlePhaseVictoryResultsStatus {
     u8 pad_00[0x18];
     s32 value_18;
     u8 pad_1C[0x44];
     s32 values_60[6];
-} Fn8006F4B0Status;
+} BattlePhaseVictoryResultsStatus;
 
-typedef struct Fn8006F4B0Actor {
+typedef struct BattlePhaseVictoryResultsActor {
     u8 pad_00[0x100];
     s8 element_100;
-} Fn8006F4B0Actor;
+} BattlePhaseVictoryResultsActor;
 
-typedef struct Fn8006F4B0Display {
+typedef struct BattlePhaseVictoryResultsDisplay {
     u8 pad_00[0xC8];
     u32 flags_C8;
-} Fn8006F4B0Display;
+} BattlePhaseVictoryResultsDisplay;
 
 extern s32 current_battle_phase_step;
 extern s16 battle_victory_timer;
-extern Fn8006F4B0Slot battle_slots[];
-extern Fn8006F4B0Result battle_result;
-extern Fn8006F4B0Battle *party_spirit;
-extern Fn8006F4B0Gear *battle_formation;
-extern Fn8006F4B0Party game_progress;
-extern Fn8006F4B0Status party_derived_stats[];
-extern Fn8006F4B0Actor *battle_members[];
-extern Fn8006F4B0Display event_flag_bits;
+extern BattlePhaseVictoryResultsSlot battle_slots[];
+extern BattlePhaseVictoryResultsResult battle_result;
+extern BattlePhaseVictoryResultsBattle *party_spirit;
+extern BattlePhaseVictoryResultsGear *battle_formation;
+extern BattlePhaseVictoryResultsParty game_progress;
+extern BattlePhaseVictoryResultsStatus party_derived_stats[];
+extern BattlePhaseVictoryResultsActor *battle_members[];
+extern BattlePhaseVictoryResultsDisplay event_flag_bits;
 extern s32 debug_battle_mode;
 extern void *growth_tables;
 extern s16 battle_setup[];
@@ -150,7 +150,7 @@ extern void *words_copy_block(u8 *destination, u8 *source, u32 size);
 extern void inventory_add_item(s16 id);
 extern u8 party_work_out_vyse_title(void);
 
-static inline s32 fn_8006F4B0_all_special(Fn8006F4B0Gear *gear)
+static inline s32 fn_8006F4B0_all_special(BattlePhaseVictoryResultsGear *gear)
 {
     s32 i;
 
@@ -179,10 +179,10 @@ void battle_phase_victory_results(void)
     s32 i;
     s16 id;
     s32 share;
-    Fn8006F4B0Entry *entry;
-    Fn8006F4B0Entry *old;
-    Fn8006F4B0Entry *prev;
-    Fn8006F4B0Record *record;
+    BattlePhaseVictoryResultsEntry *entry;
+    BattlePhaseVictoryResultsEntry *old;
+    BattlePhaseVictoryResultsEntry *prev;
+    BattlePhaseVictoryResultsRecord *record;
     s32 j;
     s32 k;
     s32 count;
@@ -267,7 +267,7 @@ void battle_phase_victory_results(void)
         battle_result.field_1C = growth_tables;
         old = arena_allocate_tracked(0x110);
         {
-            Fn8006F4B0Status *status;
+            BattlePhaseVictoryResultsStatus *status;
 
             for (i = 0; i <= 3; i++) {
                 if (debug_battle_mode == 0 && (event_flag_bits.flags_C8 & 0x200) == 0) {

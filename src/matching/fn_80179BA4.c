@@ -4,59 +4,59 @@ typedef unsigned char u8;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn80179BA4Search {
+typedef struct ItemPlacementRunSelectionSearch {
     s32 row_00;
     s32 column_04;
     s32 direction_08;
     s32 mode_0C;
     s32 result_index_10;
     s32 found_14;
-} Fn80179BA4Search;
+} ItemPlacementRunSelectionSearch;
 
-typedef struct Fn80179BA4Record {
+typedef struct ItemPlacementRunSelectionRecord {
     u8 pad_00[0x24];
     f32 x_24;
     f32 y_28;
-} Fn80179BA4Record;
+} ItemPlacementRunSelectionRecord;
 
-typedef struct Fn80179BA4Payload {
+typedef struct ItemPlacementRunSelectionPayload {
     u8 pad_00[0x08];
-    Fn80179BA4Record record_08;
-} Fn80179BA4Payload;
+    ItemPlacementRunSelectionRecord record_08;
+} ItemPlacementRunSelectionPayload;
 
-typedef struct Fn80179BA4Node {
+typedef struct ItemPlacementRunSelectionNode {
     u8 pad_00[0x24];
-    Fn80179BA4Payload *payload_24;
-} Fn80179BA4Node;
+    ItemPlacementRunSelectionPayload *payload_24;
+} ItemPlacementRunSelectionNode;
 
-typedef struct Fn80179BA4Slot {
+typedef struct ItemPlacementRunSelectionSlot {
     u8 pad_00[4];
     s32 column_04;
     u8 pad_08[0x3C];
     s32 row_44;
     u8 pad_48[0x30];
-} Fn80179BA4Slot;
+} ItemPlacementRunSelectionSlot;
 
-typedef struct Fn80179BA4State {
+typedef struct ItemPlacementRunSelectionState {
     u8 pad_00[0x6C];
     s32 mode_6C;
-} Fn80179BA4State;
+} ItemPlacementRunSelectionState;
 
-typedef struct Fn80179BA4Owner {
+typedef struct ItemPlacementRunSelectionOwner {
     u8 pad_00[0x24];
-    Fn80179BA4State **records_24;
-} Fn80179BA4Owner;
+    ItemPlacementRunSelectionState **records_24;
+} ItemPlacementRunSelectionOwner;
 
-typedef struct Fn80179BA4Sprite {
+typedef struct ItemPlacementRunSelectionSprite {
     u8 pad_00[0x14];
     f32 x_14;
     f32 y_18;
-} Fn80179BA4Sprite;
+} ItemPlacementRunSelectionSprite;
 
 extern u8 menu_screen_table[];
-extern Fn80179BA4Slot menu_page_records[];
-extern Fn80179BA4Search lbl_80306F70;
-extern Fn80179BA4Owner *field_menu_root;
+extern ItemPlacementRunSelectionSlot menu_page_records[];
+extern ItemPlacementRunSelectionSearch lbl_80306F70;
+extern ItemPlacementRunSelectionOwner *field_menu_root;
 extern void *lbl_80347154;
 extern void *field_menu_sprites2;
 extern const f32 lbl_8034AFDC;
@@ -72,11 +72,11 @@ extern s32 field_menu_list_mode_const_10(void);
 extern s32 field_menu_list_mode_is_1(void);
 extern s32 field_menu_list_node_8e_or_90(void);
 extern s32 field_menu_list_has_two_found(void);
-extern Fn80179BA4Sprite *sprite_file_find_group(void *table, s32 index);
-extern void field_sprite_group_queue(Fn80179BA4Sprite *sprite, s32 value, f32 first, f32 second, f32 third);
+extern ItemPlacementRunSelectionSprite *sprite_file_find_group(void *table, s32 index);
+extern void field_sprite_group_queue(ItemPlacementRunSelectionSprite *sprite, s32 value, f32 first, f32 second, f32 third);
 extern s32 menu_input_fires(void *manager, s32 slot);
-extern void field_menu_list_step_to_found(Fn80179BA4Search *search);
-extern void field_menu_grid_cell_count(Fn80179BA4Search *search);
+extern void field_menu_list_step_to_found(ItemPlacementRunSelectionSearch *search);
+extern void field_menu_grid_cell_count(ItemPlacementRunSelectionSearch *search);
 extern void field_menu_resolve_resource_slot(s32 slot);
 extern s32 field_menu_any_node_box_busy(void);
 extern void field_menu_release_node_boxes(void);
@@ -87,10 +87,10 @@ extern s32 named_route_load(s32 index);
 extern void panel_record_start_two_axis(void *record, s32 first, s32 second, f32 x, f32 y);
 extern void panel_record_set_animation_state(void *record, s32 field_42, s32 field_48);
 
-#define NODES ((Fn80179BA4Node **)(menu_screen_table + 0x10))
+#define NODES ((ItemPlacementRunSelectionNode **)(menu_screen_table + 0x10))
 
 /* Commits the saved search into the current slot and names its item. */
-static inline void fn_80179BA4_commit(Fn80179BA4Slot *slot)
+static inline void fn_80179BA4_commit(ItemPlacementRunSelectionSlot *slot)
 {
     u8 name[0x20];
 
@@ -101,7 +101,7 @@ static inline void fn_80179BA4_commit(Fn80179BA4Slot *slot)
     named_route_start_load(name, field_menu_list_mode_is_1());
 }
 
-static inline void fn_80179BA4_search(Fn80179BA4Search *search, Fn80179BA4Slot *slot, s32 direction)
+static inline void fn_80179BA4_search(ItemPlacementRunSelectionSearch *search, ItemPlacementRunSelectionSlot *slot, s32 direction)
 {
     search->row_00 = slot->row_44;
     search->column_04 = slot->column_04;
@@ -121,14 +121,14 @@ static inline void fn_80179BA4_search(Fn80179BA4Search *search, Fn80179BA4Slot *
 
 s32 item_placement_run_selection(void)
 {
-    Fn80179BA4Search search;
-    Fn80179BA4State *state;
-    Fn80179BA4Record *entry;
+    ItemPlacementRunSelectionSearch search;
+    ItemPlacementRunSelectionState *state;
+    ItemPlacementRunSelectionRecord *entry;
     u8 *global;
-    Fn80179BA4Slot *current;
-    Fn80179BA4Slot *slot;
-    Fn80179BA4Record *record;
-    Fn80179BA4Sprite *sprite;
+    ItemPlacementRunSelectionSlot *current;
+    ItemPlacementRunSelectionSlot *slot;
+    ItemPlacementRunSelectionRecord *record;
+    ItemPlacementRunSelectionSprite *sprite;
 
     state = *field_menu_root->records_24;
     slot = &menu_page_records[field_menu_list_mode_const_10()];

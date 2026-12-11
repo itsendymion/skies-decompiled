@@ -3,31 +3,31 @@ typedef signed char s8;
 typedef unsigned char u8;
 typedef unsigned int u32;
 
-typedef struct Fn80121918Task Fn80121918Task;
-typedef struct Fn80121918Owner Fn80121918Owner;
-typedef struct Fn80121918State Fn80121918State;
+typedef struct ShipShotTama01RouteTaskTask ShipShotTama01RouteTaskTask;
+typedef struct ShipShotTama01RouteTaskOwner ShipShotTama01RouteTaskOwner;
+typedef struct ShipShotTama01RouteTaskState ShipShotTama01RouteTaskState;
 
-struct Fn80121918Task {
+struct ShipShotTama01RouteTaskTask {
     u8 pad_00[0x18];
     u8 flags_18;
     u8 state_19;
     u8 pad_1A;
     u8 timer_1B;
     u8 pad_1C[0x08];
-    Fn80121918Owner *owner_24;
+    ShipShotTama01RouteTaskOwner *owner_24;
 };
 
-struct Fn80121918State {
+struct ShipShotTama01RouteTaskState {
     s32 flags_00;
     u8 pad_04[0x08];
     s32 value_0C;
     u8 pad_10[0x20];
     void *resource_30;
     u8 pad_34[0x48];
-    Fn80121918Owner *owner_7C;
+    ShipShotTama01RouteTaskOwner *owner_7C;
 };
 
-struct Fn80121918Owner {
+struct ShipShotTama01RouteTaskOwner {
     u8 pad_000[0x1EC];
     s8 byte_1EC;
     u8 pad_1ED[0x04];
@@ -36,23 +36,23 @@ struct Fn80121918Owner {
     s8 byte_1FA;
     s8 byte_1FB;
     u8 pad_1FC[0x60];
-    Fn80121918State *state_25C;
+    ShipShotTama01RouteTaskState *state_25C;
     u8 pad_260[0x0C];
     u8 byte_26C;
 };
 
 extern void *arena_allocate_counted_list0(s32 heap, u32 size);
-extern void actor_script_state_create(Fn80121918Task *task);
-extern void script_handler_install(Fn80121918Owner *owner, s32 id, void *callback);
-extern s32 script_actor_step(Fn80121918Owner *owner);
-extern void ship_shot_tama01_step(Fn80121918Owner *owner);
+extern void actor_script_state_create(ShipShotTama01RouteTaskTask *task);
+extern void script_handler_install(ShipShotTama01RouteTaskOwner *owner, s32 id, void *callback);
+extern s32 script_actor_step(ShipShotTama01RouteTaskOwner *owner);
+extern void ship_shot_tama01_step(ShipShotTama01RouteTaskOwner *owner);
 extern void arena_free_list0(void *resource);
 extern void ship_shot_tama01_callback_true(void);
 extern void *memset(void *dst, s32 value, u32 size);
 
-void ship_shot_tama01_route_task(Fn80121918Task *task) {
-    Fn80121918Owner *owner = task->owner_24;
-    Fn80121918State *state = owner->state_25C;
+void ship_shot_tama01_route_task(ShipShotTama01RouteTaskTask *task) {
+    ShipShotTama01RouteTaskOwner *owner = task->owner_24;
+    ShipShotTama01RouteTaskState *state = owner->state_25C;
     s32 mode;
 
     if ((task->flags_18 & 0x20) != 0) {

@@ -1,22 +1,22 @@
 typedef signed char s8;
 typedef signed int s32;
 
-typedef struct Fn80140750Command {
+typedef struct ShipCommandWindowInitCommand {
     s8 row;
     s8 column;
     s8 slot;
     s8 value;
     s8 row_value;
-} Fn80140750Command;
+} ShipCommandWindowInitCommand;
 
 extern void ship_grid_panel_set_mode(s8 mode);
-extern void ship_choice_grid_set_slot_and_row(Fn80140750Command *command);
+extern void ship_choice_grid_set_slot_and_row(ShipCommandWindowInitCommand *command);
 extern void ship_command_window_clear_empty_cells(void);
 extern void ship_command_column_replay(s32 index, s32 mode);
 
 void ship_command_window_init(s32 column_count, s32 row_count)
 {
-    Fn80140750Command command;
+    ShipCommandWindowInitCommand command;
     s32 column, index, slot, row;
 
     ship_grid_panel_set_mode((s8)row_count);

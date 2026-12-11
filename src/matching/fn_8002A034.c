@@ -3,7 +3,7 @@ typedef unsigned short u16;
 typedef signed int s32;
 typedef unsigned char u8;
 
-typedef struct Fn8002A034Entry {
+typedef struct BattleStatusWindowBuildEntriesEntry {
     char pad0[0x1A];
     s16 state;
     char pad1[2];
@@ -11,9 +11,9 @@ typedef struct Fn8002A034Entry {
     char pad2[2];
     u8 id;
     char pad3[1];
-} Fn8002A034Entry;
+} BattleStatusWindowBuildEntriesEntry;
 
-typedef struct Fn8002A034Object {
+typedef struct BattleStatusWindowBuildEntriesObject {
     char pad0[8];
     s32 active;
     char padC[4];
@@ -26,11 +26,11 @@ typedef struct Fn8002A034Object {
     char pad42[0x2A];
     s16 value6C;
     char pad6E[0x2E];
-    Fn8002A034Entry entries[8];
-} Fn8002A034Object;
+    BattleStatusWindowBuildEntriesEntry entries[8];
+} BattleStatusWindowBuildEntriesObject;
 
-u8 battle_status_window_build_entries(Fn8002A034Object *object, s32 enabled) {
-    Fn8002A034Entry *entry = object->entries;
+u8 battle_status_window_build_entries(BattleStatusWindowBuildEntriesObject *object, s32 enabled) {
+    BattleStatusWindowBuildEntriesEntry *entry = object->entries;
     s16 mode = 0;
     u8 count = 0;
     u16 flags;

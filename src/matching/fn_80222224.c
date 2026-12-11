@@ -5,33 +5,33 @@ typedef signed int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn80222224Vec3f {
+typedef struct CollisionListNewBoxVec3f {
     f32 x;
     f32 y;
     f32 z;
-} Fn80222224Vec3f;
+} CollisionListNewBoxVec3f;
 
-typedef struct Fn80222224Vec3s32 {
+typedef struct CollisionListNewBoxVec3s32 {
     s32 x;
     s32 y;
     s32 z;
-} Fn80222224Vec3s32;
+} CollisionListNewBoxVec3s32;
 
-typedef struct Fn80222224Record {
+typedef struct CollisionListNewBoxRecord {
     u32 first;
     u32 second;
     u32 third;
-} Fn80222224Record;
+} CollisionListNewBoxRecord;
 
-typedef struct Fn80222224Descriptor {
-    Fn80222224Record records[8];
-} Fn80222224Descriptor;
+typedef struct CollisionListNewBoxDescriptor {
+    CollisionListNewBoxRecord records[8];
+} CollisionListNewBoxDescriptor;
 
-typedef struct Fn80222224Input {
-    Fn80222224Descriptor descriptor;
-} Fn80222224Input;
+typedef struct CollisionListNewBoxInput {
+    CollisionListNewBoxDescriptor descriptor;
+} CollisionListNewBoxInput;
 
-typedef struct Fn80222224Object {
+typedef struct CollisionListNewBoxObject {
     u32 field_00;
     u32 field_04;
     u32 field_08;
@@ -39,36 +39,36 @@ typedef struct Fn80222224Object {
     u16 field_0e;
     u32 field_10;
     u32 field_14;
-    Fn80222224Vec3f *field_18;
-    Fn80222224Vec3f *field_1c;
-    Fn80222224Vec3s32 *field_20;
+    CollisionListNewBoxVec3f *field_18;
+    CollisionListNewBoxVec3f *field_1c;
+    CollisionListNewBoxVec3s32 *field_20;
     u32 field_24;
     u32 field_28;
     u32 field_2c;
     u32 field_30;
     u32 field_34;
-    Fn80222224Descriptor descriptor;
+    CollisionListNewBoxDescriptor descriptor;
     u8 pad_98[0x60];
-    Fn80222224Vec3f vector_f8;
-    Fn80222224Vec3f vector_104;
-    Fn80222224Vec3s32 vector_110;
-} Fn80222224Object;
+    CollisionListNewBoxVec3f vector_f8;
+    CollisionListNewBoxVec3f vector_104;
+    CollisionListNewBoxVec3s32 vector_110;
+} CollisionListNewBoxObject;
 
 extern const f32 lbl_8034C594;
 extern const f32 lbl_8034C5A4;
-extern Fn80222224Object *arena_allocate_counted_flagged_list0(s32 count, s32 size);
+extern CollisionListNewBoxObject *arena_allocate_counted_flagged_list0(s32 count, s32 size);
 extern void *memset(void *destination, s32 value, u32 size);
 extern void box_corners_sort(u32 *descriptor);
 
-Fn80222224Object *collision_list_new_box(Fn80222224Input *input)
+CollisionListNewBoxObject *collision_list_new_box(CollisionListNewBoxInput *input)
 {
-    Fn80222224Object *object = arena_allocate_counted_flagged_list0(1, 0x11c);
+    CollisionListNewBoxObject *object = arena_allocate_counted_flagged_list0(1, 0x11c);
 
     if (object != 0) {
         memset(object, 0, 0x11c);
         object->field_18 = &object->vector_f8;
         object->field_1c = object->field_18 + 1;
-        object->field_20 = (Fn80222224Vec3s32 *)(object->field_1c + 1);
+        object->field_20 = (CollisionListNewBoxVec3s32 *)(object->field_1c + 1);
         object->field_24 = 0;
         object->field_28 = 0;
         object->field_18->z = lbl_8034C594;

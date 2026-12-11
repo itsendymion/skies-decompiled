@@ -9,19 +9,19 @@ typedef double f64;
 
 #pragma fp_contract on
 
-typedef struct Fn800A4924Vec {
+typedef struct TrailParticleChildTaskVec {
     f32 x;
     f32 y;
     f32 z;
-} Fn800A4924Vec;
+} TrailParticleChildTaskVec;
 
-typedef struct Fn800A4924Rotation {
+typedef struct TrailParticleChildTaskRotation {
     s32 x;
     s32 y;
     s32 z;
-} Fn800A4924Rotation;
+} TrailParticleChildTaskRotation;
 
-typedef struct Fn800A4924Config {
+typedef struct TrailParticleChildTaskConfig {
     s32 count_00;
     u8 pad_04[0x0C];
     u32 value_10;
@@ -46,37 +46,37 @@ typedef struct Fn800A4924Config {
     f32 gravity_88;
     u32 no_floor_8c;
     u32 scale_90;
-    Fn800A4924Vec scale_94;
+    TrailParticleChildTaskVec scale_94;
     f32 spin_a0;
     u32 random_rotation_a4;
     s32 rotation_a8[3];
     s32 rotation_step_b4[3];
     u8 pad_c0[0x208];
     u32 color_2c8[3];
-} Fn800A4924Config;
+} TrailParticleChildTaskConfig;
 
-typedef struct Fn800A4924Holder {
+typedef struct TrailParticleChildTaskHolder {
     u8 pad_00[0x10];
-    Fn800A4924Config *config_10;
-} Fn800A4924Holder;
+    TrailParticleChildTaskConfig *config_10;
+} TrailParticleChildTaskHolder;
 
-typedef struct Fn800A4924Relation {
+typedef struct TrailParticleChildTaskRelation {
     u8 pad_000[0x1A0];
     s32 mode_1a0;
-} Fn800A4924Relation;
+} TrailParticleChildTaskRelation;
 
-typedef struct Fn800A4924Particle {
-    Fn800A4924Vec position;
-    Fn800A4924Rotation rotation;
-    Fn800A4924Vec scale;
+typedef struct TrailParticleChildTaskParticle {
+    TrailParticleChildTaskVec position;
+    TrailParticleChildTaskRotation rotation;
+    TrailParticleChildTaskVec scale;
     s32 delay_24;
     s32 frame_28;
     u8 alpha_2c;
     u8 pad_2d[0x03];
     f32 value_30;
-} Fn800A4924Particle;
+} TrailParticleChildTaskParticle;
 
-typedef struct Fn800A4924Strand {
+typedef struct TrailParticleChildTaskStrand {
     u8 pad_00[0x04];
     s32 done_04;
     s32 count_08;
@@ -85,22 +85,22 @@ typedef struct Fn800A4924Strand {
     s32 age_14;
     f32 floor_18;
     f32 radius_1c;
-    Fn800A4924Vec velocity_20;
+    TrailParticleChildTaskVec velocity_20;
     u8 pad_2c[0x0C];
     f32 lift_38;
     u8 pad_3c[0x0C];
     u8 alpha_48;
     u8 pad_49[0x03];
-} Fn800A4924Strand;
+} TrailParticleChildTaskStrand;
 
-typedef struct Fn800A4924Object {
+typedef struct TrailParticleChildTaskObject {
     u8 pad_000[0x18];
     u32 flags_18;
     f32 fade_1c;
     f32 color_20[3];
     u32 value_2c;
     u8 pad_030[0x20];
-    Fn800A4924Vec scale_50;
+    TrailParticleChildTaskVec scale_50;
     u8 pad_05c[0x88];
     u32 handle_e4;
     u8 pad_0e8[0x18];
@@ -110,15 +110,15 @@ typedef struct Fn800A4924Object {
     u8 pad_178[0x14];
     f32 value_18c;
     u8 pad_190[0x38];
-    Fn800A4924Holder *holder_1c8;
+    TrailParticleChildTaskHolder *holder_1c8;
     u8 pad_1cc[0x0C];
-    Fn800A4924Relation *relation_1d8;
+    TrailParticleChildTaskRelation *relation_1d8;
     u8 pad_1dc[0x10];
     s8 floor_1ec;
     u8 pad_1ed[0x19];
     s16 strand_count_206;
     u8 pad_208[0x04];
-    Fn800A4924Rotation rotation_20c;
+    TrailParticleChildTaskRotation rotation_20c;
     s32 anim_frames_218;
     u8 alpha_21c;
     u8 pad_21d;
@@ -131,19 +131,19 @@ typedef struct Fn800A4924Object {
     u8 pad_236[0x02];
     u16 value_238;
     u8 pad_23a[0x12];
-    Fn800A4924Vec position_24c;
+    TrailParticleChildTaskVec position_24c;
     f32 radius_258;
     void *context_25c;
-    Fn800A4924Strand *strands_260;
-    Fn800A4924Particle *particles_264;
-    Fn800A4924Particle *draw_268;
-} Fn800A4924Object;
+    TrailParticleChildTaskStrand *strands_260;
+    TrailParticleChildTaskParticle *particles_264;
+    TrailParticleChildTaskParticle *draw_268;
+} TrailParticleChildTaskObject;
 
-typedef struct Fn800A4924Task Fn800A4924Task;
+typedef struct TrailParticleChildTaskTask TrailParticleChildTaskTask;
 
-struct Fn800A4924Task {
+struct TrailParticleChildTaskTask {
     u8 pad_00[0x08];
-    Fn800A4924Task *parent_08;
+    TrailParticleChildTaskTask *parent_08;
     u8 pad_0c[0x0C];
     u8 flags_18;
     u8 state_19;
@@ -151,13 +151,13 @@ struct Fn800A4924Task {
     u8 kind_1b;
     u8 pad_1c[0x04];
     f32 depth_20;
-    Fn800A4924Object *object_24;
+    TrailParticleChildTaskObject *object_24;
 };
 
-typedef struct Fn800A4924Context {
+typedef struct TrailParticleChildTaskContext {
     u8 pad_00[0x24];
     u32 value_24;
-} Fn800A4924Context;
+} TrailParticleChildTaskContext;
 
 extern s32 party_route[];
 extern const f32 lbl_80348DE0;
@@ -172,24 +172,24 @@ extern const f32 lbl_80348E2C;
 extern const f32 lbl_80348E30;
 extern const f32 lbl_80348E34;
 
-extern s32 effect_param_pairs_count(Fn800A4924Object *object, s32 index);
-extern void *effect_parameter_address(Fn800A4924Object *object, s32 index);
+extern s32 effect_param_pairs_count(TrailParticleChildTaskObject *object, s32 index);
+extern void *effect_parameter_address(TrailParticleChildTaskObject *object, s32 index);
 extern s32 pair_table_second_word(void *frames, s32 frame, s32 count);
 extern f32 effect_progress_curve(f32 scale, s32 numerator, s32 denominator, u32 packed);
-extern void effect_particle_draw(Fn800A4924Object *object, Fn800A4924Object *source, Fn800A4924Particle *particle);
-extern void *route_chain_list_word(Fn800A4924Object *object, s32 index);
-extern f32 model_extent_scaled(s32 kind, void *model, Fn800A4924Vec *scale);
+extern void effect_particle_draw(TrailParticleChildTaskObject *object, TrailParticleChildTaskObject *source, TrailParticleChildTaskParticle *particle);
+extern void *route_chain_list_word(TrailParticleChildTaskObject *object, s32 index);
+extern f32 model_extent_scaled(s32 kind, void *model, TrailParticleChildTaskVec *scale);
 extern f32 byte_offset_from_255_scaled(u8 value);
-extern void effect_task_clear_callback(Fn800A4924Task *task);
+extern void effect_task_clear_callback(TrailParticleChildTaskTask *task);
 extern void slot_list_clear_slot(void *particles, u16 value);
-extern void effect_blend_mode_apply(Fn800A4924Context *context, u32 texture, void *out);
-extern s8 ground_snap_point_surface_id(Fn800A4924Vec *position);
-extern void route_object_refresh_chain_word(s32 mode, Fn800A4924Object *object);
-extern void actor_route_animation(f32 value, s32 mode, Fn800A4924Object *object);
+extern void effect_blend_mode_apply(TrailParticleChildTaskContext *context, u32 texture, void *out);
+extern s8 ground_snap_point_surface_id(TrailParticleChildTaskVec *position);
+extern void route_object_refresh_chain_word(s32 mode, TrailParticleChildTaskObject *object);
+extern void actor_route_animation(f32 value, s32 mode, TrailParticleChildTaskObject *object);
 extern void *model_chunk_skip_known_header(u32 handle);
 extern void draw_context_pop(s32 mode);
-extern void draw_context_push(Fn800A4924Context *context);
-extern void draw_context_init_default(Fn800A4924Context *context);
+extern void draw_context_push(TrailParticleChildTaskContext *context);
+extern void draw_context_init_default(TrailParticleChildTaskContext *context);
 extern void arena_free_list0(void *pointer);
 extern void *arena_allocate_counted_list0(s32 heap, u32 size);
 extern s32 game_rand(void);
@@ -201,11 +201,11 @@ inline f64 fabs(f64 value)
 {
     return __fabs(value);
 }
-extern void render_matrix_transform_point(void *matrix, Fn800A4924Vec *input, Fn800A4924Vec *output);
+extern void render_matrix_transform_point(void *matrix, TrailParticleChildTaskVec *input, TrailParticleChildTaskVec *output);
 extern void render_matrix_rotate_zyx(void *matrix, s32 x, s32 y, s32 z);
 extern void render_matrix_set_identity(void *matrix);
 
-static inline s32 fn_800A4924_plain(Fn800A4924Object *object)
+static inline s32 fn_800A4924_plain(TrailParticleChildTaskObject *object)
 {
     s32 plain = 0;
 
@@ -234,14 +234,14 @@ static inline s32 fn_800A4924_battle_scene(void)
     return scene;
 }
 
-static inline void fn_800A4924_copy_placement(Fn800A4924Object *object, Fn800A4924Object *source)
+static inline void fn_800A4924_copy_placement(TrailParticleChildTaskObject *object, TrailParticleChildTaskObject *source)
 {
     object->position_24c = source->position_24c;
     object->rotation_20c = source->rotation_20c;
 }
 
-static inline void fn_800A4924_emit(Fn800A4924Object *object, Fn800A4924Particle *particles,
-                                    Fn800A4924Particle *draw, s32 count)
+static inline void fn_800A4924_emit(TrailParticleChildTaskObject *object, TrailParticleChildTaskParticle *particles,
+                                    TrailParticleChildTaskParticle *draw, s32 count)
 {
     f32 alpha_step;
     s32 i;
@@ -257,31 +257,31 @@ static inline void fn_800A4924_emit(Fn800A4924Object *object, Fn800A4924Particle
     }
 }
 
-void trail_particle_child_task(Fn800A4924Task *task)
+void trail_particle_child_task(TrailParticleChildTaskTask *task)
 {
-    Fn800A4924Config *config;
-    Fn800A4924Particle *draw;
-    Fn800A4924Particle *particles;
-    Fn800A4924Strand *strand;
+    TrailParticleChildTaskConfig *config;
+    TrailParticleChildTaskParticle *draw;
+    TrailParticleChildTaskParticle *particles;
+    TrailParticleChildTaskStrand *strand;
     s32 i;
-    Fn800A4924Particle *target;
-    Fn800A4924Particle *particle;
+    TrailParticleChildTaskParticle *target;
+    TrailParticleChildTaskParticle *particle;
     s32 j;
-    Fn800A4924Particle *first;
+    TrailParticleChildTaskParticle *first;
     s32 count;
     s32 base;
-    Fn800A4924Strand *strands;
-    Fn800A4924Task *parent;
-    Fn800A4924Object *object;
-    Fn800A4924Object *source;
+    TrailParticleChildTaskStrand *strands;
+    TrailParticleChildTaskTask *parent;
+    TrailParticleChildTaskObject *object;
+    TrailParticleChildTaskObject *source;
     s32 done;
     s32 anim_frames;
     void *frames;
 
-    Fn800A4924Vec direction = {0.0f, 0.0f, 1.0f};
-    Fn800A4924Vec offset = {0.0f, 0.0f, 0.0f};
+    TrailParticleChildTaskVec direction = {0.0f, 0.0f, 1.0f};
+    TrailParticleChildTaskVec offset = {0.0f, 0.0f, 0.0f};
     f32 matrix[4][4];
-    Fn800A4924Context context;
+    TrailParticleChildTaskContext context;
     u8 out[4];
     done = 0;
     object = task->object_24;
@@ -305,7 +305,7 @@ void trail_particle_child_task(Fn800A4924Task *task)
     default:
         break;
     case 0: {
-        Fn800A4924Particle *buffer;
+        TrailParticleChildTaskParticle *buffer;
         s32 n;
         s32 segment;
         f32 floor;
@@ -472,7 +472,7 @@ void trail_particle_child_task(Fn800A4924Task *task)
                     if (strand->count_08 <= 0) {
                         strand->done_04 = 1;
                     } else {
-                        Fn800A4924Particle *p = first;
+                        TrailParticleChildTaskParticle *p = first;
 
                         strand->age_14++;
                         for (j = 0; j < strand->count_08; p++) {

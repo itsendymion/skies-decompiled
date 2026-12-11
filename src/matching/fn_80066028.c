@@ -4,21 +4,21 @@ typedef signed int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn80066028Vec3 {
+typedef struct BattleCutPartnerTaskVec3 {
     f32 x;
     f32 y;
     f32 z;
-} Fn80066028Vec3;
+} BattleCutPartnerTaskVec3;
 
-typedef struct Fn80066028Object Fn80066028Object;
+typedef struct BattleCutPartnerTaskObject BattleCutPartnerTaskObject;
 
-typedef struct Fn80066028Target {
+typedef struct BattleCutPartnerTaskTarget {
     s8 id_00;
     char pad_01[0x1DB];
-    Fn80066028Object *link_1DC;
-} Fn80066028Target;
+    BattleCutPartnerTaskObject *link_1DC;
+} BattleCutPartnerTaskTarget;
 
-typedef struct Fn80066028Payload {
+typedef struct BattleCutPartnerTaskPayload {
     char pad_00[0x12];
     s16 state_12;
     char pad_14[0xD0];
@@ -27,33 +27,33 @@ typedef struct Fn80066028Payload {
     char pad_E8[8];
     u32 flags_F0;
     char pad_F4[4];
-    Fn80066028Vec3 position_F8;
+    BattleCutPartnerTaskVec3 position_F8;
     char pad_104[0x30];
     u32 field_134;
-} Fn80066028Payload;
+} BattleCutPartnerTaskPayload;
 
-typedef struct Fn80066028Nested {
+typedef struct BattleCutPartnerTaskNested {
     char pad_00[0x30];
     void *field_30;
-} Fn80066028Nested;
+} BattleCutPartnerTaskNested;
 
-typedef struct Fn80066028Container {
+typedef struct BattleCutPartnerTaskContainer {
     char pad_00[0x10];
-    Fn80066028Nested *field_10;
+    BattleCutPartnerTaskNested *field_10;
     char pad_14[8];
-    Fn80066028Vec3 position_1C;
+    BattleCutPartnerTaskVec3 position_1C;
     char pad_28[4];
     s32 field_2C;
     char pad_30[0x1C];
     void *field_4C;
-} Fn80066028Container;
+} BattleCutPartnerTaskContainer;
 
-struct Fn80066028Object {
+struct BattleCutPartnerTaskObject {
     char pad_00[0x24];
-    Fn80066028Container *field_24;
+    BattleCutPartnerTaskContainer *field_24;
 };
 
-typedef struct Fn80066028Shared {
+typedef struct BattleCutPartnerTaskShared {
     char pad_00[0x6C];
     f32 timer_6C;
     char pad_70[0xC];
@@ -61,30 +61,30 @@ typedef struct Fn80066028Shared {
     char pad_80[0xE];
     s16 field_8E;
     s16 field_90;
-} Fn80066028Shared;
+} BattleCutPartnerTaskShared;
 
-extern Fn80066028Shared *battle_cut_record;
+extern BattleCutPartnerTaskShared *battle_cut_record;
 extern void *lbl_80347394;
 extern s32 battle_setup[];
 
-extern Fn80066028Object *battle_character_find_by_id_or_first(s8 index);
-extern void battle_object_table_float_pair(Fn80066028Object *object, f32 *first, f32 *second);
-extern void battle_vector_copy(Fn80066028Vec3 *source, Fn80066028Vec3 *destination);
-extern void battle_character_restart_looping_motion(Fn80066028Object *object);
-extern void battle_match_dispatch_entry_table(Fn80066028Object *object, void *data);
-extern s16 battle_match_dispatch_temporary_selectors(Fn80066028Object *object, s32 kind, s32 flag, void *data);
-extern void battle_character_seed_motion_scalars(Fn80066028Object *object);
-extern void battle_character_start_action_motion(Fn80066028Object *object, s32 kind, s32 value);
-extern s8 battle_actor_choose_record_for_motion(Fn80066028Object *object, s32 kind, s16 *slot, s32 value);
-extern void battle_actor_start_motion(Fn80066028Object *object, s16 slot);
-extern s32 battle_actor_pending_bit31_done(Fn80066028Object *object);
-extern void battle_cut_draw_character(Fn80066028Object *object, s16 value);
+extern BattleCutPartnerTaskObject *battle_character_find_by_id_or_first(s8 index);
+extern void battle_object_table_float_pair(BattleCutPartnerTaskObject *object, f32 *first, f32 *second);
+extern void battle_vector_copy(BattleCutPartnerTaskVec3 *source, BattleCutPartnerTaskVec3 *destination);
+extern void battle_character_restart_looping_motion(BattleCutPartnerTaskObject *object);
+extern void battle_match_dispatch_entry_table(BattleCutPartnerTaskObject *object, void *data);
+extern s16 battle_match_dispatch_temporary_selectors(BattleCutPartnerTaskObject *object, s32 kind, s32 flag, void *data);
+extern void battle_character_seed_motion_scalars(BattleCutPartnerTaskObject *object);
+extern void battle_character_start_action_motion(BattleCutPartnerTaskObject *object, s32 kind, s32 value);
+extern s8 battle_actor_choose_record_for_motion(BattleCutPartnerTaskObject *object, s32 kind, s16 *slot, s32 value);
+extern void battle_actor_start_motion(BattleCutPartnerTaskObject *object, s16 slot);
+extern s32 battle_actor_pending_bit31_done(BattleCutPartnerTaskObject *object);
+extern void battle_cut_draw_character(BattleCutPartnerTaskObject *object, s16 value);
 
-void battle_cut_partner_task(Fn80066028Object *object)
+void battle_cut_partner_task(BattleCutPartnerTaskObject *object)
 {
-    Fn80066028Container *container;
-    Fn80066028Payload *payload;
-    Fn80066028Target *target;
+    BattleCutPartnerTaskContainer *container;
+    BattleCutPartnerTaskPayload *payload;
+    BattleCutPartnerTaskTarget *target;
     s16 result;
     s16 slot;
 

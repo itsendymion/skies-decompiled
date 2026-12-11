@@ -2,28 +2,28 @@ typedef signed char s8;
 typedef unsigned char u8;
 typedef unsigned int u32;
 
-typedef struct Fn801786C0Payload {
+typedef struct CommandColumnRunSelectionPayload {
     u32 field_00;
     u8 pad_04[0x70];
     float field_74;
-} Fn801786C0Payload;
+} CommandColumnRunSelectionPayload;
 
-typedef struct Fn801786C0Node {
+typedef struct CommandColumnRunSelectionNode {
     u8 pad_00[0x24];
-    Fn801786C0Payload *payload_24;
-} Fn801786C0Node;
+    CommandColumnRunSelectionPayload *payload_24;
+} CommandColumnRunSelectionNode;
 
-typedef struct Fn801786C0Global {
+typedef struct CommandColumnRunSelectionGlobal {
     u8 pad_00[0x10];
-    Fn801786C0Node *entries[0x67];
-} Fn801786C0Global;
+    CommandColumnRunSelectionNode *entries[0x67];
+} CommandColumnRunSelectionGlobal;
 
-typedef struct Fn801786C0Config {
+typedef struct CommandColumnRunSelectionConfig {
     u8 pad_00[0x7C];
     int index_7C;
-} Fn801786C0Config;
+} CommandColumnRunSelectionConfig;
 
-typedef struct Fn801786C0State {
+typedef struct CommandColumnRunSelectionState {
     u32 flags_00;
     int field_04;
     int field_08;
@@ -39,29 +39,29 @@ typedef struct Fn801786C0State {
     int field_44;
     u8 pad_48[0x24];
     int field_6C;
-} Fn801786C0State;
+} CommandColumnRunSelectionState;
 
-typedef struct Fn801786C0Owner {
+typedef struct CommandColumnRunSelectionOwner {
     u8 pad_00[0x24];
-    Fn801786C0State **slot_24;
-} Fn801786C0Owner;
+    CommandColumnRunSelectionState **slot_24;
+} CommandColumnRunSelectionOwner;
 
-typedef struct Fn801786C0Result {
+typedef struct CommandColumnRunSelectionResult {
     u8 pad_00[0x10];
     void *value_10;
-} Fn801786C0Result;
+} CommandColumnRunSelectionResult;
 
-typedef struct Fn801786C0Query {
+typedef struct CommandColumnRunSelectionQuery {
     int field_00;
     int field_04;
     u8 field_08;
     u8 pad_09[7];
-    Fn801786C0Result results[6];
-} Fn801786C0Query;
+    CommandColumnRunSelectionResult results[6];
+} CommandColumnRunSelectionQuery;
 
-extern Fn801786C0Global menu_screen_table;
-extern Fn801786C0Config menu_page_records;
-extern Fn801786C0Owner *field_menu_root;
+extern CommandColumnRunSelectionGlobal menu_screen_table;
+extern CommandColumnRunSelectionConfig menu_page_records;
+extern CommandColumnRunSelectionOwner *field_menu_root;
 extern u8 game_progress[];
 extern void *lbl_80347154;
 extern const float lbl_8034AFB0;
@@ -79,8 +79,8 @@ extern void *field_menu_resolve_resource_slot(int slot);
 
 int command_column_run_selection(void)
 {
-    Fn801786C0Query query;
-    Fn801786C0State *state;
+    CommandColumnRunSelectionQuery query;
+    CommandColumnRunSelectionState *state;
     int count;
 
     state = field_menu_root->slot_24[0];

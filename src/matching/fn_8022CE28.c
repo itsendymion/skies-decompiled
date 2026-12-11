@@ -24,21 +24,21 @@ typedef struct Rotation {
  * angles in one address-taken block of 0x24 bytes (stack +0x20..+0x44) whose last twelve
  * bytes are never accessed; the reserved member reproduces that size and keeps the angle
  * stores in memory and ordered against the pointer loads, as retail does. */
-typedef struct Fn8022CE28Work {
+typedef struct CameraPlaceShipRelativeWork {
     Vec3f point;
     Rotation angles;
     Vec3f reserved;
-} Fn8022CE28Work;
+} CameraPlaceShipRelativeWork;
 
 /* Matching-only layout: the ship offset is stored beside the delta vector whose address is
  * passed to vector_length (stack +0x8..+0x20); retail writes the offset there and never reads
  * it back. */
-typedef struct Fn8022CE28Span {
+typedef struct CameraPlaceShipRelativeSpan {
     Vec3f delta;
     Vec3f shift;
-} Fn8022CE28Span;
+} CameraPlaceShipRelativeSpan;
 
-typedef struct Fn8022CE28Camera {
+typedef struct CameraPlaceShipRelativeCamera {
     u8 pad_00[0x0C];
     f32 zoom_0C;
     s32 pitch_10;
@@ -48,37 +48,37 @@ typedef struct Fn8022CE28Camera {
     u8 pad_28[0x04];
     f32 fov_2C;
     u8 pad_30[0x0C];
-    struct Fn8022CE28Camera *transition_3C;
-} Fn8022CE28Camera;
+    struct CameraPlaceShipRelativeCamera *transition_3C;
+} CameraPlaceShipRelativeCamera;
 
-typedef struct Fn8022CE28View {
+typedef struct CameraPlaceShipRelativeView {
     u8 pad_00[0x18];
     f32 scale_18;
     u8 pad_1C[0x0C];
     f32 width_28;
-} Fn8022CE28View;
+} CameraPlaceShipRelativeView;
 
-typedef struct Fn8022CE28Ship {
+typedef struct CameraPlaceShipRelativeShip {
     u8 pad_00[0x38];
     Vec3f position_38;
     u8 pad_44[0xC0];
     Vec3f target_104;
-} Fn8022CE28Ship;
+} CameraPlaceShipRelativeShip;
 
-typedef struct Fn8022CE28Reference {
+typedef struct CameraPlaceShipRelativeReference {
     u8 pad_00[0x10];
     Vec3f position_10;
-} Fn8022CE28Reference;
+} CameraPlaceShipRelativeReference;
 
-typedef struct Fn8022CE28Screen {
+typedef struct CameraPlaceShipRelativeScreen {
     u8 pad_00[0x1A];
     s16 angle_1A;
-} Fn8022CE28Screen;
+} CameraPlaceShipRelativeScreen;
 
-extern Fn8022CE28Reference live_camera;
-extern Fn8022CE28Ship *player_actor;
-extern Fn8022CE28View camera_projection;
-extern Fn8022CE28Screen camera_view;
+extern CameraPlaceShipRelativeReference live_camera;
+extern CameraPlaceShipRelativeShip *player_actor;
+extern CameraPlaceShipRelativeView camera_projection;
+extern CameraPlaceShipRelativeScreen camera_view;
 extern f32 camera_field_of_view;
 
 extern const f32 lbl_8034C6C8;
@@ -98,14 +98,14 @@ extern f64 fn_802629B0(f32 y, f32 x);
 extern f32 math_signed_sqrt(f32 value);
 extern f32 render_math_angle_function(s32 angle);
 extern f32 vector_length(const Vec3f *vector);
-extern void view_set_projection_centre(Fn8022CE28View *view);
-extern u32 camera_keep_within_radius(Vec3f *position, Vec3f *point, Vec3f *reference, Fn8022CE28Camera *camera);
-extern void camera_turn_rotation_limited(Vec3f *position, Vec3f *point, Vec3f *origin, Fn8022CE28Camera *camera);
+extern void view_set_projection_centre(CameraPlaceShipRelativeView *view);
+extern u32 camera_keep_within_radius(Vec3f *position, Vec3f *point, Vec3f *reference, CameraPlaceShipRelativeCamera *camera);
+extern void camera_turn_rotation_limited(Vec3f *position, Vec3f *point, Vec3f *origin, CameraPlaceShipRelativeCamera *camera);
 
-s32 camera_place_ship_relative(Vec3f *position, Vec3f *target, Rotation *rotation, Fn8022CE28Camera *camera)
+s32 camera_place_ship_relative(Vec3f *position, Vec3f *target, Rotation *rotation, CameraPlaceShipRelativeCamera *camera)
 {
-    Fn8022CE28Work work;
-    Fn8022CE28Span span;
+    CameraPlaceShipRelativeWork work;
+    CameraPlaceShipRelativeSpan span;
     f32 sx;
     f32 sy;
     f32 sz;

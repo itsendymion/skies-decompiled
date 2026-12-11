@@ -2,28 +2,28 @@ typedef unsigned int u32;
 typedef signed int s32;
 typedef float f32;
 
-typedef struct Fn801540D0Record {
+typedef struct ShipRouteOwnerRegisterMotionRecord {
     u32 mode;
     u32 slot;
     f32 value_a;
     f32 value_b;
     void *context;
     u32 word_014;
-} Fn801540D0Record;
+} ShipRouteOwnerRegisterMotionRecord;
 
-typedef struct Fn801540D0Bank {
+typedef struct ShipRouteOwnerRegisterMotionBank {
     char pad_000[0x9c];
-    Fn801540D0Record mode0;
-    Fn801540D0Record mode1[8];
-    Fn801540D0Record output[8];
-    Fn801540D0Record input[32];
-    Fn801540D0Record mode3[8];
-} Fn801540D0Bank;
+    ShipRouteOwnerRegisterMotionRecord mode0;
+    ShipRouteOwnerRegisterMotionRecord mode1[8];
+    ShipRouteOwnerRegisterMotionRecord output[8];
+    ShipRouteOwnerRegisterMotionRecord input[32];
+    ShipRouteOwnerRegisterMotionRecord mode3[8];
+} ShipRouteOwnerRegisterMotionBank;
 
-extern Fn801540D0Bank *route_owners[2];
+extern ShipRouteOwnerRegisterMotionBank *route_owners[2];
 
 void ship_route_owner_register_motion(s32 index, s32 mode, s32 slot, void *context, f32 value_a, f32 value_b) {
-    Fn801540D0Record *record;
+    ShipRouteOwnerRegisterMotionRecord *record;
 
     if (mode != 2) {
         slot &= 7;

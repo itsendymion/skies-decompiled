@@ -5,16 +5,16 @@ typedef unsigned short u16;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn801FFC20Block {
+typedef struct ScriptCmdQueueType9Tag1Block {
     u32 state;
     u8 pad_04[0x14];
     u16 identifier;
     u8 pad_1A[2];
     u32 identifier_copy;
     u8 pad_20[0x24];
-} Fn801FFC20Block;
+} ScriptCmdQueueType9Tag1Block;
 
-typedef struct Fn801FFC20State {
+typedef struct ScriptCmdQueueType9Tag1State {
     u32 active;
     u32 index;
     s32 handle;
@@ -26,28 +26,28 @@ typedef struct Fn801FFC20State {
     void *handle_arg1;
     void *handle_arg2;
     void *handle_arg3;
-    Fn801FFC20Block *block;
-} Fn801FFC20State;
+    ScriptCmdQueueType9Tag1Block *block;
+} ScriptCmdQueueType9Tag1State;
 
-typedef struct Fn801FFC20Global {
+typedef struct ScriptCmdQueueType9Tag1Global {
     u8 pad_00[8];
     s16 next_id;
-} Fn801FFC20Global;
+} ScriptCmdQueueType9Tag1Global;
 
 extern const f32 lbl_8034C1E0;
-extern Fn801FFC20Global field_script_state;
+extern ScriptCmdQueueType9Tag1Global field_script_state;
 
 extern f32 script_eval_expression(u8 **cursor);
 extern void *arena_allocate_counted_list0(s32 heap, u32 size);
 extern void *field_index_spawned_object(u32 identifier);
 extern s32 field_message_post(void *arg0, void *arg1, void *arg2, void *arg3);
-extern void script_command_post_object(Fn801FFC20State *state, s32 type, s32 identifier,
-                        s32 tag, s32 instance, Fn801FFC20Block *block);
-extern void script_task_record_insert(Fn801FFC20State *state);
+extern void script_command_post_object(ScriptCmdQueueType9Tag1State *state, s32 type, s32 identifier,
+                        s32 tag, s32 instance, ScriptCmdQueueType9Tag1Block *block);
+extern void script_task_record_insert(ScriptCmdQueueType9Tag1State *state);
 
-s32 script_cmd_queue_type9_tag1(u32 flags, Fn801FFC20State *state) {
+s32 script_cmd_queue_type9_tag1(u32 flags, ScriptCmdQueueType9Tag1State *state) {
     u16 flag_bits;
-    Fn801FFC20Block *block;
+    ScriptCmdQueueType9Tag1Block *block;
     u8 *cursor;
     u8 *values;
     s32 index;

@@ -1,13 +1,13 @@
 typedef signed int s32;
 typedef unsigned char u8;
 
-typedef struct Fn80148640Entry {
+typedef struct ShipRouteCommitSelectionEntry {
     u8 data[0xC];
-} Fn80148640Entry;
+} ShipRouteCommitSelectionEntry;
 
 extern s32 ship_route_pending;
-extern Fn80148640Entry ship_route_table[];
-extern Fn80148640Entry *ship_selected_route;
+extern ShipRouteCommitSelectionEntry ship_route_table[];
+extern ShipRouteCommitSelectionEntry *ship_selected_route;
 extern s32 ship_rule_turn;
 extern s32 ship_round_counter;
 extern s32 ship_rounds_elapsed;

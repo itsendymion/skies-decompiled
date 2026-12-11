@@ -1,38 +1,38 @@
 typedef signed int s32;
 typedef unsigned int u32;
 
-typedef struct Fn800B016CTriple {
+typedef struct ScreenTransitionCreateCaptureTriple {
     void *field_0;
     s32 field_4;
     s32 field_8;
-} Fn800B016CTriple;
+} ScreenTransitionCreateCaptureTriple;
 
-typedef struct Fn800B016CQuad {
+typedef struct ScreenTransitionCreateCaptureQuad {
     void *field_0;
     s32 field_4;
     char pad_8[8];
     s32 field_10;
     s32 field_14;
-} Fn800B016CQuad;
+} ScreenTransitionCreateCaptureQuad;
 
-typedef struct Fn800B016CState {
+typedef struct ScreenTransitionCreateCaptureState {
     char pad_00[0x2C];
     s32 error_2C;
     char pad_30[4];
     void *resource_34;
     s32 id_38;
-    Fn800B016CTriple registration_3C;
+    ScreenTransitionCreateCaptureTriple registration_3C;
     void *list_48;
     s32 list_count_4C;
-    Fn800B016CQuad descriptor_50;
-} Fn800B016CState;
+    ScreenTransitionCreateCaptureQuad descriptor_50;
+} ScreenTransitionCreateCaptureState;
 
-extern Fn800B016CState screen_transition_render;
+extern ScreenTransitionCreateCaptureState screen_transition_render;
 extern void *arena_allocate_counted_list0(s32 heap, u32 size);
 extern s32 texture_cache_next_serial(void);
-extern void render_texture_fill_descriptor(Fn800B016CQuad *arg0, void *arg1, s32 arg2,
+extern void render_texture_fill_descriptor(ScreenTransitionCreateCaptureQuad *arg0, void *arg1, s32 arg2,
                         s32 arg3, s32 arg4);
-extern void render_texture_fill_name(Fn800B016CTriple *arg0, void *arg1, s32 arg2,
+extern void render_texture_fill_name(ScreenTransitionCreateCaptureTriple *arg0, void *arg1, s32 arg2,
                         s32 arg3);
 extern s32 texture_list_load_all(void *arg0);
 extern unsigned char *render_texture_get_error(void);

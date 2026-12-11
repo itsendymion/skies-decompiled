@@ -1,39 +1,39 @@
 typedef signed int s32;
 typedef float f32;
 
-typedef struct Fn801DE6F0Vec3 {
+typedef struct RoutePathSampleVec3 {
     f32 x;
     f32 y;
     f32 z;
-} Fn801DE6F0Vec3;
+} RoutePathSampleVec3;
 
-typedef struct Fn801DE6F0Vec4 {
+typedef struct RoutePathSampleVec4 {
     f32 x;
     f32 y;
     f32 z;
     f32 w;
-} Fn801DE6F0Vec4;
+} RoutePathSampleVec4;
 
-typedef struct Fn801DE6F0Entry {
+typedef struct RoutePathSampleEntry {
     f32 first[3];
     f32 first_delta[3];
     f32 second[3];
     f32 second_delta[3];
     f32 third[4];
     f32 third_delta[4];
-} Fn801DE6F0Entry;
+} RoutePathSampleEntry;
 
-typedef struct Fn801DE6F0Table {
-    Fn801DE6F0Entry *entries_00;
+typedef struct RoutePathSampleTable {
+    RoutePathSampleEntry *entries_00;
     s32 count_04;
-} Fn801DE6F0Table;
+} RoutePathSampleTable;
 
 #pragma fp_contract on
-s32 route_path_sample(Fn801DE6F0Vec3 *out0, Fn801DE6F0Vec3 *out1,
-                Fn801DE6F0Vec4 *out2, f32 position,
-                Fn801DE6F0Table *table) {
-    Fn801DE6F0Entry *entry;
-    Fn801DE6F0Entry *entries;
+s32 route_path_sample(RoutePathSampleVec3 *out0, RoutePathSampleVec3 *out1,
+                RoutePathSampleVec4 *out2, f32 position,
+                RoutePathSampleTable *table) {
+    RoutePathSampleEntry *entry;
+    RoutePathSampleEntry *entries;
     s32 index;
     f32 fraction;
 

@@ -10,13 +10,13 @@ extern void sprite_rect_bind_texture_and_colour(int value, u32 flags);
 extern void sprite_rect_draw(f32 *values, f32 depth);
 extern void sprite_rect_empty_stub(void);
 
-typedef struct Fn801C8BC0Rect {
+typedef struct EndingDrawRectQuadRect {
     u32 value;
     f32 coords[8];
-} Fn801C8BC0Rect;
+} EndingDrawRectQuadRect;
 
 void ending_draw_rect_quad(void *resource, f32 x_offset, f32 y_offset,
-                 f32 depth, Fn801C8BC0Rect *rect, u32 flags) {
+                 f32 depth, EndingDrawRectQuadRect *rect, u32 flags) {
     f32 values[8];
 
     if (y_offset < lbl_8034BC34) {

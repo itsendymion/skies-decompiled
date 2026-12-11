@@ -14,23 +14,23 @@ extern int fdlibm_huge_value[];
 #define NAN_VALUE (*(float *)float_nan)
 #define HUGE_VALUE (*(float *)fdlibm_huge_value)
 
-typedef struct Fn8015E600Message {
+typedef struct ScriptActorStepMessage {
     u32 state_00;
     void *owner_04;
     s16 value_08;
     u8 pad_0A[2];
     s32 value_0C;
     u32 value_10;
-} Fn8015E600Message;
+} ScriptActorStepMessage;
 
-typedef struct Fn8015E600Record {
+typedef struct ScriptActorStepRecord {
     u32 kind_00;
     u32 id_04;
     u32 value_08;
-    Fn8015E600Message *message_0C;
-} Fn8015E600Record;
+    ScriptActorStepMessage *message_0C;
+} ScriptActorStepRecord;
 
-typedef struct Fn8015E600Target {
+typedef struct ScriptActorStepTarget {
     u8 pad_000[0x1C];
     f32 value_1C;
     u8 pad_020[0x0C];
@@ -43,27 +43,27 @@ typedef struct Fn8015E600Target {
     s16 value_168;
     u8 pad_16A[0x1A];
     u32 value_184;
-} Fn8015E600Target;
+} ScriptActorStepTarget;
 
-typedef struct Fn8015E600Actor Fn8015E600Actor;
+typedef struct ScriptActorStepActor ScriptActorStepActor;
 
-typedef struct Fn8015E600State {
+typedef struct ScriptActorStepState {
     u32 flags_00;
     u8 pad_004[4];
-    Fn8015E600Target *target_08;
+    ScriptActorStepTarget *target_08;
     s16 count_0C;
     u16 mode_0E;
     u8 pad_010[0x0A];
     s16 value_1A;
     u16 value_1C;
     u8 pad_01E[0x186];
-    Fn8015E600Message *slots_1A4[0x2F];
-    s32 (*handlers_260[1])(Fn8015E600Actor *actor, Fn8015E600Message *message);
-    void (*update_264)(Fn8015E600Actor *actor, Fn8015E600Target *target);
-    void (*finish_268)(Fn8015E600Actor *actor, Fn8015E600Message *message);
-} Fn8015E600State;
+    ScriptActorStepMessage *slots_1A4[0x2F];
+    s32 (*handlers_260[1])(ScriptActorStepActor *actor, ScriptActorStepMessage *message);
+    void (*update_264)(ScriptActorStepActor *actor, ScriptActorStepTarget *target);
+    void (*finish_268)(ScriptActorStepActor *actor, ScriptActorStepMessage *message);
+} ScriptActorStepState;
 
-struct Fn8015E600Actor {
+struct ScriptActorStepActor {
     u8 pad_000[0x1C];
     f32 value_1C;
     u8 pad_020[0x0C];
@@ -71,50 +71,50 @@ struct Fn8015E600Actor {
     u8 pad_030[0x14A];
     u16 id_17A;
     u8 pad_17C[0x5C];
-    Fn8015E600State *state_1D8;
+    ScriptActorStepState *state_1D8;
     u8 pad_1DC[0x90];
     u8 busy_26C;
 };
 
-typedef struct Fn8015E600Kind {
+typedef struct ScriptActorStepKind {
     u32 value_00;
     s32 chain_04;
-} Fn8015E600Kind;
+} ScriptActorStepKind;
 
-typedef struct Fn8015E600Runtime {
+typedef struct ScriptActorStepRuntime {
     u8 pad_00[0x88];
     u32 flags_88;
-} Fn8015E600Runtime;
+} ScriptActorStepRuntime;
 
-typedef struct Fn8015E600Camera {
+typedef struct ScriptActorStepCamera {
     u8 pad_00[0x10];
     f32 x_10;
     u8 pad_14[4];
     f32 z_18;
-} Fn8015E600Camera;
+} ScriptActorStepCamera;
 
-typedef struct Fn8015E600Route {
+typedef struct ScriptActorStepRoute {
     u8 pad_00[4];
     s32 route_id_04;
     u8 pad_08[0x18];
-} Fn8015E600Route;
+} ScriptActorStepRoute;
 
-extern Fn8015E600Actor *player_actor;
-extern Fn8015E600Runtime event_flag_bits;
-extern Fn8015E600Camera live_camera;
-extern Fn8015E600Route party_route;
-extern const Fn8015E600Kind actor_message_table[];
+extern ScriptActorStepActor *player_actor;
+extern ScriptActorStepRuntime event_flag_bits;
+extern ScriptActorStepCamera live_camera;
+extern ScriptActorStepRoute party_route;
+extern const ScriptActorStepKind actor_message_table[];
 extern const f32 lbl_8034AA44;
 extern const f32 lbl_8034AA48;
 extern const f32 lbl_8034AA78;
 
-extern void attached_actor_pose(Fn8015E600Actor *actor);
-extern Fn8015E600Record *field_record_find_lowest_from(u32 kind, u32 id, u32 minimum);
-extern void actor_fade_step(Fn8015E600Actor *actor);
-extern void actor_target_resolve_placement(Fn8015E600Actor *actor);
-extern void actor_draw_attachments(Fn8015E600Target *target, Fn8015E600State *state);
+extern void attached_actor_pose(ScriptActorStepActor *actor);
+extern ScriptActorStepRecord *field_record_find_lowest_from(u32 kind, u32 id, u32 minimum);
+extern void actor_fade_step(ScriptActorStepActor *actor);
+extern void actor_target_resolve_placement(ScriptActorStepActor *actor);
+extern void actor_draw_attachments(ScriptActorStepTarget *target, ScriptActorStepState *state);
 extern void *words_clear_block(void *destination, s32 size);
-extern void script_task_destruct_detach(void *owner, Fn8015E600Actor *actor);
+extern void script_task_destruct_detach(void *owner, ScriptActorStepActor *actor);
 
 static inline double inline_sqrt(double value)
 {
@@ -134,13 +134,13 @@ static inline double inline_sqrt(double value)
     return HUGE_VALUE;
 }
 
-static inline u32 fn_8015E600_install(Fn8015E600State *state, Fn8015E600Actor *actor, u32 id, s32 *kind_out)
+static inline u32 fn_8015E600_install(ScriptActorStepState *state, ScriptActorStepActor *actor, u32 id, s32 *kind_out)
 {
     u32 count;
-    Fn8015E600Message **slot;
+    ScriptActorStepMessage **slot;
     u32 index;
-    Fn8015E600Message *message;
-    Fn8015E600Record *record;
+    ScriptActorStepMessage *message;
+    ScriptActorStepRecord *record;
     s32 kind;
 
     index = count = 0;
@@ -180,21 +180,21 @@ static inline u32 fn_8015E600_install(Fn8015E600State *state, Fn8015E600Actor *a
     return index;
 }
 
-s32 script_actor_step(Fn8015E600Actor *object)
+s32 script_actor_step(ScriptActorStepActor *object)
 {
     u32 index;
-    Fn8015E600Message *message;
-    Fn8015E600State *state;
+    ScriptActorStepMessage *message;
+    ScriptActorStepState *state;
     s32 kind = 0x2F;
     u32 id;
     s32 missing = 0;
-    Fn8015E600Actor *actor;
-    Fn8015E600Record *record;
-    Fn8015E600Target *target;
+    ScriptActorStepActor *actor;
+    ScriptActorStepRecord *record;
+    ScriptActorStepTarget *target;
     u32 current;
     f32 dx;
     f32 dz;
-    Fn8015E600Message **slot;
+    ScriptActorStepMessage **slot;
 
     actor = object;
     if (actor == 0) {

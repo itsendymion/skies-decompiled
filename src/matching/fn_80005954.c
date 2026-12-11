@@ -1,12 +1,12 @@
 typedef signed int s32;
 typedef unsigned char u8;
 
-typedef struct Fn80005954Slot {
+typedef struct HeapDestroySlot {
     s32 value;
     u8 pad4[0x8];
-} Fn80005954Slot;
+} HeapDestroySlot;
 
-extern Fn80005954Slot* heap_descriptors;
+extern HeapDestroySlot* heap_descriptors;
 
 /* Marks game heap descriptor `pool_index` as free (size -1), the slot
    marker heap_create searches for; cf. Dolphin OSDestroyHeap. */

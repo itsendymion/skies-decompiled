@@ -13,7 +13,7 @@ typedef struct {
 typedef struct {
     char pad0[0x6];
     s16 flags;
-} Fn8004335CCallback;
+} BattleFallingModelPieceTaskCallback;
 
 typedef struct {
     s16 current;
@@ -47,25 +47,25 @@ typedef struct {
     char padCE[2];
     s32 resourceD0;
     s32 enabledD4;
-    Fn8004335CCallback callbackD8;
-} Fn8004335CState;
+    BattleFallingModelPieceTaskCallback callbackD8;
+} BattleFallingModelPieceTaskState;
 
 typedef struct {
     char pad0[0x18];
     u8 flags;
     u8 state;
     char pad1A[0xA];
-    struct Fn8004335CPayload *payload;
-} Fn8004335CTask;
+    struct BattleFallingModelPieceTaskPayload *payload;
+} BattleFallingModelPieceTaskTask;
 
-typedef struct Fn8004335CPayload {
+typedef struct BattleFallingModelPieceTaskPayload {
     char pad0[0x20];
     Vec3f vector20;
     char pad2C[0x20];
-    Fn8004335CState *state4C;
+    BattleFallingModelPieceTaskState *state4C;
     void *resource50;
     s32 resource54;
-} Fn8004335CPayload;
+} BattleFallingModelPieceTaskPayload;
 
 typedef struct {
     char pad0[0x18];
@@ -74,14 +74,14 @@ typedef struct {
     f32 output30;
     f32 output34;
     f32 output38;
-} Fn8004335CObject;
+} BattleFallingModelPieceTaskObject;
 
 typedef struct {
     char pad0[0x1C4];
     s32 queued;
-} Fn8004335CGlobals;
+} BattleFallingModelPieceTaskGlobals;
 
-extern Fn8004335CGlobals battle_state;
+extern BattleFallingModelPieceTaskGlobals battle_state;
 extern const f32 lbl_8034865C;
 extern const f32 lbl_80348684;
 extern void *battle_mld_add_reference(s32 count);
@@ -94,11 +94,11 @@ extern int draw_context_push(void *record);
 extern void battle_fragments_draw(f32 *value, f32 amount);
 extern void battle_character_pop_draw_context(void);
 extern void arena_free_list0_clone(void *resource);
-extern int battle_command_task_abort_check(Fn8004335CCallback *callback, u8 *state);
+extern int battle_command_task_abort_check(BattleFallingModelPieceTaskCallback *callback, u8 *state);
 
-void battle_falling_model_piece_task(Fn8004335CTask *task) {
-    Fn8004335CPayload *payload = task->payload;
-    Fn8004335CState *state = payload->state4C;
+void battle_falling_model_piece_task(BattleFallingModelPieceTaskTask *task) {
+    BattleFallingModelPieceTaskPayload *payload = task->payload;
+    BattleFallingModelPieceTaskState *state = payload->state4C;
 
     switch (task->state) {
     case 0:
@@ -150,15 +150,15 @@ void battle_falling_model_piece_task(Fn8004335CTask *task) {
                     state->bounce46++;
                 }
             }
-            battle_vector_copy(&state->value8, &((Fn8004335CObject *)state->object50)->position18.x);
+            battle_vector_copy(&state->value8, &((BattleFallingModelPieceTaskObject *)state->object50)->position18.x);
             if (state->enabledD4 != 0) {
                 f32 scale = lbl_80348684;
                 f32 factor = lbl_8034865C;
-                ((Fn8004335CObject *)state->object50)->output30 +=
+                ((BattleFallingModelPieceTaskObject *)state->object50)->output30 +=
                     (f32)(s32)(factor * (scale * state->value20));
-                ((Fn8004335CObject *)state->object50)->output34 +=
+                ((BattleFallingModelPieceTaskObject *)state->object50)->output34 +=
                     (f32)(s32)(factor * (scale * state->value24));
-                ((Fn8004335CObject *)state->object50)->output38 +=
+                ((BattleFallingModelPieceTaskObject *)state->object50)->output38 +=
                     (f32)(s32)(factor * (scale * state->value28));
             }
             {

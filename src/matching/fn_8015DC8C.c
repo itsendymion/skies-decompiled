@@ -5,38 +5,38 @@ typedef unsigned short u16;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn8015DC8CVec {
+typedef struct ActorMorphStepVec {
     f32 x;
     f32 y;
     f32 z;
-} Fn8015DC8CVec;
+} ActorMorphStepVec;
 
-typedef struct Fn8015DC8CEntry {
+typedef struct ActorMorphStepEntry {
     s32 x;
     s32 y;
     s32 z;
-} Fn8015DC8CEntry;
+} ActorMorphStepEntry;
 
-typedef struct Fn8015DC8CTable {
-    Fn8015DC8CEntry *entries_00;
-} Fn8015DC8CTable;
+typedef struct ActorMorphStepTable {
+    ActorMorphStepEntry *entries_00;
+} ActorMorphStepTable;
 
-typedef struct Fn8015DC8CModel {
+typedef struct ActorMorphStepModel {
     u8 pad_00[0x20];
-    Fn8015DC8CTable *table_20;
-} Fn8015DC8CModel;
+    ActorMorphStepTable *table_20;
+} ActorMorphStepModel;
 
-typedef struct Fn8015DC8CLink {
+typedef struct ActorMorphStepLink {
     u8 pad_00[0x2C];
     s32 *record_2C;
-} Fn8015DC8CLink;
+} ActorMorphStepLink;
 
-typedef struct Fn8015DC8CObject Fn8015DC8CObject;
+typedef struct ActorMorphStepObject ActorMorphStepObject;
 
-typedef struct Fn8015DC8CMorph {
+typedef struct ActorMorphStepMorph {
     u32 flags_00;
     void *argument_04;
-    Fn8015DC8CObject *target_08;
+    ActorMorphStepObject *target_08;
     u8 pad_0C[0x10];
     u16 state_1C;
     s16 index_1E;
@@ -46,9 +46,9 @@ typedef struct Fn8015DC8CMorph {
     u8 pad_48[0x18];
     s32 offsets_60[3];
     u8 pad_6C[8];
-    Fn8015DC8CEntry *entry_74;
+    ActorMorphStepEntry *entry_74;
     u8 pad_78[0x0C];
-    Fn8015DC8CLink *link_84;
+    ActorMorphStepLink *link_84;
     u8 pad_88[0x0C];
     s32 field_94;
     u8 pad_98[0x48];
@@ -58,16 +58,16 @@ typedef struct Fn8015DC8CMorph {
     u8 pad_130[0x1A4 - 0x130];
     u8 tail_1A4[0xBC];
     u8 pad_260[0x31C - 0x260];
-    void (*callback_31C)(void *argument, Fn8015DC8CObject *target);
-} Fn8015DC8CMorph;
+    void (*callback_31C)(void *argument, ActorMorphStepObject *target);
+} ActorMorphStepMorph;
 
-struct Fn8015DC8CObject {
+struct ActorMorphStepObject {
     u8 pad_00[0x1C];
     f32 blend_1C;
     u8 pad_20[0x18];
-    Fn8015DC8CVec position_38;
+    ActorMorphStepVec position_38;
     s32 rotation_44[3];
-    Fn8015DC8CVec scale_50;
+    ActorMorphStepVec scale_50;
     s32 pad_5C[3];
     s32 pad_68[3];
     u8 pad_74[0x74];
@@ -87,34 +87,34 @@ struct Fn8015DC8CObject {
     void *resource_1B8;
     void *render_1BC;
     u8 pad_1C0[8];
-    Fn8015DC8CModel *model_1C8;
+    ActorMorphStepModel *model_1C8;
     u8 pad_1CC[8];
     s32 field_1D4;
-    Fn8015DC8CMorph *morph_1D8;
+    ActorMorphStepMorph *morph_1D8;
 };
 
 extern s32 fade_toward_black;
-extern Fn8015DC8CObject *player_actor;
+extern ActorMorphStepObject *player_actor;
 extern s32 player_script_held;
 
-extern void actor_script_reset_finish(Fn8015DC8CObject *target);
-extern Fn8015DC8CEntry *actor_chain_find_texture_name(Fn8015DC8CObject *object, Fn8015DC8CEntry *entries);
+extern void actor_script_reset_finish(ActorMorphStepObject *target);
+extern ActorMorphStepEntry *actor_chain_find_texture_name(ActorMorphStepObject *object, ActorMorphStepEntry *entries);
 extern s32 rotation_max_difference_steps(s32 *rotation, s32 *target);
-extern void angle_triple_set_steps(Fn8015DC8CObject *target, s32 value);
-extern s32 actor_step_angles_publish(f32 speed, Fn8015DC8CObject *target);
-extern s32 actor_angle_delta_unwind_step(Fn8015DC8CObject *object, s32 axis);
+extern void angle_triple_set_steps(ActorMorphStepObject *target, s32 value);
+extern s32 actor_step_angles_publish(f32 speed, ActorMorphStepObject *target);
+extern s32 actor_angle_delta_unwind_step(ActorMorphStepObject *object, s32 axis);
 extern void collision_sorted_node_insert(void *render);
 extern void collision_list_unlink(void *render);
 extern void arena_free_list0(void *resource);
 extern void *words_clear_block(void *destination, s32 size);
 extern void *memset(void *destination, int value, u32 size);
 
-s32 actor_morph_step(Fn8015DC8CObject *object)
+s32 actor_morph_step(ActorMorphStepObject *object)
 {
-    Fn8015DC8CMorph *morph;
-    Fn8015DC8CObject *target;
-    Fn8015DC8CTable *table;
-    Fn8015DC8CEntry *entry;
+    ActorMorphStepMorph *morph;
+    ActorMorphStepObject *target;
+    ActorMorphStepTable *table;
+    ActorMorphStepEntry *entry;
     s32 *record;
     s32 value;
     s32 result;

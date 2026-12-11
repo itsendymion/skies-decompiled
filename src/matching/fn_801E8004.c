@@ -1,22 +1,22 @@
 typedef signed short s16;
 typedef signed int s32;
 
-typedef struct fn_801E8004Entry {
+typedef struct TexcoordScrollUTreeEntry {
     s32 count;
     s16 *data;
     s16 *offsets;
-} fn_801E8004Entry;
+} TexcoordScrollUTreeEntry;
 
-typedef struct fn_801E8004Object {
+typedef struct TexcoordScrollUTreeObject {
     s32 count;
-    fn_801E8004Entry *entries;
-} fn_801E8004Object;
+    TexcoordScrollUTreeEntry *entries;
+} TexcoordScrollUTreeObject;
 
 extern s32 ninja_chunk_length_words(s32 code);
 
-static inline s16 ShiftOffsets(fn_801E8004Object *object, s16 delta) {
+static inline s16 ShiftOffsets(TexcoordScrollUTreeObject *object, s16 delta) {
     s16 last;
-    fn_801E8004Entry *entry;
+    TexcoordScrollUTreeEntry *entry;
     s32 remaining;
     s32 outer_count;
     s16 *data;
@@ -64,14 +64,14 @@ static inline s16 ShiftOffsets(fn_801E8004Object *object, s16 delta) {
     return last;
 }
 
-static inline void WrapOffsets(fn_801E8004Object *object, s16 last) {
+static inline void WrapOffsets(TexcoordScrollUTreeObject *object, s16 last) {
     s16 *data;
     s32 remaining;
     s16 wrap;
     s16 *record;
     s32 record_count;
     s16 *offsets;
-    fn_801E8004Entry *entry;
+    TexcoordScrollUTreeEntry *entry;
     s32 block_count;
     s32 outer_count;
     s32 step;
@@ -110,7 +110,7 @@ static inline void WrapOffsets(fn_801E8004Object *object, s16 last) {
     } while (outer_count > 0);
 }
 
-void texcoord_scroll_u_tree(fn_801E8004Object *object, s16 delta) {
+void texcoord_scroll_u_tree(TexcoordScrollUTreeObject *object, s16 delta) {
     s16 last;
     last = ShiftOffsets(object, delta);
 

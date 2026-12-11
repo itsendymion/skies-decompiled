@@ -1,20 +1,20 @@
 typedef unsigned char u8;
 typedef int s32;
 
-typedef struct Fn801303D0State {
+typedef struct ShipRankPanelTaskState {
     u8 pad0[0x18];
     u8 flags;
     u8 mode;
-} Fn801303D0State;
+} ShipRankPanelTaskState;
 
-typedef struct Fn801303D0Global {
+typedef struct ShipRankPanelTaskGlobal {
     u8 pad0[0x28];
     void **field_28;
-} Fn801303D0Global;
+} ShipRankPanelTaskGlobal;
 
 extern void *ship_hud_sprites2;
 extern void *ship_hud_sprites3;
-extern Fn801303D0Global *ship_rank_panel;
+extern ShipRankPanelTaskGlobal *ship_rank_panel;
 extern void *ship_rank_icons[];
 
 extern void *sprite_file_find_group(void *, s32);
@@ -25,7 +25,7 @@ extern void ship_rank_panel_payload_init(void *);
 /* Panel task callback: states 0/0xFE load the seven panel resources and the
    2x4 rank icon table ship_rank_icons; state 1 runs ship_rank_panel_run each frame;
    state 2 -> 0xFF; 0xFF sets the task end flag. */
-void ship_rank_panel_task(Fn801303D0State *arg0) {
+void ship_rank_panel_task(ShipRankPanelTaskState *arg0) {
     void *item;
 
     switch (arg0->mode) {

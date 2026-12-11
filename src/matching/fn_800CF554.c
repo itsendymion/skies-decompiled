@@ -2,28 +2,28 @@ typedef unsigned short u16;
 typedef int s32;
 typedef float f32;
 
-typedef struct Fn800CF554Output {
+typedef struct ShipSteerBarrierDispatchOutput {
     f32 x;
     f32 unused_04;
     f32 z;
-} Fn800CF554Output;
+} ShipSteerBarrierDispatchOutput;
 
-typedef struct Fn800CF554Input {
+typedef struct ShipSteerBarrierDispatchInput {
     f32 unused_00;
     f32 value;
-} Fn800CF554Input;
+} ShipSteerBarrierDispatchInput;
 
-typedef struct Fn800CF554State {
+typedef struct ShipSteerBarrierDispatchState {
     unsigned char pad_00[0x5C];
     f32 value_5C;
     unsigned char pad_60[0x4];
     f32 value_64;
-} Fn800CF554State;
+} ShipSteerBarrierDispatchState;
 
-typedef struct Fn800CF554Flags {
+typedef struct ShipSteerBarrierDispatchFlags {
     unsigned char pad_00[0x24];
     u16 flags;
-} Fn800CF554Flags;
+} ShipSteerBarrierDispatchFlags;
 
 extern const f32 lbl_80349318;
 extern const f32 lbl_80349320;
@@ -31,11 +31,11 @@ extern const f32 lbl_80349334;
 extern const f32 lbl_80349338;
 extern f32 ship_barrier_distance;
 
-extern s32 ship_steer_off_barrier_near(Fn800CF554Input *, Fn800CF554State *, Fn800CF554Flags *);
-extern s32 ship_steer_off_barrier(Fn800CF554Input *, Fn800CF554State *, Fn800CF554Flags *);
+extern s32 ship_steer_off_barrier_near(ShipSteerBarrierDispatchInput *, ShipSteerBarrierDispatchState *, ShipSteerBarrierDispatchFlags *);
+extern s32 ship_steer_off_barrier(ShipSteerBarrierDispatchInput *, ShipSteerBarrierDispatchState *, ShipSteerBarrierDispatchFlags *);
 
-void ship_steer_barrier_dispatch(Fn800CF554Output *output, Fn800CF554Input *input,
-                 Fn800CF554State *state, Fn800CF554Flags *flags) {
+void ship_steer_barrier_dispatch(ShipSteerBarrierDispatchOutput *output, ShipSteerBarrierDispatchInput *input,
+                 ShipSteerBarrierDispatchState *state, ShipSteerBarrierDispatchFlags *flags) {
     s32 result = 0;
 
     if (lbl_80349318 >= input->value) {

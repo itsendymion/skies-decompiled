@@ -1,9 +1,9 @@
-typedef struct Fn80077CCCRecord {
+typedef struct BattlePartyAnyFlaggedForTargetRecord {
     char pad_00[0x1C];
     unsigned int flags_1C;
-} Fn80077CCCRecord;
+} BattlePartyAnyFlaggedForTargetRecord;
 
-extern Fn80077CCCRecord *battle_members[];
+extern BattlePartyAnyFlaggedForTargetRecord *battle_members[];
 extern int battle_slot_is_able(signed char index);
 
 int battle_party_any_flagged_for_target(void) {

@@ -1,22 +1,22 @@
 typedef unsigned char u8;
 
-typedef struct Fn801766C4Node {
+typedef struct SelectionScreenSetupAnimationRecordsNode {
     u8 pad_00[0x24];
     u8 *payload_24;
-} Fn801766C4Node;
+} SelectionScreenSetupAnimationRecordsNode;
 
-typedef struct Fn801766C4Global {
+typedef struct SelectionScreenSetupAnimationRecordsGlobal {
     u8 pad_00[0x10];
-    Fn801766C4Node *entries[0x70];
-} Fn801766C4Global;
+    SelectionScreenSetupAnimationRecordsNode *entries[0x70];
+} SelectionScreenSetupAnimationRecordsGlobal;
 
-typedef struct Fn801766C4Config {
+typedef struct SelectionScreenSetupAnimationRecordsConfig {
     u8 pad_00[0x3C4];
     int index_3C4;
-} Fn801766C4Config;
+} SelectionScreenSetupAnimationRecordsConfig;
 
-extern Fn801766C4Global menu_screen_table;
-extern Fn801766C4Config menu_page_records;
+extern SelectionScreenSetupAnimationRecordsGlobal menu_screen_table;
+extern SelectionScreenSetupAnimationRecordsConfig menu_page_records;
 
 extern const float lbl_8034AECC;
 extern const float lbl_8034AED0;

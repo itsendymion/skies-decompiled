@@ -3,13 +3,13 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
 
-typedef struct Fn80122D5CEntry {
+typedef struct ShipPadVibrationTaskStepEntry {
     u8 first;
     u8 second;
     u16 duration;
-} Fn80122D5CEntry;
+} ShipPadVibrationTaskStepEntry;
 
-typedef struct Fn80122D5CState {
+typedef struct ShipPadVibrationTaskStepState {
     void *handle;
     u32 counter;
     u16 entry_index;
@@ -22,28 +22,28 @@ typedef struct Fn80122D5CState {
     u8 active_second;
     u8 value18;
     u8 pad19[3];
-    Fn80122D5CEntry entries[31];
-} Fn80122D5CState;
+    ShipPadVibrationTaskStepEntry entries[31];
+} ShipPadVibrationTaskStepState;
 
-typedef struct Fn80122D5COwner {
+typedef struct ShipPadVibrationTaskStepOwner {
     u8 pad0[0x19];
     u8 state;
-} Fn80122D5COwner;
+} ShipPadVibrationTaskStepOwner;
 
-typedef struct Fn80122D5CInit {
+typedef struct ShipPadVibrationTaskStepInit {
     void *handle;
     void *entries;
-    Fn80122D5CState *state;
-    Fn80122D5COwner *owner;
-} Fn80122D5CInit;
+    ShipPadVibrationTaskStepState *state;
+    ShipPadVibrationTaskStepOwner *owner;
+} ShipPadVibrationTaskStepInit;
 
-typedef struct Fn80122D5CObject {
+typedef struct ShipPadVibrationTaskStepObject {
     u8 pad0[0x18];
     u8 flags;
     u8 pad19[0xB];
-    Fn80122D5CInit *init;
-    Fn80122D5CState *state;
-} Fn80122D5CObject;
+    ShipPadVibrationTaskStepInit *init;
+    ShipPadVibrationTaskStepState *state;
+} ShipPadVibrationTaskStepObject;
 
 extern const char ship_vibration_diagnostic[];
 extern const char ship_vibration_source_name[];
@@ -51,10 +51,10 @@ extern const char ship_vibration_source_name[];
 void diagnostic_print_disabled(s32 color, ...);
 void rumble_apply_packet(void *handle, void *value);
 
-void ship_pad_vibration_task_step(Fn80122D5CObject *object)
+void ship_pad_vibration_task_step(ShipPadVibrationTaskStepObject *object)
 {
-    Fn80122D5CState *state = object->state;
-    Fn80122D5CInit *init = object->init;
+    ShipPadVibrationTaskStepState *state = object->state;
+    ShipPadVibrationTaskStepInit *init = object->init;
     u32 index;
     u32 current_index;
     u32 counter;

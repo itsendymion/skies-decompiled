@@ -2,12 +2,12 @@ typedef signed char s8;
 typedef unsigned char u8;
 typedef unsigned int u32;
 
-typedef struct Fn80184CE8Global {
+typedef struct PartyStatusSwitchNodesOnGlobal {
     u8 pad_00[0x10];
     u8 *entries[0x100];
-} Fn80184CE8Global;
+} PartyStatusSwitchNodesOnGlobal;
 
-extern Fn80184CE8Global menu_screen_table;
+extern PartyStatusSwitchNodesOnGlobal menu_screen_table;
 extern void field_menu_release_node_boxes_and_modes(void);
 extern int field_menu_ship_target_available(void);
 extern int party_status_always_true(void);

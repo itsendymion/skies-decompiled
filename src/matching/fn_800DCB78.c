@@ -10,27 +10,27 @@ typedef double f64;
 typedef struct Vec3f { f32 x; f32 y; f32 z; } Vec3f;
 typedef struct Vec3i { s32 x; s32 y; s32 z; } Vec3i;
 
-typedef struct Task800DCB78 {
+typedef struct FldStorm1WallTaskTask {
     u8 pad_00[0x19];
     u8 state_19;
     u8 pad_1A[0x06];
     f32 field_20;
     void *route_24;
-} Task800DCB78;
+} FldStorm1WallTaskTask;
 
-typedef struct Motion800DCB78 {
+typedef struct FldStorm1WallTaskMotion {
     u8 pad_00[0x10];
     void *init_object;
     u8 pad_14[0x08];
-    struct Inner800DCB78 *inner;
-} Motion800DCB78;
-typedef struct Inner800DCB78 {
+    struct FldStorm1WallTaskInner *inner;
+} FldStorm1WallTaskMotion;
+typedef struct FldStorm1WallTaskInner {
     s32 state;
     s32 value_04;
     s32 value_08;
-} Inner800DCB78;
+} FldStorm1WallTaskInner;
 
-typedef struct Route800DCB78 {
+typedef struct FldStorm1WallTaskRoute {
     u8 pad_00[0x08];
     s32 field_08;
     f32 field_0C;
@@ -56,19 +56,19 @@ typedef struct Route800DCB78 {
     u8 pad_16C[0x0A];
     u16 flags_176;
     u8 pad_178[0x50];
-    Motion800DCB78 *motion_1C8;
+    FldStorm1WallTaskMotion *motion_1C8;
     u8 pad_1CC[0x20];
     s8 state_1EC;
     u8 pad_1ED[0x73];
     void *gate_260;
-} Route800DCB78;
+} FldStorm1WallTaskRoute;
 
-typedef struct Global800DCB78 {
+typedef struct FldStorm1WallTaskGlobal {
     u8 pad_00[0x38];
     Vec3f position;
-} Global800DCB78;
+} FldStorm1WallTaskGlobal;
 
-extern Global800DCB78 *player_actor;
+extern FldStorm1WallTaskGlobal *player_actor;
 extern f32 view_near;
 extern f32 fog_near;
 extern f32 fog_far;
@@ -85,7 +85,7 @@ extern void texcoord_scroll_tree(void *, s32, s32);
 extern void grid_cell_centre(const Vec3f *, Vec3f *);
 extern void world_cell_centre_position(const Vec3i *, Vec3f *);
 extern void grid_cell_steps(const Vec3f *, Vec3i *);
-extern void route_task_release(Task800DCB78 *);
+extern void route_task_release(FldStorm1WallTaskTask *);
 extern void clip_planes_pop(void);
 extern void clip_planes_push(void);
 extern int render_flags_read_word(void);
@@ -93,8 +93,8 @@ extern void render_flags_set_word(int);
 extern void scene_light_restore_set(void);
 extern void scene_light_save_set(void);
 extern void scene_light_set_first_ambient(f32, f32, f32);
-extern void route_object_draw_with_textures(Route800DCB78 *);
-extern void route_object_draw_plain_wrapped(Route800DCB78 *);
+extern void route_object_draw_with_textures(FldStorm1WallTaskRoute *);
+extern void route_object_draw_plain_wrapped(FldStorm1WallTaskRoute *);
 extern void texcoord_translate_tree(void *, s32, s32, s32);
 extern void texture_cache_release_list(void *, s32);
 extern void texture_cache_register_list(void *);
@@ -103,8 +103,8 @@ extern void view_set_near_far(f32, f32);
 /* Route script "fldStorm1" (lbl_802E2888): the grid-following sibling of
  * fld_aster_wall_task without the fade; re-anchors once when field_20 is -300,
  * then every frame after drawing. */
-void fld_storm1_wall_task(Task800DCB78 *task) {
-    Route800DCB78 *route = (Route800DCB78 *)task->route_24;
+void fld_storm1_wall_task(FldStorm1WallTaskTask *task) {
+    FldStorm1WallTaskRoute *route = (FldStorm1WallTaskRoute *)task->route_24;
     Vec3i coords;
     Vec3f point;
     s32 value;

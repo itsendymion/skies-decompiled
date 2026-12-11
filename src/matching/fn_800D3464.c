@@ -6,33 +6,33 @@ typedef unsigned short u16;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn800D3464Channel {
+typedef struct FadeLayerResetChannel {
     f32 value_00;
     f32 target_04;
     f32 factor_08;
     s32 angle_0C;
     s32 step_10;
     s32 count_14;
-} Fn800D3464Channel;
+} FadeLayerResetChannel;
 
-typedef struct Fn800D3464Fade {
+typedef struct FadeLayerResetFade {
     s16 state_00[2];
-    Fn800D3464Channel channels_04[2];
-} Fn800D3464Fade;
+    FadeLayerResetChannel channels_04[2];
+} FadeLayerResetFade;
 
-typedef struct Fn800D3464Pair {
+typedef struct FadeLayerResetPair {
     u32 word_00;
     u32 word_04;
-} Fn800D3464Pair;
+} FadeLayerResetPair;
 
-typedef struct Fn800D3464Layer {
+typedef struct FadeLayerResetLayer {
     s8 flag_00;
     s8 mode_01;
     s8 enabled_02;
     s8 kind_03;
     s16 level_04;
     s16 ready_06;
-    Fn800D3464Pair pair_08;
+    FadeLayerResetPair pair_08;
     u32 word_10;
     u8 pad_14[4];
     f32 float_18;
@@ -46,31 +46,31 @@ typedef struct Fn800D3464Layer {
     u32 field_34;
     u32 field_38;
     s32 count_3C;
-} Fn800D3464Layer;
+} FadeLayerResetLayer;
 
-typedef struct Fn800D3464Block {
+typedef struct FadeLayerResetBlock {
     u8 pad_00[0x24];
     s32 steps_24;
     u8 pad_28[0x20];
     s32 steps_48;
-} Fn800D3464Block;
+} FadeLayerResetBlock;
 
-typedef struct Fn800D3464Output {
+typedef struct FadeLayerResetOutput {
     f32 value_00;
     s32 angle_04;
-} Fn800D3464Output;
+} FadeLayerResetOutput;
 
-typedef struct Fn800D3464Outputs {
+typedef struct FadeLayerResetOutputs {
     u8 pad_00[0x3C];
-    Fn800D3464Output outputs_3C[2];
-} Fn800D3464Outputs;
+    FadeLayerResetOutput outputs_3C[2];
+} FadeLayerResetOutputs;
 
 /* The fade module's private state, held together in one section base by
  * retail (translation-unit-local objects). */
-static Fn800D3464Fade fade_waves;
-static Fn800D3464Block fade_layer_tweens;
-static Fn800D3464Layer fade_layer_request;
-static Fn800D3464Layer fade_layer_current;
+static FadeLayerResetFade fade_waves;
+static FadeLayerResetBlock fade_layer_tweens;
+static FadeLayerResetLayer fade_layer_request;
+static FadeLayerResetLayer fade_layer_current;
 
 /* Matching-only emission-order aid: the retail unit lays its objects out in
  * this order because earlier functions of the unit touch them first; the
@@ -89,7 +89,7 @@ void *fn_800D3464_state(u32 which)
     return &fade_layer_current;
 }
 
-extern Fn800D3464Outputs live_camera;
+extern FadeLayerResetOutputs live_camera;
 
 void fade_layer_reset(void)
 {

@@ -3,50 +3,50 @@ typedef unsigned short u16;
 typedef signed int s32;
 typedef float f32;
 
-typedef struct Fn8010427CController {
+typedef struct RouteParameterGetController {
     u8 pad_00[0x10];
     s32 *record_10;
-} Fn8010427CController;
+} RouteParameterGetController;
 
-typedef struct Fn8010427CRoute {
+typedef struct RouteParameterGetRoute {
     u8 pad_00[0x74];
     u16 field_74;
     u8 pad_76[0x8A];
     void *resource_100;
     u8 pad_104[0xC4];
-    Fn8010427CController *controller_1C8;
-} Fn8010427CRoute;
+    RouteParameterGetController *controller_1C8;
+} RouteParameterGetRoute;
 
-typedef struct Fn8010427CTask {
+typedef struct RouteParameterGetTask {
     u8 pad_00[0x19];
     u8 state_19;
     u8 pad_1A[0x06];
     f32 duration_20;
-    Fn8010427CRoute *route_24;
-} Fn8010427CTask;
+    RouteParameterGetRoute *route_24;
+} RouteParameterGetTask;
 
 extern const f32 lbl_80349B78;
 
-extern s32 fade_layer_object_shown(Fn8010427CRoute *route);
-extern s32 route_record100_active(Fn8010427CRoute *route);
+extern s32 fade_layer_object_shown(RouteParameterGetRoute *route);
+extern s32 route_record100_active(RouteParameterGetRoute *route);
 extern void texture_cache_register_list(void *resource);
-extern void object_param_block_set_defaults(s32 mode, Fn8010427CRoute *route);
-extern void route_object_draw_with_textures(Fn8010427CRoute *route);
+extern void object_param_block_set_defaults(s32 mode, RouteParameterGetRoute *route);
+extern void route_object_draw_with_textures(RouteParameterGetRoute *route);
 extern void texture_cache_release_list(void *resource, s32 mode);
-extern void route_task_release(Fn8010427CTask *task);
+extern void route_task_release(RouteParameterGetTask *task);
 extern void material_set_draw_parameters(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f);
 
 /* Returns route parameter `index` from the controller record, or 0 when the record is shorter. */
-static inline s32 route_parameter(Fn8010427CRoute *route, s32 index)
+static inline s32 route_parameter(RouteParameterGetRoute *route, s32 index)
 {
     s32 *record = route->controller_1C8->record_10;
 
     return record[0] > index ? record[index + 1] : 0;
 }
 
-void route_parameter_get(Fn8010427CTask *task)
+void route_parameter_get(RouteParameterGetTask *task)
 {
-    Fn8010427CRoute *route;
+    RouteParameterGetRoute *route;
 
     if (task == 0 || task->route_24 == 0) {
         return;

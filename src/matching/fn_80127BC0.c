@@ -3,7 +3,7 @@ typedef signed char s8;
 typedef signed short s16;
 typedef signed int s32;
 
-typedef struct Fn80127BC0Record {
+typedef struct ShipSelectorUpdateWorkRecordRecord {
     u8 pad_00[4];
     s8 mode_04;
     u8 field_05;
@@ -25,20 +25,20 @@ typedef struct Fn80127BC0Record {
     s32 value_60;
     s32 value_64;
     s32 value_68;
-} Fn80127BC0Record;
+} ShipSelectorUpdateWorkRecordRecord;
 
-typedef struct Fn80127BC0Node {
-    Fn80127BC0Record *record_00;
+typedef struct ShipSelectorUpdateWorkRecordNode {
+    ShipSelectorUpdateWorkRecordRecord *record_00;
     u8 pad_04[4];
     void *buffer_08;
-} Fn80127BC0Node;
+} ShipSelectorUpdateWorkRecordNode;
 
-typedef struct Fn80127BC0State {
+typedef struct ShipSelectorUpdateWorkRecordState {
     u8 pad_000[0x23C];
-    Fn80127BC0Node *node_23C;
-} Fn80127BC0State;
+    ShipSelectorUpdateWorkRecordNode *node_23C;
+} ShipSelectorUpdateWorkRecordState;
 
-typedef struct Fn80127BC0Sample {
+typedef struct ShipSelectorUpdateWorkRecordSample {
     float x;
     float y;
     float z;
@@ -46,26 +46,26 @@ typedef struct Fn80127BC0Sample {
     s32 angle_y;
     s32 angle_z;
     u8 pad_18[0x10];
-} Fn80127BC0Sample;
+} ShipSelectorUpdateWorkRecordSample;
 
 extern float lbl_8034A350;
 extern u8 script_byte_variables[];
 extern s32 ship_route_entry_index;
 
-extern void ship_path_sample_forward(Fn80127BC0Sample *output, s32 mode, float angle);
+extern void ship_path_sample_forward(ShipSelectorUpdateWorkRecordSample *output, s32 mode, float angle);
 extern void ship_route_record_set_byte_07(u8 *object, u8 value);
-extern void ship_selector_record_settle(Fn80127BC0State *state,
-                        Fn80127BC0Record *record,
+extern void ship_selector_record_settle(ShipSelectorUpdateWorkRecordState *state,
+                        ShipSelectorUpdateWorkRecordRecord *record,
                         s32 mask);
 extern void script_request_queue(s32 identifier);
 
 /* Route slot record update (second step of ship_selector_route_callback): caches the first
    non-zero sample, then applies the record's mode 0x18/0x19/0x1B/0x1D to
    its base selection (+0x17), mirrored into script_byte_variables[0xC0]. */
-void ship_selector_update_work_record(Fn80127BC0State *state) {
-    Fn80127BC0Node *node = state->node_23C;
-    Fn80127BC0Record *record = node->record_00;
-    Fn80127BC0Sample sample;
+void ship_selector_update_work_record(ShipSelectorUpdateWorkRecordState *state) {
+    ShipSelectorUpdateWorkRecordNode *node = state->node_23C;
+    ShipSelectorUpdateWorkRecordRecord *record = node->record_00;
+    ShipSelectorUpdateWorkRecordSample sample;
 
     if (node->buffer_08 != 0) {
         *(s32 *)node->buffer_08 = 0;

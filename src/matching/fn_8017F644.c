@@ -2,10 +2,10 @@ typedef signed char s8;
 typedef unsigned char u8;
 typedef unsigned int u32;
 
-typedef enum Fn8017F644Result {
+typedef enum MoonberryScreenRunResult {
     FN8017F644_RESULT_DONE = -1,
     FN8017F644_RESULT_INVALID = 0x7FFFFFFF
-} Fn8017F644Result;
+} MoonberryScreenRunResult;
 
 extern u8 menu_screen_table[];
 extern u8 menu_page_records[];
@@ -25,7 +25,7 @@ extern void moonberry_screen_slide_records_in(void);
 extern int field_menu_any_node_box_busy(void);
 extern int menu_input_fires(void *manager, int value);
 extern void field_menu_release_node_boxes(void);
-extern Fn8017F644Result moonberry_screen_input(void);
+extern MoonberryScreenRunResult moonberry_screen_input(void);
 extern void moonberry_screen_place_markers(void);
 extern void moonberry_screen_slide_records_out(void);
 extern void field_menu_select_screen_record(int value);
@@ -33,7 +33,7 @@ extern void field_menu_select_screen_record(int value);
 int moonberry_screen_run(void)
 {
     u8 *global;
-    Fn8017F644Result result;
+    MoonberryScreenRunResult result;
 
     party_member_learn_super_moves(game_progress[*(u32 *)(menu_page_records + 0x7C) + 0x328]);
     global = menu_screen_table;

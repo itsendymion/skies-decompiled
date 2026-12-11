@@ -2,7 +2,7 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
 
-typedef struct Fn8009B8F0Value {
+typedef struct LightEffectRecordCreateValue {
     u16 field_00;
     u16 field_02;
     float field_04;
@@ -21,7 +21,7 @@ typedef struct Fn8009B8F0Value {
     float field_38;
     float field_3C;
     float field_40;
-} Fn8009B8F0Value;
+} LightEffectRecordCreateValue;
 
 extern const float lbl_80348CF8;
 extern const float lbl_80348CFC;
@@ -32,15 +32,15 @@ extern const float lbl_80348D0C;
 extern const float lbl_80348D10;
 
 extern void *model_chunk_skip_known_header(void *value);
-extern Fn8009B8F0Value *vertex_set_build(void *value);
-extern void vertex_set_run_second_projection(Fn8009B8F0Value *value);
+extern LightEffectRecordCreateValue *vertex_set_build(void *value);
+extern void vertex_set_run_second_projection(LightEffectRecordCreateValue *value);
 
 void light_effect_record_create(u8 *object)
 {
-    Fn8009B8F0Value *value = vertex_set_build(model_chunk_skip_known_header(*(void **)(object + 0xE4)));
+    LightEffectRecordCreateValue *value = vertex_set_build(model_chunk_skip_known_header(*(void **)(object + 0xE4)));
 
     if (value != 0) {
-        *(Fn8009B8F0Value **)(object + 0x25C) = value;
+        *(LightEffectRecordCreateValue **)(object + 0x25C) = value;
         value->field_00 = 0;
         value->field_04 = *(float *)(object + 0x38);
         value->field_08 = *(float *)(object + 0x3C);

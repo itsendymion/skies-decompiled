@@ -1,23 +1,23 @@
 typedef unsigned char u8;
 typedef unsigned int u32;
 
-typedef struct Fn80177AC8Node {
+typedef struct SelectionEditorAnimateOpeningRecordsNode {
     u8 pad_00[0x24];
     u8 *payload_24;
-} Fn80177AC8Node;
+} SelectionEditorAnimateOpeningRecordsNode;
 
-typedef struct Fn80177AC8Record {
+typedef struct SelectionEditorAnimateOpeningRecordsRecord {
     u8 pad_00[0x1C];
     u32 flags_1C;
-} Fn80177AC8Record;
+} SelectionEditorAnimateOpeningRecordsRecord;
 
-typedef struct Fn80177AC8Owner {
+typedef struct SelectionEditorAnimateOpeningRecordsOwner {
     u8 pad_00[0x24];
-    Fn80177AC8Record **records_24;
-} Fn80177AC8Owner;
+    SelectionEditorAnimateOpeningRecordsRecord **records_24;
+} SelectionEditorAnimateOpeningRecordsOwner;
 
-extern Fn80177AC8Node *menu_screen_table[];
-extern Fn80177AC8Owner *field_menu_root;
+extern SelectionEditorAnimateOpeningRecordsNode *menu_screen_table[];
+extern SelectionEditorAnimateOpeningRecordsOwner *field_menu_root;
 
 extern const float lbl_8034AF44;
 extern const float lbl_8034AF60;
@@ -31,7 +31,7 @@ extern void panel_record_set_animation_state(void *record, int field_42, int fie
 void selection_editor_animate_opening_records(void)
 {
     int i;
-    Fn80177AC8Record *state;
+    SelectionEditorAnimateOpeningRecordsRecord *state;
     void *record;
 
     state = field_menu_root->records_24[0];

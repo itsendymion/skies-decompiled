@@ -3,7 +3,7 @@ typedef unsigned char u8;
 typedef signed int s32;
 typedef unsigned int u32;
 
-typedef struct Fn801331ACState {
+typedef struct ShipResultsPanelTaskState {
     s8 phase_00;
     s8 step_01;
     s8 field_02;
@@ -16,21 +16,21 @@ typedef struct Fn801331ACState {
     s32 field_14;
     s32 field_18;
     s32 values_1C[3];
-} Fn801331ACState;
+} ShipResultsPanelTaskState;
 
-typedef struct Fn801331ACRoot {
+typedef struct ShipResultsPanelTaskRoot {
     u8 pad_00[0x24];
-    Fn801331ACState *state_24;
+    ShipResultsPanelTaskState *state_24;
     u32 *handles_28;
-} Fn801331ACRoot;
+} ShipResultsPanelTaskRoot;
 
-typedef struct Fn801331ACTask {
+typedef struct ShipResultsPanelTaskTask {
     u8 pad_00[0x18];
     u8 flags_18;
     u8 state_19;
-} Fn801331ACTask;
+} ShipResultsPanelTaskTask;
 
-extern Fn801331ACRoot *ship_menu_panel;
+extern ShipResultsPanelTaskRoot *ship_menu_panel;
 extern void *ship_hud_sprites0;
 
 extern void *arena_allocate_tracked(s32 size);
@@ -40,7 +40,7 @@ extern void ship_results_panel_draw(void);
 extern void ship_menu_panel_draw_numbers(void);
 extern void ship_menu_panel_draw_state_icons(void);
 
-void ship_results_panel_task(Fn801331ACTask *task)
+void ship_results_panel_task(ShipResultsPanelTaskTask *task)
 {
     s32 defaults[3];
     s32 i;

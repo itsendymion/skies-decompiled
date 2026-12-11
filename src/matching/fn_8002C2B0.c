@@ -5,20 +5,20 @@ typedef struct {
     short flags;
     char pad1[0xc];
     unsigned int flags2;
-} Obj8002C2B0;
+} BattleEffectHandlerKind72Obj;
 
 typedef struct {
     char pad0[0x24];
     void* sub;
-} Obj8002C2B0Entry;
+} BattleEffectHandlerKind72ObjEntry;
 
 typedef struct {
     char pad0[0x46];
     short timer;
-} Obj8002C2B0Sub;
+} BattleEffectHandlerKind72ObjSub;
 
-extern Obj8002C2B0Entry* battle_piece_tasks[];
-extern Obj8002C2B0* battle_members[];
+extern BattleEffectHandlerKind72ObjEntry* battle_piece_tasks[];
+extern BattleEffectHandlerKind72Obj* battle_members[];
 
 extern void battle_effect_damage_member(void* unused, short index);
 
@@ -28,15 +28,15 @@ extern void battle_effect_damage_member(void* unused, short index);
  * slot gate is open (+0x46 != -1), clears transient state and sets bit 0x1000.
  */
 void battle_effect_handler_kind_72(void* unused, short index) {
-    Obj8002C2B0* obj;
+    BattleEffectHandlerKind72Obj* obj;
     unsigned int flags2;
     int offset;
 
     offset = index * 4;
-    obj = *(Obj8002C2B0**)((char*)battle_members + offset);
+    obj = *(BattleEffectHandlerKind72Obj**)((char*)battle_members + offset);
     battle_effect_damage_member(unused, index);
 
-    if (((Obj8002C2B0Sub*)(*(Obj8002C2B0Entry**)((char*)battle_piece_tasks + offset))->sub)->timer != -1) {
+    if (((BattleEffectHandlerKind72ObjSub*)(*(BattleEffectHandlerKind72ObjEntry**)((char*)battle_piece_tasks + offset))->sub)->timer != -1) {
         /* Same body as kind 14 (battle_effect_handler_kind_14). */
         obj->flags2 &= ~0x400u;
 

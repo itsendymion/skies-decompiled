@@ -2,22 +2,22 @@ typedef signed char s8;
 typedef signed int s32;
 typedef unsigned int u32;
 
-typedef struct Fn80131658Command {
+typedef struct ShipChoiceGridSetSlotAndRowCommand {
     s8 row;
     s8 column;
     s8 slot;
     s8 value;
     s8 row_value;
-} Fn80131658Command;
+} ShipChoiceGridSetSlotAndRowCommand;
 
-typedef struct Fn80136320Controller {
+typedef struct ShipTargetCursorMoveVariantController {
     u32 value_00;
     u32 value_04;
     u32 flags_08;
-} Fn80136320Controller;
+} ShipTargetCursorMoveVariantController;
 
 /* Item-menu cursor state: rows cursor_08..last_09 of column_02 are marked. */
-typedef struct Fn80136320Menu {
+typedef struct ShipTargetCursorMoveVariantMenu {
     s8 pad_00[2];
     s8 column_02;
     s8 pad_03;
@@ -25,18 +25,18 @@ typedef struct Fn80136320Menu {
     s8 pad_05[3];
     s8 cursor_08;
     s8 last_09;
-} Fn80136320Menu;
+} ShipTargetCursorMoveVariantMenu;
 
-extern Fn80136320Controller *pad_record_table[];
+extern ShipTargetCursorMoveVariantController *pad_record_table[];
 
 extern s8 *ship_party_record(void);
-extern void ship_choice_grid_set_slot_and_row(Fn80131658Command *command);
+extern void ship_choice_grid_set_slot_and_row(ShipChoiceGridSetSlotAndRowCommand *command);
 extern void ship_command_column_replay(s32 column, s32 count);
 extern s32 ship_command_row_available(s32 target, s32 row, s32 kind, s32 member, s32 count);
 extern void *sound_effect_play(s32 first, s32 second, s32 third);
 extern void ship_rank_panel_set_selection(s8 selection);
 
-static inline void set_mark(Fn80131658Command *command, s8 row, s32 column, s8 slot, s8 value, s8 row_value)
+static inline void set_mark(ShipChoiceGridSetSlotAndRowCommand *command, s8 row, s32 column, s8 slot, s8 value, s8 row_value)
 {
     command->row = row;
     command->column = (s8)column;
@@ -48,11 +48,11 @@ static inline void set_mark(Fn80131658Command *command, s8 row, s32 column, s8 s
 
 /* Clear the marks of the selected rows, step the cursor in the input direction to
    the next row ship_command_row_available accepts (twin of ship_party_row_cursor_step), and mark the new row. */
-void ship_target_cursor_move_variant(Fn80136320Menu *menu)
+void ship_target_cursor_move_variant(ShipTargetCursorMoveVariantMenu *menu)
 {
-    Fn80131658Command mark;
-    Fn80131658Command clear_first;
-    Fn80131658Command clear_last;
+    ShipChoiceGridSetSlotAndRowCommand mark;
+    ShipChoiceGridSetSlotAndRowCommand clear_first;
+    ShipChoiceGridSetSlotAndRowCommand clear_last;
     s32 row;
     s32 column;
     s32 last;

@@ -1,42 +1,42 @@
 typedef signed int s32;
 typedef float f32;
 
-typedef struct Fn801541D8State {
+typedef struct ShipPartyAveragePositionState {
     char pad_000[0x44];
     f32 field_044;
     f32 field_048;
     f32 field_04c;
-} Fn801541D8State;
+} ShipPartyAveragePositionState;
 
-typedef struct Fn801541D8Object {
+typedef struct ShipPartyAveragePositionObject {
     char pad_000[0x1c8];
-    Fn801541D8State *state;
-} Fn801541D8Object;
+    ShipPartyAveragePositionState *state;
+} ShipPartyAveragePositionObject;
 
-typedef struct Fn801541D8Root {
+typedef struct ShipPartyAveragePositionRoot {
     char pad_000[0x184];
-    Fn801541D8Object *field_184;
+    ShipPartyAveragePositionObject *field_184;
     char pad_188[0x14];
-    Fn801541D8Object *field_19c;
+    ShipPartyAveragePositionObject *field_19c;
     char pad_1a0[0x14];
-    Fn801541D8Object *field_1b4;
+    ShipPartyAveragePositionObject *field_1b4;
     char pad_1b8[0x14];
-    Fn801541D8Object *field_1cc;
+    ShipPartyAveragePositionObject *field_1cc;
     char pad_1d0[0x424];
     f32 field_5f4;
     f32 field_5f8;
     f32 field_5fc;
     s32 field_600;
-} Fn801541D8Root;
+} ShipPartyAveragePositionRoot;
 
-extern Fn801541D8Root *route_owners[2];
+extern ShipPartyAveragePositionRoot *route_owners[2];
 extern char ship_party_position_error[];
 extern const f32 lbl_8034A8D8;
 extern const f32 lbl_8034A8DC;
 extern void ship_diagnostic_format(char *message, s32 index);
 
 void ship_party_average_position(s32 index) {
-    Fn801541D8Root *root = route_owners[index];
+    ShipPartyAveragePositionRoot *root = route_owners[index];
     f32 average;
 
     if (root->field_184 != 0 && root->field_19c != 0 &&

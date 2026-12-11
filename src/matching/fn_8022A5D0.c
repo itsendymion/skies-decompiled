@@ -1,11 +1,11 @@
 typedef signed int s32;
 
-typedef struct Fn8022A5D0State {
+typedef struct TitleState1ChooseScreensState {
     char pad_00[0x0C];
     s32 field_0C;
-} Fn8022A5D0State;
+} TitleState1ChooseScreensState;
 
-extern Fn8022A5D0State main_mode_states;
+extern TitleState1ChooseScreensState main_mode_states;
 extern s32 lbl_8034781C;
 extern s32 lbl_8034782C;
 extern s32 lbl_80347830;
@@ -18,7 +18,7 @@ extern s32 font_is_loaded(void);
  * go to 2; after a script launched by state 7/8 go to the title screen (9);
  * otherwise alternate between the script states 7 and 8. */
 void title_state1_choose_screens(void) {
-    Fn8022A5D0State* state;
+    TitleState1ChooseScreensState* state;
     s32 zero;
     s32 value;
 

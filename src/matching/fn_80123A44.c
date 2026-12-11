@@ -3,7 +3,7 @@ typedef unsigned int u32;
 typedef signed int s32;
 typedef float f32;
 
-typedef struct Fn80123A44Inner {
+typedef struct ShipRouteResourceTaskInner {
     u32 kind_00;
     u8 pad_04[0x20];
     u32 value_24;
@@ -14,16 +14,16 @@ typedef struct Fn80123A44Inner {
     f32 value_50;
     f32 value_54;
     f32 value_58;
-} Fn80123A44Inner;
+} ShipRouteResourceTaskInner;
 
-typedef struct Fn80123A44Subsystem {
+typedef struct ShipRouteResourceTaskSubsystem {
     u8 pad_00[0x10];
-    Fn80123A44Inner *inner_10;
-} Fn80123A44Subsystem;
+    ShipRouteResourceTaskInner *inner_10;
+} ShipRouteResourceTaskSubsystem;
 
-typedef struct Fn80123A44Data {
+typedef struct ShipRouteResourceTaskData {
     u8 pad_000[0x1C8];
-    Fn80123A44Subsystem *subsystem_1C8;
+    ShipRouteResourceTaskSubsystem *subsystem_1C8;
     u8 pad_1CC[0x40];
     u32 value_20C;
     u32 value_210;
@@ -31,30 +31,30 @@ typedef struct Fn80123A44Data {
     u32 value_25C;
     u8 pad_260[0x0C];
     u8 flag_26C;
-} Fn80123A44Data;
+} ShipRouteResourceTaskData;
 
-typedef struct Fn80123A44Task {
+typedef struct ShipRouteResourceTaskTask {
     u8 pad_00[0x19];
     u8 state_19;
     u8 pad_1A[0x0A];
-    Fn80123A44Data *data_24;
-} Fn80123A44Task;
+    ShipRouteResourceTaskData *data_24;
+} ShipRouteResourceTaskTask;
 
 extern s32 lbl_803473AC;
 extern void *arena_allocate_counted_list0(s32 heap, u32 size);
-extern void ship_rope_trail_init(Fn80123A44Data *data);
-extern void actor_script_state_create(Fn80123A44Task *task);
-extern s32 actor_poll_sync_record(Fn80123A44Data *data);
-extern void ship_rope_trail_reset(Fn80123A44Data *data);
-extern void ship_rope_trail_step(Fn80123A44Data *data);
-extern void actor_script_state_free(Fn80123A44Data *data);
+extern void ship_rope_trail_init(ShipRouteResourceTaskData *data);
+extern void actor_script_state_create(ShipRouteResourceTaskTask *task);
+extern s32 actor_poll_sync_record(ShipRouteResourceTaskData *data);
+extern void ship_rope_trail_reset(ShipRouteResourceTaskData *data);
+extern void ship_rope_trail_step(ShipRouteResourceTaskData *data);
+extern void actor_script_state_free(ShipRouteResourceTaskData *data);
 extern void arena_free_list0(void *resource);
-extern void route_task_release(Fn80123A44Task *task);
+extern void route_task_release(ShipRouteResourceTaskTask *task);
 
-void ship_route_resource_task(Fn80123A44Task *task)
+void ship_route_resource_task(ShipRouteResourceTaskTask *task)
 {
-    Fn80123A44Data *data = task->data_24;
-    Fn80123A44Inner *inner;
+    ShipRouteResourceTaskData *data = task->data_24;
+    ShipRouteResourceTaskInner *inner;
 
     switch (task->state_19) {
     case 0:
@@ -101,8 +101,8 @@ void ship_route_resource_task(Fn80123A44Task *task)
         route_task_release(task);
         break;
     case 4: {
-        Fn80123A44Subsystem *subsystem = data->subsystem_1C8;
-        Fn80123A44Inner *inner4 = subsystem->inner_10;
+        ShipRouteResourceTaskSubsystem *subsystem = data->subsystem_1C8;
+        ShipRouteResourceTaskInner *inner4 = subsystem->inner_10;
 
         if (inner4->kind_00 < 0x16) {
             break;

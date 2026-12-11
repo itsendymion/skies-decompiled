@@ -7,7 +7,7 @@ typedef unsigned int u32;
 typedef float f32;
 
 /* Window transition record; layout as read by panel_record_start_two_axis. */
-typedef struct Fn801726B4Record {
+typedef struct MemberWindowPageAnimateRecord {
     u8 pad_00[0x04];
     f32 start_x_04;
     f32 start_y_08;
@@ -19,32 +19,32 @@ typedef struct Fn801726B4Record {
     u16 duration_42;
     u8 pad_44[0x48 - 0x44];
     u16 target_48;
-} Fn801726B4Record;
+} MemberWindowPageAnimateRecord;
 
-typedef struct Fn801726B4Panel {
+typedef struct MemberWindowPageAnimatePanel {
     u8 pad_00[0x5C];
     u32 mask_5C;
-} Fn801726B4Panel;
+} MemberWindowPageAnimatePanel;
 
-typedef struct Fn801726B4Payload {
+typedef struct MemberWindowPageAnimatePayload {
     u8 pad_00[0x08];
-    Fn801726B4Record record_08;
+    MemberWindowPageAnimateRecord record_08;
     u8 pad_54[0xBC - 0x54];
-    Fn801726B4Panel *view_BC;
-} Fn801726B4Payload;
+    MemberWindowPageAnimatePanel *view_BC;
+} MemberWindowPageAnimatePayload;
 
-typedef struct Fn801726B4Node {
+typedef struct MemberWindowPageAnimateNode {
     u8 pad_00[0x24];
-    Fn801726B4Payload *payload_24;
-} Fn801726B4Node;
+    MemberWindowPageAnimatePayload *payload_24;
+} MemberWindowPageAnimateNode;
 
-typedef struct Fn801726B4Config {
+typedef struct MemberWindowPageAnimateConfig {
     u8 pad_000[0x61C];
     u32 member_61C;
-} Fn801726B4Config;
+} MemberWindowPageAnimateConfig;
 
-extern Fn801726B4Node *menu_screen_table[];
-extern Fn801726B4Config menu_page_records;
+extern MemberWindowPageAnimateNode *menu_screen_table[];
+extern MemberWindowPageAnimateConfig menu_page_records;
 
 extern const f32 lbl_8034ADE4;
 extern const f32 lbl_8034ADF8;
@@ -57,11 +57,11 @@ extern const f32 lbl_8034AE10;
 extern const f32 lbl_8034AE14;
 extern const f32 lbl_8034AE18;
 
-extern void panel_record_finish_animation(Fn801726B4Record *record);
-extern void panel_record_set_animation_state(Fn801726B4Record *record, s16 duration, s16 selector);
-extern void panel_record_start_two_axis(Fn801726B4Record *record, u16 duration, s16 target,
+extern void panel_record_finish_animation(MemberWindowPageAnimateRecord *record);
+extern void panel_record_set_animation_state(MemberWindowPageAnimateRecord *record, s16 duration, s16 selector);
+extern void panel_record_start_two_axis(MemberWindowPageAnimateRecord *record, u16 duration, s16 target,
                         f32 end_x, f32 end_y);
-extern void panel_record_reset_to_lower(Fn801726B4Record *record);
+extern void panel_record_reset_to_lower(MemberWindowPageAnimateRecord *record);
 
 /*
  * Start the member-window slide transition. Mode 0 resets and opens the four
@@ -72,10 +72,10 @@ extern void panel_record_reset_to_lower(Fn801726B4Record *record);
  */
 void member_window_page_animate(s8 member, s8 mode)
 {
-    Fn801726B4Config *config;
+    MemberWindowPageAnimateConfig *config;
     s16 target;
-    Fn801726B4Panel *panel;
-    Fn801726B4Record *record;
+    MemberWindowPageAnimatePanel *panel;
+    MemberWindowPageAnimateRecord *record;
     f32 start0;
     f32 end0;
     f32 start1;

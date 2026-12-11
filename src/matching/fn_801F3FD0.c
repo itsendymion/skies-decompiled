@@ -3,34 +3,34 @@ typedef unsigned char u8;
 typedef signed short s16;
 typedef signed int s32;
 
-typedef struct Fn801F3FD0Weapon {
+typedef struct EquipmentCheckUsableWeapon {
     u8 pad_00[0x11];
     s8 member_11;
     u8 pad_12[0x0E];
-} Fn801F3FD0Weapon;
+} EquipmentCheckUsableWeapon;
 
-typedef struct Fn801F3FD0Gear {
+typedef struct EquipmentCheckUsableGear {
     u8 pad_00[0x11];
     s8 mask_11;
     u8 pad_12[0x16];
-} Fn801F3FD0Gear;
+} EquipmentCheckUsableGear;
 
-typedef struct Fn801F3FD0ShipPart {
+typedef struct EquipmentCheckUsableShipPart {
     u8 pad_00[0x11];
     s8 mask_11;
     u8 slot_12;
     u8 pad_13[0x11];
-} Fn801F3FD0ShipPart;
+} EquipmentCheckUsableShipPart;
 
-typedef struct Fn801F3FD0Member {
+typedef struct EquipmentCheckUsableMember {
     u8 pad_00[0x12];
     s16 armor_12;
     s16 accessory_14;
     u8 pad_16[0x46];
-} Fn801F3FD0Member;
+} EquipmentCheckUsableMember;
 
-typedef struct Fn801F3FD0State {
-    Fn801F3FD0Member members_000[8];
+typedef struct EquipmentCheckUsableState {
+    EquipmentCheckUsableMember members_000[8];
     u8 pad_2E0[0x48];
     s8 party_328[4];
     u8 pad_32C[0x123C];
@@ -38,14 +38,14 @@ typedef struct Fn801F3FD0State {
     u8 pad_1569[0x17];
     s16 ship_parts_1580[5];
     s16 ship_items_158A[3];
-} Fn801F3FD0State;
+} EquipmentCheckUsableState;
 
-extern Fn801F3FD0State game_progress;
-extern Fn801F3FD0Weapon weapon_records[];   /* weapons (category 0) */
-extern Fn801F3FD0Gear armor_records[];     /* armor (category 1, ids 0x50..) */
-extern Fn801F3FD0Gear accessory_records[];     /* accessories (category 2, ids 0xA0..) */
-extern Fn801F3FD0ShipPart ship_cannon_records[];
-extern Fn801F3FD0Gear ship_accessory_records[];
+extern EquipmentCheckUsableState game_progress;
+extern EquipmentCheckUsableWeapon weapon_records[];   /* weapons (category 0) */
+extern EquipmentCheckUsableGear armor_records[];     /* armor (category 1, ids 0x50..) */
+extern EquipmentCheckUsableGear accessory_records[];     /* accessories (category 2, ids 0xA0..) */
+extern EquipmentCheckUsableShipPart ship_cannon_records[];
+extern EquipmentCheckUsableGear ship_accessory_records[];
 /* Retail tests the ship-part class bit as a 0/1 value (cntlzw/srwi truth value). */
 #define CLASS_ALLOWED(mask, shift) ((((1 << (shift)) & (mask)) != 0 ? 1 : 0) != 0)
 

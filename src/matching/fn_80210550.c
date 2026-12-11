@@ -2,22 +2,22 @@ typedef unsigned char u8;
 typedef signed int s32;
 typedef unsigned int u32;
 
-typedef struct Fn80210550Entry {
+typedef struct ScriptEntrySelectNumberEntry {
     u32 packedOffset;
     char name[0x10];
-} Fn80210550Entry;
+} ScriptEntrySelectNumberEntry;
 
-typedef struct Fn80210550Global {
+typedef struct ScriptEntrySelectNumberGlobal {
     u8 *base;
     void *selected;
     u8 pad_0008[0x818];
-    Fn80210550Entry *entries;
+    ScriptEntrySelectNumberEntry *entries;
     u32 entryCount;
     u8 pad_0828[0x104C];
     s32 initialized;
-} Fn80210550Global;
+} ScriptEntrySelectNumberGlobal;
 
-extern Fn80210550Global field_script_state;
+extern ScriptEntrySelectNumberGlobal field_script_state;
 __declspec(section ".sdata2") extern const char lbl_8034C2D4[];
 extern s32 fn_8025CB24(char *destination, const char *format, ...);
 extern s32 strlen(const char *text);
@@ -48,7 +48,7 @@ static inline void *FindEntry(const char *name)
                         0xFFFFFFFC);
             }
         }
-        byteOffset += sizeof(Fn80210550Entry);
+        byteOffset += sizeof(ScriptEntrySelectNumberEntry);
         index++;
     }
 

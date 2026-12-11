@@ -33,7 +33,7 @@ extern void matrix_translate_then_rotate(Matrix *, Vec3f *, Vec3f *, int);
 extern void render_matrix_invert(Matrix *);
 extern void battle_point_transform_optional(Vec3f *, Vec3f *, Matrix *);
 extern void direction_angles_from_a_to_b(Vec3f *, Vec3f *, Vec3f *);
-extern void battle_actors_limit_speed_overwrite(u8, int);
+extern void battle_characters_set_fade_near_eye(u8, int);
 
 void battle_camera_action_swing_to_actor_point(u8 *object) {
     u8 *context;
@@ -167,5 +167,5 @@ void battle_camera_action_swing_to_actor_point(u8 *object) {
     }
 
 dispatch_end:
-    battle_actors_limit_speed_overwrite(*(u8 *)(resource + 0x00), -1);
+    battle_characters_set_fade_near_eye(*(u8 *)(resource + 0x00), -1);
 }

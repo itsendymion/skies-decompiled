@@ -9,7 +9,7 @@ typedef struct Vec3 {
     f32 z;
 } Vec3;
 
-typedef struct Fn80202DECPath {
+typedef struct ScriptCmdCameraPathBuildPath {
     u32 nodeCount;
     u32 field_04;
     s32 *durations;
@@ -18,34 +18,34 @@ typedef struct Fn80202DECPath {
     Vec3 **targets;
     Vec3 **targetControls;
     f32 *values;
-} Fn80202DECPath;
+} ScriptCmdCameraPathBuildPath;
 
-typedef struct Fn80202DECParser {
+typedef struct ScriptCmdCameraPathBuildParser {
     u8 pad_00[0x1C];
     u8 *cursor;
     u8 pad_20[0x10];
-    Fn80202DECPath *path;
-} Fn80202DECParser;
+    ScriptCmdCameraPathBuildPath *path;
+} ScriptCmdCameraPathBuildParser;
 
-typedef struct Fn80202DECReference {
+typedef struct ScriptCmdCameraPathBuildReference {
     u8 pad_00[0x10];
     Vec3 position;
     u8 pad_1C[0x34];
     f32 scale;
-} Fn80202DECReference;
+} ScriptCmdCameraPathBuildReference;
 
-typedef struct Fn80202DECGlobal {
+typedef struct ScriptCmdCameraPathBuildGlobal {
     u8 pad_0000[0x15CC];
     s32 pathReady;
     u8 pad_15D0[0x338];
     s32 rotation[3];
-    Fn80202DECPath *path;
+    ScriptCmdCameraPathBuildPath *path;
     s32 pathIndex;
-} Fn80202DECGlobal;
+} ScriptCmdCameraPathBuildGlobal;
 
 extern char lbl_802D5038[];
-extern Fn80202DECGlobal field_script_state;
-extern Fn80202DECReference live_camera;
+extern ScriptCmdCameraPathBuildGlobal field_script_state;
+extern ScriptCmdCameraPathBuildReference live_camera;
 extern const f32 lbl_8034C1E0;
 extern const f32 lbl_8034C1E8;
 extern const f32 lbl_8034C1F0;
@@ -62,16 +62,16 @@ extern f32 script_eval_expression(u8 **cursor);
 extern void script_camera_path_free(void);
 extern void bezier_handles_from_points(u32 count, Vec3 **points, Vec3 **controls);
 extern void point_back_along_rotation(Vec3 *input, s32 *rotation, Vec3 *output, f32 scale);
-extern f32 render_math_angle_function(s32 value, Fn80202DECReference *reference,
+extern f32 render_math_angle_function(s32 value, ScriptCmdCameraPathBuildReference *reference,
                        f32 first, f32 second);
 
-s32 script_cmd_camera_path_build(u32 flags, Fn80202DECParser *parser)
+s32 script_cmd_camera_path_build(u32 flags, ScriptCmdCameraPathBuildParser *parser)
 {
     u8 *cursor;
     u8 *countCursor;
     Vec3 transformed;
     s32 rotation[3];
-    Fn80202DECPath *path;
+    ScriptCmdCameraPathBuildPath *path;
     u32 index;
     u32 sourceCount;
     s32 tail; /* control-array index in the parse loop, then the wrap-around node offset */
@@ -82,7 +82,7 @@ s32 script_cmd_camera_path_build(u32 flags, Fn80202DECParser *parser)
         cursor = parser->cursor;
         script_camera_path_free();
         cursor += 4;
-        path = arena_allocate_counted_list0(1, sizeof(Fn80202DECPath));
+        path = arena_allocate_counted_list0(1, sizeof(ScriptCmdCameraPathBuildPath));
         field_script_state.path = path;
         if (path == 0) {
             debug_print_compiled_out(lbl_802D5038);

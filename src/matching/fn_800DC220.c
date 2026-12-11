@@ -1,27 +1,27 @@
 typedef unsigned char u8;
 typedef float f32;
 
-typedef struct Fn800DC220Node Fn800DC220Node;
+typedef struct NodeTreeWritePositionsNode NodeTreeWritePositionsNode;
 
-struct Fn800DC220Node {
+struct NodeTreeWritePositionsNode {
     u8 pad_00[0x08];
     f32 x_08;
     f32 y_0C;
     f32 z_10;
     u8 pad_14[0x18];
-    Fn800DC220Node *child_2C;
-    Fn800DC220Node *sibling_30;
+    NodeTreeWritePositionsNode *child_2C;
+    NodeTreeWritePositionsNode *sibling_30;
 };
 
 /* Writes the position of every node in the child/sibling tree, pre-order,
  * as consecutive float triples. *output ends on the last triple written.
  * Two recursion levels are spelled out; no capacity check. */
-void node_tree_write_positions(Fn800DC220Node *node, f32 **output) {
-    Fn800DC220Node *child;
-    Fn800DC220Node *grandchild;
-    Fn800DC220Node *grandchild2;
-    Fn800DC220Node *grandchild3;
-    Fn800DC220Node *grandchild4;
+void node_tree_write_positions(NodeTreeWritePositionsNode *node, f32 **output) {
+    NodeTreeWritePositionsNode *child;
+    NodeTreeWritePositionsNode *grandchild;
+    NodeTreeWritePositionsNode *grandchild2;
+    NodeTreeWritePositionsNode *grandchild3;
+    NodeTreeWritePositionsNode *grandchild4;
 
     (*output)[0] = node->x_08;
     (*output)[1] = node->y_0C;

@@ -2,62 +2,62 @@ typedef unsigned int u32;
 
 typedef struct {
     char bytes[0x174];
-} fn_8003C400_inner_copy;
+} BattleCommandHitWeaponStartInner_copy;
 
 typedef struct {
-    fn_8003C400_inner_copy copy;
-} fn_8003C400_arg0_inner;
+    BattleCommandHitWeaponStartInner_copy copy;
+} BattleCommandHitWeaponStartArg0_inner;
 
 typedef struct {
     char pad0[0xC];
-    fn_8003C400_arg0_inner *unkC;
-} fn_8003C400_arg0;
+    BattleCommandHitWeaponStartArg0_inner *unkC;
+} BattleCommandHitWeaponStartArg0;
 
 typedef struct {
     char pad0[0x4C];
     void *unk4C;
-} fn_8003C400_inner;
+} BattleCommandHitWeaponStartInner;
 
 typedef struct {
     char pad0[0x24];
-    fn_8003C400_inner *unk24;
-} fn_8003C400_arg1;
+    BattleCommandHitWeaponStartInner *unk24;
+} BattleCommandHitWeaponStartArg1;
 
 typedef struct {
     char pad0[0x1C4];
     int unk1C4;
-} fn_8003C400_globals;
+} BattleCommandHitWeaponStartGlobals;
 
 typedef struct {
     char bytes[0x4C];
-} fn_8003C400_snapshot;
+} BattleCommandHitWeaponStartSnapshot;
 
 typedef struct {
     char pad0[0x8];
-    fn_8003C400_arg1 *unk8;
+    BattleCommandHitWeaponStartArg1 *unk8;
     char padC[0x20];
-    fn_8003C400_inner_copy copy;
-} fn_8003C400_child_payload;
+    BattleCommandHitWeaponStartInner_copy copy;
+} BattleCommandHitWeaponStartChild_payload;
 
 typedef struct {
-    fn_8003C400_snapshot snapshot;
-    fn_8003C400_child_payload *unk4C;
-} fn_8003C400_payload;
+    BattleCommandHitWeaponStartSnapshot snapshot;
+    BattleCommandHitWeaponStartChild_payload *unk4C;
+} BattleCommandHitWeaponStartPayload;
 
 typedef struct {
     char pad0[0x24];
-    fn_8003C400_payload *unk24;
-} fn_8003C400_node;
+    BattleCommandHitWeaponStartPayload *unk24;
+} BattleCommandHitWeaponStartNode;
 
 extern void *task_layer4;
-extern fn_8003C400_globals battle_state;
+extern BattleCommandHitWeaponStartGlobals battle_state;
 extern char battle_task_null_message[];
 extern char battle_task_misaligned_message[];
 
-extern int battle_command_params_apply_to_actor(fn_8003C400_arg0_inner *arg0, void *arg1);
-extern void battle_character_attachment_object(fn_8003C400_arg1 *arg0, int arg1, fn_8003C400_snapshot **arg2);
+extern int battle_command_params_apply_to_actor(BattleCommandHitWeaponStartArg0_inner *arg0, void *arg1);
+extern void battle_character_attachment_object(BattleCommandHitWeaponStartArg1 *arg0, int arg1, BattleCommandHitWeaponStartSnapshot **arg2);
 extern void battle_orbiting_effect_task(void);
-extern fn_8003C400_node *task_set_task(void *arg0, void (*arg1)(void));
+extern BattleCommandHitWeaponStartNode *task_set_task(void *arg0, void (*arg1)(void));
 extern void debug_print_compiled_out(char *fmt, ...);
 extern void arena_allocate_filled(void *arg0, int arg1, int arg2);
 
@@ -67,16 +67,16 @@ extern void arena_allocate_filled(void *arg0, int arg1, int arg2);
  * battle_orbiting_effect_task task (attached effect) with a zeroed payload.
  * Returns 1 on spawn, 0 on rejection.
  */
-int battle_command_hit_weapon_start(fn_8003C400_arg0 *arg0, fn_8003C400_arg1 *arg1) {
-    fn_8003C400_arg0_inner *unkC = arg0->unkC;
+int battle_command_hit_weapon_start(BattleCommandHitWeaponStartArg0 *arg0, BattleCommandHitWeaponStartArg1 *arg1) {
+    BattleCommandHitWeaponStartArg0_inner *unkC = arg0->unkC;
     void *unk4C = arg1->unk24->unk4C;
 
     /* Only spawn when the resource applies to the context state record. */
     if (battle_command_params_apply_to_actor(unkC, unk4C) != 0) {
-        fn_8003C400_snapshot *snapshot;
-        fn_8003C400_node *node;
-        fn_8003C400_payload *payload;
-        fn_8003C400_child_payload *child;
+        BattleCommandHitWeaponStartSnapshot *snapshot;
+        BattleCommandHitWeaponStartNode *node;
+        BattleCommandHitWeaponStartPayload *payload;
+        BattleCommandHitWeaponStartChild_payload *child;
 
         /* Return value ignored: snapshot stays uninitialised if entry 1 is missing. */
         battle_character_attachment_object(arg1, 1, &snapshot);

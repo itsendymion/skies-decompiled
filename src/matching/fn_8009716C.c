@@ -2,14 +2,14 @@ typedef signed short s16;
 typedef unsigned short u16;
 typedef unsigned char u8;
 
-typedef struct Fn8009716CState {
+typedef struct CameraRequestSetValue62State {
     u8 pad0[0x2];
     s16 flags;
     u8 pad4[0x5E];
     s16 value;
-} Fn8009716CState;
+} CameraRequestSetValue62State;
 
-extern Fn8009716CState camera_request;
+extern CameraRequestSetValue62State camera_request;
 
 /* Request setter on camera_request (see camera_view_request_start): value at +0x62, option bit 0x1000. */
 void camera_request_set_value62(s16 value) {

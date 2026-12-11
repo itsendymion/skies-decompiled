@@ -4,7 +4,7 @@ typedef unsigned short u16;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn801D7A90Record {
+typedef struct PlainSpriteDrawRecord {
     u16 id_00;
     u16 pad_02;
     u32 pad_04;
@@ -23,13 +23,13 @@ typedef struct Fn801D7A90Record {
     f32 height_40;
     f32 offsetX_44;
     f32 offsetY_48;
-} Fn801D7A90Record;
+} PlainSpriteDrawRecord;
 
-typedef struct Fn801D7A90Color {
+typedef struct PlainSpriteDrawColor {
     f32 r, g, b, a;
-} Fn801D7A90Color;
+} PlainSpriteDrawColor;
 
-typedef struct Fn801D7A90Rect {
+typedef struct PlainSpriteDrawRect {
     s16 width;
     s16 height;
     s16 halfWidth;
@@ -40,9 +40,9 @@ typedef struct Fn801D7A90Rect {
     s16 bottom;
     s16 u;
     s16 v;
-} Fn801D7A90Rect;
+} PlainSpriteDrawRect;
 
-typedef struct Fn801D7A90Sprite {
+typedef struct PlainSpriteDrawSprite {
     f32 x;
     f32 y;
     f32 z;
@@ -50,29 +50,29 @@ typedef struct Fn801D7A90Sprite {
     f32 scaleY;
     s32 index;
     void *owner;
-    Fn801D7A90Rect *rect;
-} Fn801D7A90Sprite;
+    PlainSpriteDrawRect *rect;
+} PlainSpriteDrawSprite;
 
-typedef struct Fn801D7A90Context {
+typedef struct PlainSpriteDrawContext {
     u32 words[10];
-} Fn801D7A90Context;
+} PlainSpriteDrawContext;
 
 
-extern void draw_context_init_default(Fn801D7A90Context *);
-extern s32 draw_context_push(Fn801D7A90Context *);
-extern void packed_colour_to_scaled_floats(u32, Fn801D7A90Color *, f32, f32);
-extern void chunk_cpu_set_four_values(Fn801D7A90Color *);
+extern void draw_context_init_default(PlainSpriteDrawContext *);
+extern s32 draw_context_push(PlainSpriteDrawContext *);
+extern void packed_colour_to_scaled_floats(u32, PlainSpriteDrawColor *, f32, f32);
+extern void chunk_cpu_set_four_values(PlainSpriteDrawColor *);
 extern f32 screen_depth_map_range(f32);
 extern void sprite_draw_record(void *sprite, s32 frame, s32 mode, f32 depth);
 extern void draw_context_pop(s32);
 extern void draw_context_reapply_full(void);
 
-void plain_sprite_draw(void *owner, Fn801D7A90Record *record)
+void plain_sprite_draw(void *owner, PlainSpriteDrawRecord *record)
 {
-    Fn801D7A90Context context;
-    Fn801D7A90Sprite sprite;
-    Fn801D7A90Rect rect;
-    Fn801D7A90Color color;
+    PlainSpriteDrawContext context;
+    PlainSpriteDrawSprite sprite;
+    PlainSpriteDrawRect rect;
+    PlainSpriteDrawColor color;
 
     if (owner == 0) {
         return;

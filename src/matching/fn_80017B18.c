@@ -4,7 +4,7 @@ typedef signed int s32;
 typedef unsigned char u8;
 typedef unsigned int u32;
 
-typedef struct Fn80017B18State {
+typedef struct BattleCharacterTurnStartTaskState {
     s8 id_00;
     u8 pad_01[5];
     s16 kind_06;
@@ -18,45 +18,45 @@ typedef struct Fn80017B18State {
     u8 pad_F4[0x40];
     s32 flag_134;
     s16 wait_138;
-} Fn80017B18State;
+} BattleCharacterTurnStartTaskState;
 
-typedef struct Fn80017B18Route {
+typedef struct BattleCharacterTurnStartTaskRoute {
     u8 pad_00[0x30];
     void *path_30;
-} Fn80017B18Route;
+} BattleCharacterTurnStartTaskRoute;
 
-typedef struct Fn80017B18Middle {
+typedef struct BattleCharacterTurnStartTaskMiddle {
     u8 pad_00[0x10];
-    Fn80017B18Route *route_10;
+    BattleCharacterTurnStartTaskRoute *route_10;
     u8 pad_14[0x38];
-    Fn80017B18State *state_4C;
-} Fn80017B18Middle;
+    BattleCharacterTurnStartTaskState *state_4C;
+} BattleCharacterTurnStartTaskMiddle;
 
-typedef struct Fn80017B18Object {
+typedef struct BattleCharacterTurnStartTaskObject {
     u8 pad_00[0x24];
-    Fn80017B18Middle *middle_24;
-} Fn80017B18Object;
+    BattleCharacterTurnStartTaskMiddle *middle_24;
+} BattleCharacterTurnStartTaskObject;
 
-typedef struct Fn80017B18Globals {
+typedef struct BattleCharacterTurnStartTaskGlobals {
     u8 pad_00[0x68];
     u32 busy_68;
-} Fn80017B18Globals;
+} BattleCharacterTurnStartTaskGlobals;
 
-extern Fn80017B18Globals battle_state;
+extern BattleCharacterTurnStartTaskGlobals battle_state;
 
 extern s32 battle_actor_id_is_current(s16 id);
 extern s32 battle_registry_resources_loaded(void);
 extern void battle_wait_fallback_hook_empty(void);
-extern s32 battle_actor_choose_record_for_motion(Fn80017B18Object *object, s16 kind, s16 *out, s16 value);
-extern s32 battle_character_restart_looping_motion(Fn80017B18Object *object);
-extern s32 battle_record_find_entry_30032(Fn80017B18Object *object, void *path);
-extern void battle_actor_route_dispatch(Fn80017B18Object *object);
-extern s32 battle_actor_move_finished(Fn80017B18Object *object);
-extern void battle_character_draw_for_record(Fn80017B18Object *object, s16 value);
+extern s32 battle_actor_choose_record_for_motion(BattleCharacterTurnStartTaskObject *object, s16 kind, s16 *out, s16 value);
+extern s32 battle_character_restart_looping_motion(BattleCharacterTurnStartTaskObject *object);
+extern s32 battle_record_find_entry_30032(BattleCharacterTurnStartTaskObject *object, void *path);
+extern void battle_actor_route_dispatch(BattleCharacterTurnStartTaskObject *object);
+extern s32 battle_actor_move_finished(BattleCharacterTurnStartTaskObject *object);
+extern void battle_character_draw_for_record(BattleCharacterTurnStartTaskObject *object, s16 value);
 
-void battle_character_turn_start_task(Fn80017B18Object *object)
+void battle_character_turn_start_task(BattleCharacterTurnStartTaskObject *object)
 {
-    Fn80017B18State *state;
+    BattleCharacterTurnStartTaskState *state;
     s32 ready;
     s16 slot;
 

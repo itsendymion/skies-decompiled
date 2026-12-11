@@ -3,7 +3,7 @@ typedef unsigned int u32;
 typedef unsigned short u16;
 typedef unsigned char u8;
 
-typedef struct Fn802995CCState {
+typedef struct RenderTextureReplaceMipLevelState {
     void *source;
     u32 field04;
     u32 field08;
@@ -12,13 +12,13 @@ typedef struct Fn802995CCState {
     u32 field14;
     u32 field18;
     unsigned char *destination;
-} Fn802995CCState;
+} RenderTextureReplaceMipLevelState;
 
 extern s32 fn_8024FBAC(u16 width, u16 height, void *source, s32 one, u8 level);
 extern void block_copy_bytes(void *destination, const void *source, u32 size);
 extern void DCFlushRange(void *address, u32 size);
 
-s32 render_texture_replace_mip_level(Fn802995CCState *state, const void *source, s32 divisor) {
+s32 render_texture_replace_mip_level(RenderTextureReplaceMipLevelState *state, const void *source, s32 divisor) {
     s32 width;
     s32 height;
     void *base_source;

@@ -3,23 +3,23 @@ typedef signed int s32;
 typedef unsigned short u16;
 typedef unsigned char u8;
 
-typedef struct Fn802301A0Input {
+typedef struct ChunkEditDescribeVertexChunkInput {
     u8 pad_00[4];
     void* data_04;
-} Fn802301A0Input;
+} ChunkEditDescribeVertexChunkInput;
 
-typedef struct Fn802301A0Descriptor {
+typedef struct ChunkEditDescribeVertexChunkDescriptor {
     s16 kind;
     s16 count;
     s16 field_04;
     u8 pad_06[2];
     void* values;
-} Fn802301A0Descriptor;
+} ChunkEditDescribeVertexChunkDescriptor;
 
-extern s32 chunk_edit_find_chunk(u8 kind, const Fn802301A0Input* input, s16** cursor);
+extern s32 chunk_edit_find_chunk(u8 kind, const ChunkEditDescribeVertexChunkInput* input, s16** cursor);
 
-s32 chunk_edit_describe_vertex_chunk(const Fn802301A0Input* input,
-                Fn802301A0Descriptor* descriptor) {
+s32 chunk_edit_describe_vertex_chunk(const ChunkEditDescribeVertexChunkInput* input,
+                ChunkEditDescribeVertexChunkDescriptor* descriptor) {
     u16 kind;
     s16* cursor;
 

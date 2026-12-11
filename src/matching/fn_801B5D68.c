@@ -3,7 +3,7 @@ typedef unsigned short u16;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn801B5D68Payload28 {
+typedef struct MenuPanelDrawAnchorMarkerPayload28 {
     f32 field_00;
     f32 field_04;
     f32 field_08;
@@ -42,9 +42,9 @@ typedef struct Fn801B5D68Payload28 {
     u8 field_53;
     u16 field_54;
     u16 field_56;
-} Fn801B5D68Payload28;
+} MenuPanelDrawAnchorMarkerPayload28;
 
-typedef struct Fn801B5D68Payload38 {
+typedef struct MenuPanelDrawAnchorMarkerPayload38 {
     f32 field_00;
     f32 field_04;
     u16 field_08;
@@ -53,32 +53,32 @@ typedef struct Fn801B5D68Payload38 {
     u16 field_0e;
     u32 field_10;
     f32 field_14;
-} Fn801B5D68Payload38;
+} MenuPanelDrawAnchorMarkerPayload38;
 
-typedef struct Fn801B5D68Task {
+typedef struct MenuPanelDrawAnchorMarkerTask {
     u8 pad_00[0x28];
-    Fn801B5D68Payload28 *payload28;
+    MenuPanelDrawAnchorMarkerPayload28 *payload28;
     u8 pad_2c[0x0c];
-    Fn801B5D68Payload38 *payload38;
-} Fn801B5D68Task;
+    MenuPanelDrawAnchorMarkerPayload38 *payload38;
+} MenuPanelDrawAnchorMarkerTask;
 
-typedef struct Fn801B5D68Entry {
+typedef struct MenuPanelDrawAnchorMarkerEntry {
     void *field_00;
     u16 field_04;
     u16 field_06;
     u8 field_08[8];
-} Fn801B5D68Entry;
+} MenuPanelDrawAnchorMarkerEntry;
 
 extern const f32 lbl_8034B878;
 extern const f32 lbl_8034B8F8;
 extern const f32 lbl_8034B9FC;
 extern char lbl_803082D0[];
-extern Fn801B5D68Entry lbl_802B73A4[];
+extern MenuPanelDrawAnchorMarkerEntry lbl_802B73A4[];
 extern f32 angle_sine_16bit(u16 value);
 extern void menu_sprites_draw_run(void *arg0, void *arg1, void *arg2,
                         f32 arg3, f32 arg4, f32 arg5, void *arg6);
 
-void menu_panel_draw_anchor_marker(Fn801B5D68Task *self) {
+void menu_panel_draw_anchor_marker(MenuPanelDrawAnchorMarkerTask *self) {
     if (self->payload38 == 0) {
         return;
     }

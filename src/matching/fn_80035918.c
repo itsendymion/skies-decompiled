@@ -2,20 +2,20 @@ typedef signed short s16;
 typedef signed int s32;
 typedef unsigned char u8;
 
-typedef struct Fn80035918Entry {
+typedef struct BattleResourceReleasePayloadsEntry {
     s16 id_00;
     s16 type_02;
     u8 pad_04[0x08];
     void *payload_0C;
-} Fn80035918Entry;
+} BattleResourceReleasePayloadsEntry;
 
 extern void arena_free_list0_clone(void *payload);
 
 /* Releases the payload of every record in a negative-id terminated table,
  * except records of type 1, and clears the released pointers. */
-void battle_resource_release_payloads(Fn80035918Entry *entries)
+void battle_resource_release_payloads(BattleResourceReleasePayloadsEntry *entries)
 {
-    Fn80035918Entry *entry;
+    BattleResourceReleasePayloadsEntry *entry;
     s16 id;
     s16 type;
 

@@ -5,19 +5,19 @@ typedef unsigned char u8;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn80009874Pad {
+typedef struct BattleGameOverPromptPad {
     u8 pad_00[0x8];
     u32 held_08;
     u32 pressed_0C;
     u8 pad_10[0x14];
-} Fn80009874Pad;
+} BattleGameOverPromptPad;
 
-typedef struct Fn80009874Task {
+typedef struct BattleGameOverPromptTask {
     u8 pad_00[0x4];
-    struct Fn80009874Task *next_04;
+    struct BattleGameOverPromptTask *next_04;
     u8 pad_08[0x10];
     u8 flags_18;
-} Fn80009874Task;
+} BattleGameOverPromptTask;
 
 extern s32 game_over_prompt_state;
 extern s32 battle_game_over_timer;
@@ -33,8 +33,8 @@ extern s32 battle_mode_state;
 extern s32 battle_bank_is_boss;
 extern s32 boss_music_m0462_layout;
 extern s32 active_pad_index;
-extern Fn80009874Task *battle_task;
-extern Fn80009874Pad lbl_8030A6D4[4];
+extern BattleGameOverPromptTask *battle_task;
+extern BattleGameOverPromptPad lbl_8030A6D4[4];
 extern u8 script_byte_variables[];
 
 extern const f32 lbl_80348080;
@@ -81,7 +81,7 @@ extern void music_queue_request_list(s32 first, s32 count, ...);
 
 static inline void return_to_title(void)
 {
-    Fn80009874Task *task;
+    BattleGameOverPromptTask *task;
 
     battle_gauge_request_shutdown();
     battle_sprites_release();

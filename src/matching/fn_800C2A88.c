@@ -3,13 +3,13 @@ typedef unsigned char u8;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn800C2A88Object {
+typedef struct MarkerFrameDrawLargeObject {
     f32 value_00;
     s16 value_04;
     s16 value_06;
     f32 value_08;
     f32 value_0C;
-} Fn800C2A88Object;
+} MarkerFrameDrawLargeObject;
 
 extern void *field_menu_sprites0;
 extern void *field_menu_sprites2;
@@ -27,7 +27,7 @@ extern void sprite_group_draw_quads_state2_default(void *arg0, void *arg1, void 
 extern void sprite_group_emit_menu_fourth(void *arg0, void *arg1, void *arg2,
                         f32 value0, f32 value1, f32 value2, f32 value3);
 
-f32 marker_frame_draw_large(Fn800C2A88Object *object)
+f32 marker_frame_draw_large(MarkerFrameDrawLargeObject *object)
 {
     u8 *resource;
     f32 value;

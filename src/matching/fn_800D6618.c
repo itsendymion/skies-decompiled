@@ -7,55 +7,55 @@ typedef float f32;
 
 enum { FN800D6618_COMMAND_MODE = 2 };
 
-typedef struct Fn800D6618Task Fn800D6618Task;
-typedef struct Fn800D6618State Fn800D6618State;
-typedef struct Fn800D6618Resource Fn800D6618Resource;
-typedef struct Fn800D6618Group Fn800D6618Group;
-typedef struct Fn800D6618Entry {
+typedef struct TriggerObjectStepTask TriggerObjectStepTask;
+typedef struct TriggerObjectStepState TriggerObjectStepState;
+typedef struct TriggerObjectStepResource TriggerObjectStepResource;
+typedef struct TriggerObjectStepGroup TriggerObjectStepGroup;
+typedef struct TriggerObjectStepEntry {
     s32 kind_00;
     s32 identifier_04;
     u8 reserved_08[0x1C];
     u32 event_24;
-} Fn800D6618Entry;
+} TriggerObjectStepEntry;
 
-struct Fn800D6618Task {
+struct TriggerObjectStepTask {
     u8 pad_00[0x19];
     u8 state_19;
     u8 pad_1A[0x0A];
-    Fn800D6618State *state_24;
+    TriggerObjectStepState *state_24;
 };
 
-struct Fn800D6618Resource {
+struct TriggerObjectStepResource {
     u8 pad_00[4];
-    Fn800D6618Resource *field_04;
+    TriggerObjectStepResource *field_04;
     u8 pad_08[0x0C];
     s16 field_14;
     u16 field_16;
 };
 
-struct Fn800D6618Group {
+struct TriggerObjectStepGroup {
     u8 pad_00[0x10];
-    Fn800D6618Entry *resource_10;
+    TriggerObjectStepEntry *resource_10;
 };
 
-struct Fn800D6618State {
+struct TriggerObjectStepState {
     u8 pad_000[0x38];
     f32 vector_038[3];
     u8 pad_044[0xC0];
     u8 transform_104[0xB0];
     void *resource_1B4;
     u8 pad_1B8[4];
-    Fn800D6618Resource *resource_1BC;
+    TriggerObjectStepResource *resource_1BC;
     u8 pad_1C0[8];
-    Fn800D6618Group *group_1C8;
+    TriggerObjectStepGroup *group_1C8;
 };
 
-typedef struct Fn800D6618Global {
+typedef struct TriggerObjectStepGlobal {
     u8 pad_000[0x1BC];
-    Fn800D6618Resource *resource_1BC;
-} Fn800D6618Global;
+    TriggerObjectStepResource *resource_1BC;
+} TriggerObjectStepGlobal;
 
-typedef struct Fn800D6618Command {
+typedef struct TriggerObjectStepCommand {
     f32 value_00;
     f32 value_04;
     f32 value_08;
@@ -66,34 +66,34 @@ typedef struct Fn800D6618Command {
     f32 value_24;
     u32 value_28;
     u32 value_2C;
-} Fn800D6618Command;
+} TriggerObjectStepCommand;
 
-extern Fn800D6618Global *player_actor;
+extern TriggerObjectStepGlobal *player_actor;
 extern const f32 lbl_803494F8;
 extern const f32 lbl_803494FC;
 extern const f32 lbl_80349500;
 
-extern Fn800D6618Resource *collision_resource_find(u32 first, u16 second);
+extern TriggerObjectStepResource *collision_resource_find(u32 first, u16 second);
 extern int field_record_remove(u32 kind, u32 id, u32 value);
 extern void words_copy_block(void *destination, const void *source, s32 size);
 extern void resource_carry_point_two(void *destination, void *source, void *transform);
 extern int words_blocks_equal(const void *left, const void *right, s32 count);
-extern void collision_list_update_world(Fn800D6618Resource *resource);
-extern int collision_lists_touch(Fn800D6618Resource *left, Fn800D6618Resource *right);
-extern Fn800D6618Resource *collision_list_find_touching_id(u16 id, Fn800D6618Resource *excluded);
-extern void route_nodes_order_by_distance(Fn800D6618Resource *left, Fn800D6618Resource *right);
+extern void collision_list_update_world(TriggerObjectStepResource *resource);
+extern int collision_lists_touch(TriggerObjectStepResource *left, TriggerObjectStepResource *right);
+extern TriggerObjectStepResource *collision_list_find_touching_id(u16 id, TriggerObjectStepResource *excluded);
+extern void route_nodes_order_by_distance(TriggerObjectStepResource *left, TriggerObjectStepResource *right);
 extern void field_message_post(u32 type, u32 id, u32 value, u32 extra);
 extern s32 script_object_queue_path_follow(u32 first, u32 second, const void *command, ...);
 extern int script_task_queue_tag0d(u32 identifier);
-extern int actor_has_script_target(Fn800D6618Global *global);
-extern void route_task_release(Fn800D6618Task *task);
+extern int actor_has_script_target(TriggerObjectStepGlobal *global);
+extern void route_task_release(TriggerObjectStepTask *task);
 
-void trigger_object_step(Fn800D6618Task *task)
+void trigger_object_step(TriggerObjectStepTask *task)
 {
-    Fn800D6618Task *object;
-    Fn800D6618State *state;
-    Fn800D6618Resource *resource;
-    Fn800D6618Entry *entry;
+    TriggerObjectStepTask *object;
+    TriggerObjectStepState *state;
+    TriggerObjectStepResource *resource;
+    TriggerObjectStepEntry *entry;
 
     object = task;
 
@@ -142,7 +142,7 @@ void trigger_object_step(Fn800D6618Task *task)
         if (resource->field_16 == 0) {
             if (player_actor != 0 && player_actor->resource_1BC != 0 &&
                 collision_lists_touch(resource, player_actor->resource_1BC) != 0) {
-                Fn800D6618Resource *candidate = collision_list_find_touching_id(0x15, resource);
+                TriggerObjectStepResource *candidate = collision_list_find_touching_id(0x15, resource);
                 if (candidate != 0 &&
                     collision_lists_touch(candidate, player_actor->resource_1BC) != 0) {
                     route_nodes_order_by_distance(resource, candidate);
@@ -156,7 +156,7 @@ void trigger_object_step(Fn800D6618Task *task)
 
         resource->field_14 = -0x8000;
         if (resource->field_16 == 1) {
-            Fn800D6618Command command;
+            TriggerObjectStepCommand command;
 
             entry = state->group_1C8->resource_10;
             field_message_post(8, entry->event_24, 0x40000, 0);

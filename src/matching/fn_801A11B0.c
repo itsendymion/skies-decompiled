@@ -4,12 +4,12 @@ typedef unsigned int u32;
 typedef signed int s32;
 typedef float f32;
 
-typedef struct Fn801A11B0Widget {
+typedef struct CardMenuChooseChannelWidget {
     u8 pad_00[0x28];
     void *handle_28;
-} Fn801A11B0Widget;
+} CardMenuChooseChannelWidget;
 
-typedef struct Fn801A11B0Inner {
+typedef struct CardMenuChooseChannelInner {
     u8 mode;
     u8 type;
     u8 state;
@@ -18,48 +18,48 @@ typedef struct Fn801A11B0Inner {
     u8 pad_05[0x13];
     f32 value_18;
     u8 pad_1C[0x1FC];
-    Fn801A11B0Widget *left_218;
-    Fn801A11B0Widget *right_21C;
+    CardMenuChooseChannelWidget *left_218;
+    CardMenuChooseChannelWidget *right_21C;
     u8 pad_220[0x3C];
     s32 resource_a;
     s32 resource_b;
-} Fn801A11B0Inner;
+} CardMenuChooseChannelInner;
 
-typedef struct Fn801A11B0Object {
+typedef struct CardMenuChooseChannelObject {
     u8 pad_00[0x19];
     u8 state_19;
     u8 pad_1A[0x0A];
-    Fn801A11B0Inner *inner_24;
-} Fn801A11B0Object;
+    CardMenuChooseChannelInner *inner_24;
+} CardMenuChooseChannelObject;
 
-typedef struct Fn801A11B0Controller {
+typedef struct CardMenuChooseChannelController {
     u8 pad_00[8];
     u32 flags_08;
-} Fn801A11B0Controller;
+} CardMenuChooseChannelController;
 
-typedef struct Fn801A11B0Global {
+typedef struct CardMenuChooseChannelGlobal {
     u8 pad_00[0x14];
     u32 field_14;
     u8 pad_18[0x4C];
     u32 field_64;
-} Fn801A11B0Global;
+} CardMenuChooseChannelGlobal;
 
-extern Fn801A11B0Controller *pad_record_table[];
-extern Fn801A11B0Global lbl_803081CC;
+extern CardMenuChooseChannelController *pad_record_table[];
+extern CardMenuChooseChannelGlobal lbl_803081CC;
 extern const f32 lbl_8034B658;
 extern const f32 lbl_8034B648;
 
-extern void save_display_fade_create(Fn801A11B0Object *object, u32 mode);
-extern int card_menu_any_display_animating(Fn801A11B0Object *object);
+extern void save_display_fade_create(CardMenuChooseChannelObject *object, u32 mode);
+extern int card_menu_any_display_animating(CardMenuChooseChannelObject *object);
 extern s32 memory_card_probe_status(u8 mode);
 extern int menu_input_fires(void *manager, int slot);
 extern void menu_sound_play(u32 index);
 extern void panel_record_set_animation_state(void *record, int field_42, int field_48);
 extern void panel_record_start_transition(void *target, u16 duration, u16 target_id, f32 value);
-extern void card_menu_highlight_slot_buttons(Fn801A11B0Object *object);
-extern void card_menu_set_help_text(Fn801A11B0Object *object, int value);
+extern void card_menu_highlight_slot_buttons(CardMenuChooseChannelObject *object);
+extern void card_menu_set_help_text(CardMenuChooseChannelObject *object, int value);
 
-static inline u8 select_value(Fn801A11B0Inner *inner)
+static inline u8 select_value(CardMenuChooseChannelInner *inner)
 {
     u8 value = 11;
 
@@ -69,7 +69,7 @@ static inline u8 select_value(Fn801A11B0Inner *inner)
     return value;
 }
 
-void card_menu_choose_channel(Fn801A11B0Object *object)
+void card_menu_choose_channel(CardMenuChooseChannelObject *object)
 {
     int value;
     u32 flags;

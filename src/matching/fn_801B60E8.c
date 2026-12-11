@@ -3,49 +3,49 @@ typedef unsigned char u8;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn801B60E8Vertex {
+typedef struct MenuDrawCursorTriangleVertex {
     f32 x;
     f32 y;
     f32 z;
     u32 color;
-} Fn801B60E8Vertex;
+} MenuDrawCursorTriangleVertex;
 
-typedef struct Fn801B60E8Triangle {
-    Fn801B60E8Vertex vertices[3];
-} Fn801B60E8Triangle;
+typedef struct MenuDrawCursorTriangleTriangle {
+    MenuDrawCursorTriangleVertex vertices[3];
+} MenuDrawCursorTriangleTriangle;
 
-typedef struct Fn801B60E8Position {
+typedef struct MenuDrawCursorTrianglePosition {
     u8 pad_00[4];
     f32 x_04;
     f32 y_08;
-} Fn801B60E8Position;
+} MenuDrawCursorTrianglePosition;
 
-typedef struct Fn801B60E8Object {
+typedef struct MenuDrawCursorTriangleObject {
     u8 pad_00[0x28];
-    Fn801B60E8Position *position_28;
-} Fn801B60E8Object;
+    MenuDrawCursorTrianglePosition *position_28;
+} MenuDrawCursorTriangleObject;
 
 
 extern f32 screen_depth_map_range(f32 value);
-extern void primitive_coloured_strip_2d(Fn801B60E8Vertex *vertices, s32 count, s32 mode);
+extern void primitive_coloured_strip_2d(MenuDrawCursorTriangleVertex *vertices, s32 count, s32 mode);
 
-void menu_draw_cursor_triangle(Fn801B60E8Object *object)
+void menu_draw_cursor_triangle(MenuDrawCursorTriangleObject *object)
 {
-    Fn801B60E8Triangle triangle = {
+    MenuDrawCursorTriangleTriangle triangle = {
         {
             { 0.0f, 0.0f, 0.0f, 0xFF201008 },
             { 24.0f, 0.0f, 0.0f, 0xFF201008 },
             { 12.0f, 20.0f, 0.0f, 0xFF201008 },
         },
     };
-    Fn801B60E8Position *position;
+    MenuDrawCursorTrianglePosition *position;
     f32 depth;
     s32 i;
 
     depth = screen_depth_map_range(-0.1f);
     position = object->position_28;
     for (i = 0; i < 3; i++) {
-        Fn801B60E8Vertex *vertex = &triangle.vertices[i];
+        MenuDrawCursorTriangleVertex *vertex = &triangle.vertices[i];
 
         vertex->x = vertex->x + 18.0f + 264.0f + position->x_04;
         vertex->y = vertex->y + 16.0f + 48.0f + position->y_08;

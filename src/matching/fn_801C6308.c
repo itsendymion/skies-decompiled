@@ -1,24 +1,24 @@
 typedef int s32;
 
-typedef struct Struct801C6308 {
+typedef struct LoaderCancelStruct {
     char pad_00[0x44];
     s32 field_44;
     char pad_48[0x3C];
-    struct Struct801C6308 *next_84;
-} Struct801C6308;
+    struct LoaderCancelStruct *next_84;
+} LoaderCancelStruct;
 
-extern Struct801C6308 *loader_list;
+extern LoaderCancelStruct *loader_list;
 
-void loader_step_aklz(Struct801C6308 *arg0);
+void loader_step_aklz(LoaderCancelStruct *arg0);
 
 #pragma optimize_for_size on
 /*
  * Cancels a file loader (mode 1 makes loader_step_aklz cancel the transfer and
  * finish) and unlinks it from the active list; returns 1.
  */
-s32 loader_cancel(Struct801C6308 *arg0) {
-    Struct801C6308 *current;
-    Struct801C6308 *next;
+s32 loader_cancel(LoaderCancelStruct *arg0) {
+    LoaderCancelStruct *current;
+    LoaderCancelStruct *next;
 
     arg0->field_44 = 1;
     loader_step_aklz(arg0);

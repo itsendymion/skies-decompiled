@@ -1,16 +1,16 @@
 typedef unsigned int u32;
 
-typedef struct Fn80081168Inner {
+typedef struct BattleSlotStateChangeInner {
     char pad_0[4];
     u32 flags;
-} Fn80081168Inner;
+} BattleSlotStateChangeInner;
 
-typedef struct Fn80081168Outer {
+typedef struct BattleSlotStateChangeOuter {
     char pad_0[0x24];
-    Fn80081168Inner* inner;
-} Fn80081168Outer;
+    BattleSlotStateChangeInner* inner;
+} BattleSlotStateChangeOuter;
 
-extern Fn80081168Outer* battle_piece_tasks[];
+extern BattleSlotStateChangeOuter* battle_piece_tasks[];
 extern int battle_slots[];
 extern unsigned short battle_slot_wait_counters[];
 
@@ -19,7 +19,7 @@ extern unsigned short battle_slot_wait_counters[];
    reaction flag (0x20) is consumed first and forces state 0x12. */
 void battle_slot_state_change(int index, int value) {
     int slot = (short)index;
-    Fn80081168Inner* inner = battle_piece_tasks[slot]->inner;
+    BattleSlotStateChangeInner* inner = battle_piece_tasks[slot]->inner;
 
     if (inner->flags & 0x20) {
         /* flags & ~0x20. */

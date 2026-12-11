@@ -1,16 +1,16 @@
-typedef struct Fn8000A3A4Slot {
+typedef struct BattlePortraitCreateTaskSlot {
     void* owner;
-} Fn8000A3A4Slot;
+} BattlePortraitCreateTaskSlot;
 
-typedef struct Fn8000A3A4State {
+typedef struct BattlePortraitCreateTaskState {
     unsigned char pad0[0x24];
-    Fn8000A3A4Slot* slot;
-} Fn8000A3A4State;
+    BattlePortraitCreateTaskSlot* slot;
+} BattlePortraitCreateTaskState;
 
 extern void* task_layer4;
-extern Fn8000A3A4State* portrait_task;
+extern BattlePortraitCreateTaskState* portrait_task;
 
-Fn8000A3A4State* task_set_task(void* arg0, void (*arg1)(void*));
+BattlePortraitCreateTaskState* task_set_task(void* arg0, void (*arg1)(void*));
 void* arena_allocate_tracked(unsigned int size);
 void battle_portrait_task(void* arg0);
 

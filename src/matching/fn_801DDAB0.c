@@ -3,38 +3,38 @@ typedef signed short s16;
 typedef unsigned short u16;
 typedef unsigned int u32;
 
-typedef struct Fn801DDAB0Point {
+typedef struct TextureSlotAcquirePoint {
     s16 x;
     s16 y;
-} Fn801DDAB0Point;
+} TextureSlotAcquirePoint;
 
-typedef struct Fn801DDAB0Resource {
+typedef struct TextureSlotAcquireResource {
     char pad_00[4];
     u32 count_04;
-} Fn801DDAB0Resource;
+} TextureSlotAcquireResource;
 
-typedef struct Fn801DDAB0Slot {
+typedef struct TextureSlotAcquireSlot {
     s32 state_00;
     void *handle_04;
     void *key_08;
-    Fn801DDAB0Resource *resource_0C;
+    TextureSlotAcquireResource *resource_0C;
     void *field_10;
-    Fn801DDAB0Resource *resource_14;
+    TextureSlotAcquireResource *resource_14;
     void *field_18;
     u16 field_1C;
     s16 field_1E;
     s16 x_20;
     s16 y_22;
-} Fn801DDAB0Slot;
+} TextureSlotAcquireSlot;
 
-typedef struct Fn801DDAB0Manager {
-    Fn801DDAB0Slot *slots_00;
+typedef struct TextureSlotAcquireManager {
+    TextureSlotAcquireSlot *slots_00;
     s16 slot_count_04;
     s16 active_count_06;
-} Fn801DDAB0Manager;
+} TextureSlotAcquireManager;
 
-extern s32 texture_slot_compare_lists(Fn801DDAB0Resource *arg0, Fn801DDAB0Resource *arg1);
-extern void *texture_slot_sample_grid(u16 *arg0, Fn801DDAB0Resource *arg1, s16 arg2, s16 arg3);
+extern s32 texture_slot_compare_lists(TextureSlotAcquireResource *arg0, TextureSlotAcquireResource *arg1);
+extern void *texture_slot_sample_grid(u16 *arg0, TextureSlotAcquireResource *arg1, s16 arg2, s16 arg3);
 extern void *texcoord_table_build(void *arg0);
 
 /*
@@ -42,10 +42,10 @@ extern void *texcoord_table_build(void *arg0);
  * slot with the same key and matching entries is shared, otherwise the
  * first free slot is initialised. Returns &slot->handle_04 or null.
  */
-void *texture_slot_acquire(Fn801DDAB0Manager *manager, void *key, Fn801DDAB0Resource *resource,
-                  Fn801DDAB0Resource *other, Fn801DDAB0Point *point) {
-    Fn801DDAB0Slot *slot;
-    Fn801DDAB0Slot *selected;
+void *texture_slot_acquire(TextureSlotAcquireManager *manager, void *key, TextureSlotAcquireResource *resource,
+                  TextureSlotAcquireResource *other, TextureSlotAcquirePoint *point) {
+    TextureSlotAcquireSlot *slot;
+    TextureSlotAcquireSlot *selected;
     void *result;
     s32 i;
     s32 should_init;

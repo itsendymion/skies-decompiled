@@ -9,49 +9,49 @@ typedef struct Vec3 {
     f32 z;
 } Vec3;
 
-typedef struct Fn802205E0Box {
+typedef struct VolumePushCapsuleEndFromBoxBox {
     Vec3 corner[8];
-} Fn802205E0Box;
+} VolumePushCapsuleEndFromBoxBox;
 
-typedef struct Fn802205E0Plane {
+typedef struct VolumePushCapsuleEndFromBoxPlane {
     Vec3 point;
     Vec3 normal;
-} Fn802205E0Plane;
+} VolumePushCapsuleEndFromBoxPlane;
 
-typedef struct Fn802205E0Edge {
+typedef struct VolumePushCapsuleEndFromBoxEdge {
     Vec3 origin;
     Vec3 direction;
-} Fn802205E0Edge;
+} VolumePushCapsuleEndFromBoxEdge;
 
-typedef struct Fn802205E0Sphere {
+typedef struct VolumePushCapsuleEndFromBoxSphere {
     u8 pad_00[0xC];
     Vec3 position;
     f32 radius;
-} Fn802205E0Sphere;
+} VolumePushCapsuleEndFromBoxSphere;
 
-typedef struct Fn802205E0Face {
+typedef struct VolumePushCapsuleEndFromBoxFace {
     u8 pad_00[8];
-} Fn802205E0Face;
+} VolumePushCapsuleEndFromBoxFace;
 
-extern Fn802205E0Face box_faces_for_capsule[];
+extern VolumePushCapsuleEndFromBoxFace box_faces_for_capsule[];
 extern const f32 lbl_8034C590;
 extern const f32 lbl_8034C594;
 
 extern void box_corners_sort(Vec3 *corners);
 extern void geometry_three_point_normal(Vec3 *a, Vec3 *b, Vec3 *c, Vec3 *normal);
-extern f32 geometry_point_plane_distance(Vec3 *point, Fn802205E0Plane *plane, Vec3 *projected);
-extern s32 face_point_in_triangle(f32 u, f32 v, Fn802205E0Face *face, Vec3 *corners);
-extern s32 point_in_quad_xy(f32 u, f32 v, Fn802205E0Face *face, Vec3 *corners);
-extern f32 geometry_point_line_distance(Vec3 *point, Fn802205E0Edge *edge, Vec3 *projected);
+extern f32 geometry_point_plane_distance(Vec3 *point, VolumePushCapsuleEndFromBoxPlane *plane, Vec3 *projected);
+extern s32 face_point_in_triangle(f32 u, f32 v, VolumePushCapsuleEndFromBoxFace *face, Vec3 *corners);
+extern s32 point_in_quad_xy(f32 u, f32 v, VolumePushCapsuleEndFromBoxFace *face, Vec3 *corners);
+extern f32 geometry_point_line_distance(Vec3 *point, VolumePushCapsuleEndFromBoxEdge *edge, Vec3 *projected);
 extern f32 vector_normalise(Vec3 *vector);
 
 #pragma fp_contract on
-void volume_push_capsule_end_from_box(Vec3 *result, Fn802205E0Sphere *sphere, Fn802205E0Box *box)
+void volume_push_capsule_end_from_box(Vec3 *result, VolumePushCapsuleEndFromBoxSphere *sphere, VolumePushCapsuleEndFromBoxBox *box)
 {
-    Fn802205E0Box corners;
-    Fn802205E0Plane planes[4];
+    VolumePushCapsuleEndFromBoxBox corners;
+    VolumePushCapsuleEndFromBoxPlane planes[4];
     Vec3 projected[4];
-    Fn802205E0Edge edge;
+    VolumePushCapsuleEndFromBoxEdge edge;
     Vec3 delta;
     f32 distances[4];
     s32 best;

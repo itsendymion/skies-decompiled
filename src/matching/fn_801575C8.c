@@ -5,10 +5,10 @@ typedef struct VecAngles {
 
 typedef unsigned char u8;
 
-typedef struct Fn801575C8Basis {
+typedef struct ShipLaneSampleWithFacingBasis {
     float position[3];
     u8 tail_0C[0x18];
-} Fn801575C8Basis;
+} ShipLaneSampleWithFacingBasis;
 
 typedef struct Vec3 {
     float value[3];
@@ -19,7 +19,7 @@ extern void ship_lane_table_sample(void *out, int index, float value);
 extern void direction_to_masked_rotation(int *out, Vec3 *vec);
 
 void ship_lane_sample_with_facing(VecAngles *arg0, int arg1, double arg2) {
-    Fn801575C8Basis next;
+    ShipLaneSampleWithFacingBasis next;
     int angles[3];
     Vec3 delta;
 

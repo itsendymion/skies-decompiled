@@ -2,7 +2,7 @@ typedef signed short s16;
 typedef unsigned short u16;
 typedef unsigned int u32;
 
-typedef struct Fn801584DCState {
+typedef struct ShipDisplaySlotFlashOrRemoveBitsState {
     u32 flags;
     char pad_04[0x38];
     u16 field_3c;
@@ -10,9 +10,9 @@ typedef struct Fn801584DCState {
     u16 field_40;
     char pad_42[0x2a];
     u16 field_6c;
-} Fn801584DCState;
+} ShipDisplaySlotFlashOrRemoveBitsState;
 
-extern Fn801584DCState *ship_display_slots[];
+extern ShipDisplaySlotFlashOrRemoveBitsState *ship_display_slots[];
 
 /*
  * Mode 1 marks the shown status bits in `mask` (+0x40, +0x6C, flag
@@ -20,7 +20,7 @@ extern Fn801584DCState *ship_display_slots[];
  */
 void ship_display_slot_flash_or_remove_bits(int slot, u16 mask, int mode) {
     s16 index = slot;
-    Fn801584DCState *state = ship_display_slots[index];
+    ShipDisplaySlotFlashOrRemoveBitsState *state = ship_display_slots[index];
 
     if (state == 0) {
         return;

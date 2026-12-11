@@ -5,26 +5,26 @@ typedef unsigned char u8;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn80125B60Target {
+typedef struct ShipSelectorAdvanceToWantedRowTarget {
     char pad_00[0x04];
     u32 value_04;
-} Fn80125B60Target;
+} ShipSelectorAdvanceToWantedRowTarget;
 
-typedef struct Fn80125B60Owner {
+typedef struct ShipSelectorAdvanceToWantedRowOwner {
     char pad_00[0xE8];
-    Fn80125B60Target *target_E8;
+    ShipSelectorAdvanceToWantedRowTarget *target_E8;
     char pad_EC[0xA0];
     f32 limit_18C;
     f32 scale_190;
-} Fn80125B60Owner;
+} ShipSelectorAdvanceToWantedRowOwner;
 
-typedef struct Fn80125B60Table {
+typedef struct ShipSelectorAdvanceToWantedRowTable {
     s8 rows_00[0xC0];
     f32 rate_C0;
     f32 offset_C4;
-} Fn80125B60Table;
+} ShipSelectorAdvanceToWantedRowTable;
 
-typedef struct Fn80125B60State {
+typedef struct ShipSelectorAdvanceToWantedRowState {
     char pad_00[0x05];
     s8 current_05;
     s8 wanted_06;
@@ -38,12 +38,12 @@ typedef struct Fn80125B60State {
     char pad_18[0x02];
     s16 field_1A;
     char pad_1C[0x50];
-    Fn80125B60Table table_6C;
-} Fn80125B60State;
+    ShipSelectorAdvanceToWantedRowTable table_6C;
+} ShipSelectorAdvanceToWantedRowState;
 
-void ship_selector_advance_to_wanted_row(Fn80125B60Owner *owner, Fn80125B60State *state)
+void ship_selector_advance_to_wanted_row(ShipSelectorAdvanceToWantedRowOwner *owner, ShipSelectorAdvanceToWantedRowState *state)
 {
-    Fn80125B60Table *table;
+    ShipSelectorAdvanceToWantedRowTable *table;
     s16 i;
     s8 *row;
     s32 offset;

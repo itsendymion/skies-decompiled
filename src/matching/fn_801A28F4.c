@@ -9,11 +9,11 @@ typedef struct {
     void *slots[2];
 } ResourceSlots;
 
-typedef struct Fn801A28F4SlotState {
+typedef struct MemoryCardPollBothSlotsSlotState {
     s32 *status_slot;
     s32 *state_slot;
     void **resource_slot;
-} Fn801A28F4SlotState;
+} MemoryCardPollBothSlotsSlotState;
 
 extern StateSlots lbl_80347170;
 extern u32 lbl_80347178;
@@ -83,7 +83,7 @@ s32 memory_card_poll_both_slots(s32 *out_changed)
     u32 mask;
     s32 index;
     u32 pending_mask;
-    Fn801A28F4SlotState slots;
+    MemoryCardPollBothSlotsSlotState slots;
 
     pending_mask = 0;
     index = 0;

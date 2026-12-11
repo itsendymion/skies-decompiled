@@ -3,22 +3,22 @@ typedef signed int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn80033888Vertex {
+typedef struct BattleDrawFlatRectangleVertex {
     f32 x;
     f32 y;
     f32 z;
     u32 color;
-} Fn80033888Vertex;
+} BattleDrawFlatRectangleVertex;
 
 extern u32 render_submit_flags;
 
 extern f32 screen_depth_map_range(f32 depth);
-extern void effect_draw_depth_coloured_strip(Fn80033888Vertex *vertices, s32 count, s32 resource, u32 flags);
+extern void effect_draw_depth_coloured_strip(BattleDrawFlatRectangleVertex *vertices, s32 count, s32 resource, u32 flags);
 
 /* Draws a flat-coloured rectangle scaled from integer screen bounds. */
 void battle_draw_flat_rectangle(s16 left, s16 top, s16 right, s16 bottom, u32 color, f32 scale, f32 depth)
 {
-    Fn80033888Vertex vertices[4];
+    BattleDrawFlatRectangleVertex vertices[4];
     f32 z;
     f32 x0;
     f32 y0;

@@ -3,7 +3,7 @@ typedef signed short s16;
 typedef signed int s32;
 typedef float f32;
 
-typedef struct Fn80211EB0Global {
+typedef struct EffectIntensityStartGlobal {
     u8 pad_0000[0x828];
     s32 handle;
     s32 mode;
@@ -12,9 +12,9 @@ typedef struct Fn80211EB0Global {
     u8 pad_0838[0x412];
     u8 mode_byte;
     u8 timer;
-} Fn80211EB0Global;
+} EffectIntensityStartGlobal;
 
-extern Fn80211EB0Global field_script_state;
+extern EffectIntensityStartGlobal field_script_state;
 extern s32 active_pad_index;
 extern s32 rumble_channel_available(s32 handle);
 extern f32 lbl_8034C2F8;

@@ -4,7 +4,7 @@ typedef signed int s32;
 typedef unsigned char u8;
 typedef unsigned int u32;
 
-typedef struct Fn800715F0State {
+typedef struct BattlePhaseCommandEntryState {
     s32 state_00;
     s8 field_04;
     u8 pad_05;
@@ -14,24 +14,24 @@ typedef struct Fn800715F0State {
     u8 field_0E;
     u8 pad_0F;
     u8 pad_10[0x10];
-} Fn800715F0State;
+} BattlePhaseCommandEntryState;
 
-typedef struct Fn800715F0Entry {
+typedef struct BattlePhaseCommandEntryEntry {
     u8 pad_00[4];
     u8 field_04;
     u8 pad_05[3];
     s8 field_08;
     u8 pad_09[7];
-} Fn800715F0Entry;
+} BattlePhaseCommandEntryEntry;
 
-typedef struct Fn800715F0Record {
+typedef struct BattlePhaseCommandEntryRecord {
     u8 pad_00[0x1C];
     u32 flags_1C;
-} Fn800715F0Record;
+} BattlePhaseCommandEntryRecord;
 
-extern Fn800715F0State battle_command_records[];
-extern Fn800715F0Entry battle_slots[];
-extern Fn800715F0Record *battle_members[];
+extern BattlePhaseCommandEntryState battle_command_records[];
+extern BattlePhaseCommandEntryEntry battle_slots[];
+extern BattlePhaseCommandEntryRecord *battle_members[];
 extern s8 game_progress[];
 extern s32 battle_selected_slot;
 extern s32 battle_turn_slot;
@@ -45,9 +45,9 @@ extern void battle_command_menu_open(void);
 void battle_phase_command_entry(void) {
     s32 index;
     s8 *byte;
-    Fn800715F0Record **record;
-    Fn800715F0State *state;
-    Fn800715F0Entry *entry;
+    BattlePhaseCommandEntryRecord **record;
+    BattlePhaseCommandEntryState *state;
+    BattlePhaseCommandEntryEntry *entry;
     u32 flags;
 
     switch (current_battle_phase_step) {

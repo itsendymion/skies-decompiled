@@ -3,60 +3,60 @@ typedef signed short s16;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn80062318Value {
+typedef struct BattleCutPublishModeTaskValue {
     u8 pad_00[4];
     u32 value_04;
-} Fn80062318Value;
+} BattleCutPublishModeTaskValue;
 
-typedef struct Fn80062318Resource {
+typedef struct BattleCutPublishModeTaskResource {
     u8 pad_00[6];
     s16 value_06;
     u8 pad_08[0x54];
-    Fn80062318Value *value_5C;
+    BattleCutPublishModeTaskValue *value_5C;
     u8 pad_60[8];
     f32 value_68;
-} Fn80062318Resource;
+} BattleCutPublishModeTaskResource;
 
-typedef struct Fn80062318Inner {
+typedef struct BattleCutPublishModeTaskInner {
     u8 pad_00[0x4C];
-    Fn80062318Resource *value_4C;
-} Fn80062318Inner;
+    BattleCutPublishModeTaskResource *value_4C;
+} BattleCutPublishModeTaskInner;
 
-typedef struct Fn80062318Context {
+typedef struct BattleCutPublishModeTaskContext {
     u8 pad_00[0x24];
-    Fn80062318Inner *inner_24;
-} Fn80062318Context;
+    BattleCutPublishModeTaskInner *inner_24;
+} BattleCutPublishModeTaskContext;
 
-typedef struct Fn80062318Payload {
-    Fn80062318Context *context_00;
+typedef struct BattleCutPublishModeTaskPayload {
+    BattleCutPublishModeTaskContext *context_00;
     s16 value_04;
     s16 value_06;
     s16 value_08;
     s16 value_0A;
-} Fn80062318Payload;
+} BattleCutPublishModeTaskPayload;
 
-typedef struct Fn80062318Task {
+typedef struct BattleCutPublishModeTaskTask {
     u8 pad_00[0x18];
     u8 flags_18;
     u8 state_19;
     u8 pad_1A[0x0A];
-    Fn80062318Payload *payload_24;
-} Fn80062318Task;
+    BattleCutPublishModeTaskPayload *payload_24;
+} BattleCutPublishModeTaskTask;
 
-typedef struct Fn80062318SharedState {
+typedef struct BattleCutPublishModeTaskSharedState {
     u8 pad_00[0x88];
     s16 value_88;
     s16 value_8A;
     s16 value_8C;
-} Fn80062318SharedState;
+} BattleCutPublishModeTaskSharedState;
 
-extern Fn80062318SharedState *battle_cut_record;
+extern BattleCutPublishModeTaskSharedState *battle_cut_record;
 extern f32 lbl_803488E8;
 
-void battle_cut_publish_mode_task(Fn80062318Task *task)
+void battle_cut_publish_mode_task(BattleCutPublishModeTaskTask *task)
 {
-    Fn80062318Payload *payload = task->payload_24;
-    Fn80062318Resource *resource = payload->context_00->inner_24->value_4C;
+    BattleCutPublishModeTaskPayload *payload = task->payload_24;
+    BattleCutPublishModeTaskResource *resource = payload->context_00->inner_24->value_4C;
 
     if (task->state_19 != 3 && resource->value_06 != payload->value_04) {
         task->state_19 = 2;

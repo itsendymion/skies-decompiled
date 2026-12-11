@@ -6,47 +6,47 @@ typedef unsigned int u32;
 typedef float f32;
 typedef double f64;
 
-typedef struct Fn80129DD0Inner {
+typedef struct ShipRouteTimelineFrameInner {
     u8 pad_000[0x17A];
     u16 id_17A;
-} Fn80129DD0Inner;
+} ShipRouteTimelineFrameInner;
 
-typedef struct Fn80129DD0Outer {
+typedef struct ShipRouteTimelineFrameOuter {
     u8 pad_00[0x24];
-    Fn80129DD0Inner *inner_24;
-} Fn80129DD0Outer;
+    ShipRouteTimelineFrameInner *inner_24;
+} ShipRouteTimelineFrameOuter;
 
-typedef struct Fn80129DD0Entry {
-    Fn80129DD0Outer *outer_00;
+typedef struct ShipRouteTimelineFrameEntry {
+    ShipRouteTimelineFrameOuter *outer_00;
     s32 field_04;
     s32 count_08;
     s32 total_0C;
     s32 index_10;
-} Fn80129DD0Entry;
+} ShipRouteTimelineFrameEntry;
 
-typedef struct Fn80129DD0Row {
+typedef struct ShipRouteTimelineFrameRow {
     u8 pad_00[4];
     s32 duration_04;
     s32 start_08;
     u8 pad_0C[0x14];
     s32 id_20;
     u8 pad_24[0x34];
-} Fn80129DD0Row;
+} ShipRouteTimelineFrameRow;
 
-typedef struct Fn80129DD0Slot {
+typedef struct ShipRouteTimelineFrameSlot {
     u8 pad_00[0x18];
     s32 flag_18;
     u8 pad_1C[0xF0];
-} Fn80129DD0Slot;
+} ShipRouteTimelineFrameSlot;
 
-typedef struct Fn80129DD0Route {
+typedef struct ShipRouteTimelineFrameRoute {
     s32 count_00;
     s32 length_04;
-    Fn80129DD0Row *rows_08;
-} Fn80129DD0Route;
+    ShipRouteTimelineFrameRow *rows_08;
+} ShipRouteTimelineFrameRoute;
 
 extern char ship_search_error[];
-extern Fn80129DD0Entry ship_crew_entries[];
+extern ShipRouteTimelineFrameEntry ship_crew_entries[];
 extern u8 script_byte_variables[];
 extern u8 party_route[];
 extern s32 ship_route_timeline_idle;
@@ -54,8 +54,8 @@ extern f32 ship_battle_previous_clock;
 extern s32 lbl_80347288;
 extern s32 ship_party_menu_handle;
 extern s32 ship_crew_entry_count;
-extern Fn80129DD0Row *ship_route_entry;
-extern Fn80129DD0Route *ship_selected_route;
+extern ShipRouteTimelineFrameRow *ship_route_entry;
+extern ShipRouteTimelineFrameRoute *ship_selected_route;
 extern s32 enemy_ship_id;
 extern s32 party_ship_id;
 extern s32 ship_route_entry_index;
@@ -75,13 +75,13 @@ extern void ship_route_commit_selection(void);
 extern void ship_battle_end_round(void);
 extern void ship_owner_update_frame(s32 flag);
 extern u8 *ship_party_record(void);
-extern Fn80129DD0Slot *ship_side_records(void);
+extern ShipRouteTimelineFrameSlot *ship_side_records(void);
 extern void ship_command_entry_menu(void);
 extern void ship_state_store_float_as_int(void);
 
-static inline Fn80129DD0Entry *search_ship(s32 id)
+static inline ShipRouteTimelineFrameEntry *search_ship(s32 id)
 {
-    Fn80129DD0Entry *found;
+    ShipRouteTimelineFrameEntry *found;
     s32 i;
 
     if (id == 0xFFFF) {
@@ -99,7 +99,7 @@ static inline Fn80129DD0Entry *search_ship(s32 id)
     return found;
 }
 
-static inline void select_row(Fn80129DD0Route *route)
+static inline void select_row(ShipRouteTimelineFrameRoute *route)
 {
     s32 i;
     s32 sum = 0;
@@ -116,16 +116,16 @@ static inline void select_row(Fn80129DD0Route *route)
 void ship_route_timeline_frame(void)
 {
     u32 ready;
-    Fn80129DD0Route *route;
-    Fn80129DD0Row *row;
+    ShipRouteTimelineFrameRoute *route;
+    ShipRouteTimelineFrameRow *row;
     s32 mode;
     s32 flag;
-    Fn80129DD0Entry *first;
-    Fn80129DD0Entry *second;
+    ShipRouteTimelineFrameEntry *first;
+    ShipRouteTimelineFrameEntry *second;
     u8 *status;
     s8 ratio;
     s8 ratio2;
-    Fn80129DD0Slot *slots;
+    ShipRouteTimelineFrameSlot *slots;
 
     ready = *(s32 *)(party_route + 4) >= 500;
     if (ready == 0) {

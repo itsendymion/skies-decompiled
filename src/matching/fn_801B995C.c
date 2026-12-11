@@ -4,36 +4,36 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
 
-typedef struct Fn801B995CSlot {
+typedef struct ShopEquippedCountSlot {
     u8 pad_00[0x0A];
     s16 weapon_0A;
     s16 armor_0C;
     s16 accessory_0E;
     u8 pad_10[0x14];
-} Fn801B995CSlot;
+} ShopEquippedCountSlot;
 
-typedef struct Fn801B995CPart {
+typedef struct ShopEquippedCountPart {
     s16 id_00;
     u8 pad_02[8];
-} Fn801B995CPart;
+} ShopEquippedCountPart;
 
-typedef struct Fn801B995CTable {
+typedef struct ShopEquippedCountTable {
     u8 pad_00[0x35];
     u8 count_35;
     u8 pad_36[2];
-    Fn801B995CSlot slots_38[4];
+    ShopEquippedCountSlot slots_38[4];
     u8 pad_C8[0x10];
-    Fn801B995CPart parts_D8[4];
+    ShopEquippedCountPart parts_D8[4];
     u8 pad_100[0x0A];
     s16 ships_10A[3];
-} Fn801B995CTable;
+} ShopEquippedCountTable;
 
-typedef struct Fn801B995COwner {
+typedef struct ShopEquippedCountOwner {
     u8 pad_00[0x24];
-    Fn801B995CTable *table_24;
-} Fn801B995COwner;
+    ShopEquippedCountTable *table_24;
+} ShopEquippedCountOwner;
 
-extern Fn801B995COwner *shop_screen_task;
+extern ShopEquippedCountOwner *shop_screen_task;
 
 extern s32 item_category(s32 id);
 

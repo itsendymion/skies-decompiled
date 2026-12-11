@@ -1,16 +1,16 @@
 typedef float f32;
 
-typedef struct Fn8011A8B0Vec {
+typedef struct PointsDistanceOrZeroVec {
     f32 x;
     f32 y;
     f32 z;
-} Fn8011A8B0Vec;
+} PointsDistanceOrZeroVec;
 
 extern const f32 lbl_80349F08;
 
 #include "msl_sqrtf.h"
 
-f32 points_distance_or_zero(Fn8011A8B0Vec *a, Fn8011A8B0Vec *b)
+f32 points_distance_or_zero(PointsDistanceOrZeroVec *a, PointsDistanceOrZeroVec *b)
 {
     f32 dx;
     f32 dy;

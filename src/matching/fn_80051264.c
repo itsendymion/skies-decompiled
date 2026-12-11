@@ -65,7 +65,7 @@ extern void battle_character_resolve_partner(ActorObject *);
 extern void battle_camera_action_setup(Body *);
 extern void battle_mld_add_reference(int);
 extern void battle_mld_file_id_release(int);
-extern void battle_actors_stop_all(int);
+extern void battle_characters_unfade_all(int);
 extern void battle_status_window_show_or_hide_gated(u8, int);
 extern int game_rand(void);
 extern void battle_camera_action_look_at(Body *), battle_camera_action_orbit_resume(Body *), battle_camera_action_track_to_partner(Body *),
@@ -76,7 +76,7 @@ extern float battle_distance_3d(Vec3 *, Vec3 *);
 extern void battle_camera_offset_with_z_and_rotation(Vec3 *, Vec3 *, Vec3 *, float, float, float);
 extern float angle_sine_16bit(int);
 extern void direction_angles_from_a_to_b(Vec3 *, Vec3 *, Vec3 *);
-extern void battle_actors_limit_speed_overwrite(u8, int);
+extern void battle_characters_set_fade_near_eye(u8, int);
 extern void battle_camera_release_body(int, Body *);
 extern void arena_free_list0_clone(void *);
 extern void battle_command_task_abort_check(Action *, u8 *);
@@ -108,7 +108,7 @@ void battle_command_system_camera_task(Task *task) {
         task->state = 1;
         /* fall through */
     case 1:
-        battle_actors_stop_all(0);
+        battle_characters_unfade_all(0);
         switch (body->action->mode) {
         case 16:
             if (!(body->action->flags & 0x10000000U))
@@ -198,7 +198,7 @@ void battle_command_system_camera_task(Task *task) {
                 if (body->position.y < 3.75f)
                     body->position.y = 3.75f;
                 direction_angles_from_a_to_b(&body->direction, &body->rotation, &body->position);
-                battle_actors_limit_speed_overwrite(actor->id, -1);
+                battle_characters_set_fade_near_eye(actor->id, -1);
                 break;
             }
             }

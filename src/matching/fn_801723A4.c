@@ -3,7 +3,7 @@ typedef signed int s32;
 typedef unsigned char u8;
 typedef unsigned int u32;
 
-typedef struct Fn801723A4State {
+typedef struct MemberWindowPageTaskState {
     u8 pad_00[0x04];
     s32 field_04;
     s32 field_08;
@@ -13,43 +13,43 @@ typedef struct Fn801723A4State {
     u8 pad_48[0x6C - 0x48];
     s32 next_6C;
     s32 step_70;
-} Fn801723A4State;
+} MemberWindowPageTaskState;
 
-typedef struct Fn801723A4Owner {
+typedef struct MemberWindowPageTaskOwner {
     u8 pad_00[0x24];
-    Fn801723A4State **slot_24;
-} Fn801723A4Owner;
+    MemberWindowPageTaskState **slot_24;
+} MemberWindowPageTaskOwner;
 
-typedef struct Fn801723A4View {
+typedef struct MemberWindowPageTaskView {
     u8 pad_00[0x08];
     s32 value_08;
     u8 pad_0C[0x04];
     s32 value_10;
-} Fn801723A4View;
+} MemberWindowPageTaskView;
 
-typedef struct Fn801723A4Panel {
+typedef struct MemberWindowPageTaskPanel {
     u8 pad_00[0x5C];
     u32 mask_5C;
-} Fn801723A4Panel;
+} MemberWindowPageTaskPanel;
 
-typedef struct Fn801723A4Payload {
+typedef struct MemberWindowPageTaskPayload {
     u8 pad_00[0xBC];
     void *view_BC;
-} Fn801723A4Payload;
+} MemberWindowPageTaskPayload;
 
-typedef struct Fn801723A4Node {
+typedef struct MemberWindowPageTaskNode {
     u8 pad_00[0x24];
-    Fn801723A4Payload *payload_24;
-} Fn801723A4Node;
+    MemberWindowPageTaskPayload *payload_24;
+} MemberWindowPageTaskNode;
 
-typedef struct Fn801723A4Config {
+typedef struct MemberWindowPageTaskConfig {
     u8 pad_000[0x61C];
     s32 member_61C;
-} Fn801723A4Config;
+} MemberWindowPageTaskConfig;
 
-extern Fn801723A4Node *menu_screen_table[];
-extern Fn801723A4Config menu_page_records;
-extern Fn801723A4Owner *field_menu_root;
+extern MemberWindowPageTaskNode *menu_screen_table[];
+extern MemberWindowPageTaskConfig menu_page_records;
+extern MemberWindowPageTaskOwner *field_menu_root;
 extern void *lbl_80347154;
 
 extern void member_window_page_animate(s32 member, s32 open);
@@ -59,18 +59,18 @@ extern void field_menu_release_node_boxes(void);
 extern s32 crew_role_shown_member(s32 member);
 extern s32 crew_role_off_duty_member(s32 member);
 
-static inline Fn801723A4View *window_view(s32 index)
+static inline MemberWindowPageTaskView *window_view(s32 index)
 {
     return menu_screen_table[index]->payload_24->view_BC;
 }
 
 /* Refresh the four member windows and the current member record. */
-static inline void refresh_member(Fn801723A4Panel *panel)
+static inline void refresh_member(MemberWindowPageTaskPanel *panel)
 {
-    Fn801723A4State *member = field_menu_root->slot_24[0];
-    Fn801723A4Node *node = menu_screen_table[0x89];
-    Fn801723A4View *view = node->payload_24->view_BC;
-    Fn801723A4Config *config = &menu_page_records;
+    MemberWindowPageTaskState *member = field_menu_root->slot_24[0];
+    MemberWindowPageTaskNode *node = menu_screen_table[0x89];
+    MemberWindowPageTaskView *view = node->payload_24->view_BC;
+    MemberWindowPageTaskConfig *config = &menu_page_records;
 
     view->value_10 = crew_role_shown_member(member->member_44);
     view = window_view(0x87);
@@ -91,14 +91,14 @@ static inline void refresh_member(Fn801723A4Panel *panel)
 
 static inline void refresh_panels(void)
 {
-    Fn801723A4Panel *panel = menu_screen_table[0x86]->payload_24->view_BC;
+    MemberWindowPageTaskPanel *panel = menu_screen_table[0x86]->payload_24->view_BC;
 
     refresh_member(panel);
 }
 
 void member_window_page_task(void)
 {
-    Fn801723A4State *state = field_menu_root->slot_24[0];
+    MemberWindowPageTaskState *state = field_menu_root->slot_24[0];
 
     switch (state->step_70) {
     case 0:

@@ -3,9 +3,9 @@ typedef int s32;
 typedef struct {
     char pad[0x24];
     s32 state;
-} Unk801CA9A4Entry;
+} DrawContextChooseLayerPathUnkEntry;
 
-extern Unk801CA9A4Entry draw_context_stack[];
+extern DrawContextChooseLayerPathUnkEntry draw_context_stack[];
 extern s32 draw_context_depth;
 extern s32 field_fog_enabled;
 

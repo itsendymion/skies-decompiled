@@ -5,7 +5,7 @@ typedef unsigned char u8;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn80030100Globals {
+typedef struct BattleFieldStateResetGlobals {
     u8 pad_00[0x14];
     s8 grid_14[9][9];
     u8 pad_65[7];
@@ -15,25 +15,25 @@ typedef struct Fn80030100Globals {
     u8 pad_73[0x79];
     f32 scale_EC;
     u8 pad_F0[0xE0];
-} Fn80030100Globals;
+} BattleFieldStateResetGlobals;
 
-typedef struct Fn80030100Runtime {
+typedef struct BattleFieldStateResetRuntime {
     u8 pad_00[0x88];
     u32 flags_88;
-} Fn80030100Runtime;
+} BattleFieldStateResetRuntime;
 
-typedef struct Fn80030100Vec3 {
+typedef struct BattleFieldStateResetVec3 {
     f32 x;
     f32 y;
     f32 z;
-} Fn80030100Vec3;
+} BattleFieldStateResetVec3;
 
 extern u8 battle_camera_globals[0x244];
 extern u8 battle_stage_state[0x2C];
 extern u8 battle_character_tasks[0x38];
-extern Fn80030100Globals battle_state;
-extern Fn80030100Runtime event_flag_bits;
-extern Fn80030100Vec3 lbl_80309168;
+extern BattleFieldStateResetGlobals battle_state;
+extern BattleFieldStateResetRuntime event_flag_bits;
+extern BattleFieldStateResetVec3 lbl_80309168;
 extern s32 lbl_80309118[20];
 extern s32 battle_workspace_snapshot;
 extern s32 lbl_803472F0;

@@ -3,18 +3,18 @@ typedef unsigned short u16;
 typedef unsigned int u32;
 typedef signed short s16;
 
-typedef struct Fn8004D378Owner Fn8004D378Owner;
-typedef struct Fn8004D378Item Fn8004D378Item;
-typedef struct Fn8004D378Payload Fn8004D378Payload;
-typedef struct Fn8004D378Node Fn8004D378Node;
+typedef struct BattleFourPointQuadTaskOwner BattleFourPointQuadTaskOwner;
+typedef struct BattleFourPointQuadTaskItem BattleFourPointQuadTaskItem;
+typedef struct BattleFourPointQuadTaskPayload BattleFourPointQuadTaskPayload;
+typedef struct BattleFourPointQuadTaskNode BattleFourPointQuadTaskNode;
 
 typedef struct {
     float x;
     float y;
     float z;
-} Fn8004D378Vec3;
+} BattleFourPointQuadTaskVec3;
 
-struct Fn8004D378Owner {
+struct BattleFourPointQuadTaskOwner {
     u8 pad_00[0x08];
     void *resource_08;
     u8 pad_0C[0x04];
@@ -36,7 +36,7 @@ struct Fn8004D378Owner {
     s16 value_7E;
 };
 
-struct Fn8004D378Item {
+struct BattleFourPointQuadTaskItem {
     s16 frame;
     s16 count;
     s16 value_04;
@@ -44,35 +44,35 @@ struct Fn8004D378Item {
     void *context_08;
     float progress;
     s16 values_10[8];
-    Fn8004D378Vec3 vectors_20[4];
-    Fn8004D378Owner *owner_50;
+    BattleFourPointQuadTaskVec3 vectors_20[4];
+    BattleFourPointQuadTaskOwner *owner_50;
 };
 
-struct Fn8004D378Payload {
+struct BattleFourPointQuadTaskPayload {
     u8 pad_00[0x08];
     void *context_08;
     u8 pad_0C[0x28];
-    Fn8004D378Vec3 vector_34;
+    BattleFourPointQuadTaskVec3 vector_34;
     u8 pad_40[0x0C];
-    Fn8004D378Item *item_4C;
+    BattleFourPointQuadTaskItem *item_4C;
     void *resource_50;
     int marker_54;
 };
 
-struct Fn8004D378Node {
+struct BattleFourPointQuadTaskNode {
     u8 pad_00[0x18];
     u8 flags_18;
     u8 state_19;
     u8 pad_1A[0x0A];
-    Fn8004D378Payload *payload_24;
+    BattleFourPointQuadTaskPayload *payload_24;
 };
 
 typedef struct {
     u8 pad_00[0x1C4];
     int pending_1C4;
-} Fn8004D378Globals;
+} BattleFourPointQuadTaskGlobals;
 
-extern Fn8004D378Globals battle_state;
+extern BattleFourPointQuadTaskGlobals battle_state;
 extern float lbl_80348698;
 extern float lbl_8034869C;
 extern float lbl_803486A0;
@@ -91,10 +91,10 @@ extern void battle_draw_faded_quad(void *owner, void *vector, void *context,
 extern void arena_free_list0_clone(void *resource);
 extern void battle_command_task_abort_check(void *resource, u8 *state);
 
-void battle_four_point_quad_task(Fn8004D378Node *node)
+void battle_four_point_quad_task(BattleFourPointQuadTaskNode *node)
 {
-    Fn8004D378Payload *payload = node->payload_24;
-    Fn8004D378Item *item = payload->item_4C;
+    BattleFourPointQuadTaskPayload *payload = node->payload_24;
+    BattleFourPointQuadTaskItem *item = payload->item_4C;
     s16 index;
 
     switch (node->state_19) {

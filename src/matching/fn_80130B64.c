@@ -2,20 +2,20 @@ typedef signed char s8;
 typedef signed int s32;
 typedef unsigned int u32;
 
-typedef struct Destination80130B64 {
+typedef struct ShipRankPanelColoursFromValuesDestination {
     unsigned char pad_00[0x0C];
     u32 values_0C[8];
     u32 colors_2C[8];
     unsigned char pad_4C[0x48];
     s8 start_94;
-} Destination80130B64;
+} ShipRankPanelColoursFromValuesDestination;
 
-typedef struct GlobalOwner80130B64 {
+typedef struct ShipRankPanelColoursFromValuesGlobalOwner {
     unsigned char pad_00[0x24];
-    Destination80130B64 *destination_24;
-} GlobalOwner80130B64;
+    ShipRankPanelColoursFromValuesDestination *destination_24;
+} ShipRankPanelColoursFromValuesGlobalOwner;
 
-extern GlobalOwner80130B64 *ship_rank_panel;
+extern ShipRankPanelColoursFromValuesGlobalOwner *ship_rank_panel;
 
 void ship_rank_panel_colours_from_values(void)
 {

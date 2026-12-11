@@ -9,47 +9,47 @@ typedef double f64;
 
 extern f64 __fabs(f64);
 
-typedef struct Fn80118AA4Vec {
+typedef struct FollowerPlaceBesideShipVec {
     f32 x;
     f32 y;
     f32 z;
-} Fn80118AA4Vec;
+} FollowerPlaceBesideShipVec;
 
-typedef struct Fn80118AA4Placement {
-    Fn80118AA4Vec position;
+typedef struct FollowerPlaceBesideShipPlacement {
+    FollowerPlaceBesideShipVec position;
     s32 rotation[3];
     f32 speed_50;
     f32 step_54;
     f32 reach_58;
-} Fn80118AA4Placement;
+} FollowerPlaceBesideShipPlacement;
 
-typedef struct Fn80118AA4List {
+typedef struct FollowerPlaceBesideShipList {
     s32 count_00;
     u8 pad_04[0x8];
     u32 value_0C;
-} Fn80118AA4List;
+} FollowerPlaceBesideShipList;
 
-typedef struct Fn80118AA4Tables {
+typedef struct FollowerPlaceBesideShipTables {
     s32 count_00;
     u32 *entries_04[3];
-} Fn80118AA4Tables;
+} FollowerPlaceBesideShipTables;
 
-typedef struct Fn80118AA4Config {
+typedef struct FollowerPlaceBesideShipConfig {
     u8 pad_00[0x10];
-    Fn80118AA4List *list_10;
-    Fn80118AA4Tables *tables_14;
-} Fn80118AA4Config;
+    FollowerPlaceBesideShipList *list_10;
+    FollowerPlaceBesideShipTables *tables_14;
+} FollowerPlaceBesideShipConfig;
 
-typedef struct Fn80118AA4Mover {
+typedef struct FollowerPlaceBesideShipMover {
     u8 pad_00[0x178];
     s32 mode_178;
-} Fn80118AA4Mover;
+} FollowerPlaceBesideShipMover;
 
-typedef struct Fn80118AA4Actor {
+typedef struct FollowerPlaceBesideShipActor {
     u8 pad_00[0x38];
-    Fn80118AA4Placement placement;
+    FollowerPlaceBesideShipPlacement placement;
     u8 pad_5C[0x58];
-    Fn80118AA4Vec velocity_B4;
+    FollowerPlaceBesideShipVec velocity_B4;
     s32 spin_C0[3];
     u8 pad_CC[0x18];
     u32 motion_E4;
@@ -62,46 +62,46 @@ typedef struct Fn80118AA4Actor {
     u8 pad_17C[0x10];
     f32 height_18C;
     u8 pad_190[0x38];
-    Fn80118AA4Config *config_1C8;
+    FollowerPlaceBesideShipConfig *config_1C8;
     u8 pad_1CC[0xC];
-    Fn80118AA4Mover *mover_1D8;
-} Fn80118AA4Actor;
+    FollowerPlaceBesideShipMover *mover_1D8;
+} FollowerPlaceBesideShipActor;
 
-typedef struct Fn80118AA4Map {
+typedef struct FollowerPlaceBesideShipMap {
     s32 map_00;
     s32 route_04;
     s8 area_08;
-} Fn80118AA4Map;
+} FollowerPlaceBesideShipMap;
 
-typedef struct Fn80118AA4System {
+typedef struct FollowerPlaceBesideShipSystem {
     u8 pad_00[0x88];
     u32 flags_88;
-} Fn80118AA4System;
+} FollowerPlaceBesideShipSystem;
 
-typedef struct Fn80118AA4Camera {
+typedef struct FollowerPlaceBesideShipCamera {
     u8 pad_00[0x80];
     u8 view_80[0x40];
-} Fn80118AA4Camera;
+} FollowerPlaceBesideShipCamera;
 
 extern s32 follower_stage_class;
-extern Fn80118AA4Actor *player_actor;
+extern FollowerPlaceBesideShipActor *player_actor;
 extern s32 player_footprint_points;
 extern u32 player_change_id;
 extern s32 lbl_8034753C;
-extern Fn80118AA4System event_flag_bits;
-extern Fn80118AA4Map party_route;
-extern Fn80118AA4Camera scene_lights;
+extern FollowerPlaceBesideShipSystem event_flag_bits;
+extern FollowerPlaceBesideShipMap party_route;
+extern FollowerPlaceBesideShipCamera scene_lights;
 
 extern void words_copy_block(void *dst, const void *src, u32 size);
 extern void render_matrix_set_identity(f32 (*matrix)[4]);
 extern void render_matrix_rotate_zyx(f32 (*matrix)[4], s32 x, s32 y, s32 z);
-extern void render_matrix_transform_point(f32 (*matrix)[4], const Fn80118AA4Vec *source, Fn80118AA4Vec *destination);
-extern void follower_sample_offset(Fn80118AA4Placement *offset, Fn80118AA4Actor *actor, s32 arg, f32 height);
-extern s32 camera_yaw_between_points(void *view, Fn80118AA4Vec *point);
-extern s32 camera_pitch_between_points(void *view, Fn80118AA4Vec *point);
-extern void route_object_draw_deferred_fog(Fn80118AA4Actor *actor);
+extern void render_matrix_transform_point(f32 (*matrix)[4], const FollowerPlaceBesideShipVec *source, FollowerPlaceBesideShipVec *destination);
+extern void follower_sample_offset(FollowerPlaceBesideShipPlacement *offset, FollowerPlaceBesideShipActor *actor, s32 arg, f32 height);
+extern s32 camera_yaw_between_points(void *view, FollowerPlaceBesideShipVec *point);
+extern s32 camera_pitch_between_points(void *view, FollowerPlaceBesideShipVec *point);
+extern void route_object_draw_deferred_fog(FollowerPlaceBesideShipActor *actor);
 
-static inline s32 fn_80118AA4_moving(Fn80118AA4Mover *mover)
+static inline s32 fn_80118AA4_moving(FollowerPlaceBesideShipMover *mover)
 {
     s32 moving = 0;
 
@@ -112,12 +112,12 @@ static inline s32 fn_80118AA4_moving(Fn80118AA4Mover *mover)
     return moving;
 }
 
-void follower_place_beside_ship(Fn80118AA4Actor *actor)
+void follower_place_beside_ship(FollowerPlaceBesideShipActor *actor)
 {
-    Fn80118AA4Actor *leader;
-    Fn80118AA4List *list;
-    Fn80118AA4Placement offset;
-    Fn80118AA4Placement saved;
+    FollowerPlaceBesideShipActor *leader;
+    FollowerPlaceBesideShipList *list;
+    FollowerPlaceBesideShipPlacement offset;
+    FollowerPlaceBesideShipPlacement saved;
     s32 spin_x;
     s32 spin_y;
     s32 spin_z;
@@ -154,7 +154,7 @@ void follower_place_beside_ship(Fn80118AA4Actor *actor)
     if ((actor->motion_E4 = *leader->config_1C8->tables_14->entries_04[level]) == 0) {
         return;
     }
-    words_copy_block(&saved, &actor->placement, sizeof(Fn80118AA4Placement));
+    words_copy_block(&saved, &actor->placement, sizeof(FollowerPlaceBesideShipPlacement));
     velocity_x = actor->velocity_B4.x;
     velocity_y = actor->velocity_B4.y;
     velocity_z = actor->velocity_B4.z;
@@ -170,7 +170,7 @@ void follower_place_beside_ship(Fn80118AA4Actor *actor)
         actor->placement.rotation[2] += actor->spin_C0[2];
     } else if (actor->flag_16C == 1) {
         f32 matrix[4][4];
-        Fn80118AA4Vec moved;
+        FollowerPlaceBesideShipVec moved;
 
         render_matrix_set_identity(matrix);
         render_matrix_rotate_zyx(matrix, actor->spin_C0[0], actor->spin_C0[1], actor->spin_C0[2]);
@@ -186,7 +186,7 @@ void follower_place_beside_ship(Fn80118AA4Actor *actor)
     actor->placement.position.y += offset.position.y;
     actor->placement.position.z += offset.position.z;
     {
-        Fn80118AA4Vec origin;
+        FollowerPlaceBesideShipVec origin;
 
         origin.x = origin.y = origin.z = 0.0f;
         actor->placement.rotation[1] = -camera_yaw_between_points(scene_lights.view_80, &origin) - 0x4000;
@@ -213,10 +213,10 @@ void follower_place_beside_ship(Fn80118AA4Actor *actor)
         lbl_8034753C = 1;
     }
     {
-        Fn80118AA4Vec placed;
+        FollowerPlaceBesideShipVec placed;
 
         skip = 0;
-        words_copy_block(&placed, &actor->placement, sizeof(Fn80118AA4Placement));
+        words_copy_block(&placed, &actor->placement, sizeof(FollowerPlaceBesideShipPlacement));
         if (party_route.map_00 == 8 && party_route.area_08 == 'a') {
             if (actor->id_17A == 0xC3B4 && player_change_id == 0xC47C) {
                 actor->placement.position.y += 4.0f;
@@ -369,7 +369,7 @@ void follower_place_beside_ship(Fn80118AA4Actor *actor)
         if (skip == 0) {
             route_object_draw_deferred_fog(actor);
         }
-        words_copy_block(&actor->placement, &placed, sizeof(Fn80118AA4Placement));
+        words_copy_block(&actor->placement, &placed, sizeof(FollowerPlaceBesideShipPlacement));
     }
     actor->flag_16C = flag_16C;
     actor->flag_16E = flag_16E;
@@ -379,6 +379,6 @@ void follower_place_beside_ship(Fn80118AA4Actor *actor)
     actor->spin_C0[0] = spin_x;
     actor->spin_C0[1] = spin_y;
     actor->spin_C0[2] = spin_z;
-    words_copy_block(&actor->placement, &saved, sizeof(Fn80118AA4Placement));
+    words_copy_block(&actor->placement, &saved, sizeof(FollowerPlaceBesideShipPlacement));
     actor->motion_E4 = motion;
 }

@@ -4,47 +4,47 @@ typedef signed int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Vec3f80065498 {
+typedef struct BattleCutCameraSyncYawVec3f {
     f32 x;
     f32 y;
     f32 z;
-} Vec3f80065498;
+} BattleCutCameraSyncYawVec3f;
 
-typedef struct Action80065498 {
+typedef struct BattleCutCameraSyncYawAction {
     u8 pad_00[0x06];
     s16 kind_06;
-} Action80065498;
+} BattleCutCameraSyncYawAction;
 
-typedef struct Payload80065498 {
+typedef struct BattleCutCameraSyncYawPayload {
     u8 pad_00[0x2C];
     s32 angle_2C;
     u8 pad_30[0x1C];
-    Action80065498 *action_4C;
-} Payload80065498;
+    BattleCutCameraSyncYawAction *action_4C;
+} BattleCutCameraSyncYawPayload;
 
-typedef struct Node80065498 {
+typedef struct BattleCutCameraSyncYawNode {
     u8 pad_00[0x24];
-    Payload80065498 *payload_24;
-} Node80065498;
+    BattleCutCameraSyncYawPayload *payload_24;
+} BattleCutCameraSyncYawNode;
 
-typedef struct SharedState80065498 {
+typedef struct BattleCutCameraSyncYawSharedState {
     u8 pad_00[0x08];
-    Vec3f80065498 rotation_08;
+    BattleCutCameraSyncYawVec3f rotation_08;
     u8 pad_14[0x0C];
     f32 value_20;
-    Vec3f80065498 target_24;
+    BattleCutCameraSyncYawVec3f target_24;
     u8 pad_30[0x0C];
-    Vec3f80065498 rate_3C;
+    BattleCutCameraSyncYawVec3f rate_3C;
     u8 pad_48[0x28];
     s32 angle_70;
-} SharedState80065498;
+} BattleCutCameraSyncYawSharedState;
 
-extern SharedState80065498 *battle_cut_record;
+extern BattleCutCameraSyncYawSharedState *battle_cut_record;
 
-void battle_cut_camera_sync_yaw(Node80065498 *node, Node80065498 *source)
+void battle_cut_camera_sync_yaw(BattleCutCameraSyncYawNode *node, BattleCutCameraSyncYawNode *source)
 {
-    Payload80065498 *payload = node->payload_24;
-    Payload80065498 *other = source->payload_24;
+    BattleCutCameraSyncYawPayload *payload = node->payload_24;
+    BattleCutCameraSyncYawPayload *other = source->payload_24;
     s32 fixed;
     f32 current;
     f32 previous;

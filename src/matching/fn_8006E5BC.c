@@ -1,24 +1,24 @@
 typedef signed short s16;
 typedef unsigned int u32;
 
-typedef struct Fn8006E5BCEntry {
+typedef struct BattleResourceBlockKeysUniqueEntry {
     u32 key;
     u32 data;
     u32 field_08;
     u32 field_0C;
-} Fn8006E5BCEntry;
+} BattleResourceBlockKeysUniqueEntry;
 
-typedef struct Fn8006E5BCBlock {
+typedef struct BattleResourceBlockKeysUniqueBlock {
     u32 field_00;
     s16 count_04;
     s16 field_06;
-    Fn8006E5BCEntry entries_08[];
-} Fn8006E5BCBlock;
+    BattleResourceBlockKeysUniqueEntry entries_08[];
+} BattleResourceBlockKeysUniqueBlock;
 
-int battle_resource_block_keys_unique(Fn8006E5BCBlock *block)
+int battle_resource_block_keys_unique(BattleResourceBlockKeysUniqueBlock *block)
 {
     s16 count = block->count_04;
-    Fn8006E5BCEntry *entries = block->entries_08;
+    BattleResourceBlockKeysUniqueEntry *entries = block->entries_08;
     u32 key;
     s16 outer;
     s16 inner;

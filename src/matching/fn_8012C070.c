@@ -1,15 +1,15 @@
 typedef unsigned char u8;
 
-typedef struct Fn8012C070State {
+typedef struct ShipFadeOverlayCreateTaskState {
     u8 pad[0x24];
     u8 *bytes;
-} Fn8012C070State;
+} ShipFadeOverlayCreateTaskState;
 
 extern void *task_layer4;
-extern Fn8012C070State *ship_fade_overlay;
+extern ShipFadeOverlayCreateTaskState *ship_fade_overlay;
 extern float lbl_8034A418;
 
-extern Fn8012C070State *task_set_task(void *, void (*)(void *));
+extern ShipFadeOverlayCreateTaskState *task_set_task(void *, void (*)(void *));
 extern u8 *arena_allocate_tracked(int);
 extern void ship_fade_overlay_task(void *);
 

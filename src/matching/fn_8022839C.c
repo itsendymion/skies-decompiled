@@ -2,20 +2,20 @@ typedef signed short s16;
 typedef signed int s32;
 typedef unsigned int u32;
 
-typedef struct Fn8022839CHeader {
+typedef struct InterpSetCreateHeader {
     s32 active_00;
     unsigned char pad_04[0x10];
     s16 count_14;
     unsigned char pad_16[2];
     void *records_18;
-} Fn8022839CHeader;
+} InterpSetCreateHeader;
 
 extern void *arena_allocate_tracked(u32 size);
 extern void *memset(void *destination, int value, u32 size);
 
-Fn8022839CHeader *interp_set_create(s32 count) {
+InterpSetCreateHeader *interp_set_create(s32 count) {
     u32 records_size = count * 0x5C;
-    Fn8022839CHeader *header = arena_allocate_tracked(records_size + 0x1C);
+    InterpSetCreateHeader *header = arena_allocate_tracked(records_size + 0x1C);
 
     memset(header, 0, 0x1C);
     memset(header, 0, records_size);

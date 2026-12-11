@@ -3,7 +3,7 @@ typedef unsigned char u8;
 typedef signed short s16;
 typedef signed int s32;
 
-typedef struct Fn800683D8State {
+typedef struct BattleActionDispatchState {
     u8 pad_00[0x3C];
     s32 result_3C;
     u8 pad_40[4];
@@ -11,48 +11,48 @@ typedef struct Fn800683D8State {
     s16 value_46;
     s16 value_48;
     s16 value_4A;
-} Fn800683D8State;
+} BattleActionDispatchState;
 
-typedef struct Fn800683D8Object {
+typedef struct BattleActionDispatchObject {
     u8 pad_00[0x24];
-    Fn800683D8State *state_24;
-} Fn800683D8Object;
+    BattleActionDispatchState *state_24;
+} BattleActionDispatchObject;
 
-typedef struct Fn800683D8Data {
+typedef struct BattleActionDispatchData {
     u8 pad_00[0x1C];
     s32 flags_1C;
-} Fn800683D8Data;
+} BattleActionDispatchData;
 
-typedef struct Fn800683D8Status {
+typedef struct BattleActionDispatchStatus {
     u8 pad_00[8];
     u8 state_08;
     u8 pad_09[7];
-} Fn800683D8Status;
+} BattleActionDispatchStatus;
 
-typedef struct Fn800683D8Slot {
+typedef struct BattleActionDispatchSlot {
     u8 pad_00[6];
     s16 resource_06;
     u8 pad_08[0x18];
-} Fn800683D8Slot;
+} BattleActionDispatchSlot;
 
-typedef struct Fn800683D8Weapon {
+typedef struct BattleActionDispatchWeapon {
     u8 pad_00[0x18];
     s8 field_18;
     u8 pad_19[0x17];
-} Fn800683D8Weapon;
+} BattleActionDispatchWeapon;
 
-typedef struct Fn800683D8Resource {
+typedef struct BattleActionDispatchResource {
     u8 pad_00[0x15];
     s8 field_15;
     u8 pad_16[0xE];
-} Fn800683D8Resource;
+} BattleActionDispatchResource;
 
-extern Fn800683D8Object *battle_piece_tasks[];
-extern Fn800683D8Data *battle_members[];
-extern Fn800683D8Status battle_slots[];
-extern Fn800683D8Slot battle_command_records[];
-extern Fn800683D8Weapon magic_records[];
-extern Fn800683D8Resource enemy_moves[];
+extern BattleActionDispatchObject *battle_piece_tasks[];
+extern BattleActionDispatchData *battle_members[];
+extern BattleActionDispatchStatus battle_slots[];
+extern BattleActionDispatchSlot battle_command_records[];
+extern BattleActionDispatchWeapon magic_records[];
+extern BattleActionDispatchResource enemy_moves[];
 extern void (*battle_action_handlers[])(s16 source, s16 target, s32 kind, s8 mode);
 
 extern s32 battle_slot_is_able(s8 index);
@@ -77,13 +77,13 @@ s32 battle_action_dispatch(s16 source, s16 target, s32 kind, s8 mode) {
         battle_slots[source].state_08 = 1;
         resource = battle_command_records[source].resource_06;
         if (source < 4) {
-            Fn800683D8Weapon *weapon = magic_records + resource;
+            BattleActionDispatchWeapon *weapon = magic_records + resource;
 
             if (weapon->field_18 == 0 && battle_action_validate_target(source, target) == 0) {
                 return 0;
             }
         } else {
-            Fn800683D8Resource *entry = enemy_moves + resource;
+            BattleActionDispatchResource *entry = enemy_moves + resource;
 
             if (entry->field_15 == 1 && battle_action_validate_target(source, target) == 0) {
                 return 0;
@@ -91,7 +91,7 @@ s32 battle_action_dispatch(s16 source, s16 target, s32 kind, s8 mode) {
         }
     }
     if (kind == 5) {
-        Fn800683D8Resource *resource = enemy_moves + (battle_command_records[source].resource_06 + 0x24);
+        BattleActionDispatchResource *resource = enemy_moves + (battle_command_records[source].resource_06 + 0x24);
 
         if (resource->field_15 == 1 && battle_action_validate_target(source, target) == 0) {
             return 0;

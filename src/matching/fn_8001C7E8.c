@@ -4,11 +4,11 @@ typedef signed int s32;
 typedef unsigned char u8;
 typedef unsigned int u32;
 
-typedef struct Fn8001C7E8State Fn8001C7E8State;
-typedef struct Fn8001C7E8Inner Fn8001C7E8Inner;
-typedef struct Fn8001C7E8Owner Fn8001C7E8Owner;
+typedef struct BattleActorRouteResultFlagsState BattleActorRouteResultFlagsState;
+typedef struct BattleActorRouteResultFlagsInner BattleActorRouteResultFlagsInner;
+typedef struct BattleActorRouteResultFlagsOwner BattleActorRouteResultFlagsOwner;
 
-struct Fn8001C7E8State {
+struct BattleActorRouteResultFlagsState {
     s8 value_00;
     u8 pad_01[5];
     s16 coordinate_06;
@@ -25,37 +25,37 @@ struct Fn8001C7E8State {
     s16 value_20E;
 };
 
-struct Fn8001C7E8Inner {
+struct BattleActorRouteResultFlagsInner {
     u8 pad_00[0x4C];
-    Fn8001C7E8State* state_4C;
+    BattleActorRouteResultFlagsState* state_4C;
 };
 
-struct Fn8001C7E8Owner {
+struct BattleActorRouteResultFlagsOwner {
     u8 pad_00[0x24];
-    Fn8001C7E8Inner* inner_24;
+    BattleActorRouteResultFlagsInner* inner_24;
 };
 
-typedef struct Fn8001C7E8GlobalState {
+typedef struct BattleActorRouteResultFlagsGlobalState {
     u8 pad_00[0x3C];
     u32 flags_3C;
-} Fn8001C7E8GlobalState;
+} BattleActorRouteResultFlagsGlobalState;
 
-typedef struct Fn8001C7E8Global {
+typedef struct BattleActorRouteResultFlagsGlobal {
     u8 pad_00[0x24];
-    Fn8001C7E8GlobalState* state_24;
-} Fn8001C7E8Global;
+    BattleActorRouteResultFlagsGlobalState* state_24;
+} BattleActorRouteResultFlagsGlobal;
 
-extern Fn8001C7E8Global* lbl_80347394;
+extern BattleActorRouteResultFlagsGlobal* lbl_80347394;
 extern u32 battle_route_key_classify(s16 selector, s16 value);
 extern int battle_character_action_motion_id(void* object, s16 mode, s16 value);
 extern int battle_slot_status_bits(u8 value, u32 mask);
 extern s32 battle_move_targeting_code(s32 value);
-extern s8 battle_object_collect_responders(Fn8001C7E8Owner* owner, u32* result);
-extern void battle_object_response_flags(Fn8001C7E8Owner* owner, u32* result);
+extern s8 battle_object_collect_responders(BattleActorRouteResultFlagsOwner* owner, u32* result);
+extern void battle_object_response_flags(BattleActorRouteResultFlagsOwner* owner, u32* result);
 
-int battle_actor_route_result_flags(Fn8001C7E8Owner* owner) {
+int battle_actor_route_result_flags(BattleActorRouteResultFlagsOwner* owner) {
     u32 flags = 0;
-    Fn8001C7E8State* state = owner->inner_24->state_4C;
+    BattleActorRouteResultFlagsState* state = owner->inner_24->state_4C;
     int valid;
     s16 first;
     s16 second;

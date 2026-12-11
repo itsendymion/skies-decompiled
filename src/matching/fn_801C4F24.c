@@ -1,6 +1,6 @@
 typedef unsigned int u32;
 
-typedef struct Fn801C4F24Output {
+typedef struct MenuSpriteQuadFillOutput {
     float field_00;
     float field_04;
     float field_08;
@@ -25,22 +25,22 @@ typedef struct Fn801C4F24Output {
     float field_54;
     float field_58;
     u32 field_5C;
-} Fn801C4F24Output;
+} MenuSpriteQuadFillOutput;
 
-typedef struct Fn801C4F24Source {
+typedef struct MenuSpriteQuadFillSource {
     u32 field_00;
     float field_04;
     float field_08;
     float field_0C;
     float field_10;
-} Fn801C4F24Source;
+} MenuSpriteQuadFillSource;
 
 extern float screen_depth_map_range(float value);
-extern void menu_sprite_quad_set_uvs(Fn801C4F24Output *output, Fn801C4F24Source *source,
+extern void menu_sprite_quad_set_uvs(MenuSpriteQuadFillOutput *output, MenuSpriteQuadFillSource *source,
                         int mode);
 
-void menu_sprite_quad_fill(Fn801C4F24Output *output, float x, float y, float z,
-                 Fn801C4F24Source *input, Fn801C4F24Source *source,
+void menu_sprite_quad_fill(MenuSpriteQuadFillOutput *output, float x, float y, float z,
+                 MenuSpriteQuadFillSource *input, MenuSpriteQuadFillSource *source,
                  u32 color) {
     z = screen_depth_map_range(z);
 

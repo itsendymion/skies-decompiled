@@ -4,42 +4,42 @@ typedef signed int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn80180EA0Label {
+typedef struct MoonberryScreenFillListLabel {
     char *text_00;
     s32 value_04;
     char *text_08;
     s32 value_0C;
     u8 pad_10[4];
     u8 flag_14;
-} Fn80180EA0Label;
+} MoonberryScreenFillListLabel;
 
-typedef struct Fn80180EA0Payload {
+typedef struct MoonberryScreenFillListPayload {
     u8 pad_00[8];
     u8 record_08[0x6C];
     f32 value_74;
     u8 pad_78[0x44];
     void *descriptor_BC;
-} Fn80180EA0Payload;
+} MoonberryScreenFillListPayload;
 
-typedef struct Fn80180EA0Holder {
+typedef struct MoonberryScreenFillListHolder {
     u8 pad_00[0x24];
-    Fn80180EA0Payload *payload_24;
-} Fn80180EA0Holder;
+    MoonberryScreenFillListPayload *payload_24;
+} MoonberryScreenFillListHolder;
 
-typedef struct Fn80180EA0Global {
+typedef struct MoonberryScreenFillListGlobal {
     u8 pad_00[0xC];
     s8 count_0C;
     u8 pad_0D[3];
-    Fn80180EA0Holder *entries_10[0xA0];
-} Fn80180EA0Global;
+    MoonberryScreenFillListHolder *entries_10[0xA0];
+} MoonberryScreenFillListGlobal;
 
-typedef struct Fn80180EA0Row {
+typedef struct MoonberryScreenFillListRow {
     u8 pad_00[4];
     s32 value_04;
     u8 pad_08[0x70];
-} Fn80180EA0Row;
+} MoonberryScreenFillListRow;
 
-typedef struct Fn80180EA0State {
+typedef struct MoonberryScreenFillListState {
     u8 pad_00[4];
     s32 field_04;
     u8 pad_08[0xC];
@@ -54,31 +54,31 @@ typedef struct Fn80180EA0State {
     s32 field_44;
     u8 pad_48[4];
     s32 field_4C;
-} Fn80180EA0State;
+} MoonberryScreenFillListState;
 
-typedef struct Fn80180EA0Owner {
+typedef struct MoonberryScreenFillListOwner {
     u8 pad_00[0x24];
-    Fn80180EA0State **slot_24;
-} Fn80180EA0Owner;
+    MoonberryScreenFillListState **slot_24;
+} MoonberryScreenFillListOwner;
 
-typedef struct Fn80180EA0Query {
+typedef struct MoonberryScreenFillListQuery {
     u8 pad_00[4];
     s32 status_04;
     u8 pad_08[2];
     s8 byte_0A;
     s8 byte_0B;
     u8 pad_0C[0x7C];
-} Fn80180EA0Query;
+} MoonberryScreenFillListQuery;
 
-typedef struct Fn80180EA0Strings {
+typedef struct MoonberryScreenFillListStrings {
     char total[12];
     char left[20];
     char needed[16];
-} Fn80180EA0Strings;
+} MoonberryScreenFillListStrings;
 
-extern Fn80180EA0Row menu_page_records[];
-extern Fn80180EA0Global menu_screen_table;
-extern Fn80180EA0Owner *field_menu_root;
+extern MoonberryScreenFillListRow menu_page_records[];
+extern MoonberryScreenFillListGlobal menu_screen_table;
+extern MoonberryScreenFillListOwner *field_menu_root;
 extern s8 game_progress[];
 
 static char fn_80180EA0_total[] = "Moonberries";
@@ -86,7 +86,7 @@ static char fn_80180EA0_left[] = "Moonberries Left";
 static char fn_80180EA0_needed[] = "Berries Needed";
 
 extern void command_list_entry_init(void *descriptor, s8 byte_02, s8 byte_01, s8 byte_00, s8 variant);
-extern void inventory_query_run(Fn80180EA0Query *query, s32 selector, s32 value, s32 flags, s32 mode);
+extern void inventory_query_run(MoonberryScreenFillListQuery *query, s32 selector, s32 value, s32 flags, s32 mode);
 extern void panel_record_reset_to_lower(void *record);
 extern s32 moonberry_owned_count(void);
 
@@ -99,13 +99,13 @@ static inline void fn_80180EA0_rows(s32 selector)
     }
 }
 
-static inline void fn_80180EA0_labels(s8 *table, Fn80180EA0Row *config)
+static inline void fn_80180EA0_labels(s8 *table, MoonberryScreenFillListRow *config)
 {
-    Fn80180EA0Query query2;
-    Fn80180EA0Query query1;
-    Fn80180EA0Label *label;
+    MoonberryScreenFillListQuery query2;
+    MoonberryScreenFillListQuery query1;
+    MoonberryScreenFillListLabel *label;
     s32 needed;
-    Fn80180EA0Label *other;
+    MoonberryScreenFillListLabel *other;
 
     label = menu_screen_table.entries_10[0x6A]->payload_24->descriptor_BC;
     label->text_00 = fn_80180EA0_total;
@@ -127,12 +127,12 @@ static inline void fn_80180EA0_labels(s8 *table, Fn80180EA0Row *config)
 
 void moonberry_screen_fill_list(void)
 {
-    Fn80180EA0Query query0;
-    Fn80180EA0Row *config;
+    MoonberryScreenFillListQuery query0;
+    MoonberryScreenFillListRow *config;
     s8 *table;
     s32 j;
     s32 active;
-    Fn80180EA0State *state;
+    MoonberryScreenFillListState *state;
     s32 k;
     s32 d;
     u32 mask;
@@ -146,7 +146,7 @@ void moonberry_screen_fill_list(void)
     fn_80180EA0_labels(table, config);
 
     {
-        Fn80180EA0State *current = *field_menu_root->slot_24;
+        MoonberryScreenFillListState *current = *field_menu_root->slot_24;
         current->field_14 = 0;
         current->field_18 = 1;
     }

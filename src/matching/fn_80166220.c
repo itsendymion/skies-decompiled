@@ -6,22 +6,22 @@ typedef unsigned short u16;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn80166220Vec3 {
+typedef struct ScriptCmdTurnToGoalVec3 {
     f32 x;
     f32 y;
     f32 z;
-} Fn80166220Vec3;
+} ScriptCmdTurnToGoalVec3;
 
-typedef struct Fn80166220Link {
+typedef struct ScriptCmdTurnToGoalLink {
     u8 pad_00[0x18];
-    Fn80166220Vec3 *position_18;
+    ScriptCmdTurnToGoalVec3 *position_18;
     u8 pad_1C[4];
     s32 *angles_20;
-} Fn80166220Link;
+} ScriptCmdTurnToGoalLink;
 
-typedef struct Fn80166220Owner {
+typedef struct ScriptCmdTurnToGoalOwner {
     u8 pad_00[0x38];
-    Fn80166220Vec3 position_38;
+    ScriptCmdTurnToGoalVec3 position_38;
     s32 angle_44[3];
     u8 pad_50[0x18];
     s32 speed_68[3];
@@ -34,47 +34,47 @@ typedef struct Fn80166220Owner {
     u8 pad_194[4];
     s32 active_198;
     u8 pad_19C[0x20];
-    Fn80166220Link *link_1BC;
-} Fn80166220Owner;
+    ScriptCmdTurnToGoalLink *link_1BC;
+} ScriptCmdTurnToGoalOwner;
 
-typedef struct Fn80166220Child {
+typedef struct ScriptCmdTurnToGoalChild {
     u8 pad_00[8];
-    Fn80166220Owner *owner_08;
+    ScriptCmdTurnToGoalOwner *owner_08;
     u8 pad_0C[0xE];
     s16 index_1A;
     u8 pad_1C[4];
     f32 phase_20;
-} Fn80166220Child;
+} ScriptCmdTurnToGoalChild;
 
-typedef struct Fn80166220Root {
+typedef struct ScriptCmdTurnToGoalRoot {
     u8 pad_00[0x1D8];
-    Fn80166220Child *child_1D8;
-} Fn80166220Root;
+    ScriptCmdTurnToGoalChild *child_1D8;
+} ScriptCmdTurnToGoalRoot;
 
-typedef struct Fn80166220Record {
+typedef struct ScriptCmdTurnToGoalRecord {
     u8 pad_00[0x2C];
     u32 state_2C;
-} Fn80166220Record;
+} ScriptCmdTurnToGoalRecord;
 
-typedef struct Fn80166220Event {
+typedef struct ScriptCmdTurnToGoalEvent {
     u8 pad_00[0x1C];
     u32 count_1C;
-    Fn80166220Record *records_20;
-} Fn80166220Event;
+    ScriptCmdTurnToGoalRecord *records_20;
+} ScriptCmdTurnToGoalEvent;
 
-typedef struct Fn80166220Global {
+typedef struct ScriptCmdTurnToGoalGlobal {
     u8 pad_00[4];
     s32 route_id_04;
     s8 kind_08;
-} Fn80166220Global;
+} ScriptCmdTurnToGoalGlobal;
 
-extern Fn80166220Global party_route;
+extern ScriptCmdTurnToGoalGlobal party_route;
 extern const f32 lbl_8034AAF0;
 
-extern void collision_list_update_world(Fn80166220Link *link);
-extern void actor_switch_motion(s32 target, Fn80166220Owner *owner, f32 phase);
+extern void collision_list_update_world(ScriptCmdTurnToGoalLink *link);
+extern void actor_switch_motion(s32 target, ScriptCmdTurnToGoalOwner *owner, f32 phase);
 
-static inline s32 fn_80166220_step(Fn80166220Owner *owner, u32 axis)
+static inline s32 fn_80166220_step(ScriptCmdTurnToGoalOwner *owner, u32 axis)
 {
     s16 delta;
 
@@ -89,10 +89,10 @@ static inline s32 fn_80166220_step(Fn80166220Owner *owner, u32 axis)
     return 0;
 }
 
-static inline void fn_80166220_sync(Fn80166220Owner *owner)
+static inline void fn_80166220_sync(ScriptCmdTurnToGoalOwner *owner)
 {
-    Fn80166220Link *link;
-    Fn80166220Vec3 *position;
+    ScriptCmdTurnToGoalLink *link;
+    ScriptCmdTurnToGoalVec3 *position;
     f32 x;
     f32 y;
     f32 z;
@@ -117,7 +117,7 @@ static inline void fn_80166220_sync(Fn80166220Owner *owner)
     collision_list_update_world(owner->link_1BC);
 }
 
-static inline s32 fn_80166220_step_all(Fn80166220Owner *owner, s32 result)
+static inline s32 fn_80166220_step_all(ScriptCmdTurnToGoalOwner *owner, s32 result)
 {
     s32 i;
 
@@ -129,7 +129,7 @@ static inline s32 fn_80166220_step_all(Fn80166220Owner *owner, s32 result)
     return result;
 }
 
-static inline s32 fn_80166220_rotate(Fn80166220Owner *owner, f32 phase)
+static inline s32 fn_80166220_rotate(ScriptCmdTurnToGoalOwner *owner, f32 phase)
 {
     s32 result = 1;
 
@@ -152,13 +152,13 @@ static inline s32 fn_80166220_rotate(Fn80166220Owner *owner, f32 phase)
     return result;
 }
 
-s32 script_cmd_turn_to_goal(Fn80166220Root *root, Fn80166220Event *event)
+s32 script_cmd_turn_to_goal(ScriptCmdTurnToGoalRoot *root, ScriptCmdTurnToGoalEvent *event)
 {
     s32 result;
-    Fn80166220Child *child;
-    Fn80166220Owner *owner;
+    ScriptCmdTurnToGoalChild *child;
+    ScriptCmdTurnToGoalOwner *owner;
     s32 ready;
-    Fn80166220Record *record;
+    ScriptCmdTurnToGoalRecord *record;
 
     child = root->child_1D8;
     result = 1;

@@ -3,7 +3,7 @@ typedef signed int s32;
 typedef unsigned char u8;
 typedef unsigned int u32;
 
-typedef struct Fn80135EBCState {
+typedef struct ShipTargetCursorMoveState {
     u8 pad_00[2];
     s8 mode;
     u8 pad_03[1];
@@ -11,30 +11,30 @@ typedef struct Fn80135EBCState {
     u8 pad_05[3];
     s8 current;
     s8 next;
-} Fn80135EBCState;
+} ShipTargetCursorMoveState;
 
-typedef struct Fn80135EBCCommand {
+typedef struct ShipTargetCursorMoveCommand {
     s8 row;
     s8 column;
     s8 slot;
     s8 value;
     s8 row_value;
-} Fn80135EBCCommand;
+} ShipTargetCursorMoveCommand;
 
-typedef struct Fn80135EBCController {
+typedef struct ShipTargetCursorMoveController {
     u8 pad_00[8];
     u32 flags_08;
-} Fn80135EBCController;
+} ShipTargetCursorMoveController;
 
-extern Fn80135EBCController *pad_record_table[];
+extern ShipTargetCursorMoveController *pad_record_table[];
 extern u8 *ship_party_record(void);
-extern void ship_choice_grid_set_slot_and_row(Fn80135EBCCommand *command);
+extern void ship_choice_grid_set_slot_and_row(ShipTargetCursorMoveCommand *command);
 extern void ship_command_column_replay(s32 mode, s32 count);
 extern int ship_command_row_available(int index, int mode, int type, int value, int limit);
 extern void sound_effect_play(int first, int second, int third);
 extern void ship_rank_panel_set_selection(s8 value);
 
-static inline void mark_current(Fn80135EBCCommand *command, s8 row, int column)
+static inline void mark_current(ShipTargetCursorMoveCommand *command, s8 row, int column)
 {
     command->row = row;
     command->column = column;
@@ -50,13 +50,13 @@ static inline void mark_current(Fn80135EBCCommand *command, s8 row, int column)
  * find_target, with the party counts written as loops in this function) and
  * marks the new row.
  */
-void ship_target_cursor_move(Fn80135EBCState *state)
+void ship_target_cursor_move(ShipTargetCursorMoveState *state)
 {
-    Fn80135EBCCommand final_command;
-    Fn80135EBCCommand first_command;
-    Fn80135EBCCommand second_command;
-    Fn80135EBCCommand third_command;
-    Fn80135EBCCommand fourth_command;
+    ShipTargetCursorMoveCommand final_command;
+    ShipTargetCursorMoveCommand first_command;
+    ShipTargetCursorMoveCommand second_command;
+    ShipTargetCursorMoveCommand third_command;
+    ShipTargetCursorMoveCommand fourth_command;
     s32 current;
     s32 column;
     s32 next;

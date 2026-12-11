@@ -3,40 +3,40 @@ typedef signed short s16;
 typedef signed int s32;
 typedef unsigned int u32;
 
-typedef struct State8006A078 {
+typedef struct BattleActionReviveFullHpState {
     unsigned char pad_00[0x3C];
     s32 position;
     unsigned char pad_40[4];
     s16 value;
-} State8006A078;
+} BattleActionReviveFullHpState;
 
-typedef struct Object8006A078 {
+typedef struct BattleActionReviveFullHpObject {
     unsigned char pad_00[0x24];
-    State8006A078 *state;
-} Object8006A078;
+    BattleActionReviveFullHpState *state;
+} BattleActionReviveFullHpObject;
 
-typedef struct Source8006A078 {
+typedef struct BattleActionReviveFullHpSource {
     unsigned char pad_00[0x18];
     s32 position;
     u32 flags;
-} Source8006A078;
+} BattleActionReviveFullHpSource;
 
-typedef struct Flag20_8006A078 {
+typedef struct BattleActionReviveFullHpFlag20 {
     unsigned char pad_00[8];
     s8 active;
     unsigned char pad_09[0x17];
-} Flag20_8006A078;
+} BattleActionReviveFullHpFlag20;
 
-typedef struct Flag10_8006A078 {
+typedef struct BattleActionReviveFullHpFlag10 {
     unsigned char pad_00[8];
     s8 active;
     unsigned char pad_09[7];
-} Flag10_8006A078;
+} BattleActionReviveFullHpFlag10;
 
-extern Object8006A078 *battle_piece_tasks[];
-extern Source8006A078 *battle_members[];
-extern Flag20_8006A078 battle_command_records[];
-extern Flag10_8006A078 battle_slots[];
+extern BattleActionReviveFullHpObject *battle_piece_tasks[];
+extern BattleActionReviveFullHpSource *battle_members[];
+extern BattleActionReviveFullHpFlag20 battle_command_records[];
+extern BattleActionReviveFullHpFlag10 battle_slots[];
 
 void battle_action_revive_full_hp(int unused0, s16 index, int unused2, s8 value)
 {

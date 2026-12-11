@@ -5,13 +5,13 @@ typedef unsigned short u16;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn801694FCTask Fn801694FCTask;
-typedef struct Fn801694FCPayload Fn801694FCPayload;
+typedef struct PlainSfxStartTask PlainSfxStartTask;
+typedef struct PlainSfxStartPayload PlainSfxStartPayload;
 
-struct Fn801694FCTask {
+struct PlainSfxStartTask {
     void *callback_00;
-    Fn801694FCTask *next_04;
-    Fn801694FCTask *parent_08;
+    PlainSfxStartTask *next_04;
+    PlainSfxStartTask *parent_08;
     void *field_0c;
     s32 size_10;
     s32 index_14;
@@ -24,10 +24,10 @@ struct Fn801694FCTask {
     u8 field_1e;
     u8 field_1f;
     f32 value_20;
-    Fn801694FCPayload *payload_24;
+    PlainSfxStartPayload *payload_24;
 };
 
-struct Fn801694FCPayload {
+struct PlainSfxStartPayload {
     u32 field_00;
     u32 field_04;
     s32 value_08;
@@ -44,21 +44,21 @@ struct Fn801694FCPayload {
     f32 value_24;
     f32 field_28;
     void *field_2c;
-    Fn801694FCTask *previous_30;
-    Fn801694FCTask *next_34;
+    PlainSfxStartTask *previous_30;
+    PlainSfxStartTask *next_34;
 };
 
-extern Fn801694FCTask *task_layer1;
-extern Fn801694FCTask *sound_emitter_list;
-extern void plain_sfx_task_run(Fn801694FCTask *task);
-extern Fn801694FCTask *task_create_after_parent(Fn801694FCTask *parent,
-                                   void (*callback)(Fn801694FCTask *));
-extern Fn801694FCPayload *arena_allocate_counted_flagged_list0(s32 count, s32 size);
+extern PlainSfxStartTask *task_layer1;
+extern PlainSfxStartTask *sound_emitter_list;
+extern void plain_sfx_task_run(PlainSfxStartTask *task);
+extern PlainSfxStartTask *task_create_after_parent(PlainSfxStartTask *parent,
+                                   void (*callback)(PlainSfxStartTask *));
+extern PlainSfxStartPayload *arena_allocate_counted_flagged_list0(s32 count, s32 size);
 
 void plain_sfx_start(s32 value_08, s8 value_0c, s8 value_0d, s32 value_18,
                  f32 value_1c, f32 value_20, f32 value_24)
 {
-    Fn801694FCTask *task = task_create_after_parent(task_layer1, plain_sfx_task_run);
+    PlainSfxStartTask *task = task_create_after_parent(task_layer1, plain_sfx_task_run);
 
     task->payload_24 = arena_allocate_counted_flagged_list0(1, 0x4c);
     task->payload_24->field_00 = 0;

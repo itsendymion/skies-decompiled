@@ -1,9 +1,9 @@
 typedef unsigned int u32;
 typedef unsigned long long u64;
 
-typedef struct Fn80169294Entry Fn80169294Entry;
+typedef struct SfxTasksStopAllEntry SfxTasksStopAllEntry;
 
-typedef struct Fn80169294Link {
+typedef struct SfxTasksStopAllLink {
     u32 kind;
     void *owner;
     u32 state;
@@ -17,10 +17,10 @@ typedef struct Fn80169294Link {
     u32 tag;
     u32 generation;
     u32 status;
-    Fn80169294Entry *next;
-} Fn80169294Link;
+    SfxTasksStopAllEntry *next;
+} SfxTasksStopAllLink;
 
-struct Fn80169294Entry {
+struct SfxTasksStopAllEntry {
     u32 state;
     u32 flags;
     u32 priority;
@@ -30,21 +30,21 @@ struct Fn80169294Entry {
     u32 group;
     u32 layer;
     u32 status;
-    Fn80169294Link *link;
+    SfxTasksStopAllLink *link;
 };
 
 extern u64 sound_emitter_previous_pans;
 extern u64 sound_emitter_pans;
-extern Fn80169294Entry *sound_emitter_list;
-extern void task_release(Fn80169294Entry *entry);
+extern SfxTasksStopAllEntry *sound_emitter_list;
+extern void task_release(SfxTasksStopAllEntry *entry);
 void *memset(void *destination, int value, u32 length);
 
 void sfx_tasks_stop_all(void) {
-    Fn80169294Entry *entry;
+    SfxTasksStopAllEntry *entry;
 
     entry = sound_emitter_list;
     while (entry != 0) {
-        Fn80169294Entry *next = entry->link->next;
+        SfxTasksStopAllEntry *next = entry->link->next;
         task_release(entry);
         entry = next;
     }

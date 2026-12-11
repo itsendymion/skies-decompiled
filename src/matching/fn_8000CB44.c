@@ -4,47 +4,47 @@ typedef unsigned int u32;
 typedef signed short s16;
 typedef signed int s32;
 
-typedef struct Fn8000CB44Entry {
+typedef struct BattleStageLoadModelsAndBuffersEntry {
     s32 key_00;
     u32 data_04;
     u32 size_08;
     u32 pad_0C;
-} Fn8000CB44Entry;
+} BattleStageLoadModelsAndBuffersEntry;
 
-typedef struct Fn8000CB44Table {
+typedef struct BattleStageLoadModelsAndBuffersTable {
     u32 pad_00;
     s16 count_04;
     u16 pad_06;
-    Fn8000CB44Entry entries_08[1];
-} Fn8000CB44Table;
+    BattleStageLoadModelsAndBuffersEntry entries_08[1];
+} BattleStageLoadModelsAndBuffersTable;
 
-typedef struct Fn8000CB44Slot {
+typedef struct BattleStageLoadModelsAndBuffersSlot {
     u32 pad_00;
     void *resource_04;
     u8 pad_08[0xC];
-} Fn8000CB44Slot;
+} BattleStageLoadModelsAndBuffersSlot;
 
-typedef struct Fn8000CB44State {
+typedef struct BattleStageLoadModelsAndBuffersState {
     u16 sequence_00;
     u8 pad_02[0x1E];
     u32 index_20;
     u32 pad_24;
-    Fn8000CB44Slot *slots_28;
-} Fn8000CB44State;
+    BattleStageLoadModelsAndBuffersSlot *slots_28;
+} BattleStageLoadModelsAndBuffersState;
 
-typedef struct Fn8000CB44Stage {
+typedef struct BattleStageLoadModelsAndBuffersStage {
     u32 pad_00;
     s16 number_04;
     u8 pad_06[0x0A];
-} Fn8000CB44Stage;
+} BattleStageLoadModelsAndBuffersStage;
 
-extern Fn8000CB44State battle_stage_state;
-extern Fn8000CB44Stage battle_setup;
+extern BattleStageLoadModelsAndBuffersState battle_stage_state;
+extern BattleStageLoadModelsAndBuffersStage battle_setup;
 
 extern void battle_shared_model_load(void);
 extern void battle_shared_buffers_load(void **output_0, void **output_1);
 extern void *arena_allocate_tracked(u32 size);
-extern void battle_stage_load_model(Fn8000CB44Entry *entry);
+extern void battle_stage_load_model(BattleStageLoadModelsAndBuffersEntry *entry);
 extern int fn_8025CB24(char *destination, const char *format, ...);
 extern void battle_resource_node_from_memory(const char *path, char *name, void *resource, u32 data);
 extern void battle_stage_layout_command_buffer(int mode, void *buffer);
@@ -77,10 +77,10 @@ void battle_stage_load_models_and_buffers(void)
     char name[0x40];
     void *resource_0;
     void *resource_1;
-    Fn8000CB44Table *table;
-    Fn8000CB44Table *commands;
-    Fn8000CB44Entry *entries;
-    Fn8000CB44Entry *records;
+    BattleStageLoadModelsAndBuffersTable *table;
+    BattleStageLoadModelsAndBuffersTable *commands;
+    BattleStageLoadModelsAndBuffersEntry *entries;
+    BattleStageLoadModelsAndBuffersEntry *records;
     u8 i;
 
     battle_shared_model_load();

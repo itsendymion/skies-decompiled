@@ -4,7 +4,7 @@ typedef unsigned char u8;
 typedef unsigned int u32;
 typedef signed int s32;
 
-typedef struct Fn80055058Entity {
+typedef struct BattleCommandCharaBreakTaskEntity {
     u8 index_00;
     char pad_01[0x4F];
     u32 flags_50;
@@ -13,51 +13,51 @@ typedef struct Fn80055058Entity {
     u32 flags_F0;
     char pad_F4[0x70];
     float value_164;
-} Fn80055058Entity;
+} BattleCommandCharaBreakTaskEntity;
 
-typedef struct Fn80055058Object {
+typedef struct BattleCommandCharaBreakTaskObject {
     char pad_00[0x24];
-    struct Fn80055058Middle *middle_24;
-} Fn80055058Object;
+    struct BattleCommandCharaBreakTaskMiddle *middle_24;
+} BattleCommandCharaBreakTaskObject;
 
-typedef struct Fn80055058Middle {
+typedef struct BattleCommandCharaBreakTaskMiddle {
     char pad_00[0x4C];
-    Fn80055058Entity *entity_4C;
-} Fn80055058Middle;
+    BattleCommandCharaBreakTaskEntity *entity_4C;
+} BattleCommandCharaBreakTaskMiddle;
 
-typedef struct Fn80055058Config {
+typedef struct BattleCommandCharaBreakTaskConfig {
     char pad_00[0x10];
     u32 flags_10;
     s16 start_14;
     s16 end_16;
     char pad_18[0x12];
     s16 end_2A;
-} Fn80055058Config;
+} BattleCommandCharaBreakTaskConfig;
 
-typedef struct Fn80055058Work {
+typedef struct BattleCommandCharaBreakTaskWork {
     s16 counter_00;
     char pad_02[0x2];
-    Fn80055058Object *target_04;
+    BattleCommandCharaBreakTaskObject *target_04;
     float value_08;
     float step_0C;
     u8 index_10;
     char pad_11[0x3];
-    Fn80055058Config *target_14;
-} Fn80055058Work;
+    BattleCommandCharaBreakTaskConfig *target_14;
+} BattleCommandCharaBreakTaskWork;
 
-typedef struct Fn80055058Task {
+typedef struct BattleCommandCharaBreakTaskTask {
     char pad_00[0x19];
     u8 state_19;
     char pad_1A[0xA];
-    Fn80055058Middle *middle_24;
-} Fn80055058Task;
+    BattleCommandCharaBreakTaskMiddle *middle_24;
+} BattleCommandCharaBreakTaskTask;
 
-typedef struct Fn80055058Global {
+typedef struct BattleCommandCharaBreakTaskGlobal {
     char pad_00[0x1C4];
     s32 count_1C4;
-} Fn80055058Global;
+} BattleCommandCharaBreakTaskGlobal;
 
-extern Fn80055058Global battle_state;
+extern BattleCommandCharaBreakTaskGlobal battle_state;
 extern void *lbl_80347394;
 extern const float lbl_80348748;
 extern const float lbl_80348784;
@@ -67,14 +67,14 @@ extern int battle_character_id_exists(s8 index);
 extern int battle_resources_ready(void);
 extern void arena_free_list0_clone(void *arg0);
 
-void battle_command_chara_break_task(Fn80055058Task *task) {
+void battle_command_chara_break_task(BattleCommandCharaBreakTaskTask *task) {
     u8 state = task->state_19;
-    Fn80055058Work *work = (Fn80055058Work *)task->middle_24->entity_4C;
+    BattleCommandCharaBreakTaskWork *work = (BattleCommandCharaBreakTaskWork *)task->middle_24->entity_4C;
 
     switch (state) {
     case 0:
     {
-        Fn80055058Entity *entity = work->target_04->middle_24->entity_4C;
+        BattleCommandCharaBreakTaskEntity *entity = work->target_04->middle_24->entity_4C;
         entity->flags_EC |= 0x00040000;
         work->index_10 = entity->index_00;
         task->state_19 = 1;
@@ -85,8 +85,8 @@ void battle_command_chara_break_task(Fn80055058Task *task) {
             goto finish;
         }
         {
-            Fn80055058Config *config = work->target_14;
-            Fn80055058Entity *current = work->target_04->middle_24->entity_4C;
+            BattleCommandCharaBreakTaskConfig *config = work->target_14;
+            BattleCommandCharaBreakTaskEntity *current = work->target_04->middle_24->entity_4C;
             if (work->counter_00 == config->start_14) {
                 work->step_0C = lbl_80348784 /
                                 (float)(config->end_16 - config->start_14);
@@ -105,7 +105,7 @@ void battle_command_chara_break_task(Fn80055058Task *task) {
             goto finish;
         }
         {
-            Fn80055058Entity *current = work->target_04->middle_24->entity_4C;
+            BattleCommandCharaBreakTaskEntity *current = work->target_04->middle_24->entity_4C;
             if (work->counter_00 >= work->target_14->end_16) {
                 task->state_19 = 4;
                 current->value_164 = lbl_80348784;
@@ -125,7 +125,7 @@ void battle_command_chara_break_task(Fn80055058Task *task) {
         /* fall through */
     case 0xFA:
         if (battle_character_id_exists(work->index_10)) {
-            Fn80055058Entity *owner = work->target_04->middle_24->entity_4C;
+            BattleCommandCharaBreakTaskEntity *owner = work->target_04->middle_24->entity_4C;
             if (lbl_80347394 != 0) {
                 owner->value_164 = lbl_80348748;
                 owner->flags_EC &= ~0x20000000;
@@ -145,7 +145,7 @@ void battle_command_chara_break_task(Fn80055058Task *task) {
         break;
     case 5:
         if (battle_resources_ready()) {
-            Fn80055058Entity *current = work->target_04->middle_24->entity_4C;
+            BattleCommandCharaBreakTaskEntity *current = work->target_04->middle_24->entity_4C;
             battle_character_record_history_value(current);
             battle_grid9_clear_value(current->index_00);
             current->flags_EC |= 0x00400000;

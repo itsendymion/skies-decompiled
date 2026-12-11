@@ -11,22 +11,22 @@ typedef struct Vec3f {
     f32 z;
 } Vec3f;
 
-typedef struct Fn80049464Task {
+typedef struct BattleBeamEffectTaskTask {
     u8 pad_00[0x18];
     u8 flags_18;
     u8 state_19;
     u8 pad_1A[0x0A];
-    struct Fn80049464Payload *payload_24;
-} Fn80049464Task;
+    struct BattleBeamEffectTaskPayload *payload_24;
+} BattleBeamEffectTaskTask;
 
-typedef struct Fn80049464Payload {
+typedef struct BattleBeamEffectTaskPayload {
     u8 snapshot_00[0x4C];
-    struct Fn80049464Child *child_4C;
+    struct BattleBeamEffectTaskChild *child_4C;
     int helper_50;
     int helper_status_54;
-} Fn80049464Payload;
+} BattleBeamEffectTaskPayload;
 
-typedef struct Fn80049464Child {
+typedef struct BattleBeamEffectTaskChild {
     s16 current_00;
     s16 index_02;
     void *object_04;
@@ -38,10 +38,10 @@ typedef struct Fn80049464Child {
     s16 result_34;
     u8 pad_36[2];
     void *matrix_38;
-    struct Fn80049464Resource *resource_3C;
-} Fn80049464Child;
+    struct BattleBeamEffectTaskResource *resource_3C;
+} BattleBeamEffectTaskChild;
 
-typedef struct Fn80049464Resource {
+typedef struct BattleBeamEffectTaskResource {
     s16 pad_00;
     u8 pad_02[6];
     int helper_08;
@@ -72,9 +72,9 @@ typedef struct Fn80049464Resource {
     s16 start_16C;
     s16 end_16E;
     s16 multiplier_170;
-} Fn80049464Resource;
+} BattleBeamEffectTaskResource;
 
-typedef struct Fn80049464Context {
+typedef struct BattleBeamEffectTaskContext {
     Vec3f first;
     Vec3f second;
     s16 result;
@@ -93,14 +93,14 @@ typedef struct Fn80049464Context {
     u8 pad_49[1];
     s16 multiplier_4A;
     void *matrix_4C;
-} Fn80049464Context;
+} BattleBeamEffectTaskContext;
 
-typedef struct Fn80049464Globals {
+typedef struct BattleBeamEffectTaskGlobals {
     u8 pad_00[0x1C4];
     s32 pending_1C4;
-} Fn80049464Globals;
+} BattleBeamEffectTaskGlobals;
 
-extern Fn80049464Globals battle_state;
+extern BattleBeamEffectTaskGlobals battle_state;
 extern const f32 lbl_80348698;
 extern const f32 lbl_8034869C;
 extern const f32 lbl_803486A0;
@@ -118,10 +118,10 @@ extern void battle_point_transform_optional(void *source, void *destination, voi
 extern void *arena_allocate_tracked(s32 size);
 extern void arena_free_list0_clone(void *value);
 
-void battle_beam_effect_task(Fn80049464Task *task)
+void battle_beam_effect_task(BattleBeamEffectTaskTask *task)
 {
-    Fn80049464Payload *payload = task->payload_24;
-    Fn80049464Child *child = payload->child_4C;
+    BattleBeamEffectTaskPayload *payload = task->payload_24;
+    BattleBeamEffectTaskChild *child = payload->child_4C;
     switch (task->state_19) {
     case 0:
         battle_mld_add_reference(child->resource_3C->helper_08);
@@ -202,7 +202,7 @@ void battle_beam_effect_task(Fn80049464Task *task)
                                        *(s16 *)((u8 *)child->resource_3C + 0x11E),
                                        *(s16 *)((u8 *)child->resource_3C + 0x120));
         {
-            Fn80049464Context context;
+            BattleBeamEffectTaskContext context;
             battle_vector_copy(&child->vector_10, &context.first);
             battle_vector_copy(&child->vector_1C, &context.second);
             context.result = child->result_34;

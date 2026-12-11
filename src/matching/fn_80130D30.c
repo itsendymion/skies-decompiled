@@ -5,30 +5,30 @@ typedef unsigned char u8;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef union Fn80130D30StateByte {
+typedef union ShipRankPanelDrawEntriesStateByte {
     u8 raw;
     s8 signed_value;
-} Fn80130D30StateByte;
+} ShipRankPanelDrawEntriesStateByte;
 
-typedef struct Fn80130D30Payload {
+typedef struct ShipRankPanelDrawEntriesPayload {
     u8 pad_00;
-    Fn80130D30StateByte state_01;
+    ShipRankPanelDrawEntriesStateByte state_01;
     u8 pad_02[0xA2];
     s16 selection_A4;
-} Fn80130D30Payload;
+} ShipRankPanelDrawEntriesPayload;
 
-typedef struct Fn80130D30State {
+typedef struct ShipRankPanelDrawEntriesState {
     u8 pad_00[0x24];
-    Fn80130D30Payload *payload_24;
+    ShipRankPanelDrawEntriesPayload *payload_24;
     void **resources_28;
-} Fn80130D30State;
+} ShipRankPanelDrawEntriesState;
 
-typedef struct Fn80130D30Resource {
+typedef struct ShipRankPanelDrawEntriesResource {
     u8 pad_00[0x14];
     f32 field_14;
-} Fn80130D30Resource;
+} ShipRankPanelDrawEntriesResource;
 
-typedef struct Fn80130D30DrawArg {
+typedef struct ShipRankPanelDrawEntriesDrawArg {
     void *list;
     f32 field_04;
     f32 field_08;
@@ -36,19 +36,19 @@ typedef struct Fn80130D30DrawArg {
     u32 mode;
     f32 field_14;
     f32 field_18;
-} Fn80130D30DrawArg;
+} ShipRankPanelDrawEntriesDrawArg;
 
-extern Fn80130D30State *ship_rank_panel;
+extern ShipRankPanelDrawEntriesState *ship_rank_panel;
 extern const f32 lbl_8034A564;
 extern const double lbl_8034A568;
 extern const f32 lbl_8034A570;
 extern const f32 lbl_8034A574;
 
-extern void ship_draw_sprite_group_context_f0(Fn80130D30DrawArg *arg);
+extern void ship_draw_sprite_group_context_f0(ShipRankPanelDrawEntriesDrawArg *arg);
 extern void ship_rank_panel_draw_row_markers(void);
 
 void ship_rank_panel_draw_entries(void) {
-    Fn80130D30DrawArg arg;
+    ShipRankPanelDrawEntriesDrawArg arg;
     s32 i;
 
     for (i = 0; i < 7; i++) {
@@ -59,7 +59,7 @@ void ship_rank_panel_draw_entries(void) {
         case 5:
             if (ship_rank_panel->payload_24->selection_A4 != -1) {
                 arg.list = ship_rank_panel->resources_28[i];
-                ((Fn80130D30Resource *)arg.list)->field_14 =
+                ((ShipRankPanelDrawEntriesResource *)arg.list)->field_14 =
                     ship_rank_panel->payload_24->selection_A4 * 25 + 251;
                 arg.field_04 = lbl_8034A574 * (f32)i + lbl_8034A570;
                 arg.field_08 = lbl_8034A564;

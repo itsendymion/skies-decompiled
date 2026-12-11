@@ -6,66 +6,66 @@ typedef signed int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn801AD1D4Stats {
+typedef struct ShopDrawEquipmentComparisonStats {
     s16 id;
     s16 category;
     s16 element;
     s16 values[8];
     s16 tail;
-} Fn801AD1D4Stats;
+} ShopDrawEquipmentComparisonStats;
 
-typedef struct Fn801AD1D4MemberBlock {
-    Fn801AD1D4Stats stats;
+typedef struct ShopDrawEquipmentComparisonMemberBlock {
+    ShopDrawEquipmentComparisonStats stats;
     u32 colors[7];
-} Fn801AD1D4MemberBlock;
+} ShopDrawEquipmentComparisonMemberBlock;
 
-typedef struct Fn801AD1D4Member {
+typedef struct ShopDrawEquipmentComparisonMember {
     u8 pad_00[0x04];
-    Fn801AD1D4Stats equip[2];
-    Fn801AD1D4MemberBlock blocks[2];
-} Fn801AD1D4Member;
+    ShopDrawEquipmentComparisonStats equip[2];
+    ShopDrawEquipmentComparisonMemberBlock blocks[2];
+} ShopDrawEquipmentComparisonMember;
 
-typedef struct Fn801AD1D4ShipBlock {
-    Fn801AD1D4Stats stats;
+typedef struct ShopDrawEquipmentComparisonShipBlock {
+    ShopDrawEquipmentComparisonStats stats;
     u32 colors[8];
     u8 pad_38[0x04];
-} Fn801AD1D4ShipBlock;
+} ShopDrawEquipmentComparisonShipBlock;
 
-typedef struct Fn801AD1D4Ship {
-    Fn801AD1D4ShipBlock blocks[2];
-    Fn801AD1D4Stats equip[2];
-} Fn801AD1D4Ship;
+typedef struct ShopDrawEquipmentComparisonShip {
+    ShopDrawEquipmentComparisonShipBlock blocks[2];
+    ShopDrawEquipmentComparisonStats equip[2];
+} ShopDrawEquipmentComparisonShip;
 
-typedef struct Fn801AD1D4Roster {
-    Fn801AD1D4Member members[4];
-    Fn801AD1D4Ship ships[1];
-} Fn801AD1D4Roster;
+typedef struct ShopDrawEquipmentComparisonRoster {
+    ShopDrawEquipmentComparisonMember members[4];
+    ShopDrawEquipmentComparisonShip ships[1];
+} ShopDrawEquipmentComparisonRoster;
 
-typedef struct Fn801AD1D4NameEntry {
+typedef struct ShopDrawEquipmentComparisonNameEntry {
     char *name;
     u8 pad_04[0x20];
-} Fn801AD1D4NameEntry;
+} ShopDrawEquipmentComparisonNameEntry;
 
-typedef struct Fn801AD1D4Info {
+typedef struct ShopDrawEquipmentComparisonInfo {
     u8 pad_00[0x0c];
     u8 flags[0x2c];
-    Fn801AD1D4NameEntry entries[5];
-} Fn801AD1D4Info;
+    ShopDrawEquipmentComparisonNameEntry entries[5];
+} ShopDrawEquipmentComparisonInfo;
 
-typedef struct Fn801AD1D4Manager {
+typedef struct ShopDrawEquipmentComparisonManager {
     u8 pad_00[0x24];
-    Fn801AD1D4Info *info;
-    Fn801AD1D4Roster *roster;
-} Fn801AD1D4Manager;
+    ShopDrawEquipmentComparisonInfo *info;
+    ShopDrawEquipmentComparisonRoster *roster;
+} ShopDrawEquipmentComparisonManager;
 
-typedef struct Fn801AD1D4Payload24 {
+typedef struct ShopDrawEquipmentComparisonPayload24 {
     u8 pad_00[0x08];
     u32 blink_08;
     u32 timer_0c;
     u32 compare_10;
-} Fn801AD1D4Payload24;
+} ShopDrawEquipmentComparisonPayload24;
 
-typedef struct Fn801AD1D4Payload28 {
+typedef struct ShopDrawEquipmentComparisonPayload28 {
     f32 field_00;
     f32 x_04;
     f32 y_08;
@@ -75,22 +75,22 @@ typedef struct Fn801AD1D4Payload28 {
     u8 pad_2c[0x28];
     u16 page_54;
     u16 member_56;
-} Fn801AD1D4Payload28;
+} ShopDrawEquipmentComparisonPayload28;
 
-typedef struct Fn801AD1D4Payload2C {
+typedef struct ShopDrawEquipmentComparisonPayload2C {
     u8 pad_00[0x04];
     f32 x_04;
     f32 y_08;
     u8 pad_0c[0x28];
     f32 alpha_34;
-} Fn801AD1D4Payload2C;
+} ShopDrawEquipmentComparisonPayload2C;
 
-typedef struct Fn801AD1D4Task {
+typedef struct ShopDrawEquipmentComparisonTask {
     u8 pad_00[0x24];
-    Fn801AD1D4Payload24 *payload_24;
-    Fn801AD1D4Payload28 *payload_28;
-    Fn801AD1D4Payload2C *payload_2c;
-} Fn801AD1D4Task;
+    ShopDrawEquipmentComparisonPayload24 *payload_24;
+    ShopDrawEquipmentComparisonPayload28 *payload_28;
+    ShopDrawEquipmentComparisonPayload2C *payload_2c;
+} ShopDrawEquipmentComparisonTask;
 
 /* 0x14-byte positioned menu item (menu_sprites_draw_run / menu_sprites_draw_placed_list records). */
 typedef struct MenuItem {
@@ -124,7 +124,7 @@ typedef struct Position {
 
 extern char *lbl_802EC04C[];
 extern char lbl_803082D0[];
-extern Fn801AD1D4Manager *shop_screen_task;
+extern ShopDrawEquipmentComparisonManager *shop_screen_task;
 extern const f32 lbl_8034B878;
 extern const f32 lbl_8034B8B4;
 extern const f32 lbl_8034B8E8;
@@ -297,7 +297,7 @@ static inline void DrawTintedNumber(s16 x, s16 y, s32 value, u32 color)
 }
 
 /* Draws a member stat row: all seven values at the lower offset row. */
-static inline void DrawMemberStats(const Fn801AD1D4Stats *stats, f32 x, f32 y)
+static inline void DrawMemberStats(const ShopDrawEquipmentComparisonStats *stats, f32 x, f32 y)
 {
     menu_draw_mode_number(x + stat_positions_2434[7].x, y + stat_positions_2434[7].y, stats->values[0], 0xc004);
     menu_draw_mode_number(x + stat_positions_2434[8].x, y + stat_positions_2434[8].y, stats->values[1], 0xc004);
@@ -309,7 +309,7 @@ static inline void DrawMemberStats(const Fn801AD1D4Stats *stats, f32 x, f32 y)
 }
 
 /* Draws the seven stat values of one block tinted by the other block's colours. */
-static inline void DrawMemberTinted(const Fn801AD1D4Member *member, s32 shown, s32 tint, s16 x, s16 y)
+static inline void DrawMemberTinted(const ShopDrawEquipmentComparisonMember *member, s32 shown, s32 tint, s16 x, s16 y)
 {
     DrawTintedStat(x + stat_positions_2434[7].x, y + stat_positions_2434[7].y, member->blocks[shown].stats.values[0], member->blocks[tint].colors[0]);
     DrawTintedStat(x + stat_positions_2434[8].x, y + stat_positions_2434[8].y, member->blocks[shown].stats.values[1], member->blocks[tint].colors[1]);
@@ -350,7 +350,7 @@ static inline void DrawMemberDiffs(s16 *diffs, s16 x, s16 y)
 }
 
 /* Ship stat row: values 1, 2, 4 and 7 in the ship column layout. */
-static inline void DrawShipStats(const Fn801AD1D4Stats *stats, s16 x, s16 y)
+static inline void DrawShipStats(const ShopDrawEquipmentComparisonStats *stats, s16 x, s16 y)
 {
     text_queue_number(x + stat_columns_24B4[1][0], y, stats->values[1], 0xc004);
     text_queue_number(x + stat_columns_24B4[1][1], y, stats->values[2], 0xc004);
@@ -359,7 +359,7 @@ static inline void DrawShipStats(const Fn801AD1D4Stats *stats, s16 x, s16 y)
 }
 
 /* Ship equipment row: values 0, 3, 5 and 6 in the equipment column layout. */
-static inline void DrawShipEquipStats(const Fn801AD1D4Stats *stats, s16 x, s16 y)
+static inline void DrawShipEquipStats(const ShopDrawEquipmentComparisonStats *stats, s16 x, s16 y)
 {
     text_queue_number(x + stat_columns_24A4[1][0], y, stats->values[0], 0xc004);
     text_queue_number(x + stat_columns_24A4[1][1], y, stats->values[3], 0xc004);
@@ -368,7 +368,7 @@ static inline void DrawShipEquipStats(const Fn801AD1D4Stats *stats, s16 x, s16 y
 }
 
 /* Draws a ship stat row tinted by the other block's colours. */
-static inline void DrawShipTinted(const Fn801AD1D4Ship *ship, s32 shown, s32 tint, s16 x, s16 y)
+static inline void DrawShipTinted(const ShopDrawEquipmentComparisonShip *ship, s32 shown, s32 tint, s16 x, s16 y)
 {
     DrawTintedStat(x + stat_columns_24B4[1][0], y, ship->blocks[shown].stats.values[1], ship->blocks[tint].colors[1]);
     DrawTintedStat(x + stat_columns_24B4[1][1], y, ship->blocks[shown].stats.values[2], ship->blocks[tint].colors[2]);
@@ -377,7 +377,7 @@ static inline void DrawShipTinted(const Fn801AD1D4Ship *ship, s32 shown, s32 tin
 }
 
 /* Draws the second equipment row tinted by the first block's colours. */
-static inline void DrawShipEquipTinted(const Fn801AD1D4Ship *ship, s16 x, s16 y)
+static inline void DrawShipEquipTinted(const ShopDrawEquipmentComparisonShip *ship, s16 x, s16 y)
 {
     DrawTintedStat(x + stat_columns_24A4[1][0], y, ship->equip[1].values[0], ship->blocks[0].colors[0]);
     DrawTintedStat(x + stat_columns_24A4[1][1], y, ship->equip[1].values[3], ship->blocks[0].colors[3]);
@@ -386,7 +386,7 @@ static inline void DrawShipEquipTinted(const Fn801AD1D4Ship *ship, s16 x, s16 y)
 }
 
 /* Blinking selection cursor shared by the pages that accept input. */
-static inline void DrawCursor(Fn801AD1D4Task *self)
+static inline void DrawCursor(ShopDrawEquipmentComparisonTask *self)
 {
     f32 arrow[2];
 
@@ -404,14 +404,14 @@ static inline void DrawCursor(Fn801AD1D4Task *self)
     self->payload_24->blink_08 = self->payload_24->timer_0c >> 1;
 }
 
-void shop_draw_equipment_comparison(Fn801AD1D4Task *self)
+void shop_draw_equipment_comparison(ShopDrawEquipmentComparisonTask *self)
 {
     s16 diffs0[7];
     s16 diffs1[7];
-    Fn801AD1D4Payload2C *p2c;
-    Fn801AD1D4Member *member;
-    Fn801AD1D4Ship *ships;
-    Fn801AD1D4Ship *ship;
+    ShopDrawEquipmentComparisonPayload2C *p2c;
+    ShopDrawEquipmentComparisonMember *member;
+    ShopDrawEquipmentComparisonShip *ships;
+    ShopDrawEquipmentComparisonShip *ship;
     s16 x;
     s16 y;
     s16 sy;

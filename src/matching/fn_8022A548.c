@@ -2,32 +2,32 @@ typedef signed int s32;
 typedef unsigned int u32;
 typedef unsigned char u8;
 
-typedef struct Fn8022A548ModelOwner {
+typedef struct TitleState2LoadBootModelsModelOwner {
     u8 pad_00[0x20];
     void* model_20;
-} Fn8022A548ModelOwner;
+} TitleState2LoadBootModelsModelOwner;
 
-typedef struct Fn8022A548Resource {
+typedef struct TitleState2LoadBootModelsResource {
     u8 pad_00[0x04];
-    Fn8022A548ModelOwner* owner_04;
-} Fn8022A548Resource;
+    TitleState2LoadBootModelsModelOwner* owner_04;
+} TitleState2LoadBootModelsResource;
 
-typedef struct Fn8022A548State {
+typedef struct TitleState2LoadBootModelsState {
     u8 pad_00[0x0C];
     s32 field_0C;
-} Fn8022A548State;
+} TitleState2LoadBootModelsState;
 
 extern char lbl_802D973C[];
 extern char lbl_802D9750[];
-extern Fn8022A548State main_mode_states;
+extern TitleState2LoadBootModelsState main_mode_states;
 extern s32 lbl_80347820;
 extern s32 lbl_80347824;
-extern Fn8022A548Resource* lbl_80347850;
-extern Fn8022A548Resource* lbl_80347854;
+extern TitleState2LoadBootModelsResource* lbl_80347850;
+extern TitleState2LoadBootModelsResource* lbl_80347854;
 
 extern void fade_clear_now(void);
 extern void fade_restart_with_idle_dimmer(void);
-extern Fn8022A548Resource* model_load_with_textures(char* name);
+extern TitleState2LoadBootModelsResource* model_load_with_textures(char* name);
 extern void boot_store_three_words(u32 red, u32 green, u32 blue);
 extern void texture_cache_register_list(void* model);
 
@@ -35,8 +35,8 @@ extern void texture_cache_register_list(void* model);
  * "/title/warning.mld"), register their textures, reset the fade and enter
  * state 3 with the title_front_fade_screen phase/counter cleared. */
 void title_state2_load_boot_models(void) {
-    Fn8022A548Resource* resource;
-    Fn8022A548State* state;
+    TitleState2LoadBootModelsResource* resource;
+    TitleState2LoadBootModelsState* state;
     s32 zero;
 
     resource = model_load_with_textures(lbl_802D973C);

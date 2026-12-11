@@ -1,12 +1,12 @@
 typedef signed int s32;
 typedef unsigned int u32;
 
-typedef struct Fn801B94F0Root {
+typedef struct ShopHasItemsRoot {
     char pad_0[0x30];
     s32 *values;
-} Fn801B94F0Root;
+} ShopHasItemsRoot;
 
-extern Fn801B94F0Root *shop_screen_task;
+extern ShopHasItemsRoot *shop_screen_task;
 
 /* Returns 1 when the sum of the five menu counters (first word of each
  * 0x144-byte record at root +0x30) is nonzero.

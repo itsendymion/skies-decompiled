@@ -3,19 +3,19 @@ typedef signed short s16;
 typedef unsigned int u32;
 typedef unsigned long size_t;
 
-typedef struct Fn8009944CVertex {
+typedef struct EffectStripsSplitVertex {
     float values[6];
-} Fn8009944CVertex;
+} EffectStripsSplitVertex;
 
 /* One 0x180-byte strip output record; the caller passes an array of them. */
-typedef struct Fn8009944CContext {
+typedef struct EffectStripsSplitContext {
     int active_00;
     char pad_04[0x4C];
     char *vertex_buffer_50;
     char *index_buffer_54;
     char pad_58[0x100];
-    Fn8009944CVertex *vertex_cursor_158;
-    Fn8009944CVertex *vertex_base_15C;
+    EffectStripsSplitVertex *vertex_cursor_158;
+    EffectStripsSplitVertex *vertex_base_15C;
     u16 *strip_header_160;
     u16 *index_cursor_164;
     int vertex_count_168;
@@ -25,24 +25,24 @@ typedef struct Fn8009944CContext {
     char pad_176[2];
     float average_x_178;
     float average_y_17C;
-} Fn8009944CContext;
+} EffectStripsSplitContext;
 
-typedef struct Fn8009944CModel {
+typedef struct EffectStripsSplitModel {
     char *vertices_00;
     char *indices_04;
-} Fn8009944CModel;
+} EffectStripsSplitModel;
 
-typedef struct Fn8009944COwner {
+typedef struct EffectStripsSplitOwner {
     void *unknown_00;
-    Fn8009944CModel *model_04;
-} Fn8009944COwner;
+    EffectStripsSplitModel *model_04;
+} EffectStripsSplitOwner;
 
 extern s16 strip_chunk_length;
 extern void *memcpy(void *destination, const void *source, size_t size);
-extern void effect_batch_recentre(Fn8009944CContext *context);
+extern void effect_batch_recentre(EffectStripsSplitContext *context);
 
-static inline void begin_strip(Fn8009944CContext *out, int winding) {
-    out->vertex_cursor_158 = (Fn8009944CVertex *)(out->vertex_buffer_50 + 8);
+static inline void begin_strip(EffectStripsSplitContext *out, int winding) {
+    out->vertex_cursor_158 = (EffectStripsSplitVertex *)(out->vertex_buffer_50 + 8);
     out->vertex_base_15C = out->vertex_cursor_158;
     out->index_cursor_164 = (u16 *)(out->index_buffer_54 + 0x16);
     out->strip_header_160 = out->index_cursor_164;
@@ -53,7 +53,7 @@ static inline void begin_strip(Fn8009944CContext *out, int winding) {
     out->winding_174 = winding;
 }
 
-static inline void end_strip(Fn8009944CContext *out) {
+static inline void end_strip(EffectStripsSplitContext *out) {
     s16 count;
 
     out->strip_count_16C++;
@@ -79,8 +79,8 @@ static inline void end_strip(Fn8009944CContext *out) {
  * vertices each, filling consecutive output contexts. Returns the number of contexts written,
  * stopping at 0x600.
  */
-int effect_strips_split(Fn8009944CContext *out, Fn8009944COwner *owner) {
-    Fn8009944CVertex *vertices;
+int effect_strips_split(EffectStripsSplitContext *out, EffectStripsSplitOwner *owner) {
+    EffectStripsSplitVertex *vertices;
     u16 *cursor;
     u16 *start;
     u16 *input;
@@ -92,7 +92,7 @@ int effect_strips_split(Fn8009944CContext *out, Fn8009944COwner *owner) {
     int chunks;
     int winding;
     s16 index;
-    Fn8009944CModel *model;
+    EffectStripsSplitModel *model;
     char *indices;
     int raw;
     int length;
@@ -102,7 +102,7 @@ int effect_strips_split(Fn8009944CContext *out, Fn8009944COwner *owner) {
     emitted = 0;
     model = owner->model_04;
     indices = model->indices_04;
-    vertices = (Fn8009944CVertex *)(model->vertices_00 + 8);
+    vertices = (EffectStripsSplitVertex *)(model->vertices_00 + 8);
     strips = *(u16 *)(indices + 0x14);
     cursor = (u16 *)(indices + 0x16);
     for (strip = 0; strip < strips; strip++) {
@@ -136,7 +136,7 @@ int effect_strips_split(Fn8009944CContext *out, Fn8009944COwner *owner) {
                 *out->index_cursor_164++ = first;
                 *out->index_cursor_164++ = second;
                 out->index_count_170++;
-                memcpy(out->vertex_cursor_158, &vertices[(s16)vertex], sizeof(Fn8009944CVertex));
+                memcpy(out->vertex_cursor_158, &vertices[(s16)vertex], sizeof(EffectStripsSplitVertex));
                 out->vertex_cursor_158++;
                 out->vertex_count_168++;
                 winding = -winding;

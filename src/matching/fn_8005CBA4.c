@@ -3,39 +3,39 @@ typedef signed int s32;
 typedef unsigned char u8;
 typedef unsigned int u32;
 
-typedef struct Fn8005CBA4Resource {
+typedef struct BattleCommandReviveStopTaskResource {
     u8 pad_00[0x14];
     s16 threshold_14;
     s16 threshold_16;
-} Fn8005CBA4Resource;
+} BattleCommandReviveStopTaskResource;
 
-typedef struct Fn8005CBA4Payload {
+typedef struct BattleCommandReviveStopTaskPayload {
     u8 pad_00[0x04];
     s16 count_04;
     u8 pad_06[0x02];
-    Fn8005CBA4Resource *resource_08;
-} Fn8005CBA4Payload;
+    BattleCommandReviveStopTaskResource *resource_08;
+} BattleCommandReviveStopTaskPayload;
 
-typedef struct Fn8005CBA4Task {
+typedef struct BattleCommandReviveStopTaskTask {
     u8 pad_00[0x18];
     u8 flags_18;
     u8 state_19;
     u8 pad_1A[0x0A];
-    Fn8005CBA4Payload *payload_24;
-} Fn8005CBA4Task;
+    BattleCommandReviveStopTaskPayload *payload_24;
+} BattleCommandReviveStopTaskTask;
 
-typedef struct Fn8005CBA4Globals {
+typedef struct BattleCommandReviveStopTaskGlobals {
     u8 pad_00[0x6C];
     u32 flags_6C;
     u8 pad_70[0x154];
     s32 pending_1C4;
-} Fn8005CBA4Globals;
+} BattleCommandReviveStopTaskGlobals;
 
-extern Fn8005CBA4Globals battle_state;
-extern void battle_command_task_abort_check(Fn8005CBA4Resource *resource, u8 *state);
+extern BattleCommandReviveStopTaskGlobals battle_state;
+extern void battle_command_task_abort_check(BattleCommandReviveStopTaskResource *resource, u8 *state);
 
-void battle_command_revive_stop_task(Fn8005CBA4Task *task) {
-    Fn8005CBA4Payload *payload = task->payload_24;
+void battle_command_revive_stop_task(BattleCommandReviveStopTaskTask *task) {
+    BattleCommandReviveStopTaskPayload *payload = task->payload_24;
 
     switch (task->state_19) {
     case 0:

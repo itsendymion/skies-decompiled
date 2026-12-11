@@ -2,7 +2,7 @@ typedef signed short s16;
 typedef signed int s32;
 typedef unsigned char u8;
 
-typedef struct Fn801453D0State {
+typedef struct ShipBattleCreateTableState {
     u8 pad_00[4];
     s16 mode_04;
     s16 id_06;
@@ -19,12 +19,12 @@ typedef struct Fn801453D0State {
     u8 *values_20;
     u8 *values_24;
     u8 setting_28;
-} Fn801453D0State;
+} ShipBattleCreateTableState;
 
 extern u8 party_derived_stats[];
-extern Fn801453D0State *ship_battle_table;
+extern ShipBattleCreateTableState *ship_battle_table;
 extern s32 ship_card_play_kind;
-extern Fn801453D0State *arena_allocate_counted_flagged_list0(s32 count, s32 size);
+extern ShipBattleCreateTableState *arena_allocate_counted_flagged_list0(s32 count, s32 size);
 extern u8 *ship_party_record(void);
 extern u8 *ship_side_records(void);
 

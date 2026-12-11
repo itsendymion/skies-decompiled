@@ -4,24 +4,24 @@ typedef unsigned int u32;
 typedef float f32;
 typedef unsigned char u8;
 
-typedef struct Fn8015F3B0Target {
+typedef struct ActorDrawAttachmentsTarget {
     u8 pad_000[0x1C];
     f32 value_1C;
     u8 pad_020[0x156];
     u16 id_176;
-} Fn8015F3B0Target;
+} ActorDrawAttachmentsTarget;
 
-typedef struct Fn8015F3B0Child {
+typedef struct ActorDrawAttachmentsChild {
     u8 pad_00[0x2C];
     u32* flags_2C;
-} Fn8015F3B0Child;
+} ActorDrawAttachmentsChild;
 
-typedef struct Fn8015F3B0Root {
+typedef struct ActorDrawAttachmentsRoot {
     u32 flags_00;
     u8 pad_004[0x80];
-    Fn8015F3B0Child* child_84;
-    Fn8015F3B0Child* child_88;
-    Fn8015F3B0Child* child_8C;
+    ActorDrawAttachmentsChild* child_84;
+    ActorDrawAttachmentsChild* child_88;
+    ActorDrawAttachmentsChild* child_8C;
     u8 pad_090[0x04];
     s32 enabled_94;
     u8 matrix_98[0x40];
@@ -36,21 +36,21 @@ typedef struct Fn8015F3B0Root {
     void* value_170;
     void* payload_174;
     u8 pad_178[0xE8];
-    void (*callback_260)(Fn8015F3B0Target*, s32);
-} Fn8015F3B0Root;
+    void (*callback_260)(ActorDrawAttachmentsTarget*, s32);
+} ActorDrawAttachmentsRoot;
 
 extern f32 lbl_8034AA44;
-extern Fn8015F3B0Root* attachment_draw_root;
+extern ActorDrawAttachmentsRoot* attachment_draw_root;
 extern void* player_input_diverted;
 
-extern void follower_place_beside_ship(Fn8015F3B0Target* target);
-extern void player_object_draw(Fn8015F3B0Target* target);
+extern void follower_place_beside_ship(ActorDrawAttachmentsTarget* target);
+extern void player_object_draw(ActorDrawAttachmentsTarget* target);
 extern void attachment_node_draw_hook(void* value);
 extern void frame_callbacks_remove(void (*callback)(void*));
 extern void frame_callbacks_add(void (*callback)(void*));
 extern void draw_context_pop(s32 value);
 extern void model_draw_with_staged_command(u16 id, void* payload);
-extern void route_object_push_draw_context(Fn8015F3B0Target* target);
+extern void route_object_push_draw_context(ActorDrawAttachmentsTarget* target);
 extern void light_bank1_to_view_space(void);
 extern void light_bank2_to_view_space(void);
 /* render_matrix_copy(destination, source): copies the matrix `source` into
@@ -65,7 +65,7 @@ extern void render_texture_select_list(void* value);
  * captures their nodes' matrices during that draw and then draws each slot's
  * attached model at the captured matrix. Called from script_actor_step.
  */
-void actor_draw_attachments(Fn8015F3B0Target* target, Fn8015F3B0Root* root) {
+void actor_draw_attachments(ActorDrawAttachmentsTarget* target, ActorDrawAttachmentsRoot* root) {
     void* saved;
 
     if (root->callback_260 != 0) {
@@ -95,7 +95,7 @@ void actor_draw_attachments(Fn8015F3B0Target* target, Fn8015F3B0Root* root) {
     player_input_diverted = 0;
 
     if (root->enabled_94 != 0) {
-        Fn8015F3B0Child* child = root->child_84;
+        ActorDrawAttachmentsChild* child = root->child_84;
         if (child != 0) {
             u32* flags = child->flags_2C;
             /* Bit 0x8 makes the draw call the attachment_node_draw_hook hook for this node. */
@@ -103,14 +103,14 @@ void actor_draw_attachments(Fn8015F3B0Target* target, Fn8015F3B0Root* root) {
         }
     }
     if (root->enabled_12C != 0) {
-        Fn8015F3B0Child* child = root->child_8C;
+        ActorDrawAttachmentsChild* child = root->child_8C;
         if (child != 0) {
             u32* flags = child->flags_2C;
             *flags |= 8;
         }
     }
     if (root->enabled_E0 != 0) {
-        Fn8015F3B0Child* child = root->child_88;
+        ActorDrawAttachmentsChild* child = root->child_88;
         if (child != 0) {
             u32* flags = child->flags_2C;
             *flags |= 8;
@@ -123,7 +123,7 @@ void actor_draw_attachments(Fn8015F3B0Target* target, Fn8015F3B0Root* root) {
     frame_callbacks_remove(attachment_node_draw_hook);
 
     if (root->enabled_94 != 0) {
-        Fn8015F3B0Child* child = root->child_84;
+        ActorDrawAttachmentsChild* child = root->child_84;
         if (child != 0) {
             u32* flags = child->flags_2C;
             /* Retail toggles the bit off; a bit set before the call also ends cleared. */
@@ -131,14 +131,14 @@ void actor_draw_attachments(Fn8015F3B0Target* target, Fn8015F3B0Root* root) {
         }
     }
     if (root->enabled_12C != 0) {
-        Fn8015F3B0Child* child = root->child_8C;
+        ActorDrawAttachmentsChild* child = root->child_8C;
         if (child != 0) {
             u32* flags = child->flags_2C;
             *flags = *flags ^ 8;
         }
     }
     if (root->enabled_E0 != 0) {
-        Fn8015F3B0Child* child = root->child_88;
+        ActorDrawAttachmentsChild* child = root->child_88;
         if (child != 0) {
             u32* flags = child->flags_2C;
             *flags = *flags ^ 8;

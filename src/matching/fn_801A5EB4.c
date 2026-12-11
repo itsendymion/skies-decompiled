@@ -3,11 +3,11 @@ typedef unsigned short u16;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn801A5EB4Payload24 {
+typedef struct SaveDisplayCreateChoiceBoxTaskPayload24 {
     u8 field_00;
-} Fn801A5EB4Payload24;
+} SaveDisplayCreateChoiceBoxTaskPayload24;
 
-typedef struct Fn801A5EB4Payload28 {
+typedef struct SaveDisplayCreateChoiceBoxTaskPayload28 {
     f32 field_00;
     f32 field_04;
     f32 field_08;
@@ -21,13 +21,13 @@ typedef struct Fn801A5EB4Payload28 {
     const char *field_4c;
     u8 pad_50[0x04];
     u16 field_54;
-} Fn801A5EB4Payload28;
+} SaveDisplayCreateChoiceBoxTaskPayload28;
 
-typedef struct Fn801A5EB4Object {
+typedef struct SaveDisplayCreateChoiceBoxTaskObject {
     u8 pad_00[0x24];
-    Fn801A5EB4Payload24 *payload_24;
-    Fn801A5EB4Payload28 *payload_28;
-} Fn801A5EB4Object;
+    SaveDisplayCreateChoiceBoxTaskPayload24 *payload_24;
+    SaveDisplayCreateChoiceBoxTaskPayload28 *payload_28;
+} SaveDisplayCreateChoiceBoxTaskObject;
 
 extern const f32 lbl_8034B6B4;
 extern const f32 lbl_8034B77C;
@@ -38,16 +38,16 @@ extern const f32 lbl_8034B78C;
 __declspec(section ".sdata") extern const char lbl_803467F8[];
 __declspec(section ".sdata") extern const char lbl_80346800[];
 
-extern void save_display_draw_choice_box(Fn801A5EB4Object *object);
-extern Fn801A5EB4Object *task_create_after_parent(
+extern void save_display_draw_choice_box(SaveDisplayCreateChoiceBoxTaskObject *object);
+extern SaveDisplayCreateChoiceBoxTaskObject *task_create_after_parent(
     void *owner,
-    void (*callback)(Fn801A5EB4Object *)
+    void (*callback)(SaveDisplayCreateChoiceBoxTaskObject *)
 );
 extern void *arena_allocate_counted_flagged_list0(u32 count, u32 size);
-extern void panel_record_reset_to_lower(Fn801A5EB4Payload28 *payload);
+extern void panel_record_reset_to_lower(SaveDisplayCreateChoiceBoxTaskPayload28 *payload);
 
-Fn801A5EB4Object *save_display_create_choice_box_task(void *owner, u16 selector) {
-    Fn801A5EB4Object *object = task_create_after_parent(owner, save_display_draw_choice_box);
+SaveDisplayCreateChoiceBoxTaskObject *save_display_create_choice_box_task(void *owner, u16 selector) {
+    SaveDisplayCreateChoiceBoxTaskObject *object = task_create_after_parent(owner, save_display_draw_choice_box);
 
     object->payload_24 = arena_allocate_counted_flagged_list0(1, 0x58);
     object->payload_28 = arena_allocate_counted_flagged_list0(1, 0x6c);

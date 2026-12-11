@@ -2,24 +2,24 @@ typedef signed int s32;
 typedef unsigned char u8;
 typedef float f32;
 
-typedef struct Fn80090BE4Position {
+typedef struct GridCellStepsPosition {
     f32 x_00;
     u8 pad_04[4];
     f32 z_08;
-} Fn80090BE4Position;
+} GridCellStepsPosition;
 
-typedef struct Fn80090BE4State {
+typedef struct GridCellStepsState {
     s32 x_00;
     u8 pad_04[4];
     s32 z_08;
-} Fn80090BE4State;
+} GridCellStepsState;
 
 extern const f32 lbl_80348B20;
 extern const f32 lbl_80348B2C;
 extern const f32 lbl_80348B44;
 extern double __fabs(double value);
 
-s32 grid_cell_steps(Fn80090BE4Position *position, Fn80090BE4State *state)
+s32 grid_cell_steps(GridCellStepsPosition *position, GridCellStepsState *state)
 {
     s32 x;
     s32 z;

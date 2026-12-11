@@ -1,11 +1,11 @@
 typedef unsigned long size_t;
 
-typedef struct Fn801CC2A0Owner {
+typedef struct FileRequestQueueReadWithCallbackOwner {
     char *path_00;
     void *field_04;
-} Fn801CC2A0Owner;
+} FileRequestQueueReadWithCallbackOwner;
 
-typedef struct Fn801CC2A0Node {
+typedef struct FileRequestQueueReadWithCallbackNode {
     void *field_00;
     void *field_04;
     void *field_08;
@@ -15,15 +15,15 @@ typedef struct Fn801CC2A0Node {
     void *field_18;
     void *field_1C;
     void *field_20;
-    Fn801CC2A0Owner *owner_24;
+    FileRequestQueueReadWithCallbackOwner *owner_24;
     void *field_28;
     void *field_2C;
-    struct Fn801CC2A0Node *next_30;
-} Fn801CC2A0Node;
+    struct FileRequestQueueReadWithCallbackNode *next_30;
+} FileRequestQueueReadWithCallbackNode;
 
 extern const char lbl_802C4180[];
 extern const char lbl_802C41A8[];
-extern Fn801CC2A0Node *file_request_queue;
+extern FileRequestQueueReadWithCallbackNode *file_request_queue;
 
 extern size_t strlen(const char *str);
 extern void *arena_allocate_list2(unsigned long size);
@@ -35,11 +35,11 @@ extern char *fn_8025F120(char *dst, const char *src);
  * callback (+0x28) and its context (+0x2C), which file_request_pump_queue calls with
  * the loaded buffer.
  */
-Fn801CC2A0Owner *file_request_queue_read_with_callback(const char *path, void *field_28, void *field_2C) {
-    Fn801CC2A0Owner *owner;
-    Fn801CC2A0Node *node;
-    Fn801CC2A0Node *cursor;
-    Fn801CC2A0Node *next;
+FileRequestQueueReadWithCallbackOwner *file_request_queue_read_with_callback(const char *path, void *field_28, void *field_2C) {
+    FileRequestQueueReadWithCallbackOwner *owner;
+    FileRequestQueueReadWithCallbackNode *node;
+    FileRequestQueueReadWithCallbackNode *cursor;
+    FileRequestQueueReadWithCallbackNode *next;
 
     owner = arena_allocate_list2(strlen(path) + 9);
     if (owner == 0) {
@@ -69,15 +69,15 @@ Fn801CC2A0Owner *file_request_queue_read_with_callback(const char *path, void *f
     node->field_2C = field_2C;
     node->next_30 = 0;
 
-    cursor = (Fn801CC2A0Node *)&file_request_queue;
+    cursor = (FileRequestQueueReadWithCallbackNode *)&file_request_queue;
     for (;;) {
-        next = *(Fn801CC2A0Node **)cursor;
+        next = *(FileRequestQueueReadWithCallbackNode **)cursor;
         if (next == 0) {
             break;
         }
-        cursor = (Fn801CC2A0Node *)&next->next_30;
+        cursor = (FileRequestQueueReadWithCallbackNode *)&next->next_30;
     }
-    *(Fn801CC2A0Node **)cursor = node;
+    *(FileRequestQueueReadWithCallbackNode **)cursor = node;
 
     return owner;
 }

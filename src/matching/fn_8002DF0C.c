@@ -13,17 +13,17 @@ typedef struct {
     u32 flags;
     char padf4[0xe8];
     void *action_data;
-} Obj8002DF0CState;
+} BattleActorResolveQueuedActionsObjState;
 
 typedef struct {
     char pad0[0x4c];
-    Obj8002DF0CState *state;
-} Obj8002DF0CMid;
+    BattleActorResolveQueuedActionsObjState *state;
+} BattleActorResolveQueuedActionsObjMid;
 
 typedef struct {
     char pad0[0x24];
-    Obj8002DF0CMid *mid;
-} Obj8002DF0CContext;
+    BattleActorResolveQueuedActionsObjMid *mid;
+} BattleActorResolveQueuedActionsObjContext;
 
 extern void battle_status_window_set_pending_step(s16 index, s32 value);
 extern void battle_status_window_clear_or_latch_mask(s16 index, unsigned short mask, s32 mode);
@@ -32,8 +32,8 @@ extern void battle_status_window_set_mask_gated(unsigned char index, s32 action)
 extern void battle_status_window_set_step_gated(unsigned char index, s32 state);
 extern void battle_status_window_show_or_hide_gated(unsigned char index, s32 state);
 
-void battle_actor_resolve_queued_actions(Obj8002DF0CContext *context, s32 clear_flag, s32 action) {
-    Obj8002DF0CState *state;
+void battle_actor_resolve_queued_actions(BattleActorResolveQueuedActionsObjContext *context, s32 clear_flag, s32 action) {
+    BattleActorResolveQueuedActionsObjState *state;
     s16 i;
 
     state = context->mid->state;

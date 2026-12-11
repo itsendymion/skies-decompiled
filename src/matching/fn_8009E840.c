@@ -1,17 +1,17 @@
 typedef signed int s32;
 typedef unsigned char u8;
 
-typedef struct SlotList8009E840 {
+typedef struct SlotListInsertSlotList {
     void **slots;
     s32 count;
-} SlotList8009E840;
+} SlotListInsertSlotList;
 
-typedef struct Resource8009E840 {
+typedef struct SlotListInsertResource {
     u8 pad_00[0x19];
     u8 status;
-} Resource8009E840;
+} SlotListInsertResource;
 
-s32 slot_list_insert(SlotList8009E840 *list, Resource8009E840 *resource, s32 capacity)
+s32 slot_list_insert(SlotListInsertSlotList *list, SlotListInsertResource *resource, s32 capacity)
 {
     s32 i = 0;
     s32 result = -1;

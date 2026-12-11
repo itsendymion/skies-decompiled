@@ -2,54 +2,54 @@ typedef signed short s16;
 typedef unsigned char u8;
 typedef unsigned int u32;
 
-typedef struct Fn800091E0Flags {
+typedef struct BattleActionCollectCandidatesFlags {
     u8 pad0[0x50];
     u32 flags;
-} Fn800091E0Flags;
+} BattleActionCollectCandidatesFlags;
 
-typedef struct Fn800091E0Inner {
+typedef struct BattleActionCollectCandidatesInner {
     u8 pad0[0x30];
     void* field_30;
-} Fn800091E0Inner;
+} BattleActionCollectCandidatesInner;
 
-typedef struct Fn800091E0State {
+typedef struct BattleActionCollectCandidatesState {
     u8 pad0[0x10];
-    Fn800091E0Inner* field_10;
+    BattleActionCollectCandidatesInner* field_10;
     u8 pad14[0x38];
-    Fn800091E0Flags* field_4C;
-} Fn800091E0State;
+    BattleActionCollectCandidatesFlags* field_4C;
+} BattleActionCollectCandidatesState;
 
-typedef struct Fn800091E0Owner {
+typedef struct BattleActionCollectCandidatesOwner {
     u8 pad0[0x24];
-    Fn800091E0State* state;
-} Fn800091E0Owner;
+    BattleActionCollectCandidatesState* state;
+} BattleActionCollectCandidatesOwner;
 
-typedef struct Fn800091E0Entry {
+typedef struct BattleActionCollectCandidatesEntry {
     int key;
     void* link;
     u8 pad8[0x10];
     int sentinel;
-} Fn800091E0Entry;
+} BattleActionCollectCandidatesEntry;
 
 extern void* battle_state[];
 
-extern int battle_actor_route_result_flags(Fn800091E0Owner* owner, Fn800091E0Inner* inner);
-extern int battle_character_action_archive_exists(Fn800091E0Owner* owner, s16 arg1, s16 arg2);
-extern int battle_actor_route_available(s16 arg0, s16 arg1, Fn800091E0Owner* owner);
-extern void battle_start_character_archive_loader(Fn800091E0Owner* owner, s16 arg1, s16 arg2);
-extern void battle_resource_register_models(Fn800091E0Entry* entries, s16 arg1, s16 arg2, void* table);
+extern int battle_actor_route_result_flags(BattleActionCollectCandidatesOwner* owner, BattleActionCollectCandidatesInner* inner);
+extern int battle_character_action_archive_exists(BattleActionCollectCandidatesOwner* owner, s16 arg1, s16 arg2);
+extern int battle_actor_route_available(s16 arg0, s16 arg1, BattleActionCollectCandidatesOwner* owner);
+extern void battle_start_character_archive_loader(BattleActionCollectCandidatesOwner* owner, s16 arg1, s16 arg2);
+extern void battle_resource_register_models(BattleActionCollectCandidatesEntry* entries, s16 arg1, s16 arg2, void* table);
 
 /* Rebuilds the candidate record list for (arg2, arg3) from the owner's
    and global descriptor tables. Returns 1 only when records exist, the
    state check passes and battle_character_action_archive_exists declines; otherwise returns 0. */
-int battle_action_collect_candidates(Fn800091E0Owner* owner, Fn800091E0Entry* entries, s16 arg2, s16 arg3) {
-    Fn800091E0State* state = owner->state;
-    Fn800091E0Inner* inner = state->field_10;
+int battle_action_collect_candidates(BattleActionCollectCandidatesOwner* owner, BattleActionCollectCandidatesEntry* entries, s16 arg2, s16 arg3) {
+    BattleActionCollectCandidatesState* state = owner->state;
+    BattleActionCollectCandidatesInner* inner = state->field_10;
     void* table = inner->field_30;
-    Fn800091E0Flags* flags = state->field_4C;
+    BattleActionCollectCandidatesFlags* flags = state->field_4C;
     int has_state;
     s16 count = 0;
-    Fn800091E0Entry* entry;
+    BattleActionCollectCandidatesEntry* entry;
 
     entries->key = -1;
     has_state = battle_actor_route_result_flags(owner, inner);

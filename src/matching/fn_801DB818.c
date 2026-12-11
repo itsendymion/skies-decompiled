@@ -2,7 +2,7 @@ typedef signed int s32;
 typedef unsigned char u8;
 typedef unsigned int u32;
 
-typedef struct Fn801DB818State {
+typedef struct ModelLoadStartBackgroundState {
     void *operation_00;
     char *name_04;
     void *resource_08;
@@ -11,29 +11,29 @@ typedef struct Fn801DB818State {
     s32 status_14;
     void *completion_18;
     u8 data_1C[0x4];
-} Fn801DB818State;
+} ModelLoadStartBackgroundState;
 
-typedef struct Fn801DB818Task {
+typedef struct ModelLoadStartBackgroundTask {
     u8 data_00[0x24];
-    Fn801DB818State *state_24;
-} Fn801DB818Task;
+    ModelLoadStartBackgroundState *state_24;
+} ModelLoadStartBackgroundTask;
 
-extern Fn801DB818Task *model_load_tasks[16];
+extern ModelLoadStartBackgroundTask *model_load_tasks[16];
 extern s32 model_loads_pending;
 extern char lbl_802C44D8[];
 extern char lbl_802C44F4[];
 
-extern void model_load_background_task(Fn801DB818Task *task);
+extern void model_load_background_task(ModelLoadStartBackgroundTask *task);
 extern void debug_print_compiled_out(char *message, ...);
-extern Fn801DB818Task *task_create_after_parent(
-    void *owner, void (*callback)(Fn801DB818Task *));
+extern ModelLoadStartBackgroundTask *task_create_after_parent(
+    void *owner, void (*callback)(ModelLoadStartBackgroundTask *));
 extern void *arena_allocate_counted_flagged_list0(u32 alignment, u32 size);
 extern u32 strlen(const char *text);
 extern char *fn_8025F120(char *destination, const char *source);
 
-Fn801DB818Task *model_load_start_background(void *owner, char *name)
+ModelLoadStartBackgroundTask *model_load_start_background(void *owner, char *name)
 {
-    Fn801DB818Task *task;
+    ModelLoadStartBackgroundTask *task;
     s32 index;
 
     for (index = 0; index < 16; index++) {

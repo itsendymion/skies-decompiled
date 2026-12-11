@@ -3,18 +3,18 @@ typedef signed short s16;
 typedef signed int s32;
 typedef float f32;
 
-typedef struct Fn8021BF80Task {
+typedef struct StatusWindowSpawnDigitTasksTask {
     u8 pad_00[0x24];
     void *payload_24;
-} Fn8021BF80Task;
+} StatusWindowSpawnDigitTasksTask;
 
-typedef struct Fn8021BF80Owner {
+typedef struct StatusWindowSpawnDigitTasksOwner {
     u8 pad_000[0x1F4];
-    Fn8021BF80Task *tasks_1F4;
-} Fn8021BF80Owner;
+    StatusWindowSpawnDigitTasksTask *tasks_1F4;
+} StatusWindowSpawnDigitTasksOwner;
 
-typedef struct Fn8021BF80Digit {
-    Fn8021BF80Owner *owner_00;
+typedef struct StatusWindowSpawnDigitTasksDigit {
+    StatusWindowSpawnDigitTasksOwner *owner_00;
     void *resource_04;
     s32 text_08;
     u8 pad_0C[0x3C];
@@ -24,20 +24,20 @@ typedef struct Fn8021BF80Digit {
     s16 index_54;
     u8 pad_56[8];
     s16 kind_5E;
-} Fn8021BF80Digit;
+} StatusWindowSpawnDigitTasksDigit;
 
 extern void *texture_name_prefixes[];
 
 extern void *window_effect_task_by_index(s16 index);
-extern Fn8021BF80Task *task_create_after_parent(Fn8021BF80Task *parent, void *callback);
+extern StatusWindowSpawnDigitTasksTask *task_create_after_parent(StatusWindowSpawnDigitTasksTask *parent, void *callback);
 extern void *arena_allocate_tracked(s32 size);
 extern void *memset(void *destination, int value, unsigned long size);
 extern int status_window_find_texture_by_prefix(void *resource, const signed char *name);
 
-void status_window_spawn_digit_tasks(Fn8021BF80Owner *owner, void *resource, s32 value, s16 count, s16 kind, f32 scale)
+void status_window_spawn_digit_tasks(StatusWindowSpawnDigitTasksOwner *owner, void *resource, s32 value, s16 count, s16 kind, f32 scale)
 {
-    Fn8021BF80Task *task;
-    Fn8021BF80Digit *digit;
+    StatusWindowSpawnDigitTasksTask *task;
+    StatusWindowSpawnDigitTasksDigit *digit;
     s32 divisor;
     s16 power;
     s32 i;

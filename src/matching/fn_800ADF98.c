@@ -1,26 +1,26 @@
 typedef signed int s32;
 
-typedef struct Fn800ADF98Record {
+typedef struct EffectAttachApplyIfFixedRecord {
     char pad_00[0x24];
     char field_24[0x20];
     s32 field_44;
-} Fn800ADF98Record;
+} EffectAttachApplyIfFixedRecord;
 
-typedef struct Fn800ADF98Container {
+typedef struct EffectAttachApplyIfFixedContainer {
     char pad_00[0x10];
-    Fn800ADF98Record *record;
-} Fn800ADF98Container;
+    EffectAttachApplyIfFixedRecord *record;
+} EffectAttachApplyIfFixedContainer;
 
-typedef struct Fn800ADF98Owner {
+typedef struct EffectAttachApplyIfFixedOwner {
     char pad_00[0x1c8];
-    Fn800ADF98Container *container;
-} Fn800ADF98Owner;
+    EffectAttachApplyIfFixedContainer *container;
+} EffectAttachApplyIfFixedOwner;
 
 extern double __fabs(double value);
-extern void effect_attach_record_apply(Fn800ADF98Owner *owner, void *record);
+extern void effect_attach_record_apply(EffectAttachApplyIfFixedOwner *owner, void *record);
 
-void effect_attach_apply_if_fixed(Fn800ADF98Owner *owner) {
-    Fn800ADF98Record *record = owner->container->record;
+void effect_attach_apply_if_fixed(EffectAttachApplyIfFixedOwner *owner) {
+    EffectAttachApplyIfFixedRecord *record = owner->container->record;
     float absolute = __fabs((float)record->field_44);
 
     if ((s32)absolute == 1) {

@@ -4,7 +4,7 @@ typedef unsigned short u16;
 typedef signed int s32;
 typedef unsigned int u32;
 
-typedef struct Fn801D722CPadStatus {
+typedef struct ControllerClearStatePadStatus {
     u16 button;
     s8 stickX;
     s8 stickY;
@@ -16,13 +16,13 @@ typedef struct Fn801D722CPadStatus {
     u8 analogB;
     s8 err;
     u8 pad_0B;
-} Fn801D722CPadStatus;
+} ControllerClearStatePadStatus;
 
-extern Fn801D722CPadStatus *pad_status_current;
-extern Fn801D722CPadStatus *pad_status_previous;
+extern ControllerClearStatePadStatus *pad_status_current;
+extern ControllerClearStatePadStatus *pad_status_previous;
 
 extern void fn_80240634(void);
-extern u32 fn_8024084C(Fn801D722CPadStatus *status);
+extern u32 fn_8024084C(ControllerClearStatePadStatus *status);
 extern void memset(void *destination, s32 value, u32 size);
 extern void memcpy(void *destination, const void *source, u32 size);
 
@@ -31,7 +31,7 @@ extern void memcpy(void *destination, const void *source, u32 size);
  * symbols for the neighbouring controller functions. */
 static u8 rumble_state[0x1C];
 static u8 pad_records[0x70];
-static Fn801D722CPadStatus lbl_80311CBC[2][4];
+static ControllerClearStatePadStatus lbl_80311CBC[2][4];
 
 /* Matching-only emission-order aid: the retail unit places the controller
  * state before the repeat table because earlier functions of the unit touch

@@ -24,33 +24,33 @@ typedef struct {
     s16 field_f0;
     s16 field_f2;
     s16 field_f4;
-} Fn8002C6B8Object;
+} BattleMemberResetTransientFlagsObject;
 
 typedef struct {
     s16 state;
     s16 timer;
     char pad4[4];
     s32 amount;
-} Fn8002C6B8Input;
+} BattleMemberResetTransientFlagsInput;
 
-extern Fn8002C6B8Object *battle_members[];
-extern void battle_record_zero_modifiers(Fn8002C6B8Object *obj);
+extern BattleMemberResetTransientFlagsObject *battle_members[];
+extern void battle_record_zero_modifiers(BattleMemberResetTransientFlagsObject *obj);
 extern void battle_slot_update_low_value_flag(s16 index);
 
-void battle_member_reset_transient_flags(Fn8002C6B8Input *input, s16 index) {
+void battle_member_reset_transient_flags(BattleMemberResetTransientFlagsInput *input, s16 index) {
     s32 value;
-    Fn8002C6B8Object *record;
+    BattleMemberResetTransientFlagsObject *record;
     s32 limit;
-    Fn8002C6B8Object *obj;
+    BattleMemberResetTransientFlagsObject *obj;
     int offset;
 
     offset = index * 4;
-    obj = *(Fn8002C6B8Object **)((char *)battle_members + offset);
+    obj = *(BattleMemberResetTransientFlagsObject **)((char *)battle_members + offset);
     if (obj->flags2 & 0x00000800u) {
         obj->flags2 |= 0x02000000u;
     }
-    (*(Fn8002C6B8Object **)((char *)battle_members + offset))->flags2 &= ~0x00000100u;
-    (*(Fn8002C6B8Object **)((char *)battle_members + offset))->flags2 &= ~0x00085E80u;
+    (*(BattleMemberResetTransientFlagsObject **)((char *)battle_members + offset))->flags2 &= ~0x00000100u;
+    (*(BattleMemberResetTransientFlagsObject **)((char *)battle_members + offset))->flags2 &= ~0x00085E80u;
     obj->flags &= ~0x100;
 
     battle_record_zero_modifiers(obj);
@@ -66,7 +66,7 @@ void battle_member_reset_transient_flags(Fn8002C6B8Input *input, s16 index) {
         obj->field_96 += obj->field_a2;
     }
 
-    record = *(Fn8002C6B8Object **)((char *)battle_members + offset);
+    record = *(BattleMemberResetTransientFlagsObject **)((char *)battle_members + offset);
     value = record->value_14;
     value += input->amount;
     limit = record->limit_18;

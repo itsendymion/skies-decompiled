@@ -3,32 +3,32 @@ typedef signed short s16;
 typedef signed int s32;
 typedef unsigned int u32;
 
-typedef struct Fn8006E4CCEntry {
+typedef struct BattleArchiveLoadNextRunEntry {
     u32 field_00;
     void *data_04;
     u32 field_08;
     u32 field_0C;
-} Fn8006E4CCEntry;
+} BattleArchiveLoadNextRunEntry;
 
-typedef struct Fn8006E4CCBlock {
+typedef struct BattleArchiveLoadNextRunBlock {
     u32 field_00;
     s16 count_04;
     s16 field_06;
-    Fn8006E4CCEntry entries_08[];
-} Fn8006E4CCBlock;
+    BattleArchiveLoadNextRunEntry entries_08[];
+} BattleArchiveLoadNextRunBlock;
 
-extern void battle_archive_load_entry_model(Fn8006E4CCEntry *entry, s8 mode);
+extern void battle_archive_load_entry_model(BattleArchiveLoadNextRunEntry *entry, s8 mode);
 extern u32 *arena_allocate_or_resize_list0(void *value, u32 size);
 
-s32 battle_archive_load_next_run(Fn8006E4CCBlock *block, s16 *loaded, s32 keep, u32 **result)
+s32 battle_archive_load_next_run(BattleArchiveLoadNextRunBlock *block, s16 *loaded, s32 keep, u32 **result)
 {
     u32 base;
-    Fn8006E4CCEntry *entries;
+    BattleArchiveLoadNextRunEntry *entries;
     s16 last;
     s16 index;
     s16 stop;
 
-    entries = (Fn8006E4CCEntry *)((u32)block + 8);
+    entries = (BattleArchiveLoadNextRunEntry *)((u32)block + 8);
     base = (u32)block;
     last = block->count_04 - *loaded;
     last--;
@@ -45,7 +45,7 @@ s32 battle_archive_load_next_run(Fn8006E4CCBlock *block, s16 *loaded, s32 keep, 
         (*loaded)++;
         /* Retail refreshes both pointers from callee-saved copies after the
            call (mr r4,r30; mr r6,r31): the source re-derives them here. */
-        entries = (Fn8006E4CCEntry *)((u32)block + 8);
+        entries = (BattleArchiveLoadNextRunEntry *)((u32)block + 8);
         base = (u32)block;
     }
     *result = arena_allocate_or_resize_list0(block, (u32)entries[stop].data_04 - (u32)block);

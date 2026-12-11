@@ -4,41 +4,41 @@ typedef unsigned char u8;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn801248C4Vec3 {
+typedef struct ShipGateDrawProbePoseVec3 {
     f32 x;
     f32 y;
     f32 z;
-} Fn801248C4Vec3;
+} ShipGateDrawProbePoseVec3;
 
-typedef struct Fn801248C4Output {
+typedef struct ShipGateDrawProbePoseOutput {
     f32 x;
     f32 y;
     f32 z;
     s32 rotation[3];
     u8 pad_18[0x0C];
-} Fn801248C4Output;
+} ShipGateDrawProbePoseOutput;
 
-typedef struct Fn801248C4Link {
+typedef struct ShipGateDrawProbePoseLink {
     u8 pad_00[0x08];
     void **entries_08;
-} Fn801248C4Link;
+} ShipGateDrawProbePoseLink;
 
-typedef struct Fn801248C4Owner {
+typedef struct ShipGateDrawProbePoseOwner {
     u8 pad_00[0x14];
-    Fn801248C4Link *link_14;
-} Fn801248C4Owner;
+    ShipGateDrawProbePoseLink *link_14;
+} ShipGateDrawProbePoseOwner;
 
-typedef struct Fn801248C4Actor {
+typedef struct ShipGateDrawProbePoseActor {
     u8 pad_00[0x1C];
     f32 scale_1C;
     u8 pad_20[0x18];
-    Fn801248C4Vec3 position_38;
+    ShipGateDrawProbePoseVec3 position_38;
     u8 pad_44[0x0C];
     f32 tint_50;
     f32 tint_54;
     f32 tint_58;
     u8 pad_5C[0x58];
-    Fn801248C4Vec3 offset_B4;
+    ShipGateDrawProbePoseVec3 offset_B4;
     s32 angle_C0;
     s32 angle_C4;
     s32 angle_C8;
@@ -51,8 +51,8 @@ typedef struct Fn801248C4Actor {
     u8 pad_170[0x1C];
     f32 time_18C;
     u8 pad_190[0x38];
-    Fn801248C4Owner *owner_1C8;
-} Fn801248C4Actor;
+    ShipGateDrawProbePoseOwner *owner_1C8;
+} ShipGateDrawProbePoseActor;
 
 extern s32 lbl_8034753C;
 extern const f32 lbl_8034A1A0;
@@ -61,23 +61,23 @@ extern const f32 lbl_8034A1A8;
 extern const f32 lbl_8034A1AC;
 
 extern void words_copy_block(void *, const void *, s32);
-extern void follower_sample_offset(Fn801248C4Output *, Fn801248C4Actor *, void *, f32);
-extern void ship_selector_event_bob_step(Fn801248C4Actor *, void *, s32);
+extern void follower_sample_offset(ShipGateDrawProbePoseOutput *, ShipGateDrawProbePoseActor *, void *, f32);
+extern void ship_selector_event_bob_step(ShipGateDrawProbePoseActor *, void *, s32);
 extern void route_object_draw_deferred_fog(void *);
 
-void ship_gate_draw_probe_pose(Fn801248C4Actor *actor, void *event, s32 mode)
+void ship_gate_draw_probe_pose(ShipGateDrawProbePoseActor *actor, void *event, s32 mode)
 {
-    Fn801248C4Output output;
+    ShipGateDrawProbePoseOutput output;
     u8 saved[0x24];
-    Fn801248C4Vec3 position;
-    Fn801248C4Vec3 offset;
-    Fn801248C4Vec3 *position_view = &position;
-    Fn801248C4Vec3 *offset_view = &offset;
+    ShipGateDrawProbePoseVec3 position;
+    ShipGateDrawProbePoseVec3 offset;
+    ShipGateDrawProbePoseVec3 *position_view = &position;
+    ShipGateDrawProbePoseVec3 *offset_view = &offset;
     s32 angleX;
     s32 angleY;
     s32 angleZ;
     void *model;
-    Fn801248C4Vec3 *pos;
+    ShipGateDrawProbePoseVec3 *pos;
     s16 frame;
     s16 step;
     s32 flag;

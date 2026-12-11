@@ -1,7 +1,7 @@
 typedef signed int s32;
 typedef unsigned int u32;
 
-typedef struct Fn800D2BF0State {
+typedef struct LightAreaReleaseFileState {
     u32 word_00;
     u32 word_04;
     u32 word_08;
@@ -18,9 +18,9 @@ typedef struct Fn800D2BF0State {
     void *secondary_owner;
     void *primary_owner;
     u32 entry_count;
-} Fn800D2BF0State;
+} LightAreaReleaseFileState;
 
-extern Fn800D2BF0State fade_layer_current;
+extern LightAreaReleaseFileState fade_layer_current;
 
 s32 light_area_release_file(void *owner) {
     s32 released = 0;

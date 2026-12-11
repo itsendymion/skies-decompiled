@@ -7,16 +7,16 @@ typedef struct Vec3f {
     f32 z;
 } Vec3f;
 
-typedef struct Fn80048DF0Config {
+typedef struct MatrixTranslateThenRotateConfig {
     s32 unused;
     s32 rotation;
-} Fn80048DF0Config;
+} MatrixTranslateThenRotateConfig;
 
 extern void render_matrix_rotate_y(void *matrix, s32 angle);
 extern void render_matrix_translate_by_vector(void *matrix, Vec3f *translation);
 extern void render_matrix_set_identity(void *matrix);
 
-void matrix_translate_then_rotate(void *matrix, Vec3f *translation, Fn80048DF0Config *config)
+void matrix_translate_then_rotate(void *matrix, Vec3f *translation, MatrixTranslateThenRotateConfig *config)
 {
     Vec3f translationCopy;
 

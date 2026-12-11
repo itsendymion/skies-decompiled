@@ -4,59 +4,59 @@ typedef signed short s16;
 typedef signed int s32;
 typedef float f32;
 
-typedef struct Fn8005174CVec3 {
+typedef struct BattleCameraChooseOrbitSpeedVec3 {
     f32 x;
     f32 y;
     f32 z;
-} Fn8005174CVec3;
+} BattleCameraChooseOrbitSpeedVec3;
 
-typedef struct Fn8005174CData {
+typedef struct BattleCameraChooseOrbitSpeedData {
     s8 id_00;
-} Fn8005174CData;
+} BattleCameraChooseOrbitSpeedData;
 
-typedef struct Fn8005174CMiddle {
+typedef struct BattleCameraChooseOrbitSpeedMiddle {
     u8 pad_00[0x1C];
-    Fn8005174CVec3 position_1C;
+    BattleCameraChooseOrbitSpeedVec3 position_1C;
     u8 pad_28[0x24];
-    Fn8005174CData *data_4C;
-} Fn8005174CMiddle;
+    BattleCameraChooseOrbitSpeedData *data_4C;
+} BattleCameraChooseOrbitSpeedMiddle;
 
-typedef struct Fn8005174COwner {
+typedef struct BattleCameraChooseOrbitSpeedOwner {
     u8 pad_00[0x24];
-    Fn8005174CMiddle *middle_24;
-} Fn8005174COwner;
+    BattleCameraChooseOrbitSpeedMiddle *middle_24;
+} BattleCameraChooseOrbitSpeedOwner;
 
-typedef struct Fn8005174CBody {
+typedef struct BattleCameraChooseOrbitSpeedBody {
     u8 pad_00[0x2C];
-    Fn8005174CVec3 direction_2C;
-    Fn8005174CVec3 rotation_38;
+    BattleCameraChooseOrbitSpeedVec3 direction_2C;
+    BattleCameraChooseOrbitSpeedVec3 rotation_38;
     u8 pad_44[0x30];
-    Fn8005174COwner *owner_74;
+    BattleCameraChooseOrbitSpeedOwner *owner_74;
     u8 pad_78[0x10];
     f32 amplitude_88;
-    Fn8005174CVec3 first_8C;
-    Fn8005174CVec3 second_98;
+    BattleCameraChooseOrbitSpeedVec3 first_8C;
+    BattleCameraChooseOrbitSpeedVec3 second_98;
     u8 pad_A4[0x30];
     f32 angle_D4;
     f32 speed_D8;
     f32 acceleration_DC;
     u8 pad_E0[0x14];
-    Fn8005174CVec3 goal_F4;
-} Fn8005174CBody;
+    BattleCameraChooseOrbitSpeedVec3 goal_F4;
+} BattleCameraChooseOrbitSpeedBody;
 
 extern const f32 lbl_80348748;
 extern const f32 lbl_8034874C;
 extern const f32 lbl_80348754;
 extern const f32 lbl_80348760;
 
-extern Fn8005174COwner *battle_character_resolve_partner(Fn8005174COwner *owner);
-extern f32 battle_distance_3d(Fn8005174CVec3 *first, Fn8005174CVec3 *second);
-extern void battle_camera_offset_with_z_and_rotation(Fn8005174CVec3 *output, Fn8005174CVec3 *first, Fn8005174CVec3 *second, f32 angle_x, f32 angle_y, f32 distance);
+extern BattleCameraChooseOrbitSpeedOwner *battle_character_resolve_partner(BattleCameraChooseOrbitSpeedOwner *owner);
+extern f32 battle_distance_3d(BattleCameraChooseOrbitSpeedVec3 *first, BattleCameraChooseOrbitSpeedVec3 *second);
+extern void battle_camera_offset_with_z_and_rotation(BattleCameraChooseOrbitSpeedVec3 *output, BattleCameraChooseOrbitSpeedVec3 *first, BattleCameraChooseOrbitSpeedVec3 *second, f32 angle_x, f32 angle_y, f32 distance);
 extern f32 angle_sine_16bit(s32 angle);
-extern void direction_angles_from_a_to_b(Fn8005174CVec3 *direction, Fn8005174CVec3 *rotation, Fn8005174CVec3 *position);
-extern f32 battle_camera_nearest_candidate_radius(Fn8005174CVec3 *position, s16 index, Fn8005174CVec3 *object_position, s8 *result);
+extern void direction_angles_from_a_to_b(BattleCameraChooseOrbitSpeedVec3 *direction, BattleCameraChooseOrbitSpeedVec3 *rotation, BattleCameraChooseOrbitSpeedVec3 *position);
+extern f32 battle_camera_nearest_candidate_radius(BattleCameraChooseOrbitSpeedVec3 *position, s16 index, BattleCameraChooseOrbitSpeedVec3 *object_position, s8 *result);
 
-static inline void fn_8005174C_place(Fn8005174CBody *body)
+static inline void fn_8005174C_place(BattleCameraChooseOrbitSpeedBody *body)
 {
     f32 distance = battle_distance_3d(&body->first_8C, &body->second_98);
 
@@ -70,11 +70,11 @@ static inline void fn_8005174C_place(Fn8005174CBody *body)
     direction_angles_from_a_to_b(&body->direction_2C, &body->rotation_38, &body->goal_F4);
 }
 
-void battle_camera_choose_orbit_speed(Fn8005174CBody *body)
+void battle_camera_choose_orbit_speed(BattleCameraChooseOrbitSpeedBody *body)
 {
     s8 result;
-    Fn8005174COwner *other;
-    Fn8005174COwner *owner;
+    BattleCameraChooseOrbitSpeedOwner *other;
+    BattleCameraChooseOrbitSpeedOwner *owner;
     s16 i;
     s16 owner_id;
     s16 other_id;

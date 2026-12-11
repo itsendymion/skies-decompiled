@@ -1,26 +1,26 @@
 typedef signed char s8;
 
-typedef struct Fn8010690CInner {
+typedef struct DelayedSoundTaskInner {
     char pad000[0x180];
     int counter180;
     char pad184[0x88];
     void *arg20C;
     int arg210;
     int arg214;
-} Fn8010690CInner;
+} DelayedSoundTaskInner;
 
-typedef struct Fn8010690CObject {
+typedef struct DelayedSoundTaskObject {
     char pad00[0x19];
     unsigned char state19;
     char pad1A[0x0A];
-    Fn8010690CInner *inner24;
-} Fn8010690CObject;
+    DelayedSoundTaskInner *inner24;
+} DelayedSoundTaskObject;
 
 extern void sound_effect_play(void *arg0, s8 arg1, s8 arg2);
-extern void task_flag_finished_set(Fn8010690CObject *object);
+extern void task_flag_finished_set(DelayedSoundTaskObject *object);
 
-void delayed_sound_task(Fn8010690CObject *object) {
-    Fn8010690CInner *inner;
+void delayed_sound_task(DelayedSoundTaskObject *object) {
+    DelayedSoundTaskInner *inner;
     int count;
 
     if (object == 0) return;

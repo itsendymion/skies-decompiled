@@ -1,13 +1,13 @@
 typedef signed char s8;
 typedef unsigned char u8;
 
-typedef struct Fn8013A35CCommand {
+typedef struct ShipCommandRecordKind4RangeCommand {
     s8 row;
     s8 column;
     s8 slot;
     s8 value;
     s8 row_value;
-} Fn8013A35CCommand;
+} ShipCommandRecordKind4RangeCommand;
 
 extern void ship_command_record_placement(
     int first,
@@ -18,7 +18,7 @@ extern void ship_command_record_placement(
     int second_limit
 );
 extern u8 *ship_party_record(void);
-extern void ship_choice_grid_set_slot_and_row(Fn8013A35CCommand *command);
+extern void ship_choice_grid_set_slot_and_row(ShipCommandRecordKind4RangeCommand *command);
 extern void ship_choice_grid_set_cell_value(s8 row, s8 column, unsigned char value);
 
 void ship_command_record_kind4_range(int first, int second, int value, int mode)
@@ -27,10 +27,10 @@ void ship_command_record_kind4_range(int first, int second, int value, int mode)
     int state_mode;
     int valid;
     int command_value;
-    Fn8013A35CCommand mode1_second_command;
-    Fn8013A35CCommand mode2_second_command;
-    Fn8013A35CCommand mode1_first_command;
-    Fn8013A35CCommand mode2_first_command;
+    ShipCommandRecordKind4RangeCommand mode1_second_command;
+    ShipCommandRecordKind4RangeCommand mode2_second_command;
+    ShipCommandRecordKind4RangeCommand mode1_first_command;
+    ShipCommandRecordKind4RangeCommand mode2_first_command;
 
     ship_command_record_placement(first, second, 4, value, -1, mode);
     state = (s8 *)(ship_party_record() + 0x238);

@@ -2,21 +2,21 @@
 
 typedef unsigned short u16;
 
-typedef struct Fn801F5468Sub {
+typedef struct ScriptCmdParticleRequestSub {
     char pad_00[0x1C];
     void *field_1C;
     void *field_20;
-} Fn801F5468Sub;
+} ScriptCmdParticleRequestSub;
 
-typedef struct Fn801F5468Obj {
+typedef struct ScriptCmdParticleRequestObj {
     u32 kind;
     char pad_04[0x14];
     u16 count;
     char pad_1A[0x2];
-    Fn801F5468Sub *sub;
-} Fn801F5468Obj;
+    ScriptCmdParticleRequestSub *sub;
+} ScriptCmdParticleRequestObj;
 
-typedef struct Fn801F5468State {
+typedef struct ScriptCmdParticleRequestState {
     char pad_00[0x8];
     s32 field_08;
     char pad_0C[0x4];
@@ -27,8 +27,8 @@ typedef struct Fn801F5468State {
     s32 field_24;
     s32 field_28;
     s32 field_2C;
-    Fn801F5468Obj *obj;
-} Fn801F5468State;
+    ScriptCmdParticleRequestObj *obj;
+} ScriptCmdParticleRequestState;
 
 extern char lbl_802D46A0[];
 extern s32 lbl_8034A034;
@@ -40,14 +40,14 @@ extern void debug_print_compiled_out(const char *format, ...);
 extern f32 script_eval_expression(u8 **cursor);
 extern s32 field_message_post(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 extern void arena_free_list0(void *ptr);
-extern void script_command_post_object(Fn801F5468State *state, s32 arg1, s32 arg2, s32 arg3, s32 arg4, Fn801F5468Obj *obj);
+extern void script_command_post_object(ScriptCmdParticleRequestState *state, s32 arg1, s32 arg2, s32 arg3, s32 arg4, ScriptCmdParticleRequestObj *obj);
 
-s32 script_cmd_particle_request(u32 flags, Fn801F5468State *state) {
+s32 script_cmd_particle_request(u32 flags, ScriptCmdParticleRequestState *state) {
     u32 local_flags;
-    Fn801F5468Obj *obj;
+    ScriptCmdParticleRequestObj *obj;
     s32 value;
     u16 count;
-    Fn801F5468Sub *sub;
+    ScriptCmdParticleRequestSub *sub;
     u8 *cursor;
     char *strings;
     void *alloc;

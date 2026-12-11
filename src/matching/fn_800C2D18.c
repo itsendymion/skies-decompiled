@@ -4,13 +4,13 @@ typedef unsigned char u8;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn800C2D18Object {
+typedef struct DiscoveryBannerFrameDrawObject {
     f32 value_00;
     s16 value_04;
     s16 value_06;
     f32 value_08;
     f32 value_0C;
-} Fn800C2D18Object;
+} DiscoveryBannerFrameDrawObject;
 
 extern void *discovery_sprites_0;
 extern void *discovery_sprites_1;
@@ -32,7 +32,7 @@ extern void sprite_group_emit_menu_second(void *arg0, void *arg1, void *arg2,
  * discovery_sprites_0 entries 1/3, discovery_sprites_1 entry 1) at the banner y/width,
  * advancing x by 0.01f/0.002f steps; returns the final x (discovery_banner_draw uses
  * it as the text scale). Fields: x, y, width, sx, sy. */
-f32 discovery_banner_frame_draw(Fn800C2D18Object *object)
+f32 discovery_banner_frame_draw(DiscoveryBannerFrameDrawObject *object)
 {
     u8 *resource;
     f32 value;

@@ -5,15 +5,15 @@ typedef signed int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn80208D9CObject {
+typedef struct ScriptCmdCwaitObject {
     u32 state;
     u8 pad_04[0x14];
     u16 identifier;
     u8 pad_1A[2];
     u32 slot;
-} Fn80208D9CObject;
+} ScriptCmdCwaitObject;
 
-typedef struct Fn80208D9CState {
+typedef struct ScriptCmdCwaitState {
     u8 pad_00[8];
     s32 handle;
     u8 pad_0C[4];
@@ -24,26 +24,26 @@ typedef struct Fn80208D9CState {
     void *handle_arg1;
     void *handle_arg2;
     void *handle_arg3;
-    Fn80208D9CObject *object;
-} Fn80208D9CState;
+    ScriptCmdCwaitObject *object;
+} ScriptCmdCwaitState;
 
-typedef struct Fn80208D9CGlobal {
+typedef struct ScriptCmdCwaitGlobal {
     u8 pad_00[8];
     s16 next_id;
-} Fn80208D9CGlobal;
+} ScriptCmdCwaitGlobal;
 
 __declspec(section ".sdata2") extern const f32 lbl_8034C1E0;
 extern char lbl_802D536C[];
 extern char lbl_802D5384[];
-extern Fn80208D9CGlobal field_script_state;
+extern ScriptCmdCwaitGlobal field_script_state;
 
 extern f32 script_eval_expression(u8 **cursor);
 extern void debug_print_compiled_out(char *format, ...);
-extern Fn80208D9CObject *arena_allocate_counted_list0(u32 count, u32 size);
+extern ScriptCmdCwaitObject *arena_allocate_counted_list0(u32 count, u32 size);
 extern s32 field_message_post(void *arg0, void *arg1, void *arg2, void *arg3);
-extern void script_command_post_object(Fn80208D9CState *state, u32 type,
+extern void script_command_post_object(ScriptCmdCwaitState *state, u32 type,
                         u32 identifier, u32 tag, u32 instance,
-                        Fn80208D9CObject *object);
+                        ScriptCmdCwaitObject *object);
 
 /*
  * Script command handler (descriptor script_opcode_table[0x75], flags 0): message 1 = parse
@@ -51,11 +51,11 @@ extern void script_command_post_object(Fn80208D9CState *state, u32 type,
  * "CWait": posts a type-6 message (tag 0x1C) for a new 0x44-byte object, retries
  * the post each tick while unhandled, and finishes at object state 2.
  */
-s32 script_cmd_cwait(u32 flags, Fn80208D9CState *state)
+s32 script_cmd_cwait(u32 flags, ScriptCmdCwaitState *state)
 {
     u8 *cursor;
     s32 slot;
-    Fn80208D9CObject *object;
+    ScriptCmdCwaitObject *object;
     s32 value;
     u16 identifier;
     u16 flag_bits;

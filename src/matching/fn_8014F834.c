@@ -2,16 +2,16 @@ typedef signed int s32;
 typedef unsigned char u8;
 typedef unsigned short u16;
 
-typedef struct Fn8014F834Bar {
+typedef struct ShipCellsMarkAngularSpanBar {
     char pad_00[0x14];
     u8 cells_14[0x80];
     char pad_94[0x0C];
     s32 minimum_A0;
     s32 maximum_A4;
-} Fn8014F834Bar;
+} ShipCellsMarkAngularSpanBar;
 
 /* Marks the cells covered by an angular span and widens the tracked range. */
-void ship_cells_mark_angular_span(Fn8014F834Bar *bar, u16 angle, s32 upper_base, s32 lower_base,
+void ship_cells_mark_angular_span(ShipCellsMarkAngularSpanBar *bar, u16 angle, s32 upper_base, s32 lower_base,
                  s32 low, s32 high, s32 upper_offset, s32 lower_offset)
 {
     s32 delta = angle;

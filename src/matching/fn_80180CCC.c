@@ -2,38 +2,38 @@ typedef signed char s8;
 typedef unsigned char u8;
 typedef unsigned int u32;
 
-typedef struct Fn80180CCCNode {
+typedef struct MoonberryScreenShowNodesNode {
     u8 pad_00[0x24];
     u8 *payload_24;
-} Fn80180CCCNode;
+} MoonberryScreenShowNodesNode;
 
-typedef struct Fn80180CCCOwner {
+typedef struct MoonberryScreenShowNodesOwner {
     u8 pad_00[0x24];
     u8 *holder_24;
-} Fn80180CCCOwner;
+} MoonberryScreenShowNodesOwner;
 
-typedef struct Fn80180CCCConfig {
+typedef struct MoonberryScreenShowNodesConfig {
     u8 pad_00[0x7C];
     u32 index_7C;
-} Fn80180CCCConfig;
+} MoonberryScreenShowNodesConfig;
 
-typedef struct Fn80180CCCState {
+typedef struct MoonberryScreenShowNodesState {
     u8 pad_00[0x1C];
     u32 field_1C;
-} Fn80180CCCState;
+} MoonberryScreenShowNodesState;
 
-extern Fn80180CCCNode *menu_screen_table[];
-extern Fn80180CCCConfig menu_page_records;
-extern Fn80180CCCOwner *field_menu_root;
+extern MoonberryScreenShowNodesNode *menu_screen_table[];
+extern MoonberryScreenShowNodesConfig menu_page_records;
+extern MoonberryScreenShowNodesOwner *field_menu_root;
 
 extern void field_menu_release_node_boxes_and_modes(void);
 
 void moonberry_screen_show_nodes(void)
 {
     int i;
-    Fn80180CCCState *state;
+    MoonberryScreenShowNodesState *state;
 
-    state = *(Fn80180CCCState **)field_menu_root->holder_24;
+    state = *(MoonberryScreenShowNodesState **)field_menu_root->holder_24;
     field_menu_release_node_boxes_and_modes();
 
     *(u32 *)menu_screen_table[menu_page_records.index_7C + 4]->payload_24 = 1;

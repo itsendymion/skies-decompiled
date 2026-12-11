@@ -4,32 +4,32 @@ typedef signed short s16;
 typedef signed int s32;
 typedef float f32;
 
-typedef struct Fn80222010Vec3f {
+typedef struct CollisionListNewCapsuleVec3f {
     f32 x;
     f32 y;
     f32 z;
-} Fn80222010Vec3f;
+} CollisionListNewCapsuleVec3f;
 
-typedef struct Fn80222010Vec3u {
+typedef struct CollisionListNewCapsuleVec3u {
     u32 x;
     u32 y;
     u32 z;
-} Fn80222010Vec3u;
+} CollisionListNewCapsuleVec3u;
 
-typedef struct Fn80222010Pair {
+typedef struct CollisionListNewCapsulePair {
     void *first;
     void *second;
-} Fn80222010Pair;
+} CollisionListNewCapsulePair;
 
-typedef struct Fn80222010Input {
-    Fn80222010Pair field_00;
+typedef struct CollisionListNewCapsuleInput {
+    CollisionListNewCapsulePair field_00;
     void *field_08;
-    Fn80222010Pair field_0c;
+    CollisionListNewCapsulePair field_0c;
     void *field_14;
     f32 field_18;
-} Fn80222010Input;
+} CollisionListNewCapsuleInput;
 
-typedef struct Fn80222010Object {
+typedef struct CollisionListNewCapsuleObject {
     u32 field_00;
     u32 field_04;
     u32 field_08;
@@ -37,17 +37,17 @@ typedef struct Fn80222010Object {
     u16 field_0e;
     u32 field_10;
     u32 field_14;
-    Fn80222010Vec3f *field_18;
-    Fn80222010Vec3f *field_1c;
-    Fn80222010Vec3u *field_20;
+    CollisionListNewCapsuleVec3f *field_18;
+    CollisionListNewCapsuleVec3f *field_1c;
+    CollisionListNewCapsuleVec3u *field_20;
     u32 field_24;
     u32 field_28;
     u32 field_2c;
     u32 field_30;
     u32 field_34;
-    Fn80222010Pair field_38;
+    CollisionListNewCapsulePair field_38;
     void *field_40;
-    Fn80222010Pair field_44;
+    CollisionListNewCapsulePair field_44;
     void *field_4c;
     f32 field_50;
     u32 field_54;
@@ -57,22 +57,22 @@ typedef struct Fn80222010Object {
     u32 field_64;
     u32 field_68;
     u32 field_6c;
-    Fn80222010Vec3f vector_70;
-    Fn80222010Vec3f vector_7c;
-    Fn80222010Vec3u vector_88;
-} Fn80222010Object;
+    CollisionListNewCapsuleVec3f vector_70;
+    CollisionListNewCapsuleVec3f vector_7c;
+    CollisionListNewCapsuleVec3u vector_88;
+} CollisionListNewCapsuleObject;
 
 extern const f32 lbl_8034C594;
 extern const f32 lbl_8034C5A4;
-extern Fn80222010Object *arena_allocate_counted_flagged_list0(s32 count, s32 size);
+extern CollisionListNewCapsuleObject *arena_allocate_counted_flagged_list0(s32 count, s32 size);
 
-Fn80222010Object *collision_list_new_capsule(Fn80222010Input *input) {
-    Fn80222010Object *object = arena_allocate_counted_flagged_list0(1, 0x94);
+CollisionListNewCapsuleObject *collision_list_new_capsule(CollisionListNewCapsuleInput *input) {
+    CollisionListNewCapsuleObject *object = arena_allocate_counted_flagged_list0(1, 0x94);
 
     if (object != 0) {
         object->field_18 = &object->vector_70;
         object->field_1c = object->field_18 + 1;
-        object->field_20 = (Fn80222010Vec3u *)(object->field_1c + 1);
+        object->field_20 = (CollisionListNewCapsuleVec3u *)(object->field_1c + 1);
         object->field_24 = 0;
         object->field_28 = 0;
         object->field_18->z = lbl_8034C594;

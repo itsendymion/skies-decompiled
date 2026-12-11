@@ -3,37 +3,37 @@ typedef unsigned int u32;
 typedef signed short s16;
 typedef signed int s32;
 
-typedef struct Fn8002F6D4Inner {
+typedef struct BattleFrameEndInner {
     u8 pad_00[0x228];
     void *resource_228;
-} Fn8002F6D4Inner;
+} BattleFrameEndInner;
 
-typedef struct Fn8002F6D4State {
+typedef struct BattleFrameEndState {
     u8 pad_00[0x4C];
-    Fn8002F6D4Inner *inner_4C;
-} Fn8002F6D4State;
+    BattleFrameEndInner *inner_4C;
+} BattleFrameEndState;
 
-typedef struct Fn8002F6D4Entry {
+typedef struct BattleFrameEndEntry {
     u8 pad_00[0x24];
-    Fn8002F6D4State *state_24;
-} Fn8002F6D4Entry;
+    BattleFrameEndState *state_24;
+} BattleFrameEndEntry;
 
-typedef struct Fn8002F6D4Record {
+typedef struct BattleFrameEndRecord {
     u8 pad_00[8];
     void *resource_08;
     u8 pad_0C[0x18];
-} Fn8002F6D4Record;
+} BattleFrameEndRecord;
 
-typedef struct Fn8002F6D4Global {
+typedef struct BattleFrameEndGlobal {
     u8 pad_00[0x194];
     void *history_194[10];
     u32 timer_1BC;
     u32 count_1C0;
-} Fn8002F6D4Global;
+} BattleFrameEndGlobal;
 
-extern Fn8002F6D4Entry *battle_character_tasks[12];
-extern Fn8002F6D4Record lbl_8030A6D4[];
-extern Fn8002F6D4Global battle_state;
+extern BattleFrameEndEntry *battle_character_tasks[12];
+extern BattleFrameEndRecord lbl_8030A6D4[];
+extern BattleFrameEndGlobal battle_state;
 extern s32 current_battle_phase;
 extern s32 active_pad_index;
 
@@ -47,8 +47,8 @@ extern void battle_actors_mark_by_model_kind(void);
 static inline void release_resources(void *replacement)
 {
     s16 i;
-    Fn8002F6D4Entry *entry;
-    Fn8002F6D4Inner *inner;
+    BattleFrameEndEntry *entry;
+    BattleFrameEndInner *inner;
 
     for (i = 0; i < 12; i++) {
         entry = battle_character_tasks[i];

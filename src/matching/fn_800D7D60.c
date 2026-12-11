@@ -2,19 +2,19 @@ typedef signed short s16;
 typedef signed int s32;
 typedef float f32;
 
-typedef struct Fn800D7D60Pair {
+typedef struct ShipMenuEntriesAnimatePair {
     f32 first;
     f32 second;
-} Fn800D7D60Pair;
+} ShipMenuEntriesAnimatePair;
 
-typedef struct Fn800D7D60State {
+typedef struct ShipMenuEntriesAnimateState {
     s16 remaining_00;
     char pad_02[0x06];
     f32 level_08;
     s16 enabled_0C[3];
     char pad_12[0x02];
-    Fn800D7D60Pair pairs_14[6];
-} Fn800D7D60State;
+    ShipMenuEntriesAnimatePair pairs_14[6];
+} ShipMenuEntriesAnimateState;
 
 extern const f32 lbl_80349534;
 extern const f32 lbl_80349544;
@@ -24,7 +24,7 @@ extern const f32 lbl_80349558;
 extern const f32 lbl_8034955C;
 extern const f32 lbl_80349560;
 
-void ship_menu_entries_animate(Fn800D7D60State *state)
+void ship_menu_entries_animate(ShipMenuEntriesAnimateState *state)
 {
     f32 limit = lbl_80349534;
     s32 i;

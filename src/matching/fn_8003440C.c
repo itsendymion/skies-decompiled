@@ -4,26 +4,26 @@ typedef unsigned char u8;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn8003440CRecord {
+typedef struct BattleModelReferenceDrawBlendedRecord {
     u32 words[3];
-} Fn8003440CRecord;
+} BattleModelReferenceDrawBlendedRecord;
 
-typedef struct Fn8003440CTable {
-    Fn8003440CRecord *entries;
+typedef struct BattleModelReferenceDrawBlendedTable {
+    BattleModelReferenceDrawBlendedRecord *entries;
     u32 count;
-} Fn8003440CTable;
+} BattleModelReferenceDrawBlendedTable;
 
-typedef struct Fn8003440CObject {
+typedef struct BattleModelReferenceDrawBlendedObject {
     void *resource_00;
     u8 pad_04[4];
-    Fn8003440CTable *table_08;
+    BattleModelReferenceDrawBlendedTable *table_08;
     u8 pad_0c[0x10];
     f32 position_1c[3];
     u32 rotation_28[3];
     f32 scale_34[3];
     u8 pad_40[4];
     u8 mode_44;
-} Fn8003440CObject;
+} BattleModelReferenceDrawBlendedObject;
 
 extern void render_matrix_push(void);
 extern void light_bank1_to_view_space(void);
@@ -48,7 +48,7 @@ extern void render_command_run_00000080(void *handle, void *global);
 extern void render_command_run_00000010(void *handle, void *global);
 extern void render_command_run_00000020(void *handle, void *global);
 
-void battle_model_reference_draw_blended(Fn8003440CObject *object, s16 index, void *matrix,
+void battle_model_reference_draw_blended(BattleModelReferenceDrawBlendedObject *object, s16 index, void *matrix,
                  void *value0, void *value1, f32 amount) {
     void *handle;
 
@@ -67,8 +67,8 @@ void battle_model_reference_draw_blended(Fn8003440CObject *object, s16 index, vo
 
     if (index >= 0) {
         if ((u16)index < object->table_08->count) {
-            Fn8003440CTable *table = object->table_08;
-            Fn8003440CRecord temporary;
+            BattleModelReferenceDrawBlendedTable *table = object->table_08;
+            BattleModelReferenceDrawBlendedRecord temporary;
 
             temporary = table->entries[0];
             table->entries[0] = table->entries[(u16)index];
@@ -115,8 +115,8 @@ void battle_model_reference_draw_blended(Fn8003440CObject *object, s16 index, vo
 
     if (index >= 0) {
         if ((u16)index < object->table_08->count) {
-            Fn8003440CTable *table = object->table_08;
-            Fn8003440CRecord temporary;
+            BattleModelReferenceDrawBlendedTable *table = object->table_08;
+            BattleModelReferenceDrawBlendedRecord temporary;
 
             temporary = table->entries[0];
             table->entries[0] = table->entries[(u16)index];

@@ -2,18 +2,18 @@ typedef signed short s16;
 typedef unsigned char u8;
 typedef float f32;
 
-typedef struct Fn80018764Data {
+typedef struct BattleObjectTableFloatPairData {
     s16 index_00;
-} Fn80018764Data;
+} BattleObjectTableFloatPairData;
 
-typedef struct Fn80018764Object {
+typedef struct BattleObjectTableFloatPairObject {
     u8 padding_00[0x24];
-    Fn80018764Data *data_24;
-} Fn80018764Object;
+    BattleObjectTableFloatPairData *data_24;
+} BattleObjectTableFloatPairObject;
 
 extern f32 battle_setup[];
 
-void battle_object_table_float_pair(Fn80018764Object *object, f32 *first, f32 *second) {
+void battle_object_table_float_pair(BattleObjectTableFloatPairObject *object, f32 *first, f32 *second) {
     s16 index;
 
     if (object == 0) {

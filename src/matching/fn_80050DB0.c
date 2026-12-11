@@ -4,7 +4,7 @@ typedef signed int s32;
 typedef unsigned char u8;
 typedef unsigned int u32;
 
-typedef struct Fn80050DB0Data {
+typedef struct BattleCommandTimedActorSelectionTaskData {
     u8 pad_00[0x6];
     s16 flags_06;
     u8 pad_08[0x8];
@@ -16,52 +16,52 @@ typedef struct Fn80050DB0Data {
     u8 mode_18;
     u8 pad_19[0x3];
     u32 flags_1C;
-} Fn80050DB0Data;
+} BattleCommandTimedActorSelectionTaskData;
 
-typedef struct Fn80050DB0Payload {
+typedef struct BattleCommandTimedActorSelectionTaskPayload {
     s16 timer_00;
     u8 pad_02[0x2];
     void *owner_04;
-    Fn80050DB0Data *data_08;
-} Fn80050DB0Payload;
+    BattleCommandTimedActorSelectionTaskData *data_08;
+} BattleCommandTimedActorSelectionTaskPayload;
 
-typedef struct Fn80050DB0Node {
+typedef struct BattleCommandTimedActorSelectionTaskNode {
     u8 pad_00[0x18];
     u8 flags_18;
     u8 state_19;
     u8 pad_1A[0xA];
-    Fn80050DB0Payload *payload_24;
-} Fn80050DB0Node;
+    BattleCommandTimedActorSelectionTaskPayload *payload_24;
+} BattleCommandTimedActorSelectionTaskNode;
 
-typedef struct Fn80050DB0OwnerArg {
+typedef struct BattleCommandTimedActorSelectionTaskOwnerArg {
     u8 pad_00[0x30];
     void *value_30;
-} Fn80050DB0OwnerArg;
+} BattleCommandTimedActorSelectionTaskOwnerArg;
 
-typedef struct Fn80050DB0Inner {
+typedef struct BattleCommandTimedActorSelectionTaskInner {
     u8 pad_00[0x10];
-    Fn80050DB0OwnerArg *arg_10;
+    BattleCommandTimedActorSelectionTaskOwnerArg *arg_10;
     u8 pad_14[0x38];
     void *context_4C;
-} Fn80050DB0Inner;
+} BattleCommandTimedActorSelectionTaskInner;
 
-typedef struct Fn80050DB0Owner {
+typedef struct BattleCommandTimedActorSelectionTaskOwner {
     u8 pad_00[0x24];
-    Fn80050DB0Inner *inner_24;
-} Fn80050DB0Owner;
+    BattleCommandTimedActorSelectionTaskInner *inner_24;
+} BattleCommandTimedActorSelectionTaskOwner;
 
-typedef struct Fn80050DB0Entry {
+typedef struct BattleCommandTimedActorSelectionTaskEntry {
     u8 pad_00[0x24];
-    Fn80050DB0Inner *inner_24;
-} Fn80050DB0Entry;
+    BattleCommandTimedActorSelectionTaskInner *inner_24;
+} BattleCommandTimedActorSelectionTaskEntry;
 
-typedef struct Fn80050DB0Context {
+typedef struct BattleCommandTimedActorSelectionTaskContext {
     s8 id_00;
     u8 pad_01[0xEB];
     u32 flags_EC;
-} Fn80050DB0Context;
+} BattleCommandTimedActorSelectionTaskContext;
 
-typedef struct Fn80050DB0Global {
+typedef struct BattleCommandTimedActorSelectionTaskGlobal {
     u8 pad_00[0x10];
     void *arg_10;
     u8 pad_14[0x16C];
@@ -71,24 +71,24 @@ typedef struct Fn80050DB0Global {
     s32 pending_1C4;
     u8 pad_1C8[0x4];
     u32 flags_1CC;
-} Fn80050DB0Global;
+} BattleCommandTimedActorSelectionTaskGlobal;
 
-typedef struct Fn80050DB0ScratchContext {
+typedef struct BattleCommandTimedActorSelectionTaskScratchContext {
     u8 pad_00[0xEC];
     u32 flags_EC;
-} Fn80050DB0ScratchContext;
+} BattleCommandTimedActorSelectionTaskScratchContext;
 
-typedef struct Fn80050DB0Sequence {
+typedef struct BattleCommandTimedActorSelectionTaskSequence {
     u8 pad_00[0x8];
     u32 flags_08;
     u8 pad_0C[0xC];
     s32 status_18;
     float progress_1C;
-} Fn80050DB0Sequence;
+} BattleCommandTimedActorSelectionTaskSequence;
 
-extern Fn80050DB0Sequence battle_stage_state;
-extern Fn80050DB0Entry *battle_character_tasks[12];
-extern Fn80050DB0Global battle_state;
+extern BattleCommandTimedActorSelectionTaskSequence battle_stage_state;
+extern BattleCommandTimedActorSelectionTaskEntry *battle_character_tasks[12];
+extern BattleCommandTimedActorSelectionTaskGlobal battle_state;
 
 extern void battle_mld_add_reference(s32 arg0);
 extern void battle_mld_file_id_release(s32 arg0);
@@ -100,17 +100,17 @@ extern void battle_actor_resolve_queued_actions_second(void *object);
 extern void battle_character_finish_history_entry(void *object);
 extern void battle_command_task_abort_check(void *object, void *state);
 
-void battle_command_timed_actor_selection_task(Fn80050DB0Node *node)
+void battle_command_timed_actor_selection_task(BattleCommandTimedActorSelectionTaskNode *node)
 {
-    Fn80050DB0Entry *entry;
-    Fn80050DB0Payload *payload = node->payload_24;
+    BattleCommandTimedActorSelectionTaskEntry *entry;
+    BattleCommandTimedActorSelectionTaskPayload *payload = node->payload_24;
     s8 i;
-    Fn80050DB0Context *entry_context;
-    Fn80050DB0Context *owner_context;
+    BattleCommandTimedActorSelectionTaskContext *entry_context;
+    BattleCommandTimedActorSelectionTaskContext *owner_context;
     s32 matched;
 
-    owner_context = (Fn80050DB0Context *)
-        ((Fn80050DB0Owner *)payload->owner_04)->inner_24->context_4C;
+    owner_context = (BattleCommandTimedActorSelectionTaskContext *)
+        ((BattleCommandTimedActorSelectionTaskOwner *)payload->owner_04)->inner_24->context_4C;
 
     switch (node->state_19) {
     case 0:
@@ -133,7 +133,7 @@ void battle_command_timed_actor_selection_task(Fn80050DB0Node *node)
                 continue;
             }
             matched = 0;
-            entry_context = (Fn80050DB0Context *)entry->inner_24->context_4C;
+            entry_context = (BattleCommandTimedActorSelectionTaskContext *)entry->inner_24->context_4C;
             switch (payload->data_08->selector_16) {
             case 0:
                 if (battle_characters_on_opposite_sides(entry_context->id_00,
@@ -168,12 +168,12 @@ void battle_command_timed_actor_selection_task(Fn80050DB0Node *node)
             }
             if (matched != 0) {
                 if (node->state_19 == 3 || node->state_19 == 5) {
-                    Fn80050DB0Data *data = payload->data_08;
+                    BattleCommandTimedActorSelectionTaskData *data = payload->data_08;
 
                     if ((data->flags_1C & 0x20000000u) != 0) {
                         battle_match_dispatch_temporary_selectors(entry, data->second_12,
                                     (s16)(data->first_14 + 0x12C),
-                                    ((Fn80050DB0Owner *)payload->owner_04)
+                                    ((BattleCommandTimedActorSelectionTaskOwner *)payload->owner_04)
                                         ->inner_24->arg_10->value_30);
                     } else if ((data->flags_1C & 0x8000u) != 0) {
                         if ((data->flags_1C & 0x10u) != 0) {

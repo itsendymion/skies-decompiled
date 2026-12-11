@@ -3,12 +3,12 @@ typedef signed int s32;
 typedef unsigned char u8;
 typedef unsigned int u32;
 
-typedef struct Fn800840BCState {
+typedef struct BattleBoardBuildCollisionGridState {
     u8 pad_00[0x24];
     u8 *cells_24;
-} Fn800840BCState;
+} BattleBoardBuildCollisionGridState;
 
-extern Fn800840BCState battle_stage_state;
+extern BattleBoardBuildCollisionGridState battle_stage_state;
 extern u8 *board_grid;
 extern u8 *board_grid_empty;
 

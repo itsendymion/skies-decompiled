@@ -5,24 +5,24 @@ typedef unsigned short u16;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn800F78C0Record {
+typedef struct StandingActorIdleLoopRecord {
     u8 pad_00[0x38];
     u32 word_38;
-} Fn800F78C0Record;
+} StandingActorIdleLoopRecord;
 
-typedef struct Fn800F78C0List {
+typedef struct StandingActorIdleLoopList {
     s32 count_00;
     void *items_04[1];
-} Fn800F78C0List;
+} StandingActorIdleLoopList;
 
-typedef struct Fn800F78C0Controller {
+typedef struct StandingActorIdleLoopController {
     u8 pad_00[0x10];
-    Fn800F78C0Record *record_10;
+    StandingActorIdleLoopRecord *record_10;
     u8 pad_14[8];
-    Fn800F78C0List *list_1C;
-} Fn800F78C0Controller;
+    StandingActorIdleLoopList *list_1C;
+} StandingActorIdleLoopController;
 
-typedef struct Fn800F78C0Route {
+typedef struct StandingActorIdleLoopRoute {
     u8 pad_000[0xE8];
     u32 current_E8;
     u8 pad_0EC[4];
@@ -43,28 +43,28 @@ typedef struct Fn800F78C0Route {
     f32 f_1A4;
     f32 f_1A8;
     u8 pad_1AC[0x1C];
-    Fn800F78C0Controller *controller_1C8;
+    StandingActorIdleLoopController *controller_1C8;
     u8 pad_1CC[0x50];
     u8 kind_21C;
-} Fn800F78C0Route;
+} StandingActorIdleLoopRoute;
 
 extern const f32 lbl_80349A28;
 extern const f32 lbl_80349A50;
 extern const f32 lbl_80349A68;
 
-extern s32 controller_table_nonempty(Fn800F78C0Route *route);
-extern s32 route_parameter_count_at_least(Fn800F78C0Route *route, s32 id);
-extern void actor_record_motion_restart(Fn800F78C0Route *route, u32 index);
-extern f32 route_table_value_fraction_twin(Fn800F78C0Route *route, s32 id);
-extern u32 actor_record_motion_entry(Fn800F78C0Route *route, u32 kind);
-extern void route_object_clear_draw_state(Fn800F78C0Route *route);
-extern void follower_place_beside_ship(Fn800F78C0Route *route);
-extern void route_object_draw_with_textures(Fn800F78C0Route *route);
-extern void route_object_draw_by_state(Fn800F78C0Route *route);
+extern s32 controller_table_nonempty(StandingActorIdleLoopRoute *route);
+extern s32 route_parameter_count_at_least(StandingActorIdleLoopRoute *route, s32 id);
+extern void actor_record_motion_restart(StandingActorIdleLoopRoute *route, u32 index);
+extern f32 route_table_value_fraction_twin(StandingActorIdleLoopRoute *route, s32 id);
+extern u32 actor_record_motion_entry(StandingActorIdleLoopRoute *route, u32 kind);
+extern void route_object_clear_draw_state(StandingActorIdleLoopRoute *route);
+extern void follower_place_beside_ship(StandingActorIdleLoopRoute *route);
+extern void route_object_draw_with_textures(StandingActorIdleLoopRoute *route);
+extern void route_object_draw_by_state(StandingActorIdleLoopRoute *route);
 extern s32 game_rand(void);
 extern s32 fn_8025A1A4(f32 value);
 
-static inline u8 current_kind(Fn800F78C0Route *route)
+static inline u8 current_kind(StandingActorIdleLoopRoute *route)
 {
     u8 kind = 1;
 
@@ -74,7 +74,7 @@ static inline u8 current_kind(Fn800F78C0Route *route)
     return kind;
 }
 
-static inline s32 is_ready(Fn800F78C0Route *route)
+static inline s32 is_ready(StandingActorIdleLoopRoute *route)
 {
     s32 ready = 0;
 
@@ -84,7 +84,7 @@ static inline s32 is_ready(Fn800F78C0Route *route)
     return ready;
 }
 
-static inline void refresh(Fn800F78C0Route *route)
+static inline void refresh(StandingActorIdleLoopRoute *route)
 {
     if (route != 0) {
         if (route_parameter_count_at_least(route, 0xE) != 0 && route->controller_1C8->record_10->word_38 == 0) {
@@ -101,7 +101,7 @@ static inline void refresh(Fn800F78C0Route *route)
     }
 }
 
-static inline void restore(Fn800F78C0Route *route)
+static inline void restore(StandingActorIdleLoopRoute *route)
 {
     if (route != 0) {
         if (route->target_F0 == route->current_E8) {
@@ -112,7 +112,7 @@ static inline void restore(Fn800F78C0Route *route)
     }
 }
 
-static inline void set_kind(Fn800F78C0Route *route, u8 kind)
+static inline void set_kind(StandingActorIdleLoopRoute *route, u8 kind)
 {
     if (route != 0) {
         route->kind_170 = kind;
@@ -120,7 +120,7 @@ static inline void set_kind(Fn800F78C0Route *route, u8 kind)
     }
 }
 
-static inline void resume(Fn800F78C0Route *route)
+static inline void resume(StandingActorIdleLoopRoute *route)
 {
     u8 kind;
 
@@ -138,7 +138,7 @@ static inline void resume(Fn800F78C0Route *route)
     }
 }
 
-void standing_actor_idle_loop(Fn800F78C0Route *route)
+void standing_actor_idle_loop(StandingActorIdleLoopRoute *route)
 {
     u8 chosen;
 
@@ -180,7 +180,7 @@ void standing_actor_idle_loop(Fn800F78C0Route *route)
                     s32 available = limit > 5 ? 5 : limit;
                     if (available > 0) {
                         u8 *list;
-                        Fn800F78C0Controller *controller;
+                        StandingActorIdleLoopController *controller;
                         s32 last;
                         u8 index;
 

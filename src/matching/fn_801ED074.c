@@ -12,25 +12,25 @@ typedef struct Vec3f {
     f32 z;
 } Vec3f;
 
-typedef struct Fn801ED074Rotation {
+typedef struct FieldPuzzleLeadPlanWanderFixedRotation {
     s32 x;
     s32 y;
     s32 z;
-} Fn801ED074Rotation;
+} FieldPuzzleLeadPlanWanderFixedRotation;
 
-typedef struct Fn801ED074Profile {
+typedef struct FieldPuzzleLeadPlanWanderFixedProfile {
     u8 pad_00[0x2C];
     u32 range_2C;
-} Fn801ED074Profile;
+} FieldPuzzleLeadPlanWanderFixedProfile;
 
-typedef struct Fn801ED074Inner {
+typedef struct FieldPuzzleLeadPlanWanderFixedInner {
     u8 pad_00[0x10];
-    Fn801ED074Profile *profile_10;
+    FieldPuzzleLeadPlanWanderFixedProfile *profile_10;
     u8 pad_14[0x30];
     Vec3f position_44;
-} Fn801ED074Inner;
+} FieldPuzzleLeadPlanWanderFixedInner;
 
-typedef struct Fn801ED074Object {
+typedef struct FieldPuzzleLeadPlanWanderFixedObject {
     u8 pad_000[0x38];
     Vec3f position_38;
     u8 pad_044[0x18];
@@ -42,7 +42,7 @@ typedef struct Fn801ED074Object {
     u8 pad_16A[0x6];
     u16 route_170;
     u8 pad_172[0x56];
-    Fn801ED074Inner *inner_1C8;
+    FieldPuzzleLeadPlanWanderFixedInner *inner_1C8;
     u8 pad_1CC[0x30];
     s16 timer_1FC;
     s16 timer_1FE;
@@ -51,7 +51,7 @@ typedef struct Fn801ED074Object {
     u8 pad_210[0xC];
     u8 route_21C;
     u8 mode_21D;
-} Fn801ED074Object;
+} FieldPuzzleLeadPlanWanderFixedObject;
 
 extern const f32 lbl_8034C020;
 extern const f32 lbl_8034C028;
@@ -60,14 +60,14 @@ extern const f32 lbl_8034C110;
 
 extern f32 points_distance(const Vec3f *left, const Vec3f *right);
 extern s32 game_rand(void);
-extern void actor_record_motion_restart(Fn801ED074Object *object, u32 index);
-extern s32 route_parameter_count_at_least(Fn801ED074Object *object, s32 id);
-extern void record_rotation_between_points(Vec3f *from, Vec3f *to, Fn801ED074Rotation *output);
-extern void actor_record_rotation_angles(Fn801ED074Object *object, Fn801ED074Rotation *output);
-extern s32 actor_pick_direction_near(Fn801ED074Object *object, unsigned int octant, s32 flag);
-extern s32 actor_pick_direction_adjacent(Fn801ED074Object *object, u8 octant);
+extern void actor_record_motion_restart(FieldPuzzleLeadPlanWanderFixedObject *object, u32 index);
+extern s32 route_parameter_count_at_least(FieldPuzzleLeadPlanWanderFixedObject *object, s32 id);
+extern void record_rotation_between_points(Vec3f *from, Vec3f *to, FieldPuzzleLeadPlanWanderFixedRotation *output);
+extern void actor_record_rotation_angles(FieldPuzzleLeadPlanWanderFixedObject *object, FieldPuzzleLeadPlanWanderFixedRotation *output);
+extern s32 actor_pick_direction_near(FieldPuzzleLeadPlanWanderFixedObject *object, unsigned int octant, s32 flag);
+extern s32 actor_pick_direction_adjacent(FieldPuzzleLeadPlanWanderFixedObject *object, u8 octant);
 
-static inline void fn_801ED074_set_route(Fn801ED074Object *object, u16 index) {
+static inline void fn_801ED074_set_route(FieldPuzzleLeadPlanWanderFixedObject *object, u16 index) {
     if (object == 0) {
         return;
     }
@@ -75,7 +75,7 @@ static inline void fn_801ED074_set_route(Fn801ED074Object *object, u16 index) {
     actor_record_motion_restart(object, object->route_170);
 }
 
-static inline void fn_801ED074_change_route(Fn801ED074Object *object, u16 index) {
+static inline void fn_801ED074_change_route(FieldPuzzleLeadPlanWanderFixedObject *object, u16 index) {
     if (object == 0) {
         return;
     }
@@ -84,7 +84,7 @@ static inline void fn_801ED074_change_route(Fn801ED074Object *object, u16 index)
     }
 }
 
-static inline void fn_801ED074_restart(Fn801ED074Object *object, u16 index) {
+static inline void fn_801ED074_restart(FieldPuzzleLeadPlanWanderFixedObject *object, u16 index) {
     if (object == 0) {
         return;
     }
@@ -97,15 +97,15 @@ static inline void fn_801ED074_restart(Fn801ED074Object *object, u16 index) {
     fn_801ED074_change_route(object, index);
 }
 
-static inline void fn_801ED074_look(Fn801ED074Object *object, Fn801ED074Inner *inner,
-                                    Fn801ED074Rotation *output) {
+static inline void fn_801ED074_look(FieldPuzzleLeadPlanWanderFixedObject *object, FieldPuzzleLeadPlanWanderFixedInner *inner,
+                                    FieldPuzzleLeadPlanWanderFixedRotation *output) {
     if (object != 0 && inner != 0 && output != 0) {
         record_rotation_between_points(&object->position_38, &inner->position_44, output);
     }
 }
 
-static inline u8 fn_801ED074_octant(Fn801ED074Object *object, s32 target) {
-    Fn801ED074Rotation rotation;
+static inline u8 fn_801ED074_octant(FieldPuzzleLeadPlanWanderFixedObject *object, s32 target) {
+    FieldPuzzleLeadPlanWanderFixedRotation rotation;
     s8 sector;
     s32 octant;
     u8 result;
@@ -123,8 +123,8 @@ static inline u8 fn_801ED074_octant(Fn801ED074Object *object, s32 target) {
     return result;
 }
 
-static inline u8 fn_801ED074_octant_toward(Fn801ED074Object *object, Fn801ED074Inner *inner) {
-    Fn801ED074Rotation look;
+static inline u8 fn_801ED074_octant_toward(FieldPuzzleLeadPlanWanderFixedObject *object, FieldPuzzleLeadPlanWanderFixedInner *inner) {
+    FieldPuzzleLeadPlanWanderFixedRotation look;
     u8 result;
 
     result = 0;
@@ -135,8 +135,8 @@ static inline u8 fn_801ED074_octant_toward(Fn801ED074Object *object, Fn801ED074I
     return result;
 }
 
-static inline s32 fn_801ED074_yaw(Fn801ED074Object *object, u8 octant) {
-    Fn801ED074Rotation rotation;
+static inline s32 fn_801ED074_yaw(FieldPuzzleLeadPlanWanderFixedObject *object, u8 octant) {
+    FieldPuzzleLeadPlanWanderFixedRotation rotation;
     s32 result;
 
     result = 0;
@@ -148,7 +148,7 @@ static inline s32 fn_801ED074_yaw(Fn801ED074Object *object, u8 octant) {
     return result;
 }
 
-static inline u16 fn_801ED074_turn(Fn801ED074Object *object, s32 result, u8 mode) {
+static inline u16 fn_801ED074_turn(FieldPuzzleLeadPlanWanderFixedObject *object, s32 result, u8 mode) {
     struct TurnState {
         u16 state;
         u8 octant;
@@ -170,7 +170,7 @@ static inline u16 fn_801ED074_turn(Fn801ED074Object *object, s32 result, u8 mode
     return turn.state;
 }
 
-static inline u8 fn_801ED074_pick(Fn801ED074Object *object) {
+static inline u8 fn_801ED074_pick(FieldPuzzleLeadPlanWanderFixedObject *object) {
     u8 index;
 
     index = 0;
@@ -180,7 +180,7 @@ static inline u8 fn_801ED074_pick(Fn801ED074Object *object) {
     return index;
 }
 
-static inline s32 fn_801ED074_should_chase(Fn801ED074Object *object) {
+static inline s32 fn_801ED074_should_chase(FieldPuzzleLeadPlanWanderFixedObject *object) {
     struct RouteLimitQuery {
         s32 ready;
         s32 chase;
@@ -205,7 +205,7 @@ static inline s32 fn_801ED074_should_chase(Fn801ED074Object *object) {
     return query.chase;
 }
 
-static inline s32 fn_801ED074_chase_target(Fn801ED074Object *object) {
+static inline s32 fn_801ED074_chase_target(FieldPuzzleLeadPlanWanderFixedObject *object) {
     s32 result;
 
     result = 8;
@@ -215,7 +215,7 @@ static inline s32 fn_801ED074_chase_target(Fn801ED074Object *object) {
     return result;
 }
 
-static inline s32 fn_801ED074_wander_target(Fn801ED074Object *object) {
+static inline s32 fn_801ED074_wander_target(FieldPuzzleLeadPlanWanderFixedObject *object) {
     /* No prototype is in scope for this call: the octant is promoted to int
        (zero-extended after the object argument), unlike the call in the caller. */
     extern s32 actor_pick_direction_adjacent();
@@ -228,7 +228,7 @@ static inline s32 fn_801ED074_wander_target(Fn801ED074Object *object) {
     return result;
 }
 
-u16 field_puzzle_lead_plan_wander_fixed(Fn801ED074Object *object, s32 force) {
+u16 field_puzzle_lead_plan_wander_fixed(FieldPuzzleLeadPlanWanderFixedObject *object, s32 force) {
     f32 distance;
     u8 index;
     s32 chase;

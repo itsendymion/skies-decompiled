@@ -4,12 +4,12 @@ typedef signed int s32;
 typedef unsigned char u8;
 typedef unsigned int u32;
 
-typedef struct Fn80178BC8Owner {
+typedef struct CommandColumnRebuildPageOwner {
     u8 pad_00[0x24];
     u8 **slot_24;
-} Fn80178BC8Owner;
+} CommandColumnRebuildPageOwner;
 
-typedef struct Fn80178BC8Item {
+typedef struct CommandColumnRebuildPageItem {
     u8 flags;
     s8 kind;
     u8 pad_02[2];
@@ -19,22 +19,22 @@ typedef struct Fn80178BC8Item {
     s16 value_0a;
     void *definition;
     void *record_10;
-} Fn80178BC8Item;
+} CommandColumnRebuildPageItem;
 
-typedef struct Fn80178BC8Menu {
+typedef struct CommandColumnRebuildPageMenu {
     s32 selected;
     s32 category;
     u8 selector;
     u8 status;
     u8 field_0a;
     u8 pad_0b[5];
-    Fn80178BC8Item items_10[6];
-} Fn80178BC8Menu;
+    CommandColumnRebuildPageItem items_10[6];
+} CommandColumnRebuildPageMenu;
 
 extern u8 *menu_screen_table[];
 extern u8 menu_page_records[];
 extern s8 game_progress[];
-extern Fn80178BC8Owner *field_menu_root;
+extern CommandColumnRebuildPageOwner *field_menu_root;
 extern const float lbl_8034AF7C;
 extern const float lbl_8034AF84;
 extern const float lbl_8034AFB4;
@@ -46,7 +46,7 @@ extern void panel_record_reset_to_upper(void *record);
 extern void command_column_reset_for_member(void);
 extern void command_column_mark_nodes_ready(void);
 extern void command_list_entry_init(void *record, s8 selected, s8 index, s8 flag, s8 mode);
-extern void inventory_query_run(Fn80178BC8Menu *menu, s8 selector, int value, int flags, int mode);
+extern void inventory_query_run(CommandColumnRebuildPageMenu *menu, s8 selector, int value, int flags, int mode);
 extern void field_menu_set_help_text(void *record);
 
 void command_column_rebuild_page(void)
@@ -58,7 +58,7 @@ void command_column_rebuild_page(void)
     u8 *entry;
     s32 i;
     u8 *record;
-    Fn80178BC8Menu menu;
+    CommandColumnRebuildPageMenu menu;
 
     global = menu_page_records;
     state = field_menu_root->slot_24[0];

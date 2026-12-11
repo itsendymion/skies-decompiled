@@ -5,12 +5,12 @@ typedef unsigned short u16;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn802A6398Color {
+typedef struct ChunkGpuWalkStripsSimpleLight2Color {
     u8 r;
     u8 g;
     u8 b;
     u8 a;
-} Fn802A6398Color;
+} ChunkGpuWalkStripsSimpleLight2Color;
 
 typedef struct DrawInputs {
     u32 kind;

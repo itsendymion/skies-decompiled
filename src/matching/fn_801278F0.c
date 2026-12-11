@@ -3,14 +3,14 @@ typedef signed char s8;
 typedef signed short s16;
 typedef signed int s32;
 
-typedef struct Fn801278F0Child {
+typedef struct ShipSelectorRaiseHitCuesChild {
     u8 pad_00[0x24];
     s32 field_24;
-} Fn801278F0Child;
+} ShipSelectorRaiseHitCuesChild;
 
-typedef struct Fn801278F0State {
+typedef struct ShipSelectorRaiseHitCuesState {
     u8 pad_00[0x08];
-    Fn801278F0Child *child_08;
+    ShipSelectorRaiseHitCuesChild *child_08;
     u8 pad_0C[0x30];
     s16 count_3C;
     s16 count_3E;
@@ -18,24 +18,24 @@ typedef struct Fn801278F0State {
     s32 first_2E4;
     u8 pad_2E8[0x08];
     s32 second_2F0;
-} Fn801278F0State;
+} ShipSelectorRaiseHitCuesState;
 
-typedef struct Fn801278F0Output {
+typedef struct ShipSelectorRaiseHitCuesOutput {
     u8 pad_00[0x10];
     s8 code_10;
     u8 value_11;
     u8 pad_12[0x04];
     u8 active_16;
-} Fn801278F0Output;
+} ShipSelectorRaiseHitCuesOutput;
 
-typedef struct Fn801278F0Global {
+typedef struct ShipSelectorRaiseHitCuesGlobal {
     u8 pad_00[0x4C];
     int field_4C;
-} Fn801278F0Global;
+} ShipSelectorRaiseHitCuesGlobal;
 
-extern Fn801278F0Global *ship_route_entry;
+extern ShipSelectorRaiseHitCuesGlobal *ship_route_entry;
 
-void ship_selector_raise_hit_cues(Fn801278F0State *state, Fn801278F0Output *output) {
+void ship_selector_raise_hit_cues(ShipSelectorRaiseHitCuesState *state, ShipSelectorRaiseHitCuesOutput *output) {
     if (state->first_2E4 != 0) {
         state->count_3C++;
         if (ship_route_entry->field_4C == 0) {

@@ -70,8 +70,8 @@ extern void battle_character_scaled_position(Vec3f *current, s32 kind, f32 value
 extern void battle_character_last_node_position(void *source, Vec3f *previous);
 extern void battle_vector_copy(Vec3f *source, Vec3f *destination);
 extern void direction_angles_from_a_to_b(Vec3f *angles, Vec3f *previous, Vec3f *current);
-extern void battle_actors_limit_speed_overwrite(s8 kind, s32 mode);
-extern void battle_actor_stop(s32 kind, s32 mode);
+extern void battle_characters_set_fade_near_eye(s8 kind, s32 mode);
+extern void battle_character_unfade(s32 kind, s32 mode);
 extern void battle_status_window_reset_forward(void);
 extern void battle_status_window_show_or_hide_gated(s8 kind, s32 mode);
 
@@ -128,14 +128,14 @@ void battle_camera_action_look_at(Object *object) {
 
         direction_angles_from_a_to_b(&object->first_2C, &object->second_38,
                     &object->position_20);
-        battle_actors_limit_speed_overwrite(source_state->kind_00, -1);
+        battle_characters_set_fade_near_eye(source_state->kind_00, -1);
         if (!(object->state_178->flags_10 & 0x10000000)) {
             battle_status_window_reset_forward();
         }
         object->phase_10E = 1;
         /* fall through */
     case 1:
-        battle_actors_limit_speed_overwrite(source_state->kind_00, -1);
+        battle_characters_set_fade_near_eye(source_state->kind_00, -1);
         if (object->state_178->flags_10 & 0x20000000) {
             battle_character_scaled_position(&object->position_20, source_state->kind_00,
                         object->value_D8, scale);
@@ -163,5 +163,5 @@ void battle_camera_action_look_at(Object *object) {
         break;
     }
 
-    battle_actor_stop(source_state->kind_00, 0);
+    battle_character_unfade(source_state->kind_00, 0);
 }

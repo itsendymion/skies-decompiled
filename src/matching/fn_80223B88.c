@@ -5,45 +5,45 @@ typedef signed short s16;
 typedef signed int s32;
 typedef float f32;
 
-typedef struct CollisionObject80223B88 {
+typedef struct GroundPoolRegisterCollisionObject {
     u32 tag_00;
     u32 index_04;
     u8 pad_08[8];
     u8 data_10[1];
-} CollisionObject80223B88;
+} GroundPoolRegisterCollisionObject;
 
-typedef struct ObjectList80223B88 {
+typedef struct GroundPoolRegisterObjectList {
     u32 count;
-    CollisionObject80223B88 *objects[1];
-} ObjectList80223B88;
+    GroundPoolRegisterCollisionObject *objects[1];
+} GroundPoolRegisterObjectList;
 
-typedef struct InputRecord80223B88 {
+typedef struct GroundPoolRegisterInputRecord {
     u8 pad_00[4];
     u32 selector_04;
     u8 pad_08[0x10];
-    ObjectList80223B88 *list_18;
+    GroundPoolRegisterObjectList *list_18;
     u8 pad_1C[0x28];
     f32 position_44[3];
     f32 angle_50[3];
     f32 extent_5C[3];
-} InputRecord80223B88;
+} GroundPoolRegisterInputRecord;
 
-typedef struct Input80223B88 {
+typedef struct GroundPoolRegisterInput {
     s32 count;
-    InputRecord80223B88 *records;
-} Input80223B88;
+    GroundPoolRegisterInputRecord *records;
+} GroundPoolRegisterInput;
 
-typedef struct Entry80223B88 {
+typedef struct GroundPoolRegisterEntry {
     void *data_00;
     s16 kind_04;
     s16 index_06;
-} Entry80223B88;
+} GroundPoolRegisterEntry;
 
-typedef struct Resource80223B88 {
+typedef struct GroundPoolRegisterResource {
     s32 index_00;
     s16 first_04;
     s16 field_06;
-    Entry80223B88 *entries_08;
+    GroundPoolRegisterEntry *entries_08;
     s32 field_0C;
     f32 value_10;
     s32 field_14;
@@ -61,36 +61,36 @@ typedef struct Resource80223B88 {
     s16 links_6C[0x10];
     s16 link_count_8C;
     u16 selector_8E;
-} Resource80223B88;
+} GroundPoolRegisterResource;
 
-typedef struct PoolEntry80223B88 {
-    Resource80223B88 *resources_00;
-    Entry80223B88 *allocation_04;
+typedef struct GroundPoolRegisterPoolEntry {
+    GroundPoolRegisterResource *resources_00;
+    GroundPoolRegisterEntry *allocation_04;
     u16 selector_08;
     s16 count_0A;
     s16 entry_count_0C;
     s16 field_0E;
-} PoolEntry80223B88;
+} GroundPoolRegisterPoolEntry;
 
 extern s16 collision_pools_registered;
 extern s16 collision_pool_count;
-extern PoolEntry80223B88 *collision_pool_table;
+extern GroundPoolRegisterPoolEntry *collision_pool_table;
 extern const f32 lbl_8034C5A8;
 extern const f32 lbl_8034C5AC;
 extern const char lbl_802D95EC[];
 
-extern void *model_file_chunk_word4(CollisionObject80223B88 *object);
-extern s32 model_file_chunk_kind(CollisionObject80223B88 *object);
+extern void *model_file_chunk_word4(GroundPoolRegisterCollisionObject *object);
+extern s32 model_file_chunk_kind(GroundPoolRegisterCollisionObject *object);
 extern void debug_print_compiled_out(const char *format, ...);
 extern void *arena_allocate_tracked(u32 size);
 extern void arena_free_list0_clone(void *memory);
-extern s32 collision_chunk_listed_earlier(InputRecord80223B88 *records, CollisionObject80223B88 *object,
+extern s32 collision_chunk_listed_earlier(GroundPoolRegisterInputRecord *records, GroundPoolRegisterCollisionObject *object,
                        s32 record_count, s32 object_count);
 
-static inline s16 register_pool(PoolEntry80223B88 *registration)
+static inline s16 register_pool(GroundPoolRegisterPoolEntry *registration)
 {
     s32 first_empty;
-    PoolEntry80223B88 *entry;
+    GroundPoolRegisterPoolEntry *entry;
     s32 i;
     first_empty = -1;
     entry = collision_pool_table;
@@ -113,28 +113,28 @@ static inline s16 register_pool(PoolEntry80223B88 *registration)
 static inline void *allocate_records(s16 unique, s32 other, s16 rows)
 {
     u32 size;
-    size = unique * sizeof(Entry80223B88);
+    size = unique * sizeof(GroundPoolRegisterEntry);
     size += other * 0x1Cu;
-    size += rows * sizeof(Resource80223B88);
+    size += rows * sizeof(GroundPoolRegisterResource);
     return arena_allocate_tracked(size);
 }
 
-static inline void fill_pool(PoolEntry80223B88 *pool, u32 selector, Input80223B88 *input,
-                             InputRecord80223B88 *base, Entry80223B88 *allocation, s16 rows, s16 unique,
+static inline void fill_pool(GroundPoolRegisterPoolEntry *pool, u32 selector, GroundPoolRegisterInput *input,
+                             GroundPoolRegisterInputRecord *base, GroundPoolRegisterEntry *allocation, s16 rows, s16 unique,
                              s32 other)
 {
-    Resource80223B88 *output;
+    GroundPoolRegisterResource *output;
     s32 nonnull;
     s32 j;
     s32 i;
     s16 index;
-    Entry80223B88 *cursor;
-    Entry80223B88 *scratch;
-    InputRecord80223B88 *record;
-    CollisionObject80223B88 **object;
-    ObjectList80223B88 *list;
+    GroundPoolRegisterEntry *cursor;
+    GroundPoolRegisterEntry *scratch;
+    GroundPoolRegisterInputRecord *record;
+    GroundPoolRegisterCollisionObject **object;
+    GroundPoolRegisterObjectList *list;
     s32 type;
-    output = (Resource80223B88 *)((u8 *)&allocation[unique] + other * 0x1C);
+    output = (GroundPoolRegisterResource *)((u8 *)&allocation[unique] + other * 0x1C);
     pool->count_0A = rows;
     pool->allocation_04 = allocation;
     pool->resources_00 = output;
@@ -152,7 +152,7 @@ static inline void fill_pool(PoolEntry80223B88 *pool, u32 selector, Input80223B8
                 if (*object != 0) {
                     nonnull++;
                     if (model_file_chunk_word4(*object) == (void *)-1) {
-                        CollisionObject80223B88 *current;
+                        GroundPoolRegisterCollisionObject *current;
                         s16 kind;
                         type = model_file_chunk_kind(*object);
                         current = *object;
@@ -204,21 +204,21 @@ static inline void fill_pool(PoolEntry80223B88 *pool, u32 selector, Input80223B8
     }
 }
 
-s16 ground_pool_register(u32 selector, Input80223B88 *input)
+s16 ground_pool_register(u32 selector, GroundPoolRegisterInput *input)
 {
-    PoolEntry80223B88 registration;
+    GroundPoolRegisterPoolEntry registration;
     void *memory;
     s16 type;
     s16 result;
-    Entry80223B88 *allocation;
+    GroundPoolRegisterEntry *allocation;
     s32 i;
     s32 nonnull_count;
-    ObjectList80223B88 *list;
-    CollisionObject80223B88 **object;
+    GroundPoolRegisterObjectList *list;
+    GroundPoolRegisterCollisionObject **object;
     s32 j;
     s32 special_count;
-    InputRecord80223B88 *record;
-    InputRecord80223B88 *base;
+    GroundPoolRegisterInputRecord *record;
+    GroundPoolRegisterInputRecord *base;
     s16 group_count;
     s16 unique_count;
     group_count = 0;

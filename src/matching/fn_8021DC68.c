@@ -4,25 +4,25 @@ typedef unsigned int u32;
 typedef unsigned char u8;
 typedef float f32;
 
-typedef struct Fn8021DC68Context {
+typedef struct StatusWindowDrawGaugeContext {
     u32 words[10];
-} Fn8021DC68Context;
+} StatusWindowDrawGaugeContext;
 
-typedef struct Fn8021DC68Resource {
+typedef struct StatusWindowDrawGaugeResource {
     void *entries;
     u32 count;
-} Fn8021DC68Resource;
+} StatusWindowDrawGaugeResource;
 
-typedef struct Fn8021DC68Vertex {
+typedef struct StatusWindowDrawGaugeVertex {
     f32 x;
     f32 y;
     f32 z;
     f32 u;
     f32 v;
     u32 color;
-} Fn8021DC68Vertex;
+} StatusWindowDrawGaugeVertex;
 
-typedef struct Fn8021DC68Gauge {
+typedef struct StatusWindowDrawGaugeGauge {
     u8 pad_000[0x10];
     f32 x;
     f32 y;
@@ -31,7 +31,7 @@ typedef struct Fn8021DC68Gauge {
     f32 depth;
     u8 pad_174[4];
     u8 alpha;
-} Fn8021DC68Gauge;
+} StatusWindowDrawGaugeGauge;
 
 extern void *texture_name_prefixes[];
 extern const f32 lbl_8034C428;
@@ -71,28 +71,28 @@ extern const f32 lbl_8034C510;
 extern const f32 lbl_8034C514;
 extern const f32 lbl_8034C518;
 
-extern void draw_context_init_default(Fn8021DC68Context *context);
-extern int draw_context_push(const Fn8021DC68Context *context);
+extern void draw_context_init_default(StatusWindowDrawGaugeContext *context);
+extern int draw_context_push(const StatusWindowDrawGaugeContext *context);
 extern void draw_context_pop(int mode);
 extern void render_texture_select_list(void *resource);
 extern int status_window_find_texture_by_prefix(void *table, const signed char *name);
 extern void render_texture_bind_current_list(int index);
 extern double fn_802623AC(double value);
 extern f32 screen_depth_map_range(f32 value);
-extern void primitive_textured_strip_2d(Fn8021DC68Vertex *vertices, int count, int mode);
+extern void primitive_textured_strip_2d(StatusWindowDrawGaugeVertex *vertices, int count, int mode);
 
 #pragma fp_contract on
-void status_window_draw_gauge(Fn8021DC68Gauge *gauge, Fn8021DC68Resource *resource)
+void status_window_draw_gauge(StatusWindowDrawGaugeGauge *gauge, StatusWindowDrawGaugeResource *resource)
 {
-    Fn8021DC68Context context;
-    Fn8021DC68Vertex vertices[4];
+    StatusWindowDrawGaugeContext context;
+    StatusWindowDrawGaugeVertex vertices[4];
     u32 bar_color;
     s16 bar_x;
     s16 bar_y;
     s16 cover_y;
     s16 cover_x;
     int cover_bottom;
-    Fn8021DC68Vertex *cover_vertex;
+    StatusWindowDrawGaugeVertex *cover_vertex;
     int cover_i;
 
     draw_context_init_default(&context);
@@ -115,7 +115,7 @@ void status_window_draw_gauge(Fn8021DC68Gauge *gauge, Fn8021DC68Resource *resour
         int bottom;
         f32 depth;
         int i;
-        Fn8021DC68Vertex *vertex;
+        StatusWindowDrawGaugeVertex *vertex;
 
         x = (s16)gauge->x;
         y = (s16)gauge->y;
@@ -157,7 +157,7 @@ void status_window_draw_gauge(Fn8021DC68Gauge *gauge, Fn8021DC68Resource *resour
         f32 fill;
         f32 phase;
         f32 green;
-        Fn8021DC68Vertex *vertex;
+        StatusWindowDrawGaugeVertex *vertex;
         int i;
 
         fill = gauge->fill;

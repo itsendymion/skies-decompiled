@@ -3,7 +3,7 @@ typedef unsigned int u32;
 typedef int s32;
 typedef float f32;
 
-typedef struct Fn8011B6E0Data {
+typedef struct FadeWipeUpdateBoundsData {
     u32 flags_00;
     s32 width_04;
     u8 pad_08[4];
@@ -24,14 +24,14 @@ typedef struct Fn8011B6E0Data {
     u8 pad_70[0x10];
     f32 field_80;
     f32 field_84;
-} Fn8011B6E0Data;
+} FadeWipeUpdateBoundsData;
 
 extern const f32 lbl_80349F3C;
 extern const f32 lbl_80349F40;
 extern const f32 lbl_80349F58;
 extern void bspline_value_1d(void *resource, u32 mode, u32 channel, f32 *result, f32 frame);
 
-void fade_wipe_update_bounds(Fn8011B6E0Data *data) {
+void fade_wipe_update_bounds(FadeWipeUpdateBoundsData *data) {
     f32 ratio;
     f32 sample;
     f32 scale_x;

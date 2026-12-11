@@ -1,48 +1,48 @@
 typedef signed int s32;
 typedef float f32;
 
-typedef struct Vec3f802226A8 {
+typedef struct CollisionShapeToWorldVec3f {
     f32 x;
     f32 y;
     f32 z;
-} Vec3f802226A8;
+} CollisionShapeToWorldVec3f;
 
-typedef struct ShapeHeader802226A8 {
+typedef struct CollisionShapeToWorldShapeHeader {
     s32 kind_00;
-} ShapeHeader802226A8;
+} CollisionShapeToWorldShapeHeader;
 
-typedef struct BoxShape802226A8 {
+typedef struct CollisionShapeToWorldBoxShape {
     s32 kind_00;
-    Vec3f802226A8 points_04[8];
-    Vec3f802226A8 world_points_64[8];
-} BoxShape802226A8;
+    CollisionShapeToWorldVec3f points_04[8];
+    CollisionShapeToWorldVec3f world_points_64[8];
+} CollisionShapeToWorldBoxShape;
 
-typedef struct SphereShape802226A8 {
+typedef struct CollisionShapeToWorldSphereShape {
     s32 kind_00;
-    Vec3f802226A8 center_04;
+    CollisionShapeToWorldVec3f center_04;
     f32 radius_10;
-    Vec3f802226A8 world_center_14;
+    CollisionShapeToWorldVec3f world_center_14;
     f32 world_radius_20;
-} SphereShape802226A8;
+} CollisionShapeToWorldSphereShape;
 
-typedef struct CapsuleShape802226A8 {
+typedef struct CollisionShapeToWorldCapsuleShape {
     s32 kind_00;
-    Vec3f802226A8 start_04;
-    Vec3f802226A8 end_10;
+    CollisionShapeToWorldVec3f start_04;
+    CollisionShapeToWorldVec3f end_10;
     f32 radius_1C;
-    Vec3f802226A8 world_start_20;
-    Vec3f802226A8 world_end_2C;
+    CollisionShapeToWorldVec3f world_start_20;
+    CollisionShapeToWorldVec3f world_end_2C;
     f32 world_radius_38;
-} CapsuleShape802226A8;
+} CollisionShapeToWorldCapsuleShape;
 
 extern void render_matrix_scale(void *matrix, f32 x, f32 y, f32 z);
-extern void render_matrix_transform_point(void *matrix, Vec3f802226A8 *input, Vec3f802226A8 *output);
+extern void render_matrix_transform_point(void *matrix, CollisionShapeToWorldVec3f *input, CollisionShapeToWorldVec3f *output);
 
-void *collision_shape_to_world(void *matrix, Vec3f802226A8 *scale, void *shape)
+void *collision_shape_to_world(void *matrix, CollisionShapeToWorldVec3f *scale, void *shape)
 {
-    switch (((ShapeHeader802226A8 *)shape)->kind_00) {
+    switch (((CollisionShapeToWorldShapeHeader *)shape)->kind_00) {
     case 0: {
-        BoxShape802226A8 *box = (BoxShape802226A8 *)shape;
+        CollisionShapeToWorldBoxShape *box = (CollisionShapeToWorldBoxShape *)shape;
 
         if (scale != 0) {
             render_matrix_scale(matrix, scale->x, scale->y, scale->z);
@@ -59,7 +59,7 @@ void *collision_shape_to_world(void *matrix, Vec3f802226A8 *scale, void *shape)
         break;
     }
     case 1: {
-        SphereShape802226A8 *sphere = (SphereShape802226A8 *)shape;
+        CollisionShapeToWorldSphereShape *sphere = (CollisionShapeToWorldSphereShape *)shape;
         f32 factor;
 
         render_matrix_transform_point(matrix, &sphere->center_04, &sphere->world_center_14);
@@ -79,7 +79,7 @@ void *collision_shape_to_world(void *matrix, Vec3f802226A8 *scale, void *shape)
         break;
     }
     case 2: {
-        CapsuleShape802226A8 *capsule = (CapsuleShape802226A8 *)shape;
+        CollisionShapeToWorldCapsuleShape *capsule = (CollisionShapeToWorldCapsuleShape *)shape;
 
         render_matrix_transform_point(matrix, &capsule->start_04, &capsule->world_start_20);
         render_matrix_transform_point(matrix, &capsule->end_10, &capsule->world_end_2C);

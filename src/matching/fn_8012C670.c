@@ -2,7 +2,7 @@ typedef unsigned char u8;
 typedef signed char s8;
 typedef float f32;
 
-typedef struct Fn8012C670Inner {
+typedef struct ShipCommandWheelCreateTaskInner {
     u8 field_00;
     u8 field_01;
     u8 pad_02[4];
@@ -13,20 +13,20 @@ typedef struct Fn8012C670Inner {
     f32 field_58;
     u8 field_5c;
     u8 field_5d;
-} Fn8012C670Inner;
+} ShipCommandWheelCreateTaskInner;
 
-typedef struct Fn8012C670Root {
+typedef struct ShipCommandWheelCreateTaskRoot {
     u8 pad_00[0x24];
-    Fn8012C670Inner *inner;
-} Fn8012C670Root;
+    ShipCommandWheelCreateTaskInner *inner;
+} ShipCommandWheelCreateTaskRoot;
 
 extern void *task_layer4;
-extern Fn8012C670Root *ship_command_wheel;
+extern ShipCommandWheelCreateTaskRoot *ship_command_wheel;
 extern const f32 lbl_8034A430;
 extern const f32 lbl_8034A434;
 
-extern Fn8012C670Root *task_set_task(void *, void (*)(void *));
-extern Fn8012C670Inner *arena_allocate_tracked(int);
+extern ShipCommandWheelCreateTaskRoot *task_set_task(void *, void (*)(void *));
+extern ShipCommandWheelCreateTaskInner *arena_allocate_tracked(int);
 extern void ship_command_wheel_task(void *);
 
 void ship_command_wheel_create_task(void) {

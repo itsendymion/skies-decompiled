@@ -2,48 +2,48 @@ typedef signed char s8;
 typedef signed short s16;
 typedef signed int s32;
 
-typedef struct Fn800804B8State Fn800804B8State;
-typedef struct Fn800804B8Object Fn800804B8Object;
+typedef struct BattlePieceTaskIdleState BattlePieceTaskIdleState;
+typedef struct BattlePieceTaskIdleObject BattlePieceTaskIdleObject;
 
-typedef struct Fn800804B8WorkEntry {
+typedef struct BattlePieceTaskIdleWorkEntry {
     s8 index;
     char pad_01[3];
     s32 value;
     char pad_08[4];
-} Fn800804B8WorkEntry;
+} BattlePieceTaskIdleWorkEntry;
 
-struct Fn800804B8State {
+struct BattlePieceTaskIdleState {
     s16 index;
     char pad_02[0x0E];
     void (*callback_10)(void);
 };
 
-struct Fn800804B8Object {
+struct BattlePieceTaskIdleObject {
     void (*callback)(void);
     char pad_04[0x15];
     s8 slot_state;
     char pad_1A[0x0A];
-    Fn800804B8State *state;
+    BattlePieceTaskIdleState *state;
 };
 
-typedef struct Fn800804B8Slot {
+typedef struct BattlePieceTaskIdleSlot {
     char pad_00[0x0D];
     s8 value_0D;
     char pad_0E[2];
-} Fn800804B8Slot;
+} BattlePieceTaskIdleSlot;
 
-extern Fn800804B8Object *battle_piece_tasks[];
-extern Fn800804B8WorkEntry board_step_candidates[12];
-extern Fn800804B8Slot battle_slots[];
+extern BattlePieceTaskIdleObject *battle_piece_tasks[];
+extern BattlePieceTaskIdleWorkEntry board_step_candidates[12];
+extern BattlePieceTaskIdleSlot battle_slots[];
 
 extern void battle_piece_task_wait_then_callback(void);
 extern int battle_slot_readiness_filter(s16 index, int mode);
-extern void battle_board_collect_candidates(int index, Fn800804B8WorkEntry *entries, int flags);
+extern void battle_board_collect_candidates(int index, BattlePieceTaskIdleWorkEntry *entries, int flags);
 extern void battle_slot_pick_idle_state(s16 index, int mode);
 
-void battle_piece_task_idle(Fn800804B8Object *object)
+void battle_piece_task_idle(BattlePieceTaskIdleObject *object)
 {
-    Fn800804B8State *state;
+    BattlePieceTaskIdleState *state;
     s16 index;
     int count;
     s32 value;

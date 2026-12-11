@@ -9,28 +9,28 @@ typedef struct Vec3 {
     f32 z;
 } Vec3;
 
-typedef struct Fn80150014Ints {
+typedef struct ShipCameraPushPoseHistoryInts {
     s32 a;
     s32 b;
     s32 c;
-} Fn80150014Ints;
+} ShipCameraPushPoseHistoryInts;
 
-typedef struct Fn80150014Input {
+typedef struct ShipCameraPushPoseHistoryInput {
     Vec3 position;
-    Fn80150014Ints values;
-} Fn80150014Input;
+    ShipCameraPushPoseHistoryInts values;
+} ShipCameraPushPoseHistoryInput;
 
-typedef struct Fn80150014History {
+typedef struct ShipCameraPushPoseHistoryHistory {
     Vec3 position_00;
-    Fn80150014Ints values_0C;
+    ShipCameraPushPoseHistoryInts values_0C;
     f32 timer_18;
     Vec3 direction_1C;
     Vec3 previous_direction_28;
     Vec3 previous_position_34;
-    Fn80150014Ints previous_values_40;
-} Fn80150014History;
+    ShipCameraPushPoseHistoryInts previous_values_40;
+} ShipCameraPushPoseHistoryHistory;
 
-typedef struct Fn80150014Camera {
+typedef struct ShipCameraPushPoseHistoryCamera {
     s32 current_00;
     s32 previous_04;
     s32 field_08;
@@ -38,32 +38,32 @@ typedef struct Fn80150014Camera {
     u8 *entries_10;
     u8 pad_14[0x200];
     Vec3 out_position_214;
-    Fn80150014Ints out_values_220;
+    ShipCameraPushPoseHistoryInts out_values_220;
     f32 out_22C;
-} Fn80150014Camera;
+} ShipCameraPushPoseHistoryCamera;
 
-typedef struct Fn80150014State {
+typedef struct ShipCameraPushPoseHistoryState {
     u8 pad_00[0x18];
     s32 selected_18;
-} Fn80150014State;
+} ShipCameraPushPoseHistoryState;
 
-extern Fn80150014History ship_camera_pose_history;
+extern ShipCameraPushPoseHistoryHistory ship_camera_pose_history;
 extern void *ship_camera_pose_entry;
-extern Fn80150014Camera *ship_camera_manager;
-extern Fn80150014State *ship_camera_selection;
+extern ShipCameraPushPoseHistoryCamera *ship_camera_manager;
+extern ShipCameraPushPoseHistoryState *ship_camera_selection;
 extern void *ship_camera_table_entries;
 extern void *ship_auto_camera_table;
 extern const f32 lbl_8034A7E0;
 
-extern s32 ship_route_advance_progress(Fn80150014State *state);
-extern void ship_camera_init_current_entry(Fn80150014State *state, void *table, void *extra);
+extern s32 ship_route_advance_progress(ShipCameraPushPoseHistoryState *state);
+extern void ship_camera_init_current_entry(ShipCameraPushPoseHistoryState *state, void *table, void *extra);
 extern void ship_camera_save_working_block(void *object);
 extern void ship_camera_state_clear_word_168(void *object);
 extern void ship_camera_track_step(void *object, s32 mode);
-extern void ship_blend_three_angles(Fn80150014Camera *manager);
+extern void ship_blend_three_angles(ShipCameraPushPoseHistoryCamera *manager);
 
 static inline void select_entry(void) {
-    Fn80150014Camera *manager;
+    ShipCameraPushPoseHistoryCamera *manager;
     u8 *entry;
     s32 selected;
 
@@ -87,8 +87,8 @@ static inline void select_entry(void) {
     }
 }
 
-void ship_camera_push_pose_history(Fn80150014Input *input, f32 *out, const Vec3 *direction) {
-    Fn80150014Camera *manager;
+void ship_camera_push_pose_history(ShipCameraPushPoseHistoryInput *input, f32 *out, const Vec3 *direction) {
+    ShipCameraPushPoseHistoryCamera *manager;
 
     ship_camera_pose_history.previous_direction_28.x = ship_camera_pose_history.direction_1C.x;
     ship_camera_pose_history.previous_direction_28.y = ship_camera_pose_history.direction_1C.y;

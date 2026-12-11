@@ -1,25 +1,25 @@
 typedef unsigned int u32;
 typedef signed int s32;
 
-typedef struct Fn80227E84Slot {
+typedef struct TextureCacheFindRecordSlot {
     u32 id_00;
-} Fn80227E84Slot;
+} TextureCacheFindRecordSlot;
 
-typedef struct Fn80227E84Record {
+typedef struct TextureCacheFindRecordRecord {
     u32 field_00;
     u32 field_04;
     u32 field_08;
-    Fn80227E84Slot *slot_0C;
+    TextureCacheFindRecordSlot *slot_0C;
     u32 field_10;
     u32 field_14;
-} Fn80227E84Record;
+} TextureCacheFindRecordRecord;
 
-extern Fn80227E84Record *texture_cache_records;
+extern TextureCacheFindRecordRecord *texture_cache_records;
 extern s32 texture_cache_found_index;
 
 void *texture_cache_find_record(u32 id) {
     s32 i;
-    Fn80227E84Record *record;
+    TextureCacheFindRecordRecord *record;
 
     if (id + 0x10000U == 0xFFFFU) {
         return 0;

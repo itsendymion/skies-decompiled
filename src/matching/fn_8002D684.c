@@ -7,15 +7,15 @@ typedef struct {
     short field_8a[5];
     char pad94[0xc];
     short field_a0[6];
-} Obj8002D684;
+} BattleRecordZeroModifiersObj;
 
-extern void battle_record_recompute_derived_stats(Obj8002D684* obj);
+extern void battle_record_recompute_derived_stats(BattleRecordZeroModifiersObj* obj);
 
 /*
  * Zeroes a battle record's stat modifier arrays (+0x34[6], +0x60[16],
  * +0x8A[5], +0xA0[6]) and recomputes the derived stats.
  */
-void battle_record_zero_modifiers(Obj8002D684* obj) {
+void battle_record_zero_modifiers(BattleRecordZeroModifiersObj* obj) {
     obj->field_34[0] = 0;
     obj->field_34[1] = 0;
     obj->field_34[2] = 0;

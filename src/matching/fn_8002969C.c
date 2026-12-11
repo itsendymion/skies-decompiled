@@ -5,13 +5,13 @@ typedef unsigned short u16;
 typedef signed int s32;
 typedef unsigned int u32;
 
-typedef struct Slot8002969C {
+typedef struct BattleStatusWindowCreateOrResetSlot {
     char pad0[4];
     s16 index;
     char pad6[0x1E];
-} Slot8002969C;
+} BattleStatusWindowCreateOrResetSlot;
 
-typedef struct Obj8002969C {
+typedef struct BattleStatusWindowCreateOrResetObj {
     s32 flags;
     s32 active;
     s32 value8;
@@ -35,42 +35,42 @@ typedef struct Obj8002969C {
     s16 value72;
     void *value74;
     char pad78[0x38];
-    Slot8002969C slots[9];
+    BattleStatusWindowCreateOrResetSlot slots[9];
     void *owner;
     s16 kind;
     char pad1FA[0xA];
-} Obj8002969C;
+} BattleStatusWindowCreateOrResetObj;
 
-typedef struct Owner8002969C {
+typedef struct BattleStatusWindowCreateOrResetOwner {
     char pad0[0x19];
     u8 active19;
     char pad1A[0xA];
-    Obj8002969C *obj;
-} Owner8002969C;
+    BattleStatusWindowCreateOrResetObj *obj;
+} BattleStatusWindowCreateOrResetOwner;
 
-typedef struct Record8002969C {
+typedef struct BattleStatusWindowCreateOrResetRecord {
     char pad0[0x14];
     s32 value14;
     s32 value18;
-} Record8002969C;
+} BattleStatusWindowCreateOrResetRecord;
 
-extern Obj8002969C *battle_status_windows[];
-extern Record8002969C *battle_members[];
+extern BattleStatusWindowCreateOrResetObj *battle_status_windows[];
+extern BattleStatusWindowCreateOrResetRecord *battle_members[];
 extern s16 battle_slot_characters[];
 extern void *task_layer4;
 extern void *lbl_80347394;
 
-extern Owner8002969C *task_set_task(void *pool, void (*callback)(void *));
+extern BattleStatusWindowCreateOrResetOwner *task_set_task(void *pool, void (*callback)(void *));
 extern void arena_allocate_filled(void *out, s32 size, s32 arg2);
 extern void *battle_member_find_secondary_texture(s8 index, s16 *result_out);
 extern float battle_character_height_above_position(u8 index, float *position);
 extern void battle_status_window_task(void *);
 extern void *memset(void *, int, unsigned long);
 
-static inline void count_other_objects(Obj8002969C *obj, s16 index) {
+static inline void count_other_objects(BattleStatusWindowCreateOrResetObj *obj, s16 index) {
     s32 i;
     s32 self = index;
-    Obj8002969C **table;
+    BattleStatusWindowCreateOrResetObj **table;
 
     obj->other_count = 0;
     for (i = 0, table = battle_status_windows; i < 12; table++, i++) {
@@ -81,8 +81,8 @@ static inline void count_other_objects(Obj8002969C *obj, s16 index) {
 }
 
 void battle_status_window_create_or_reset(s16 index) {
-    Owner8002969C *owner;
-    Obj8002969C *obj;
+    BattleStatusWindowCreateOrResetOwner *owner;
+    BattleStatusWindowCreateOrResetObj *obj;
     float position[4];
 
     if (battle_status_windows[index] == 0) {

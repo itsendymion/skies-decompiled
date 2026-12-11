@@ -4,17 +4,17 @@ typedef unsigned char u8;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn80199BC4Context {
+typedef struct MenuNodeDrawSpriteLayersContext {
     u32 words[10];
-} Fn80199BC4Context;
+} MenuNodeDrawSpriteLayersContext;
 
-typedef struct Fn80199BC4Text {
+typedef struct MenuNodeDrawSpriteLayersText {
     u8 pad_00[0x14];
     f32 x_14;
     f32 y_18;
-} Fn80199BC4Text;
+} MenuNodeDrawSpriteLayersText;
 
-typedef struct Fn80199BC4Menu {
+typedef struct MenuNodeDrawSpriteLayersMenu {
     u8 pad_00[0x2C];
     f32 x_2C;
     f32 y_30;
@@ -29,34 +29,34 @@ typedef struct Fn80199BC4Menu {
     u8 pad_84[0x8C - 0x84];
     f32 width_8C;
     f32 extra_90;
-    Fn80199BC4Text **items_94;
+    MenuNodeDrawSpriteLayersText **items_94;
     f32 *item_offsets_98;
     s8 item_count_9C;
     u8 pad_9D[3];
-    Fn80199BC4Text **labels_A0;
+    MenuNodeDrawSpriteLayersText **labels_A0;
     f32 *label_offsets_A4;
     s8 label_count_A8;
     u8 pad_A9[3];
-    Fn80199BC4Text **values_AC;
+    MenuNodeDrawSpriteLayersText **values_AC;
     f32 *value_offsets_B0;
     s8 value_count_B4;
     u8 pad_B5[3];
-    Fn80199BC4Text *title_B8;
-} Fn80199BC4Menu;
+    MenuNodeDrawSpriteLayersText *title_B8;
+} MenuNodeDrawSpriteLayersMenu;
 
 extern const f32 lbl_8034B520;
 extern const f32 lbl_8034B524;
 
-extern void draw_context_init_default(Fn80199BC4Context *context);
-extern int draw_context_push(const Fn80199BC4Context *context);
+extern void draw_context_init_default(MenuNodeDrawSpriteLayersContext *context);
+extern int draw_context_push(const MenuNodeDrawSpriteLayersContext *context);
 extern void draw_context_pop(int mode);
 extern void draw_context_reapply_full(void);
 extern void sprite_group_draw_quads_default(void *text, f32 y, f32 x, f32 depth, f32 width, u32 arg1, u32 arg2, int arg3);
 extern void sprite_group_emit_menu(void *text, f32 y, f32 x, f32 depth, f32 width, u32 arg1, u32 arg2);
 
-void menu_node_draw_sprite_layers(Fn80199BC4Menu *menu)
+void menu_node_draw_sprite_layers(MenuNodeDrawSpriteLayersMenu *menu)
 {
-    Fn80199BC4Context context;
+    MenuNodeDrawSpriteLayersContext context;
     f32 depth = menu->depth_3C;
     s32 i;
 

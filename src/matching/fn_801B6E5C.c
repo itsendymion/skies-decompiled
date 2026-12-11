@@ -5,29 +5,29 @@ typedef signed int s32;
 typedef signed short s16;
 typedef float f32;
 
-typedef struct Fn801B6E5CPayload28 {
+typedef struct ShopDrawEquipmentDetailTextPayload28 {
     f32 field_00;
     f32 field_04;
     f32 field_08;
     char pad_0c[0x4a];
     u16 field_56;
-} Fn801B6E5CPayload28;
+} ShopDrawEquipmentDetailTextPayload28;
 
-typedef struct Fn801B6E5CTask {
+typedef struct ShopDrawEquipmentDetailTextTask {
     char pad_00[0x28];
-    Fn801B6E5CPayload28 *payload28;
-} Fn801B6E5CTask;
+    ShopDrawEquipmentDetailTextPayload28 *payload28;
+} ShopDrawEquipmentDetailTextTask;
 
-typedef struct Fn801B6E5CTables {
+typedef struct ShopDrawEquipmentDetailTextTables {
     char pad_00[0x1c];
     void *strings[8];
     void *resources[8];
     void *attachments[8];
-} Fn801B6E5CTables;
+} ShopDrawEquipmentDetailTextTables;
 
 extern s8 script_byte_variables[];
 extern u32 lbl_80347198;
-extern Fn801B6E5CTables lbl_802EBF60;
+extern ShopDrawEquipmentDetailTextTables lbl_802EBF60;
 extern char lbl_802B8F70[];
 extern char lbl_8034BA24[7];
 extern char lbl_8034B86C[5];
@@ -45,7 +45,7 @@ extern char *fn_8025F120(char *dst, const char *src);
 extern void text_queue_at_position(s32 x, s32 y, void *data);
 extern void text_queue_number(s32 x, s32 y, void *data, s32 arg3);
 
-static inline const char *table_string(Fn801B6E5CTables *table, u16 index)
+static inline const char *table_string(ShopDrawEquipmentDetailTextTables *table, u16 index)
 {
     u32 offset = index * sizeof(void *);
     void **list = table->strings;
@@ -53,23 +53,23 @@ static inline const char *table_string(Fn801B6E5CTables *table, u16 index)
     return *(const char **)((char *)list + offset);
 }
 
-static inline void *table_resource(Fn801B6E5CTables *table, u16 index)
+static inline void *table_resource(ShopDrawEquipmentDetailTextTables *table, u16 index)
 {
     void **list = table->resources;
 
     return list[index];
 }
 
-static inline void *table_attachment(Fn801B6E5CTables *table, u16 index)
+static inline void *table_attachment(ShopDrawEquipmentDetailTextTables *table, u16 index)
 {
     void **list = table->attachments;
 
     return list[index];
 }
 
-void shop_draw_equipment_detail_text(Fn801B6E5CTask *task) {
+void shop_draw_equipment_detail_text(ShopDrawEquipmentDetailTextTask *task) {
     char data[0x20];
-    Fn801B6E5CTables *table;
+    ShopDrawEquipmentDetailTextTables *table;
 
     table = &lbl_802EBF60;
     task->payload28->field_56 = lbl_80347198;

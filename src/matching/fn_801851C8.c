@@ -1,12 +1,12 @@
 typedef unsigned char u8;
 
-typedef struct Fn801851C8Owner {
+typedef struct FormationScreenOpenChoiceOwner {
     u8 pad_00[0x24];
     u8 **slot_24;
-} Fn801851C8Owner;
+} FormationScreenOpenChoiceOwner;
 
 extern u8 menu_screen_table[];
-extern Fn801851C8Owner *field_menu_root;
+extern FormationScreenOpenChoiceOwner *field_menu_root;
 extern int lbl_80347110;
 
 extern void field_menu_select_screen_record(int index);

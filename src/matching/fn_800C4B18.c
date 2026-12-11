@@ -1,31 +1,31 @@
 typedef unsigned int u32;
 
-typedef struct Vec3f800C4B18 {
+typedef struct CameraKind5UpdateVec3f {
     float x;
     float y;
     float z;
-} Vec3f800C4B18;
+} CameraKind5UpdateVec3f;
 
-typedef struct Fn800C4B18Object {
+typedef struct CameraKind5UpdateObject {
     u32 type_00;
     u32 flags_04;
     u32 owner_08;
-    Vec3f800C4B18 position_0C;
-    Vec3f800C4B18 rotation_18;
-    Vec3f800C4B18 world_position_24;
-    Vec3f800C4B18 position_offset_30;
+    CameraKind5UpdateVec3f position_0C;
+    CameraKind5UpdateVec3f rotation_18;
+    CameraKind5UpdateVec3f world_position_24;
+    CameraKind5UpdateVec3f position_offset_30;
     u32 transform_flags_3C;
     u32 transform_40[3];
     u32 basis_4C[21];
     u32 output_A0;
-} Fn800C4B18Object;
+} CameraKind5UpdateObject;
 
-extern void camera_tracked_actor_pose(Vec3f800C4B18 *position,
-                        Vec3f800C4B18 *rotation);
-extern void camera_rotation_from_basis(void *transform, Vec3f800C4B18 *position,
+extern void camera_tracked_actor_pose(CameraKind5UpdateVec3f *position,
+                        CameraKind5UpdateVec3f *rotation);
+extern void camera_rotation_from_basis(void *transform, CameraKind5UpdateVec3f *position,
                         void *basis, void *output);
 
-void camera_kind5_update(Fn800C4B18Object *object)
+void camera_kind5_update(CameraKind5UpdateObject *object)
 {
     camera_tracked_actor_pose(&object->position_0C, 0);
 

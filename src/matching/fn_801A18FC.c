@@ -1,11 +1,11 @@
 typedef unsigned char u8;
 typedef float f32;
 
-typedef struct Fn801A18FCChild {
+typedef struct SaveMenuState0Child {
     u8 command;
     u8 mode;
     u8 state;
-} Fn801A18FCChild;
+} SaveMenuState0Child;
 
 extern f32 lbl_8034B638;
 
@@ -14,13 +14,13 @@ extern void menu_save_field_view(void);
 
 void save_menu_state0(void* object) {
     u8* object_bytes = object;
-    Fn801A18FCChild* child = *(Fn801A18FCChild**)(object_bytes + 0x24);
+    SaveMenuState0Child* child = *(SaveMenuState0Child**)(object_bytes + 0x24);
 
     if (child->mode == 1) {
         fade_start_to_black(lbl_8034B638);
     } else {
         menu_save_field_view();
-        child = *(Fn801A18FCChild**)(object_bytes + 0x24);
+        child = *(SaveMenuState0Child**)(object_bytes + 0x24);
         child->state = 0xFF;
     }
 

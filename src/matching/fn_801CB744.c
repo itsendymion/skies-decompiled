@@ -3,20 +3,20 @@ typedef signed int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn801CB744State {
+typedef struct IdleDimmerTaskState {
     void *field_0;
     char pad4[0x10];
     s16 field_14;
     s16 field_16;
     s16 field_18;
     s16 field_1A;
-} Fn801CB744State;
+} IdleDimmerTaskState;
 
-typedef struct Fn801CB744QueueEntry {
+typedef struct IdleDimmerTaskQueueEntry {
     f32 field_0;
     u32 field_4;
     f32 field_8;
-} Fn801CB744QueueEntry;
+} IdleDimmerTaskQueueEntry;
 
 extern f32 idle_dimmer_rate;
 extern f32 idle_dimmer_level;
@@ -27,8 +27,8 @@ extern s32 idle_dimmer_disabled;
 extern u32 fade_colour;
 extern s32 fade_toward_black;
 extern s32 active_pad_index;
-extern Fn801CB744QueueEntry fade_quads[4];
-extern Fn801CB744State *pad_record_table[];
+extern IdleDimmerTaskQueueEntry fade_quads[4];
+extern IdleDimmerTaskState *pad_record_table[];
 extern f32 lbl_8034BCE0;
 extern f32 lbl_8034BCE8;
 extern f32 lbl_8034BCEC;
@@ -41,7 +41,7 @@ extern f32 lbl_8034BCF4;
  * and lowers it again on input; it queues the overlay quad for fade_flush_quads.
  */
 void idle_dimmer_task(void) {
-    Fn801CB744State *state;
+    IdleDimmerTaskState *state;
     f32 max;
     f32 zero;
     f32 value;

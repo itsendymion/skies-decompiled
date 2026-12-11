@@ -3,27 +3,27 @@ typedef signed short s16;
 typedef signed int s32;
 typedef unsigned char u8;
 
-typedef struct Fn80083D3CShip {
+typedef struct BattleBoardPlaceShipRandomlyShip {
     u8 pad_00[0xAC];
     s8 width_AC;
     s8 height_AD;
     s16 flags_AE;
-} Fn80083D3CShip;
+} BattleBoardPlaceShipRandomlyShip;
 
-typedef struct Fn80083D3CSlot {
+typedef struct BattleBoardPlaceShipRandomlySlot {
     u8 pad_00[0x0D];
     s8 x_0D;
     s8 y_0E;
     u8 pad_0F;
-} Fn80083D3CSlot;
+} BattleBoardPlaceShipRandomlySlot;
 
-typedef struct Fn80083D3CBoard {
+typedef struct BattleBoardPlaceShipRandomlyBoard {
     u8 pad_00[0x0C];
-    Fn80083D3CSlot slots_0C[8];
-} Fn80083D3CBoard;
+    BattleBoardPlaceShipRandomlySlot slots_0C[8];
+} BattleBoardPlaceShipRandomlyBoard;
 
-extern Fn80083D3CShip *battle_members[];
-extern Fn80083D3CBoard battle_setup;
+extern BattleBoardPlaceShipRandomlyShip *battle_members[];
+extern BattleBoardPlaceShipRandomlyBoard battle_setup;
 extern s8 *board_grid;
 
 extern s32 game_rand(void);

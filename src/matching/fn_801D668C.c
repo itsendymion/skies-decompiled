@@ -1,16 +1,16 @@
-typedef struct Inner801D668C {
+typedef struct MenuSpriteModelReleaseInner {
     char pad_00[0x20];
     void *value_20;
-} Inner801D668C;
+} MenuSpriteModelReleaseInner;
 
-typedef struct Object801D668C {
+typedef struct MenuSpriteModelReleaseObject {
     char pad_00[4];
-    Inner801D668C *inner_04;
-} Object801D668C;
+    MenuSpriteModelReleaseInner *inner_04;
+} MenuSpriteModelReleaseObject;
 
-extern Object801D668C *menu_sprite_model;
+extern MenuSpriteModelReleaseObject *menu_sprite_model;
 extern void texture_cache_release_list(void *value, int mode);
-extern void arena_free_list0_clone(Object801D668C *object);
+extern void arena_free_list0_clone(MenuSpriteModelReleaseObject *object);
 
 void menu_sprite_model_release(void) {
     if (menu_sprite_model != 0) {

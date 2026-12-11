@@ -2,20 +2,20 @@ typedef signed int s32;
 typedef unsigned char u8;
 typedef float f32;
 
-typedef struct Fn800CC114Config {
+typedef struct SpawnedParticleRandomizeConfig {
     f32 field_00;
     f32 field_04;
     f32 field_08;
     f32 field_0C;
     f32 field_10;
-} Fn800CC114Config;
+} SpawnedParticleRandomizeConfig;
 
-typedef struct Fn800CC114Object {
+typedef struct SpawnedParticleRandomizeObject {
     u8 pad_000[0x264];
-    Fn800CC114Config *config_264;
-} Fn800CC114Object;
+    SpawnedParticleRandomizeConfig *config_264;
+} SpawnedParticleRandomizeObject;
 
-typedef struct Fn800CC114Output {
+typedef struct SpawnedParticleRandomizeOutput {
     u8 pad_00[0x38];
     f32 field_38;
     u8 pad_3C[0x04];
@@ -29,7 +29,7 @@ typedef struct Fn800CC114Output {
     u8 pad_5C[0x64];
     s32 field_C0;
     s32 field_C4;
-} Fn800CC114Output;
+} SpawnedParticleRandomizeOutput;
 
 extern const f32 lbl_80349270;
 extern const f32 lbl_80349274;
@@ -41,8 +41,8 @@ extern s32 game_rand(void);
 extern f32 angle_cosine_16bit(s32 angle);
 extern f32 angle_sine_16bit(s32 angle);
 
-void spawned_particle_randomize(Fn800CC114Object *object, Fn800CC114Output *output) {
-    Fn800CC114Config *config = object->config_264;
+void spawned_particle_randomize(SpawnedParticleRandomizeObject *object, SpawnedParticleRandomizeOutput *output) {
+    SpawnedParticleRandomizeConfig *config = object->config_264;
     s32 angle = (s32)(lbl_80349274 *
                       (lbl_80349270 * (f32)game_rand()));
     f32 radius;

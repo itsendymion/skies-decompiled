@@ -6,13 +6,13 @@ typedef unsigned short u16;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn800AB934Task Fn800AB934Task;
-typedef struct Fn800AB934Owner Fn800AB934Owner;
-typedef struct Fn800AB934Settings Fn800AB934Settings;
-typedef struct Fn800AB934Context Fn800AB934Context;
-typedef struct Fn800AB934Sub Fn800AB934Sub;
+typedef struct SparkTrailEmitterTaskTask SparkTrailEmitterTaskTask;
+typedef struct SparkTrailEmitterTaskOwner SparkTrailEmitterTaskOwner;
+typedef struct SparkTrailEmitterTaskSettings SparkTrailEmitterTaskSettings;
+typedef struct SparkTrailEmitterTaskContext SparkTrailEmitterTaskContext;
+typedef struct SparkTrailEmitterTaskSub SparkTrailEmitterTaskSub;
 
-struct Fn800AB934Task {
+struct SparkTrailEmitterTaskTask {
     u8 pad_00[0x0c];
     void *nodes_0c;
     u8 pad_10[0x08];
@@ -21,10 +21,10 @@ struct Fn800AB934Task {
     u8 pad_1a;
     u8 timer_1b;
     u8 pad_1c[0x24 - 0x1c];
-    Fn800AB934Owner *owner_24;
+    SparkTrailEmitterTaskOwner *owner_24;
 };
 
-struct Fn800AB934Settings {
+struct SparkTrailEmitterTaskSettings {
     u32 frame_00;
     u8 pad_04[0x44 - 0x04];
     s32 value_44;
@@ -37,12 +37,12 @@ struct Fn800AB934Settings {
     u32 value_78;
 };
 
-struct Fn800AB934Context {
+struct SparkTrailEmitterTaskContext {
     u8 pad_00[0x10];
-    Fn800AB934Settings *settings_10;
+    SparkTrailEmitterTaskSettings *settings_10;
 };
 
-struct Fn800AB934Sub {
+struct SparkTrailEmitterTaskSub {
     u8 pad_000[0x178];
     s32 state_178;
     u8 pad_17c[0x24];
@@ -53,16 +53,16 @@ struct Fn800AB934Sub {
     void (*callback_31c)(void);
 };
 
-struct Fn800AB934Owner {
+struct SparkTrailEmitterTaskOwner {
     u8 pad_000[0x16c];
     u16 field_16c;
     u8 pad_16e[0x170 - 0x16e];
     u16 field_170;
     u16 field_172;
     u8 pad_174[0x1c8 - 0x174];
-    Fn800AB934Context *context_1c8;
+    SparkTrailEmitterTaskContext *context_1c8;
     u8 pad_1cc[0x0c];
-    Fn800AB934Sub *sub_1d8;
+    SparkTrailEmitterTaskSub *sub_1d8;
     u8 pad_1dc[0x1fa - 0x1dc];
     s8 pending_1fa;
     s8 active_1fb;
@@ -81,40 +81,40 @@ struct Fn800AB934Owner {
     u8 field_26c;
 };
 
-typedef struct Fn800AB934Global {
+typedef struct SparkTrailEmitterTaskGlobal {
     u8 pad_00[0x18];
     s32 state_18;
-} Fn800AB934Global;
+} SparkTrailEmitterTaskGlobal;
 
-typedef struct Fn800AB934Menu {
+typedef struct SparkTrailEmitterTaskMenu {
     s32 previous_00;
     s32 value_04;
-} Fn800AB934Menu;
+} SparkTrailEmitterTaskMenu;
 
-extern Fn800AB934Global main_mode_states;
+extern SparkTrailEmitterTaskGlobal main_mode_states;
 extern u8 party_route[];
 
 extern double __fabs(double value);
 extern double fn_8026216C(double value);
 extern void *slot_list_allocate(s32 count);
-extern void actor_script_state_create(Fn800AB934Task *task);
+extern void actor_script_state_create(SparkTrailEmitterTaskTask *task);
 extern void effect_callback0_empty(void);
 extern void particle_emitter_callback13(void);
-extern void effect_attach_record_apply(Fn800AB934Owner *owner, void *record);
-extern s32 script_actor_step(Fn800AB934Owner *owner);
+extern void effect_attach_record_apply(SparkTrailEmitterTaskOwner *owner, void *record);
+extern s32 script_actor_step(SparkTrailEmitterTaskOwner *owner);
 extern void slot_list_free(void *list, u16 count);
 extern void attached_actor_pose(void *record);
-extern void effect_object_resolve_placement(Fn800AB934Owner *owner);
-extern void spark_trail_child_acquire(Fn800AB934Task *task);
-extern void actor_script_state_free(Fn800AB934Owner *owner);
-extern void route_task_release(Fn800AB934Task *task);
+extern void effect_object_resolve_placement(SparkTrailEmitterTaskOwner *owner);
+extern void spark_trail_child_acquire(SparkTrailEmitterTaskTask *task);
+extern void actor_script_state_free(SparkTrailEmitterTaskOwner *owner);
+extern void route_task_release(SparkTrailEmitterTaskTask *task);
 extern void effect_particles_run(void *nodes);
 
-static inline void reset_slots(Fn800AB934Owner *owner)
+static inline void reset_slots(SparkTrailEmitterTaskOwner *owner)
 {
     s32 period;
     s32 count;
-    Fn800AB934Settings *settings;
+    SparkTrailEmitterTaskSettings *settings;
 
     owner->active_1fb = 0;
     owner->pending_1fa = 1;
@@ -136,19 +136,19 @@ static inline void reset_slots(Fn800AB934Owner *owner)
 static inline int in_menu_range(void)
 {
     int found;
-    Fn800AB934Menu *menu;
+    SparkTrailEmitterTaskMenu *menu;
 
     found = 0;
-    menu = (Fn800AB934Menu *)party_route;
+    menu = (SparkTrailEmitterTaskMenu *)party_route;
     if (menu->value_04 >= 500 && menu->value_04 < 600)
         found = 1;
     return found ? 1 : 0;
 }
 
-void spark_trail_emitter_task(Fn800AB934Task *self)
+void spark_trail_emitter_task(SparkTrailEmitterTaskTask *self)
 {
-    Fn800AB934Sub *sub;
-    Fn800AB934Owner *owner;
+    SparkTrailEmitterTaskSub *sub;
+    SparkTrailEmitterTaskOwner *owner;
 
     owner = self->owner_24;
     owner->field_172 = 0;
@@ -160,7 +160,7 @@ void spark_trail_emitter_task(Fn800AB934Task *self)
 
     switch (self->state_19) {
     case 0: {
-        Fn800AB934Settings *settings;
+        SparkTrailEmitterTaskSettings *settings;
         self->timer_1b = 0xFA;
         owner->field_26c = 1;
         if (owner->context_1c8->settings_10->frame_00 < 32) {
@@ -190,7 +190,7 @@ void spark_trail_emitter_task(Fn800AB934Task *self)
     case 2: {
         sub = owner->sub_1d8;
         if (owner->pending_1fa != 0) {
-            Fn800AB934Settings *settings;
+            SparkTrailEmitterTaskSettings *settings;
             s32 mode;
             settings = owner->context_1c8->settings_10;
             if ((s32)(f32)__fabs((f32)settings->value_44) == 1)

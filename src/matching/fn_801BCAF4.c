@@ -4,41 +4,41 @@ typedef signed int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn801BCAF4Inner {
+typedef struct ShopDrawCommandListPanelInner {
     u8 pad_000[0x208];
     s32 frame_208;
-} Fn801BCAF4Inner;
+} ShopDrawCommandListPanelInner;
 
-typedef struct Fn801BCAF4Resource {
+typedef struct ShopDrawCommandListPanelResource {
     f32 *data_00;
-    Fn801BCAF4Inner *inner_04;
+    ShopDrawCommandListPanelInner *inner_04;
     u8 pad_08[0xC];
     f32 x_14;
     f32 y_18;
-} Fn801BCAF4Resource;
+} ShopDrawCommandListPanelResource;
 
-typedef struct Fn801BCAF4Texture {
+typedef struct ShopDrawCommandListPanelTexture {
     u8 pad_00[0x20];
     void *data_20;
-} Fn801BCAF4Texture;
+} ShopDrawCommandListPanelTexture;
 
-typedef struct Fn801BCAF4Owner {
+typedef struct ShopDrawCommandListPanelOwner {
     u8 pad_00[4];
-    Fn801BCAF4Texture *texture_04;
-} Fn801BCAF4Owner;
+    ShopDrawCommandListPanelTexture *texture_04;
+} ShopDrawCommandListPanelOwner;
 
 extern void *lbl_803471A8;
-extern Fn801BCAF4Owner *lbl_803471B4;
-extern Fn801BCAF4Owner *lbl_803471A0;
+extern ShopDrawCommandListPanelOwner *lbl_803471B4;
+extern ShopDrawCommandListPanelOwner *lbl_803471A0;
 
 extern f32 text_style_get_depth(void);
 extern void text_colour_stack_push(void);
 extern void text_style_set_colour(u32 color);
 extern void text_style_set_depth(f32 value);
 extern void text_colour_stack_pop(s32 mode);
-extern Fn801BCAF4Resource *sprite_file_find_group(void *table, s32 index);
-extern void sprite_group_draw_quads_state_default(Fn801BCAF4Resource *resource, s32 arg1, s32 arg2, s32 arg3, f32 depth, f32 a, f32 b, f32 scale);
-extern void sprite_group_emit_to_ring_state2(Fn801BCAF4Resource *resource, u32 state_flags, u32 state_mode, f32 scale_x, f32 scale_y, f32 depth,
+extern ShopDrawCommandListPanelResource *sprite_file_find_group(void *table, s32 index);
+extern void sprite_group_draw_quads_state_default(ShopDrawCommandListPanelResource *resource, s32 arg1, s32 arg2, s32 arg3, f32 depth, f32 a, f32 b, f32 scale);
+extern void sprite_group_emit_to_ring_state2(ShopDrawCommandListPanelResource *resource, u32 state_flags, u32 state_mode, f32 scale_x, f32 scale_y, f32 depth,
                         f32 angle, f32 rgb, f32 alpha, void *draw_arg);
 extern void shop_panel_draw_indexed_variant(s16 x, s16 y, s16 index);
 extern void screen_rectangle_draw_textured(s16 x0, s32 y0, s16 x1, s32 y1, void *texture, s16 frame, f32 opacity, f32 depth);
@@ -53,7 +53,7 @@ void shop_draw_command_list_panel(s16 x, s16 y, f32 scale, s32 choice, s32 count
     s32 flags[15] = { 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1 };
     s32 first[6] = { 0, 3, 4, 11, 12, 13 };
     s32 second[4] = { 2, 5, 10, 14 };
-    Fn801BCAF4Resource *resource;
+    ShopDrawCommandListPanelResource *resource;
     f32 saved;
     s32 i;
     s32 label_y;

@@ -6,7 +6,7 @@ typedef signed int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn800974CCState {
+typedef struct CameraBasisToRotationState {
     s16 kind;
     s16 flags;
     u8 pad4[0x8];
@@ -67,14 +67,14 @@ typedef struct Fn800974CCState {
     s16 saved_d8;
     s16 saved_100;
     f32 saved_d0;
-} Fn800974CCState;
+} CameraBasisToRotationState;
 
 /* Convert the basis vectors +0x94/+0xA0 into three rotation words. */
 extern void rotation_along_direction_with_roll(void *arg0, void *arg1, void *arg2);
 
 /* Snapshots the current camera mode into +0x16C..+0x1C8 before camera_apply_view_request
  * switches to a new kind; camera_basis_rebuild restores it. */
-void camera_basis_to_rotation(Fn800974CCState *state) {
+void camera_basis_to_rotation(CameraBasisToRotationState *state) {
     s16 kind = state->kind;
 
     if (kind != 0) {

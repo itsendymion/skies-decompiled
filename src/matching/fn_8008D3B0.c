@@ -2,51 +2,51 @@ typedef signed char s8;
 typedef signed short s16;
 typedef unsigned char u8;
 
-typedef struct Fn8008D3B0Record {
+typedef struct BattleSlotTaskWaitThenInteractionRecord {
     char pad_00[0xAE];
     s16 flags_AE;
-} Fn8008D3B0Record;
+} BattleSlotTaskWaitThenInteractionRecord;
 
-typedef struct Fn8008D3B0Data {
+typedef struct BattleSlotTaskWaitThenInteractionData {
     s16 index;
     char pad_02[6];
-    Fn8008D3B0Record* record;
+    BattleSlotTaskWaitThenInteractionRecord* record;
     char pad_0C[0x44];
     s8 state_50;
-} Fn8008D3B0Data;
+} BattleSlotTaskWaitThenInteractionData;
 
-typedef struct Fn8008D3B0Object {
+typedef struct BattleSlotTaskWaitThenInteractionObject {
     char pad_00[0x19];
     u8 state;
     char pad_1A[0xA];
-    Fn8008D3B0Data* data;
-} Fn8008D3B0Object;
+    BattleSlotTaskWaitThenInteractionData* data;
+} BattleSlotTaskWaitThenInteractionObject;
 
-typedef struct Fn8008D3B0Slot {
+typedef struct BattleSlotTaskWaitThenInteractionSlot {
     char pad_00[4];
     s8 field_04;
     char pad_05[0xB];
-} Fn8008D3B0Slot;
+} BattleSlotTaskWaitThenInteractionSlot;
 
-typedef struct Fn8008D3B0CallbackObject {
+typedef struct BattleSlotTaskWaitThenInteractionCallbackObject {
     void (*callback)(void);
     char pad_04[0x15];
     u8 state;
-} Fn8008D3B0CallbackObject;
+} BattleSlotTaskWaitThenInteractionCallbackObject;
 
 extern s8 acting_battle_slot;
-extern Fn8008D3B0Slot battle_slots[];
-extern Fn8008D3B0CallbackObject* battle_piece_tasks[];
+extern BattleSlotTaskWaitThenInteractionSlot battle_slots[];
+extern BattleSlotTaskWaitThenInteractionCallbackObject* battle_piece_tasks[];
 
 extern int battle_slot_readiness_filter(s16 index, int mode);
 extern void battle_slot_pick_idle_state(s16 index, int mode);
 extern void battle_slot_task_interaction(void);
 
-void battle_slot_task_wait_then_interaction(Fn8008D3B0Object* object) {
+void battle_slot_task_wait_then_interaction(BattleSlotTaskWaitThenInteractionObject* object) {
     s16 index;
     int selector;
-    Fn8008D3B0Data* data;
-    Fn8008D3B0Record* record;
+    BattleSlotTaskWaitThenInteractionData* data;
+    BattleSlotTaskWaitThenInteractionRecord* record;
 
     data = object->data;
     record = data->record;

@@ -1,24 +1,24 @@
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn800E28D4Vector {
+typedef struct MinimapDestinationSetVector {
     f32 x;
     f32 y;
     f32 z;
-} Fn800E28D4Vector;
+} MinimapDestinationSetVector;
 
-typedef struct Fn800E28D4Components {
+typedef struct MinimapDestinationSetComponents {
     u32 upper;
     u32 middle;
     u32 masked;
-} Fn800E28D4Components;
+} MinimapDestinationSetComponents;
 
 extern f32 minimap_destination[];
 extern u32 minimap_destination_colour;
 extern u32 minimap_dirty;
 
-void minimap_destination_set(const Fn800E28D4Vector *vector,
-                 const Fn800E28D4Components *components) {
+void minimap_destination_set(const MinimapDestinationSetVector *vector,
+                 const MinimapDestinationSetComponents *components) {
     u32 packed;
 
     minimap_destination[0] = vector->x;

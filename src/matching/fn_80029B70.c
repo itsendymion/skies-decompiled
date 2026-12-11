@@ -17,7 +17,7 @@ typedef struct Matrix34 {
 
 #pragma fp_contract on
 
-typedef struct Obj80029B70 {
+typedef struct BattleNameLabelPlaceObj {
     u32 flags;
     s32 state;
     s32 field_08;
@@ -41,7 +41,7 @@ typedef struct Obj80029B70 {
     char pad_90[0x164];
     void *owner;
     s16 field_1F8;
-} Obj80029B70;
+} BattleNameLabelPlaceObj;
 
 extern void battle_camera_copy_eye(Vec3f *out);
 extern void battle_camera_copy_target(Vec3f *out);
@@ -50,7 +50,7 @@ extern f32 vector_dot_product(const Vec3f *a, const Vec3f *b);
 extern double fn_80262990(double value);
 extern void render_matrix_project_to_screen(Matrix34 *matrix, const Vec3f *input, Vec2f *output);
 extern double fn_802623AC(double value);
-extern void battle_status_window_avoid_overlap(Obj80029B70 *obj);
+extern void battle_status_window_avoid_overlap(BattleNameLabelPlaceObj *obj);
 extern s32 battle_previous_selected_slot;
 extern s32 battle_selected_slot;
 
@@ -63,8 +63,8 @@ extern const f32 lbl_803484E4;
 extern const f32 lbl_803484E8;
 extern const f32 lbl_803484EC;
 
-extern Obj80029B70 *battle_status_windows[];
-void battle_name_label_place(Obj80029B70 *obj, s8 command, u32 token) {
+extern BattleNameLabelPlaceObj *battle_status_windows[];
+void battle_name_label_place(BattleNameLabelPlaceObj *obj, s8 command, u32 token) {
     Vec2f projected;
     Vec3f point, look, eye, direction, to_object;
     f32 length, angle;

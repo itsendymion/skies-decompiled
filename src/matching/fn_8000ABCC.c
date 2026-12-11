@@ -1,15 +1,15 @@
 typedef signed short s16;
 
-typedef struct Fn8000ABCCState {
+typedef struct BattleSharedStateInitForIndexState {
     s16 count_0;
     char small_name_2[0x20];
     char state_name_22[0x20];
     char icon_name_42[0x20];
     char pad_62[0x3A2];
     void *owned_404[32];
-} Fn8000ABCCState;
+} BattleSharedStateInitForIndexState;
 
-extern Fn8000ABCCState battle_stage_files;
+extern BattleSharedStateInitForIndexState battle_stage_files;
 extern int fn_8025CB24(char *destination, const char *format, ...);
 extern void battle_setup_hook_empty(void);
 

@@ -5,13 +5,13 @@ typedef unsigned char u8;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn8001977CRecord {
+typedef struct BattlePartyCharacterWaitingTaskRecord {
     char pad_00[0x10];
     f32 value_10;
     f32 value_14;
-} Fn8001977CRecord;
+} BattlePartyCharacterWaitingTaskRecord;
 
-typedef struct Fn8001977CState {
+typedef struct BattlePartyCharacterWaitingTaskState {
     u8 field_00;
     char pad_01[0x1];
     s16 field_02;
@@ -23,7 +23,7 @@ typedef struct Fn8001977CState {
     char pad_14[0x5C];
     s32 field_70;
     char pad_74[0x68];
-    Fn8001977CRecord *records_DC;
+    BattlePartyCharacterWaitingTaskRecord *records_DC;
     char pad_E0[0x4];
     s16 field_E4;
     s16 field_E6;
@@ -40,52 +40,52 @@ typedef struct Fn8001977CState {
     f32 field_130;
     char pad_134[0x28];
     f32 field_15C;
-} Fn8001977CState;
+} BattlePartyCharacterWaitingTaskState;
 
-typedef struct Fn8001977CInner {
+typedef struct BattlePartyCharacterWaitingTaskInner {
     char pad_00[0x2C];
     s32 field_2C;
     char pad_30[0x1C];
-    Fn8001977CState *state_4C;
-} Fn8001977CInner;
+    BattlePartyCharacterWaitingTaskState *state_4C;
+} BattlePartyCharacterWaitingTaskInner;
 
-typedef struct Fn8001977CObject {
+typedef struct BattlePartyCharacterWaitingTaskObject {
     char pad_00[0x24];
-    Fn8001977CInner *inner_24;
-} Fn8001977CObject;
+    BattlePartyCharacterWaitingTaskInner *inner_24;
+} BattlePartyCharacterWaitingTaskObject;
 
-typedef struct Fn8001977CGlobal {
+typedef struct BattlePartyCharacterWaitingTaskGlobal {
     char pad_00[0x2C];
     s32 field_2C;
     char pad_30[0xBC];
     f32 field_EC;
-} Fn8001977CGlobal;
+} BattlePartyCharacterWaitingTaskGlobal;
 
-extern Fn8001977CGlobal battle_state;
+extern BattlePartyCharacterWaitingTaskGlobal battle_state;
 extern const f32 lbl_80348294;
 extern const f32 lbl_803482C0;
 
-extern s32 battle_record_table_first_type0(Fn8001977CRecord *records);
-extern s16 battle_actor_find_record_with_callback(Fn8001977CInner *inner, s16 first, s16 second, s8 third);
+extern s32 battle_record_table_first_type0(BattlePartyCharacterWaitingTaskRecord *records);
+extern s16 battle_actor_find_record_with_callback(BattlePartyCharacterWaitingTaskInner *inner, s16 first, s16 second, s8 third);
 extern s32 battle_character_record_size(u8 value, f32 *destination);
 extern s32 battle_character_set_scale_from_record(u8 value);
-extern s32 battle_actor_turn_toward_target(Fn8001977CObject *object);
-extern s32 battle_actor_choose_record_for_motion(Fn8001977CObject *object, s16 first, s16 *output, s16 second);
-extern void battle_actor_start_motion(Fn8001977CObject *object, s16 value);
-extern s32 battle_character_start_action_motion(Fn8001977CObject *object, s16 action, s16 slot);
-extern s32 battle_character_restart_looping_motion(Fn8001977CObject *object);
-extern s32 battle_actor_pending_bit31_done(Fn8001977CObject *object);
+extern s32 battle_actor_turn_toward_target(BattlePartyCharacterWaitingTaskObject *object);
+extern s32 battle_actor_choose_record_for_motion(BattlePartyCharacterWaitingTaskObject *object, s16 first, s16 *output, s16 second);
+extern void battle_actor_start_motion(BattlePartyCharacterWaitingTaskObject *object, s16 value);
+extern s32 battle_character_start_action_motion(BattlePartyCharacterWaitingTaskObject *object, s16 action, s16 slot);
+extern s32 battle_character_restart_looping_motion(BattlePartyCharacterWaitingTaskObject *object);
+extern s32 battle_actor_pending_bit31_done(BattlePartyCharacterWaitingTaskObject *object);
 extern s32 float_step_toward_limit(f32 *current, f32 limit, f32 delta);
-extern s8 battle_actor_move_finished(Fn8001977CObject *object);
+extern s8 battle_actor_move_finished(BattlePartyCharacterWaitingTaskObject *object);
 extern s32 game_rand(void);
-extern void battle_character_draw_and_advance(Fn8001977CObject *object, s16 field, s32 arg2, s32 arg3,
+extern void battle_character_draw_and_advance(BattlePartyCharacterWaitingTaskObject *object, s16 field, s32 arg2, s32 arg3,
                         s16 value);
 
-void battle_party_character_waiting_task(Fn8001977CObject *object)
+void battle_party_character_waiting_task(BattlePartyCharacterWaitingTaskObject *object)
 {
-    Fn8001977CInner *inner = object->inner_24;
-    Fn8001977CState *state = inner->state_4C;
-    Fn8001977CRecord *records;
+    BattlePartyCharacterWaitingTaskInner *inner = object->inner_24;
+    BattlePartyCharacterWaitingTaskState *state = inner->state_4C;
+    BattlePartyCharacterWaitingTaskRecord *records;
     s16 index;
     s16 result;
     s16 output;
@@ -93,7 +93,7 @@ void battle_party_character_waiting_task(Fn8001977CObject *object)
 
     switch (state->field_12) {
     case 0: {
-        Fn8001977CGlobal *global;
+        BattlePartyCharacterWaitingTaskGlobal *global;
 
         records = state->records_DC;
         index = battle_record_table_first_type0(records);

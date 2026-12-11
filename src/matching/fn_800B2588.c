@@ -3,26 +3,26 @@ typedef unsigned int u32;
 typedef unsigned short u16;
 typedef unsigned char u8;
 
-typedef struct Fn800B2588Task Fn800B2588Task;
-typedef struct Fn800B2588Owner Fn800B2588Owner;
-typedef struct Fn800B2588ClockHolder Fn800B2588ClockHolder;
-typedef struct Fn800B2588Clock Fn800B2588Clock;
-typedef struct Fn800B2588Sub Fn800B2588Sub;
-typedef struct Fn800B2588Target Fn800B2588Target;
-typedef struct Fn800B2588Node Fn800B2588Node;
-typedef struct Fn800B2588Data Fn800B2588Data;
+typedef struct RadialRingTintTaskTask RadialRingTintTaskTask;
+typedef struct RadialRingTintTaskOwner RadialRingTintTaskOwner;
+typedef struct RadialRingTintTaskClockHolder RadialRingTintTaskClockHolder;
+typedef struct RadialRingTintTaskClock RadialRingTintTaskClock;
+typedef struct RadialRingTintTaskSub RadialRingTintTaskSub;
+typedef struct RadialRingTintTaskTarget RadialRingTintTaskTarget;
+typedef struct RadialRingTintTaskNode RadialRingTintTaskNode;
+typedef struct RadialRingTintTaskData RadialRingTintTaskData;
 
-struct Fn800B2588Task {
+struct RadialRingTintTaskTask {
     u8 pad_00[0x18];
     u8 flags_18;
     u8 state_19;
     u8 pad_1A;
     u8 timer_1B;
     u8 pad_1C[0x24 - 0x1C];
-    Fn800B2588Owner *owner_24;
+    RadialRingTintTaskOwner *owner_24;
 };
 
-struct Fn800B2588Clock {
+struct RadialRingTintTaskClock {
     u32 frame_00;
     s32 identifier_04;
     void *source_08;
@@ -33,34 +33,34 @@ struct Fn800B2588Clock {
     s32 field_1C;
 };
 
-struct Fn800B2588ClockHolder {
+struct RadialRingTintTaskClockHolder {
     u8 pad_00[0x10];
-    Fn800B2588Clock *clock_10;
+    RadialRingTintTaskClock *clock_10;
 };
 
-struct Fn800B2588Sub {
+struct RadialRingTintTaskSub {
     u8 pad_000[0x1A0];
     u32 field_1A0;
 };
 
-struct Fn800B2588Owner {
+struct RadialRingTintTaskOwner {
     u8 pad_000[0x1C8];
-    Fn800B2588ClockHolder *clock_holder_1C8;
+    RadialRingTintTaskClockHolder *clock_holder_1C8;
     u8 pad_1CC[0x1D8 - 0x1CC];
-    Fn800B2588Sub *sub_1D8;
+    RadialRingTintTaskSub *sub_1D8;
     u8 pad_1DC[0x1FB - 0x1DC];
     u8 flag_1FB;
     u8 pad_1FC[0x26C - 0x1FC];
     u8 byte_26C;
 };
 
-struct Fn800B2588Target {
+struct RadialRingTintTaskTarget {
     u32 flags_00;
     u8 pad_04[0x74];
     u32 color_78;
 };
 
-struct Fn800B2588Data {
+struct RadialRingTintTaskData {
     void *record_00;
     void *source_04;
     s32 mode_08;
@@ -69,34 +69,34 @@ struct Fn800B2588Data {
     s32 field_AC;
 };
 
-struct Fn800B2588Node {
+struct RadialRingTintTaskNode {
     u8 pad_00[0x24];
-    Fn800B2588Data *data_24;
+    RadialRingTintTaskData *data_24;
 };
 
-typedef struct Fn800B2588Timing {
+typedef struct RadialRingTintTaskTiming {
     u8 pad_00[4];
     s32 phase_04;
     u8 pad_08[8];
-} Fn800B2588Timing;
+} RadialRingTintTaskTiming;
 
-extern Fn800B2588Timing party_route;
+extern RadialRingTintTaskTiming party_route;
 
-extern void actor_script_state_create(Fn800B2588Task *task);
-extern void script_handler_install(Fn800B2588Owner *owner, s32 id, void *callback);
-extern void script_actor_step(Fn800B2588Owner *owner);
-extern void actor_script_state_free(Fn800B2588Owner *owner);
-extern void route_task_release(Fn800B2588Task *task);
+extern void actor_script_state_create(RadialRingTintTaskTask *task);
+extern void script_handler_install(RadialRingTintTaskOwner *owner, s32 id, void *callback);
+extern void script_actor_step(RadialRingTintTaskOwner *owner);
+extern void actor_script_state_free(RadialRingTintTaskOwner *owner);
+extern void route_task_release(RadialRingTintTaskTask *task);
 extern s32 effect_callback0_empty(void);
 extern s32 particle_emitter_callback13(void);
 extern void *field_record_spawned_object(s32 identifier);
 extern u8 *actor_find_by_id(u16 identifier);
-extern Fn800B2588Node *task_create_payload_after_parent(Fn800B2588Task *task, void *callback, s32 size);
+extern RadialRingTintTaskNode *task_create_payload_after_parent(RadialRingTintTaskTask *task, void *callback, s32 size);
 extern void radial_mesh_spread_task(void);
 
-void radial_ring_tint_task(Fn800B2588Task *task) {
-    Fn800B2588Clock *clock;
-    Fn800B2588Owner *owner;
+void radial_ring_tint_task(RadialRingTintTaskTask *task) {
+    RadialRingTintTaskClock *clock;
+    RadialRingTintTaskOwner *owner;
 
     owner = task->owner_24;
     clock = owner->clock_holder_1C8->clock_10;
@@ -136,15 +136,15 @@ void radial_ring_tint_task(Fn800B2588Task *task) {
     case 2: {
         s32 identifier;
         void *record;
-        Fn800B2588Target *target;
+        RadialRingTintTaskTarget *target;
         u8 color[4];
         void *source;
-        Fn800B2588Node *node;
+        RadialRingTintTaskNode *node;
 
         script_actor_step(owner);
         identifier = clock->identifier_04;
         record = field_record_spawned_object(identifier);
-        target = *(Fn800B2588Target **)(actor_find_by_id(identifier) + 0x268);
+        target = *(RadialRingTintTaskTarget **)(actor_find_by_id(identifier) + 0x268);
         color[0] = 0xFF;
         color[1] = clock->red_0C;
         color[2] = clock->green_10;
@@ -156,7 +156,7 @@ void radial_ring_tint_task(Fn800B2588Task *task) {
         }
         node = task_create_payload_after_parent(task, radial_mesh_spread_task, 0xB0);
         if (node != 0) {
-            node->data_24 = (Fn800B2588Data *)((u8 *)node + 0x40);
+            node->data_24 = (RadialRingTintTaskData *)((u8 *)node + 0x40);
             node->data_24->record_00 = record;
             node->data_24->source_04 = source;
             node->data_24->mode_08 = 3;

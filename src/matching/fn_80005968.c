@@ -1,20 +1,20 @@
 typedef signed int s32;
 typedef unsigned int u32;
 
-typedef struct Fn80005968Slot {
+typedef struct HeapCreateSlot {
     s32 size;
     void* block;
     s32 free_list;
-} Fn80005968Slot;
+} HeapCreateSlot;
 
 extern s32 heap_descriptor_count;
-extern Fn80005968Slot* heap_descriptors;
+extern HeapCreateSlot* heap_descriptors;
 
 /* Creates a heap over [start, end) rounded inward to 32 bytes in the first
    free descriptor (size < 0): one free cell spanning the range. Returns
    the slot index or -1; cf. Dolphin OSCreateHeap. */
 s32 heap_create(void* start, void* end) {
-    Fn80005968Slot* slot = heap_descriptors;
+    HeapCreateSlot* slot = heap_descriptors;
     s32 count = heap_descriptor_count;
     u32 aligned_start = ((u32)start + 0x1F) & ~0x1F;
     u32 aligned_end = (u32)end & ~0x1F;

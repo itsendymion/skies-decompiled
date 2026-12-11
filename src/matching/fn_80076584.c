@@ -5,7 +5,7 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
 
-typedef struct Fn80076584Member {
+typedef struct BattlePartyMemberRecomputeStatsMember {
     s16 hp_max_00;
     s16 hp_bonus_02;
     u8 pad_04[4];
@@ -39,66 +39,66 @@ typedef struct Fn80076584Member {
     u8 pad_106[4];
     s16 regen_10A;
     s16 drain_10C;
-} Fn80076584Member;
+} BattlePartyMemberRecomputeStatsMember;
 
-typedef struct Fn80076584Class {
+typedef struct BattlePartyMemberRecomputeStatsClass {
     u8 pad_00[0x1C];
     s16 stat_1C;
     u8 pad_1E[0x1C];
     s16 growth_3A[5];
     u8 pad_44[0x18];
-} Fn80076584Class;
+} BattlePartyMemberRecomputeStatsClass;
 
-typedef struct Fn80076584Party {
-    Fn80076584Class classes_000[8];
+typedef struct BattlePartyMemberRecomputeStatsParty {
+    BattlePartyMemberRecomputeStatsClass classes_000[8];
     u8 pad_2E0[0x48];
     s8 class_328[4];
-} Fn80076584Party;
+} BattlePartyMemberRecomputeStatsParty;
 
-typedef struct Fn80076584Base {
+typedef struct BattlePartyMemberRecomputeStatsBase {
     u8 pad_00[0x24];
     s16 mp_24;
     u8 pad_26[0x0E];
     s16 values_34[6];
     s16 resist_40[16];
     u8 pad_60[0x38];
-} Fn80076584Base;
+} BattlePartyMemberRecomputeStatsBase;
 
-typedef struct Fn80076584Record {
+typedef struct BattlePartyMemberRecomputeStatsRecord {
     s8 key_00;
     u8 pad_01;
     s16 value_02;
-} Fn80076584Record;
+} BattlePartyMemberRecomputeStatsRecord;
 
-typedef struct Fn80076584Weapon {
+typedef struct BattlePartyMemberRecomputeStatsWeapon {
     u8 pad_00[0x18];
     s16 attack_18;
     s16 hit_1A;
-    Fn80076584Record entries_1C[1];
-} Fn80076584Weapon;
+    BattlePartyMemberRecomputeStatsRecord entries_1C[1];
+} BattlePartyMemberRecomputeStatsWeapon;
 
-typedef struct Fn80076584Skills {
+typedef struct BattlePartyMemberRecomputeStatsSkills {
     u8 pad_00[2];
     s8 skill_02;
     s8 skill_03;
-} Fn80076584Skills;
+} BattlePartyMemberRecomputeStatsSkills;
 
-typedef struct Fn80076584Level {
+typedef struct BattlePartyMemberRecomputeStatsLevel {
     u8 pad_00[6];
     s16 attack_06;
     u8 pad_08[0x70];
-} Fn80076584Level;
+} BattlePartyMemberRecomputeStatsLevel;
 
-extern Fn80076584Member *battle_members[];
-extern Fn80076584Party game_progress;
-extern const Fn80076584Base character_records[];
-extern Fn80076584Weapon weapon_records[];
-extern Fn80076584Level party_derived_stats[];
-extern Fn80076584Skills *party_spirit;
+extern BattlePartyMemberRecomputeStatsMember *battle_members[];
+extern BattlePartyMemberRecomputeStatsParty game_progress;
+extern const BattlePartyMemberRecomputeStatsBase character_records[];
+extern BattlePartyMemberRecomputeStatsWeapon weapon_records[];
+extern BattlePartyMemberRecomputeStatsLevel party_derived_stats[];
+extern BattlePartyMemberRecomputeStatsSkills *party_spirit;
 
 extern s8 inventory_equipment_value_by_key(s16 item, s32 kind);
 extern s32 inventory_item_value_by_kind(s32 item, s32 kind);
-extern s32 inventory_record_value_for_key(Fn80076584Record *record, s32 key);
+extern s32 inventory_record_value_for_key(BattlePartyMemberRecomputeStatsRecord *record, s32 key);
 
 static inline s32 accessory_bonus(s32 member, s32 kind)
 {
@@ -121,16 +121,16 @@ static inline s32 weapon_bonus(s32 member, s32 kind)
     return inventory_record_value_for_key(weapon_records[(u8)battle_members[member]->class_B6].entries_1C, kind);
 }
 
-static inline s32 base_value(const Fn80076584Base *base, s32 index)
+static inline s32 base_value(const BattlePartyMemberRecomputeStatsBase *base, s32 index)
 {
     return base->values_34[index];
 }
 
 void battle_party_member_recompute_stats(s32 member)
 {
-    Fn80076584Member *record;
-    Fn80076584Class *class_info;
-    const Fn80076584Base *base;
+    BattlePartyMemberRecomputeStatsMember *record;
+    BattlePartyMemberRecomputeStatsClass *class_info;
+    const BattlePartyMemberRecomputeStatsBase *base;
     s32 kind;
     s32 i;
     s32 j;

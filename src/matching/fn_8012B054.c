@@ -1,21 +1,21 @@
 typedef unsigned char u8;
 
-typedef struct Fn8012B054Root {
+typedef struct ShipStatusGaugeTaskRoot {
     u8 pad_00[0x18];
     u8 field_18;
     char field_19;
     u8 pad_1a[0x0e];
     void *field_28;
-} Fn8012B054Root;
+} ShipStatusGaugeTaskRoot;
 
-extern Fn8012B054Root *ship_status_gauge;
+extern ShipStatusGaugeTaskRoot *ship_status_gauge;
 extern void *ship_hud_sprites2;
 
 extern void *arena_allocate_tracked(int size);
 extern unsigned int sprite_file_find_group(void *table, int index);
 extern int ship_status_gauge_state_step(void);
 
-void ship_status_gauge_task(Fn8012B054Root *root) {
+void ship_status_gauge_task(ShipStatusGaugeTaskRoot *root) {
     switch (root->field_19) {
     case 0:
     case 254:

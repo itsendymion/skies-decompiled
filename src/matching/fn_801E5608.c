@@ -3,22 +3,22 @@ typedef unsigned short u16;
 typedef unsigned int u32;
 typedef signed int s32;
 
-typedef struct MapState801E5608 {
+typedef struct RouteObjectDrawAnimatedModelMapState {
     s32 map_00;
     u32 field_04;
     char area_letter_08;
     u8 pad_09[0xB];
-} MapState801E5608;
+} RouteObjectDrawAnimatedModelMapState;
 
-typedef struct Object801E5608 {
+typedef struct RouteObjectDrawAnimatedModelObject {
     char pad_000[0x17A];
     u16 object_id_17A;
-} Object801E5608;
+} RouteObjectDrawAnimatedModelObject;
 
-extern MapState801E5608 party_route;
+extern RouteObjectDrawAnimatedModelMapState party_route;
 extern int motion_angle_no_wrap;
 
-extern void route_object_draw_animated(Object801E5608* object, int arg1, void* arg2, int arg3);
+extern void route_object_draw_animated(RouteObjectDrawAnimatedModelObject* object, int arg1, void* arg2, int arg3);
 extern void motion_set_unwrapped_blend(int value);
 
 /* Draws an animated model object through route_object_draw_animated. A few specific
@@ -26,7 +26,7 @@ extern void motion_set_unwrapped_blend(int value);
    area letter) are drawn with motion_angle_no_wrap cleared via motion_set_unwrapped_blend(0), some
    of them with route_object_draw_animated's final flag set; the saved value is restored
    afterwards. */
-void route_object_draw_animated_model(Object801E5608* object, int arg1, void* arg2) {
+void route_object_draw_animated_model(RouteObjectDrawAnimatedModelObject* object, int arg1, void* arg2) {
     int special;
     int flag;
     int saved;

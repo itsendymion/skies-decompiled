@@ -4,20 +4,20 @@ typedef signed int s32;
 typedef unsigned short u16;
 typedef unsigned int u32;
 
-typedef struct Fn8020F7F8Object {
+typedef struct ScriptObjectQueueTag0fObject {
     u32 state;
     u8 unknown_04[0x14];
     u16 value;
     u16 field_1A;
     void *owner;
     u8 unknown_20[0x24];
-} Fn8020F7F8Object;
+} ScriptObjectQueueTag0fObject;
 
-typedef struct Fn8020F7F8Record {
+typedef struct ScriptObjectQueueTag0fRecord {
     s32 active;
     u32 field_04;
     void *handle;
-    Fn8020F7F8Object *object_0C;
+    ScriptObjectQueueTag0fObject *object_0C;
     u16 field_10;
     u16 field_12;
     u32 field_14;
@@ -26,49 +26,49 @@ typedef struct Fn8020F7F8Record {
     u32 type;
     u32 identifier;
     u32 taggedId;
-    Fn8020F7F8Object *object_2C;
-    Fn8020F7F8Object *object_30;
-} Fn8020F7F8Record;
+    ScriptObjectQueueTag0fObject *object_2C;
+    ScriptObjectQueueTag0fObject *object_30;
+} ScriptObjectQueueTag0fRecord;
 
-typedef struct Fn8020F7F8EntityState {
+typedef struct ScriptObjectQueueTag0fEntityState {
     u32 field_00;
     u32 field_04;
     void *activeObject;
-} Fn8020F7F8EntityState;
+} ScriptObjectQueueTag0fEntityState;
 
-typedef struct Fn8020F7F8Entity {
+typedef struct ScriptObjectQueueTag0fEntity {
     u8 unknown_000[0x1D8];
-    Fn8020F7F8EntityState *state;
-} Fn8020F7F8Entity;
+    ScriptObjectQueueTag0fEntityState *state;
+} ScriptObjectQueueTag0fEntity;
 
-typedef struct Fn8020F7F8Lookup {
+typedef struct ScriptObjectQueueTag0fLookup {
     u8 unknown_00[0x24];
-    Fn8020F7F8Entity *entity;
-} Fn8020F7F8Lookup;
+    ScriptObjectQueueTag0fEntity *entity;
+} ScriptObjectQueueTag0fLookup;
 
-typedef struct Fn8020F7F8Global {
+typedef struct ScriptObjectQueueTag0fGlobal {
     u8 unknown_00[8];
     s16 nextId;
-} Fn8020F7F8Global;
+} ScriptObjectQueueTag0fGlobal;
 
-extern Fn8020F7F8Global field_script_state;
-extern Fn8020F7F8Entity *player_actor;
+extern ScriptObjectQueueTag0fGlobal field_script_state;
+extern ScriptObjectQueueTag0fEntity *player_actor;
 
 extern void resource_slots_post_create(u32 tag, u32 value);
-extern Fn8020F7F8Lookup *field_index_spawned_object(u32 identifier);
-extern void *script_slot_object_post(Fn8020F7F8Record *record, u16 identifier);
-extern Fn8020F7F8Object *arena_allocate_counted_list0(u32 count, u32 size);
-extern void script_command_post_object(Fn8020F7F8Record *record, u32 type,
+extern ScriptObjectQueueTag0fLookup *field_index_spawned_object(u32 identifier);
+extern void *script_slot_object_post(ScriptObjectQueueTag0fRecord *record, u16 identifier);
+extern ScriptObjectQueueTag0fObject *arena_allocate_counted_list0(u32 count, u32 size);
+extern void script_command_post_object(ScriptObjectQueueTag0fRecord *record, u32 type,
                         u32 identifier, u32 tag, u32 instance,
-                        Fn8020F7F8Object *object);
-extern void script_task_record_insert(Fn8020F7F8Record *record);
+                        ScriptObjectQueueTag0fObject *object);
+extern void script_task_record_insert(ScriptObjectQueueTag0fRecord *record);
 
 s32 script_object_queue_tag0f(u32 value, void *owner)
 {
-    Fn8020F7F8Record record;
-    Fn8020F7F8Record prerequisite;
-    Fn8020F7F8Object *object;
-    Fn8020F7F8Entity *entity;
+    ScriptObjectQueueTag0fRecord record;
+    ScriptObjectQueueTag0fRecord prerequisite;
+    ScriptObjectQueueTag0fObject *object;
+    ScriptObjectQueueTag0fEntity *entity;
 
     if (value == 0x10000) {
         resource_slots_post_create(0x2A, (u32)owner);
@@ -78,7 +78,7 @@ s32 script_object_queue_tag0f(u32 value, void *owner)
     if ((u16)value == 0xFFFF) {
         entity = player_actor;
     } else {
-        Fn8020F7F8Lookup *lookup = field_index_spawned_object(value);
+        ScriptObjectQueueTag0fLookup *lookup = field_index_spawned_object(value);
 
         if (lookup == 0) {
             goto create_object;
@@ -97,7 +97,7 @@ s32 script_object_queue_tag0f(u32 value, void *owner)
     }
 
 create_object:
-    object = arena_allocate_counted_list0(1, sizeof(Fn8020F7F8Object));
+    object = arena_allocate_counted_list0(1, sizeof(ScriptObjectQueueTag0fObject));
     if (object == 0) {
         return 0;
     }

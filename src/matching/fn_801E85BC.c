@@ -1,22 +1,22 @@
 typedef signed short s16;
 typedef signed int s32;
 
-typedef struct Fn801E85BCEntry {
+typedef struct TexcoordTableApplyEntry {
     s32 count;
     s16 *data;
     s16 *offsets;
-} Fn801E85BCEntry;
+} TexcoordTableApplyEntry;
 
-typedef struct Fn801E85BCObject {
+typedef struct TexcoordTableApplyObject {
     s32 count;
-    Fn801E85BCEntry *entries;
-} Fn801E85BCObject;
+    TexcoordTableApplyEntry *entries;
+} TexcoordTableApplyObject;
 
 extern s32 ninja_chunk_length_words(s32 code);
 extern void fn_80232E94(void *address, s32 size);
 extern void fn_80231A18(void);
 
-void texcoord_table_apply(Fn801E85BCObject *object, s16 x, s16 y) {
+void texcoord_table_apply(TexcoordTableApplyObject *object, s16 x, s16 y) {
     s32 block_count;
     s32 record_count;
     s32 step;
@@ -25,7 +25,7 @@ void texcoord_table_apply(Fn801E85BCObject *object, s16 x, s16 y) {
     s16 *data;
     s32 outer_count;
     s32 remaining;
-    Fn801E85BCEntry *entry;
+    TexcoordTableApplyEntry *entry;
 
     outer_count = object->count;
     entry = object->entries;

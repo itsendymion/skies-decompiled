@@ -10,46 +10,46 @@ typedef signed int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn800DF74CContext {
+typedef struct RouteGateTaskContext {
     u8 bytes_00[0x28];
-} Fn800DF74CContext;
+} RouteGateTaskContext;
 
-typedef struct Fn800DF74CResource {
+typedef struct RouteGateTaskResource {
     u8 pad_00[4];
     void *data_04;
-} Fn800DF74CResource;
+} RouteGateTaskResource;
 
-typedef struct Fn800DF74CControllerData {
+typedef struct RouteGateTaskControllerData {
     u8 pad_00[0x24];
     u32 value_24;
-} Fn800DF74CControllerData;
+} RouteGateTaskControllerData;
 
-typedef struct Fn800DF74CController {
+typedef struct RouteGateTaskController {
     u8 pad_00[4];
     u32 id_04;
     u8 pad_08[8];
-    Fn800DF74CControllerData *data_10;
-} Fn800DF74CController;
+    RouteGateTaskControllerData *data_10;
+} RouteGateTaskController;
 
-typedef struct Fn800DF74CRecord {
+typedef struct RouteGateTaskRecord {
     u8 pad_00[8];
     s8 *link_08;
     s32 busy_0C;
-} Fn800DF74CRecord;
+} RouteGateTaskRecord;
 
-typedef struct Fn800DF74CRoute {
+typedef struct RouteGateTaskRoute {
     u8 pad_000[0x1C];
     f32 progress_1C;
     u8 pad_020[0x54];
     s16 mode_74;
     u8 pad_076[0x8A];
-    Fn800DF74CResource *resource_100;
+    RouteGateTaskResource *resource_100;
     u8 pad_104[0x7C];
     s32 timer_180;
     u8 pad_184[0x38];
     void **callback_1BC;
     u8 pad_1C0[8];
-    Fn800DF74CController *controller_1C8;
+    RouteGateTaskController *controller_1C8;
     u8 pad_1CC[0x20];
     s8 enabled_1EC;
     s8 threshold_1ED;
@@ -58,50 +58,50 @@ typedef struct Fn800DF74CRoute {
     s8 *link_23C;
     u8 pad_240[0x10];
     f32 step_250;
-} Fn800DF74CRoute;
+} RouteGateTaskRoute;
 
-typedef struct Fn800DF74CTask {
+typedef struct RouteGateTaskTask {
     u8 pad_00[0x19];
     u8 state_19;
     u8 pad_1A[6];
     f32 value_20;
-    Fn800DF74CRoute *route_24;
-} Fn800DF74CTask;
+    RouteGateTaskRoute *route_24;
+} RouteGateTaskTask;
 
-typedef void (*Fn800DF74CHandler)(Fn800DF74CRoute *route);
-typedef s32 (*Fn800DF74CQuery)(Fn800DF74CRoute *route);
+typedef void (*Fn800DF74CHandler)(RouteGateTaskRoute *route);
+typedef s32 (*Fn800DF74CQuery)(RouteGateTaskRoute *route);
 
-typedef struct Fn800DF74CCallbacks {
+typedef struct RouteGateTaskCallbacks {
     Fn800DF74CHandler init_00;
     Fn800DF74CHandler arrive_04;
     Fn800DF74CHandler start_08;
     Fn800DF74CHandler finish_0C;
     Fn800DF74CHandler leave_10;
     Fn800DF74CQuery ready_14;
-} Fn800DF74CCallbacks;
+} RouteGateTaskCallbacks;
 
 extern const f32 lbl_803496A0;
 extern const f32 lbl_803496A4;
 extern const f32 lbl_803496A8;
 
-extern s32 route_has_controller(Fn800DF74CRoute *route);
-extern s32 route_parameter_count_at_least(Fn800DF74CRoute *route, s32 kind);
-extern Fn800DF74CRecord *field_record_find_lowest(s32 kind, s32 id);
-extern void gate_record_decode(Fn800DF74CRecord *record, s8 *enabled, s8 *threshold, s8 *target);
+extern s32 route_has_controller(RouteGateTaskRoute *route);
+extern s32 route_parameter_count_at_least(RouteGateTaskRoute *route, s32 kind);
+extern RouteGateTaskRecord *field_record_find_lowest(s32 kind, s32 id);
+extern void gate_record_decode(RouteGateTaskRecord *record, s8 *enabled, s8 *threshold, s8 *target);
 extern s32 unit_value_step_to_end(f32 *progress, f32 step);
-extern void draw_context_copy_current(Fn800DF74CContext *context);
-extern s32 draw_context_push(Fn800DF74CContext *context);
+extern void draw_context_copy_current(RouteGateTaskContext *context);
+extern s32 draw_context_push(RouteGateTaskContext *context);
 extern void draw_context_pop(s32 mode);
-extern void route_object_draw_with_textures(Fn800DF74CRoute *route);
-extern void texture_cache_register_list(Fn800DF74CResource *resource);
-extern void texture_cache_release_list(Fn800DF74CResource *resource, s32 mode);
-extern void object_param_block_set_defaults(s32 mode, Fn800DF74CRoute *route);
+extern void route_object_draw_with_textures(RouteGateTaskRoute *route);
+extern void texture_cache_register_list(RouteGateTaskResource *resource);
+extern void texture_cache_release_list(RouteGateTaskResource *resource, s32 mode);
+extern void object_param_block_set_defaults(s32 mode, RouteGateTaskRoute *route);
 extern void collision_callback_id_is_one(void);
 extern void collision_list_unlink(void **callback);
 extern void collision_sorted_node_insert(void **callback);
-extern void route_task_release(Fn800DF74CTask *task);
+extern void route_task_release(RouteGateTaskTask *task);
 
-static inline s32 fn_800DF74C_has_id(Fn800DF74CRoute *route)
+static inline s32 fn_800DF74C_has_id(RouteGateTaskRoute *route)
 {
     s32 result;
     u32 id;
@@ -139,7 +139,7 @@ static inline s32 id_hundreds(u32 id)
     return result;
 }
 
-static inline s32 route_hundreds(Fn800DF74CRoute *route)
+static inline s32 route_hundreds(RouteGateTaskRoute *route)
 {
     s32 result = -1;
     if (route_has_controller(route) != 0) {
@@ -148,9 +148,9 @@ static inline s32 route_hundreds(Fn800DF74CRoute *route)
     return result;
 }
 
-static inline Fn800DF74CRecord *fn_800DF74C_record(Fn800DF74CRoute *route, s32 kind)
+static inline RouteGateTaskRecord *fn_800DF74C_record(RouteGateTaskRoute *route, s32 kind)
 {
-    Fn800DF74CRecord *record;
+    RouteGateTaskRecord *record;
 
     record = 0;
     if (fn_800DF74C_has_id(route) != 0 && route_parameter_count_at_least(route, 9) != 0) {
@@ -187,7 +187,7 @@ static inline s32 id_digit(u32 id)
     return result;
 }
 
-static inline s32 route_digit(Fn800DF74CRoute *route)
+static inline s32 route_digit(RouteGateTaskRoute *route)
 {
     s32 result = -1;
     if (route_has_controller(route) != 0) {
@@ -196,7 +196,7 @@ static inline s32 route_digit(Fn800DF74CRoute *route)
     return result;
 }
 
-static inline s32 route_direction(Fn800DF74CRoute *route)
+static inline s32 route_direction(RouteGateTaskRoute *route)
 {
     s32 result = -1;
     if (route_has_controller(route) != 0) {
@@ -205,7 +205,7 @@ static inline s32 route_direction(Fn800DF74CRoute *route)
     return result;
 }
 
-static inline s32 fn_800DF74C_reached(Fn800DF74CRoute *route, s32 threshold)
+static inline s32 fn_800DF74C_reached(RouteGateTaskRoute *route, s32 threshold)
 {
     s32 digit;
     s32 direction;
@@ -222,7 +222,7 @@ static inline s32 fn_800DF74C_reached(Fn800DF74CRoute *route, s32 threshold)
     return result;
 }
 
-static inline s32 fn_800DF74C_on_target(Fn800DF74CRoute *route)
+static inline s32 fn_800DF74C_on_target(RouteGateTaskRoute *route)
 {
     s32 result;
 
@@ -233,14 +233,14 @@ static inline s32 fn_800DF74C_on_target(Fn800DF74CRoute *route)
     return result;
 }
 
-static inline void fn_800DF74C_set_step(Fn800DF74CRoute *route, f32 step)
+static inline void fn_800DF74C_set_step(RouteGateTaskRoute *route, f32 step)
 {
     if (route != 0) {
         route->step_250 = step;
     }
 }
 
-static inline void fn_800DF74C_release(Fn800DF74CRoute *route, s8 *link)
+static inline void fn_800DF74C_release(RouteGateTaskRoute *route, s8 *link)
 {
     if (route != 0) {
         route->link_23C = 0;
@@ -250,7 +250,7 @@ static inline void fn_800DF74C_release(Fn800DF74CRoute *route, s8 *link)
     }
 }
 
-static inline void fn_800DF74C_attach(Fn800DF74CRoute *route, s8 *link)
+static inline void fn_800DF74C_attach(RouteGateTaskRoute *route, s8 *link)
 {
     if (route != 0) {
         route->link_23C = link;
@@ -262,7 +262,7 @@ static inline void fn_800DF74C_attach(Fn800DF74CRoute *route, s8 *link)
     }
 }
 
-static inline void fn_800DF74C_try_attach(Fn800DF74CRoute *route, Fn800DF74CRecord *record)
+static inline void fn_800DF74C_try_attach(RouteGateTaskRoute *route, RouteGateTaskRecord *record)
 {
     s8 *link;
     s32 busy;
@@ -280,9 +280,9 @@ static inline void fn_800DF74C_try_attach(Fn800DF74CRoute *route, Fn800DF74CReco
     }
 }
 
-static inline void fn_800DF74C_draw(Fn800DF74CRoute *route)
+static inline void fn_800DF74C_draw(RouteGateTaskRoute *route)
 {
-    Fn800DF74CContext context;
+    RouteGateTaskContext context;
 
     if (route != 0) {
         if (route->resource_100 == 0 || route->resource_100->data_04 == 0) {
@@ -296,9 +296,9 @@ static inline void fn_800DF74C_draw(Fn800DF74CRoute *route)
     }
 }
 
-static inline void fn_800DF74C_cleanup(Fn800DF74CTask *task)
+static inline void fn_800DF74C_cleanup(RouteGateTaskTask *task)
 {
-    Fn800DF74CResource *resource;
+    RouteGateTaskResource *resource;
 
     if (task != 0 && task->route_24 != 0) {
         resource = task->route_24->resource_100;
@@ -309,19 +309,19 @@ static inline void fn_800DF74C_cleanup(Fn800DF74CTask *task)
     }
 }
 
-static inline Fn800DF74CRoute *fn_800DF74C_task_route(Fn800DF74CTask *task)
+static inline RouteGateTaskRoute *fn_800DF74C_task_route(RouteGateTaskTask *task)
 {
-    Fn800DF74CRoute *route;
+    RouteGateTaskRoute *route;
 
     route = task->route_24;
     return route;
 }
 
-void route_gate_task(void *id, Fn800DF74CCallbacks *callbacks)
+void route_gate_task(void *id, RouteGateTaskCallbacks *callbacks)
 {
-    Fn800DF74CTask *task = id;
-    Fn800DF74CRoute *route;
-    Fn800DF74CRecord *record;
+    RouteGateTaskTask *task = id;
+    RouteGateTaskRoute *route;
+    RouteGateTaskRecord *record;
     s32 valid;
     s32 ready;
 

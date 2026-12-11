@@ -4,21 +4,21 @@ typedef int s32;
 typedef unsigned char u8;
 typedef unsigned int u32;
 
-typedef struct Fn8006EE54State {
+typedef struct BattleCommandGoesFirstClassState {
     u32 state;
     char pad_04[2];
     s16 value;
     char pad_08[0x18];
-} Fn8006EE54State;
+} BattleCommandGoesFirstClassState;
 
-typedef struct Fn8006EE54Type {
+typedef struct BattleCommandGoesFirstClassType {
     char pad_00[0x18];
     s8 field_18;
     char pad_19[0x17];
-} Fn8006EE54Type;
+} BattleCommandGoesFirstClassType;
 
-extern Fn8006EE54State battle_command_records[];
-extern Fn8006EE54Type magic_records[];
+extern BattleCommandGoesFirstClassState battle_command_records[];
+extern BattleCommandGoesFirstClassType magic_records[];
 extern s16 battle_resource_class_byte(s16 index);
 
 s32 battle_command_goes_first_class(s32 index) {

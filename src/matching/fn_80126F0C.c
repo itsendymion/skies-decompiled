@@ -1,7 +1,7 @@
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn80126F0CState {
+typedef struct ShipObjectCopyTransformStateState {
     u32 value_00;
     u32 value_04;
     u32 value_08;
@@ -22,10 +22,10 @@ typedef struct Fn80126F0CState {
     u32 value_44;
     u32 value_48;
     u32 value_4C;
-} Fn80126F0CState;
+} ShipObjectCopyTransformStateState;
 
-void ship_object_copy_transform_state(const Fn80126F0CState *source,
-                 Fn80126F0CState *destination) {
+void ship_object_copy_transform_state(const ShipObjectCopyTransformStateState *source,
+                 ShipObjectCopyTransformStateState *destination) {
     if (destination->flags_24 & 0x400) {
         return;
     }

@@ -5,62 +5,62 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
 
-typedef struct Fn8006E244Node Fn8006E244Node;
+typedef struct BattleArchiveLoadEntryModelNode BattleArchiveLoadEntryModelNode;
 
-typedef struct Fn8006E244Texture {
+typedef struct BattleArchiveLoadEntryModelTexture {
     u8 pad_00[8];
     void *handle_08;
-} Fn8006E244Texture;
+} BattleArchiveLoadEntryModelTexture;
 
-typedef struct Fn8006E244Child {
+typedef struct BattleArchiveLoadEntryModelChild {
     void *cursor_00;
-    Fn8006E244Texture *texture_04;
-} Fn8006E244Child;
+    BattleArchiveLoadEntryModelTexture *texture_04;
+} BattleArchiveLoadEntryModelChild;
 
-typedef struct Fn8006E244Resource {
+typedef struct BattleArchiveLoadEntryModelResource {
     void *handle_00;
-} Fn8006E244Resource;
+} BattleArchiveLoadEntryModelResource;
 
-typedef struct Fn8006E244Record {
+typedef struct BattleArchiveLoadEntryModelRecord {
     u8 pad_00[0x14];
-    Fn8006E244Child *child_14;
+    BattleArchiveLoadEntryModelChild *child_14;
     u8 pad_18[8];
-    Fn8006E244Resource *resource_20;
+    BattleArchiveLoadEntryModelResource *resource_20;
     u8 pad_24[0x44];
-} Fn8006E244Record;
+} BattleArchiveLoadEntryModelRecord;
 
-typedef struct Fn8006E244Model {
+typedef struct BattleArchiveLoadEntryModelModel {
     u32 count_00;
-    Fn8006E244Record *records_04;
-} Fn8006E244Model;
+    BattleArchiveLoadEntryModelRecord *records_04;
+} BattleArchiveLoadEntryModelModel;
 
-struct Fn8006E244Node {
+struct BattleArchiveLoadEntryModelNode {
     u32 identifier_00;
     s16 state_04;
     u16 field_06;
-    Fn8006E244Model *model_08;
+    BattleArchiveLoadEntryModelModel *model_08;
     char name_0C[0x28];
-    Fn8006E244Node *previous_34;
-    Fn8006E244Node *next_38;
+    BattleArchiveLoadEntryModelNode *previous_34;
+    BattleArchiveLoadEntryModelNode *next_38;
     u32 flags_3C;
     u8 pad_40[4];
 };
 
 /* Mode 0 source: a keyed resource entry. */
-typedef struct Fn8006E244KeyedEntry {
+typedef struct BattleArchiveLoadEntryModelKeyedEntry {
     s32 key_00;
     void *data_04;
     u32 size_08;
-} Fn8006E244KeyedEntry;
+} BattleArchiveLoadEntryModelKeyedEntry;
 
 /* Mode 1 source: a named resource entry. */
-typedef struct Fn8006E244NamedEntry {
+typedef struct BattleArchiveLoadEntryModelNamedEntry {
     char name_00[0x18];
     u32 size_18;
     void *data_1C;
-} Fn8006E244NamedEntry;
+} BattleArchiveLoadEntryModelNamedEntry;
 
-extern Fn8006E244Node *battle_loaded_resources;
+extern BattleArchiveLoadEntryModelNode *battle_loaded_resources;
 
 extern void battle_resource_id_format_name(s32 identifier, char *destination);
 extern char *fn_8025F120(char *dst, const char *src);
@@ -68,8 +68,8 @@ extern s32 fn_8025EF88(const char *left, const char *right);
 extern void *arena_allocate_tracked(u32 size);
 extern void *memcpy(void *destination, const void *source, u32 length);
 extern void *memset(void *destination, s32 value, u32 length);
-extern Fn8006E244Model *model_load_register_textures(void *payload);
-extern void battle_model_skip_chunk_headers(Fn8006E244Node *node);
+extern BattleArchiveLoadEntryModelModel *model_load_register_textures(void *payload);
+extern void battle_model_skip_chunk_headers(BattleArchiveLoadEntryModelNode *node);
 extern void texture_cache_register_list(void *resource);
 
 /* Returns a heap copy of the resource data. */
@@ -87,13 +87,13 @@ static inline void *copy_payload(void *data, u32 size)
  * checks read record 0 on every pass and `texture` keeps its previous value
  * (uninitialised on the first pass) when record 0 has no cursor.
  */
-static inline void attach_model(Fn8006E244Node *node, s8 mode, void *data, u32 size,
+static inline void attach_model(BattleArchiveLoadEntryModelNode *node, s8 mode, void *data, u32 size,
                                 const char *name)
 {
     void *payload;
-    Fn8006E244Texture *texture;
+    BattleArchiveLoadEntryModelTexture *texture;
     u16 i;
-    Fn8006E244Model *model;
+    BattleArchiveLoadEntryModelModel *model;
     u32 index;
 
     payload = mode != 0 ? data : copy_payload(data, size);
@@ -122,16 +122,16 @@ static inline void attach_model(Fn8006E244Node *node, s8 mode, void *data, u32 s
  * resource node list, unless a node with that name already exists. */
 void battle_archive_load_entry_model(void *source, s8 mode)
 {
-    Fn8006E244Node *node;
+    BattleArchiveLoadEntryModelNode *node;
     u32 size;
     u16 i;
-    Fn8006E244Model *model;
+    BattleArchiveLoadEntryModelModel *model;
     void *data;
     char name[0x20];
 
     switch (mode) {
     case 0: {
-        Fn8006E244KeyedEntry *keyed = source;
+        BattleArchiveLoadEntryModelKeyedEntry *keyed = source;
 
         size = keyed->size_08;
         data = keyed->data_04;
@@ -139,7 +139,7 @@ void battle_archive_load_entry_model(void *source, s8 mode)
         break;
     }
     case 1: {
-        Fn8006E244NamedEntry *named = source;
+        BattleArchiveLoadEntryModelNamedEntry *named = source;
 
         size = named->size_18;
         data = named->data_1C;
@@ -166,14 +166,14 @@ void battle_archive_load_entry_model(void *source, s8 mode)
 
     /* No node has this name: append a new node and load the model into it. */
     {
-        Fn8006E244Node *fresh;
+        BattleArchiveLoadEntryModelNode *fresh;
         void *payload;
-        Fn8006E244Texture *texture;
+        BattleArchiveLoadEntryModelTexture *texture;
         u32 index;
 
-        node->next_38 = arena_allocate_tracked(sizeof(Fn8006E244Node));
+        node->next_38 = arena_allocate_tracked(sizeof(BattleArchiveLoadEntryModelNode));
         fresh = node->next_38;
-        memset(fresh, 0, sizeof(Fn8006E244Node));
+        memset(fresh, 0, sizeof(BattleArchiveLoadEntryModelNode));
         fresh->previous_34 = node;
         payload = mode != 0 ? data : copy_payload(data, size);
         fresh->model_08 = model_load_register_textures(payload);
@@ -182,7 +182,7 @@ void battle_archive_load_entry_model(void *source, s8 mode)
         fresh->state_04 = i = 0;
         model = fresh->model_08;
         while ((index = i) < model->count_00) {
-            Fn8006E244Record *records = model->records_04;
+            BattleArchiveLoadEntryModelRecord *records = model->records_04;
 
             if (records->child_14->cursor_00 != 0) {
                 texture = records[index].child_14->texture_04;

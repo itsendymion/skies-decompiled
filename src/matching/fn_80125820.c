@@ -4,16 +4,16 @@ typedef signed int s32;
 typedef unsigned char u8;
 typedef float f32;
 
-typedef struct Fn80125820Basis {
+typedef struct ShipRecordSyncPositionBasis {
     f32 values[9];
-} Fn80125820Basis;
+} ShipRecordSyncPositionBasis;
 
-typedef struct Fn80125820Object {
+typedef struct ShipRecordSyncPositionObject {
     u8 pad_00[0x38];
     f32 position_38[3];
-} Fn80125820Object;
+} ShipRecordSyncPositionObject;
 
-typedef struct Fn80125820Record {
+typedef struct ShipRecordSyncPositionRecord {
     u8 pad_00[5];
     s8 active_05;
     u8 pad_06[4];
@@ -26,20 +26,20 @@ typedef struct Fn80125820Record {
     f32 position_38[3];
     u8 pad_44[0xDC];
     f32 angle_120;
-} Fn80125820Record;
+} ShipRecordSyncPositionRecord;
 
-typedef struct Fn80125820State {
+typedef struct ShipRecordSyncPositionState {
     u8 pad_00[0xC0];
     s8 moved_C0;
-} Fn80125820State;
+} ShipRecordSyncPositionState;
 
-extern Fn80125820State script_byte_variables;
+extern ShipRecordSyncPositionState script_byte_variables;
 extern s32 ship_route_entry_index;
 
-extern void ship_lane_table_sample(Fn80125820Basis *out, s32 mode, f32 angle);
-extern void ship_object_copy_transform_state(Fn80125820Object *object, Fn80125820Record *record);
+extern void ship_lane_table_sample(ShipRecordSyncPositionBasis *out, s32 mode, f32 angle);
+extern void ship_object_copy_transform_state(ShipRecordSyncPositionObject *object, ShipRecordSyncPositionRecord *record);
 
-static inline s32 fn_80125820_differs(const Fn80125820Basis *current, const Fn80125820Basis *next)
+static inline s32 fn_80125820_differs(const ShipRecordSyncPositionBasis *current, const ShipRecordSyncPositionBasis *next)
 {
     s16 i;
     f32 delta;
@@ -53,7 +53,7 @@ static inline s32 fn_80125820_differs(const Fn80125820Basis *current, const Fn80
     return 0;
 }
 
-static inline s32 fn_80125820_sync(Fn80125820Object *object, Fn80125820Record *record)
+static inline s32 fn_80125820_sync(ShipRecordSyncPositionObject *object, ShipRecordSyncPositionRecord *record)
 {
     s16 i;
     s32 changed;
@@ -70,10 +70,10 @@ static inline s32 fn_80125820_sync(Fn80125820Object *object, Fn80125820Record *r
     return changed;
 }
 
-void ship_record_sync_position(Fn80125820Object *object, Fn80125820Record *record)
+void ship_record_sync_position(ShipRecordSyncPositionObject *object, ShipRecordSyncPositionRecord *record)
 {
-    Fn80125820Basis next;
-    Fn80125820Basis current;
+    ShipRecordSyncPositionBasis next;
+    ShipRecordSyncPositionBasis current;
 
     if (record->mode_0A != 0) {
         return;

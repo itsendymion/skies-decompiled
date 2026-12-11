@@ -4,19 +4,19 @@ typedef unsigned short u16;
 typedef unsigned int u32;
 typedef unsigned char u8;
 
-typedef struct Fn8020A338Block {
+typedef struct ScriptCmdMessagePayloadBlock {
     u32 field_00;
     s32 value_04;
     s32 value_08;
     u8 *payload_0C;
-} Fn8020A338Block;
+} ScriptCmdMessagePayloadBlock;
 
-typedef struct Fn8020A338ParsedValues {
+typedef struct ScriptCmdMessagePayloadParsedValues {
     s32 first;
     s32 second;
-} Fn8020A338ParsedValues;
+} ScriptCmdMessagePayloadParsedValues;
 
-typedef struct Fn8020A338State {
+typedef struct ScriptCmdMessagePayloadState {
     char pad_00[0x8];
     s32 field_08;
     char pad_0C[0x4];
@@ -27,34 +27,34 @@ typedef struct Fn8020A338State {
     void *field_24;
     void *field_28;
     void *field_2C;
-    Fn8020A338Block *block_30;
-} Fn8020A338State;
+    ScriptCmdMessagePayloadBlock *block_30;
+} ScriptCmdMessagePayloadState;
 
-typedef struct Fn8020A338Global {
+typedef struct ScriptCmdMessagePayloadGlobal {
     char pad_0000[0x8];
     s16 field_0008;
     char pad_000A[0x155E];
     s32 field_1568;
     char pad_156C[0x5C];
     s32 field_15C8;
-} Fn8020A338Global;
+} ScriptCmdMessagePayloadGlobal;
 
 extern char lbl_802D4D40[];
 extern float lbl_8034C1E0;
-extern Fn8020A338Global field_script_state;
+extern ScriptCmdMessagePayloadGlobal field_script_state;
 
 extern float script_eval_expression(u8 **cursor);
 extern void debug_print_compiled_out(char *format, ...);
-extern Fn8020A338Block *arena_allocate_counted_list0(s32 heap, u32 size);
+extern ScriptCmdMessagePayloadBlock *arena_allocate_counted_list0(s32 heap, u32 size);
 extern s32 field_message_post(void *arg0, void *arg1, void *arg2, void *arg3);
-extern void script_command_post_object_unlinked(Fn8020A338State *state, s32 arg1, s32 arg2,
-                        s32 arg3, s16 arg4, Fn8020A338Block *block);
+extern void script_command_post_object_unlinked(ScriptCmdMessagePayloadState *state, s32 arg1, s32 arg2,
+                        s32 arg3, s16 arg4, ScriptCmdMessagePayloadBlock *block);
 extern u32 strlen(u8 *str);
 
-s32 script_cmd_message_payload(u32 flags, Fn8020A338State *state) {
+s32 script_cmd_message_payload(u32 flags, ScriptCmdMessagePayloadState *state) {
     u8 *cursor;
-    Fn8020A338Block *block;
-    Fn8020A338ParsedValues values;
+    ScriptCmdMessagePayloadBlock *block;
+    ScriptCmdMessagePayloadParsedValues values;
     u16 flag_bits;
     u8 *payload;
     char *message_base;

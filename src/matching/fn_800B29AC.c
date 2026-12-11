@@ -2,64 +2,64 @@ typedef signed int s32;
 typedef unsigned int u32;
 typedef unsigned char u8;
 
-typedef struct Fn800B29ACTask Fn800B29ACTask;
-typedef struct Fn800B29ACOwner Fn800B29ACOwner;
-typedef struct Fn800B29ACClockHolder Fn800B29ACClockHolder;
-typedef struct Fn800B29ACClock Fn800B29ACClock;
-typedef struct Fn800B29ACSub Fn800B29ACSub;
+typedef struct TimelineEffectTaskTask TimelineEffectTaskTask;
+typedef struct TimelineEffectTaskOwner TimelineEffectTaskOwner;
+typedef struct TimelineEffectTaskClockHolder TimelineEffectTaskClockHolder;
+typedef struct TimelineEffectTaskClock TimelineEffectTaskClock;
+typedef struct TimelineEffectTaskSub TimelineEffectTaskSub;
 
-struct Fn800B29ACTask {
+struct TimelineEffectTaskTask {
     u8 pad_00[0x18];
     u8 flags_18;
     u8 state_19;
     u8 pad_1A;
     u8 timer_1B;
     u8 pad_1C[0x24 - 0x1C];
-    Fn800B29ACOwner *owner_24;
+    TimelineEffectTaskOwner *owner_24;
 };
 
-struct Fn800B29ACClock {
+struct TimelineEffectTaskClock {
     u32 frame_00;
 };
 
-struct Fn800B29ACClockHolder {
+struct TimelineEffectTaskClockHolder {
     u8 pad_00[0x10];
-    Fn800B29ACClock *clock_10;
+    TimelineEffectTaskClock *clock_10;
 };
 
-struct Fn800B29ACSub {
+struct TimelineEffectTaskSub {
     u8 pad_000[0x1A0];
     u32 field_1A0;
 };
 
-struct Fn800B29ACOwner {
+struct TimelineEffectTaskOwner {
     u8 pad_000[0x1C8];
-    Fn800B29ACClockHolder *clock_holder_1C8;
+    TimelineEffectTaskClockHolder *clock_holder_1C8;
     u8 pad_1CC[0x1D8 - 0x1CC];
-    Fn800B29ACSub *sub_1D8;
+    TimelineEffectTaskSub *sub_1D8;
     u8 pad_1DC[0x26C - 0x1DC];
     u8 byte_26C;
 };
 
-typedef struct Fn800B29ACTiming {
+typedef struct TimelineEffectTaskTiming {
     u8 pad_00[4];
     s32 phase_04;
     u8 pad_08[8];
-} Fn800B29ACTiming;
+} TimelineEffectTaskTiming;
 
-extern Fn800B29ACTiming party_route;
+extern TimelineEffectTaskTiming party_route;
 
-extern void actor_script_state_create(Fn800B29ACTask *task);
-extern void script_handler_install(Fn800B29ACOwner *owner, s32 id, void *callback);
-extern void script_actor_step(Fn800B29ACOwner *owner);
-extern void actor_script_state_free(Fn800B29ACOwner *owner);
-extern void timeline_step_dispatch(Fn800B29ACTask *task, Fn800B29ACOwner *owner);
-extern void route_task_release(Fn800B29ACTask *task);
+extern void actor_script_state_create(TimelineEffectTaskTask *task);
+extern void script_handler_install(TimelineEffectTaskOwner *owner, s32 id, void *callback);
+extern void script_actor_step(TimelineEffectTaskOwner *owner);
+extern void actor_script_state_free(TimelineEffectTaskOwner *owner);
+extern void timeline_step_dispatch(TimelineEffectTaskTask *task, TimelineEffectTaskOwner *owner);
+extern void route_task_release(TimelineEffectTaskTask *task);
 extern s32 effect_callback0_empty(void);
 extern s32 particle_emitter_callback13(void);
 
-void timeline_effect_task(Fn800B29ACTask *task) {
-    Fn800B29ACOwner *owner;
+void timeline_effect_task(TimelineEffectTaskTask *task) {
+    TimelineEffectTaskOwner *owner;
 
     owner = task->owner_24;
     if ((task->flags_18 & 0x20) != 0) {

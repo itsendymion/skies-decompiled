@@ -1,17 +1,17 @@
 typedef unsigned char u8;
 
-typedef struct Fn801D51C4Nested {
+typedef struct SpriteGroupEmitSharedTexturesNested {
     u8 pad_00[0x20];
     void *resource_20;
-} Fn801D51C4Nested;
+} SpriteGroupEmitSharedTexturesNested;
 
-typedef struct Fn801D51C4Owner {
+typedef struct SpriteGroupEmitSharedTexturesOwner {
     u8 pad_00[4];
-    Fn801D51C4Nested *nested_04;
-} Fn801D51C4Owner;
+    SpriteGroupEmitSharedTexturesNested *nested_04;
+} SpriteGroupEmitSharedTexturesOwner;
 
 extern const float lbl_8034BDC0;
-extern Fn801D51C4Owner *field_menu_status_model;
+extern SpriteGroupEmitSharedTexturesOwner *field_menu_status_model;
 
 extern void sprite_group_emit_to_ring_state2(void *arg0, void *arg1, void *arg2, void *arg3,
                         float value0, float value1, float value2,

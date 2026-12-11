@@ -5,25 +5,25 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
 
-typedef struct Fn80080710Entry {
+typedef struct BattlePieceStepAwayFromTargetEntry {
     s8 index;
     u8 pad_01[3];
     s32 value;
     s32 cost_08;
-} Fn80080710Entry;
+} BattlePieceStepAwayFromTargetEntry;
 
-typedef struct Fn80080710Target {
+typedef struct BattlePieceStepAwayFromTargetTarget {
     u8 pad_00[0x0C];
     u8 x_0C;
     u8 y_0D;
-} Fn80080710Target;
+} BattlePieceStepAwayFromTargetTarget;
 
-typedef struct Fn80080710Object {
+typedef struct BattlePieceStepAwayFromTargetObject {
     u8 pad_00[0x24];
-    Fn80080710Target *target_24;
-} Fn80080710Object;
+    BattlePieceStepAwayFromTargetTarget *target_24;
+} BattlePieceStepAwayFromTargetObject;
 
-typedef struct Fn80080710Data {
+typedef struct BattlePieceStepAwayFromTargetData {
     s16 index_00;
     u8 pad_02[0x0A];
     u8 x_0C;
@@ -31,32 +31,32 @@ typedef struct Fn80080710Data {
     u8 pad_0E[9];
     s8 next_x_17;
     s8 next_y_18;
-} Fn80080710Data;
+} BattlePieceStepAwayFromTargetData;
 
-typedef union Fn80080710Position {
+typedef union BattlePieceStepAwayFromTargetPosition {
     u16 pair;
     s8 bytes[2];
-} Fn80080710Position;
+} BattlePieceStepAwayFromTargetPosition;
 
-extern Fn80080710Object *battle_piece_tasks[];
-extern Fn80080710Entry board_step_candidates[12];
+extern BattlePieceStepAwayFromTargetObject *battle_piece_tasks[];
+extern BattlePieceStepAwayFromTargetEntry board_step_candidates[12];
 extern s8 *board_grid;
 
 extern s32 battle_board_formation_fits(s8 x, s8 y, s8 *grid, s32 index);
-extern void battle_board_collect_candidates(s32 index, Fn80080710Entry *entries, s32 mode);
+extern void battle_board_collect_candidates(s32 index, BattlePieceStepAwayFromTargetEntry *entries, s32 mode);
 
 extern s32 __abs(s32 value);
 
-void battle_piece_step_away_from_target(Fn80080710Data *data, s32 mode)
+void battle_piece_step_away_from_target(BattlePieceStepAwayFromTargetData *data, s32 mode)
 {
-    Fn80080710Position position;
+    BattlePieceStepAwayFromTargetPosition position;
     s16 index;
     s32 current;
     s32 i; /* entry counter, reused for the stepped x coordinate */
     s32 target;
     s8 y;
     s32 previous;
-    Fn80080710Target *goal;
+    BattlePieceStepAwayFromTargetTarget *goal;
     s8 sx;
     s8 sy;
     s8 dx;

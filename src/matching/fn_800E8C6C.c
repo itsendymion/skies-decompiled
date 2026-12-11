@@ -5,28 +5,28 @@ typedef unsigned char u8;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn800E8C6CEntry {
+typedef struct BattleResultsDrawBonusRowEntry {
     s16 side_00;
     s8 shown_02[2];
     s16 kind_04[2];
     s16 index_08[2];
     f32 value_0C[2];
-} Fn800E8C6CEntry;
+} BattleResultsDrawBonusRowEntry;
 
-typedef struct Fn800E8C6CFade {
+typedef struct BattleResultsDrawBonusRowFade {
     u8 pad_00[0x08];
     s32 colour_08;
     u8 pad_0C[0x0C];
-} Fn800E8C6CFade;
+} BattleResultsDrawBonusRowFade;
 
-typedef struct Fn800E8C6CCursor {
+typedef struct BattleResultsDrawBonusRowCursor {
     u8 pad_00[0x04];
     f32 x_04;
     f32 y_08;
     u8 pad_0C[0x60];
-} Fn800E8C6CCursor;
+} BattleResultsDrawBonusRowCursor;
 
-typedef struct Fn800E8C6CResource {
+typedef struct BattleResultsDrawBonusRowResource {
     s32 flags_00;
     s32 value_04;
     u32 width_08;
@@ -35,42 +35,42 @@ typedef struct Fn800E8C6CResource {
     s16 value_12;
     f32 x_14;
     f32 y_18;
-} Fn800E8C6CResource;
+} BattleResultsDrawBonusRowResource;
 
-typedef struct Fn800E8C6CScreen {
+typedef struct BattleResultsDrawBonusRowScreen {
     u8 pad_000[0x04];
     u32 mode_004;
     u8 pad_008[0x2C8 - 0x08];
-    Fn800E8C6CEntry entries_2C8[4];
+    BattleResultsDrawBonusRowEntry entries_2C8[4];
     u8 pad_318[0x370 - 0x318];
-    Fn800E8C6CFade fades_370[4];
+    BattleResultsDrawBonusRowFade fades_370[4];
     u8 pad_3D0[0x580 - 0x3D0];
-    Fn800E8C6CCursor cursors_580[4];
+    BattleResultsDrawBonusRowCursor cursors_580[4];
     u8 pad_730[0x15F8 - 0x730];
     u8 table_15F8[1];
-} Fn800E8C6CScreen;
+} BattleResultsDrawBonusRowScreen;
 
-typedef struct Fn800E8C6CPoint {
+typedef struct BattleResultsDrawBonusRowPoint {
     s32 x;
     s32 y;
-} Fn800E8C6CPoint;
+} BattleResultsDrawBonusRowPoint;
 
-typedef struct Fn800E8C6CValues {
+typedef struct BattleResultsDrawBonusRowValues {
     s32 values_00[6];
     s16 flags_18[6];
-} Fn800E8C6CValues;
+} BattleResultsDrawBonusRowValues;
 
-extern Fn800E8C6CScreen *battle_results_state;
+extern BattleResultsDrawBonusRowScreen *battle_results_state;
 
 extern f32 text_style_get_depth(void);
 extern void text_style_set_depth(f32 value);
 extern void text_style_set_colour(s32 value);
 extern void text_colour_stack_pop(s32 value);
 extern void text_colour_stack_push(void);
-extern void colour_fade_record_step(Fn800E8C6CFade *fade);
-extern void panel_record_step(Fn800E8C6CCursor *cursor);
-extern Fn800E8C6CResource *sprite_file_find_group(void *table, s32 index);
-extern void sprite_group_draw_quads_state2_default(Fn800E8C6CResource *resource, s32 arg1, s32 arg2, s32 arg3, f32 value0, f32 value1, f32 value2, f32 value3);
+extern void colour_fade_record_step(BattleResultsDrawBonusRowFade *fade);
+extern void panel_record_step(BattleResultsDrawBonusRowCursor *cursor);
+extern BattleResultsDrawBonusRowResource *sprite_file_find_group(void *table, s32 index);
+extern void sprite_group_draw_quads_state2_default(BattleResultsDrawBonusRowResource *resource, s32 arg1, s32 arg2, s32 arg3, f32 value0, f32 value1, f32 value2, f32 value3);
 extern void text_queue_at_position(s16 x, s16 y, const char *text);
 extern void text_queue_number(s16 x, s16 y, s32 value, s32 format);
 
@@ -78,7 +78,7 @@ extern void text_queue_number(s16 x, s16 y, s32 value, s32 format);
  * depth `value` and return the depth advanced by 0.05 per unit of its width. */
 static inline f32 fn_800E8C6C_draw(s32 id, s32 x, s32 y, f32 value)
 {
-    Fn800E8C6CResource *resource;
+    BattleResultsDrawBonusRowResource *resource;
 
     resource = sprite_file_find_group(battle_results_state->table_15F8, id);
     resource->x_14 = (f32)x;
@@ -87,7 +87,7 @@ static inline f32 fn_800E8C6C_draw(s32 id, s32 x, s32 y, f32 value)
     return value + 0.05f * (f32)resource->width_08;
 }
 
-void battle_results_draw_bonus_row(s16 row, Fn800E8C6CValues *values, s16 slot, f32 depth)
+void battle_results_draw_bonus_row(s16 row, BattleResultsDrawBonusRowValues *values, s16 slot, f32 depth)
 {
     s16 row_offset;
     s16 x;
@@ -97,11 +97,11 @@ void battle_results_draw_bonus_row(s16 row, Fn800E8C6CValues *values, s16 slot, 
     s16 text_y;
     s32 *value;
     s16 *flag;
-    Fn800E8C6CCursor *cursor;
+    BattleResultsDrawBonusRowCursor *cursor;
     f32 saved;
     f32 current;
     f32 highlight;
-    Fn800E8C6CPoint points[6] = { { 0x17D, 0x5E }, { 0x1DD, 0x5E }, { 0x23D, 0x5E },
+    BattleResultsDrawBonusRowPoint points[6] = { { 0x17D, 0x5E }, { 0x1DD, 0x5E }, { 0x23D, 0x5E },
                                   { 0x17D, 0x76 }, { 0x1DD, 0x76 }, { 0x23D, 0x76 } };
 
     saved = text_style_get_depth();

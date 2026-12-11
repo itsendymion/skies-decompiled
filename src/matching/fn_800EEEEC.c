@@ -3,21 +3,21 @@ typedef signed int s32;
 typedef unsigned char u8;
 typedef float f32;
 
-typedef struct Fn800EEEECPoint {
+typedef struct WorldmapHotspotHitTestPoint {
     f32 x;
     f32 y;
-} Fn800EEEECPoint;
+} WorldmapHotspotHitTestPoint;
 
-typedef struct Fn800EEEECCamera {
+typedef struct WorldmapHotspotHitTestCamera {
     char pad_00[0x2C];
     s16 mode_2C;
     s16 hover_2E;
     char pad_30[0x2E4];
     u8 flags_314[0x20];
-    Fn800EEEECPoint points_334[0x1D];
-} Fn800EEEECCamera;
+    WorldmapHotspotHitTestPoint points_334[0x1D];
+} WorldmapHotspotHitTestCamera;
 
-extern Fn800EEEECCamera *worldmap_screen_state;
+extern WorldmapHotspotHitTestCamera *worldmap_screen_state;
 extern const f32 lbl_803498F4;
 extern const f32 lbl_803498F8;
 

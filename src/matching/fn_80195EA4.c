@@ -5,14 +5,14 @@ typedef struct {
     int field_0;
     int field_4;
     u8 field_8;
-} Fn80195EA4Entry;
+} InventoryQueryRunEntry;
 
-void inventory_query_equipment(Fn80195EA4Entry *entry);
-void inventory_query_items(Fn80195EA4Entry *entry);
-void inventory_query_arts(Fn80195EA4Entry *entry);
-void inventory_query_special_arts(Fn80195EA4Entry *entry);
+void inventory_query_equipment(InventoryQueryRunEntry *entry);
+void inventory_query_items(InventoryQueryRunEntry *entry);
+void inventory_query_arts(InventoryQueryRunEntry *entry);
+void inventory_query_special_arts(InventoryQueryRunEntry *entry);
 
-void inventory_query_run(Fn80195EA4Entry *entry, s8 arg1, int arg2, int arg3, int mode) {
+void inventory_query_run(InventoryQueryRunEntry *entry, s8 arg1, int arg2, int arg3, int mode) {
     entry->field_0 = arg1;
     entry->field_4 = arg2;
     entry->field_8 = (u8)arg3;

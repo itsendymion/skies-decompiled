@@ -3,14 +3,14 @@ typedef signed short s16;
 typedef signed int s32;
 typedef unsigned char u8;
 
-typedef struct Fn80145844Rule {
+typedef struct ShipAiEvaluateRuleRule {
     s16 kind_00;
     s16 value_02;
     s16 pass_04[4];
     s16 fail_0C[4];
-} Fn80145844Rule;
+} ShipAiEvaluateRuleRule;
 
-typedef struct Fn80145844Card {
+typedef struct ShipAiEvaluateRuleCard {
     u8 pad_00[0x0E];
     s8 kind_0E;
     u8 pad_0F[4];
@@ -22,36 +22,36 @@ typedef struct Fn80145844Card {
     u8 pad_24[2];
     s8 kind_26;
     u8 pad_27[0x17];
-} Fn80145844Card;
+} ShipAiEvaluateRuleCard;
 
-typedef struct Fn80145844Table {
+typedef struct ShipAiEvaluateRuleTable {
     u8 pad_00[0x28];
     s8 count_28;
     u8 pad_29[3];
-    Fn80145844Card cards_2C[1];
-} Fn80145844Table;
+    ShipAiEvaluateRuleCard cards_2C[1];
+} ShipAiEvaluateRuleTable;
 
-typedef struct Fn80145844Member {
+typedef struct ShipAiEvaluateRuleMember {
     u8 pad_00[0x14];
     s32 max_14;
     s32 current_18;
-} Fn80145844Member;
+} ShipAiEvaluateRuleMember;
 
-typedef struct Fn80145844Party {
+typedef struct ShipAiEvaluateRuleParty {
     u8 pad_00[0x20];
-    Fn80145844Member *first_20;
-    Fn80145844Member *second_24;
-} Fn80145844Party;
+    ShipAiEvaluateRuleMember *first_20;
+    ShipAiEvaluateRuleMember *second_24;
+} ShipAiEvaluateRuleParty;
 
-typedef struct Fn80145844Stats {
+typedef struct ShipAiEvaluateRuleStats {
     u8 pad_00[8];
     s16 level_08;
-} Fn80145844Stats;
+} ShipAiEvaluateRuleStats;
 
 extern void *ship_ai_rules;
-extern Fn80145844Table *ship_battle_table;
+extern ShipAiEvaluateRuleTable *ship_battle_table;
 
-extern Fn80145844Stats *ship_party_record(void);
+extern ShipAiEvaluateRuleStats *ship_party_record(void);
 extern s32 game_rand(void);
 
 static inline s32 element_kind(s32 value)
@@ -80,10 +80,10 @@ static inline s32 element_kind(s32 value)
 
 s16 *ship_ai_evaluate_rule(s32 slot, s32 target)
 {
-    Fn80145844Rule (*rules)[4];
-    Fn80145844Rule *rule;
-    Fn80145844Table *table;
-    Fn80145844Member *member;
+    ShipAiEvaluateRuleRule (*rules)[4];
+    ShipAiEvaluateRuleRule *rule;
+    ShipAiEvaluateRuleTable *table;
+    ShipAiEvaluateRuleMember *member;
     s32 matched;
     s32 value;
     s32 kind;
@@ -106,13 +106,13 @@ s16 *ship_ai_evaluate_rule(s32 slot, s32 target)
         matched = 1;
         break;
     case 0:
-        member = ((Fn80145844Party *)ship_battle_table)->first_20;
+        member = ((ShipAiEvaluateRuleParty *)ship_battle_table)->first_20;
         if (member->current_18 * 100 / member->max_14 <= value) {
             matched = 1;
         }
         break;
     case 1:
-        member = ((Fn80145844Party *)ship_battle_table)->second_24;
+        member = ((ShipAiEvaluateRuleParty *)ship_battle_table)->second_24;
         if (member->current_18 * 100 / member->max_14 <= value) {
             matched = 1;
         }

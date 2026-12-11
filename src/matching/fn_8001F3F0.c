@@ -5,13 +5,13 @@ typedef unsigned char u8;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn8001F3F0Vec {
+typedef struct BattleActorFindOrFreeEntryVec {
     f32 x;
     f32 y;
     f32 z;
-} Fn8001F3F0Vec;
+} BattleActorFindOrFreeEntryVec;
 
-typedef struct Fn8001F3F0State {
+typedef struct BattleActorFindOrFreeEntryState {
     s8 id_00;
     u8 pad_01[0x3];
     s8 target_04;
@@ -23,27 +23,27 @@ typedef struct Fn8001F3F0State {
     f32 x_F8;
     u8 pad_FC[0x4];
     f32 z_100;
-} Fn8001F3F0State;
+} BattleActorFindOrFreeEntryState;
 
-typedef struct Fn8001F3F0Inner {
+typedef struct BattleActorFindOrFreeEntryInner {
     u8 pad_00[0x1C];
-    Fn8001F3F0Vec position_1C;
+    BattleActorFindOrFreeEntryVec position_1C;
     u8 pad_28[0x24];
-    Fn8001F3F0State *state_4C;
-} Fn8001F3F0Inner;
+    BattleActorFindOrFreeEntryState *state_4C;
+} BattleActorFindOrFreeEntryInner;
 
-typedef struct Fn8001F3F0Record {
+typedef struct BattleActorFindOrFreeEntryRecord {
     u32 flags_00;
     u8 pad_04[0x20];
-} Fn8001F3F0Record;
+} BattleActorFindOrFreeEntryRecord;
 
-typedef struct Fn8001F3F0Object {
+typedef struct BattleActorFindOrFreeEntryObject {
     u8 pad_00[0x24];
-    Fn8001F3F0Inner *inner_24;
-} Fn8001F3F0Object;
+    BattleActorFindOrFreeEntryInner *inner_24;
+} BattleActorFindOrFreeEntryObject;
 
-extern Fn8001F3F0Object *battle_character_tasks[];
-extern Fn8001F3F0Record lbl_8030A6D4[];
+extern BattleActorFindOrFreeEntryObject *battle_character_tasks[];
+extern BattleActorFindOrFreeEntryRecord lbl_8030A6D4[];
 extern const f32 lbl_803482D4;
 extern const f32 lbl_80348300;
 extern const f32 lbl_80348304;
@@ -51,15 +51,15 @@ extern const f32 lbl_80348308;
 extern const f32 lbl_8034830C;
 extern const f32 lbl_80348310;
 
-extern void battle_vector_copy(Fn8001F3F0Vec *source, Fn8001F3F0Vec *destination);
-extern void vector_z_rotate_by_mode(Fn8001F3F0Vec *value, s8 mode, f32 x, f32 z, f32 y);
-extern void battle_point_rotate_degrees(Fn8001F3F0Vec *input, Fn8001F3F0Vec *output, u32 *rotation);
+extern void battle_vector_copy(BattleActorFindOrFreeEntryVec *source, BattleActorFindOrFreeEntryVec *destination);
+extern void vector_z_rotate_by_mode(BattleActorFindOrFreeEntryVec *value, s8 mode, f32 x, f32 z, f32 y);
+extern void battle_point_rotate_degrees(BattleActorFindOrFreeEntryVec *input, BattleActorFindOrFreeEntryVec *output, u32 *rotation);
 
 /* Finds the actor with this id in the actor table, else the first free entry. */
-static inline Fn8001F3F0Object *fn_8001F3F0_find(Fn8001F3F0Object **slot, s8 id)
+static inline BattleActorFindOrFreeEntryObject *fn_8001F3F0_find(BattleActorFindOrFreeEntryObject **slot, s8 id)
 {
-    Fn8001F3F0Object **cursor = slot;
-    Fn8001F3F0Object *found;
+    BattleActorFindOrFreeEntryObject **cursor = slot;
+    BattleActorFindOrFreeEntryObject *found;
     s8 i;
 
     for (i = 0; i < 14; cursor++, i++) {
@@ -81,12 +81,12 @@ done:
     return 0;
 }
 
-s32 battle_actor_find_or_free_entry(Fn8001F3F0Object *object, Fn8001F3F0Vec *out)
+s32 battle_actor_find_or_free_entry(BattleActorFindOrFreeEntryObject *object, BattleActorFindOrFreeEntryVec *out)
 {
-    Fn8001F3F0Inner *inner = object->inner_24;
-    Fn8001F3F0State *state = object->inner_24->state_4C;
-    Fn8001F3F0Object *found;
-    Fn8001F3F0Vec offset;
+    BattleActorFindOrFreeEntryInner *inner = object->inner_24;
+    BattleActorFindOrFreeEntryState *state = object->inner_24->state_4C;
+    BattleActorFindOrFreeEntryObject *found;
+    BattleActorFindOrFreeEntryVec offset;
     u32 rotation[3];
 
     switch (state->kind_06) {

@@ -2,13 +2,13 @@ typedef unsigned char u8;
 typedef signed int s32;
 typedef float f32;
 
-typedef struct Fn801B6320Task Fn801B6320Task;
+typedef struct ShopTextWindowCreateTask ShopTextWindowCreateTask;
 
-typedef struct Fn801B6320Payload24 {
+typedef struct ShopTextWindowCreatePayload24 {
     u8 mode;
-} Fn801B6320Payload24;
+} ShopTextWindowCreatePayload24;
 
-typedef struct Fn801B6320Payload28 {
+typedef struct ShopTextWindowCreatePayload28 {
     f32 field_00;
     f32 field_04;
     f32 field_08;
@@ -21,12 +21,12 @@ typedef struct Fn801B6320Payload28 {
     f32 field_34;
     u8 pad_38[0x08];
     u8 field_40;
-} Fn801B6320Payload28;
+} ShopTextWindowCreatePayload28;
 
-struct Fn801B6320Task {
+struct ShopTextWindowCreateTask {
     u8 pad_00[0x24];
-    Fn801B6320Payload24 *payload24;
-    Fn801B6320Payload28 *payload28;
+    ShopTextWindowCreatePayload24 *payload24;
+    ShopTextWindowCreatePayload28 *payload28;
     s32 field_2c;
 };
 
@@ -35,16 +35,16 @@ extern const f32 lbl_8034B8A4;
 extern const f32 lbl_8034B8B8;
 extern const f32 lbl_8034BA0C;
 
-extern Fn801B6320Task *task_create_after_parent(
+extern ShopTextWindowCreateTask *task_create_after_parent(
     void *parent,
-    void (*callback)(Fn801B6320Task *)
+    void (*callback)(ShopTextWindowCreateTask *)
 );
 extern void *arena_allocate_counted_flagged_list0(s32 count, s32 size);
-extern void shop_text_window_task(Fn801B6320Task *task);
-extern void panel_record_reset_to_lower(Fn801B6320Payload28 *payload);
+extern void shop_text_window_task(ShopTextWindowCreateTask *task);
+extern void panel_record_reset_to_lower(ShopTextWindowCreatePayload28 *payload);
 
-Fn801B6320Task *shop_text_window_create(void *parent, f32 value) {
-    Fn801B6320Task *task;
+ShopTextWindowCreateTask *shop_text_window_create(void *parent, f32 value) {
+    ShopTextWindowCreateTask *task;
 
     task = task_create_after_parent(parent, shop_text_window_task);
     task->payload24 = arena_allocate_counted_flagged_list0(1, 0x58);

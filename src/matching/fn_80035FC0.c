@@ -3,38 +3,38 @@ typedef signed int s32;
 typedef unsigned char u8;
 typedef unsigned int u32;
 
-typedef struct Fn80035FC0Entry {
+typedef struct BattleResourceLoadTableFileEntry {
     s16 id_00;
     s16 kind_02;
     u8 pad_04[4];
     s32 size_08;
     void *payload_0C;
-} Fn80035FC0Entry;
+} BattleResourceLoadTableFileEntry;
 
-typedef struct Fn80035FC0Header {
+typedef struct BattleResourceLoadTableFileHeader {
     u8 pad_00[0x0C];
     s32 size_0C;
-} Fn80035FC0Header;
+} BattleResourceLoadTableFileHeader;
 
 extern void *file_open_forward(const char *path);
 extern s32 file_load_into_buffer_waiting(void *owner, void *buffer, s32 size);
 extern void stepped_loader_release_forward(void *owner);
 extern void *arena_allocate_tracked(u32 size);
 extern void arena_free_list0_clone(void *value);
-extern s32 battle_command_allocate_payload(Fn80035FC0Entry *entry);
-extern s32 battle_command_allocate_payload_second(Fn80035FC0Entry *entry);
-extern Fn80035FC0Entry *battle_resource_append_table(Fn80035FC0Entry *old, Fn80035FC0Entry *table);
+extern s32 battle_command_allocate_payload(BattleResourceLoadTableFileEntry *entry);
+extern s32 battle_command_allocate_payload_second(BattleResourceLoadTableFileEntry *entry);
+extern BattleResourceLoadTableFileEntry *battle_resource_append_table(BattleResourceLoadTableFileEntry *old, BattleResourceLoadTableFileEntry *table);
 extern void *memcpy(void *, const void *, u32);
 
-static inline Fn80035FC0Entry *fn_80035FC0_merge(Fn80035FC0Entry *old, Fn80035FC0Entry *table)
+static inline BattleResourceLoadTableFileEntry *fn_80035FC0_merge(BattleResourceLoadTableFileEntry *old, BattleResourceLoadTableFileEntry *table)
 {
-    Fn80035FC0Entry *cursor;
+    BattleResourceLoadTableFileEntry *cursor;
     s16 count;
     s32 found;
-    Fn80035FC0Entry *merged;
+    BattleResourceLoadTableFileEntry *merged;
     s16 i;
-    Fn80035FC0Entry *entry;
-    Fn80035FC0Entry *slot;
+    BattleResourceLoadTableFileEntry *entry;
+    BattleResourceLoadTableFileEntry *slot;
     s32 n;
 
     n = 0;
@@ -78,12 +78,12 @@ static inline Fn80035FC0Entry *fn_80035FC0_merge(Fn80035FC0Entry *old, Fn80035FC
     return merged;
 }
 
-void battle_resource_load_table_file(const char *path, Fn80035FC0Entry **out, u32 flags)
+void battle_resource_load_table_file(const char *path, BattleResourceLoadTableFileEntry **out, u32 flags)
 {
-    Fn80035FC0Entry *table;
-    Fn80035FC0Entry *old;
+    BattleResourceLoadTableFileEntry *table;
+    BattleResourceLoadTableFileEntry *old;
     void *file;
-    Fn80035FC0Header header;
+    BattleResourceLoadTableFileHeader header;
 
     old = *out;
     file = file_open_forward(path);

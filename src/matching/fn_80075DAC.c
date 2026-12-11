@@ -3,12 +3,12 @@ typedef unsigned short u16;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct ResourceHolder80075DAC {
+typedef struct BattleCharacterSwitchMotionResourceHolder {
     char pad_00[8];
     void *root_08;
-} ResourceHolder80075DAC;
+} BattleCharacterSwitchMotionResourceHolder;
 
-typedef struct Inner80075DAC {
+typedef struct BattleCharacterSwitchMotionInner {
     char pad_00[2];
     s16 normal_02;
     char pad_04[2];
@@ -27,17 +27,17 @@ typedef struct Inner80075DAC {
     char pad_F4[0x124];
     void *destination_218;
     char pad_21C[0xC];
-    ResourceHolder80075DAC *resource_228;
-} Inner80075DAC;
+    BattleCharacterSwitchMotionResourceHolder *resource_228;
+} BattleCharacterSwitchMotionInner;
 
-typedef struct Middle80075DAC {
+typedef struct BattleCharacterSwitchMotionMiddle {
     char pad_00[0x10];
-    ResourceHolder80075DAC *holder_10;
+    BattleCharacterSwitchMotionResourceHolder *holder_10;
     char pad_14[2];
     s16 record_16;
     char pad_18[0x34];
-    Inner80075DAC *inner_4C;
-} Middle80075DAC;
+    BattleCharacterSwitchMotionInner *inner_4C;
+} BattleCharacterSwitchMotionMiddle;
 
 extern void battle_enemy_model_name_format(s16 kind, s16 alternate, s16 normal,
                         char *destination);
@@ -48,14 +48,14 @@ extern int battle_enemy_model_resolve(s16 kind, s16 alternate, s16 normal,
 extern int battle_model_record_read_chunk_value(void *root, void **out, u32 value_index,
                        s16 record_index);
 
-int battle_character_switch_motion(Middle80075DAC *middle, u16 value, f32 first, f32 second,
+int battle_character_switch_motion(BattleCharacterSwitchMotionMiddle *middle, u16 value, f32 first, f32 second,
                 u32 flags, s16 mode, s16 field) {
     char name[0x20];
     void *value_5C;
     void *value_60 = 0;
     void *root;
     s16 value_index;
-    Inner80075DAC *inner = middle->inner_4C;
+    BattleCharacterSwitchMotionInner *inner = middle->inner_4C;
 
     if ((u16)value == inner->current_64 &&
         (flags & 0x04000000) == 0 &&

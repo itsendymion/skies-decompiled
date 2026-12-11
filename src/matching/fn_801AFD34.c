@@ -5,15 +5,15 @@ typedef unsigned short u16;
 typedef signed int s32;
 typedef float f32;
 
-typedef struct Fn801AFD34Stats {
+typedef struct ShopDrawShipItemStatsStats {
     s16 id;
     s16 category;
     s16 unknown;
     s16 values[8];
     s16 tail;
-} Fn801AFD34Stats;
+} ShopDrawShipItemStatsStats;
 
-typedef struct Fn801AFD34Payload28 {
+typedef struct ShopDrawShipItemStatsPayload28 {
     f32 field_00;
     u8 pad_04[0x20];
     f32 x_24;
@@ -22,12 +22,12 @@ typedef struct Fn801AFD34Payload28 {
     f32 alpha_34;
     u8 pad_38[0x1e];
     u16 member_56;
-} Fn801AFD34Payload28;
+} ShopDrawShipItemStatsPayload28;
 
-typedef struct Fn801AFD34Task {
+typedef struct ShopDrawShipItemStatsTask {
     u8 pad_00[0x28];
-    Fn801AFD34Payload28 *payload28;
-} Fn801AFD34Task;
+    ShopDrawShipItemStatsPayload28 *payload28;
+} ShopDrawShipItemStatsTask;
 
 extern u8 game_progress[];
 extern void *lbl_802EC04C[];
@@ -40,15 +40,15 @@ extern const f32 lbl_8034B90C;
 
 extern void text_style_set_colour(s32 color);
 extern void text_style_set_depth(f32 value);
-extern s32 shop_fill_ship_part_stats(Fn801AFD34Stats *stats, s32 id);
+extern s32 shop_fill_ship_part_stats(ShopDrawShipItemStatsStats *stats, s32 id);
 extern void menu_draw_item_icon(void *context, f32 *xy, s32 id, s32 mode, s32 dx, s32 dy, f32 alpha);
 extern void *item_data_row_or_blank(s16 id);
 extern void text_queue_at_position(s32 x, s32 y, void *text);
 extern void text_queue_number(s16 x, s32 y, s32 value, s32 format);
 
-void shop_draw_ship_item_stats(Fn801AFD34Task *self) {
-    Fn801AFD34Stats stats;
-    Fn801AFD34Payload28 *payload;
+void shop_draw_ship_item_stats(ShopDrawShipItemStatsTask *self) {
+    ShopDrawShipItemStatsStats stats;
+    ShopDrawShipItemStatsPayload28 *payload;
     s16 id = ((s16 *)(game_progress + 0x158A))[self->payload28->member_56];
     s16 x;
     s32 y;

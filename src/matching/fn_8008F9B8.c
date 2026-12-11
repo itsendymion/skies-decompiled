@@ -5,36 +5,36 @@ typedef unsigned short u16;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn8008F9B8Ship {
+typedef struct ManshipRecordStoreOrReleaseShip {
     u8 pad_000[0x17A];
     u16 id_17A;
-} Fn8008F9B8Ship;
+} ManshipRecordStoreOrReleaseShip;
 
-typedef struct Fn8008F9B8Table {
+typedef struct ManshipRecordStoreOrReleaseTable {
     u16 ids_00[0x40];
     u8 records_80[0x40][0x2E];
-} Fn8008F9B8Table;
+} ManshipRecordStoreOrReleaseTable;
 
-typedef struct Fn8008F9B8Field {
+typedef struct ManshipRecordStoreOrReleaseField {
     u8 pad_00[0x38];
     f32 x_38;
     u8 pad_3C[4];
     f32 z_40;
-} Fn8008F9B8Field;
+} ManshipRecordStoreOrReleaseField;
 
-typedef struct Fn8008F9B8Scene {
+typedef struct ManshipRecordStoreOrReleaseScene {
     u8 pad_00[0x18];
     s32 state_18;
-} Fn8008F9B8Scene;
+} ManshipRecordStoreOrReleaseScene;
 
 extern const char manship_store_message[];
 extern const char manship_release_message[];
 extern s32 manship_record_offsets[0x2E];
-extern Fn8008F9B8Ship *manship_record_ships[0x40];
-extern Fn8008F9B8Scene main_mode_states;
+extern ManshipRecordStoreOrReleaseShip *manship_record_ships[0x40];
+extern ManshipRecordStoreOrReleaseScene main_mode_states;
 extern s32 manship_record_count;
-extern Fn8008F9B8Field *player_actor;
-extern Fn8008F9B8Table *lbl_80347468;
+extern ManshipRecordStoreOrReleaseField *player_actor;
+extern ManshipRecordStoreOrReleaseTable *lbl_80347468;
 
 extern s32 table_find_fixed_width(void *table, void *key, s32 count, s32 size);
 extern void fn_8025CB24(char *dst, const char *fmt, ...);

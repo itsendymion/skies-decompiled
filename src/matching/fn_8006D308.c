@@ -1,37 +1,37 @@
 typedef signed int s32;
 typedef unsigned char u8;
 
-typedef struct Fn8006D308Node {
+typedef struct BattleResourcesSweepPendingNode {
     s32 count;
     s32 pending;
     u8 pad_08[8];
-    struct Fn8006D308Node *next;
-} Fn8006D308Node;
+    struct BattleResourcesSweepPendingNode *next;
+} BattleResourcesSweepPendingNode;
 
-typedef struct Fn8006D308Entry {
+typedef struct BattleResourcesSweepPendingEntry {
     u8 pad_00[8];
     void *payload;
     char name[0x2C];
-    struct Fn8006D308Entry *next;
-} Fn8006D308Entry;
+    struct BattleResourcesSweepPendingEntry *next;
+} BattleResourcesSweepPendingEntry;
 
-extern Fn8006D308Node *battle_mld_references;
-extern Fn8006D308Entry *battle_loaded_resources;
+extern BattleResourcesSweepPendingNode *battle_mld_references;
+extern BattleResourcesSweepPendingEntry *battle_loaded_resources;
 
 extern void battle_resource_id_format_name(s32 identifier, char *destination);
 extern int fn_8025EF88(const char *left, const char *right);
-extern void battle_resource_node_destroy(Fn8006D308Entry *entry, s32 destroyChildren);
+extern void battle_resource_node_destroy(BattleResourcesSweepPendingEntry *entry, s32 destroyChildren);
 extern void battle_mld_free_released(void);
 
 static inline s32 fn_8006D308_all_clear(void)
 {
-    Fn8006D308Node *node = battle_mld_references;
+    BattleResourcesSweepPendingNode *node = battle_mld_references;
 
     if (node == 0) {
         return 0;
     }
     for (;;) {
-        Fn8006D308Node *next;
+        BattleResourcesSweepPendingNode *next;
 
         if (node->pending != 0 && node->count > 0) {
             return 0;
@@ -45,9 +45,9 @@ static inline s32 fn_8006D308_all_clear(void)
     return 1;
 }
 
-static inline Fn8006D308Entry *fn_8006D308_find(const char *name)
+static inline BattleResourcesSweepPendingEntry *fn_8006D308_find(const char *name)
 {
-    Fn8006D308Entry *entry = battle_loaded_resources;
+    BattleResourcesSweepPendingEntry *entry = battle_loaded_resources;
 
     if (entry->payload == 0) {
         return 0;
@@ -66,8 +66,8 @@ static inline Fn8006D308Entry *fn_8006D308_find(const char *name)
 
 void battle_resources_sweep_pending(void)
 {
-    Fn8006D308Entry *entry;
-    Fn8006D308Node *node;
+    BattleResourcesSweepPendingEntry *entry;
+    BattleResourcesSweepPendingNode *node;
     char name[0x20];
     s32 identifier;
     s32 hundreds;
@@ -81,7 +81,7 @@ void battle_resources_sweep_pending(void)
         return;
     }
     for (;;) {
-        Fn8006D308Node *next;
+        BattleResourcesSweepPendingNode *next;
 
         if (node->pending == 0 && node->count > 0) {
             battle_resource_id_format_name(node->count, name);

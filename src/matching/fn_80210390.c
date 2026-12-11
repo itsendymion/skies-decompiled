@@ -2,23 +2,23 @@ typedef float f32;
 typedef signed int s32;
 typedef unsigned int u32;
 
-typedef struct Fn80210390Record {
+typedef struct ScriptFadeQuadDrawRecord {
     f32 first;
     f32 second;
     f32 depth;
     u32 flags;
-} Fn80210390Record;
+} ScriptFadeQuadDrawRecord;
 
 extern f32 screen_depth_map_range(f32 value);
 extern void render_set_blend_side(s32 index, s32 value);
 extern void primitive_begin_coloured_strip_2d(s32 value);
-extern void primitive_draw_coloured_strip_2d(Fn80210390Record *records, s32 count);
+extern void primitive_draw_coloured_strip_2d(ScriptFadeQuadDrawRecord *records, s32 count);
 extern void primitive_end_coloured_strip_2d(void);
 
 void script_fade_quad_draw(u32 *flags, f32 value, f32 first0, f32 first1,
                  f32 second0, f32 second1)
 {
-    Fn80210390Record records[4];
+    ScriptFadeQuadDrawRecord records[4];
     f32 depth = screen_depth_map_range(value);
 
     records[0].first = first0;

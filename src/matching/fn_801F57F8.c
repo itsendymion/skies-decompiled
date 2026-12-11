@@ -3,10 +3,10 @@ typedef unsigned int u32;
 typedef unsigned char u8;
 typedef float f32;
 
-typedef struct Fn801F57F8State {
+typedef struct ScriptCmdRegisterPayloadState {
     char pad_0[0x1c];
     u32 cursor;
-} Fn801F57F8State;
+} ScriptCmdRegisterPayloadState;
 
 extern f32 lbl_8034C168;
 extern char lbl_802D4720[];
@@ -21,7 +21,7 @@ extern void debug_print_compiled_out(char *format, ...);
  * Reads a value and an inline byte payload, then registers them in the
  * 0x180-entry lazy buffer (script_call_queue_deferred); logs "scptWWW: No Empty LazyBuffer".
  */
-s32 script_cmd_register_payload(u32 flags, Fn801F57F8State *state) {
+s32 script_cmd_register_payload(u32 flags, ScriptCmdRegisterPayloadState *state) {
     u8 *cursor;
     s32 value;
     u32 count;

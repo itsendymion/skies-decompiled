@@ -6,37 +6,37 @@ typedef signed int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Vec3f8010250C {
+typedef struct FallingObjectTaskVec3f {
     f32 x;
     f32 y;
     f32 z;
-} Vec3f8010250C;
+} FallingObjectTaskVec3f;
 
-typedef struct Vec3i8010250C {
+typedef struct FallingObjectTaskVec3i {
     s32 x;
     s32 y;
     s32 z;
-} Vec3i8010250C;
+} FallingObjectTaskVec3i;
 
-typedef struct Collision8010250C {
+typedef struct FallingObjectTaskCollision {
     u8 pad_00[0x24];
     u16 flags_24;
-} Collision8010250C;
+} FallingObjectTaskCollision;
 
-typedef struct Route8010250C {
+typedef struct FallingObjectTaskRoute {
     u8 pad_000[0x38];
-    Vec3f8010250C position_038;
-    Vec3i8010250C rotation_044;
+    FallingObjectTaskVec3f position_038;
+    FallingObjectTaskVec3i rotation_044;
     u8 pad_050[0x0C];
-    Vec3f8010250C velocity_05C;
-    Vec3i8010250C angular_velocity_068;
+    FallingObjectTaskVec3f velocity_05C;
+    FallingObjectTaskVec3i angular_velocity_068;
     u8 pad_074[0x8C];
     void *field_100;
-    Vec3f8010250C target_104;
+    FallingObjectTaskVec3f target_104;
     u8 pad_110[0x70];
     s32 timer_180;
     u8 pad_184[0x34];
-    Collision8010250C *collision_1B8;
+    FallingObjectTaskCollision *collision_1B8;
     void *resource_1BC;
     u8 pad_1C0[0x2C];
     s8 collision_state_1EC;
@@ -44,33 +44,33 @@ typedef struct Route8010250C {
     f32 ground_offset_250;
     f32 vertical_speed_254;
     f32 vertical_acceleration_258;
-} Route8010250C;
+} FallingObjectTaskRoute;
 
-typedef struct Task8010250C {
+typedef struct FallingObjectTaskTask {
     u8 pad_00[0x19];
     u8 state_19;
     u8 pad_1A[0x0A];
-    Route8010250C *route_24;
-} Task8010250C;
+    FallingObjectTaskRoute *route_24;
+} FallingObjectTaskTask;
 
-typedef struct Listener8010250C {
+typedef struct FallingObjectTaskListener {
     u8 pad_00[0x10];
-    Vec3f8010250C position_10;
+    FallingObjectTaskVec3f position_10;
     u8 pad_1C[0x20];
     f32 threshold_3C;
-} Listener8010250C;
+} FallingObjectTaskListener;
 
-typedef struct EventRecord8010250C {
+typedef struct FallingObjectTaskEventRecord {
     u8 pad_00[0x18];
     s16 counter_18;
     u8 pad_1A[0x42];
-} EventRecord8010250C;
+} FallingObjectTaskEventRecord;
 
-typedef struct EventTable8010250C {
-    EventRecord8010250C records[8];
+typedef struct FallingObjectTaskEventTable {
+    FallingObjectTaskEventRecord records[8];
     u8 pad_2E0[0x48];
     s8 indices_328[4];
-} EventTable8010250C;
+} FallingObjectTaskEventTable;
 
 extern const f32 lbl_80349B34;
 extern const f32 lbl_80349B38;
@@ -81,35 +81,35 @@ extern const f32 lbl_80349B48;
 extern const f32 lbl_80349B4C;
 extern const f32 lbl_80349B50;
 extern const f32 lbl_80349B64;
-extern Listener8010250C live_camera;
-extern EventTable8010250C game_progress;
-extern Route8010250C *player_actor;
+extern FallingObjectTaskListener live_camera;
+extern FallingObjectTaskEventTable game_progress;
+extern FallingObjectTaskRoute *player_actor;
 
 extern void *ground_probe_state_new(u32 mask0, u32 mask1, s32 kind);
-extern s32 route_record100_active(Route8010250C *route);
+extern s32 route_record100_active(FallingObjectTaskRoute *route);
 extern void texture_cache_register_list(void *value);
-extern s32 actor_poll_sync_record(Route8010250C *route);
-extern void falling_object_setup(Route8010250C *route);
-extern s32 ground_floor_position(Vec3f8010250C *position,
-                       Collision8010250C *collision);
-extern s32 point_is_behind_direction_xz(Vec3f8010250C *position, Vec3f8010250C *target,
-                       Vec3f8010250C *velocity);
-extern void falling_object_bounce_velocity(Route8010250C *route, Vec3f8010250C *target,
-                        Vec3f8010250C *velocity);
-extern f32 points_distance(Vec3f8010250C *left, Vec3f8010250C *right);
+extern s32 actor_poll_sync_record(FallingObjectTaskRoute *route);
+extern void falling_object_setup(FallingObjectTaskRoute *route);
+extern s32 ground_floor_position(FallingObjectTaskVec3f *position,
+                       FallingObjectTaskCollision *collision);
+extern s32 point_is_behind_direction_xz(FallingObjectTaskVec3f *position, FallingObjectTaskVec3f *target,
+                       FallingObjectTaskVec3f *velocity);
+extern void falling_object_bounce_velocity(FallingObjectTaskRoute *route, FallingObjectTaskVec3f *target,
+                        FallingObjectTaskVec3f *velocity);
+extern f32 points_distance(FallingObjectTaskVec3f *left, FallingObjectTaskVec3f *right);
 extern f32 math_signed_sqrt(double value);
 extern void fade_wave_primary_start_bounded(s32 channel, s32 kind, f32 value, f32 limit);
 extern void sound_effect_play(s32 group, s32 kind, s32 enabled);
 extern void storage_screen_send_script_payload(s32 group, s32 kind);
 extern void collision_list_update_world(void *resource);
 extern s32 collision_lists_touch(void *left, void *right);
-extern void route_object_draw_plain_wrapped(Route8010250C *route);
+extern void route_object_draw_plain_wrapped(FallingObjectTaskRoute *route);
 extern void texture_cache_release_list(void *value, s32 mode);
-extern void arena_free_list0(Collision8010250C *collision);
-extern void route_task_release(Task8010250C *task);
+extern void arena_free_list0(FallingObjectTaskCollision *collision);
+extern void route_task_release(FallingObjectTaskTask *task);
 extern double __fabs(double value);
 
-static inline void reset_route_velocity(Route8010250C *route)
+static inline void reset_route_velocity(FallingObjectTaskRoute *route)
 {
     f32 zero;
 
@@ -124,7 +124,7 @@ static inline void reset_route_velocity(Route8010250C *route)
     }
 }
 
-static inline void tick_route_timer(Route8010250C *route)
+static inline void tick_route_timer(FallingObjectTaskRoute *route)
 {
     s32 timer;
 
@@ -135,7 +135,7 @@ static inline void tick_route_timer(Route8010250C *route)
     route->timer_180 = timer;
 }
 
-static inline void update_collision_state(Route8010250C *route)
+static inline void update_collision_state(FallingObjectTaskRoute *route)
 {
     if (route != 0) {
         switch (actor_poll_sync_record(route)) {
@@ -149,7 +149,7 @@ static inline void update_collision_state(Route8010250C *route)
     }
 }
 
-static inline void integrate_route_motion(Route8010250C *route)
+static inline void integrate_route_motion(FallingObjectTaskRoute *route)
 {
     route->position_038.x += route->velocity_05C.x;
     route->position_038.y += route->velocity_05C.y;
@@ -159,9 +159,9 @@ static inline void integrate_route_motion(Route8010250C *route)
     route->rotation_044.z += route->angular_velocity_068.z;
 }
 
-static inline s32 probe_ground(Route8010250C *route, Vec3f8010250C *ground)
+static inline s32 probe_ground(FallingObjectTaskRoute *route, FallingObjectTaskVec3f *ground)
 {
-    Collision8010250C *collision;
+    FallingObjectTaskCollision *collision;
     s32 valid;
 
     valid = 0;
@@ -185,13 +185,13 @@ static inline s32 probe_ground(Route8010250C *route, Vec3f8010250C *ground)
     return valid;
 }
 
-static inline s32 is_partner_linked(Route8010250C *route)
+static inline s32 is_partner_linked(FallingObjectTaskRoute *route)
 {
     return route != 0 && player_actor != 0 &&
            collision_lists_touch(player_actor->resource_1BC, route->resource_1BC) != 0;
 }
 
-static inline void play_distance_effect(Route8010250C *route, f32 scale,
+static inline void play_distance_effect(FallingObjectTaskRoute *route, f32 scale,
                                         f32 limit)
 {
     f32 distance;
@@ -210,7 +210,7 @@ static inline void play_distance_effect(Route8010250C *route, f32 scale,
 static inline void normalize_event_counters(void)
 {
     s32 i;
-    EventRecord8010250C *record;
+    FallingObjectTaskEventRecord *record;
 
     for (i = 0; i < 4; i++) {
         s32 index;
@@ -229,7 +229,7 @@ static inline void normalize_event_counters(void)
     }
 }
 
-static inline void update_partner_event(Route8010250C *route)
+static inline void update_partner_event(FallingObjectTaskRoute *route)
 {
     collision_list_update_world(route->resource_1BC);
     if (route->timer_180 <= 0) {
@@ -243,7 +243,7 @@ static inline void update_partner_event(Route8010250C *route)
     }
 }
 
-static inline void land_route(Route8010250C *route, f32 ground_y)
+static inline void land_route(FallingObjectTaskRoute *route, f32 ground_y)
 {
     if (route != 0) {
         route->position_038.y = ground_y;
@@ -257,16 +257,16 @@ static inline void land_route(Route8010250C *route, f32 ground_y)
     }
 }
 
-static inline void advance_route(Route8010250C *route)
+static inline void advance_route(FallingObjectTaskRoute *route)
 {
     tick_route_timer(route);
     update_collision_state(route);
     integrate_route_motion(route);
 }
 
-void falling_object_task(Task8010250C *task)
+void falling_object_task(FallingObjectTaskTask *task)
 {
-    Route8010250C *route;
+    FallingObjectTaskRoute *route;
 
     if (task == 0 || (route = task->route_24) == 0) {
         return;
@@ -294,7 +294,7 @@ void falling_object_task(Task8010250C *task)
         /* fall through */
     case 3:
     {
-        Vec3f8010250C candidate;
+        FallingObjectTaskVec3f candidate;
         s32 valid;
 
         advance_route(route);
@@ -315,7 +315,7 @@ void falling_object_task(Task8010250C *task)
     }
     case 4:
     {
-        Vec3f8010250C candidate;
+        FallingObjectTaskVec3f candidate;
         s32 valid;
 
         advance_route(route);

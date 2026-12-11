@@ -4,7 +4,7 @@ typedef signed int s32;
 typedef unsigned char u8;
 typedef unsigned int u32;
 
-typedef struct Fn8002E48CState {
+typedef struct BattleActorResolveQueuedActionsSecondState {
     u8 index;
     char pad_01[0x3B];
     s16 actions[3];
@@ -15,23 +15,23 @@ typedef struct Fn8002E48CState {
     u32 flags_f4;
     char pad_f8[0xE4];
     void *action_data;
-} Fn8002E48CState;
+} BattleActorResolveQueuedActionsSecondState;
 
-typedef struct Fn8002E48CMiddle {
+typedef struct BattleActorResolveQueuedActionsSecondMiddle {
     char pad_00[0x4C];
-    Fn8002E48CState *state;
-} Fn8002E48CMiddle;
+    BattleActorResolveQueuedActionsSecondState *state;
+} BattleActorResolveQueuedActionsSecondMiddle;
 
-typedef struct Fn8002E48CContext {
+typedef struct BattleActorResolveQueuedActionsSecondContext {
     char pad_00[0x24];
-    Fn8002E48CMiddle *middle;
-} Fn8002E48CContext;
+    BattleActorResolveQueuedActionsSecondMiddle *middle;
+} BattleActorResolveQueuedActionsSecondContext;
 
-extern void battle_actor_apply_action_value(Fn8002E48CContext *context, s8 action);
+extern void battle_actor_apply_action_value(BattleActorResolveQueuedActionsSecondContext *context, s8 action);
 extern void battle_status_window_show_or_hide_gated(u8 index, s32 state);
 
-void battle_actor_resolve_queued_actions_second(Fn8002E48CContext *context) {
-    Fn8002E48CState *state = context->middle->state;
+void battle_actor_resolve_queued_actions_second(BattleActorResolveQueuedActionsSecondContext *context) {
+    BattleActorResolveQueuedActionsSecondState *state = context->middle->state;
     s8 i;
     s8 selected = 2;
 

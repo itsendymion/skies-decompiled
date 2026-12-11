@@ -3,7 +3,7 @@ typedef signed short s16;
 typedef unsigned char u8;
 typedef unsigned int u32;
 
-typedef struct Fn8001BE2CState {
+typedef struct BattleCharacterStartQueuedActionState {
     s8 id;
     u8 pad_01[3];
     s8 player;
@@ -31,30 +31,30 @@ typedef struct Fn8001BE2CState {
     u32 field_134;
     u8 pad_138[0xA4];
     void *handle_1DC;
-} Fn8001BE2CState;
+} BattleCharacterStartQueuedActionState;
 
-typedef struct Fn8001BE2CInner {
+typedef struct BattleCharacterStartQueuedActionInner {
     u8 pad_00[0x4C];
-    Fn8001BE2CState *state;
-} Fn8001BE2CInner;
+    BattleCharacterStartQueuedActionState *state;
+} BattleCharacterStartQueuedActionInner;
 
-typedef struct Fn8001BE2CRoot {
+typedef struct BattleCharacterStartQueuedActionRoot {
     u8 pad_00[0x24];
-    Fn8001BE2CInner *inner;
-} Fn8001BE2CRoot;
+    BattleCharacterStartQueuedActionInner *inner;
+} BattleCharacterStartQueuedActionRoot;
 
-extern Fn8001BE2CRoot *battle_character_tasks[14];
+extern BattleCharacterStartQueuedActionRoot *battle_character_tasks[14];
 extern u8 battle_slots[];
-extern s16 battle_actor_find_record_with_callback(Fn8001BE2CInner *inner, s16 input, int arg2, int arg3);
-extern void battle_character_history_push(Fn8001BE2CState *state, s8 value);
-extern void battle_character_restart_looping_motion(Fn8001BE2CRoot *root);
+extern s16 battle_actor_find_record_with_callback(BattleCharacterStartQueuedActionInner *inner, s16 input, int arg2, int arg3);
+extern void battle_character_history_push(BattleCharacterStartQueuedActionState *state, s8 value);
+extern void battle_character_restart_looping_motion(BattleCharacterStartQueuedActionRoot *root);
 
-static inline Fn8001BE2CRoot *find_root(s8 id)
+static inline BattleCharacterStartQueuedActionRoot *find_root(s8 id)
 {
     s8 index;
 
     for (index = 0; index < 14; index++) {
-        Fn8001BE2CRoot *candidate = battle_character_tasks[index];
+        BattleCharacterStartQueuedActionRoot *candidate = battle_character_tasks[index];
 
         if (candidate != 0 && candidate->inner->state->id == id) {
             return battle_character_tasks[index];
@@ -63,14 +63,14 @@ static inline Fn8001BE2CRoot *find_root(s8 id)
     return 0;
 }
 
-static inline Fn8001BE2CRoot *find_root_or_default(s8 id)
+static inline BattleCharacterStartQueuedActionRoot *find_root_or_default(s8 id)
 {
-    Fn8001BE2CRoot *selected = find_root(id);
+    BattleCharacterStartQueuedActionRoot *selected = find_root(id);
 
     return selected != 0 ? selected : find_root(0);
 }
 
-static inline void validate_selected_state(Fn8001BE2CState *state)
+static inline void validate_selected_state(BattleCharacterStartQueuedActionState *state)
 {
     if (state->value_20 >= 0x36 || state->value_20 < 0x34) {
         state->value_20 = 0x36;
@@ -83,12 +83,12 @@ static inline void validate_selected_state(Fn8001BE2CState *state)
     }
 }
 
-void battle_character_start_queued_action(Fn8001BE2CRoot *root)
+void battle_character_start_queued_action(BattleCharacterStartQueuedActionRoot *root)
 {
-    Fn8001BE2CRoot *selected;
+    BattleCharacterStartQueuedActionRoot *selected;
     s8 player;
-    Fn8001BE2CInner *inner = root->inner;
-    Fn8001BE2CState *state = inner->state;
+    BattleCharacterStartQueuedActionInner *inner = root->inner;
+    BattleCharacterStartQueuedActionState *state = inner->state;
     s8 index;
     s16 result = battle_actor_find_record_with_callback(inner, state->input, 0, 0);
 

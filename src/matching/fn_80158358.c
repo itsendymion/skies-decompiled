@@ -7,13 +7,13 @@ typedef struct {
     int field_3c;
     int field_40;
     int field_44;
-} Fn80158358State;
+} ShipDisplayControlConfigureEmitterState;
 
 /*
  * Stores an emitter state's configuration fields (see ship_effect_slot_bind).
  */
 void ship_display_control_configure_emitter(
-    Fn80158358State *state,
+    ShipDisplayControlConfigureEmitterState *state,
     int field_10,
     int field_8,
     int field_3c,

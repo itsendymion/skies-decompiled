@@ -3,7 +3,7 @@ typedef unsigned int u32;
 typedef signed int s32;
 typedef float f32;
 
-typedef struct Fn800D1A34Route {
+typedef struct PlayerShipScriptedStepRoute {
     u8 pad_000[0x38];
     f32 field_038;
     f32 field_03C;
@@ -21,14 +21,14 @@ typedef struct Fn800D1A34Route {
     f32 field_10C;
     u8 pad_110[0x54];
     f32 field_164;
-} Fn800D1A34Route;
+} PlayerShipScriptedStepRoute;
 
-typedef struct Fn800D1A34Task {
+typedef struct PlayerShipScriptedStepTask {
     u8 pad_00[0x24];
-    Fn800D1A34Route *route_24;
-} Fn800D1A34Task;
+    PlayerShipScriptedStepRoute *route_24;
+} PlayerShipScriptedStepTask;
 
-typedef struct Fn800D1A34Transform {
+typedef struct PlayerShipScriptedStepTransform {
     u8 pad_00[0x54];
     f32 field_054;
     f32 field_058;
@@ -36,7 +36,7 @@ typedef struct Fn800D1A34Transform {
     u32 field_060;
     u32 field_064;
     u32 field_068;
-} Fn800D1A34Transform;
+} PlayerShipScriptedStepTransform;
 
 __declspec(section ".sdata2") extern const f32 lbl_80349310;
 __declspec(section ".sdata2") extern const f32 lbl_80349334;
@@ -44,19 +44,19 @@ extern f32 ship_push_velocity[3];
 extern s32 player_script_held;
 extern s32 player_control_locked;
 extern s32 ship_push_fed;
-extern Fn800D1A34Transform field_persistent_state;
+extern PlayerShipScriptedStepTransform field_persistent_state;
 
 extern void altitude_panel_set_target(f32 value);
 extern void camera_angle_panel_set_first_target(u32 value);
 extern void camera_angle_panel_set_second_target(u32 value);
 extern void camera_angle_panel_set_second_channel(u32 first, u32 second);
-extern s32 script_actor_step(Fn800D1A34Route *route);
-extern void player_apply_route_command(Fn800D1A34Route *route);
-extern void field_ship_motion_step_sway(Fn800D1A34Route *route);
+extern s32 script_actor_step(PlayerShipScriptedStepRoute *route);
+extern void player_apply_route_command(PlayerShipScriptedStepRoute *route);
+extern void field_ship_motion_step_sway(PlayerShipScriptedStepRoute *route);
 
-void player_ship_scripted_step(Fn800D1A34Task *task) {
+void player_ship_scripted_step(PlayerShipScriptedStepTask *task) {
     s32 previous;
-    Fn800D1A34Route *route = task->route_24;
+    PlayerShipScriptedStepRoute *route = task->route_24;
 
     altitude_panel_set_target(route->field_03C);
     camera_angle_panel_set_first_target(route->field_06C);

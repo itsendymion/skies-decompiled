@@ -5,15 +5,15 @@ typedef unsigned char u8;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn80174518Owner {
+typedef struct ThreeSlotPageRunPhasesOwner {
     u8 pad_00[0x24];
     u8 **slot_24;
-} Fn80174518Owner;
+} ThreeSlotPageRunPhasesOwner;
 
 extern u8 *menu_screen_table[];
 extern u8 menu_page_records[];
 extern s8 game_progress[];
-extern Fn80174518Owner *field_menu_root;
+extern ThreeSlotPageRunPhasesOwner *field_menu_root;
 extern u32 lbl_80347110;
 extern void *lbl_80347154;
 extern void *field_menu_sprites2;

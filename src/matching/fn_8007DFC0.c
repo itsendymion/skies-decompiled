@@ -3,74 +3,74 @@ typedef unsigned short u16;
 typedef unsigned char u8;
 typedef unsigned int u32;
 
-typedef struct Fn8007DFC0WordPair {
+typedef struct BattleStageNodeCreateKind4WordPair {
     u32 first;
     u32 second;
-} Fn8007DFC0WordPair;
+} BattleStageNodeCreateKind4WordPair;
 
-typedef struct Fn8007DFC0Command {
+typedef struct BattleStageNodeCreateKind4Command {
     s16 opcode_00;
     s16 index_02;
-    Fn8007DFC0WordPair values_04[8];
-} Fn8007DFC0Command;
+    BattleStageNodeCreateKind4WordPair values_04[8];
+} BattleStageNodeCreateKind4Command;
 
-typedef struct Fn8007DFC0Record {
+typedef struct BattleStageNodeCreateKind4Record {
     void *value_00;
     u8 pad_04[0x48];
-} Fn8007DFC0Record;
+} BattleStageNodeCreateKind4Record;
 
-typedef struct Fn8007DFC0Task {
+typedef struct BattleStageNodeCreateKind4Task {
     u8 pad_00[0x0C];
-    Fn8007DFC0Command *command_0C;
-} Fn8007DFC0Task;
+    BattleStageNodeCreateKind4Command *command_0C;
+} BattleStageNodeCreateKind4Task;
 
-typedef struct Fn8007DFC0TableEntry {
-    Fn8007DFC0Record *items_00;
+typedef struct BattleStageNodeCreateKind4TableEntry {
+    BattleStageNodeCreateKind4Record *items_00;
     u8 pad_04[8];
     u8 count_0C;
     u8 pad_0D[4];
-} Fn8007DFC0TableEntry;
+} BattleStageNodeCreateKind4TableEntry;
 
-typedef struct Fn8007DFC0State {
+typedef struct BattleStageNodeCreateKind4State {
     u8 pad_00[0x20];
     u32 table_index_20;
     u8 pad_24[4];
-    Fn8007DFC0TableEntry *table_28;
-} Fn8007DFC0State;
+    BattleStageNodeCreateKind4TableEntry *table_28;
+} BattleStageNodeCreateKind4State;
 
-typedef struct Fn8007DFC0Inner {
+typedef struct BattleStageNodeCreateKind4Inner {
     u32 value_00;
     s16 state_04;
     s16 value_06;
     u32 value_08;
-    Fn8007DFC0WordPair values_0C[8];
-} Fn8007DFC0Inner;
+    BattleStageNodeCreateKind4WordPair values_0C[8];
+} BattleStageNodeCreateKind4Inner;
 
-typedef struct Fn8007DFC0Payload {
+typedef struct BattleStageNodeCreateKind4Payload {
     void *value_00;
     u8 pad_04[0x48];
-    Fn8007DFC0Inner *inner_4C;
-} Fn8007DFC0Payload;
+    BattleStageNodeCreateKind4Inner *inner_4C;
+} BattleStageNodeCreateKind4Payload;
 
-typedef struct Fn8007DFC0Node {
+typedef struct BattleStageNodeCreateKind4Node {
     u8 pad_00[0x24];
-    Fn8007DFC0Payload *payload_24;
-} Fn8007DFC0Node;
+    BattleStageNodeCreateKind4Payload *payload_24;
+} BattleStageNodeCreateKind4Node;
 
-extern Fn8007DFC0State battle_stage_state;
+extern BattleStageNodeCreateKind4State battle_stage_state;
 extern void *task_layer4;
 
 extern void *battle_task_kind_callback(int size);
-extern Fn8007DFC0Node *task_set_task(void *owner, void *callback);
+extern BattleStageNodeCreateKind4Node *task_set_task(void *owner, void *callback);
 extern void arena_allocate_filled(void *out, int size, int value);
 extern void *ninja_tree_nth_node_preorder(void *arg0, u16 arg1);
 
-void battle_stage_node_create_kind4(Fn8007DFC0Task *task) {
-    Fn8007DFC0Command *command;
-    Fn8007DFC0State *state;
-    Fn8007DFC0Node *node;
-    Fn8007DFC0Payload *payload;
-    Fn8007DFC0Inner *inner;
+void battle_stage_node_create_kind4(BattleStageNodeCreateKind4Task *task) {
+    BattleStageNodeCreateKind4Command *command;
+    BattleStageNodeCreateKind4State *state;
+    BattleStageNodeCreateKind4Node *node;
+    BattleStageNodeCreateKind4Payload *payload;
+    BattleStageNodeCreateKind4Inner *inner;
 
     state = &battle_stage_state;
     command = task->command_0C;

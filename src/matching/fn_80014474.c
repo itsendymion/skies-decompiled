@@ -11,7 +11,7 @@ typedef struct Vec3f {
     f32 z;
 } Vec3f;
 
-typedef struct State80014474 {
+typedef struct BattleCameraOverviewState {
     s8 mode_00;
     s8 previous_mode_01;
     s16 selected_02;
@@ -22,51 +22,51 @@ typedef struct State80014474 {
     u8 index_2E;
     u8 pad_2F;
     s16 substate_30;
-} State80014474;
+} BattleCameraOverviewState;
 
-typedef struct Inner80014474 {
+typedef struct BattleCameraOverviewInner {
     u8 pad_00[0x20];
     Vec3f current_20;
     Vec3f context_2C;
     Vec3f previous_38;
     u8 pad_44[0x24];
     u32 flags_68;
-    State80014474 *state_6C;
-} Inner80014474;
+    BattleCameraOverviewState *state_6C;
+} BattleCameraOverviewInner;
 
-typedef struct Object80014474 {
+typedef struct BattleCameraOverviewObject {
     u8 pad_00[0x18];
     u8 flags_18;
     u8 lifecycle_19;
     u8 pad_1A[0xA];
-    Inner80014474 *inner_24;
-} Object80014474;
+    BattleCameraOverviewInner *inner_24;
+} BattleCameraOverviewObject;
 
-typedef struct ActorData80014474 {
+typedef struct BattleCameraOverviewActorData {
     u8 pad_00[0xF0];
     u32 flags_F0;
     u8 pad_F4[0x70];
     f32 value_164;
     u8 pad_168[0x84];
     u32 flags_1EC;
-} ActorData80014474;
+} BattleCameraOverviewActorData;
 
-typedef struct ActorBody80014474 {
+typedef struct BattleCameraOverviewActorBody {
     u8 pad_00[0x4C];
-    ActorData80014474 *data_4C;
-} ActorBody80014474;
+    BattleCameraOverviewActorData *data_4C;
+} BattleCameraOverviewActorBody;
 
-typedef struct Actor80014474 {
+typedef struct BattleCameraOverviewActor {
     u8 pad_00[0x24];
-    ActorBody80014474 *body_24;
-} Actor80014474;
+    BattleCameraOverviewActorBody *body_24;
+} BattleCameraOverviewActor;
 
-typedef struct ActorLoop80014474 {
+typedef struct BattleCameraOverviewActorLoop {
     s8 index;
-    Actor80014474 **position;
-} ActorLoop80014474;
+    BattleCameraOverviewActor **position;
+} BattleCameraOverviewActorLoop;
 
-typedef struct Global80014474 {
+typedef struct BattleCameraOverviewGlobal {
     u8 pad_000[0x40];
     void *primary_040;
     void *secondary_044;
@@ -82,11 +82,11 @@ typedef struct Global80014474 {
     f32 height_160;
     u8 pad_164[0x36];
     s16 mode_19A;
-} Global80014474;
+} BattleCameraOverviewGlobal;
 
 
-extern Global80014474 battle_camera_globals;
-extern Actor80014474 *battle_character_tasks[14];
+extern BattleCameraOverviewGlobal battle_camera_globals;
+extern BattleCameraOverviewActor *battle_character_tasks[14];
 extern struct { u8 reserved[0x6C]; u32 flags; } battle_state;
 extern const f32 lbl_803481B8, lbl_80348210, lbl_803481C8;
 extern void battle_characters_bounding_square(Vec3f *, f32 *, f32 *, int);
@@ -95,7 +95,7 @@ extern void battle_random_camera_angle(f32 *);
 extern void vector_z_rotate_by_mode(Vec3f *, s8, f32, f32, f32);
 extern void direction_angles_from_a_to_b(Vec3f *, Vec3f *, Vec3f *);
 extern void battle_camera_install_body(int, void *);
-extern void battle_camera_proximity_speed_limit(int, int, int);
+extern void battle_camera_fade_characters_near_eye(int, int, int);
 extern void battle_actor_mask_set_low(void), battle_status_window_reset_forward(void), battle_members_copy_colours(void);
 extern s32 battle_resources_ready(void);
 extern void battle_vector_copy_words(void *, Vec3f *);
@@ -115,10 +115,10 @@ static inline int RestoreCameraHeight(f32 distance, Vec3f *position, f32 *height
     return 0;
 }
 
-void battle_camera_overview(Object80014474 *object) {
-    Inner80014474 *inner = object->inner_24;
-    State80014474 *state = inner->state_6C;
-    ActorLoop80014474 actors;
+void battle_camera_overview(BattleCameraOverviewObject *object) {
+    BattleCameraOverviewInner *inner = object->inner_24;
+    BattleCameraOverviewState *state = inner->state_6C;
+    BattleCameraOverviewActorLoop actors;
     f32 distance;
     f32 height;
 
@@ -161,12 +161,12 @@ void battle_camera_overview(Object80014474 *object) {
         actors.position = &battle_character_tasks[actors.index];
         for (; actors.index < 14; actors.position++, actors.index++) {
             if (*actors.position) {
-                ActorData80014474 *data = (*actors.position)->body_24->data_4C;
+                BattleCameraOverviewActorData *data = (*actors.position)->body_24->data_4C;
                 data->value_164 = lbl_803481B8;
                 data->flags_1EC |= 0x20000000U;
             }
         }
-        battle_camera_proximity_speed_limit(-1, -1, 0);
+        battle_camera_fade_characters_near_eye(-1, -1, 0);
         distance = state->distance_0C;
         height = state->height_08;
         battle_camera_globals.mode_19A = 11;
@@ -179,12 +179,12 @@ void battle_camera_overview(Object80014474 *object) {
         actors.position = &battle_character_tasks[actors.index];
         for (; actors.index < 14; actors.position++, actors.index++) {
             if (*actors.position) {
-                ActorData80014474 *data = (*actors.position)->body_24->data_4C;
+                BattleCameraOverviewActorData *data = (*actors.position)->body_24->data_4C;
                 data->value_164 = lbl_803481B8;
                 data->flags_1EC |= 0x20000000U;
             }
         }
-        battle_camera_proximity_speed_limit(-1, -1, 0);
+        battle_camera_fade_characters_near_eye(-1, -1, 0);
         break;
     }
 }

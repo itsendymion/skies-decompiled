@@ -8,12 +8,12 @@ typedef struct Vec3f {
     f32 z;
 } Vec3f;
 
-typedef struct Fn80015EC8Color {
+typedef struct BattleAreaQueryTriangleColor {
     u8 red;
     u8 green;
     u8 blue;
     u8 alpha;
-} Fn80015EC8Color;
+} BattleAreaQueryTriangleColor;
 
 extern const f32 lbl_80348268;
 
@@ -21,8 +21,8 @@ extern void battle_spread_to_xz_direction(Vec3f *out, f32 value);
 extern void battle_vector_copy(Vec3f *source, Vec3f *destination);
 extern void battle_object_local_to_world(Vec3f *input, Vec3f *output, void *object);
 extern int battle_grid_collect_triangle(Vec3f *a, Vec3f *b, Vec3f *c, s8 *output);
-extern void battle_draw_coloured_line(const Vec3f *first, const Vec3f *second, const Fn80015EC8Color *color_a,
-                        const Fn80015EC8Color *color_b);
+extern void battle_draw_coloured_line(const Vec3f *first, const Vec3f *second, const BattleAreaQueryTriangleColor *color_a,
+                        const BattleAreaQueryTriangleColor *color_b);
 
 int battle_area_query_triangle(void *object, s8 *targets, s8 debug, f32 spread)
 {
@@ -32,8 +32,8 @@ int battle_area_query_triangle(void *object, s8 *targets, s8 debug, f32 spread)
     Vec3f extent;
     Vec3f apex;
     Vec3f origin = { 0.0f, 0.0f, 0.0f };
-    Fn80015EC8Color color_a;
-    Fn80015EC8Color color_b;
+    BattleAreaQueryTriangleColor color_a;
+    BattleAreaQueryTriangleColor color_b;
 
     battle_spread_to_xz_direction(&extent, spread);
     extent.x = lbl_80348268 * extent.x;

@@ -12,7 +12,7 @@ typedef struct IndexedStateRecord {
     u32 field_14;
 } IndexedStateRecord;
 
-typedef struct State80075C70 {
+typedef struct BattleCharacterMotionMatchesActionState {
     unsigned char pad_00[0x64];
     s16 value_64;
     unsigned char pad_66[0x76];
@@ -21,23 +21,23 @@ typedef struct State80075C70 {
     u32 flags_F0;
     unsigned char pad_F4[0x110];
     s16 alternate_204;
-} State80075C70;
+} BattleCharacterMotionMatchesActionState;
 
-typedef struct Middle80075C70 {
+typedef struct BattleCharacterMotionMatchesActionMiddle {
     unsigned char pad_00[0x4C];
-    State80075C70 *state_4C;
-} Middle80075C70;
+    BattleCharacterMotionMatchesActionState *state_4C;
+} BattleCharacterMotionMatchesActionMiddle;
 
-typedef struct Root80075C70 {
+typedef struct BattleCharacterMotionMatchesActionRoot {
     unsigned char pad_00[0x24];
-    Middle80075C70 *middle_24;
-} Root80075C70;
+    BattleCharacterMotionMatchesActionMiddle *middle_24;
+} BattleCharacterMotionMatchesActionRoot;
 
-extern int battle_actor_find_record(Middle80075C70 *middle, s16 mode, s16 variant);
+extern int battle_actor_find_record(BattleCharacterMotionMatchesActionMiddle *middle, s16 mode, s16 variant);
 
-int battle_character_motion_matches_action(Root80075C70 *root, s16 mode, s16 variant) {
-    Middle80075C70 *middle = root->middle_24;
-    State80075C70 *state = middle->state_4C;
+int battle_character_motion_matches_action(BattleCharacterMotionMatchesActionRoot *root, s16 mode, s16 variant) {
+    BattleCharacterMotionMatchesActionMiddle *middle = root->middle_24;
+    BattleCharacterMotionMatchesActionState *state = middle->state_4C;
     int index;
     s16 value;
 

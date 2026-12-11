@@ -1,33 +1,33 @@
 typedef unsigned char u8;
 typedef unsigned int u32;
 
-typedef struct Fn800B5064Task Fn800B5064Task;
-typedef struct Fn800B5064Owner Fn800B5064Owner;
-typedef struct Fn800B5064Container Fn800B5064Container;
-typedef struct Fn800B5064Settings Fn800B5064Settings;
-typedef struct Fn800B5064Record Fn800B5064Record;
-typedef struct Fn800B5064Resource Fn800B5064Resource;
-typedef struct Fn800B5064Node Fn800B5064Node;
+typedef struct RadialMeshTaskTwinTask RadialMeshTaskTwinTask;
+typedef struct RadialMeshTaskTwinOwner RadialMeshTaskTwinOwner;
+typedef struct RadialMeshTaskTwinContainer RadialMeshTaskTwinContainer;
+typedef struct RadialMeshTaskTwinSettings RadialMeshTaskTwinSettings;
+typedef struct RadialMeshTaskTwinRecord RadialMeshTaskTwinRecord;
+typedef struct RadialMeshTaskTwinResource RadialMeshTaskTwinResource;
+typedef struct RadialMeshTaskTwinNode RadialMeshTaskTwinNode;
 
-struct Fn800B5064Task {
+struct RadialMeshTaskTwinTask {
     u8 pad_00[0x18];
     u8 flags_18;
     u8 state_19;
     u8 pad_1a[6];
     float value_20;
-    Fn800B5064Owner *owner_24;
+    RadialMeshTaskTwinOwner *owner_24;
 };
 
-struct Fn800B5064Settings {
+struct RadialMeshTaskTwinSettings {
     u32 frame_00;
 };
 
-struct Fn800B5064Container {
+struct RadialMeshTaskTwinContainer {
     u8 pad_00[0x10];
-    Fn800B5064Settings *settings_10;
+    RadialMeshTaskTwinSettings *settings_10;
 };
 
-struct Fn800B5064Record {
+struct RadialMeshTaskTwinRecord {
     u8 pad_000[0x1a0];
     u32 callback_1a0;
     u8 pad_1a4[0xbc];
@@ -36,48 +36,48 @@ struct Fn800B5064Record {
     u32 callback_31c;
 };
 
-struct Fn800B5064Node {
+struct RadialMeshTaskTwinNode {
     u8 pad_00[0x7c];
-    Fn800B5064Node *next_7c;
+    RadialMeshTaskTwinNode *next_7c;
 };
 
-struct Fn800B5064Resource {
+struct RadialMeshTaskTwinResource {
     u8 pad_000[0x108];
-    Fn800B5064Node *head_108;
-    Fn800B5064Node *field_10c;
+    RadialMeshTaskTwinNode *head_108;
+    RadialMeshTaskTwinNode *field_10c;
 };
 
-struct Fn800B5064Owner {
+struct RadialMeshTaskTwinOwner {
     u8 pad_000[0x8];
     u32 field_008;
     u8 pad_00c[0xc];
     u32 flags_018;
     u8 pad_01c[0x1ac];
-    Fn800B5064Container *container_1c8;
+    RadialMeshTaskTwinContainer *container_1c8;
     u8 pad_1cc[0xc];
-    Fn800B5064Record *record_1d8;
+    RadialMeshTaskTwinRecord *record_1d8;
     u8 pad_1dc[0x8c];
-    Fn800B5064Resource *resource_268;
+    RadialMeshTaskTwinResource *resource_268;
     u8 field_26c;
 };
 
 extern const float lbl_80348F38;
-extern void actor_script_state_create(Fn800B5064Task *task);
-extern void script_actor_step(Fn800B5064Owner *owner);
-extern void actor_script_state_free(Fn800B5064Owner *owner);
+extern void actor_script_state_create(RadialMeshTaskTwinTask *task);
+extern void script_actor_step(RadialMeshTaskTwinOwner *owner);
+extern void actor_script_state_free(RadialMeshTaskTwinOwner *owner);
 extern void *arena_allocate_counted_list0(u32 heap, u32 size);
 extern void arena_free_list0(void *resource);
-extern void route_task_release(Fn800B5064Task *task);
+extern void route_task_release(RadialMeshTaskTwinTask *task);
 extern void effect_callback0_empty(void);
 extern void particle_emitter_callback13(void);
-extern void radial_ring_mesh_build(Fn800B5064Owner *owner, Fn800B5064Resource *resource);
-extern void radial_mesh_step(Fn800B5064Task *task, Fn800B5064Owner *owner);
+extern void radial_ring_mesh_build(RadialMeshTaskTwinOwner *owner, RadialMeshTaskTwinResource *resource);
+extern void radial_mesh_step(RadialMeshTaskTwinTask *task, RadialMeshTaskTwinOwner *owner);
 
-void radial_mesh_task_twin(Fn800B5064Task *task) {
-    Fn800B5064Owner *owner;
-    Fn800B5064Record *record;
-    Fn800B5064Node *node;
-    Fn800B5064Resource *resource;
+void radial_mesh_task_twin(RadialMeshTaskTwinTask *task) {
+    RadialMeshTaskTwinOwner *owner;
+    RadialMeshTaskTwinRecord *record;
+    RadialMeshTaskTwinNode *node;
+    RadialMeshTaskTwinResource *resource;
     int state;
 
     owner = task->owner_24;
@@ -124,7 +124,7 @@ state_0:
         record->callback_260 = (u32)effect_callback0_empty;
         record->callback_31c = (u32)particle_emitter_callback13;
     }
-    owner->resource_268 = (Fn800B5064Resource *)arena_allocate_counted_list0(1, 0x114);
+    owner->resource_268 = (RadialMeshTaskTwinResource *)arena_allocate_counted_list0(1, 0x114);
     owner->flags_018 |= 0x1800;
     owner->field_008 = 0;
     radial_ring_mesh_build(owner, owner->resource_268);
@@ -151,7 +151,7 @@ state_cleanup:
         }
     node_loop_body:
         {
-            Fn800B5064Node *old_node = node;
+            RadialMeshTaskTwinNode *old_node = node;
             node = node->next_7c;
             if (old_node != 0) {
                 arena_free_list0(old_node);

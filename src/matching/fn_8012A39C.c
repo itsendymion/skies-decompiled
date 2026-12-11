@@ -5,86 +5,86 @@ typedef unsigned short u16;
 typedef signed int s32;
 typedef unsigned int u32;
 
-typedef struct Fn8012A39CGroupData {
+typedef struct ShipRouteEntriesRegisterGroupData {
     s32 count_00;
     u8 pad_04[0x38];
     s32 value_3C;
-} Fn8012A39CGroupData;
+} ShipRouteEntriesRegisterGroupData;
 
-typedef struct Fn8012A39CGroup {
+typedef struct ShipRouteEntriesRegisterGroup {
     u8 pad_00[0x10];
-    Fn8012A39CGroupData *data_10;
-} Fn8012A39CGroup;
+    ShipRouteEntriesRegisterGroupData *data_10;
+} ShipRouteEntriesRegisterGroup;
 
-typedef struct Fn8012A39CRoute {
+typedef struct ShipRouteEntriesRegisterRoute {
     u8 pad_000[0x17A];
     u16 field_17A;
     u8 pad_17C[0x4C];
-    Fn8012A39CGroup *group_1C8;
-} Fn8012A39CRoute;
+    ShipRouteEntriesRegisterGroup *group_1C8;
+} ShipRouteEntriesRegisterRoute;
 
-typedef struct Fn8012A39CTask {
+typedef struct ShipRouteEntriesRegisterTask {
     u8 pad_00[0x24];
-    Fn8012A39CRoute *route_24;
-} Fn8012A39CTask;
+    ShipRouteEntriesRegisterRoute *route_24;
+} ShipRouteEntriesRegisterTask;
 
-typedef struct Fn8012A39CEntry {
-    Fn8012A39CTask *task_00;
+typedef struct ShipRouteEntriesRegisterEntry {
+    ShipRouteEntriesRegisterTask *task_00;
     s16 field_04;
     s32 field_08;
     s32 field_0C;
     s32 index_10;
-} Fn8012A39CEntry;
+} ShipRouteEntriesRegisterEntry;
 
-typedef struct Fn8012A39CRecord {
+typedef struct ShipRouteEntriesRegisterRecord {
     s32 value_00;
     u32 key_04;
-} Fn8012A39CRecord;
+} ShipRouteEntriesRegisterRecord;
 
-typedef struct Fn8012A39CInput {
+typedef struct ShipRouteEntriesRegisterInput {
     s32 field_00;
     s32 field_04;
     s16 slot;
     s32 field_0C;
     s32 field_10;
-} Fn8012A39CInput;
+} ShipRouteEntriesRegisterInput;
 
-typedef struct Fn8012A39CShipRecord {
+typedef struct ShipRouteEntriesRegisterShipRecord {
     u8 pad_00[0x14];
     s32 field_14;
     s32 field_18;
     u8 pad_1C[0xF0];
-} Fn8012A39CShipRecord;
+} ShipRouteEntriesRegisterShipRecord;
 
-typedef struct Fn8012A39CShipState {
+typedef struct ShipRouteEntriesRegisterShipState {
     u8 pad_000[0x24C];
     s32 field_24C;
     s32 field_250;
-} Fn8012A39CShipState;
+} ShipRouteEntriesRegisterShipState;
 
 extern u8 party_route[];
 extern u8 script_byte_variables[];
-extern Fn8012A39CTask *player_task;
-extern Fn8012A39CRoute *player_actor;
-extern Fn8012A39CEntry ship_crew_entries[];
+extern ShipRouteEntriesRegisterTask *player_task;
+extern ShipRouteEntriesRegisterRoute *player_actor;
+extern ShipRouteEntriesRegisterEntry ship_crew_entries[];
 extern s32 ship_crew_entry_count;
 extern s32 ship_route_auxiliary_values[];
-extern Fn8012A39CRecord ship_route_records[];
+extern ShipRouteEntriesRegisterRecord ship_route_records[];
 extern s32 ship_route_record_count;
 extern s32 ship_route_entries_pending;
 
-extern Fn8012A39CTask *field_record_spawned_object(s32 identifier);
+extern ShipRouteEntriesRegisterTask *field_record_spawned_object(s32 identifier);
 extern void camera_view_request_start(u8 value);
 extern void ship_summary_refresh_with_values(s32 count, s32 *values);
-extern Fn8012A39CShipRecord *ship_side_records(void);
-extern Fn8012A39CShipState *ship_party_record(void);
+extern ShipRouteEntriesRegisterShipRecord *ship_side_records(void);
+extern ShipRouteEntriesRegisterShipState *ship_party_record(void);
 extern void ship_shared_model_load(void);
-extern void ship_gauge_window_create(Fn8012A39CInput *input);
+extern void ship_gauge_window_create(ShipRouteEntriesRegisterInput *input);
 extern void ship_party_menu_reset(void);
 extern void ship_hud_tasks_create(void);
 
-static inline s32 route_auxiliary(Fn8012A39CRoute *route) {
-    Fn8012A39CGroupData *data = route->group_1C8->data_10;
+static inline s32 route_auxiliary(ShipRouteEntriesRegisterRoute *route) {
+    ShipRouteEntriesRegisterGroupData *data = route->group_1C8->data_10;
 
     if (data->count_00 > 0xE) {
         return data->value_3C;
@@ -125,9 +125,9 @@ void ship_route_entries_register(void) {
     u32 ready;
     s32 count;
     s32 i;
-    Fn8012A39CShipRecord *records;
-    Fn8012A39CShipState *state;
-    Fn8012A39CInput input;
+    ShipRouteEntriesRegisterShipRecord *records;
+    ShipRouteEntriesRegisterShipState *state;
+    ShipRouteEntriesRegisterInput input;
 
     ready = *(s32 *)(party_route + 4) >= 500;
     if (ready == 0) {
@@ -140,7 +140,7 @@ void ship_route_entries_register(void) {
 
     count = 0;
     for (i = 0; i < ship_crew_entry_count; i++) {
-        Fn8012A39CRoute *route = ship_crew_entries[i].task_00->route_24;
+        ShipRouteEntriesRegisterRoute *route = ship_crew_entries[i].task_00->route_24;
 
         if (route->field_17A != 0) {
             ship_route_auxiliary_values[count] = route_auxiliary(route);

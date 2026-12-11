@@ -1,14 +1,14 @@
 typedef unsigned int u32;
 
-typedef struct Fn801C8930Fallback {
+typedef struct ModelChunkSkipKnownHeaderFallback {
     u32 value_00;
-} Fn801C8930Fallback;
+} ModelChunkSkipKnownHeaderFallback;
 
-typedef struct Fn801C8930Object {
+typedef struct ModelChunkSkipKnownHeaderObject {
     int identifier_00;
     u32 value_04;
-    Fn801C8930Fallback fallback_08;
-} Fn801C8930Object;
+    ModelChunkSkipKnownHeaderFallback fallback_08;
+} ModelChunkSkipKnownHeaderObject;
 
 extern u32 ninja_chunk_tags[];
 
@@ -24,7 +24,7 @@ static inline int identifier_is_known(int identifier) {
     return 0;
 }
 
-void *model_chunk_skip_known_header(Fn801C8930Object *object) {
+void *model_chunk_skip_known_header(ModelChunkSkipKnownHeaderObject *object) {
     if (object == 0) {
         return 0;
     }

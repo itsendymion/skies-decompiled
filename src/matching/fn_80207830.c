@@ -5,63 +5,63 @@ typedef unsigned short u16;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn80207830Object {
+typedef struct ScriptCmdCreateObjectsTag0fObject {
     u32 state;
     u8 pad_04[0x14];
     u16 identifier;
     u8 pad_1A[2];
     u32 value;
-} Fn80207830Object;
+} ScriptCmdCreateObjectsTag0fObject;
 
-typedef struct Fn80207830Input {
+typedef struct ScriptCmdCreateObjectsTag0fInput {
     u32 first_identifier;
     f32 value;
     u32 count;
-} Fn80207830Input;
+} ScriptCmdCreateObjectsTag0fInput;
 
-typedef struct Fn80207830State {
+typedef struct ScriptCmdCreateObjectsTag0fState {
     s32 active;
     u8 pad_04[4];
     s32 handle;
     u8 pad_0C[4];
     s16 retry_count;
     u8 pad_12[0xA];
-    Fn80207830Input *cursor;
+    ScriptCmdCreateObjectsTag0fInput *cursor;
     u32 handle_arg0;
     u32 handle_arg1;
     u32 handle_arg2;
     u32 handle_arg3;
-    Fn80207830Object *object;
-} Fn80207830State;
+    ScriptCmdCreateObjectsTag0fObject *object;
+} ScriptCmdCreateObjectsTag0fState;
 
-typedef struct Fn80207830Global {
+typedef struct ScriptCmdCreateObjectsTag0fGlobal {
     u8 pad_00[8];
     s16 next_id;
-} Fn80207830Global;
+} ScriptCmdCreateObjectsTag0fGlobal;
 
 __declspec(section ".sdata2") extern const f32 lbl_8034C1E0;
 extern char lbl_802D50A0[];
 extern char lbl_802D50B8[];
-extern Fn80207830Global field_script_state;
+extern ScriptCmdCreateObjectsTag0fGlobal field_script_state;
 
 extern f32 script_eval_expression(u8 **cursor);
 extern void debug_print_compiled_out(char *format, ...);
-extern Fn80207830Object *arena_allocate_counted_list0(u32 count, u32 size);
+extern ScriptCmdCreateObjectsTag0fObject *arena_allocate_counted_list0(u32 count, u32 size);
 extern s32 field_message_post(void *arg0, void *arg1, void *arg2, void *arg3);
 extern void resource_slots_post_create(u32 arg0, u32 arg1);
-extern void script_command_post_object(Fn80207830State *state, u32 type,
+extern void script_command_post_object(ScriptCmdCreateObjectsTag0fState *state, u32 type,
                         u32 identifier, u32 tag, u32 instance,
-                        Fn80207830Object *object);
-extern void script_task_record_insert(Fn80207830State *state);
+                        ScriptCmdCreateObjectsTag0fObject *object);
+extern void script_task_record_insert(ScriptCmdCreateObjectsTag0fState *state);
 
-s32 script_cmd_create_objects_tag0f(u32 flags, Fn80207830State *state)
+s32 script_cmd_create_objects_tag0f(u32 flags, ScriptCmdCreateObjectsTag0fState *state)
 {
     s32 value;
     u16 flag_bits;
-    Fn80207830Input *input;
+    ScriptCmdCreateObjectsTag0fInput *input;
     u8 *cursor;
     u8 *values;
-    Fn80207830Object *object;
+    ScriptCmdCreateObjectsTag0fObject *object;
     u32 first_identifier;
     u32 count;
     s32 identifier;
@@ -115,7 +115,7 @@ s32 script_cmd_create_objects_tag0f(u32 flags, Fn80207830State *state)
             script_task_record_insert(state);
         }
 
-        state->cursor = (Fn80207830Input *)cursor;
+        state->cursor = (ScriptCmdCreateObjectsTag0fInput *)cursor;
         return 0;
     }
 

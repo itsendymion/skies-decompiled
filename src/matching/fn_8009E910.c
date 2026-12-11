@@ -1,15 +1,15 @@
 typedef signed int s32;
 typedef unsigned char u8;
 
-typedef struct Fn8009E910 {
+typedef struct EffectBlendModeApplyRecord {
     u8 pad_00[0x1C];
     s32 field_1C;
     s32 field_20;
-} Fn8009E910;
+} EffectBlendModeApplyRecord;
 
 /* Sets the render-state record's +0x1C/+0x20 pair (draw_context_fill_defaults defaults
  * 8/6) for an effect blend mode and normalises the alpha byte. */
-void effect_blend_mode_apply(Fn8009E910 *arg0, s32 arg1, u8 *arg2) {
+void effect_blend_mode_apply(EffectBlendModeApplyRecord *arg0, s32 arg1, u8 *arg2) {
     s32 first;
     u8 value;
 

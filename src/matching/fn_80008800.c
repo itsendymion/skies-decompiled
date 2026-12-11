@@ -1,30 +1,30 @@
 typedef signed short s16;
 typedef unsigned char u8;
 
-typedef struct Fn80008800Entry {
+typedef struct BattleMatchBuildTreeEntry {
     s16 unk0;
     u8 pad2[0xA];
     s16* points;
-} Fn80008800Entry;
+} BattleMatchBuildTreeEntry;
 
-typedef struct Fn80008800Node {
+typedef struct BattleMatchBuildTreeNode {
     s16 unk0;
     s16 unk2;
     s16 unk4;
     s16 unk6;
-    struct Fn80008800Node* child;
-    struct Fn80008800Node* next;
-} Fn80008800Node;
+    struct BattleMatchBuildTreeNode* child;
+    struct BattleMatchBuildTreeNode* next;
+} BattleMatchBuildTreeNode;
 
-extern int battle_match_find_next_run(Fn80008800Entry* entries, s16 arg1, s16 arg2, s16* first, s16* second, int start);
+extern int battle_match_find_next_run(BattleMatchBuildTreeEntry* entries, s16 arg1, s16 arg2, s16* first, s16* second, int start);
 extern int arena_allocate_filled(void ** out, int size, u8 value);
 
 /* Splits an entry table into runs of entries matching a key pair and
    returns a list of 16-byte nodes {key pair, first, second, forward
    link +0x8, back link +0xC}. */
-Fn80008800Node* battle_match_build_tree(Fn80008800Entry* entries) {
-    Fn80008800Node* root = 0;
-    Fn80008800Node* tail = 0;
+BattleMatchBuildTreeNode* battle_match_build_tree(BattleMatchBuildTreeEntry* entries) {
+    BattleMatchBuildTreeNode* root = 0;
+    BattleMatchBuildTreeNode* tail = 0;
     int index;
     s16 first;
     s16 second;
@@ -46,7 +46,7 @@ Fn80008800Node* battle_match_build_tree(Fn80008800Entry* entries) {
             } else {
                 arena_allocate_filled((void **)&tail->child, 0x10, 0);
                 {
-                    Fn80008800Node* previous = tail;
+                    BattleMatchBuildTreeNode* previous = tail;
                     tail = tail->child;
                     tail->next = previous;
                 }

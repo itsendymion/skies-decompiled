@@ -24,13 +24,13 @@ typedef struct Rotation {
  * address-taken block of 0x24 bytes (stack +0x2C..+0x50) whose last twelve bytes are
  * never accessed; the reserved member reproduces that size and keeps the angle
  * stores in memory and ordered against the pointer loads, as retail does. */
-typedef struct Fn8022C9D4Work {
+typedef struct CameraOrbitWithRigYawWork {
     Vec3f point;
     Rotation angles;
     Vec3f reserved;
-} Fn8022C9D4Work;
+} CameraOrbitWithRigYawWork;
 
-typedef struct Fn8022C9D4Camera {
+typedef struct CameraOrbitWithRigYawCamera {
     u8 pad_00[0x0C];
     f32 zoom_0C;
     s32 pitch_10;
@@ -40,29 +40,29 @@ typedef struct Fn8022C9D4Camera {
     u8 pad_28[0x04];
     f32 fov_2C;
     u8 pad_30[0x0C];
-    struct Fn8022C9D4Camera *transition_3C;
-} Fn8022C9D4Camera;
+    struct CameraOrbitWithRigYawCamera *transition_3C;
+} CameraOrbitWithRigYawCamera;
 
-typedef struct Fn8022C9D4View {
+typedef struct CameraOrbitWithRigYawView {
     u8 pad_00[0x18];
     f32 scale_18;
     u8 pad_1C[0x0C];
     f32 width_28;
-} Fn8022C9D4View;
+} CameraOrbitWithRigYawView;
 
-typedef struct Fn8022C9D4Reference {
+typedef struct CameraOrbitWithRigYawReference {
     u8 pad_00[0x10];
     Vec3f position_10;
-} Fn8022C9D4Reference;
+} CameraOrbitWithRigYawReference;
 
-typedef struct Fn8022C9D4Screen {
+typedef struct CameraOrbitWithRigYawScreen {
     u8 pad_00[0x1A];
     s16 angle_1A;
-} Fn8022C9D4Screen;
+} CameraOrbitWithRigYawScreen;
 
-extern Fn8022C9D4Reference live_camera;
-extern Fn8022C9D4View camera_projection;
-extern Fn8022C9D4Screen camera_view;
+extern CameraOrbitWithRigYawReference live_camera;
+extern CameraOrbitWithRigYawView camera_projection;
+extern CameraOrbitWithRigYawScreen camera_view;
 extern f32 camera_field_of_view;
 
 extern const f32 lbl_8034C6C8;
@@ -82,14 +82,14 @@ extern f64 fn_802629B0(f32 y, f32 x);
 extern f32 math_signed_sqrt(f32 value);
 extern f32 render_math_angle_function(s32 angle);
 extern f32 vector_length(const Vec3f *vector);
-extern void view_set_projection_centre(Fn8022C9D4View *view);
-extern u32 camera_keep_within_radius(Vec3f *position, Vec3f *point, Vec3f *reference, Fn8022C9D4Camera *camera);
-extern u32 camera_turn_rotation_limited(Vec3f *position, Vec3f *point, Vec3f *origin, Fn8022C9D4Camera *camera);
+extern void view_set_projection_centre(CameraOrbitWithRigYawView *view);
+extern u32 camera_keep_within_radius(Vec3f *position, Vec3f *point, Vec3f *reference, CameraOrbitWithRigYawCamera *camera);
+extern u32 camera_turn_rotation_limited(Vec3f *position, Vec3f *point, Vec3f *origin, CameraOrbitWithRigYawCamera *camera);
 
-u32 camera_orbit_with_rig_yaw(Vec3f *position, Vec3f *target, Rotation *rotation, Fn8022C9D4Camera *camera)
+u32 camera_orbit_with_rig_yaw(Vec3f *position, Vec3f *target, Rotation *rotation, CameraOrbitWithRigYawCamera *camera)
 {
     Matrix4x4 matrix;
-    Fn8022C9D4Work work;
+    CameraOrbitWithRigYawWork work;
     Vec3f offset;
     Vec3f transformed;
     Vec3f delta;

@@ -1,34 +1,34 @@
 typedef signed int s32;
 
-typedef struct Fn801669BCRates {
+typedef struct ActorAngleDeltaUnwindStepRates {
     char pad_00[0x14];
     s32 values_14[1];
-} Fn801669BCRates;
+} ActorAngleDeltaUnwindStepRates;
 
-typedef struct Fn801669BCSub {
+typedef struct ActorAngleDeltaUnwindStepSub {
     char pad_00[0x2C];
-    Fn801669BCRates *rates_2C;
-} Fn801669BCSub;
+    ActorAngleDeltaUnwindStepRates *rates_2C;
+} ActorAngleDeltaUnwindStepSub;
 
-typedef struct Fn801669BCContext {
+typedef struct ActorAngleDeltaUnwindStepContext {
     char pad_00[0x60];
     s32 deltas_60[0x09];
-    Fn801669BCSub *sub_84;
-} Fn801669BCContext;
+    ActorAngleDeltaUnwindStepSub *sub_84;
+} ActorAngleDeltaUnwindStepContext;
 
-typedef struct Fn801669BCObject {
+typedef struct ActorAngleDeltaUnwindStepObject {
     char pad_00[0x1D8];
-    Fn801669BCContext *context_1D8;
-} Fn801669BCObject;
+    ActorAngleDeltaUnwindStepContext *context_1D8;
+} ActorAngleDeltaUnwindStepObject;
 
-s32 actor_angle_delta_unwind_step(Fn801669BCObject *object, s32 index)
+s32 actor_angle_delta_unwind_step(ActorAngleDeltaUnwindStepObject *object, s32 index)
 {
-    Fn801669BCSub *sub;
-    Fn801669BCRates *rates;
+    ActorAngleDeltaUnwindStepSub *sub;
+    ActorAngleDeltaUnwindStepRates *rates;
     s32 delta;
     s32 remaining;
     s32 distance;
-    Fn801669BCContext *context;
+    ActorAngleDeltaUnwindStepContext *context;
 
     context = object->context_1D8;
     sub = context->sub_84;

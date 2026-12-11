@@ -3,41 +3,41 @@ typedef signed short s16;
 typedef signed int s32;
 typedef unsigned int u32;
 
-typedef enum Bool8006A1F4 {
+typedef enum BattleActionEffectCodesFrom12Bool {
     BOOL_8006A1F4_FALSE,
     BOOL_8006A1F4_TRUE
-} Bool8006A1F4;
+} BattleActionEffectCodesFrom12Bool;
 
-typedef struct State8006A1F4 {
+typedef struct BattleActionEffectCodesFrom12State {
     unsigned char pad_00[0x3C];
     s32 position;
     unsigned char pad_40[4];
     s16 value;
-} State8006A1F4;
+} BattleActionEffectCodesFrom12State;
 
-typedef struct Object8006A1F4 {
+typedef struct BattleActionEffectCodesFrom12Object {
     unsigned char pad_00[0x24];
-    State8006A1F4 *state;
-} Object8006A1F4;
+    BattleActionEffectCodesFrom12State *state;
+} BattleActionEffectCodesFrom12Object;
 
-typedef struct Source8006A1F4 {
+typedef struct BattleActionEffectCodesFrom12Source {
     unsigned char pad_00[0x0E];
     s16 codeMask;
     unsigned char pad_10[0x0C];
     u32 flags;
-} Source8006A1F4;
+} BattleActionEffectCodesFrom12Source;
 
-extern Object8006A1F4 *battle_piece_tasks[];
-extern Source8006A1F4 *battle_members[];
+extern BattleActionEffectCodesFrom12Object *battle_piece_tasks[];
+extern BattleActionEffectCodesFrom12Source *battle_members[];
 
 extern void battle_action_status_roll(int arg0, s16 index, int arg2, s8 value);
 
 void battle_action_effect_codes_from_12(int arg0, s16 index, int arg2, s8 value)
 {
-    Source8006A1F4 *source = battle_members[index];
+    BattleActionEffectCodesFrom12Source *source = battle_members[index];
 
     if (!(source->flags & 0x6100)) {
-        Bool8006A1F4 codeBlocked =
+        BattleActionEffectCodesFrom12Bool codeBlocked =
             (source->codeMask & (1 << (value - 0x12))) != 0;
 
         if (!codeBlocked) {

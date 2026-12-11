@@ -4,14 +4,14 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef float f32;
 
-typedef struct Fn802241B0Record {
+typedef struct GroundPoolScanHeightsRecord {
     void *allocation_00;
     u8 pad_04[4];
     u16 selector_08;
     s16 resource_count_0A;
-} Fn802241B0Record;
+} GroundPoolScanHeightsRecord;
 
-typedef struct Fn802241B0Result {
+typedef struct GroundPoolScanHeightsResult {
     f32 x_00;
     f32 y_04;
     f32 z_08;
@@ -25,31 +25,31 @@ typedef struct Fn802241B0Result {
     u16 lower_resource_1E;
     u16 upper_pool_20;
     u16 upper_resource_22;
-} Fn802241B0Result;
+} GroundPoolScanHeightsResult;
 
-typedef struct Fn802241B0State {
+typedef struct GroundPoolScanHeightsState {
     u8 pad_00[0x24];
     u16 selector_24;
     u8 pad_26[0x0A];
     u16 flags_30;
-} Fn802241B0State;
+} GroundPoolScanHeightsState;
 
-typedef struct Fn802241B0Resource {
+typedef struct GroundPoolScanHeightsResource {
     u8 pad_00[0x8E];
     u16 selector_8E;
-} Fn802241B0Resource;
+} GroundPoolScanHeightsResource;
 
-extern s32 ground_test_position(Fn802241B0Resource *resource, void *arg1,
-                       Fn802241B0State *state);
-extern s32 triangle_plane_height_at(f32 x, f32 z, Fn802241B0State *state, f32 *value);
+extern s32 ground_test_position(GroundPoolScanHeightsResource *resource, void *arg1,
+                       GroundPoolScanHeightsState *state);
+extern s32 triangle_plane_height_at(f32 x, f32 z, GroundPoolScanHeightsState *state, f32 *value);
 extern f32 lbl_8034C5B0;
 
-void ground_pool_scan_heights(Fn802241B0Record *record, Fn802241B0Result *result,
+void ground_pool_scan_heights(GroundPoolScanHeightsRecord *record, GroundPoolScanHeightsResult *result,
                  s32 count)
 {
-    Fn802241B0Resource *resource;
-    Fn802241B0Result *current;
-    Fn802241B0State state;
+    GroundPoolScanHeightsResource *resource;
+    GroundPoolScanHeightsResult *current;
+    GroundPoolScanHeightsState state;
     s32 upper_valid;
     s32 lower_valid;
     s32 resource_count;
@@ -63,7 +63,7 @@ void ground_pool_scan_heights(Fn802241B0Record *record, Fn802241B0Result *result
 
     do {
         lower_valid = current->lower_valid_14;
-        resource = (Fn802241B0Resource *)record->allocation_00;
+        resource = (GroundPoolScanHeightsResource *)record->allocation_00;
         if (lower_valid != 0) {
             lower_distance = current->lower_value_0C - current->y_04;
         }
@@ -115,10 +115,10 @@ void ground_pool_scan_heights(Fn802241B0Record *record, Fn802241B0Result *result
                     }
                 }
             }
-            resource = (Fn802241B0Resource *)((u8 *)resource + 0x90);
+            resource = (GroundPoolScanHeightsResource *)((u8 *)resource + 0x90);
             resource_count--;
         }
         count--;
-        current = (Fn802241B0Result *)((u8 *)current + 0x24);
+        current = (GroundPoolScanHeightsResult *)((u8 *)current + 0x24);
     } while (count > 0);
 }

@@ -4,15 +4,15 @@ typedef unsigned char u8;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn8006B46CSlot {
+typedef struct BattleLightTaskType2Slot {
     void *field_00;
     void *field_04;
     u32 field_08;
     u8 field_0C;
     char pad_0D[3];
-} Fn8006B46CSlot;
+} BattleLightTaskType2Slot;
 
-typedef struct Fn8006B46CControl {
+typedef struct BattleLightTaskType2Control {
     u8 field_00;
     char pad_01[3];
     s32 field_04;
@@ -27,16 +27,16 @@ typedef struct Fn8006B46CControl {
     f32 field_48;
     f32 field_4C;
     char pad_50[0x14];
-} Fn8006B46CControl;
+} BattleLightTaskType2Control;
 
-typedef struct Fn8006B46CObj {
+typedef struct BattleLightTaskType2Obj {
     char pad_00[0x19];
     u8 field_19;
     char pad_1A[0x0A];
     void *field_24;
-} Fn8006B46CObj;
+} BattleLightTaskType2Obj;
 
-extern Fn8006B46CSlot battle_light_registry[];
+extern BattleLightTaskType2Slot battle_light_registry[];
 extern const f32 lbl_803489C8;
 extern const f32 lbl_803489CC;
 extern const f32 lbl_803489D0;
@@ -45,17 +45,17 @@ extern const f32 lbl_803489D8;
 extern const f32 lbl_803489DC;
 
 void *memset(void *dest, s32 value, unsigned long count);
-void battle_effect_channels_apply(Fn8006B46CControl *control);
+void battle_effect_channels_apply(BattleLightTaskType2Control *control);
 
-void battle_light_task_type2(Fn8006B46CObj *obj) {
-    Fn8006B46CControl *control;
+void battle_light_task_type2(BattleLightTaskType2Obj *obj) {
+    BattleLightTaskType2Control *control;
     u32 slot_value;
 
-    control = (Fn8006B46CControl *)((char *)obj->field_24 + 0x28);
+    control = (BattleLightTaskType2Control *)((char *)obj->field_24 + 0x28);
 
     switch (obj->field_19) {
     case 0:
-        memset(control, 0, sizeof(Fn8006B46CControl));
+        memset(control, 0, sizeof(BattleLightTaskType2Control));
         control->field_08 = 1;
         control->field_30 = lbl_803489C8;
         control->field_34 = lbl_803489CC;

@@ -4,10 +4,10 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef float f32;
 
-typedef struct Fn801999B4Node {
+typedef struct FieldMenuCreateMemberNodesNode {
     u8 pad_0[0x24];
     u8 *payload;
-} Fn801999B4Node;
+} FieldMenuCreateMemberNodesNode;
 
 extern u8 *field_menu_root;
 extern u8 menu_screen_table[];
@@ -19,14 +19,14 @@ extern void party_panel_node_callback(void);
 extern void party_panel_init_member_record(void *arg0, u8 flag, f32 value);
 extern void party_panel_setup_typed_state(void *arg0, u8 flag, s8 index, f32 value);
 extern void *arena_allocate_tracked(s32 size);
-extern Fn801999B4Node *task_set_task(void *owner, void (*callback)(void));
+extern FieldMenuCreateMemberNodesNode *task_set_task(void *owner, void (*callback)(void));
 
 /* Creates one member node (callback party_panel_node_callback) per party slot, stacked
  * 64 units apart, in node slots 0..count-1.
  */
 void field_menu_create_member_nodes(void) {
     s32 i;
-    Fn801999B4Node *node;
+    FieldMenuCreateMemberNodesNode *node;
     u8 *payload;
     u8 *inner;
     u8 flag;
@@ -64,7 +64,7 @@ void field_menu_create_member_nodes(void) {
         *(f32 *)(payload + 0x40) = lbl_8034B484;
         *(s32 *)(payload + 0x44) = 0;
         *(u8 *)(payload + 0x49) = 0;
-        *(Fn801999B4Node **)(global + 0x10 + i * 4) = node;
+        *(FieldMenuCreateMemberNodesNode **)(global + 0x10 + i * 4) = node;
         *(s32 *)(node->payload + 0x04) = i;
     }
 }

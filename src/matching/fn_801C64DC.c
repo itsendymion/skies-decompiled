@@ -3,7 +3,7 @@ typedef unsigned char u8;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn801C64DCLoader {
+typedef struct LoaderOpenSyncLoader {
     s32 state_00;
     u8 file_04[0x34];
     s32 length_38;
@@ -23,14 +23,14 @@ typedef struct Fn801C64DCLoader {
     void *buffer_78;
     u8 pad_7C[8];
     s32 field_84;
-} Fn801C64DCLoader;
+} LoaderOpenSyncLoader;
 
-typedef struct Fn801C64DCHeader {
+typedef struct LoaderOpenSyncHeader {
     u8 tag[4];
     u32 magic;
     f32 version;
     s32 size;
-} Fn801C64DCHeader;
+} LoaderOpenSyncHeader;
 
 __declspec(section ".sdata2") extern const char lbl_8034BC14[];
 extern const f32 lbl_8034BC1C;
@@ -45,9 +45,9 @@ extern s32 disc_error_message_for_status(void);
 extern s32 disc_error_show_until_recovered(void);
 extern void system_poll_reset_and_disc(s32 arg0);
 
-Fn801C64DCLoader *loader_open_sync(char *path) {
-    Fn801C64DCLoader *loader;
-    Fn801C64DCHeader header __attribute__((aligned(32)));
+LoaderOpenSyncLoader *loader_open_sync(char *path) {
+    LoaderOpenSyncLoader *loader;
+    LoaderOpenSyncHeader header __attribute__((aligned(32)));
     s32 entry;
     s32 compressed;
 

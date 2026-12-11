@@ -1,12 +1,12 @@
 typedef unsigned short u16;
 typedef unsigned int u32;
 
-typedef struct Fn801B952CRoot {
+typedef struct ShopItemCountByCategoryRoot {
     char pad_0[0x30];
     u32 *values;
-} Fn801B952CRoot;
+} ShopItemCountByCategoryRoot;
 
-extern Fn801B952CRoot *shop_screen_task;
+extern ShopItemCountByCategoryRoot *shop_screen_task;
 
 /* Returns the low 16 bits of one of the five menu counters by selector
  * (0..4); other selectors give 0.

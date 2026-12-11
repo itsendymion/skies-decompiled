@@ -1,11 +1,11 @@
 typedef signed int s32;
 
-typedef struct Fn80156024Slot {
+typedef struct ShipRouteSegmentReleaseSlot {
     char pad_00[0x08];
     void *payload_08;
-} Fn80156024Slot;
+} ShipRouteSegmentReleaseSlot;
 
-extern Fn80156024Slot ship_live_route_table[0x20];
+extern ShipRouteSegmentReleaseSlot ship_live_route_table[0x20];
 extern void *ship_lane_stores[2];
 extern void *route_owners[2];
 extern void *ship_channel_flags;

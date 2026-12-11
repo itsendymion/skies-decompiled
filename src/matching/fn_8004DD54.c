@@ -3,33 +3,33 @@ typedef signed char s8;
 typedef signed short s16;
 typedef signed int s32;
 
-typedef struct Fn8004DD54Record {
+typedef struct BattleEffectBroadcastToRelatedRecord {
     u8 kind_00;
     u8 pad_01[0x59];
     u8 kind_5A;
     u8 pad_5B[0x91];
     s32 flags_EC;
-} Fn8004DD54Record;
+} BattleEffectBroadcastToRelatedRecord;
 
-typedef struct Fn8004DD54Payload {
+typedef struct BattleEffectBroadcastToRelatedPayload {
     u8 pad_00[0x4C];
-    Fn8004DD54Record *record_4C;
-} Fn8004DD54Payload;
+    BattleEffectBroadcastToRelatedRecord *record_4C;
+} BattleEffectBroadcastToRelatedPayload;
 
-typedef struct Fn8004DD54Node {
+typedef struct BattleEffectBroadcastToRelatedNode {
     u8 pad_00[0x24];
-    Fn8004DD54Payload *payload_24;
-} Fn8004DD54Node;
+    BattleEffectBroadcastToRelatedPayload *payload_24;
+} BattleEffectBroadcastToRelatedNode;
 
-extern Fn8004DD54Node *battle_character_tasks[12];
+extern BattleEffectBroadcastToRelatedNode *battle_character_tasks[12];
 
-extern s32 battle_characters_on_opposite_sides(u8 kind, Fn8004DD54Node *node);
-extern void battle_object_prepare_update(Fn8004DD54Node *node, void *first, void *second, void *third);
+extern s32 battle_characters_on_opposite_sides(u8 kind, BattleEffectBroadcastToRelatedNode *node);
+extern void battle_object_prepare_update(BattleEffectBroadcastToRelatedNode *node, void *first, void *second, void *third);
 
-void battle_effect_broadcast_to_related(void *first, void *second, Fn8004DD54Node *node, s8 exclude, void *third)
+void battle_effect_broadcast_to_related(void *first, void *second, BattleEffectBroadcastToRelatedNode *node, s8 exclude, void *third)
 {
-    Fn8004DD54Record *record;
-    Fn8004DD54Record *other;
+    BattleEffectBroadcastToRelatedRecord *record;
+    BattleEffectBroadcastToRelatedRecord *other;
     s16 i;
     s32 matched;
     s32 related;

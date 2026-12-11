@@ -5,29 +5,29 @@ typedef unsigned short u16;
 typedef unsigned int u32;
 typedef signed int s32;
 
-typedef struct Fn80015138Record {
+typedef struct BattleSlotGroupReconcileCapabilitiesRecord {
     u8 pad_00[0x1C];
     u32 flags_1C;
-} Fn80015138Record;
+} BattleSlotGroupReconcileCapabilitiesRecord;
 
-typedef struct Fn80015138Object {
+typedef struct BattleSlotGroupReconcileCapabilitiesObject {
     s8 index_00;
     u8 pad_01[0x43];
     u32 flags_44;
-} Fn80015138Object;
+} BattleSlotGroupReconcileCapabilitiesObject;
 
-typedef struct Fn80015138Child {
+typedef struct BattleSlotGroupReconcileCapabilitiesChild {
     u8 pad_00[0x4C];
-    Fn80015138Object *object_4C;
-} Fn80015138Child;
+    BattleSlotGroupReconcileCapabilitiesObject *object_4C;
+} BattleSlotGroupReconcileCapabilitiesChild;
 
-typedef struct Fn80015138Root {
+typedef struct BattleSlotGroupReconcileCapabilitiesRoot {
     u8 pad_00[0x24];
-    Fn80015138Child *child_24;
-} Fn80015138Root;
+    BattleSlotGroupReconcileCapabilitiesChild *child_24;
+} BattleSlotGroupReconcileCapabilitiesRoot;
 
-extern Fn80015138Record *battle_members[];
-extern Fn80015138Root *battle_character_find_by_id(int index);
+extern BattleSlotGroupReconcileCapabilitiesRecord *battle_members[];
+extern BattleSlotGroupReconcileCapabilitiesRoot *battle_character_find_by_id(int index);
 extern void battle_status_window_show_or_hide_gated(u8 index, s32 state);
 extern void battle_status_window_set_step_gated(u8 index, s32 state);
 extern void battle_status_window_clear_or_latch_mask(s16 index, u16 mask, s32 mode);
@@ -35,7 +35,7 @@ extern void battle_status_window_clear_or_latch_mask(s16 index, u16 mask, s32 mo
 void battle_slot_group_reconcile_capabilities(u8 group)
 {
     int start;
-    Fn80015138Object *object;
+    BattleSlotGroupReconcileCapabilitiesObject *object;
     u16 mask;
     s8 end;
     u32 record_flags;
@@ -54,7 +54,7 @@ void battle_slot_group_reconcile_capabilities(u8 group)
     end = end_temp;
 
     while ((s8)start < end) {
-        Fn80015138Root *root = battle_character_find_by_id(start);
+        BattleSlotGroupReconcileCapabilitiesRoot *root = battle_character_find_by_id(start);
 
         if (root != 0) {
             object = root->child_24->object_4C;

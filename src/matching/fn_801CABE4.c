@@ -1,10 +1,10 @@
 typedef unsigned char u8;
 
-typedef struct Fn801CABE4Record {
+typedef struct DrawContextCopyCurrentRecord {
     u8 bytes_00[0x28];
-} Fn801CABE4Record;
+} DrawContextCopyCurrentRecord;
 
-extern Fn801CABE4Record draw_context_stack[];
+extern DrawContextCopyCurrentRecord draw_context_stack[];
 extern int draw_context_depth;
 
 extern void block_copy_words(void *destination, const void *source, int count);

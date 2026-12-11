@@ -3,20 +3,20 @@ typedef unsigned int u32;
 typedef signed int s32;
 typedef float f32;
 
-typedef struct Fn8009CDB8Actor {
+typedef struct AmbientLevelsThreeSourcesActor {
     u8 pad_00[0x38];
     f32 x_38;
     f32 y_3C;
     f32 z_40;
-} Fn8009CDB8Actor;
+} AmbientLevelsThreeSourcesActor;
 
-typedef struct Fn8009CDB8Flags {
+typedef struct AmbientLevelsThreeSourcesFlags {
     u8 pad_00[0x88];
     u32 flags_88;
-} Fn8009CDB8Flags;
+} AmbientLevelsThreeSourcesFlags;
 
-extern Fn8009CDB8Actor *player_actor;
-extern Fn8009CDB8Flags event_flag_bits;
+extern AmbientLevelsThreeSourcesActor *player_actor;
+extern AmbientLevelsThreeSourcesFlags event_flag_bits;
 extern const f32 lbl_80348D44;
 extern const f32 lbl_80348D48;
 extern const f32 lbl_80348D4C;

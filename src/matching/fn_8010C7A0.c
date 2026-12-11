@@ -1,18 +1,18 @@
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn8010C7A0Vertex {
+typedef struct MessageWindowDrawFadingRectVertex {
     f32 x;
     f32 y;
     f32 z;
     u32 color;
-} Fn8010C7A0Vertex;
+} MessageWindowDrawFadingRectVertex;
 
 extern f32 screen_depth_map_range(f32 value);
-extern void primitive_coloured_strip_2d(Fn8010C7A0Vertex *vertices, int count, int mode);
+extern void primitive_coloured_strip_2d(MessageWindowDrawFadingRectVertex *vertices, int count, int mode);
 
 void message_window_draw_fading_rect(u32 color, f32 x, f32 y, f32 width, f32 height, f32 depth) {
-    Fn8010C7A0Vertex vertices[4];
+    MessageWindowDrawFadingRectVertex vertices[4];
     f32 z;
     f32 x1;
     f32 y1;

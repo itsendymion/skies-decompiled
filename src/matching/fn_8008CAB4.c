@@ -3,38 +3,38 @@ typedef signed char s8;
 typedef unsigned char u8;
 typedef unsigned int u32;
 
-typedef struct Fn8008CAB4Data {
+typedef struct BattlePieceTaskModeGateData {
     s16 index;
     char pad_02[2];
     u32 flags;
     char pad_08[0x44];
     int value_4C;
     s8 state_50;
-} Fn8008CAB4Data;
+} BattlePieceTaskModeGateData;
 
-typedef struct Fn8008CAB4Object {
+typedef struct BattlePieceTaskModeGateObject {
     char pad_00[0x19];
     u8 state;
     char pad_1A[0xA];
-    Fn8008CAB4Data* data;
-} Fn8008CAB4Object;
+    BattlePieceTaskModeGateData* data;
+} BattlePieceTaskModeGateObject;
 
-typedef struct Fn8008CAB4Slot {
+typedef struct BattlePieceTaskModeGateSlot {
     char pad_00[9];
     u8 active;
     char pad_0A[6];
-} Fn8008CAB4Slot;
+} BattlePieceTaskModeGateSlot;
 
-extern Fn8008CAB4Slot battle_slots[];
+extern BattlePieceTaskModeGateSlot battle_slots[];
 extern int current_battle_phase;
 
 extern int battle_resources_ready(void);
 extern int battle_slot_readiness_filter(s16 index, int mode);
-extern void battle_piece_task_interrupt(Fn8008CAB4Object* object);
+extern void battle_piece_task_interrupt(BattlePieceTaskModeGateObject* object);
 extern void battle_slot_pick_idle_state(s16 index, int mode);
 
-void battle_piece_task_mode_gate(Fn8008CAB4Object* object) {
-    Fn8008CAB4Data* data;
+void battle_piece_task_mode_gate(BattlePieceTaskModeGateObject* object) {
+    BattlePieceTaskModeGateData* data;
     s16 index;
 
     data = object->data;

@@ -1,25 +1,25 @@
 typedef signed int s32;
 typedef unsigned int u32;
 
-typedef struct Node80228014 {
+typedef struct TextureCacheResetAndFreeListNode {
     u32 state_00[0x0C];
-    struct Node80228014 *next_30;
-} Node80228014;
+    struct TextureCacheResetAndFreeListNode *next_30;
+} TextureCacheResetAndFreeListNode;
 
 extern s32 text_heap;
 extern s32 texture_serial;
 extern s32 loaded_texture_count;
-extern Node80228014 *loaded_texture_list;
+extern TextureCacheResetAndFreeListNode *loaded_texture_list;
 extern void heap_free(s32 heap, void *allocation);
 extern void render_texture_release_all_slots(void);
 
 void texture_cache_reset_and_free_list(void) {
-    Node80228014 *node;
+    TextureCacheResetAndFreeListNode *node;
 
     render_texture_release_all_slots();
     if ((node = loaded_texture_list) != 0) {
         while (node != 0) {
-            Node80228014 *next = node->next_30;
+            TextureCacheResetAndFreeListNode *next = node->next_30;
             heap_free(text_heap, node);
             node = next;
         }

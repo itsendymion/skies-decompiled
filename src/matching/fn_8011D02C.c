@@ -5,14 +5,14 @@ typedef signed int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn8011D02CTexture {
+typedef struct ScreenFx1CaptureTexture {
     u32 flags_00;
     u8 pad_04[8];
     s16 width_0C;
     s16 height_0E;
     u8 pad_10[0x14];
     u16 *pixels_24;
-} Fn8011D02CTexture;
+} ScreenFx1CaptureTexture;
 
 extern void fn_8024E228(u16 x, u16 y, u32 *out);
 
@@ -41,7 +41,7 @@ static inline u32 convert_pixel(u32 pixel)
     return value;
 }
 
-void screen_fx1_capture(Fn8011D02CTexture *texture)
+void screen_fx1_capture(ScreenFx1CaptureTexture *texture)
 {
     s32 row;
     s32 col;

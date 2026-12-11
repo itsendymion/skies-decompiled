@@ -4,26 +4,26 @@ typedef signed int s32;
 typedef unsigned char u8;
 typedef unsigned int u32;
 
-typedef struct Fn801C0D34Part {
+typedef struct InventorySpareCountPart {
     s16 id_00;
     u8 pad_02[8];
-} Fn801C0D34Part;
+} InventorySpareCountPart;
 
-typedef struct Fn801C0D34Table {
+typedef struct InventorySpareCountTable {
     u8 pad_00[0xD8];
-    Fn801C0D34Part parts_D8[4];
+    InventorySpareCountPart parts_D8[4];
     u8 pad_100[0x0A];
     s16 ships_10A[3];
-} Fn801C0D34Table;
+} InventorySpareCountTable;
 
-typedef struct Fn801C0D34Owner {
+typedef struct InventorySpareCountOwner {
     u8 pad_00[0x24];
-    Fn801C0D34Table *table_24;
-} Fn801C0D34Owner;
+    InventorySpareCountTable *table_24;
+} InventorySpareCountOwner;
 
 extern u8 party_derived_stats[];
 extern s8 game_progress[];
-extern Fn801C0D34Owner *shop_screen_task;
+extern InventorySpareCountOwner *shop_screen_task;
 
 extern s8 inventory_owned_count(s32 id);
 extern s32 item_category(s32 id);

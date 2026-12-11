@@ -2,44 +2,44 @@ typedef signed int s32;
 typedef signed char s8;
 typedef unsigned char u8;
 
-typedef struct Fn8011B448Task Fn8011B448Task;
-typedef struct Fn8011B448Owner Fn8011B448Owner;
-typedef struct Fn8011B448Data Fn8011B448Data;
-typedef struct Fn8011B448Node Fn8011B448Node;
-typedef struct Fn8011B448Sub Fn8011B448Sub;
+typedef struct FadeWipeTaskTask FadeWipeTaskTask;
+typedef struct FadeWipeTaskOwner FadeWipeTaskOwner;
+typedef struct FadeWipeTaskData FadeWipeTaskData;
+typedef struct FadeWipeTaskNode FadeWipeTaskNode;
+typedef struct FadeWipeTaskSub FadeWipeTaskSub;
 
-struct Fn8011B448Task {
+struct FadeWipeTaskTask {
     u8 pad_00[0x18];
     u8 flags_18;
     u8 state_19;
     u8 pad_1A;
     u8 timer_1B;
     u8 pad_1C[0x24 - 0x1C];
-    Fn8011B448Owner *owner_24;
+    FadeWipeTaskOwner *owner_24;
 };
 
-struct Fn8011B448Data {
+struct FadeWipeTaskData {
     u8 pad_00[0x98];
 };
 
-struct Fn8011B448Node {
+struct FadeWipeTaskNode {
     u8 pad_00[0x24];
-    Fn8011B448Data *data_24;
+    FadeWipeTaskData *data_24;
 };
 
-struct Fn8011B448Sub {
+struct FadeWipeTaskSub {
     u8 pad_000[0x1A0];
     s32 field_1A0;
 };
 
-struct Fn8011B448Owner {
+struct FadeWipeTaskOwner {
     u8 pad_000[0x1D8];
-    Fn8011B448Sub *sub_1D8;
+    FadeWipeTaskSub *sub_1D8;
     u8 pad_1DC[0x1FA - 0x1DC];
     s8 byte_1FA;
     s8 byte_1FB;
     u8 pad_1FC[0x25C - 0x1FC];
-    Fn8011B448Data *data_25C;
+    FadeWipeTaskData *data_25C;
     u8 pad_260[0x26C - 0x260];
     u8 byte_26C;
 };
@@ -48,22 +48,22 @@ extern void *fade_wipe_node;
 extern s32 fade_wipe_drawing;
 extern void *task_layer6;
 
-extern Fn8011B448Data *arena_allocate_counted_list0(s32 heap, s32 size);
+extern FadeWipeTaskData *arena_allocate_counted_list0(s32 heap, s32 size);
 extern void arena_free_list0(void *resource);
-extern s32 fade_wipe_build_params(Fn8011B448Owner *owner, Fn8011B448Data *data);
-extern void fade_wipe_draw_step(Fn8011B448Node *node);
-extern void actor_script_state_create(Fn8011B448Task *task);
-extern void script_handler_install(Fn8011B448Owner *owner, s32 id, void (*callback)(void));
-extern s32 script_actor_step(Fn8011B448Owner *owner);
-extern void actor_script_state_free(Fn8011B448Owner *owner);
+extern s32 fade_wipe_build_params(FadeWipeTaskOwner *owner, FadeWipeTaskData *data);
+extern void fade_wipe_draw_step(FadeWipeTaskNode *node);
+extern void actor_script_state_create(FadeWipeTaskTask *task);
+extern void script_handler_install(FadeWipeTaskOwner *owner, s32 id, void (*callback)(void));
+extern s32 script_actor_step(FadeWipeTaskOwner *owner);
+extern void actor_script_state_free(FadeWipeTaskOwner *owner);
 extern void fade_wipe_callback0_stub(void);
 extern void fade_wipe_callback13_stub(void);
-extern Fn8011B448Node *task_create_payload_after_parent(void *allocator, void *callback, s32 size);
+extern FadeWipeTaskNode *task_create_payload_after_parent(void *allocator, void *callback, s32 size);
 
-void fade_wipe_task(Fn8011B448Task *task) {
-    Fn8011B448Owner *owner;
-    Fn8011B448Data *data;
-    Fn8011B448Node *node;
+void fade_wipe_task(FadeWipeTaskTask *task) {
+    FadeWipeTaskOwner *owner;
+    FadeWipeTaskData *data;
+    FadeWipeTaskNode *node;
     s32 state;
 
     owner = task->owner_24;

@@ -1,6 +1,6 @@
 typedef signed int s32;
 
-typedef struct Fn80151128Input {
+typedef struct ShipCameraStateRegisterInput {
     s32 field_00;
     s32 field_04;
     s32 field_08;
@@ -11,12 +11,12 @@ typedef struct Fn80151128Input {
     s32 field_1C;
     s32 field_20;
     s32 field_24;
-} Fn80151128Input;
+} ShipCameraStateRegisterInput;
 
 extern char ship_camera_state_error[];
 extern void ship_diagnostic_format(char *message, s32 value);
 
-void ship_camera_state_register(s32 *state, Fn80151128Input *input)
+void ship_camera_state_register(s32 *state, ShipCameraStateRegisterInput *input)
 {
     s32 *entry;
 

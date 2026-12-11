@@ -4,38 +4,38 @@ typedef signed short s16;
 typedef signed int s32;
 typedef float f32;
 
-typedef struct Fn801B0F1CPayload24 {
+typedef struct ShopItemCountLineTaskPayload24 {
     u8 mode;
-} Fn801B0F1CPayload24;
+} ShopItemCountLineTaskPayload24;
 
-typedef struct Fn801B0F1CPayload28 {
+typedef struct ShopItemCountLineTaskPayload28 {
     f32 field_00;
     f32 field_04;
     f32 field_08;
     u8 pad_0c[0x40];
     void *field_4c;
-} Fn801B0F1CPayload28;
+} ShopItemCountLineTaskPayload28;
 
-typedef struct Fn801B0F1CEntry {
+typedef struct ShopItemCountLineTaskEntry {
     u8 pad_00[0x6];
     u16 value_06;
     u8 pad_08;
     u8 field_09;
-} Fn801B0F1CEntry;
+} ShopItemCountLineTaskEntry;
 
-typedef struct Fn801B0F1CRoot {
+typedef struct ShopItemCountLineTaskRoot {
     u8 pad_00[0x24];
-    Fn801B0F1CEntry *entries;
-} Fn801B0F1CRoot;
+    ShopItemCountLineTaskEntry *entries;
+} ShopItemCountLineTaskRoot;
 
-typedef struct Fn801B0F1CTask {
+typedef struct ShopItemCountLineTaskTask {
     u8 pad_00[0x18];
     u8 flags_18;
     u8 state_19;
     u8 pad_1a[0x0a];
-    Fn801B0F1CPayload24 *payload_24;
-    Fn801B0F1CPayload28 *payload_28;
-} Fn801B0F1CTask;
+    ShopItemCountLineTaskPayload24 *payload_24;
+    ShopItemCountLineTaskPayload28 *payload_28;
+} ShopItemCountLineTaskTask;
 
 extern char lbl_803082D0[];
 extern char lbl_802B7720[];
@@ -46,9 +46,9 @@ extern const f32 lbl_8034B898;
 extern const f32 lbl_8034B97C;
 extern const f32 lbl_8034B980;
 extern const f32 lbl_8034B8E0;
-extern Fn801B0F1CRoot *shop_screen_task;
+extern ShopItemCountLineTaskRoot *shop_screen_task;
 
-extern void panel_record_step(Fn801B0F1CPayload28 *payload);
+extern void panel_record_step(ShopItemCountLineTaskPayload28 *payload);
 extern void menu_sprites_draw_run(void *arg0, void *arg1, void *arg2,
                         f32 arg3, f32 arg4, f32 arg5, void *arg6);
 extern void menu_draw_item_icon(void *arg0, f32 *arg1, s16 arg2, f32 arg3,
@@ -62,8 +62,8 @@ extern void text_queue_at_position(s32 x, s32 y, void *data);
 extern void text_queue_number(s32 x, s32 y, s32 data, s32 arg3);
 extern void panel_record_empty_stub(void);
 
-void shop_item_count_line_task(Fn801B0F1CTask *self) {
-    Fn801B0F1CPayload28 *payload;
+void shop_item_count_line_task(ShopItemCountLineTaskTask *self) {
+    ShopItemCountLineTaskPayload28 *payload;
     f32 saved;
 
     switch (self->state_19) {

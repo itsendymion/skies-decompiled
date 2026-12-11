@@ -3,70 +3,70 @@ typedef unsigned char u8;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn800C8998Resource {
+typedef struct MapCellGridTaskResource {
     s32 count_00;
-} Fn800C8998Resource;
+} MapCellGridTaskResource;
 
-typedef struct Fn800C8998Payload {
+typedef struct MapCellGridTaskPayload {
     u8 previous_00;
     u8 pad_01[3];
     s32 x_04;
     s32 y_08;
     s32 z_0C;
     u8 pad_10[0x14];
-} Fn800C8998Payload;
+} MapCellGridTaskPayload;
 
-typedef struct Fn800C8998Task {
+typedef struct MapCellGridTaskTask {
     u8 pad_00[0x18];
     u8 flags_18;
     u8 state_19;
     u8 pad_1A[0x0A];
-    Fn800C8998Payload *payload_24;
-} Fn800C8998Task;
+    MapCellGridTaskPayload *payload_24;
+} MapCellGridTaskTask;
 
-typedef struct Fn800C8998Entry {
+typedef struct MapCellGridTaskEntry {
     const char *name_00;
     s32 index_04;
-} Fn800C8998Entry;
+} MapCellGridTaskEntry;
 
-typedef struct Fn800C8998Runtime {
+typedef struct MapCellGridTaskRuntime {
     u8 pad_00[0x88];
     u32 flags_88;
-} Fn800C8998Runtime;
+} MapCellGridTaskRuntime;
 
 /* The map-cell loader's private tables (6 rows x 7 columns), held together in
  * one section base by retail (translation-unit-local objects). This function
  * builds the file names, spawns the loader tasks and checks the status bytes. */
-static Fn800C8998Resource *world_cell_file_requests[6][7];
+static MapCellGridTaskResource *world_cell_file_requests[6][7];
 static char world_cell_file_names[6][7][0x10];
 static char world_cell_load_status[6][7];
-static Fn800C8998Task *map_cell_tasks[6][7];
+static MapCellGridTaskTask *map_cell_tasks[6][7];
 
 extern const char lbl_802B141C[];
 extern const char lbl_802B142C[];
-extern Fn800C8998Entry world_cell_variant_rules[];
+extern MapCellGridTaskEntry world_cell_variant_rules[];
 extern u8 script_byte_variables[];
-extern Fn800C8998Runtime event_flag_bits;
+extern MapCellGridTaskRuntime event_flag_bits;
 extern s32 world_cell_object_count;
 extern f32 lbl_80346D64[2];
 
 extern int fn_8025CB24(char *destination, const char *format, ...);
 extern int fn_8025EF48(const char *left, const char *right, u32 count);
-extern Fn800C8998Task *task_create_after_parent(Fn800C8998Task *parent, void *callback);
-extern void map_cell_loader_task(Fn800C8998Task *task);
+extern MapCellGridTaskTask *task_create_after_parent(MapCellGridTaskTask *parent, void *callback);
+extern void map_cell_loader_task(MapCellGridTaskTask *task);
 extern void debug_print_compiled_out(const char *format, ...);
 extern void *arena_allocate_counted_flagged_list0(s32 value, u32 size);
 extern void route_object_fade_set_colour(s32 value);
 extern void route_object_fade_set_floats(f32 x, f32 z);
 extern void route_object_fade_set_mode(s32 value);
 extern void route_object_fade_set_active(s32 value);
-extern int task_release(Fn800C8998Task *task);
-extern void route_task_release(Fn800C8998Task *task);
+extern int task_release(MapCellGridTaskTask *task);
+extern void route_task_release(MapCellGridTaskTask *task);
 
 /* Matching-only emission-order aids: the retail unit lays the tables out in
  * this order because earlier functions of the unit touch them first; the
  * selector drops these helpers' text. */
-Fn800C8998Resource *(*fn_800C8998_resources(void))[7]
+MapCellGridTaskResource *(*fn_800C8998_resources(void))[7]
 {
     return world_cell_file_requests;
 }
@@ -81,13 +81,13 @@ char (*fn_800C8998_status(void))[7]
     return world_cell_load_status;
 }
 
-void map_cell_grid_task(Fn800C8998Task *task)
+void map_cell_grid_task(MapCellGridTaskTask *task)
 {
     s32 column;
     s32 row;
     s32 k;
     s32 clear;
-    Fn800C8998Task *child;
+    MapCellGridTaskTask *child;
 
     switch (task->state_19) {
     case 0:

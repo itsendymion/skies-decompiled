@@ -2,10 +2,10 @@ typedef signed int s32;
 typedef unsigned int u32;
 typedef unsigned char u8;
 
-typedef struct Fn80008194State {
+typedef struct StreamFileOpenState {
     u8 pad0[0x34];
     u32 value34;
-} Fn80008194State;
+} StreamFileOpenState;
 
 extern u8 stream_file_dvd_record[];
 extern u8 stream_cache_storage[];
@@ -20,10 +20,10 @@ extern s32 stream_cache_bytes;
 extern s32 stream_cache_sector_count;
 extern s32 stream_cache_first_sector;
 extern u32 stream_cache_buffer;
-extern Fn80008194State* stream_file_info;
+extern StreamFileOpenState* stream_file_info;
 
 extern s32 stream_file_read_cache_chunk(s32 block);
-extern s32 fn_8023A818(char *file_name, Fn80008194State *file_info);
+extern s32 fn_8023A818(char *file_name, StreamFileOpenState *file_info);
 
 s32 stream_file_open(char *file_name)
 {
@@ -31,7 +31,7 @@ s32 stream_file_open(char *file_name)
     s32 length;
 
     stream_cache_buffer = (u32)(stream_cache_storage + 0x1F) & ~0x1F;
-    stream_file_info = (Fn80008194State*)stream_file_dvd_record;
+    stream_file_info = (StreamFileOpenState*)stream_file_dvd_record;
 
     if (fn_8023A818(file_name, stream_file_info) == 0) {
         texture_cache_error[2] = 2;

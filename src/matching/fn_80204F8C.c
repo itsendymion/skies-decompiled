@@ -5,13 +5,13 @@ typedef unsigned short u16;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn80204F8CVector {
+typedef struct ScriptCmdCameraFacePointVector {
     f32 x;
     f32 y;
     f32 z;
-} Fn80204F8CVector;
+} ScriptCmdCameraFacePointVector;
 
-typedef struct Fn80204F8CObject {
+typedef struct ScriptCmdCameraFacePointObject {
     s32 count;
     s32 delta_x;
     s32 delta_y;
@@ -19,44 +19,44 @@ typedef struct Fn80204F8CObject {
     s32 target_x;
     s32 target_y;
     s32 target_z;
-} Fn80204F8CObject;
+} ScriptCmdCameraFacePointObject;
 
-typedef struct Fn80204F8CState {
+typedef struct ScriptCmdCameraFacePointState {
     u8 pad_00[0x10];
     s16 frame;
     u8 pad_12[0xA];
     u8 *cursor;
     u8 pad_20[0x10];
-    Fn80204F8CObject *object;
-} Fn80204F8CState;
+    ScriptCmdCameraFacePointObject *object;
+} ScriptCmdCameraFacePointState;
 
-typedef struct Fn80204F8CGlobal {
+typedef struct ScriptCmdCameraFacePointGlobal {
     u8 pad_0000[0x15CC];
     s32 active;
     u8 pad_15D0[0x32C];
-    Fn80204F8CVector vector;
+    ScriptCmdCameraFacePointVector vector;
     s32 angles[3];
-} Fn80204F8CGlobal;
+} ScriptCmdCameraFacePointGlobal;
 
 extern f32 lbl_8034C1E0;
-extern Fn80204F8CGlobal field_script_state;
+extern ScriptCmdCameraFacePointGlobal field_script_state;
 
 extern f32 script_eval_expression(u8 **cursor);
 extern void script_camera_path_free(void);
-extern void points_to_rotation(Fn80204F8CVector *first,
-                        Fn80204F8CVector *second,
+extern void points_to_rotation(ScriptCmdCameraFacePointVector *first,
+                        ScriptCmdCameraFacePointVector *second,
                         s32 *out);
-extern Fn80204F8CObject *arena_allocate_counted_list0(s32 heap, u32 size);
+extern ScriptCmdCameraFacePointObject *arena_allocate_counted_list0(s32 heap, u32 size);
 
-s16 script_cmd_camera_face_point(u32 flags, Fn80204F8CState *state)
+s16 script_cmd_camera_face_point(u32 flags, ScriptCmdCameraFacePointState *state)
 {
     s32 count;
     u16 masked_flags;
 
     masked_flags = flags;
     if ((flags & 1) != 0) {
-        Fn80204F8CObject *object;
-        Fn80204F8CVector target;
+        ScriptCmdCameraFacePointObject *object;
+        ScriptCmdCameraFacePointVector target;
         s32 angles[3];
         u8 *cursor;
 
@@ -94,7 +94,7 @@ s16 script_cmd_camera_face_point(u32 flags, Fn80204F8CState *state)
     }
 
     if ((masked_flags & 2) != 0) {
-        Fn80204F8CObject *object = state->object;
+        ScriptCmdCameraFacePointObject *object = state->object;
         s16 frame;
 
         field_script_state.angles[0] += object->delta_x;

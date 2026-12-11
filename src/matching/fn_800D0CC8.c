@@ -4,34 +4,34 @@ typedef unsigned int u32;
 typedef float f32;
 typedef double f64;
 
-typedef struct Fn800D0CC8_ElementResource {
+typedef struct ActorEntryTableDrawElementResource {
     char pad_00[0x4];
     u32 count;
-} Fn800D0CC8_ElementResource;
+} ActorEntryTableDrawElementResource;
 
-typedef struct Fn800D0CC8_Element {
+typedef struct ActorEntryTableDrawElement {
     s16 active;
     s16 type;
     f32 value_04;
     u32 value_08;
     u32 value_0C;
-    Fn800D0CC8_ElementResource *resource_10;
+    ActorEntryTableDrawElementResource *resource_10;
     u32 value_14;
     f32 value_18;
     f32 value_1C;
     u32 value_20;
     u32 value_24;
     char pad_28[0x4];
-} Fn800D0CC8_Element;
+} ActorEntryTableDrawElement;
 
-typedef struct Fn800D0CC8_Data {
+typedef struct ActorEntryTableDrawData {
     s16 mode;
     s16 count;
     char pad_04[0x14];
-    Fn800D0CC8_Element elements[1];
-} Fn800D0CC8_Data;
+    ActorEntryTableDrawElement elements[1];
+} ActorEntryTableDrawData;
 
-typedef struct Fn800D0CC8_Object {
+typedef struct ActorEntryTableDrawObject {
     char pad_000[0x1C];
     f32 field_01C;
     char pad_020[0x24];
@@ -53,19 +53,19 @@ typedef struct Fn800D0CC8_Object {
     u32 field_1AC;
     u32 field_1B0;
     char pad_1B4[0xA8];
-    Fn800D0CC8_Data *data;
-} Fn800D0CC8_Object;
+    ActorEntryTableDrawData *data;
+} ActorEntryTableDrawObject;
 
 __declspec(section ".sdata") extern u32 lbl_8034753C;
 __declspec(section ".sdata2") extern const f64 lbl_80349380;
-extern void route_object_draw_with_textures(Fn800D0CC8_Object *object);
-extern void route_object_draw_plain_wrapped(Fn800D0CC8_Object *object);
-extern void route_object_draw_scroll_slot(Fn800D0CC8_Object *object);
-extern void route_object_draw_deferred_fog(Fn800D0CC8_Object *object);
+extern void route_object_draw_with_textures(ActorEntryTableDrawObject *object);
+extern void route_object_draw_plain_wrapped(ActorEntryTableDrawObject *object);
+extern void route_object_draw_scroll_slot(ActorEntryTableDrawObject *object);
+extern void route_object_draw_deferred_fog(ActorEntryTableDrawObject *object);
 
-void actor_entry_table_draw(Fn800D0CC8_Object *object) {
-    Fn800D0CC8_Data *data;
-    Fn800D0CC8_Element *element;
+void actor_entry_table_draw(ActorEntryTableDrawObject *object) {
+    ActorEntryTableDrawData *data;
+    ActorEntryTableDrawElement *element;
     s32 count;
 
     data = object->data;

@@ -1,11 +1,11 @@
 typedef unsigned int u32;
 
-typedef struct Fn8013A794Controller {
+typedef struct ShipCommandAdjustValueByPadController {
     char pad_00[8];
     u32 flags_08;
-} Fn8013A794Controller;
+} ShipCommandAdjustValueByPadController;
 
-extern Fn8013A794Controller *pad_record_table[];
+extern ShipCommandAdjustValueByPadController *pad_record_table[];
 
 extern int ship_command_bound_selection(int first, int second, int value, int adjustment, int mode);
 extern void sound_effect_play(int first, int second, int third);

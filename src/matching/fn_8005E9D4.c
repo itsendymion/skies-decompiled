@@ -5,8 +5,8 @@ typedef signed short s16;
 typedef unsigned int u32;
 
 typedef struct { float x, y, z; } Vec3;
-typedef struct Fn80059D6CState Fn80059D6CState;
-typedef struct Fn80059D6CConfig Fn80059D6CConfig;
+typedef struct BattleAttachedEffectTaskState BattleAttachedEffectTaskState;
+typedef struct BattleAttachedEffectTaskConfig BattleAttachedEffectTaskConfig;
 typedef struct { u32 pad_00; u32 count_04; } Auxiliary;
 typedef struct {
     u8 pad_000[0x154];
@@ -38,7 +38,7 @@ typedef struct {
     u8 pad_40[4];
     u8 output_44;
     u8 pad_45[7];
-    Fn80059D6CState *state_4C;
+    BattleAttachedEffectTaskState *state_4C;
     void *resource_50;
     int marker_54;
 } Payload;
@@ -51,7 +51,7 @@ typedef struct {
     Payload *payload_24;
 } Task;
 
-struct Fn80059D6CState {
+struct BattleAttachedEffectTaskState {
     s16 frame_00;
     s16 gate_count_02;
     Owner *owner_04;
@@ -73,11 +73,11 @@ struct Fn80059D6CState {
     Vec3 working_54;
     u8 pad_60[4];
     int latch_64;
-    Fn80059D6CConfig *config_68;
+    BattleAttachedEffectTaskConfig *config_68;
     u32 field_6C;
 };
 
-struct Fn80059D6CConfig {
+struct BattleAttachedEffectTaskConfig {
     u8 pad_000[6];
     s16 field_006;
     u8 pad_008[8];
@@ -117,7 +117,7 @@ typedef struct {
     s16 field_6;
     s8 field_8;
     u8 pad_9[0x17];
-} Obj8002DC14Row;
+} BattleEffectDamageMemberObjRow;
 
 extern Globals battle_state;
 extern void battle_effect_attachment_matrix_create(u32, void *, s16, void *);
@@ -152,7 +152,7 @@ extern float lbl_80348888;
 extern float lbl_80348890;
 extern float lbl_80348894;
 extern u8 acting_battle_slot;
-extern Obj8002DC14Row battle_command_records[];
+extern BattleEffectDamageMemberObjRow battle_command_records[];
 extern void battle_mld_add_reference(void *);
 extern void battle_mld_file_id_release(void *);
 extern void battle_effect_set_draw_mask(int, Task *);
@@ -164,7 +164,7 @@ extern void battle_command_task_abort_check(void *, u8 *);
 void battle_attached_effect_tweaked_task(Task *task)
 {
     Payload *payload = task->payload_24;
-    Fn80059D6CState *state = payload->state_4C;
+    BattleAttachedEffectTaskState *state = payload->state_4C;
     int saved_output;
     {
     int restore_position = 0;

@@ -3,7 +3,7 @@ typedef signed short s16;
 typedef unsigned char u8;
 typedef unsigned int u32;
 
-typedef struct Fn8003FC18State {
+typedef struct BattleActiveStateEventPublishState {
     s8 selector_00;
     char pad_01[3];
     u8 object_index_04;
@@ -14,39 +14,39 @@ typedef struct Fn8003FC18State {
     s16 state_4A;
     char pad_4C[0xA0];
     u32 flags_EC;
-} Fn8003FC18State;
+} BattleActiveStateEventPublishState;
 
-typedef struct Fn8003FC18Middle {
+typedef struct BattleActiveStateEventPublishMiddle {
     char pad_00[0x4C];
-    Fn8003FC18State *state_4C;
-} Fn8003FC18Middle;
+    BattleActiveStateEventPublishState *state_4C;
+} BattleActiveStateEventPublishMiddle;
 
-typedef struct Fn8003FC18Object {
+typedef struct BattleActiveStateEventPublishObject {
     char pad_00[0x24];
-    Fn8003FC18Middle *middle_24;
-} Fn8003FC18Object;
+    BattleActiveStateEventPublishMiddle *middle_24;
+} BattleActiveStateEventPublishObject;
 
-typedef struct Fn8003FC18Global {
+typedef struct BattleActiveStateEventPublishGlobal {
     char pad_00[0x70];
     s16 selector_70;
-} Fn8003FC18Global;
+} BattleActiveStateEventPublishGlobal;
 
-extern Fn8003FC18Global battle_state;
+extern BattleActiveStateEventPublishGlobal battle_state;
 
-extern Fn8003FC18Object *battle_character_find_by_id(u8 index);
-extern int battle_actor_state_allows_mode(Fn8003FC18Object *object);
+extern BattleActiveStateEventPublishObject *battle_character_find_by_id(u8 index);
+extern int battle_actor_state_allows_mode(BattleActiveStateEventPublishObject *object);
 extern int battle_sound_id_for_member_action(int selector, int mode);
 extern void *sound_effect_play(int kind, int selector, int value);
 
-void battle_active_state_event_publish(Fn8003FC18Object *object) {
-    Fn8003FC18State *state = object->middle_24->state_4C;
+void battle_active_state_event_publish(BattleActiveStateEventPublishObject *object) {
+    BattleActiveStateEventPublishState *state = object->middle_24->state_4C;
     int mode = 0;
 
     if ((state->flags_EC & 0x100000u) == 0) {
         int value;
 
         {
-            Fn8003FC18Object *source = battle_character_find_by_id(state->object_index_04);
+            BattleActiveStateEventPublishObject *source = battle_character_find_by_id(state->object_index_04);
 
             if (source != 0 && battle_actor_state_allows_mode(source) != 0) {
                 mode = 1;

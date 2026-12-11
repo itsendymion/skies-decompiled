@@ -4,7 +4,7 @@ typedef signed int s32;
 typedef unsigned char u8;
 typedef unsigned int u32;
 
-typedef struct Fn8002ECA4State {
+typedef struct BattleActorApplyActionEventState {
     s8 index;
     char pad_01[0x33];
     s16 event;
@@ -18,54 +18,54 @@ typedef struct Fn8002ECA4State {
     u32 flags_F4;
     char pad_F8[0xE4];
     void *action_data;
-} Fn8002ECA4State;
+} BattleActorApplyActionEventState;
 
-typedef struct Fn8002ECA4Input {
+typedef struct BattleActorApplyActionEventInput {
     s8 index;
     char pad_01[5];
     s16 mode;
     char pad_08[0x2A];
     s16 event;
-} Fn8002ECA4Input;
+} BattleActorApplyActionEventInput;
 
-typedef struct Fn8002ECA4Middle {
+typedef struct BattleActorApplyActionEventMiddle {
     char pad_00[0x44];
     s16 slot_44;
     s16 slot_46;
     s16 slot_48;
     char pad_4A[2];
-    Fn8002ECA4State *state_4C;
-} Fn8002ECA4Middle;
+    BattleActorApplyActionEventState *state_4C;
+} BattleActorApplyActionEventMiddle;
 
-typedef struct Fn8002ECA4Actor {
+typedef struct BattleActorApplyActionEventActor {
     char pad_00[0x24];
-    Fn8002ECA4Middle *middle_24;
-} Fn8002ECA4Actor;
+    BattleActorApplyActionEventMiddle *middle_24;
+} BattleActorApplyActionEventActor;
 
-typedef struct Fn8002ECA4Profile {
+typedef struct BattleActorApplyActionEventProfile {
     char pad_00[0x14];
     s32 value_14;
-} Fn8002ECA4Profile;
+} BattleActorApplyActionEventProfile;
 
-typedef struct Fn8002ECA4Mode {
+typedef struct BattleActorApplyActionEventMode {
     char pad_00[8];
     s8 mode;
     char pad_09[1];
     s8 flags;
     char pad_0B[5];
-} Fn8002ECA4Mode;
+} BattleActorApplyActionEventMode;
 
-extern Fn8002ECA4Actor *battle_piece_tasks[];
-extern Fn8002ECA4Profile *battle_members[];
-extern Fn8002ECA4Mode battle_slots[];
+extern BattleActorApplyActionEventActor *battle_piece_tasks[];
+extern BattleActorApplyActionEventProfile *battle_members[];
+extern BattleActorApplyActionEventMode battle_slots[];
 
-extern Fn8002ECA4Actor *battle_character_find_by_id_or_first(s32 index);
+extern BattleActorApplyActionEventActor *battle_character_find_by_id_or_first(s32 index);
 extern void battle_slot_apply_pending_effect(s8 index, s8 action);
 extern s32 battle_slot_payload_pointer(s32 index);
 
-void battle_actor_apply_action_event(Fn8002ECA4Input *input, s32 index) {
-    Fn8002ECA4Actor *actor;
-    Fn8002ECA4State *state;
+void battle_actor_apply_action_event(BattleActorApplyActionEventInput *input, s32 index) {
+    BattleActorApplyActionEventActor *actor;
+    BattleActorApplyActionEventState *state;
     s32 profile_value;
     s32 busy;
     s8 mode;

@@ -5,37 +5,37 @@ typedef unsigned short u16;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn8008FC50Ship {
+typedef struct ManshipRecordLoadShip {
     u8 pad_000[0x17A];
     u16 id_17A;
-} Fn8008FC50Ship;
+} ManshipRecordLoadShip;
 
-typedef struct Fn8008FC50Table {
+typedef struct ManshipRecordLoadTable {
     u16 ids_00[0x40];
     u8 records_80[0x40][0x2E];
-} Fn8008FC50Table;
+} ManshipRecordLoadTable;
 
-typedef struct Fn8008FC50Field {
+typedef struct ManshipRecordLoadField {
     u8 pad_00[0x38];
     f32 x_38;
     u8 pad_3C[4];
     f32 z_40;
-} Fn8008FC50Field;
+} ManshipRecordLoadField;
 
 extern const char manship_load_message[];
 extern s32 manship_record_offsets[0x2E];
 extern u8 manship_record_state[0x70];
-extern Fn8008FC50Ship *manship_record_ships[0x40];
+extern ManshipRecordLoadShip *manship_record_ships[0x40];
 extern s32 manship_record_new;
 extern s32 manship_record_count;
-extern Fn8008FC50Field *player_actor;
-extern Fn8008FC50Table *lbl_80347468;
+extern ManshipRecordLoadField *player_actor;
+extern ManshipRecordLoadTable *lbl_80347468;
 
 extern s32 table_find_fixed_width(void *table, void *key, s32 count, s32 size);
 extern void fn_8025CB24(char *dst, const char *fmt, ...);
 extern void debug_print_compiled_out(char *format, ...);
 
-u8 *manship_record_load(Fn8008FC50Ship *ship)
+u8 *manship_record_load(ManshipRecordLoadShip *ship)
 {
     s32 i;
     s32 index;

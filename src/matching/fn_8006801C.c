@@ -5,10 +5,10 @@ typedef signed short s16;
 typedef signed int s32;
 typedef unsigned char u8;
 
-typedef struct Fn8006801COwner {
+typedef struct BattleCupilModelsRegisterOwner {
     u8 pad_00[0x24];
     s32 *list_24;
-} Fn8006801COwner;
+} BattleCupilModelsRegisterOwner;
 
 extern void *battle_resource_registry;
 
@@ -20,7 +20,7 @@ extern s32 battle_resource_register_id(void *entries, s32 key, s32 payload);
 extern int fn_8025CB24(char *out, const char *format, ...);
 extern void battle_registry_register_name(void *entries, const char *name, s32 owner);
 
-s16 battle_cupil_models_register(Fn8006801COwner *owner, s32 index)
+s16 battle_cupil_models_register(BattleCupilModelsRegisterOwner *owner, s32 index)
 {
     char name[0x28];
     char base[0x20];

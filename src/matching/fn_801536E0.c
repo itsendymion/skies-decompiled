@@ -1,11 +1,11 @@
-typedef struct Fn801536E0State {
+typedef struct ShipModelLoaderReleasePathTwinState {
     int current;
     int active;
     int needsCleanup;
     char path[0x44];
-} Fn801536E0State;
+} ShipModelLoaderReleasePathTwinState;
 
-extern Fn801536E0State ship_file_loader;
+extern ShipModelLoaderReleasePathTwinState ship_file_loader;
 extern void field_data_release_path(char *path);
 
 void ship_model_loader_release_path_twin(void) {

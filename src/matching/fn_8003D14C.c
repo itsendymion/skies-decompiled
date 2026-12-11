@@ -9,72 +9,72 @@ typedef struct {
     char pad14[0x31];
     u8 unk45;
     char pad46[0xA];
-} fn_8003D14C_owner;
+} BattleCommandStartTrailEffectOwner;
 
 typedef struct {
     char pad0[0xC];
-    fn_8003D14C_owner *unkC;
-} fn_8003D14C_arg0;
+    BattleCommandStartTrailEffectOwner *unkC;
+} BattleCommandStartTrailEffectArg0;
 
 typedef struct {
     char pad0[0x4C];
     u8 *unk4C;
-} fn_8003D14C_inner;
+} BattleCommandStartTrailEffectInner;
 
 typedef struct {
     char pad0[0x24];
-    fn_8003D14C_inner *unk24;
-} fn_8003D14C_arg1;
+    BattleCommandStartTrailEffectInner *unk24;
+} BattleCommandStartTrailEffectArg1;
 
 typedef struct {
     char pad0[0x1C4];
     int unk1C4;
-} fn_8003D14C_globals;
+} BattleCommandStartTrailEffectGlobals;
 
 typedef struct {
     char bytes[0x4C];
-} fn_8003D14C_snapshot;
+} BattleCommandStartTrailEffectSnapshot;
 
 typedef struct {
     char pad0[0x4];
-    fn_8003D14C_arg1 *unk4;
+    BattleCommandStartTrailEffectArg1 *unk4;
     char pad8[0x18];
-    fn_8003D14C_owner copy;
-} fn_8003D14C_child;
+    BattleCommandStartTrailEffectOwner copy;
+} BattleCommandStartTrailEffectChild;
 
 typedef struct {
-    fn_8003D14C_snapshot snapshot;
-    fn_8003D14C_child *unk4C;
-} fn_8003D14C_payload;
+    BattleCommandStartTrailEffectSnapshot snapshot;
+    BattleCommandStartTrailEffectChild *unk4C;
+} BattleCommandStartTrailEffectPayload;
 
 typedef struct {
     char pad0[0x24];
-    fn_8003D14C_payload *unk24;
-} fn_8003D14C_node;
+    BattleCommandStartTrailEffectPayload *unk24;
+} BattleCommandStartTrailEffectNode;
 
 extern void *task_layer4;
-extern fn_8003D14C_globals battle_state;
+extern BattleCommandStartTrailEffectGlobals battle_state;
 extern char battle_task_null_message[];
 extern char battle_task_misaligned_message[];
 
 extern int battle_command_params_apply_to_actor(void *arg0, void *arg1);
 extern int battle_active_byte_value_normalised(u8 arg0);
-extern void battle_model_reference_load_by_id(int arg0, fn_8003D14C_snapshot *arg1);
+extern void battle_model_reference_load_by_id(int arg0, BattleCommandStartTrailEffectSnapshot *arg1);
 extern void battle_trail_ribbon_task(void);
-extern fn_8003D14C_node *task_set_task(void *arg0, void (*arg1)(void));
+extern BattleCommandStartTrailEffectNode *task_set_task(void *arg0, void (*arg1)(void));
 extern void debug_print_compiled_out(char *fmt, ...);
 extern void arena_allocate_filled(void *arg0, int arg1, int arg2);
 extern void *memset(void *dst, int value, unsigned int size);
 
-int battle_command_start_trail_effect(fn_8003D14C_arg0 *arg0, fn_8003D14C_arg1 *arg1) {
-    fn_8003D14C_owner *owner = arg0->unkC;
+int battle_command_start_trail_effect(BattleCommandStartTrailEffectArg0 *arg0, BattleCommandStartTrailEffectArg1 *arg1) {
+    BattleCommandStartTrailEffectOwner *owner = arg0->unkC;
     u8 *resource = arg1->unk24->unk4C;
 
     if (battle_command_params_apply_to_actor(owner, resource) != 0) {
-        fn_8003D14C_snapshot snapshot;
-        fn_8003D14C_node *node;
-        fn_8003D14C_payload *payload;
-        fn_8003D14C_child *child;
+        BattleCommandStartTrailEffectSnapshot snapshot;
+        BattleCommandStartTrailEffectNode *node;
+        BattleCommandStartTrailEffectPayload *payload;
+        BattleCommandStartTrailEffectChild *child;
 
         if ((owner->flags & 0x8000) != 0 && owner->unk45 != 0xFF &&
             owner->unk45 != (signed char)battle_active_byte_value_normalised(resource[0])) {

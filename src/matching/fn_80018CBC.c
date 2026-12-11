@@ -5,23 +5,23 @@ typedef signed int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn80018CBCRecord {
+typedef struct BattleCharacterDrawAndAdvanceRecord {
     u8 pad_00[0x8];
     u32 flags_08;
     u8 pad_0C[0x8];
     f32 step_14;
-} Fn80018CBCRecord;
+} BattleCharacterDrawAndAdvanceRecord;
 
-typedef struct Fn80018CBCClip {
+typedef struct BattleCharacterDrawAndAdvanceClip {
     u8 pad_00[0x4];
     u32 count_04;
-} Fn80018CBCClip;
+} BattleCharacterDrawAndAdvanceClip;
 
-typedef struct Fn80018CBCState {
+typedef struct BattleCharacterDrawAndAdvanceState {
     u8 pad_00[0x50];
     u32 flags_50;
     u8 pad_54[0x8];
-    Fn80018CBCClip *clip_5C;
+    BattleCharacterDrawAndAdvanceClip *clip_5C;
     void *blend_60;
     u8 pad_64[0x4];
     f32 frame_68;
@@ -29,7 +29,7 @@ typedef struct Fn80018CBCState {
     s32 done_70;
     u8 pose_74[0x10];
     u8 pose_84[0x58];
-    Fn80018CBCRecord *records_DC;
+    BattleCharacterDrawAndAdvanceRecord *records_DC;
     u8 pad_E0[0x8];
     s16 next_E8;
     s16 current_EA;
@@ -48,9 +48,9 @@ typedef struct Fn80018CBCState {
     void *matrix_1FC;
     u8 pad_200[0x96];
     s8 result_296;
-} Fn80018CBCState;
+} BattleCharacterDrawAndAdvanceState;
 
-typedef struct Fn80018CBCInner {
+typedef struct BattleCharacterDrawAndAdvanceInner {
     u8 pad_00[0x8];
     void *resource_08;
     u8 pad_0C[0x10];
@@ -60,27 +60,27 @@ typedef struct Fn80018CBCInner {
     u8 pad_40[0x4];
     u8 id_44;
     u8 pad_45[0x7];
-    Fn80018CBCState *state_4C;
-} Fn80018CBCInner;
+    BattleCharacterDrawAndAdvanceState *state_4C;
+} BattleCharacterDrawAndAdvanceInner;
 
-typedef struct Fn80018CBCObject {
+typedef struct BattleCharacterDrawAndAdvanceObject {
     u8 pad_00[0x24];
-    Fn80018CBCInner *inner_24;
-} Fn80018CBCObject;
+    BattleCharacterDrawAndAdvanceInner *inner_24;
+} BattleCharacterDrawAndAdvanceObject;
 
-typedef struct Fn80018CBCAux {
+typedef struct BattleCharacterDrawAndAdvanceAux {
     void *model_00;
     u8 pad_04[0x4];
     void *resource_08;
     u8 pad_0C[0x38];
     u8 id_44;
-} Fn80018CBCAux;
+} BattleCharacterDrawAndAdvanceAux;
 
-typedef struct Fn80018CBCDraw {
+typedef struct BattleCharacterDrawAndAdvanceDraw {
     u32 words_00[3];
     f32 value_0C;
     u32 words_10[6];
-} Fn80018CBCDraw;
+} BattleCharacterDrawAndAdvanceDraw;
 
 extern s32 current_battle_phase;
 extern const f32 lbl_80348288;
@@ -108,26 +108,26 @@ extern void battle_model_dispatch_op3_scalar(void *model, void *clip, void *blen
 extern void battle_model_dispatch_animation(void *model, void *clip, f32 frame, s32 id);
 extern void battle_model_dispatch_op2_scalar_alt(void *model, void *clip, f32 frame, s32 id);
 extern void battle_model_dispatch_op1(void *model, s32 id);
-extern void battle_actor_mirror_zero_value_flag(Fn80018CBCObject *object);
-extern s32 battle_character_restart_looping_motion(Fn80018CBCObject *object);
-extern void battle_actor_apply_record_selection(Fn80018CBCObject *object, s32 value);
+extern void battle_actor_mirror_zero_value_flag(BattleCharacterDrawAndAdvanceObject *object);
+extern s32 battle_character_restart_looping_motion(BattleCharacterDrawAndAdvanceObject *object);
+extern void battle_actor_apply_record_selection(BattleCharacterDrawAndAdvanceObject *object, s32 value);
 extern void draw_context_init_default(void *record);
 extern s32 draw_context_push(const void *record);
 extern s32 draw_context_pop(void *record);
 extern void battle_state_set_bit_800(void *model, void *record);
-extern void battle_character_draw_second_pass(Fn80018CBCObject *object, f32 frame, s8 result);
+extern void battle_character_draw_second_pass(BattleCharacterDrawAndAdvanceObject *object, f32 frame, s8 result);
 extern s32 float_store_zero_return_one(f32 *out, f32 x, f32 z);
 extern void fog_turn_off(void);
-extern void battle_character_mark_grid_cells(Fn80018CBCObject *object);
+extern void battle_character_mark_grid_cells(BattleCharacterDrawAndAdvanceObject *object);
 extern void battle_vector_copy(f32 *source, f32 *destination);
 extern void battle_vector_copy_words(u32 *source, u32 *destination);
 extern void deferred_reset_alpha_threshold(void);
 
-void battle_character_draw_and_advance(Fn80018CBCObject *object, s16 index, s16 mode, Fn80018CBCAux *aux, s16 kind)
+void battle_character_draw_and_advance(BattleCharacterDrawAndAdvanceObject *object, s16 index, s16 mode, BattleCharacterDrawAndAdvanceAux *aux, s16 kind)
 {
     s32 k;
-    Fn80018CBCInner *inner;
-    Fn80018CBCState *state;
+    BattleCharacterDrawAndAdvanceInner *inner;
+    BattleCharacterDrawAndAdvanceState *state;
     void *model;
     s32 id;
     s8 result = -1;
@@ -136,8 +136,8 @@ void battle_character_draw_and_advance(Fn80018CBCObject *object, s16 index, s16 
     s32 flag;
     s32 matched;
     u32 *flags;
-    Fn80018CBCDraw shadow;
-    Fn80018CBCDraw overlay;
+    BattleCharacterDrawAndAdvanceDraw shadow;
+    BattleCharacterDrawAndAdvanceDraw overlay;
     f32 height;
     f32 value;
 

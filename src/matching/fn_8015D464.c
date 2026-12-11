@@ -4,40 +4,40 @@ typedef unsigned int u32;
 typedef unsigned char u8;
 typedef float f32;
 
-typedef struct Fn8015D464Inner {
+typedef struct ScriptCmdFadeValueDownInner {
     u8 pad_000[0x1C];
     f32 value_01C;
     u8 pad_020[0x148];
     s16 state_168;
     u8 pad_16A[0x52];
     void *resource_1BC;
-} Fn8015D464Inner;
+} ScriptCmdFadeValueDownInner;
 
-typedef struct Fn8015D464Outer {
+typedef struct ScriptCmdFadeValueDownOuter {
     u32 flags_000;
     u8 pad_004[4];
-    Fn8015D464Inner *inner_008;
-} Fn8015D464Outer;
+    ScriptCmdFadeValueDownInner *inner_008;
+} ScriptCmdFadeValueDownOuter;
 
-typedef struct Fn8015D464Self {
+typedef struct ScriptCmdFadeValueDownSelf {
     u8 pad_000[0x1D8];
-    Fn8015D464Outer *outer_1D8;
-} Fn8015D464Self;
+    ScriptCmdFadeValueDownOuter *outer_1D8;
+} ScriptCmdFadeValueDownSelf;
 
-typedef struct Fn8015D464Arg {
+typedef struct ScriptCmdFadeValueDownArg {
     u8 pad_000[0x1C];
     u32 frames_01C;
-} Fn8015D464Arg;
+} ScriptCmdFadeValueDownArg;
 
 extern f32 lbl_8034AA40;
 
-extern void actor_angle_deltas_discard(Fn8015D464Self *self);
+extern void actor_angle_deltas_discard(ScriptCmdFadeValueDownSelf *self);
 extern void collision_list_unlink(void *resource);
 
-s32 script_cmd_fade_value_down(Fn8015D464Self *self, Fn8015D464Arg *arg)
+s32 script_cmd_fade_value_down(ScriptCmdFadeValueDownSelf *self, ScriptCmdFadeValueDownArg *arg)
 {
-    Fn8015D464Outer *outer = self->outer_1D8;
-    Fn8015D464Inner *inner = outer->inner_008;
+    ScriptCmdFadeValueDownOuter *outer = self->outer_1D8;
+    ScriptCmdFadeValueDownInner *inner = outer->inner_008;
     f32 amount;
     f32 limit;
 

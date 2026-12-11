@@ -1,15 +1,15 @@
 typedef unsigned char u8;
 
-typedef struct Fn80156C6CTransform {
+typedef struct ShipContextApplyPositionRotationTransform {
     u8 pad_00[0x38];
     float position_38[3];
     int rotation_44[3];
-} Fn80156C6CTransform;
+} ShipContextApplyPositionRotationTransform;
 
 extern void render_matrix_translate(void *context, float x, float y, float z);
 extern void render_matrix_rotate_yxz(void *context, int x, int y, int z);
 
-void ship_context_apply_position_rotation(void *context, Fn80156C6CTransform *transform) {
+void ship_context_apply_position_rotation(void *context, ShipContextApplyPositionRotationTransform *transform) {
     render_matrix_translate(
         context,
         transform->position_38[0],

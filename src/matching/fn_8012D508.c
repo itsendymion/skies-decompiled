@@ -1,7 +1,7 @@
 typedef unsigned char u8;
 typedef signed char s8;
 
-typedef struct Fn8012D508Inner {
+typedef struct ShipCommandWheelSelectPairInner {
     u8 field_00;
     u8 field_01;
     u8 pad_02[2];
@@ -16,15 +16,15 @@ typedef struct Fn8012D508Inner {
     u8 field_5d;
     u8 pad_5e;
     s8 field_5f[8];
-} Fn8012D508Inner;
+} ShipCommandWheelSelectPairInner;
 
-typedef struct Fn8012D508Root {
+typedef struct ShipCommandWheelSelectPairRoot {
     u8 pad_00[0x24];
-    Fn8012D508Inner *inner;
+    ShipCommandWheelSelectPairInner *inner;
     void **resources;
-} Fn8012D508Root;
+} ShipCommandWheelSelectPairRoot;
 
-extern Fn8012D508Root *ship_command_wheel;
+extern ShipCommandWheelSelectPairRoot *ship_command_wheel;
 extern void *ship_hud_sprites2;
 extern const float lbl_8034A430;
 extern const float lbl_8034A434;
@@ -32,7 +32,7 @@ extern const float lbl_8034A434;
 extern void *sprite_file_find_group(void *table, int index);
 
 void ship_command_wheel_select_pair(int arg0) {
-    Fn8012D508Root *root = ship_command_wheel;
+    ShipCommandWheelSelectPairRoot *root = ship_command_wheel;
     s8 state = root->inner->field_5c - arg0;
 
     root->inner->field_5d = state;

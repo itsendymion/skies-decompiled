@@ -3,7 +3,7 @@ typedef signed short s16;
 typedef signed int s32;
 typedef unsigned char u8;
 
-typedef struct Input8014359C {
+typedef struct ShipEnemyCannonShotInput {
     u8 byte_00;
     u8 byte_01;
     u8 byte_02;
@@ -17,9 +17,9 @@ typedef struct Input8014359C {
     s16 value_0C;
     u8 pad_0E[6];
     s16 value_14;
-} Input8014359C;
+} ShipEnemyCannonShotInput;
 
-typedef struct Output8014359C {
+typedef struct ShipEnemyCannonShotOutput {
     u8 byte_00;
     u8 byte_01;
     u8 byte_02;
@@ -30,34 +30,34 @@ typedef struct Output8014359C {
     u8 state_07;
     s16 value_08;
     s16 value_0A;
-} Output8014359C;
+} ShipEnemyCannonShotOutput;
 
-typedef struct Source8014359C {
+typedef struct ShipEnemyCannonShotSource {
     u8 pad_00[0x3C];
     float value_3C;
     float value_40;
-} Source8014359C;
+} ShipEnemyCannonShotSource;
 
-typedef struct RecordEntry8014359C {
+typedef struct ShipEnemyCannonShotRecordEntry {
     u8 pad_00[0x2C];
     s16 state_2C;
     u8 pad_2E[0x10];
-} RecordEntry8014359C;
+} ShipEnemyCannonShotRecordEntry;
 
 extern u8 *ship_battle_table;
-extern Source8014359C *ship_route_entry;
-extern s32 ship_roll_card_miss(Output8014359C *output, s32 index);
-extern void ship_roll_table_percentage(Output8014359C *output, s32 index);
+extern ShipEnemyCannonShotSource *ship_route_entry;
+extern s32 ship_roll_card_miss(ShipEnemyCannonShotOutput *output, s32 index);
+extern void ship_roll_table_percentage(ShipEnemyCannonShotOutput *output, s32 index);
 
-void ship_enemy_cannon_shot(Input8014359C *input, s32 outer, s32 inner)
+void ship_enemy_cannon_shot(ShipEnemyCannonShotInput *input, s32 outer, s32 inner)
 {
-    Output8014359C *output;
+    ShipEnemyCannonShotOutput *output;
     s32 outer_offset;
     s32 limit;
-    RecordEntry8014359C *records;
+    ShipEnemyCannonShotRecordEntry *records;
 
     outer_offset = outer * 0x90;
-    output = (Output8014359C *)(ship_battle_table + outer_offset + inner * 0x10 + 0x134);
+    output = (ShipEnemyCannonShotOutput *)(ship_battle_table + outer_offset + inner * 0x10 + 0x134);
 
     output->byte_00 = input->byte_00;
     output->byte_01 = input->byte_01;
@@ -69,7 +69,7 @@ void ship_enemy_cannon_shot(Input8014359C *input, s32 outer, s32 inner)
     output->value_08 = input->value_0C;
     output->value_0A = input->value_14;
 
-    records = (RecordEntry8014359C *)ship_battle_table;
+    records = (ShipEnemyCannonShotRecordEntry *)ship_battle_table;
     if (records[inner].state_2C == 2) {
         limit = (s32)ship_route_entry->value_3C;
     } else {

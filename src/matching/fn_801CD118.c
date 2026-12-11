@@ -1,22 +1,22 @@
 #include "fn_801CD_family_common.h"
 
-typedef struct Fn801CD118Entry {
+typedef struct EffectDrawDepthTexturedStripEntry {
     u8 pad_00[8];
     f32 value_08;
     u8 pad_0c[12];
-} Fn801CD118Entry;
+} EffectDrawDepthTexturedStripEntry;
 
-typedef struct Fn801CD118Resource {
+typedef struct EffectDrawDepthTexturedStripResource {
     u8 pad_00[4];
     u32 count_04;
-} Fn801CD118Resource;
+} EffectDrawDepthTexturedStripResource;
 
-extern void render_texture_select_list(Fn801CD118Resource *resource);
+extern void render_texture_select_list(EffectDrawDepthTexturedStripResource *resource);
 extern void render_texture_bind_current_list(s16 index);
 extern void primitive_textured_strip_2d(void *entries, s32 count, s32 mode);
 
-void effect_draw_depth_textured_strip(Fn801CD118Resource *resource, s16 index,
-                 Fn801CD118Entry *entries, s32 count, s32 mode, s32 flags) {
+void effect_draw_depth_textured_strip(EffectDrawDepthTexturedStripResource *resource, s16 index,
+                 EffectDrawDepthTexturedStripEntry *entries, s32 count, s32 mode, s32 flags) {
     f32 average;
     s32 i;
 

@@ -3,12 +3,12 @@ typedef signed int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn801D0BC0Node {
-    struct Fn801D0BC0Node *next_00;
-    struct Fn801D0BC0Node *prev_04;
+typedef struct DeferredRegisterListNode {
+    struct DeferredRegisterListNode *next_00;
+    struct DeferredRegisterListNode *prev_04;
     void *address_08;
     f32 key_0C;
-} Fn801D0BC0Node;
+} DeferredRegisterListNode;
 
 extern s32 draw_pass;
 extern s32 deferred_arena_peak_used;
@@ -16,16 +16,16 @@ extern s16 deferred_nodes_peak;
 extern s16 deferred_nodes_used;
 extern u32 deferred_arena_used;
 extern void *deferred_cursor;
-extern Fn801D0BC0Node *deferred_node_pool;
+extern DeferredRegisterListNode *deferred_node_pool;
 extern void *deferred_arena_base;
 
 extern u32 display_list_close_recording(void);
 
-static inline Fn801D0BC0Node *find_slot(Fn801D0BC0Node *head, f32 key)
+static inline DeferredRegisterListNode *find_slot(DeferredRegisterListNode *head, f32 key)
 {
-    Fn801D0BC0Node *after;
-    Fn801D0BC0Node *next;
-    Fn801D0BC0Node *node;
+    DeferredRegisterListNode *after;
+    DeferredRegisterListNode *next;
+    DeferredRegisterListNode *node;
 
     if (head->key_0C < key) {
         after = head;
@@ -60,10 +60,10 @@ static inline Fn801D0BC0Node *find_slot(Fn801D0BC0Node *head, f32 key)
 
 void deferred_register_list(s32 slot, f32 key)
 {
-    Fn801D0BC0Node *head;
-    Fn801D0BC0Node *after;
-    Fn801D0BC0Node *next;
-    Fn801D0BC0Node *node;
+    DeferredRegisterListNode *head;
+    DeferredRegisterListNode *after;
+    DeferredRegisterListNode *next;
+    DeferredRegisterListNode *node;
     u32 size;
     u32 remainder;
     s32 unaligned;

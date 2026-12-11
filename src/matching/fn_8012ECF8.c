@@ -5,21 +5,21 @@ typedef unsigned char u8;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn8012ECF8Resource {
+typedef struct ShipBattleListDrawCommandsResource {
     void *field_00;
     u8 pad_04[0x10];
     u32 color_14;
     f32 field_18;
-} Fn8012ECF8Resource;
+} ShipBattleListDrawCommandsResource;
 
-typedef struct Fn8012ECF8Sprite {
+typedef struct ShipBattleListDrawCommandsSprite {
     u8 pad_00[4];
-    Fn8012ECF8Resource *resource_04;
+    ShipBattleListDrawCommandsResource *resource_04;
     u8 pad_08[0x10];
     f32 field_18;
-} Fn8012ECF8Sprite;
+} ShipBattleListDrawCommandsSprite;
 
-typedef struct Fn8012ECF8Payload {
+typedef struct ShipBattleListDrawCommandsPayload {
     u8 pad_00[2];
     s8 kind_02;
     u8 pad_03;
@@ -32,25 +32,25 @@ typedef struct Fn8012ECF8Payload {
     s8 flag_31;
     u8 pad_32[2];
     f32 alpha_34;
-} Fn8012ECF8Payload;
+} ShipBattleListDrawCommandsPayload;
 
-typedef struct Fn8012ECF8State {
+typedef struct ShipBattleListDrawCommandsState {
     u8 pad_00[0x24];
-    Fn8012ECF8Payload *payload_24;
-    Fn8012ECF8Sprite **sprites_28;
-} Fn8012ECF8State;
+    ShipBattleListDrawCommandsPayload *payload_24;
+    ShipBattleListDrawCommandsSprite **sprites_28;
+} ShipBattleListDrawCommandsState;
 
-typedef struct Fn8012ECF8Arg {
-    Fn8012ECF8Sprite *list;
+typedef struct ShipBattleListDrawCommandsArg {
+    ShipBattleListDrawCommandsSprite *list;
     f32 depth_04;
     f32 angle_08;
     u32 flags_0C;
     u32 mode_10;
     f32 rgb_14;
     f32 alpha_18;
-} Fn8012ECF8Arg;
+} ShipBattleListDrawCommandsArg;
 
-extern Fn8012ECF8State *ship_battle_list;
+extern ShipBattleListDrawCommandsState *ship_battle_list;
 extern void *ship_hud_sprites2;
 extern const f32 lbl_8034A4D8;
 extern const f32 lbl_8034A4DC;
@@ -61,13 +61,13 @@ extern const f32 lbl_8034A50C;
 extern const f32 lbl_8034A510;
 extern const f32 lbl_8034A514;
 
-extern void ship_draw_sprite_group_context_f0(Fn8012ECF8Arg *arg);
-extern Fn8012ECF8Sprite *sprite_file_find_group(void *table, s32 index);
+extern void ship_draw_sprite_group_context_f0(ShipBattleListDrawCommandsArg *arg);
+extern ShipBattleListDrawCommandsSprite *sprite_file_find_group(void *table, s32 index);
 
 void ship_battle_list_draw_commands(void)
 {
-    Fn8012ECF8Arg arg;
-    Fn8012ECF8Payload *payload;
+    ShipBattleListDrawCommandsArg arg;
+    ShipBattleListDrawCommandsPayload *payload;
     s32 i;
     u32 mode;
     f32 alpha;

@@ -4,58 +4,58 @@ typedef struct {
     char pad0[0x8];
     void *unk8;
     void *unkC;
-} fn_8003A070_arg0_inner;
+} BattleCommandParticleSprStartArg0_inner;
 
 typedef struct {
     char pad0[0xC];
-    fn_8003A070_arg0_inner *unkC;
-} fn_8003A070_arg0;
+    BattleCommandParticleSprStartArg0_inner *unkC;
+} BattleCommandParticleSprStartArg0;
 
 typedef struct {
     char pad0[0x4C];
     void *unk4C;
-} fn_8003A070_inner;
+} BattleCommandParticleSprStartInner;
 
 typedef struct {
     char pad0[0x24];
-    fn_8003A070_inner *unk24;
-} fn_8003A070_arg1;
+    BattleCommandParticleSprStartInner *unk24;
+} BattleCommandParticleSprStartArg1;
 
 typedef struct {
     char pad0[0x1C4];
     int unk1C4;
-} fn_8003A070_globals;
+} BattleCommandParticleSprStartGlobals;
 
 typedef struct {
     char bytes[0x4C];
-} fn_8003A070_snapshot;
+} BattleCommandParticleSprStartSnapshot;
 
 typedef struct {
     char pad0[0x4];
-    fn_8003A070_arg1 *unk4;
+    BattleCommandParticleSprStartArg1 *unk4;
     char pad8[0x24];
-    fn_8003A070_arg0_inner *unk2C;
-} fn_8003A070_child_payload;
+    BattleCommandParticleSprStartArg0_inner *unk2C;
+} BattleCommandParticleSprStartChild_payload;
 
 typedef struct {
-    fn_8003A070_snapshot snapshot;
-    fn_8003A070_child_payload *unk4C;
-} fn_8003A070_payload;
+    BattleCommandParticleSprStartSnapshot snapshot;
+    BattleCommandParticleSprStartChild_payload *unk4C;
+} BattleCommandParticleSprStartPayload;
 
 typedef struct {
     char pad0[0x24];
-    fn_8003A070_payload *unk24;
-} fn_8003A070_node;
+    BattleCommandParticleSprStartPayload *unk24;
+} BattleCommandParticleSprStartNode;
 
 extern void *task_layer4;
-extern fn_8003A070_globals battle_state;
+extern BattleCommandParticleSprStartGlobals battle_state;
 extern char battle_task_null_message[];
 extern char battle_task_misaligned_message[];
 
-extern int battle_command_params_apply_to_actor(fn_8003A070_arg0_inner *arg0, void *arg1);
-extern void battle_model_reference_load_by_id(void *arg0, fn_8003A070_snapshot *arg1);
+extern int battle_command_params_apply_to_actor(BattleCommandParticleSprStartArg0_inner *arg0, void *arg1);
+extern void battle_model_reference_load_by_id(void *arg0, BattleCommandParticleSprStartSnapshot *arg1);
 extern void battle_command_particle_spr_task(void);
-extern fn_8003A070_node *task_set_task(void *arg0, void (*arg1)(void));
+extern BattleCommandParticleSprStartNode *task_set_task(void *arg0, void (*arg1)(void));
 extern void debug_print_compiled_out(char *fmt, ...);
 extern void arena_allocate_filled(void *arg0, int arg1, int arg2);
 
@@ -64,16 +64,16 @@ extern void arena_allocate_filled(void *arg0, int arg1, int arg2);
  * battle_match_dispatch_group3_handler): when the params (entry +0xC) apply to the context actor,
  * starts a battle_command_particle_spr_task task with a 0x58-byte payload and returns 1; else 0.
  */
-int battle_command_particle_spr_start(fn_8003A070_arg0 *arg0, fn_8003A070_arg1 *arg1) {
-    fn_8003A070_arg0_inner *unkC = arg0->unkC;
+int battle_command_particle_spr_start(BattleCommandParticleSprStartArg0 *arg0, BattleCommandParticleSprStartArg1 *arg1) {
+    BattleCommandParticleSprStartArg0_inner *unkC = arg0->unkC;
     void *unk4C = arg1->unk24->unk4C;
 
     /* Target applicability of params vs actor (context +0x24 -> +0x4C). */
     if (battle_command_params_apply_to_actor(unkC, unk4C) != 0) {
-        fn_8003A070_snapshot snapshot;
-        fn_8003A070_node *node;
-        fn_8003A070_payload *payload;
-        fn_8003A070_child_payload *child;
+        BattleCommandParticleSprStartSnapshot snapshot;
+        BattleCommandParticleSprStartNode *node;
+        BattleCommandParticleSprStartPayload *payload;
+        BattleCommandParticleSprStartChild_payload *child;
 
         /* 0x4C-byte record for the id at params +0x8. */
         battle_model_reference_load_by_id(unkC->unk8, &snapshot);

@@ -4,43 +4,43 @@ typedef signed short s16;
 typedef signed int s32;
 typedef unsigned int u32;
 
-typedef struct Fn80068640Slot {
+typedef struct BattleActionValidateTargetSlot {
     u8 pad_00[6];
     s16 resource_06;
     u8 pad_08[0x18];
-} Fn80068640Slot;
+} BattleActionValidateTargetSlot;
 
-typedef struct Fn80068640Status {
+typedef struct BattleActionValidateTargetStatus {
     u8 pad_00[8];
     u8 state_08;
     u8 pad_09[7];
-} Fn80068640Status;
+} BattleActionValidateTargetStatus;
 
-typedef struct Fn80068640Data {
+typedef struct BattleActionValidateTargetData {
     u8 pad_00[0x1C];
     s32 flags_1C;
-} Fn80068640Data;
+} BattleActionValidateTargetData;
 
-typedef struct Fn80068640Resource {
+typedef struct BattleActionValidateTargetResource {
     u8 pad_00[0x19];
     s8 level_19;
     u8 pad_1A[0x16];
-} Fn80068640Resource;
+} BattleActionValidateTargetResource;
 
-typedef struct Fn80068640Party {
+typedef struct BattleActionValidateTargetParty {
     u8 pad_00[8];
     s16 level_08;
-} Fn80068640Party;
+} BattleActionValidateTargetParty;
 
-extern Fn80068640Status battle_slots[];
-extern Fn80068640Data *battle_members[];
-extern Fn80068640Slot battle_command_records[];
-extern Fn80068640Resource magic_records[];
-extern Fn80068640Party *party_spirit;
+extern BattleActionValidateTargetStatus battle_slots[];
+extern BattleActionValidateTargetData *battle_members[];
+extern BattleActionValidateTargetSlot battle_command_records[];
+extern BattleActionValidateTargetResource magic_records[];
+extern BattleActionValidateTargetParty *party_spirit;
 
 s32 battle_action_validate_target(s16 source, s16 target) {
-    Fn80068640Data *source_data = battle_members[source];
-    Fn80068640Data *target_data = battle_members[target];
+    BattleActionValidateTargetData *source_data = battle_members[source];
+    BattleActionValidateTargetData *target_data = battle_members[target];
 
     battle_slots[target].state_08 = 1;
     if (source_data->flags_1C & 0x200) {
@@ -49,7 +49,7 @@ s32 battle_action_validate_target(s16 source, s16 target) {
         return 0;
     }
     if (source <= 3) {
-        Fn80068640Resource *resource = &magic_records[battle_command_records[source].resource_06];
+        BattleActionValidateTargetResource *resource = &magic_records[battle_command_records[source].resource_06];
 
         if (resource->level_19 > party_spirit->level_08) {
             battle_slots[target].state_08 = 6;

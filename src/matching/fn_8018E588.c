@@ -8,28 +8,28 @@ typedef unsigned char u8;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn8018E588Entry {
+typedef struct PanelLabelDrawListPageEntry {
     u32 field_00;
     u32 bitmap_04;
     const char *text_08;
-} Fn8018E588Entry;
+} PanelLabelDrawListPageEntry;
 
-typedef struct Fn8018E588Inner {
+typedef struct PanelLabelDrawListPageInner {
     u8 pad_00[0x44];
     s32 count_44;
-} Fn8018E588Inner;
+} PanelLabelDrawListPageInner;
 
-typedef struct Fn8018E588Slot {
-    Fn8018E588Inner *inner_00;
-} Fn8018E588Slot;
+typedef struct PanelLabelDrawListPageSlot {
+    PanelLabelDrawListPageInner *inner_00;
+} PanelLabelDrawListPageSlot;
 
-typedef struct Fn8018E588World {
+typedef struct PanelLabelDrawListPageWorld {
     u8 pad_00[0x24];
-    Fn8018E588Slot *slot_24;
-} Fn8018E588World;
+    PanelLabelDrawListPageSlot *slot_24;
+} PanelLabelDrawListPageWorld;
 
-extern Fn8018E588World *field_menu_root;
-extern Fn8018E588Entry panel_labels[];
+extern PanelLabelDrawListPageWorld *field_menu_root;
+extern PanelLabelDrawListPageEntry panel_labels[];
 extern char lbl_802B45D8[];
 
 extern f32 text_style_get_depth(void);

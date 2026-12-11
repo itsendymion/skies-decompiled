@@ -8,28 +8,28 @@ typedef struct Vec3f {
     f32 z;
 } Vec3f;
 
-typedef struct Fn800171F0State {
+typedef struct BattlePairDistanceTransformState {
     char pad_00[0xEC];
     u32 flags_EC;
-} Fn800171F0State;
+} BattlePairDistanceTransformState;
 
-typedef struct Fn800171F0Owner {
+typedef struct BattlePairDistanceTransformOwner {
     char pad_00[0x1C];
     Vec3f vector_1C;
     char pad_28[0x24];
-    Fn800171F0State *state_4C;
-} Fn800171F0Owner;
+    BattlePairDistanceTransformState *state_4C;
+} BattlePairDistanceTransformOwner;
 
-typedef struct Fn800171F0Object {
+typedef struct BattlePairDistanceTransformObject {
     char pad_00[0x24];
-    Fn800171F0Owner *owner_24;
-} Fn800171F0Object;
+    BattlePairDistanceTransformOwner *owner_24;
+} BattlePairDistanceTransformObject;
 
-extern Fn800171F0Object *battle_character_find_by_id_or_first(u8 index);
+extern BattlePairDistanceTransformObject *battle_character_find_by_id_or_first(u8 index);
 extern void battle_vector_copy(Vec3f *source, Vec3f *destination);
 extern f32 battle_distance_3d(f32 *arg0, f32 *arg1);
 extern void battle_character_angle_and_scaled_vector(Vec3f *arg0, Vec3f *arg1,
-                        Fn800171F0Object *arg2, Vec3f *arg3);
+                        BattlePairDistanceTransformObject *arg2, Vec3f *arg3);
 extern f32 lbl_80348270;
 extern f32 lbl_80348280;
 extern f32 lbl_80348248;
@@ -37,8 +37,8 @@ extern f32 lbl_80348248;
 void battle_pair_distance_transform(u8 first_index, u8 second_index, Vec3f *first_output,
                  Vec3f *second_output)
 {
-    Fn800171F0Object *first = battle_character_find_by_id_or_first(first_index);
-    Fn800171F0Object *second = battle_character_find_by_id_or_first(second_index);
+    BattlePairDistanceTransformObject *first = battle_character_find_by_id_or_first(first_index);
+    BattlePairDistanceTransformObject *second = battle_character_find_by_id_or_first(second_index);
     Vec3f first_position;
     Vec3f second_position;
     Vec3f transform;

@@ -4,7 +4,7 @@ typedef signed int s32;
 typedef unsigned char u8;
 
 /* One 0x22-byte equipment entry of the party card (ship_party_ship_init_from_config parts_60[5]). */
-typedef struct Fn80134D1CInfo {
+typedef struct ShipWeaponInfoFillInfo {
     char name_00[0x11];
     char pad_11[0x01];
     s16 id_12;
@@ -17,10 +17,10 @@ typedef struct Fn80134D1CInfo {
     s8 range_1E;
     s8 cost_1F;
     s8 flag_20;
-} Fn80134D1CInfo;
+} ShipWeaponInfoFillInfo;
 
 /* 0x24-byte equipment definition in ship_cannon_records, indexed by id - 0x190. */
-typedef struct Fn80134D1CEquipment {
+typedef struct ShipWeaponInfoFillEquipment {
     char name_00[0x11];
     s8 mask_11;
     s8 kind_12;
@@ -31,27 +31,27 @@ typedef struct Fn80134D1CEquipment {
     s8 cost_19;
     u8 bonus_1A[4];
     u8 pad_1E[6];
-} Fn80134D1CEquipment;
+} ShipWeaponInfoFillEquipment;
 
-typedef struct Fn80134D1CMember {
+typedef struct ShipWeaponInfoFillMember {
     char pad_00[0x18];
     s16 ids_18[5];
-} Fn80134D1CMember;
+} ShipWeaponInfoFillMember;
 
-extern const Fn80134D1CEquipment ship_cannon_records[];
+extern const ShipWeaponInfoFillEquipment ship_cannon_records[];
 
 extern s32 ship_stats_equipment_slot_valid(s32 slot);
 extern s32 ship_stats_weapon_id_valid(s32 id);
 extern void words_copy_block(void *destination, const void *source, s32 size);
-extern s32 ship_stats_part_attack_value(Fn80134D1CMember *member, void *party, const Fn80134D1CEquipment *equipment);
-extern s32 ship_stats_part_hit_value(Fn80134D1CMember *member, void *party, const Fn80134D1CEquipment *equipment);
-extern s32 ship_stats_weapon_range(Fn80134D1CMember *member, void *party, const Fn80134D1CEquipment *equipment);
-extern s32 ship_stats_weapon_cost(Fn80134D1CMember *member, void *party, const Fn80134D1CEquipment *equipment);
+extern s32 ship_stats_part_attack_value(ShipWeaponInfoFillMember *member, void *party, const ShipWeaponInfoFillEquipment *equipment);
+extern s32 ship_stats_part_hit_value(ShipWeaponInfoFillMember *member, void *party, const ShipWeaponInfoFillEquipment *equipment);
+extern s32 ship_stats_weapon_range(ShipWeaponInfoFillMember *member, void *party, const ShipWeaponInfoFillEquipment *equipment);
+extern s32 ship_stats_weapon_cost(ShipWeaponInfoFillMember *member, void *party, const ShipWeaponInfoFillEquipment *equipment);
 extern void memset(void *destination, s32 value, s32 size);
 
-void ship_weapon_info_fill(Fn80134D1CInfo *info, Fn80134D1CMember *member, void *party, s32 slot)
+void ship_weapon_info_fill(ShipWeaponInfoFillInfo *info, ShipWeaponInfoFillMember *member, void *party, s32 slot)
 {
-    const Fn80134D1CEquipment *equipment;
+    const ShipWeaponInfoFillEquipment *equipment;
     s16 id;
 
     if (info == 0) {

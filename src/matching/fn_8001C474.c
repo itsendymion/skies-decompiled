@@ -4,24 +4,24 @@ typedef signed int s32;
 typedef unsigned char u8;
 typedef unsigned int u32;
 
-typedef struct Fn8001C474Path {
+typedef struct BattleActorReactToHitPath {
     char pad_0[0x30];
     void *path;
-} Fn8001C474Path;
+} BattleActorReactToHitPath;
 
-typedef struct Fn8001C474State {
+typedef struct BattleActorReactToHitState {
     char pad_0[0x10];
-    Fn8001C474Path *path_owner;
+    BattleActorReactToHitPath *path_owner;
     char pad_14[0x38];
-    struct Fn8001C474Actor *actor;
-} Fn8001C474State;
+    struct BattleActorReactToHitActor *actor;
+} BattleActorReactToHitState;
 
-typedef struct Fn8001C474Obj {
+typedef struct BattleActorReactToHitObj {
     char pad_0[0x24];
-    Fn8001C474State *state;
-} Fn8001C474Obj;
+    BattleActorReactToHitState *state;
+} BattleActorReactToHitObj;
 
-typedef struct Fn8001C474Actor {
+typedef struct BattleActorReactToHitActor {
     u8 player_id;
     char pad_1[0x47];
     s8 field_48;
@@ -35,22 +35,22 @@ typedef struct Fn8001C474Actor {
     s16 field_204;
     char pad_206[0x92];
     void *field_298;
-} Fn8001C474Actor;
+} BattleActorReactToHitActor;
 
-extern Fn8001C474Obj *battle_character_tasks[];
+extern BattleActorReactToHitObj *battle_character_tasks[];
 extern void *battle_state[];
 
 extern s32 battle_slot_status_bits(u8 arg0, s32 arg1);
 extern s32 battle_match_list_predicate(void *path, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, void *arg6);
-extern s32 battle_match_dispatch_with_selectors(Fn8001C474Obj *obj, s32 arg1, s32 arg2, void *path, void *node, s32 build_node);
-extern s32 battle_match_dispatch_resource_tables(Fn8001C474Obj *obj, s32 arg1, s32 arg2, void *path, void *node);
+extern s32 battle_match_dispatch_with_selectors(BattleActorReactToHitObj *obj, s32 arg1, s32 arg2, void *path, void *node, s32 build_node);
+extern s32 battle_match_dispatch_resource_tables(BattleActorReactToHitObj *obj, s32 arg1, s32 arg2, void *path, void *node);
 
-static inline Fn8001C474Obj *find_player(Fn8001C474Actor *actor) {
+static inline BattleActorReactToHitObj *find_player(BattleActorReactToHitActor *actor) {
     s8 player = actor->field_48;
     s8 i;
 
     for (i = 0; i < 14; i++) {
-        Fn8001C474Obj *entry = battle_character_tasks[i];
+        BattleActorReactToHitObj *entry = battle_character_tasks[i];
 
         if (entry != 0 && (s8)entry->state->actor->player_id == player) {
             return battle_character_tasks[i];
@@ -60,8 +60,8 @@ static inline Fn8001C474Obj *find_player(Fn8001C474Actor *actor) {
     return 0;
 }
 
-void battle_actor_react_to_hit(Fn8001C474Obj *obj) {
-    Fn8001C474Actor *actor;
+void battle_actor_react_to_hit(BattleActorReactToHitObj *obj) {
+    BattleActorReactToHitActor *actor;
     s32 should_clear;
 
     should_clear = 0;
@@ -77,7 +77,7 @@ void battle_actor_react_to_hit(Fn8001C474Obj *obj) {
         }
 
         {
-            Fn8001C474Obj *found = find_player(actor);
+            BattleActorReactToHitObj *found = find_player(actor);
 
             if (found != 0) {
                 s16 mode = actor->mode;

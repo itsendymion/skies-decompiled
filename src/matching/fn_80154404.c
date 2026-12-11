@@ -1,24 +1,24 @@
 typedef unsigned char u8;
 typedef signed int s32;
 
-typedef struct Fn80154404Child {
+typedef struct ShipRecordsClearPendingFlagsChild {
     u8 pad_000[0x1EC];
     u8 state_1EC;
-} Fn80154404Child;
+} ShipRecordsClearPendingFlagsChild;
 
-typedef struct Fn80154404Slot {
-    Fn80154404Child *child;
+typedef struct ShipRecordsClearPendingFlagsSlot {
+    ShipRecordsClearPendingFlagsChild *child;
     void *field_004;
     u8 pad_008[0x10];
-} Fn80154404Slot;
+} ShipRecordsClearPendingFlagsSlot;
 
-typedef struct Fn80154404Root {
+typedef struct ShipRecordsClearPendingFlagsRoot {
     u8 pad_000[0x184];
-    Fn80154404Slot first[8];
-    Fn80154404Slot second[32];
-} Fn80154404Root;
+    ShipRecordsClearPendingFlagsSlot first[8];
+    ShipRecordsClearPendingFlagsSlot second[32];
+} ShipRecordsClearPendingFlagsRoot;
 
-extern Fn80154404Root *route_owners[2];
+extern ShipRecordsClearPendingFlagsRoot *route_owners[2];
 
 void ship_records_clear_pending_flags(void)
 {

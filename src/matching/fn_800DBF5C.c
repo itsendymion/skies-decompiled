@@ -1,14 +1,14 @@
-typedef struct Fn800DBF5CNode Fn800DBF5CNode;
+typedef struct ModelTreeCountNodesNode ModelTreeCountNodesNode;
 
-struct Fn800DBF5CNode {
+struct ModelTreeCountNodesNode {
     void *field_00;
     void *field_04;
     char pad_08[0x24];
-    Fn800DBF5CNode *child_2c;
-    Fn800DBF5CNode *sibling_30;
+    ModelTreeCountNodesNode *child_2c;
+    ModelTreeCountNodesNode *sibling_30;
 };
 
-void model_tree_count_nodes(Fn800DBF5CNode *node, unsigned int *count)
+void model_tree_count_nodes(ModelTreeCountNodesNode *node, unsigned int *count)
 {
     ++*count;
 

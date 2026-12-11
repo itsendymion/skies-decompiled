@@ -4,22 +4,22 @@ typedef signed int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn801E676CContext {
+typedef struct RouteObjectDrawThreeWaysContext {
     u32 words[10];
-} Fn801E676CContext;
+} RouteObjectDrawThreeWaysContext;
 
-typedef struct Fn801E676CLeaf {
+typedef struct RouteObjectDrawThreeWaysLeaf {
     s32 count;
     char pad_04[0x10];
     u32 flags_14;
-} Fn801E676CLeaf;
+} RouteObjectDrawThreeWaysLeaf;
 
-typedef struct Fn801E676CLink {
+typedef struct RouteObjectDrawThreeWaysLink {
     char pad_00[0x10];
-    Fn801E676CLeaf *leaf_10;
-} Fn801E676CLink;
+    RouteObjectDrawThreeWaysLeaf *leaf_10;
+} RouteObjectDrawThreeWaysLink;
 
-typedef struct Fn801E676CState {
+typedef struct RouteObjectDrawThreeWaysState {
     char pad_000[0x1C];
     f32 field_01C;
     char pad_020[0x18];
@@ -41,8 +41,8 @@ typedef struct Fn801E676CState {
     char pad_178[0x0C];
     s32 field_184;
     char pad_188[0x40];
-    Fn801E676CLink *link_1C8;
-} Fn801E676CState;
+    RouteObjectDrawThreeWaysLink *link_1C8;
+} RouteObjectDrawThreeWaysState;
 
 extern f32 lbl_8034C000;
 extern f32 lbl_8034BFF0;
@@ -63,16 +63,16 @@ extern void camera_face_matrix_y(s32 matrix, s32 x, s32 y, s32 z);
 extern void camera_face_matrix_z(s32 matrix, s32 x, s32 y, s32 z);
 extern void camera_rotate_matrix_with_angles(s32 matrix, s32 x, s32 y, s32 z);
 extern void render_set_depth_test(s32 arg0, s32 arg1, s32 arg2);
-extern void route_object_push_draw_context(Fn801E676CState *state);
+extern void route_object_push_draw_context(RouteObjectDrawThreeWaysState *state);
 extern void model_draw_with_staged_command(u16 field, u32 handle);
-extern void draw_context_copy_current(Fn801E676CContext *context);
-extern void draw_context_push(Fn801E676CContext *context);
+extern void draw_context_copy_current(RouteObjectDrawThreeWaysContext *context);
+extern void draw_context_push(RouteObjectDrawThreeWaysContext *context);
 extern s32 model_chunk_skip_ninja_header(u32 *handle);
 extern void deferred_record_model(u32 handle, f32 *vector);
 extern void draw_context_pop(s32 arg0);
 extern void render_matrix_pop(void);
 
-void route_object_draw_three_ways(s32 mode, Fn801E676CState *state) {
+void route_object_draw_three_ways(s32 mode, RouteObjectDrawThreeWaysState *state) {
     if (state->handle_0E4 == 0) {
         return;
     }
@@ -86,8 +86,8 @@ void route_object_draw_three_ways(s32 mode, Fn801E676CState *state) {
         return;
     }
     {
-        Fn801E676CLink *link;
-        Fn801E676CLeaf *leaf;
+        RouteObjectDrawThreeWaysLink *link;
+        RouteObjectDrawThreeWaysLeaf *leaf;
 
         if (state->resource_100 != 0) {
             render_texture_select_list(state->resource_100);
@@ -183,7 +183,7 @@ void route_object_draw_three_ways(s32 mode, Fn801E676CState *state) {
             route_object_push_draw_context(state);
             model_draw_with_staged_command(state->field_176, state->handle_0E4);
         } else if (mode == 1) {
-            Fn801E676CContext context;
+            RouteObjectDrawThreeWaysContext context;
             u32 handle;
             f32 vector[4];
 

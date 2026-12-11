@@ -2,7 +2,7 @@ typedef signed short s16;
 typedef signed int s32;
 typedef unsigned short u16;
 
-typedef struct Obj800292F8 {
+typedef struct BattleStatusWindowSettersObj {
     s32 flags;
     s32 active;
     char pad8[0xA];
@@ -22,20 +22,20 @@ typedef struct Obj800292F8 {
     s16 value6E;
     char pad70[0x184];
     void *owner;
-} Obj800292F8;
+} BattleStatusWindowSettersObj;
 
-typedef struct Owner80029364 {
+typedef struct BattleStatusWindowSetActivityOwner {
     char pad0[0x19];
     char active19;
-} Owner80029364;
+} BattleStatusWindowSetActivityOwner;
 
-typedef struct Obj8002942CData {
+typedef struct BattleStatusWindowSetStateObjData {
     char pad0[0x14];
     s32 value14;
-} Obj8002942CData;
+} BattleStatusWindowSetStateObjData;
 
-extern Obj800292F8 *battle_status_windows[];
-extern Obj8002942CData *battle_members[];
+extern BattleStatusWindowSettersObj *battle_status_windows[];
+extern BattleStatusWindowSetStateObjData *battle_members[];
 extern void *lbl_80347394;
 
 /*
@@ -43,7 +43,7 @@ extern void *lbl_80347394;
  * states 4/5); the setter counterpart of battle_status_window_clear_or_latch_mask.
  */
 void battle_status_window_setters(s16 index, u16 mask) {
-    Obj800292F8 *obj = battle_status_windows[index];
+    BattleStatusWindowSettersObj *obj = battle_status_windows[index];
 
     if (obj == 0) {
         return;
@@ -68,7 +68,7 @@ void battle_status_window_setters(s16 index, u16 mask) {
 
 /* Starts (mode 1) or ends (modes 2/3) an actor slot's activity; mode 3 falls into 2. */
 void battle_status_window_set_activity(s16 index, signed char mode, s32 value1, s32 value2) {
-    Obj800292F8 *obj = battle_status_windows[index];
+    BattleStatusWindowSettersObj *obj = battle_status_windows[index];
 
     if (obj == 0) {
         return;
@@ -92,7 +92,7 @@ void battle_status_window_set_activity(s16 index, signed char mode, s32 value1, 
         if (obj->active == 1) {
             obj->flags |= 0x40000000;
         } else {
-            ((Owner80029364 *)obj->owner)->active19 = 1;
+            ((BattleStatusWindowSetActivityOwner *)obj->owner)->active19 = 1;
         }
     case 2:
         if (obj->active != 1) {
@@ -110,7 +110,7 @@ void battle_status_window_set_activity(s16 index, signed char mode, s32 value1, 
 
 /* Sets an actor slot's state; state 2 syncs the cached value, 9 sets 0x02000000. */
 void battle_status_window_set_state(s16 index, s16 state) {
-    Obj800292F8 *obj = battle_status_windows[index];
+    BattleStatusWindowSettersObj *obj = battle_status_windows[index];
 
     if (obj == 0) {
         return;
@@ -144,7 +144,7 @@ void battle_status_window_clear_all_activity(void) {
     s32 i;
 
     for (i = 0; i < 12; i++) {
-        Obj800292F8 *obj = battle_status_windows[i];
+        BattleStatusWindowSettersObj *obj = battle_status_windows[i];
 
         if (obj != 0 && !(obj->flags & 0x40000000)) {
             obj->active = 0;
@@ -160,10 +160,10 @@ void battle_status_window_clear_all_activity(void) {
 
 /* Clears one actor slot's activity fields. */
 void battle_status_window_clear_activity(s16 index) {
-    Obj800292F8 *obj;
+    BattleStatusWindowSettersObj *obj;
     s32 offset = index * 4;
-    Obj800292F8 **table = battle_status_windows;
-    obj = *(Obj800292F8 **)((char *)table + offset);
+    BattleStatusWindowSettersObj **table = battle_status_windows;
+    obj = *(BattleStatusWindowSettersObj **)((char *)table + offset);
 
     if (obj == 0) {
         return;
@@ -173,17 +173,17 @@ void battle_status_window_clear_activity(s16 index) {
     }
 
     obj->active = 0;
-    (*(Obj800292F8 **)((char *)table + offset))->flags3E = 0;
-    (*(Obj800292F8 **)((char *)table + offset))->mode44 = 0;
-    (*(Obj800292F8 **)((char *)table + offset))->value6E = 0;
+    (*(BattleStatusWindowSettersObj **)((char *)table + offset))->flags3E = 0;
+    (*(BattleStatusWindowSettersObj **)((char *)table + offset))->mode44 = 0;
+    (*(BattleStatusWindowSettersObj **)((char *)table + offset))->value6E = 0;
 }
 
 /* Marks one actor slot active with +0x6E = 0xFF. */
 void battle_status_window_mark_active(s16 index) {
-    Obj800292F8 *obj;
+    BattleStatusWindowSettersObj *obj;
     s32 offset = index * 4;
-    Obj800292F8 **table = battle_status_windows;
-    obj = *(Obj800292F8 **)((char *)table + offset);
+    BattleStatusWindowSettersObj **table = battle_status_windows;
+    obj = *(BattleStatusWindowSettersObj **)((char *)table + offset);
 
     if (obj == 0) {
         return;
@@ -193,8 +193,8 @@ void battle_status_window_mark_active(s16 index) {
     }
 
     obj->active = 1;
-    (*(Obj800292F8 **)((char *)table + offset))->value6E = 0xFF;
-    (*(Obj800292F8 **)((char *)table + offset))->mode44 = 0;
+    (*(BattleStatusWindowSettersObj **)((char *)table + offset))->value6E = 0xFF;
+    (*(BattleStatusWindowSettersObj **)((char *)table + offset))->mode44 = 0;
 }
 
 /* Returns whether actor slot `index` is occupied. */

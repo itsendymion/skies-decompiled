@@ -4,23 +4,23 @@ typedef unsigned short u16;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn800D9E00Task Fn800D9E00Task;
-typedef struct Fn800D9E00Route Fn800D9E00Route;
-typedef struct Fn800D9E00Global Fn800D9E00Global;
-typedef struct Fn800D9E00Gate Fn800D9E00Gate;
+typedef struct WorldCellDomeTaskTask WorldCellDomeTaskTask;
+typedef struct WorldCellDomeTaskRoute WorldCellDomeTaskRoute;
+typedef struct WorldCellDomeTaskGlobal WorldCellDomeTaskGlobal;
+typedef struct WorldCellDomeTaskGate WorldCellDomeTaskGate;
 
-struct Fn800D9E00Gate {
+struct WorldCellDomeTaskGate {
     s32 value_00;
 };
 
-struct Fn800D9E00Task {
+struct WorldCellDomeTaskTask {
     u8 pad_00[0x19];
     u8 state_19;
     u8 pad_1A[0x0A];
-    Fn800D9E00Route *route_24;
+    WorldCellDomeTaskRoute *route_24;
 };
 
-struct Fn800D9E00Route {
+struct WorldCellDomeTaskRoute {
     u8 pad_00[0x0C];
     f32 field_0C;
     f32 field_10;
@@ -36,29 +36,29 @@ struct Fn800D9E00Route {
     u8 byte_16A;
     u8 byte_16B;
     u8 pad_16C[0xF4];
-    Fn800D9E00Gate *field_260;
+    WorldCellDomeTaskGate *field_260;
 };
 
-struct Fn800D9E00Global {
+struct WorldCellDomeTaskGlobal {
     u8 pad_00[0x38];
     f32 x_38;
     f32 y_3C;
     f32 z_40;
 };
 
-typedef struct Fn800D9E00Vec3f {
+typedef struct WorldCellDomeTaskVec3f {
     f32 x;
     f32 y;
     f32 z;
-} Fn800D9E00Vec3f;
+} WorldCellDomeTaskVec3f;
 
-typedef struct Fn800D9E00Vec3i {
+typedef struct WorldCellDomeTaskVec3i {
     s32 x;
     s32 y;
     s32 z;
-} Fn800D9E00Vec3i;
+} WorldCellDomeTaskVec3i;
 
-extern Fn800D9E00Global *player_actor;
+extern WorldCellDomeTaskGlobal *player_actor;
 extern s32 dome_ripple_cooldown;
 extern u16 ship_slide_surface_flags;
 extern f32 view_near;
@@ -69,23 +69,23 @@ extern const double lbl_803495C8;
 extern const f32 lbl_803495D0;
 extern const f32 lbl_803495D4;
 
-extern void grid_cell_centre(const Fn800D9E00Vec3f *input,
-                        Fn800D9E00Vec3f *output);
-extern void world_cell_centre_position(const Fn800D9E00Vec3i *input,
-                        Fn800D9E00Vec3f *output);
-extern void grid_cell_steps(const Fn800D9E00Vec3f *input,
-                        Fn800D9E00Vec3i *output);
-extern void radial_mesh_task(Fn800D9E00Task *task);
-extern void radial_mesh_set_output_value(Fn800D9E00Route *route, void *value);
+extern void grid_cell_centre(const WorldCellDomeTaskVec3f *input,
+                        WorldCellDomeTaskVec3f *output);
+extern void world_cell_centre_position(const WorldCellDomeTaskVec3i *input,
+                        WorldCellDomeTaskVec3f *output);
+extern void grid_cell_steps(const WorldCellDomeTaskVec3f *input,
+                        WorldCellDomeTaskVec3i *output);
+extern void radial_mesh_task(WorldCellDomeTaskTask *task);
+extern void radial_mesh_set_output_value(WorldCellDomeTaskRoute *route, void *value);
 extern void clip_planes_push(void);
 extern void clip_planes_pop(void);
-extern void world_dome_ripple_spawn(Fn800D9E00Task *task);
+extern void world_dome_ripple_spawn(WorldCellDomeTaskTask *task);
 extern void view_set_near_far(f32 first, f32 second);
 
-void world_cell_dome_task(Fn800D9E00Task *task) {
-    Fn800D9E00Route *route = task->route_24;
-    Fn800D9E00Vec3i coords;
-    Fn800D9E00Vec3f point;
+void world_cell_dome_task(WorldCellDomeTaskTask *task) {
+    WorldCellDomeTaskRoute *route = task->route_24;
+    WorldCellDomeTaskVec3i coords;
+    WorldCellDomeTaskVec3f point;
 
     coords.x = route->byte_16A;
     coords.y = 0;
@@ -93,7 +93,7 @@ void world_cell_dome_task(Fn800D9E00Task *task) {
     world_cell_centre_position(&coords, &point);
 
     if (player_actor != 0) {
-        grid_cell_steps((const Fn800D9E00Vec3f *)&player_actor->x_38,
+        grid_cell_steps((const WorldCellDomeTaskVec3f *)&player_actor->x_38,
                     &coords);
     } else {
         return;
@@ -131,7 +131,7 @@ void world_cell_dome_task(Fn800D9E00Task *task) {
         radial_mesh_set_output_value(route, (void *)0xFF40D060);
         break;
     default:
-        grid_cell_centre((const Fn800D9E00Vec3f *)&player_actor->x_38,
+        grid_cell_centre((const WorldCellDomeTaskVec3f *)&player_actor->x_38,
                     &point);
         route->x_38 = route->x_104 + point.x -
                       lbl_803495C4 * coords.x;

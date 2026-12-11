@@ -2,25 +2,25 @@ typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn801E3D20State {
+typedef struct ModelAnimAdvanceTrackBaseState {
     u32 base;
     char pad_04[8];
     f32 value;
     u32 count;
     u32 pad_14;
     void *callback_data;
-} Fn801E3D20State;
+} ModelAnimAdvanceTrackBaseState;
 
-typedef struct Fn801E407CDescriptor {
+typedef struct ModelAnimBeginDescriptorDescriptor {
     u32 base;
     u32 count;
     unsigned short selector;
     unsigned short flags;
-} Fn801E407CDescriptor;
+} ModelAnimBeginDescriptorDescriptor;
 
 extern s32 anim_track_mode;
 extern s32 lbl_8034774C;
-extern Fn801E3D20State anim_track_state;
+extern ModelAnimAdvanceTrackBaseState anim_track_state;
 extern s32 anim_node_cursor_kind;
 extern u32 *anim_kind4_node_cursor;
 extern u32 *anim_kind3_node_cursor;
@@ -31,29 +31,29 @@ extern void render_matrix_multiply(s32 arg0, void *arg1);
 extern u32 anim_track_selector;
 extern u32 fn_8025A1A4(f32 value);
 
-typedef struct Fn801E3DE0State {
+typedef struct ModelAnimSampleSelectedTrackState {
     u32 base;
     u32 *table_a;
     u32 *table_b;
     f32 value;
-} Fn801E3DE0State;
+} ModelAnimSampleSelectedTrackState;
 
-typedef struct Fn801E3DE0Entry {
+typedef struct ModelAnimSampleSelectedTrackEntry {
     u32 value;
     char pad_04[0xC];
-} Fn801E3DE0Entry;
+} ModelAnimSampleSelectedTrackEntry;
 
-typedef void (*Fn801E3DE0Callback)(Fn801E3DE0Entry *table, u32 index, u32 count,
+typedef void (*Fn801E3DE0Callback)(ModelAnimSampleSelectedTrackEntry *table, u32 index, u32 count,
                                    void *out);
 
 extern Fn801E3DE0Callback model_rotation_interpolators;
 
-typedef struct Fn801E3F34Entry {
+typedef struct ModelAnimSampleFirstTrackEntry {
     u32 value;
     char pad_04[0xC];
-} Fn801E3F34Entry;
+} ModelAnimSampleFirstTrackEntry;
 
-typedef void (*Fn801E3F34Callback)(Fn801E3F34Entry *table, u32 index, u32 count,
+typedef void (*Fn801E3F34Callback)(ModelAnimSampleFirstTrackEntry *table, u32 index, u32 count,
                                    void *out);
 
 extern Fn801E3F34Callback model_position_interpolators;
@@ -81,7 +81,7 @@ void model_anim_advance_track_base(void) {
 
 s32 model_anim_sample_selected_track(void *out, s32 callback_index) {
     u32 selector;
-    Fn801E3DE0Entry *table;
+    ModelAnimSampleSelectedTrackEntry *table;
     u32 count;
     u32 low;
     u32 high;
@@ -92,28 +92,28 @@ s32 model_anim_sample_selected_track(void *out, s32 callback_index) {
 
     switch (anim_track_mode) {
     case 1: {
-        Fn801E3DE0State *state = (Fn801E3DE0State *)&anim_track_state;
+        ModelAnimSampleSelectedTrackState *state = (ModelAnimSampleSelectedTrackState *)&anim_track_state;
         u32 base = state->base;
         state->table_a = (u32 *)base;
         state->table_b = (u32 *)(base + 4);
         break;
     }
     case 2: {
-        Fn801E3DE0State *state = (Fn801E3DE0State *)&anim_track_state;
+        ModelAnimSampleSelectedTrackState *state = (ModelAnimSampleSelectedTrackState *)&anim_track_state;
         u32 base = state->base;
         state->table_a = (u32 *)base;
         state->table_b = (u32 *)(base + 8);
         break;
     }
     case 3: {
-        Fn801E3DE0State *state = (Fn801E3DE0State *)&anim_track_state;
+        ModelAnimSampleSelectedTrackState *state = (ModelAnimSampleSelectedTrackState *)&anim_track_state;
         u32 base = state->base;
         state->table_a = (u32 *)base;
         state->table_b = (u32 *)(base + 0xC);
         break;
     }
     case 4: {
-        Fn801E3DE0State *state = (Fn801E3DE0State *)&anim_track_state;
+        ModelAnimSampleSelectedTrackState *state = (ModelAnimSampleSelectedTrackState *)&anim_track_state;
         u32 base = state->base;
         state->table_a = (u32 *)base;
         state->table_b = (u32 *)(base + 0x10);
@@ -122,10 +122,10 @@ s32 model_anim_sample_selected_track(void *out, s32 callback_index) {
     }
 
     low = 0;
-    table = (Fn801E3DE0Entry *)((Fn801E3DE0State *)&anim_track_state)->table_a[selector];
-    count = ((Fn801E3DE0State *)&anim_track_state)->table_b[selector];
+    table = (ModelAnimSampleSelectedTrackEntry *)((ModelAnimSampleSelectedTrackState *)&anim_track_state)->table_a[selector];
+    count = ((ModelAnimSampleSelectedTrackState *)&anim_track_state)->table_b[selector];
     high = count;
-    value = fn_8025A1A4(((Fn801E3DE0State *)&anim_track_state)->value);
+    value = fn_8025A1A4(((ModelAnimSampleSelectedTrackState *)&anim_track_state)->value);
 
     while (high - low > 1) {
         midpoint = (low + high) >> 1;
@@ -144,38 +144,38 @@ s32 model_anim_sample_selected_track(void *out, s32 callback_index) {
 }
 
 s32 model_anim_sample_first_track(void *out, s32 callback_index) {
-    Fn801E3F34Entry *table;
+    ModelAnimSampleFirstTrackEntry *table;
     u32 count;
     u32 low;
     u32 high;
     u32 value;
     u32 midpoint;
-    Fn801E3F34Entry *entry;
+    ModelAnimSampleFirstTrackEntry *entry;
 
     switch (anim_track_mode) {
     case 1: {
-        Fn801E3DE0State *state = (Fn801E3DE0State *)&anim_track_state;
+        ModelAnimSampleSelectedTrackState *state = (ModelAnimSampleSelectedTrackState *)&anim_track_state;
         u32 base = state->base;
         state->table_a = (u32 *)base;
         state->table_b = (u32 *)(base + 4);
         break;
     }
     case 2: {
-        Fn801E3DE0State *state = (Fn801E3DE0State *)&anim_track_state;
+        ModelAnimSampleSelectedTrackState *state = (ModelAnimSampleSelectedTrackState *)&anim_track_state;
         u32 base = state->base;
         state->table_a = (u32 *)base;
         state->table_b = (u32 *)(base + 8);
         break;
     }
     case 3: {
-        Fn801E3DE0State *state = (Fn801E3DE0State *)&anim_track_state;
+        ModelAnimSampleSelectedTrackState *state = (ModelAnimSampleSelectedTrackState *)&anim_track_state;
         u32 base = state->base;
         state->table_a = (u32 *)base;
         state->table_b = (u32 *)(base + 0xC);
         break;
     }
     case 4: {
-        Fn801E3DE0State *state = (Fn801E3DE0State *)&anim_track_state;
+        ModelAnimSampleSelectedTrackState *state = (ModelAnimSampleSelectedTrackState *)&anim_track_state;
         u32 base = state->base;
         state->table_a = (u32 *)base;
         state->table_b = (u32 *)(base + 0x10);
@@ -184,10 +184,10 @@ s32 model_anim_sample_first_track(void *out, s32 callback_index) {
     }
 
     low = 0;
-    table = (Fn801E3F34Entry *)((Fn801E3DE0State *)&anim_track_state)->table_a[0];
-    count = ((Fn801E3DE0State *)&anim_track_state)->table_b[0];
+    table = (ModelAnimSampleFirstTrackEntry *)((ModelAnimSampleSelectedTrackState *)&anim_track_state)->table_a[0];
+    count = ((ModelAnimSampleSelectedTrackState *)&anim_track_state)->table_b[0];
     high = count;
-    value = fn_8025A1A4(((Fn801E3DE0State *)&anim_track_state)->value);
+    value = fn_8025A1A4(((ModelAnimSampleSelectedTrackState *)&anim_track_state)->value);
 
     while (high - low > 1) {
         entry = &table[(low + high) >> 1];
@@ -206,7 +206,7 @@ s32 model_anim_sample_first_track(void *out, s32 callback_index) {
     return 0;
 }
 
-void model_anim_begin_descriptor(Fn801E407CDescriptor *descriptor, f32 value) {
+void model_anim_begin_descriptor(ModelAnimBeginDescriptorDescriptor *descriptor, f32 value) {
     u32 flags;
 
     if (descriptor != 0) {
@@ -231,7 +231,7 @@ void model_anim_begin_descriptor(Fn801E407CDescriptor *descriptor, f32 value) {
     anim_track_state.callback_data = 0;
 }
 
-s32 model_anim_component_has_data(Fn801E407CDescriptor *descriptor, s32 mask, s32 index) {
+s32 model_anim_component_has_data(ModelAnimBeginDescriptorDescriptor *descriptor, s32 mask, s32 index) {
     if (descriptor != 0) {
         if ((descriptor->selector & mask) != 0) {
             switch (anim_node_cursor_kind) {

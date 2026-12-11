@@ -1,9 +1,9 @@
-typedef struct Fn8020EEE8State {
+typedef struct SoundEffectStartKeepState {
     unsigned char pad[0x157C];
     void *value;
-} Fn8020EEE8State;
+} SoundEffectStartKeepState;
 
-extern Fn8020EEE8State field_script_state;
+extern SoundEffectStartKeepState field_script_state;
 extern void *sound_effect_play(int first, int second, int third);
 
 void sound_effect_start_keep(int first, int second, int third)

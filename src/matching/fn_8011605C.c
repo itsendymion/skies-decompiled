@@ -3,19 +3,19 @@ typedef unsigned int u32;
 typedef unsigned short u16;
 typedef float f32;
 
-typedef struct Fn8011605CEntry {
+typedef struct PlayerVariantFootprintEntry {
     unsigned char field_00[0x24];
     unsigned char pad_24[0x10];
     unsigned char field_34[0x60];
     unsigned char pad_94[0x10];
-} Fn8011605CEntry;
+} PlayerVariantFootprintEntry;
 
-typedef struct Fn8011605CResourceInput {
+typedef struct PlayerVariantFootprintResourceInput {
     unsigned char pad_00[0x4];
     u32 field_04;
-} Fn8011605CResourceInput;
+} PlayerVariantFootprintResourceInput;
 
-typedef struct Fn8011605CResource {
+typedef struct PlayerVariantFootprintResource {
     unsigned char pad_00[0x8];
     u32 field_08;
     unsigned char pad_0C[0x4];
@@ -25,9 +25,9 @@ typedef struct Fn8011605CResource {
     f32 *field_18;
     unsigned char pad_1C[0x4];
     u32 *field_20;
-} Fn8011605CResource;
+} PlayerVariantFootprintResource;
 
-typedef struct Fn8011605CState {
+typedef struct PlayerVariantFootprintState {
     unsigned char pad_00[0x38];
     f32 field_38;
     f32 field_3C;
@@ -36,28 +36,28 @@ typedef struct Fn8011605CState {
     u32 field_48;
     u32 field_4C;
     unsigned char pad_50[0x170];
-    Fn8011605CResource *resource_1C0;
+    PlayerVariantFootprintResource *resource_1C0;
     unsigned char pad_1C4[0x4];
-    Fn8011605CResourceInput *input_1C8;
-} Fn8011605CState;
+    PlayerVariantFootprintResourceInput *input_1C8;
+} PlayerVariantFootprintState;
 
-extern Fn8011605CEntry player_variant_records[];
+extern PlayerVariantFootprintEntry player_variant_records[];
 extern unsigned char player_box_template[];
 extern unsigned char player_floor_probe_offsets[];
-extern Fn8011605CState *player_actor;
+extern PlayerVariantFootprintState *player_actor;
 
 extern void words_copy_block(void *dst, const void *src, s32 size);
 extern void arena_free_list0(void *resource);
-extern Fn8011605CResource *collision_list_new_box(void *arg0);
-extern void collision_list_update_world(Fn8011605CResource *resource);
-extern void collision_list_unlink(Fn8011605CResource *resource);
+extern PlayerVariantFootprintResource *collision_list_new_box(void *arg0);
+extern void collision_list_update_world(PlayerVariantFootprintResource *resource);
+extern void collision_list_unlink(PlayerVariantFootprintResource *resource);
 
 /*
  * Rebuild the player's +0x1C0 resource from variant entry player_variant_records[index]
  * and place it at the player's position.
  */
 void player_variant_footprint(s32 index) {
-    Fn8011605CEntry *entry = &player_variant_records[index];
+    PlayerVariantFootprintEntry *entry = &player_variant_records[index];
 
     /* Entry header (0x24 bytes). */
     words_copy_block(player_floor_probe_offsets, entry, 0x24);

@@ -1,17 +1,17 @@
 typedef signed short s16;
 typedef signed int s32;
 
-typedef struct Fn8006D2C4Node {
+typedef struct BattleResourcesPendingTotalNode {
     s32 count;
     s32 pending;
     char pad_8[8];
-    struct Fn8006D2C4Node *next;
-} Fn8006D2C4Node;
+    struct BattleResourcesPendingTotalNode *next;
+} BattleResourcesPendingTotalNode;
 
-extern Fn8006D2C4Node *battle_mld_references;
+extern BattleResourcesPendingTotalNode *battle_mld_references;
 
 s16 battle_resources_pending_total(s32 unused) {
-    Fn8006D2C4Node *node = battle_mld_references;
+    BattleResourcesPendingTotalNode *node = battle_mld_references;
     s16 total = 0;
 
     if (node == 0) {

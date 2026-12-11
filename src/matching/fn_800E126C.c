@@ -5,54 +5,54 @@ typedef signed int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn800E126CVec3 {
+typedef struct RouteMarkerProximityLabelVec3 {
     f32 x;
     f32 y;
     f32 z;
-} Fn800E126CVec3;
+} RouteMarkerProximityLabelVec3;
 
-typedef struct Fn800E126CVectorPair {
-    Fn800E126CVec3 position;
-    Fn800E126CVec3 direction;
-} Fn800E126CVectorPair;
+typedef struct RouteMarkerProximityLabelVectorPair {
+    RouteMarkerProximityLabelVec3 position;
+    RouteMarkerProximityLabelVec3 direction;
+} RouteMarkerProximityLabelVectorPair;
 
 /* 36-entry route table shared with marker_name_label_draw (label lookup). */
-typedef struct Fn800E126CRouteEntry {
+typedef struct RouteMarkerProximityLabelRouteEntry {
     u8 pad_00[0x08];
     s32 id_08;
     u32 flag_0C;
     f32 threshold_10;
-} Fn800E126CRouteEntry;
+} RouteMarkerProximityLabelRouteEntry;
 
-typedef struct Fn800E126CRoute {
+typedef struct RouteMarkerProximityLabelRoute {
     u8 pad_00[0x38];
-    Fn800E126CVec3 position_38;
+    RouteMarkerProximityLabelVec3 position_38;
     u8 pad_44[0x136];
     u16 id_17A;
     u8 pad_17C[0xDC];
     f32 alpha_258;
-} Fn800E126CRoute;
+} RouteMarkerProximityLabelRoute;
 
 /* Display state consumed by marker_label_place_and_fade / marker_name_label_draw. */
-typedef struct Fn800E126CRouteState {
+typedef struct RouteMarkerProximityLabelRouteState {
     s8 mode_00;
     u8 pad_01[0x07];
     s8 direction_08;
     u8 pad_09[0x03];
     f32 depth_0C;
     f32 fade_10;
-} Fn800E126CRouteState;
+} RouteMarkerProximityLabelRouteState;
 
-typedef struct Fn800E126CFlagRow {
+typedef struct RouteMarkerProximityLabelFlagRow {
     u8 pad_00[0x08];
     u32 flags_08;
-} Fn800E126CFlagRow;
+} RouteMarkerProximityLabelFlagRow;
 
-extern Fn800E126CRouteEntry route_label_entries[];
-extern Fn800E126CRouteState world_marker_label_state;
+extern RouteMarkerProximityLabelRouteEntry route_label_entries[];
+extern RouteMarkerProximityLabelRouteState world_marker_label_state;
 extern u32 event_flag_bits[];
-extern Fn800E126CVectorPair camera_view;
-extern Fn800E126CFlagRow *pad_record_table[];
+extern RouteMarkerProximityLabelVectorPair camera_view;
+extern RouteMarkerProximityLabelFlagRow *pad_record_table[];
 extern f32 world_marker_label_radius;
 extern s32 marker_label_shown;
 extern s32 player_input_diverted;
@@ -60,12 +60,12 @@ extern s32 active_pad_index;
 extern f32 lbl_803496C8;
 extern f32 lbl_803496CC;
 
-extern void vector_add_in_place(Fn800E126CVec3 *a, Fn800E126CVec3 *b);
-extern f32 vector_length(Fn800E126CVec3 *vector);
-extern s32 directions_within_35_degrees(Fn800E126CVectorPair *target, Fn800E126CRoute *route);
+extern void vector_add_in_place(RouteMarkerProximityLabelVec3 *a, RouteMarkerProximityLabelVec3 *b);
+extern f32 vector_length(RouteMarkerProximityLabelVec3 *vector);
+extern s32 directions_within_35_degrees(RouteMarkerProximityLabelVectorPair *target, RouteMarkerProximityLabelRoute *route);
 extern void script_entry_select_number(u16 id);
-extern void marker_label_place_and_fade(Fn800E126CRouteState *state, Fn800E126CRoute *route);
-extern void marker_name_label_draw(Fn800E126CRouteState *state, Fn800E126CRoute *route);
+extern void marker_label_place_and_fade(RouteMarkerProximityLabelRouteState *state, RouteMarkerProximityLabelRoute *route);
+extern void marker_name_label_draw(RouteMarkerProximityLabelRouteState *state, RouteMarkerProximityLabelRoute *route);
 
 static inline s32 HasRouteEntry(s32 id)
 {
@@ -113,10 +113,10 @@ static inline s32 RouteFlagEnabled(s32 id)
     return 0;
 }
 
-static inline s32 IsWithinThreshold(Fn800E126CVec3 *target, Fn800E126CRoute *route)
+static inline s32 IsWithinThreshold(RouteMarkerProximityLabelVec3 *target, RouteMarkerProximityLabelRoute *route)
 {
-    Fn800E126CVec3 delta;
-    Fn800E126CVec3 point;
+    RouteMarkerProximityLabelVec3 delta;
+    RouteMarkerProximityLabelVec3 point;
 
     delta.x = route->position_38.x;
     delta.y = route->position_38.y;
@@ -128,9 +128,9 @@ static inline s32 IsWithinThreshold(Fn800E126CVec3 *target, Fn800E126CRoute *rou
     return vector_length(&delta) < world_marker_label_radius;
 }
 
-static inline s32 ActivateRoute(Fn800E126CRoute *route)
+static inline s32 ActivateRoute(RouteMarkerProximityLabelRoute *route)
 {
-    Fn800E126CFlagRow *row = pad_record_table[active_pad_index];
+    RouteMarkerProximityLabelFlagRow *row = pad_record_table[active_pad_index];
 
     if ((row->flags_08 & 0x100) != 0 && player_input_diverted == 0) {
         script_entry_select_number(route->id_17A);
@@ -145,9 +145,9 @@ static inline s32 RouteIsActive(void)
     return marker_label_shown == 1 ? 1 : 0;
 }
 
-static inline void UpdateRouteDisplay(Fn800E126CRoute *route)
+static inline void UpdateRouteDisplay(RouteMarkerProximityLabelRoute *route)
 {
-    Fn800E126CRouteState *state = &world_marker_label_state;
+    RouteMarkerProximityLabelRouteState *state = &world_marker_label_state;
 
     marker_label_place_and_fade(state, route);
     if (!(lbl_803496CC >= route->alpha_258)) {
@@ -159,9 +159,9 @@ static inline void UpdateRouteDisplay(Fn800E126CRoute *route)
     }
 }
 
-s32 route_marker_proximity_label(Fn800E126CRoute *route)
+s32 route_marker_proximity_label(RouteMarkerProximityLabelRoute *route)
 {
-    Fn800E126CVectorPair *target;
+    RouteMarkerProximityLabelVectorPair *target;
     s32 result;
 
     result = 0;

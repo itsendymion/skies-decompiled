@@ -3,57 +3,57 @@ typedef unsigned int u32;
 typedef struct {
     char pad0[0x8];
     void *unk8;
-} fn_80038654_owner;
+} BattleCommandDuplimotionStartOwner;
 
 typedef struct {
     char pad0[0xC];
-    fn_80038654_owner *unkC;
-} fn_80038654_arg0;
+    BattleCommandDuplimotionStartOwner *unkC;
+} BattleCommandDuplimotionStartArg0;
 
 typedef struct {
     char pad0[0x4C];
     void *unk4C;
-} fn_80038654_inner;
+} BattleCommandDuplimotionStartInner;
 
 typedef struct {
     char pad0[0x24];
-    fn_80038654_inner *unk24;
-} fn_80038654_arg1;
+    BattleCommandDuplimotionStartInner *unk24;
+} BattleCommandDuplimotionStartArg1;
 
 typedef struct {
     char pad0[0x1C4];
     int unk1C4;
-} fn_80038654_globals;
+} BattleCommandDuplimotionStartGlobals;
 
 typedef struct {
     char pad0[0x4C];
-} fn_80038654_copy;
+} BattleCommandDuplimotionStartCopy;
 
 typedef struct {
     char pad0[0x10];
-    fn_80038654_arg1 *unk10;
-    fn_80038654_owner *unk14;
-} fn_80038654_child;
+    BattleCommandDuplimotionStartArg1 *unk10;
+    BattleCommandDuplimotionStartOwner *unk14;
+} BattleCommandDuplimotionStartChild;
 
 typedef struct {
-    fn_80038654_copy copy;
-    fn_80038654_child *unk4C;
-} fn_80038654_payload;
+    BattleCommandDuplimotionStartCopy copy;
+    BattleCommandDuplimotionStartChild *unk4C;
+} BattleCommandDuplimotionStartPayload;
 
 typedef struct {
     char pad0[0x24];
-    fn_80038654_payload *unk24;
-} fn_80038654_node;
+    BattleCommandDuplimotionStartPayload *unk24;
+} BattleCommandDuplimotionStartNode;
 
 extern void *task_layer4;
-extern fn_80038654_globals battle_state;
+extern BattleCommandDuplimotionStartGlobals battle_state;
 extern char battle_task_null_message[];
 extern char battle_task_misaligned_message[];
 
 extern int battle_command_params_apply_to_actor(void *arg0, void *arg1);
-extern int battle_model_reference_load_by_id(void *arg0, fn_80038654_copy *arg1);
+extern int battle_model_reference_load_by_id(void *arg0, BattleCommandDuplimotionStartCopy *arg1);
 extern void battle_command_copy_pose_and_texture_task(void);
-extern fn_80038654_node *task_set_task(void *arg0, void (*arg1)(void));
+extern BattleCommandDuplimotionStartNode *task_set_task(void *arg0, void (*arg1)(void));
 extern void debug_print_compiled_out(char *fmt, ...);
 extern void arena_allocate_filled(void *arg0, int arg1, int arg2);
 
@@ -62,14 +62,14 @@ extern void arena_allocate_filled(void *arg0, int arg1, int arg2);
  * battle_match_dispatch_group3_handler): when the params (entry +0xC) apply to the context actor,
  * starts a battle_command_copy_pose_and_texture_task task with a 0x58-byte payload and returns 1; else 0.
  */
-int battle_command_duplimotion_start(fn_80038654_arg0 *arg0, fn_80038654_arg1 *arg1) {
+int battle_command_duplimotion_start(BattleCommandDuplimotionStartArg0 *arg0, BattleCommandDuplimotionStartArg1 *arg1) {
     void *unk4C = arg1->unk24->unk4C;
-    fn_80038654_owner *unkC = arg0->unkC;
+    BattleCommandDuplimotionStartOwner *unkC = arg0->unkC;
 
     /* Target applicability of params vs actor (context +0x24 -> +0x4C). */
     if (battle_command_params_apply_to_actor(unkC, unk4C) != 0) {
-        fn_80038654_copy copy;
-        fn_80038654_node *node;
+        BattleCommandDuplimotionStartCopy copy;
+        BattleCommandDuplimotionStartNode *node;
 
         /* 0x4C-byte record for the id at params +0x8. */
         battle_model_reference_load_by_id(unkC->unk8, &copy);
@@ -87,11 +87,11 @@ int battle_command_duplimotion_start(fn_80038654_arg0 *arg0, fn_80038654_arg1 *a
         battle_state.unk1C4++;
         arena_allocate_filled(&node->unk24, 0x58, 0);
         {
-            fn_80038654_payload *payload = node->unk24;
+            BattleCommandDuplimotionStartPayload *payload = node->unk24;
             payload->copy = copy;
             arena_allocate_filled(&payload->unk4C, 0x18, 0);
             {
-                fn_80038654_child *child = payload->unk4C;
+                BattleCommandDuplimotionStartChild *child = payload->unk4C;
                 child->unk14 = unkC;
                 child->unk10 = arg1;
             }

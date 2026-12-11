@@ -3,19 +3,19 @@ typedef unsigned short u16;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn8019F930Target {
+typedef struct CardMenuConfirmSaveOrLoadTarget {
     u8 pad_00[0x54];
     u16 field_54;
-} Fn8019F930Target;
+} CardMenuConfirmSaveOrLoadTarget;
 
-typedef struct Fn8019F930Interpolator {
+typedef struct CardMenuConfirmSaveOrLoadInterpolator {
     u8 pad_00[0x19];
     u8 state_19;
     u8 pad_1A[0x0E];
-    Fn8019F930Target *value_28;
-} Fn8019F930Interpolator;
+    CardMenuConfirmSaveOrLoadTarget *value_28;
+} CardMenuConfirmSaveOrLoadInterpolator;
 
-typedef struct Fn8019F930Payload {
+typedef struct CardMenuConfirmSaveOrLoadPayload {
     u8 pad_00[1];
     u8 mode_01;
     u8 pad_02[2];
@@ -28,34 +28,34 @@ typedef struct Fn8019F930Payload {
     f32 value_18;
     f32 value_1C;
     u8 pad_20[0x1F0];
-    Fn8019F930Interpolator *interpolator_210;
+    CardMenuConfirmSaveOrLoadInterpolator *interpolator_210;
     u8 pad_214[0x0C];
-    Fn8019F930Interpolator *interpolator_220;
-    Fn8019F930Interpolator *interpolator_224;
+    CardMenuConfirmSaveOrLoadInterpolator *interpolator_220;
+    CardMenuConfirmSaveOrLoadInterpolator *interpolator_224;
     u8 pad_228[0x30];
     void *resource_258;
     int slot_25C[16];
-} Fn8019F930Payload;
+} CardMenuConfirmSaveOrLoadPayload;
 
-typedef struct Fn8019F930Object {
+typedef struct CardMenuConfirmSaveOrLoadObject {
     u8 pad_00[0x19];
     u8 state_19;
     u8 pad_1A[0x0A];
-    Fn8019F930Payload *payload_24;
+    CardMenuConfirmSaveOrLoadPayload *payload_24;
     void *field_28;
-} Fn8019F930Object;
+} CardMenuConfirmSaveOrLoadObject;
 
-typedef struct Fn8019F930Controller {
+typedef struct CardMenuConfirmSaveOrLoadController {
     u8 pad_00[8];
     u32 flags_08;
-} Fn8019F930Controller;
+} CardMenuConfirmSaveOrLoadController;
 
 extern const f32 lbl_8034B650;
 extern const f32 lbl_8034B658;
 extern const f32 lbl_8034B65C;
 extern const f32 lbl_8034B660;
 extern const f32 lbl_8034B64C;
-extern Fn8019F930Controller *pad_record_table[];
+extern CardMenuConfirmSaveOrLoadController *pad_record_table[];
 extern char lbl_80308178[];
 extern u32 card_write_in_progress;
 extern u32 lbl_803475E0;
@@ -67,25 +67,25 @@ extern void panel_record_start_if_target_changed(void *target, u16 duration, u16
                         f32 value);
 extern void panel_record_start_transition(void *target, u16 duration, u16 target_id,
                         f32 value);
-extern void card_menu_show_slot_rows(Fn8019F930Object *object, u32 mode);
+extern void card_menu_show_slot_rows(CardMenuConfirmSaveOrLoadObject *object, u32 mode);
 extern void save_file_name_for_index(u16 index, char *path);
 extern void *save_buffer_prepare_write(void *object, u8 index, char *path);
 extern void memory_card_clear_transfer_counters(int index);
-extern void save_display_fade_create(Fn8019F930Object *object, u32 mode);
+extern void save_display_fade_create(CardMenuConfirmSaveOrLoadObject *object, u32 mode);
 extern u8 save_menu_help_message_index(u8 mode, int resource);
-extern void card_menu_set_help_text(Fn8019F930Object *object, int index);
+extern void card_menu_set_help_text(CardMenuConfirmSaveOrLoadObject *object, int index);
 extern int memory_card_probe_status(u8 mode);
 
 #define payload (object->payload_24)
 
-void card_menu_confirm_save_or_load(Fn8019F930Object *object) {
+void card_menu_confirm_save_or_load(CardMenuConfirmSaveOrLoadObject *object) {
     u8 index;
     u32 value;
 
     if (menu_input_fires(0, 4) != 0 || menu_input_fires(0, 5) != 0) {
 
         {
-            Fn8019F930Payload *display_payload = object->payload_24;
+            CardMenuConfirmSaveOrLoadPayload *display_payload = object->payload_24;
 
             value = 0x14;
             display_payload->field_08++;
@@ -158,7 +158,7 @@ void card_menu_confirm_save_or_load(Fn8019F930Object *object) {
                         object->payload_24->interpolator_220->value_28, 0x18,
                         0);
                     {
-                        Fn8019F930Payload *resource_payload = object->payload_24;
+                        CardMenuConfirmSaveOrLoadPayload *resource_payload = object->payload_24;
                         save_file_name_for_index(resource_payload->field_07,
                                     lbl_80308178);
                     }

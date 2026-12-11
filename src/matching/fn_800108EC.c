@@ -2,12 +2,12 @@ typedef signed short s16;
 typedef signed int s32;
 typedef float f32;
 
-typedef struct Fn800108ECData {
+typedef struct BattleRollScaledAmountData {
     unsigned char pad_00[0x1C];
     s32 flags_1C;
     unsigned char pad_20[8];
     s16 values_28[6];
-} Fn800108ECData;
+} BattleRollScaledAmountData;
 
 extern f32 lbl_80348188;
 extern f32 lbl_8034819C;
@@ -17,8 +17,8 @@ extern f32 lbl_803481A8;
 extern f32 lbl_803481AC;
 extern s32 game_rand(void);
 
-s16 battle_roll_scaled_amount(s32 angle, s32 mode, Fn800108ECData *unused,
-                Fn800108ECData *target)
+s16 battle_roll_scaled_amount(s32 angle, s32 mode, BattleRollScaledAmountData *unused,
+                BattleRollScaledAmountData *target)
 {
     f32 value;
     f32 variation;

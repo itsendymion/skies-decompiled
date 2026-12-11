@@ -4,14 +4,14 @@ typedef unsigned char u8;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn8005B648Copy {
+typedef struct BattleCommandScreenBullerTaskCopy {
     void *value_00;
     u8 pad_04[0x24];
     u32 words_28[3];
     u32 pad_34[6];
-} Fn8005B648Copy;
+} BattleCommandScreenBullerTaskCopy;
 
-typedef struct Fn8005B648Owner {
+typedef struct BattleCommandScreenBullerTaskOwner {
     u8 pad_00[0x08];
     int helper_08;
     u8 pad_0C[0x04];
@@ -28,10 +28,10 @@ typedef struct Fn8005B648Owner {
     f32 value_30;
     f32 value_34;
     f32 value_38;
-} Fn8005B648Owner;
+} BattleCommandScreenBullerTaskOwner;
 
-typedef struct Fn8005B648Payload {
-    Fn8005B648Copy copy_00;
+typedef struct BattleCommandScreenBullerTaskPayload {
+    BattleCommandScreenBullerTaskCopy copy_00;
     u32 pad_4C;
     s16 count_50;
     u8 pad_52[0x02];
@@ -51,25 +51,25 @@ typedef struct Fn8005B648Payload {
     f32 value_A0;
     f32 value_A4;
     u8 pad_A8[0x0C];
-    Fn8005B648Owner *owner_B4;
-} Fn8005B648Payload;
+    BattleCommandScreenBullerTaskOwner *owner_B4;
+} BattleCommandScreenBullerTaskPayload;
 
-typedef struct Fn8005B648Task {
+typedef struct BattleCommandScreenBullerTaskTask {
     u8 pad_00[0x18];
     u8 flags_18;
     u8 state_19;
     u8 pad_1A[0x0A];
-    Fn8005B648Payload *payload_24;
-} Fn8005B648Task;
+    BattleCommandScreenBullerTaskPayload *payload_24;
+} BattleCommandScreenBullerTaskTask;
 
-typedef struct Fn8005B648Globals {
+typedef struct BattleCommandScreenBullerTaskGlobals {
     u8 pad_00[0x6C];
     u32 flags_6C;
     u8 pad_70[0x154];
     int pending_1C4;
-} Fn8005B648Globals;
+} BattleCommandScreenBullerTaskGlobals;
 
-extern Fn8005B648Globals battle_state;
+extern BattleCommandScreenBullerTaskGlobals battle_state;
 extern const f32 lbl_80348820;
 extern const f32 lbl_80348838;
 extern const f32 lbl_8034883C;
@@ -82,9 +82,9 @@ extern void battle_mld_file_id_release(int value);
 extern void capture_release_texture(void);
 extern void battle_command_task_abort_check(void *value, u8 *state);
 
-void battle_command_screen_buller_task(Fn8005B648Task *task) {
-    Fn8005B648Payload *payload = task->payload_24;
-    Fn8005B648Payload *active = 0;
+void battle_command_screen_buller_task(BattleCommandScreenBullerTaskTask *task) {
+    BattleCommandScreenBullerTaskPayload *payload = task->payload_24;
+    BattleCommandScreenBullerTaskPayload *active = 0;
 
     if (payload->copy_00.value_00 != 0) {
         active = payload;

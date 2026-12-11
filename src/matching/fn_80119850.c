@@ -3,7 +3,7 @@ typedef unsigned short u16;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn80119850Object {
+typedef struct PlayerRouteObjectSetupObject {
     u32 field_00;
     u32 field_04;
     unsigned char data_08[0x30];
@@ -22,15 +22,15 @@ typedef struct Fn80119850Object {
     void *field_1b8;
     unsigned char data_1bc[0x8];
     void *field_1c4;
-} Fn80119850Object;
+} PlayerRouteObjectSetupObject;
 
-typedef struct Fn80119850Entry {
+typedef struct PlayerRouteObjectSetupEntry {
     unsigned char data_00[0x94];
     f32 field_94;
     f32 field_98;
     f32 field_9c;
     f32 field_a0;
-} Fn80119850Entry;
+} PlayerRouteObjectSetupEntry;
 
 extern s32 player_change_request;
 extern s32 player_still_frames;
@@ -50,7 +50,7 @@ extern u16 player_resume_route_id;
 extern f32 player_resume_z;
 extern f32 player_resume_y;
 extern f32 player_resume_x;
-extern Fn80119850Entry player_variant_records[];
+extern PlayerRouteObjectSetupEntry player_variant_records[];
 extern const f32 lbl_80349E18;
 extern const f32 lbl_80349E30;
 extern const f32 lbl_80349E64;
@@ -61,13 +61,13 @@ extern const f32 lbl_80349ED8;
 
 extern void *arena_allocate_tracked(s32 size);
 extern s32 player_variant_index(void);
-extern void actor_note_selected_change(s32 type, Fn80119850Object *arg0);
-extern void object_param_block_set_defaults(s32 type, Fn80119850Object *arg0);
+extern void actor_note_selected_change(s32 type, PlayerRouteObjectSetupObject *arg0);
+extern void object_param_block_set_defaults(s32 type, PlayerRouteObjectSetupObject *arg0);
 extern void player_variant_footprint(s32 index);
 extern void *ground_probe_state_new(s32 arg0, s32 arg1, s32 arg2);
 extern void ground_probe_state_init(s32 arg0, u16 arg1, void *arg2);
 
-void player_route_object_setup(Fn80119850Object *arg0) {
+void player_route_object_setup(PlayerRouteObjectSetupObject *arg0) {
     arg0->field_1c4 = arena_allocate_tracked(0x18);
 
     player_walk_motion_rate = player_variant_records[player_variant_index()].field_a0;

@@ -1,6 +1,6 @@
 typedef int s32;
 
-typedef struct Record801185A8 {
+typedef struct RouteCommandPublishKind2Record {
     s32 kind_00;
     s32 value_04;
     float value_08;
@@ -9,9 +9,9 @@ typedef struct Record801185A8 {
     float value_14;
     float value_18;
     float value_1c;
-} Record801185A8;
+} RouteCommandPublishKind2Record;
 
-extern Record801185A8 placement_command_block;
+extern RouteCommandPublishKind2Record placement_command_block;
 
 /* Publish a kind-2 route command in placement_command_block: value and six floats. */
 void route_command_publish_kind2(s32 value, float a, float b, float c, float d, float e, float f) {

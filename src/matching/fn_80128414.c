@@ -14,7 +14,7 @@ extern const f32 lbl_8034A360;
 extern const f32 lbl_8034A364;
 extern const f32 lbl_8034A368;
 
-typedef struct Fn80128414Temp {
+typedef struct ShipSelectorDescriptorInitMode3ATemp {
     u8 value_D468;
     u8 pad_01[3];
     u16 value_31C;
@@ -25,11 +25,11 @@ typedef struct Fn80128414Temp {
     u8 pad_0B;
     u16 value_314;
     u8 value_316;
-} Fn80128414Temp;
+} ShipSelectorDescriptorInitMode3ATemp;
 
 int ship_selector_descriptor_init_mode3_a(void *object)
 {
-    Fn80128414Temp value;
+    ShipSelectorDescriptorInitMode3ATemp value;
     u8 *bytes = (u8 *)object;
 
     value.value_314 = lbl_8034A314;

@@ -5,59 +5,59 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
 
-typedef struct Fn801BCFD0Anim {
+typedef struct ShopWantedListChoiceAnim {
     char pad_00[0x1A];
     u16 field_1A;
     char pad_1C[0x0C];
     void *field_28;
     void *field_2C;
     void *field_30;
-} Fn801BCFD0Anim;
+} ShopWantedListChoiceAnim;
 
-typedef struct Fn801BCFD0Visual {
+typedef struct ShopWantedListChoiceVisual {
     char pad_00[0x56];
     s16 field_56;
-} Fn801BCFD0Visual;
+} ShopWantedListChoiceVisual;
 
-typedef struct Fn801BCFD0Object {
+typedef struct ShopWantedListChoiceObject {
     char pad_00[0x24];
     u8 *field_24;
-    Fn801BCFD0Visual *field_28;
-    Fn801BCFD0Anim *field_2C;
-    Fn801BCFD0Anim *field_30;
-} Fn801BCFD0Object;
+    ShopWantedListChoiceVisual *field_28;
+    ShopWantedListChoiceAnim *field_2C;
+    ShopWantedListChoiceAnim *field_30;
+} ShopWantedListChoiceObject;
 
-typedef struct Fn801BCFD0State {
+typedef struct ShopWantedListChoiceState {
     char pad_00[3];
     u8 mode_03;
     s16 choice_04;
     char pad_06[0x30];
     u8 field_36;
     char pad_37[0x1C1];
-    Fn801BCFD0Object *object_1F8;
+    ShopWantedListChoiceObject *object_1F8;
     char pad_1FC[8];
-    Fn801BCFD0Object *object_204;
-    Fn801BCFD0Object *object_208;
-    Fn801BCFD0Object *object_20C;
-    Fn801BCFD0Object *object_210;
-    Fn801BCFD0Object *object_214;
-    Fn801BCFD0Object *object_218;
-} Fn801BCFD0State;
+    ShopWantedListChoiceObject *object_204;
+    ShopWantedListChoiceObject *object_208;
+    ShopWantedListChoiceObject *object_20C;
+    ShopWantedListChoiceObject *object_210;
+    ShopWantedListChoiceObject *object_214;
+    ShopWantedListChoiceObject *object_218;
+} ShopWantedListChoiceState;
 
-typedef struct Fn801BCFD0Root {
+typedef struct ShopWantedListChoiceRoot {
     char pad_00[0x19];
     u8 state_19;
     char pad_1A[0x0A];
-    Fn801BCFD0State *state_24;
-} Fn801BCFD0Root;
+    ShopWantedListChoiceState *state_24;
+} ShopWantedListChoiceRoot;
 
-typedef struct Fn801BCFD0Controller {
+typedef struct ShopWantedListChoiceController {
     char pad_00[8];
     u32 flags_08;
-} Fn801BCFD0Controller;
+} ShopWantedListChoiceController;
 
 extern s32 reset_in_progress;
-extern Fn801BCFD0Controller *pad_record_table[];
+extern ShopWantedListChoiceController *pad_record_table[];
 extern s8 script_byte_variables[];
 extern char lbl_802C398C[];
 extern char lbl_8034BB30;
@@ -73,16 +73,16 @@ extern const float lbl_8034BB10;
 extern const float lbl_8034BB14;
 extern const float lbl_8034BB68;
 
-extern Fn801BCFD0Object *shop_equipment_detail_window_create(Fn801BCFD0Root *root, float arg1);
-extern Fn801BCFD0Object *shop_wanted_list_window_create(Fn801BCFD0Root *root, s32 arg1);
+extern ShopWantedListChoiceObject *shop_equipment_detail_window_create(ShopWantedListChoiceRoot *root, float arg1);
+extern ShopWantedListChoiceObject *shop_wanted_list_window_create(ShopWantedListChoiceRoot *root, s32 arg1);
 extern s32 menu_input_fires(s32 arg0, s32 arg1);
-extern void shop_release_child_visuals(Fn801BCFD0Root *root);
-extern s32 panel_record_is_animating(Fn801BCFD0Visual *anim);
-extern void panel_record_set_animation_state(Fn801BCFD0Visual *anim, s16 arg1, s16 arg2);
-extern void panel_record_start_two_axis(Fn801BCFD0Visual *anim, s16 arg1, s16 arg2, float arg3, float arg4);
-extern void panel_record_start_transition(Fn801BCFD0Visual *anim, s16 arg1, float arg2, s32 arg3);
-extern void panel_record_start_y_move(Fn801BCFD0Visual *anim, s16 arg1, float arg2, s32 arg3);
-extern void shop_release_child_task_slot(Fn801BCFD0Root *root, s32 index);
+extern void shop_release_child_visuals(ShopWantedListChoiceRoot *root);
+extern s32 panel_record_is_animating(ShopWantedListChoiceVisual *anim);
+extern void panel_record_set_animation_state(ShopWantedListChoiceVisual *anim, s16 arg1, s16 arg2);
+extern void panel_record_start_two_axis(ShopWantedListChoiceVisual *anim, s16 arg1, s16 arg2, float arg3, float arg4);
+extern void panel_record_start_transition(ShopWantedListChoiceVisual *anim, s16 arg1, float arg2, s32 arg3);
+extern void panel_record_start_y_move(ShopWantedListChoiceVisual *anim, s16 arg1, float arg2, s32 arg3);
+extern void shop_release_child_task_slot(ShopWantedListChoiceRoot *root, s32 index);
 extern void *model_load_with_textures(char *path);
 extern void wanted_list_load_archive(void);
 extern void sound_effect_play(s32 arg0, s32 arg1, s32 arg2);
@@ -90,8 +90,8 @@ extern void texture_cache_register_list(void *arg0);
 extern void fn_8025CB24(char *dst, char *fmt, ...);
 extern void fn_8025F0B0(char *dst, char *suffix);
 
-void shop_wanted_list_choice(Fn801BCFD0Root *root) {
-    Fn801BCFD0Object *object;
+void shop_wanted_list_choice(ShopWantedListChoiceRoot *root) {
+    ShopWantedListChoiceObject *object;
     u16 choice;
     char path[0x20];
 

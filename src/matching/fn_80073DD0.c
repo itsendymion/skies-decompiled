@@ -3,21 +3,21 @@ typedef signed short s16;
 typedef unsigned char u8;
 typedef unsigned int u32;
 
-typedef struct fn_80073DD0_node {
+typedef struct BattleNinjaTreesSwapModelsNode {
     u32 word0;
-    struct fn_80073DD0_node *word4;
+    struct BattleNinjaTreesSwapModelsNode *word4;
     u8 pad8[0x24];
-    struct fn_80073DD0_node *child2c;
-    struct fn_80073DD0_node *child30;
-} fn_80073DD0_node;
+    struct BattleNinjaTreesSwapModelsNode *child2c;
+    struct BattleNinjaTreesSwapModelsNode *child30;
+} BattleNinjaTreesSwapModelsNode;
 
 /* Walks two node trees in parallel (children +0x2C, then +0x30). For each
    pair where both nodes have an attachment (+0x04), it saves or restores
    one attachment word through scratch[*count] and increments *count.
    Caller: battle_ninja_trees_swap_models_with_scratch. */
-void battle_ninja_trees_swap_models(fn_80073DD0_node *left, fn_80073DD0_node *right, s8 mode, u32 *scratch, s16 *count) {
-    fn_80073DD0_node *left_child;
-    fn_80073DD0_node *right_child;
+void battle_ninja_trees_swap_models(BattleNinjaTreesSwapModelsNode *left, BattleNinjaTreesSwapModelsNode *right, s8 mode, u32 *scratch, s16 *count) {
+    BattleNinjaTreesSwapModelsNode *left_child;
+    BattleNinjaTreesSwapModelsNode *right_child;
     s16 index;
 
     if (right->word4 != 0 && left->word4 != 0) {
@@ -33,7 +33,7 @@ void battle_ninja_trees_swap_models(fn_80073DD0_node *left, fn_80073DD0_node *ri
                 right->word4->word0 = left->word4->word0;
                 break;
             case 2:
-                right->word4->word4 = (fn_80073DD0_node *)scratch[*count];
+                right->word4->word4 = (BattleNinjaTreesSwapModelsNode *)scratch[*count];
                 break;
             case 3:
                 right->word4->word0 = scratch[*count];

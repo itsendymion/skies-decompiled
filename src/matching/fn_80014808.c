@@ -4,52 +4,52 @@ typedef unsigned char u8;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn80014808Vec3 {
+typedef struct BattleCameraApplyViewWithShakeVec3 {
     f32 x;
     f32 y;
     f32 z;
-} Fn80014808Vec3;
+} BattleCameraApplyViewWithShakeVec3;
 
-typedef struct Fn80014808Camera {
-    Fn80014808Vec3 position_00;
-    Fn80014808Vec3 direction_0C;
+typedef struct BattleCameraApplyViewWithShakeCamera {
+    BattleCameraApplyViewWithShakeVec3 position_00;
+    BattleCameraApplyViewWithShakeVec3 direction_0C;
     s16 angle_18;
     u8 pad_1A[6];
-    Fn80014808Vec3 eye_20;
+    BattleCameraApplyViewWithShakeVec3 eye_20;
     s32 yaw_2C;
     s32 pitch_30;
     s32 roll_34;
-    Fn80014808Vec3 target_38;
-} Fn80014808Camera;
+    BattleCameraApplyViewWithShakeVec3 target_38;
+} BattleCameraApplyViewWithShakeCamera;
 
-typedef struct Fn80014808Shake {
+typedef struct BattleCameraApplyViewWithShakeShake {
     u8 pad_00[0x4C];
-    Fn80014808Vec3 eye_4C;
-    Fn80014808Vec3 target_58;
+    BattleCameraApplyViewWithShakeVec3 eye_4C;
+    BattleCameraApplyViewWithShakeVec3 target_58;
     s32 angles_64[3];
-    Fn80014808Vec3 offset_70;
+    BattleCameraApplyViewWithShakeVec3 offset_70;
     f32 yaw_7C;
     f32 pitch_80;
-} Fn80014808Shake;
+} BattleCameraApplyViewWithShakeShake;
 
-extern Fn80014808Shake battle_camera_globals;
+extern BattleCameraApplyViewWithShakeShake battle_camera_globals;
 extern const f32 lbl_80348238;
 
-extern void battle_vector_copy(Fn80014808Vec3 *source, Fn80014808Vec3 *destination);
+extern void battle_vector_copy(BattleCameraApplyViewWithShakeVec3 *source, BattleCameraApplyViewWithShakeVec3 *destination);
 extern void battle_vector_copy_words(s32 *source, s32 *destination);
-extern void rotation_turn_fixed_vector(Fn80014808Vec3 *destination, const s32 *rotation);
-extern void rotation_turn_fixed_pair(Fn80014808Vec3 *destination_a, Fn80014808Vec3 *destination_b, const s32 *rotation);
-extern s32 camera_negated_angle_between(const Fn80014808Vec3 *direction, const Fn80014808Vec3 *source);
-extern void camera_reset_view_from_eye(Fn80014808Camera *camera);
+extern void rotation_turn_fixed_vector(BattleCameraApplyViewWithShakeVec3 *destination, const s32 *rotation);
+extern void rotation_turn_fixed_pair(BattleCameraApplyViewWithShakeVec3 *destination_a, BattleCameraApplyViewWithShakeVec3 *destination_b, const s32 *rotation);
+extern s32 camera_negated_angle_between(const BattleCameraApplyViewWithShakeVec3 *direction, const BattleCameraApplyViewWithShakeVec3 *source);
+extern void camera_reset_view_from_eye(BattleCameraApplyViewWithShakeCamera *camera);
 extern void render_matrix_copy_current_out(void *matrix);
 extern void light_bank1_to_view_space(void);
 extern void light_bank2_to_view_space(void);
 extern void *memset(void *destination, int value, u32 size);
 
-void battle_camera_apply_view_with_shake(Fn80014808Camera *camera, void *matrix)
+void battle_camera_apply_view_with_shake(BattleCameraApplyViewWithShakeCamera *camera, void *matrix)
 {
-    Fn80014808Vec3 axes[2];
-    Fn80014808Vec3 eye;
+    BattleCameraApplyViewWithShakeVec3 axes[2];
+    BattleCameraApplyViewWithShakeVec3 eye;
     s32 rotation[3];
 
     battle_vector_copy(&camera->eye_20, &eye);

@@ -4,23 +4,23 @@ typedef signed int s32;
 typedef unsigned char u8;
 typedef unsigned int u32;
 
-typedef struct Fn801720ECOwner {
+typedef struct CardScreenInputStepOwner {
     u8 pad_00[0x24];
     u8 **slot_24;
-} Fn801720ECOwner;
+} CardScreenInputStepOwner;
 
-typedef struct Fn801720ECNode {
+typedef struct CardScreenInputStepNode {
     u8 pad_00[0x24];
     u8 *payload_24;
-} Fn801720ECNode;
+} CardScreenInputStepNode;
 
-typedef struct Fn801720ECGlobal {
+typedef struct CardScreenInputStepGlobal {
     u8 pad_00[0x10];
-    Fn801720ECNode *entries[0x100];
-} Fn801720ECGlobal;
+    CardScreenInputStepNode *entries[0x100];
+} CardScreenInputStepGlobal;
 
-extern Fn801720ECGlobal menu_screen_table;
-extern Fn801720ECOwner *field_menu_root;
+extern CardScreenInputStepGlobal menu_screen_table;
+extern CardScreenInputStepOwner *field_menu_root;
 extern void *lbl_80347154;
 
 extern void *crew_member_description(s8 value);

@@ -2,17 +2,17 @@ typedef signed int s32;
 typedef unsigned int u32;
 typedef unsigned char u8;
 
-typedef struct Fn800D84ACRuntimeState {
+typedef struct EncounterSceneTaskStartRuntimeState {
     u8 pad_00[0x84];
     u32 flags_84;
-} Fn800D84ACRuntimeState;
+} EncounterSceneTaskStartRuntimeState;
 
-typedef struct Fn800D84ACTask {
+typedef struct EncounterSceneTaskStartTask {
     u8 pad_00[0x24];
     u8 *payload_24;
-} Fn800D84ACTask;
+} EncounterSceneTaskStartTask;
 
-extern Fn800D84ACRuntimeState event_flag_bits;
+extern EncounterSceneTaskStartRuntimeState event_flag_bits;
 extern s32 encounter_scheduler_state;
 extern s32 field_menu_open;
 extern s32 player_input_diverted;
@@ -22,13 +22,13 @@ extern void *task_layer0;
 
 extern void *texture_cache_find_record(s32 arg0);
 extern s32 deferred_callback_register(void *callback, u32 arg1);
-extern Fn800D84ACTask *task_create_payload_after_parent(void *parent, void *callback, s32 size);
+extern EncounterSceneTaskStartTask *task_create_payload_after_parent(void *parent, void *callback, s32 size);
 extern void encounter_scene_frame_hook(void);
 extern void worldmap_ship_menu_task(void *arg0);
 
 s32 encounter_scene_task_start(s32 arg0) {
     s32 result = 0;
-    Fn800D84ACTask *task;
+    EncounterSceneTaskStartTask *task;
 
     if (encounter_scheduler_state == 0 &&
         (event_flag_bits.flags_84 & 0x80000000U) == 0 &&

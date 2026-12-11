@@ -5,13 +5,13 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
 
-typedef struct Fn800193B8Path {
+typedef struct BattleActorDeparturePhasesPath {
     char pad_00[0x0c];
     char pad_0c[0x24];
     void *list_30;
-} Fn800193B8Path;
+} BattleActorDeparturePhasesPath;
 
-typedef struct Fn800193B8State {
+typedef struct BattleActorDeparturePhasesState {
     s8 id_00;
     char pad_01[1];
     s16 type_02;
@@ -36,19 +36,19 @@ typedef struct Fn800193B8State {
     s16 value_212;
     char pad_214[0x84];
     void *field_298;
-} Fn800193B8State;
+} BattleActorDeparturePhasesState;
 
-typedef struct Fn800193B8Inner {
+typedef struct BattleActorDeparturePhasesInner {
     char pad_00[0x10];
-    Fn800193B8Path *path_10;
+    BattleActorDeparturePhasesPath *path_10;
     char pad_14[0x38];
-    Fn800193B8State *state_4c;
-} Fn800193B8Inner;
+    BattleActorDeparturePhasesState *state_4c;
+} BattleActorDeparturePhasesInner;
 
-typedef struct Fn800193B8Object {
+typedef struct BattleActorDeparturePhasesObject {
     char pad_00[0x24];
-    Fn800193B8Inner *inner_24;
-} Fn800193B8Object;
+    BattleActorDeparturePhasesInner *inner_24;
+} BattleActorDeparturePhasesObject;
 
 typedef struct GridState { u8 header[0x14]; s8 cells[9][9]; } GridState;
 extern GridState battle_state;
@@ -56,17 +56,17 @@ extern s16 battle_slot_wait_bits;
 extern void *lbl_80347394;
 
 extern int battle_name_classify_six_pairs(const char *path);
-extern s8 battle_actor_request_voice_for_mode(Fn800193B8Object *, s16, s16, s16, s16);
-extern int battle_voice_is_ready(Fn800193B8Object *);
-extern int battle_object_slot_active(Fn800193B8Object *);
+extern s8 battle_actor_request_voice_for_mode(BattleActorDeparturePhasesObject *, s16, s16, s16, s16);
+extern int battle_voice_is_ready(BattleActorDeparturePhasesObject *);
+extern int battle_object_slot_active(BattleActorDeparturePhasesObject *);
 extern s16 battle_match_dispatch_list_nodes(void *, int, int, void *, void *);
 extern void battle_status_window_show_or_hide_gated(u8 index, int state);
 extern void battle_slot_set_activity_mode_guarded(int, s8, int, int);
 extern s16 battle_resources_pending_total(int);
-extern void battle_character_record_history_value(Fn800193B8State *);
+extern void battle_character_record_history_value(BattleActorDeparturePhasesState *);
 extern void battle_status_window_dispatch_gated(u8, s16);
-extern int battle_character_restart_looping_motion(Fn800193B8Object *);
-extern void battle_character_draw_and_advance(Fn800193B8Object *, s16, int, void *, s16);
+extern int battle_character_restart_looping_motion(BattleActorDeparturePhasesObject *);
+extern void battle_character_draw_and_advance(BattleActorDeparturePhasesObject *, s16, int, void *, s16);
 
 static inline void fn_800193B8_clear_cells(s8 member)
 {
@@ -82,9 +82,9 @@ static inline void fn_800193B8_clear_cells(s8 member)
     }
 }
 
-void battle_actor_departure_phases(Fn800193B8Object *object) {
-    Fn800193B8Inner *inner = object->inner_24;
-    Fn800193B8State *state = inner->state_4c;
+void battle_actor_departure_phases(BattleActorDeparturePhasesObject *object) {
+    BattleActorDeparturePhasesInner *inner = object->inner_24;
+    BattleActorDeparturePhasesState *state = inner->state_4c;
     void *route_list = inner->path_10->list_30;
     void *list;
 

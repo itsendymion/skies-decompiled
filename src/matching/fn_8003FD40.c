@@ -1,24 +1,24 @@
 typedef signed char s8;
 typedef signed short s16;
 
-typedef struct Fn8003FD40Middle {
+typedef struct BattleSoundIdForMemberActionMiddle {
     char pad_00[0x10];
     char *value_10;
-} Fn8003FD40Middle;
+} BattleSoundIdForMemberActionMiddle;
 
-typedef struct Fn8003FD40Object {
+typedef struct BattleSoundIdForMemberActionObject {
     char pad_00[0x24];
-    Fn8003FD40Middle *middle_24;
-} Fn8003FD40Object;
+    BattleSoundIdForMemberActionMiddle *middle_24;
+} BattleSoundIdForMemberActionObject;
 
-extern Fn8003FD40Object *battle_character_find_by_id_or_first(s8 index);
+extern BattleSoundIdForMemberActionObject *battle_character_find_by_id_or_first(s8 index);
 extern int battle_name_classify_six_pairs(const char *value);
-extern int battle_ma_model_find_first(Fn8003FD40Object **out);
-extern int battle_sound_id_from_command_table(Fn8003FD40Object *object, int mode);
+extern int battle_ma_model_find_first(BattleSoundIdForMemberActionObject **out);
+extern int battle_sound_id_from_command_table(BattleSoundIdForMemberActionObject *object, int mode);
 extern s16 battle_action_sound_ids[];
 
 int battle_sound_id_for_member_action(int value, int mode) {
-    Fn8003FD40Object *object;
+    BattleSoundIdForMemberActionObject *object;
     int category;
     s8 category8;
     s16 index;

@@ -4,13 +4,13 @@ typedef signed short s16;
 typedef signed int s32;
 typedef unsigned int u32;
 
-typedef struct Fn80131658Command {
+typedef struct ShipChoiceGridSetSlotAndRowCommand {
     s8 row;
     s8 column;
     s8 slot;
     s8 value;
     s8 row_value;
-} Fn80131658Command;
+} ShipChoiceGridSetSlotAndRowCommand;
 
 typedef struct SkillMenu {
     u8 pad_00;
@@ -68,7 +68,7 @@ extern void ship_name_caption_set_text(char *text);
 extern void ship_name_caption_set_hidden(s32 mode);
 extern void ship_rank_panel_set_selection(s8 selection);
 extern void ship_grid_panel_set_byte_02(s32 mode);
-extern void ship_choice_grid_set_slot_and_row(Fn80131658Command *command);
+extern void ship_choice_grid_set_slot_and_row(ShipChoiceGridSetSlotAndRowCommand *command);
 extern u8 *ship_party_record(void);
 extern s32 ship_command_row_available(s32 slot, s32 column, s32 kind, s32 value, s32 count);
 extern s32 ship_party_row_cursor_step(s32 slot, s32 column, s32 kind, s32 value, s32 limit);
@@ -369,8 +369,8 @@ s32 ship_command_menu_skill(SkillMenu *menu)
     s32 result;
     s8 scan[6];
     s8 found[6];
-    Fn80131658Command clear_first;
-    Fn80131658Command clear_last;
+    ShipChoiceGridSetSlotAndRowCommand clear_first;
+    ShipChoiceGridSetSlotAndRowCommand clear_last;
 
     result = 0;
     switch (menu->state_01) {

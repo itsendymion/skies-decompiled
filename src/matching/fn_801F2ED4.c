@@ -4,37 +4,37 @@ typedef signed int s32;
 typedef unsigned char u8;
 typedef unsigned int u32;
 
-typedef struct Fn801F2ED4Record {
+typedef struct PartyMemberSetMagicExperienceRecord {
     u8 pad_00[0x2C];
     u8 learned_2C[8];
     s8 grades_34[6];
     u8 pad_3A[0x0A];
     s32 values_44[6];
-} Fn801F2ED4Record;
+} PartyMemberSetMagicExperienceRecord;
 
-typedef struct Fn801F2ED4Grades {
+typedef struct PartyMemberSetMagicExperienceGrades {
     s16 thresholds_00[6][6];
-} Fn801F2ED4Grades;
+} PartyMemberSetMagicExperienceGrades;
 
-typedef struct Fn801F2ED4Table {
+typedef struct PartyMemberSetMagicExperienceTable {
     u8 pad_00[0x948];
-    Fn801F2ED4Grades grades_948[6];
+    PartyMemberSetMagicExperienceGrades grades_948[6];
     s8 pairs_AF8[0x24][2];
-} Fn801F2ED4Table;
+} PartyMemberSetMagicExperienceTable;
 
-typedef struct Fn801F2ED4State {
+typedef struct PartyMemberSetMagicExperienceState {
     u8 pad_00[0x60];
     s32 remaining_60[6];
-} Fn801F2ED4State;
+} PartyMemberSetMagicExperienceState;
 
 extern u8 game_progress[];
 extern u8 party_derived_stats[];
-extern Fn801F2ED4Table *growth_tables;
+extern PartyMemberSetMagicExperienceTable *growth_tables;
 
 void party_member_set_magic_experience(s32 member, s32 index, s32 value)
 {
     s16 *thresholds;
-    Fn801F2ED4Grades *grades;
+    PartyMemberSetMagicExperienceGrades *grades;
     s32 k;
     s32 old;
     s32 n;
@@ -42,12 +42,12 @@ void party_member_set_magic_experience(s32 member, s32 index, s32 value)
     s8 bit;
     s8 first;
     s8 second;
-    Fn801F2ED4State *state;
-    Fn801F2ED4Record *record;
-    Fn801F2ED4Table *table;
+    PartyMemberSetMagicExperienceState *state;
+    PartyMemberSetMagicExperienceRecord *record;
+    PartyMemberSetMagicExperienceTable *table;
 
-    record = (Fn801F2ED4Record *)(game_progress + member * 0x5C);
-    state = (Fn801F2ED4State *)(party_derived_stats + member * 0x78);
+    record = (PartyMemberSetMagicExperienceRecord *)(game_progress + member * 0x5C);
+    state = (PartyMemberSetMagicExperienceState *)(party_derived_stats + member * 0x78);
     table = growth_tables;
     old = record->values_44[index];
     if (value > 9999) {

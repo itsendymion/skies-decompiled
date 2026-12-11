@@ -9,7 +9,7 @@ typedef struct ResourcePair {
     u8 second;
 } ResourcePair;
 
-typedef struct Fn801C3274Record {
+typedef struct PanelRecordStepRecord {
     u8 pad_00[0x04];
     f32 field_04;
     f32 field_08;
@@ -24,15 +24,15 @@ typedef struct Fn801C3274Record {
     u16 field_44;
     u16 field_46;
     s16 field_48;
-} Fn801C3274Record;
+} PanelRecordStepRecord;
 
 extern ResourcePair lbl_802C3AB0[];
 extern const f32 lbl_8034BBA8;
-extern int panel_record_step_size_and_brightness(Fn801C3274Record *record, u8 direction);
-extern int panel_record_step_size(Fn801C3274Record *record, u8 direction);
+extern int panel_record_step_size_and_brightness(PanelRecordStepRecord *record, u8 direction);
+extern int panel_record_step_size(PanelRecordStepRecord *record, u8 direction);
 extern void sound_effect_play(int first, int enabled, int second);
 
-void panel_record_step(Fn801C3274Record *record) {
+void panel_record_step(PanelRecordStepRecord *record) {
     int complete;
 
     if (record == 0) {

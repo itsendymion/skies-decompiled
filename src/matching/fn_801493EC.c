@@ -7,24 +7,24 @@ typedef float f32;
 
 typedef void (*Fn801493ECCallback)(void);
 
-typedef struct Fn801493ECCallbackPair {
+typedef struct ShipActorCreateScriptStateCallbackPair {
     Fn801493ECCallback primary;
     Fn801493ECCallback secondary;
-} Fn801493ECCallbackPair;
+} ShipActorCreateScriptStateCallbackPair;
 
-typedef struct Fn801493ECModel {
+typedef struct ShipActorCreateScriptStateModel {
     u8 pad_00[0x14];
     u32 x_14;
     u32 y_18;
     u32 z_1C;
-} Fn801493ECModel;
+} ShipActorCreateScriptStateModel;
 
-typedef struct Fn801493ECResource {
+typedef struct ShipActorCreateScriptStateResource {
     u8 pad_00[0x2C];
-    Fn801493ECModel *model_2C;
-} Fn801493ECResource;
+    ShipActorCreateScriptStateModel *model_2C;
+} ShipActorCreateScriptStateResource;
 
-typedef struct Fn801493ECData {
+typedef struct ShipActorCreateScriptStateData {
     u32 flags_00;
     void *owner_04;
     u32 word_08;
@@ -45,9 +45,9 @@ typedef struct Fn801493ECData {
     u32 word_70;
     u32 word_74;
     u8 bytes_78[0xC];
-    Fn801493ECResource *resource_84;
-    Fn801493ECResource *resource_88;
-    Fn801493ECResource *resource_8C;
+    ShipActorCreateScriptStateResource *resource_84;
+    ShipActorCreateScriptStateResource *resource_88;
+    ShipActorCreateScriptStateResource *resource_8C;
     u32 word_90;
     u32 word_94;
     u8 pad_98[0x40];
@@ -69,38 +69,38 @@ typedef struct Fn801493ECData {
     u8 pad_1A0[4];
     u8 block_1A4[0xBC];
     Fn801493ECCallback callbacks_260[48];
-} Fn801493ECData;
+} ShipActorCreateScriptStateData;
 
-typedef struct Fn801493ECRoute {
+typedef struct ShipActorCreateScriptStateRoute {
     u8 pad_00[0x2A];
     u16 id_2A;
-} Fn801493ECRoute;
+} ShipActorCreateScriptStateRoute;
 
-typedef struct Fn801493ECSource {
+typedef struct ShipActorCreateScriptStateSource {
     u8 pad_00[0x20];
     void *resource_20;
     char name_24[1];
-} Fn801493ECSource;
+} ShipActorCreateScriptStateSource;
 
-typedef struct Fn801493ECOwner {
+typedef struct ShipActorCreateScriptStateOwner {
     u8 pad_000[0xE4];
     void *value_E4;
     u8 pad_0E8[0x92];
     u16 id_17A;
     u8 pad_17C[0x3C];
-    Fn801493ECRoute *route_1B8;
+    ShipActorCreateScriptStateRoute *route_1B8;
     u8 pad_1BC[0xC];
-    Fn801493ECSource *source_1C8;
+    ShipActorCreateScriptStateSource *source_1C8;
     u8 pad_1CC[0xC];
-    Fn801493ECData *data_1D8;
-} Fn801493ECOwner;
+    ShipActorCreateScriptStateData *data_1D8;
+} ShipActorCreateScriptStateOwner;
 
-typedef struct Fn801493ECTask {
+typedef struct ShipActorCreateScriptStateTask {
     u8 pad_00[0x24];
-    Fn801493ECOwner *owner_24;
-} Fn801493ECTask;
+    ShipActorCreateScriptStateOwner *owner_24;
+} ShipActorCreateScriptStateTask;
 
-extern const Fn801493ECCallbackPair actor_message_table[47];
+extern const ShipActorCreateScriptStateCallbackPair actor_message_table[47];
 
 extern void debug_print_compiled_out(char *format, ...);
 extern void *arena_allocate_counted_list0(s32 heap, u32 size);
@@ -111,13 +111,13 @@ extern u16 gate_id_hundreds(u16 id);
 extern u16 route_id_tens_digit(u16 id);
 extern s32 route_gate_id_valid(u16 id);
 extern void *model_chunk_skip_known_header(void *value);
-extern Fn801493ECResource *ninja_tree_find_material_key(void *value, u32 mask);
+extern ShipActorCreateScriptStateResource *ninja_tree_find_material_key(void *value, u32 mask);
 extern void *words_clear_block(void *destination, s32 size);
 
-s32 ship_actor_create_script_state(Fn801493ECTask *task)
+s32 ship_actor_create_script_state(ShipActorCreateScriptStateTask *task)
 {
-    Fn801493ECOwner *owner;
-    Fn801493ECData *data;
+    ShipActorCreateScriptStateOwner *owner;
+    ShipActorCreateScriptStateData *data;
     u16 id;
     s16 value;
     s32 i;

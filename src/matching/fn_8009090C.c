@@ -4,25 +4,25 @@ typedef signed int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn8009090CVec {
+typedef struct EffectQuadInitVec {
     f32 x;
     f32 y;
     f32 z;
-} Fn8009090CVec;
+} EffectQuadInitVec;
 
-typedef struct Fn8009090CTexCoord {
+typedef struct EffectQuadInitTexCoord {
     u16 s;
     u16 t;
-} Fn8009090CTexCoord;
+} EffectQuadInitTexCoord;
 
-typedef struct Fn8009090CQuad {
+typedef struct EffectQuadInitQuad {
     u32 field_00;
-    Fn8009090CVec positions_04[4];
+    EffectQuadInitVec positions_04[4];
     u32 colors_34[4];
-    Fn8009090CTexCoord coords_44[4];
-    Fn8009090CVec *positions_54;
+    EffectQuadInitTexCoord coords_44[4];
+    EffectQuadInitVec *positions_54;
     u32 *colors_58;
-    Fn8009090CTexCoord *coords_5c;
+    EffectQuadInitTexCoord *coords_5c;
     s32 count_60;
     u32 pad_64[3];
     s32 field_70;
@@ -31,9 +31,9 @@ typedef struct Fn8009090CQuad {
     f32 field_7c;
     f32 field_80;
     f32 field_84;
-} Fn8009090CQuad;
+} EffectQuadInitQuad;
 
-void effect_quad_init(Fn8009090CQuad *quad) {
+void effect_quad_init(EffectQuadInitQuad *quad) {
     quad->field_70 = 0;
     quad->field_74 = 0;
     quad->field_78 = 0;

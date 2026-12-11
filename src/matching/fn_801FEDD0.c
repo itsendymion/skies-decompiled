@@ -3,10 +3,10 @@ typedef unsigned int u32;
 typedef unsigned char u8;
 typedef float f32;
 
-typedef struct Fn801FEDD0State {
+typedef struct ScriptCmdAudioStreamStartState {
     char pad_0[0x1c];
     u32 cursor;
-} Fn801FEDD0State;
+} ScriptCmdAudioStreamStartState;
 
 extern f32 lbl_8034C1E0;
 extern f32 script_eval_expression(u8 **cursor);
@@ -17,7 +17,7 @@ extern void audio_stream_start_request(s32 value);
  * (script_command_parse), 2 = per-tick update (field_script_runtime_tick), 8 = destruct gate.
  * Decodes one integer and calls audio_stream_start_request, which ignores it (stream start).
  */
-s32 script_cmd_audio_stream_start(u32 flags, Fn801FEDD0State *state) {
+s32 script_cmd_audio_stream_start(u32 flags, ScriptCmdAudioStreamStartState *state) {
     u8 *cursor;
     s32 value;
 

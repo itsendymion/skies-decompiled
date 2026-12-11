@@ -17,9 +17,9 @@ typedef struct {
     s32 field_20;
     s32 field_24;
     s32 field_28;
-} Fn80195B38Entry;
+} FieldMenuFillStatRowEntry;
 
-extern Fn80195B38Entry lbl_803072E8[];
+extern FieldMenuFillStatRowEntry lbl_803072E8[];
 
 extern s8 item_category(s16 arg0);
 extern s32 item_data_row(s16 arg0);
@@ -28,7 +28,7 @@ extern s32 inventory_item_value_by_kind(s16 arg0, s32 arg1);
 
 void field_menu_fill_stat_row(s8 arg0, s32 arg1, s8 arg2) {
     u32 *flags;
-    Fn80195B38Entry *entry = &lbl_803072E8[arg0];
+    FieldMenuFillStatRowEntry *entry = &lbl_803072E8[arg0];
     s32 i;
     s32 bit = 1;
 

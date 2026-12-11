@@ -3,20 +3,20 @@ typedef unsigned char u8;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn800CAC04Context {
+typedef struct NumberPopupDrawContext {
     u32 header_00[7];
     u32 mode_1C;
     u32 operation_20;
     u32 other_24;
-} Fn800CAC04Context;
+} NumberPopupDrawContext;
 
 extern const f32 lbl_802B1458[11];
 extern const f32 lbl_802B1484[11];
 
 extern s32 decimal_digit_count(s32 value);
 extern s32 decimal_digit_at(s32 value, s32 digits);
-extern void draw_context_init_default(Fn800CAC04Context *context);
-extern void draw_context_push(Fn800CAC04Context *context);
+extern void draw_context_init_default(NumberPopupDrawContext *context);
+extern void draw_context_push(NumberPopupDrawContext *context);
 extern void draw_context_pop(s32 mode);
 extern void textured_rect_draw_2d(void *resource, u32 color, f32 x, f32 y, f32 depth, f32 width, f32 height,
                         f32 u, f32 v, f32 du, f32 dv);
@@ -37,7 +37,7 @@ static inline void draw_glyph(void *resource, u32 color, f32 x, f32 y, f32 depth
 
 void number_popup_draw(void *resource, u32 alpha, s32 value, u32 shadow_alpha, f32 y, f32 scale, f32 step)
 {
-    Fn800CAC04Context context;
+    NumberPopupDrawContext context;
     f32 x;
     f32 start_x;
     u32 color;

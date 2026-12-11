@@ -7,7 +7,7 @@ extern f32 lbl_803496B8;
 typedef struct {
     char pad[0x54];
     f32 field_54;
-} Controller800E07AC;
+} RouteGateLeaveCallbackController;
 
 typedef struct {
     char pad_00[0x48];
@@ -17,17 +17,17 @@ typedef struct {
     char pad_118[0x4c];
     f32 field_164;
     char pad_168[0x60];
-    Controller800E07AC *field_1c8;
+    RouteGateLeaveCallbackController *field_1c8;
     char pad_1cc[0x88];
     f32 field_254;
-} Record800E07AC;
+} RouteGateLeaveCallbackRecord;
 
-extern s32 route_has_controller(Record800E07AC *arg0);
+extern s32 route_has_controller(RouteGateLeaveCallbackRecord *arg0);
 
 /* Route gate "leave" callback (lbl_802B1700 slot 4): clears the yaw offset,
    resets the yaw +0x48 to the controller's base angle and zeroes the rate
    +0x164 and target +0x254. */
-void route_gate_leave_callback(Record800E07AC *arg0) {
+void route_gate_leave_callback(RouteGateLeaveCallbackRecord *arg0) {
     f32 value;
 
     if (arg0 != 0) {

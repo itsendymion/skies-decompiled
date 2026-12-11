@@ -4,15 +4,15 @@ typedef unsigned char u8;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn801644C8Vector {
+typedef struct ScriptCmdMoveTowardAnimatingVector {
     f32 x;
     f32 y;
     f32 z;
-} Fn801644C8Vector;
+} ScriptCmdMoveTowardAnimatingVector;
 
-typedef struct Fn801644C8State {
+typedef struct ScriptCmdMoveTowardAnimatingState {
     u8 pad_000[0x38];
-    Fn801644C8Vector position_038;
+    ScriptCmdMoveTowardAnimatingVector position_038;
     u32 value_044;
     u32 value_048;
     u32 value_04C;
@@ -22,7 +22,7 @@ typedef struct Fn801644C8State {
     void *previous_F0;
     void *previous_resource_F4;
     u8 pad_0F8[0x0C];
-    Fn801644C8Vector output_104;
+    ScriptCmdMoveTowardAnimatingVector output_104;
     u32 output_110[3];
     u8 pad_11C[0x4C];
     s16 phase_168;
@@ -37,55 +37,55 @@ typedef struct Fn801644C8State {
     u32 saved_20C;
     u32 saved_210;
     u32 saved_214;
-} Fn801644C8State;
+} ScriptCmdMoveTowardAnimatingState;
 
-typedef struct Fn801644C8Context {
+typedef struct ScriptCmdMoveTowardAnimatingContext {
     u8 pad_000[8];
-    Fn801644C8State *state_008;
+    ScriptCmdMoveTowardAnimatingState *state_008;
     u8 pad_00C[0x14];
     f32 value_020;
     u8 pad_024[0x154];
     s32 status_178;
-} Fn801644C8Context;
+} ScriptCmdMoveTowardAnimatingContext;
 
-typedef struct Fn801644C8Object {
+typedef struct ScriptCmdMoveTowardAnimatingObject {
     u8 pad_000[0x1D8];
-    Fn801644C8Context *context_1D8;
-} Fn801644C8Object;
+    ScriptCmdMoveTowardAnimatingContext *context_1D8;
+} ScriptCmdMoveTowardAnimatingObject;
 
-typedef struct Fn801644C8Event {
+typedef struct ScriptCmdMoveTowardAnimatingEvent {
     u8 pad_000[0x1C];
-    Fn801644C8Vector position_01C;
+    ScriptCmdMoveTowardAnimatingVector position_01C;
     s32 mode_028;
     u32 selector_02C;
     s32 resource_030;
     f32 divisor_034;
-} Fn801644C8Event;
+} ScriptCmdMoveTowardAnimatingEvent;
 
 __declspec(section ".sdata2") extern const f32 lbl_8034AA80;
 __declspec(section ".sdata2") extern const f32 lbl_8034AA88;
 __declspec(section ".sdata2") extern const f32 lbl_8034AA98;
 __declspec(section ".sdata2") extern const f32 lbl_8034AA9C;
 
-extern void points_to_rotation_checked(Fn801644C8Vector *first,
-                        Fn801644C8Vector *second,
-                        Fn801644C8Vector *output);
-extern void angle_step_minimum(Fn801644C8State *state,
+extern void points_to_rotation_checked(ScriptCmdMoveTowardAnimatingVector *first,
+                        ScriptCmdMoveTowardAnimatingVector *second,
+                        ScriptCmdMoveTowardAnimatingVector *output);
+extern void angle_step_minimum(ScriptCmdMoveTowardAnimatingState *state,
                         void *value,
                         s32 mode,
                         void *target);
-extern s32 actor_route_animation_if_new(s32 selector, Fn801644C8State *state, f32 value);
-extern void *route_chain_list_word(Fn801644C8State *state, s32 selector);
-extern s32 actor_step_angles_publish(Fn801644C8State *state, f32 value);
-extern void actor_copy_motion_state(Fn801644C8Object *destination,
-                        Fn801644C8State *source);
+extern s32 actor_route_animation_if_new(s32 selector, ScriptCmdMoveTowardAnimatingState *state, f32 value);
+extern void *route_chain_list_word(ScriptCmdMoveTowardAnimatingState *state, s32 selector);
+extern s32 actor_step_angles_publish(ScriptCmdMoveTowardAnimatingState *state, f32 value);
+extern void actor_copy_motion_state(ScriptCmdMoveTowardAnimatingObject *destination,
+                        ScriptCmdMoveTowardAnimatingState *source);
 
-s32 script_cmd_move_toward_animating(Fn801644C8Object *object_arg,
-                Fn801644C8Event *event_arg) {
-    Fn801644C8Object *object = object_arg;
-    Fn801644C8Event *event = event_arg;
-    Fn801644C8Context *context = object->context_1D8;
-    Fn801644C8State *state = context->state_008;
+s32 script_cmd_move_toward_animating(ScriptCmdMoveTowardAnimatingObject *object_arg,
+                ScriptCmdMoveTowardAnimatingEvent *event_arg) {
+    ScriptCmdMoveTowardAnimatingObject *object = object_arg;
+    ScriptCmdMoveTowardAnimatingEvent *event = event_arg;
+    ScriptCmdMoveTowardAnimatingContext *context = object->context_1D8;
+    ScriptCmdMoveTowardAnimatingState *state = context->state_008;
     s16 phase;
     s32 status;
     s32 active;
@@ -108,7 +108,7 @@ s32 script_cmd_move_toward_animating(Fn801644C8Object *object_arg,
     phase = state->phase_168;
     switch (phase) {
     case 0: {
-        Fn801644C8Vector position;
+        ScriptCmdMoveTowardAnimatingVector position;
         f32 divisor;
         u32 selector;
 
@@ -120,7 +120,7 @@ s32 script_cmd_move_toward_animating(Fn801644C8Object *object_arg,
         }
         points_to_rotation_checked(&state->position_038,
                     &position,
-                    (Fn801644C8Vector *)state->output_110);
+                    (ScriptCmdMoveTowardAnimatingVector *)state->output_110);
         angle_step_minimum(state,
                     state->output_110,
                     event->mode_028,

@@ -4,7 +4,7 @@ typedef unsigned int u32;
 typedef signed int s32;
 typedef float f32;
 
-typedef struct Fn800B0900Transition {
+typedef struct ScreenTransitionReleaseTransition {
     s32 mode;
     void *entries;
     u16 count;
@@ -14,15 +14,15 @@ typedef struct Fn800B0900Transition {
     u32 sequence;
     f32 scale;
     f32 depth;
-} Fn800B0900Transition;
+} ScreenTransitionReleaseTransition;
 
-typedef struct Fn800B0900Capture {
+typedef struct ScreenTransitionReleaseCapture {
     void *buffer;
     u16 count;
     u8 pad_06[0x16];
-} Fn800B0900Capture;
+} ScreenTransitionReleaseCapture;
 
-typedef struct Fn800B0900Render {
+typedef struct ScreenTransitionReleaseRender {
     u32 flags;
     u8 state_04[0x28];
     u32 error_2C;
@@ -30,7 +30,7 @@ typedef struct Fn800B0900Render {
     void *resource_34;
     u32 id_38;
     u8 pad_3C[0x5C];
-} Fn800B0900Render;
+} ScreenTransitionReleaseRender;
 
 extern void arena_free_list0(void *resource);
 extern s32 render_texture_release_by_key(void *owner);
@@ -38,9 +38,9 @@ extern s32 render_texture_release_by_key(void *owner);
 /* The screen-transition module's private state (owned by the screen_transition_reset
  * unit); addressing all three from one section base needs the objects to be
  * translation-unit-local here as in retail. */
-static Fn800B0900Transition screen_transition_grid;
-static Fn800B0900Capture screen_transition_wave;
-static Fn800B0900Render screen_transition_render;
+static ScreenTransitionReleaseTransition screen_transition_grid;
+static ScreenTransitionReleaseCapture screen_transition_wave;
+static ScreenTransitionReleaseRender screen_transition_render;
 
 /* Retail tests each slot twice (outer guard plus the release macro). */
 #define RELEASE(slot) if (slot) { arena_free_list0(slot); slot = 0; }
@@ -48,7 +48,7 @@ static Fn800B0900Render screen_transition_render;
 /* Matching-only emission-order aid: the unit's earlier functions touch the
  * first record before this one, which fixes the retail layout; the function
  * selector drops this helper's text. */
-Fn800B0900Transition *fn_800B0900_state(void)
+ScreenTransitionReleaseTransition *fn_800B0900_state(void)
 {
     return &screen_transition_grid;
 }

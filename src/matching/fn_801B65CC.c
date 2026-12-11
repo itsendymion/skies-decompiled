@@ -3,16 +3,16 @@ typedef unsigned short u16;
 typedef signed int s32;
 typedef float f32;
 
-typedef struct Fn801B65CCPair {
+typedef struct ShopDescriptionWindowCreatePair {
     void *data;
     f32 offset;
-} Fn801B65CCPair;
+} ShopDescriptionWindowCreatePair;
 
-typedef struct Fn801B65CCPayload24 {
+typedef struct ShopDescriptionWindowCreatePayload24 {
     u8 mode;
-} Fn801B65CCPayload24;
+} ShopDescriptionWindowCreatePayload24;
 
-typedef struct Fn801B65CCPayload28 {
+typedef struct ShopDescriptionWindowCreatePayload28 {
     f32 field_00;
     f32 field_04;
     f32 field_08;
@@ -30,34 +30,34 @@ typedef struct Fn801B65CCPayload28 {
     char pad_50[0x4];
     u16 field_54;
     u16 field_56;
-} Fn801B65CCPayload28;
+} ShopDescriptionWindowCreatePayload28;
 
-typedef struct Fn801B65CC {
+typedef struct ShopDescriptionWindowCreateRecord {
     char pad_00[0x18];
     u8 flags18;
     u8 state19;
     char pad_1a[0xa];
-    Fn801B65CCPayload24 *payload24;
-    Fn801B65CCPayload28 *payload28;
+    ShopDescriptionWindowCreatePayload24 *payload24;
+    ShopDescriptionWindowCreatePayload28 *payload28;
     s32 field_2c;
-} Fn801B65CC;
+} ShopDescriptionWindowCreateRecord;
 
 extern const f32 lbl_8034B878;
 extern const f32 lbl_8034B89C;
 extern const f32 lbl_8034B8A4;
 extern const f32 lbl_802B8EDC[];
-extern Fn801B65CCPair lbl_802EC01C[];
+extern ShopDescriptionWindowCreatePair lbl_802EC01C[];
 
-extern Fn801B65CC *task_create_after_parent(
+extern ShopDescriptionWindowCreateRecord *task_create_after_parent(
     void *owner,
-    void (*callback)(Fn801B65CC *)
+    void (*callback)(ShopDescriptionWindowCreateRecord *)
 );
 extern void *arena_allocate_counted_flagged_list0(s32 count, s32 size);
-extern void shop_description_window_task(Fn801B65CC *self);
-extern void panel_record_reset_to_lower(Fn801B65CCPayload28 *payload);
+extern void shop_description_window_task(ShopDescriptionWindowCreateRecord *self);
+extern void panel_record_reset_to_lower(ShopDescriptionWindowCreatePayload28 *payload);
 
-Fn801B65CC *shop_description_window_create(void *owner, u16 index, f32 value) {
-    Fn801B65CC *self;
+ShopDescriptionWindowCreateRecord *shop_description_window_create(void *owner, u16 index, f32 value) {
+    ShopDescriptionWindowCreateRecord *self;
 
     self = task_create_after_parent(owner, shop_description_window_task);
     self->payload24 = arena_allocate_counted_flagged_list0(1, 0x58);

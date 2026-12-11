@@ -6,24 +6,24 @@ typedef unsigned short u16;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn800CC770Task Fn800CC770Task;
-typedef struct Fn800CC770Route Fn800CC770Route;
-typedef struct Fn800CC770Sequence Fn800CC770Sequence;
+typedef struct ParticleSpawnerTaskTask ParticleSpawnerTaskTask;
+typedef struct ParticleSpawnerTaskRoute ParticleSpawnerTaskRoute;
+typedef struct ParticleSpawnerTaskSequence ParticleSpawnerTaskSequence;
 
-struct Fn800CC770Task {
+struct ParticleSpawnerTaskTask {
     u8 pad_00[0x19];
     u8 state_19;
     u8 pad_1A[0x0A];
-    Fn800CC770Route *route_24;
+    ParticleSpawnerTaskRoute *route_24;
 };
 
-struct Fn800CC770Sequence {
+struct ParticleSpawnerTaskSequence {
     u8 pad_00[0x04];
     u16 value_04;
     u16 duration_06;
 };
 
-struct Fn800CC770Route {
+struct ParticleSpawnerTaskRoute {
     u8 pad_00[0x5C];
     f32 value_5C;
     u8 pad_60[0x04];
@@ -40,21 +40,21 @@ struct Fn800CC770Route {
     u8 pad_1FE[0x2E];
     u16 flags_22C;
     u8 pad_22E[0x32];
-    Fn800CC770Sequence *sequence_260;
+    ParticleSpawnerTaskSequence *sequence_260;
 };
 
 extern f32 lbl_80349270;
 extern char particle_spawner_commands[];
-extern s32 object_textures_register(Fn800CC770Route *route);
-extern void object_commands_dispatch(Fn800CC770Task *task, void *resource, s32 mode);
-extern s32 actor_poll_sync_record(Fn800CC770Route *route);
+extern s32 object_textures_register(ParticleSpawnerTaskRoute *route);
+extern void object_commands_dispatch(ParticleSpawnerTaskTask *task, void *resource, s32 mode);
+extern s32 actor_poll_sync_record(ParticleSpawnerTaskRoute *route);
 extern s32 game_rand(void);
-extern void spawner_emit_particles(Fn800CC770Task *task, Fn800CC770Route *route);
-extern void route_task_release_models(Fn800CC770Task *task);
+extern void spawner_emit_particles(ParticleSpawnerTaskTask *task, ParticleSpawnerTaskRoute *route);
+extern void route_task_release_models(ParticleSpawnerTaskTask *task);
 
-void particle_spawner_task(Fn800CC770Task *task) {
-    Fn800CC770Route *route = task->route_24;
-    Fn800CC770Sequence *sequence;
+void particle_spawner_task(ParticleSpawnerTaskTask *task) {
+    ParticleSpawnerTaskRoute *route = task->route_24;
+    ParticleSpawnerTaskSequence *sequence;
     s32 result;
 
     switch (task->state_19) {

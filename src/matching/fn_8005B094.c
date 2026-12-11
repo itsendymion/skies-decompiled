@@ -4,60 +4,60 @@ typedef unsigned int u32;
 typedef signed short s16;
 typedef signed int s32;
 
-typedef struct Fn8005B094Settings {
+typedef struct BattleCommandFadeModelTaskSettings {
     u8 pad_00[0x14];
     s16 start_14;
     u8 pad_16[0x02];
     s16 divisor_18;
     u8 pad_1A[0x02];
     u8 target_1C;
-} Fn8005B094Settings;
+} BattleCommandFadeModelTaskSettings;
 
-typedef struct Fn8005B094Model {
+typedef struct BattleCommandFadeModelTaskModel {
     void *display_00;
     u8 pad_04[0x40];
     u8 mode_44;
     u8 pad_45[0x07];
     u8 *kind_4C;
-} Fn8005B094Model;
+} BattleCommandFadeModelTaskModel;
 
-typedef struct Fn8005B094Object {
+typedef struct BattleCommandFadeModelTaskObject {
     u8 pad_00[0x24];
-    Fn8005B094Model *payload_24;
-} Fn8005B094Object;
+    BattleCommandFadeModelTaskModel *payload_24;
+} BattleCommandFadeModelTaskObject;
 
-typedef struct Fn8005B094Payload {
+typedef struct BattleCommandFadeModelTaskPayload {
     u8 pad_00[0x4C];
     s16 frame_4C;
     u8 alpha_4E;
     u8 pad_4F[0x01];
-    Fn8005B094Object *object_50;
-    Fn8005B094Settings *settings_54;
-} Fn8005B094Payload;
+    BattleCommandFadeModelTaskObject *object_50;
+    BattleCommandFadeModelTaskSettings *settings_54;
+} BattleCommandFadeModelTaskPayload;
 
-typedef struct Fn8005B094Node {
+typedef struct BattleCommandFadeModelTaskNode {
     u8 pad_00[0x18];
     u8 flags_18;
     u8 state_19;
     u8 pad_1A[0x0A];
-    Fn8005B094Payload *payload_24;
-} Fn8005B094Node;
+    BattleCommandFadeModelTaskPayload *payload_24;
+} BattleCommandFadeModelTaskNode;
 
 typedef struct {
     u8 pad_00[0x1C4];
     s32 pending_1C4;
-} Fn8005B094Globals;
+} BattleCommandFadeModelTaskGlobals;
 
-extern Fn8005B094Globals battle_state;
+extern BattleCommandFadeModelTaskGlobals battle_state;
 
 extern void battle_ninja_tree_write_material_word_forward(void *display, u32 colour, u32 mask, s32 mode);
 extern s32 battle_slot_status_bits(u8 kind, s32 flag);
 
-void battle_command_fade_model_task(Fn8005B094Node *node)
+void battle_command_fade_model_task(BattleCommandFadeModelTaskNode *node)
 {
-    Fn8005B094Payload *payload = node->payload_24;
+    BattleCommandFadeModelTaskPayload *payload = node->payload_24;
     u8 *kind = payload->object_50->payload_24->kind_4C;
-    Fn8005B094Settings *settings;
+    BattleCommandFadeModelTaskSettings *settings;
     s16 divisor;
     u8 target;
     s32 alpha;

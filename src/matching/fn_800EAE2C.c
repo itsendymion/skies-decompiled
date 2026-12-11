@@ -10,24 +10,24 @@ typedef struct Vec3f {
     f32 z;
 } Vec3f;
 
-typedef struct Fn800EAE2CNode {
+typedef struct EsahaitiProximityStepNode {
     u8 pad_00[0x24];
     s32 id_24;
     u32 rate_28;
-} Fn800EAE2CNode;
+} EsahaitiProximityStepNode;
 
-typedef struct Fn800EAE2CInner {
+typedef struct EsahaitiProximityStepInner {
     u8 pad_00[0x10];
-    Fn800EAE2CNode *node_10;
+    EsahaitiProximityStepNode *node_10;
     u8 pad_14[0xC];
     void *model_20;
-} Fn800EAE2CInner;
+} EsahaitiProximityStepInner;
 
-typedef struct Fn800EAE2CRoute {
+typedef struct EsahaitiProximityStepRoute {
     u8 pad_000[0x38];
     Vec3f position_38;
     u8 pad_044[0x184];
-    Fn800EAE2CInner *inner_1C8;
+    EsahaitiProximityStepInner *inner_1C8;
     u8 pad_1CC[0x30];
     s16 level_1FC;
     u8 pad_1FE[2];
@@ -40,14 +40,14 @@ typedef struct Fn800EAE2CRoute {
     u8 pad_240[0xC];
     f32 distance_24C;
     f32 scale_250;
-} Fn800EAE2CRoute;
+} EsahaitiProximityStepRoute;
 
-typedef struct Fn800EAE2CObject {
+typedef struct EsahaitiProximityStepObject {
     u8 pad_00[0x38];
     Vec3f position_38;
-} Fn800EAE2CObject;
+} EsahaitiProximityStepObject;
 
-typedef struct Fn800EAE2CEffect {
+typedef struct EsahaitiProximityStepEffect {
     f32 scale_00;
     f32 scale_04;
     u8 pad_08[4];
@@ -56,18 +56,18 @@ typedef struct Fn800EAE2CEffect {
     u32 zero_14;
     void *model_18;
     s16 *frames_1C;
-} Fn800EAE2CEffect;
+} EsahaitiProximityStepEffect;
 
 extern u32 esahaiti_proximity_initialized;
 extern s32 player_script_held;
 extern u32 event_flag_bits[];
 extern u8 game_progress[];
-typedef struct Fn800EAE2CGlobal {
+typedef struct EsahaitiProximityStepGlobal {
     u8 pad_0000[0x15C8];
     s32 paused_15C8;
-} Fn800EAE2CGlobal;
+} EsahaitiProximityStepGlobal;
 
-extern Fn800EAE2CGlobal field_script_state;
+extern EsahaitiProximityStepGlobal field_script_state;
 extern const f32 lbl_803497F0;
 extern const f32 lbl_803497F4;
 extern const f32 lbl_803497F8;
@@ -80,7 +80,7 @@ extern f32 screen_depth_map_range(f32 value);
 extern void sprite_draw_record(void *sprite, s32 frame, s32 mode, f32 depth);
 
 
-static inline void fn_800EAE2C_alarm(Fn800EAE2CRoute *route, s32 limit, s32 modulo, s32 bonus) {
+static inline void fn_800EAE2C_alarm(EsahaitiProximityStepRoute *route, s32 limit, s32 modulo, s32 bonus) {
     if (route->timer_202 > limit - route->delay_206 && field_script_state.paused_15C8 == 0 &&
         player_script_held == 0) {
         route->handle_23C = sound_effect_play(0, 1, 0x26);
@@ -92,8 +92,8 @@ static inline void fn_800EAE2C_alarm(Fn800EAE2CRoute *route, s32 limit, s32 modu
     }
 }
 
-s32 esahaiti_proximity_step(Fn800EAE2CObject *object, Fn800EAE2CRoute *route) {
-    Fn800EAE2CEffect effect;
+s32 esahaiti_proximity_step(EsahaitiProximityStepObject *object, EsahaitiProximityStepRoute *route) {
+    EsahaitiProximityStepEffect effect;
     s16 limits[15] = {6, 6, 6, 6, 1, 1, 1, 1, 1, 3, 3, 3, 3, 3, 3};
     s16 frames[15][10] = {
         {0x54, 0x54, 0, 0, 0, 0, 0x53, 0x53, 0, 0},
@@ -114,7 +114,7 @@ s32 esahaiti_proximity_step(Fn800EAE2CObject *object, Fn800EAE2CRoute *route) {
     };
     Vec3f from;
     Vec3f to;
-    Fn800EAE2CNode *node;
+    EsahaitiProximityStepNode *node;
     u32 bit;
     s32 flagged;
     f32 scale;

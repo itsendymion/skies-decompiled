@@ -1,27 +1,27 @@
 typedef struct {
     int field_0;
     void *field_4;
-} Fn80155B78Entry;
+} ShipPcmStreamPrepareEntry;
 
 typedef struct {
     int words[5];
     char byte_14;
-} SoundPath80155B78;
+} ShipPcmStreamPrepareSoundPath;
 
 extern int ship_pcm_stream_prepare_index;
-extern Fn80155B78Entry ship_pcm_streams[1];
-extern SoundPath80155B78 ship_pcm_stream_path;
+extern ShipPcmStreamPrepareEntry ship_pcm_streams[1];
+extern ShipPcmStreamPrepareSoundPath ship_pcm_stream_path;
 extern char ship_pcm_handle_error[];
 
-extern void *audio_stream_request_mode1_large(int, int, int, int, int, int, SoundPath80155B78 *);
+extern void *audio_stream_request_mode1_large(int, int, int, int, int, int, ShipPcmStreamPrepareSoundPath *);
 extern void sound_request_stop_by_id(void *);
 extern void fn_8025CCF8(char *, ...);
 
 /* Prepares the PCM stream "/SOUND/f71000NNs.p04" (NN = arg0 % 100) in the
  * one-entry ring, replacing any previous handle. Returns 1 on success. */
 int ship_pcm_stream_prepare(int arg0) {
-    SoundPath80155B78 path;
-    Fn80155B78Entry *entry = &ship_pcm_streams[ship_pcm_stream_prepare_index];
+    ShipPcmStreamPrepareSoundPath path;
+    ShipPcmStreamPrepareEntry *entry = &ship_pcm_streams[ship_pcm_stream_prepare_index];
 
     path.words[0] = ship_pcm_stream_path.words[0];
     path.words[1] = ship_pcm_stream_path.words[1];

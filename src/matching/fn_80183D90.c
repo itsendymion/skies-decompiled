@@ -1,7 +1,7 @@
 typedef unsigned char u8;
 typedef unsigned int u32;
 
-typedef struct Fn80183D90Record {
+typedef struct PartyStatusInputRecord {
     u32 field_00;
     u32 field_04;
     u32 field_08;
@@ -12,25 +12,25 @@ typedef struct Fn80183D90Record {
     u8 pad_1C[0x28];
     int field_44;
     int field_48;
-} Fn80183D90Record;
+} PartyStatusInputRecord;
 
-typedef struct Fn80183D90Owner {
+typedef struct PartyStatusInputOwner {
     u8 pad_00[0x24];
-    Fn80183D90Record **slot_24;
-} Fn80183D90Owner;
+    PartyStatusInputRecord **slot_24;
+} PartyStatusInputOwner;
 
-typedef struct Fn80183D90Entry {
+typedef struct PartyStatusInputEntry {
     u8 pad_00[0x24];
     u8 *payload_24;
-} Fn80183D90Entry;
+} PartyStatusInputEntry;
 
-typedef struct Fn80183D90Global {
+typedef struct PartyStatusInputGlobal {
     u8 pad_00[0x10];
-    Fn80183D90Entry *entries[0x100];
-} Fn80183D90Global;
+    PartyStatusInputEntry *entries[0x100];
+} PartyStatusInputGlobal;
 
-extern Fn80183D90Global menu_screen_table;
-extern Fn80183D90Owner *field_menu_root;
+extern PartyStatusInputGlobal menu_screen_table;
+extern PartyStatusInputOwner *field_menu_root;
 extern void *lbl_80347154;
 
 extern const float lbl_8034B1FC;
@@ -51,7 +51,7 @@ int party_status_input(void)
     int i;
     int value;
     int index;
-    Fn80183D90Record *record;
+    PartyStatusInputRecord *record;
     u8 *ui_record;
 
     record = field_menu_root->slot_24[0];

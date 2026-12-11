@@ -3,38 +3,38 @@ typedef signed int s32;
 typedef unsigned char u8;
 typedef unsigned int u32;
 
-typedef struct Fn80020470State {
+typedef struct BattleActorMayStartActionState {
     char pad_00[0x06];
     s16 mode_06;
     char pad_08[0x12C];
     s32 state_134;
     char pad_138[0xB8];
     u32 flags_1F0;
-} Fn80020470State;
+} BattleActorMayStartActionState;
 
-typedef struct Fn80020470Inner {
+typedef struct BattleActorMayStartActionInner {
     char pad_00[0x4C];
-    Fn80020470State *state_4C;
-} Fn80020470Inner;
+    BattleActorMayStartActionState *state_4C;
+} BattleActorMayStartActionInner;
 
-typedef struct Fn80020470Object {
+typedef struct BattleActorMayStartActionObject {
     char pad_00[0x24];
-    Fn80020470Inner *inner_24;
-} Fn80020470Object;
+    BattleActorMayStartActionInner *inner_24;
+} BattleActorMayStartActionObject;
 
-typedef struct Fn80020470Global {
+typedef struct BattleActorMayStartActionGlobal {
     char pad_00[0x68];
     void *resource_68;
     u32 flags_6C;
-} Fn80020470Global;
+} BattleActorMayStartActionGlobal;
 
-extern Fn80020470Global battle_state;
+extern BattleActorMayStartActionGlobal battle_state;
 extern void *lbl_80347394;
-extern s32 battle_actor_pending_bit31_done(Fn80020470Object *object);
+extern s32 battle_actor_pending_bit31_done(BattleActorMayStartActionObject *object);
 
-int battle_actor_may_start_action(Fn80020470Object *object, s16 mode)
+int battle_actor_may_start_action(BattleActorMayStartActionObject *object, s16 mode)
 {
-    Fn80020470State *state = object->inner_24->state_4C;
+    BattleActorMayStartActionState *state = object->inner_24->state_4C;
 
     if (battle_actor_pending_bit31_done(object) == 0) {
         return 0;

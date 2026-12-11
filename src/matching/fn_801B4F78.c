@@ -3,18 +3,18 @@ typedef signed int s32;
 typedef unsigned short u16;
 typedef unsigned int u32;
 
-typedef struct Fn801B4F78Stats {
+typedef struct ShopDrawShipPartDeltasStats {
     s16 id_00;
     s16 category_02;
     s16 unknown_04;
     s16 values_06[8];
     s16 tail_16;
-} Fn801B4F78Stats;
+} ShopDrawShipPartDeltasStats;
 
 __declspec(section ".sdata2") extern const char lbl_8034B914[];
 __declspec(section ".sdata2") extern const char lbl_8034B918[];
 
-extern s32 shop_fill_ship_part_stats(Fn801B4F78Stats *stats, s32 id);
+extern s32 shop_fill_ship_part_stats(ShopDrawShipPartDeltasStats *stats, s32 id);
 extern void text_colour_stack_push(void);
 extern s32 item_category(s32 id);
 extern void text_style_set_colour(u32 color);
@@ -39,8 +39,8 @@ static inline void draw_delta(s16 x, s32 offset, s32 y, s16 delta, s32 format)
 
 void shop_draw_ship_part_deltas(s32 x, s32 y, s16 current, s16 candidate)
 {
-    Fn801B4F78Stats after;
-    Fn801B4F78Stats before;
+    ShopDrawShipPartDeltasStats after;
+    ShopDrawShipPartDeltasStats before;
     s16 delta_0;
     s16 delta_1;
     s16 delta_2;

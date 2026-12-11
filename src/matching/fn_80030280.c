@@ -3,23 +3,23 @@ typedef unsigned int u32;
 typedef signed short s16;
 typedef signed int s32;
 
-typedef struct Fn80030280State {
+typedef struct BattleCharacterReloadModelState {
     s16 mode_00;
     s16 value_02;
-} Fn80030280State;
+} BattleCharacterReloadModelState;
 
-typedef struct Fn80030280Entry {
+typedef struct BattleCharacterReloadModelEntry {
     u8 pad_00[0x24];
-    Fn80030280State *state_24;
-} Fn80030280Entry;
+    BattleCharacterReloadModelState *state_24;
+} BattleCharacterReloadModelEntry;
 
-typedef struct Fn80030280Global {
+typedef struct BattleCharacterReloadModelGlobal {
     u8 pad_00[8];
-    Fn80030280Entry *entry_08;
-} Fn80030280Global;
+    BattleCharacterReloadModelEntry *entry_08;
+} BattleCharacterReloadModelGlobal;
 
-extern Fn80030280Entry *battle_piece_tasks[12];
-extern Fn80030280Global battle_state;
+extern BattleCharacterReloadModelEntry *battle_piece_tasks[12];
+extern BattleCharacterReloadModelGlobal battle_state;
 
 extern int battle_target_is_special_model(s32 target);
 extern void battle_cupil_model_name(char *name);
@@ -60,9 +60,9 @@ void battle_character_reload_model(s32 target)
     s32 resolved;
     char path[0x20];
     char name[0x24];
-    Fn80030280Entry *entry;
+    BattleCharacterReloadModelEntry *entry;
     s16 i;
-    Fn80030280State *state;
+    BattleCharacterReloadModelState *state;
 
     if (battle_target_is_special_model(target) == 0) {
         for (i = 0; i < 12; i++) {

@@ -5,12 +5,12 @@ typedef unsigned char u8;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn80022850Task Fn80022850Task;
-typedef struct Fn80022850Owner Fn80022850Owner;
-typedef struct Fn80022850State Fn80022850State;
-typedef struct Fn80022850Holder Fn80022850Holder;
+typedef struct BattleEnemyCharacterFrameTaskTask BattleEnemyCharacterFrameTaskTask;
+typedef struct BattleEnemyCharacterFrameTaskOwner BattleEnemyCharacterFrameTaskOwner;
+typedef struct BattleEnemyCharacterFrameTaskState BattleEnemyCharacterFrameTaskState;
+typedef struct BattleEnemyCharacterFrameTaskHolder BattleEnemyCharacterFrameTaskHolder;
 
-struct Fn80022850State {
+struct BattleEnemyCharacterFrameTaskState {
     s8 slot_00;
     u8 pad_01[5];
     s16 mode_06;
@@ -21,7 +21,7 @@ struct Fn80022850State {
     u8 pad_1E[0x32];
     u32 flags_50;
     u8 pad_54[0x8C];
-    void (*callback_E0)(Fn80022850Task *task);
+    void (*callback_E0)(BattleEnemyCharacterFrameTaskTask *task);
     s16 field_E4;
     u8 pad_E6[2];
     s16 field_E8;
@@ -37,46 +37,46 @@ struct Fn80022850State {
     u32 field_1DC;
 };
 
-struct Fn80022850Holder {
+struct BattleEnemyCharacterFrameTaskHolder {
     u8 pad_00[0x2C];
     void *source_2C;
 };
 
-struct Fn80022850Owner {
+struct BattleEnemyCharacterFrameTaskOwner {
     u8 pad_00[0x10];
-    Fn80022850Holder *holder_10;
+    BattleEnemyCharacterFrameTaskHolder *holder_10;
     u8 pad_14[8];
     f32 x_1C;
     u8 pad_20[4];
     f32 y_24;
     u8 pad_28[0x24];
-    Fn80022850State *state_4C;
+    BattleEnemyCharacterFrameTaskState *state_4C;
 };
 
-struct Fn80022850Task {
+struct BattleEnemyCharacterFrameTaskTask {
     u8 pad_00[0x18];
     u8 flags_18;
     u8 state_19;
     u8 pad_1A[0xA];
-    Fn80022850Owner *owner_24;
+    BattleEnemyCharacterFrameTaskOwner *owner_24;
 };
 
-extern Fn80022850Task *battle_character_tasks[14];
+extern BattleEnemyCharacterFrameTaskTask *battle_character_tasks[14];
 extern const f32 lbl_803482DC;
 extern const f32 lbl_803482E8;
 extern const f32 lbl_803482EC;
 
 extern void ninja_records_allocate_from_object(void *source, void **records_out);
-extern s16 battle_actor_find_record_with_callback(Fn80022850Owner *owner, s16 mode, s16 value, s8 flag);
+extern s16 battle_actor_find_record_with_callback(BattleEnemyCharacterFrameTaskOwner *owner, s16 mode, s16 value, s8 flag);
 extern f32 battle_character_height_above_position(s8 slot, f32 *scratch);
-extern s32 battle_actor_choose_and_queue_command(Fn80022850Task *task);
+extern s32 battle_actor_choose_and_queue_command(BattleEnemyCharacterFrameTaskTask *task);
 extern void battle_character_remove_from_registry(void *object);
 extern void arena_free_list0_clone(void *value);
 
 /* Index of the task's slot, or of the first free slot, in the task table. */
-static inline s8 find_slot(Fn80022850Task *task, s8 *index)
+static inline s8 find_slot(BattleEnemyCharacterFrameTaskTask *task, s8 *index)
 {
-    Fn80022850Task **walker = battle_character_tasks + *index;
+    BattleEnemyCharacterFrameTaskTask **walker = battle_character_tasks + *index;
 
     for (; *index < 14; ++walker, ++*index) {
         if (*walker == task) {
@@ -90,10 +90,10 @@ static inline s8 find_slot(Fn80022850Task *task, s8 *index)
 }
 
 /* Enter the placement state and return the reloaded owner. */
-static inline Fn80022850Owner *prepare_slot(Fn80022850Task *task, s8 *index)
+static inline BattleEnemyCharacterFrameTaskOwner *prepare_slot(BattleEnemyCharacterFrameTaskTask *task, s8 *index)
 {
-    Fn80022850Owner *current;
-    Fn80022850State *place;
+    BattleEnemyCharacterFrameTaskOwner *current;
+    BattleEnemyCharacterFrameTaskState *place;
 
     *index = 0;
     task->state_19 = 1;
@@ -108,16 +108,16 @@ static inline Fn80022850Owner *prepare_slot(Fn80022850Task *task, s8 *index)
     return current;
 }
 
-void battle_enemy_character_frame_task(Fn80022850Task *task)
+void battle_enemy_character_frame_task(BattleEnemyCharacterFrameTaskTask *task)
 {
-    Fn80022850Owner *owner = task->owner_24;
-    Fn80022850State *state = owner->state_4C;
+    BattleEnemyCharacterFrameTaskOwner *owner = task->owner_24;
+    BattleEnemyCharacterFrameTaskState *state = owner->state_4C;
     s8 i;
     s8 column;
     s8 row;
     s16 result;
-    Fn80022850Owner *current;
-    Fn80022850State *fresh;
+    BattleEnemyCharacterFrameTaskOwner *current;
+    BattleEnemyCharacterFrameTaskState *fresh;
     f32 scratch[4];
 
     switch (task->state_19) {

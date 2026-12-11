@@ -4,17 +4,17 @@ typedef signed short s16;
 typedef unsigned char u8;
 typedef unsigned int u32;
 
-typedef struct Fn8014093CRecord {
+typedef struct ShipCommandRecordsDecodeRecord {
     s16 type;
     s16 value;
-} Fn8014093CRecord;
+} ShipCommandRecordsDecodeRecord;
 
 extern u8 *ship_party_record(void);
 
 void ship_command_records_decode(void *arg0, s32 arg1, u32 *arg2, u32 *arg3)
 {
     s32 enabled;
-    Fn8014093CRecord *record;
+    ShipCommandRecordsDecodeRecord *record;
     u32 *out0;
     u32 *out1;
     s32 index;
@@ -38,7 +38,7 @@ void ship_command_records_decode(void *arg0, s32 arg1, u32 *arg2, u32 *arg3)
         return;
     }
 
-    record = (Fn8014093CRecord *)arg0;
+    record = (ShipCommandRecordsDecodeRecord *)arg0;
     out0 = arg2;
     out1 = arg3;
     index = 0;

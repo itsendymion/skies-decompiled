@@ -2,30 +2,30 @@ typedef unsigned char u8;
 typedef signed int s32;
 typedef float f32;
 
-typedef struct Fn801B5EA8Payload24 {
+typedef struct ShopEquipmentDetailWindowTaskPayload24 {
     u8 mode;
-} Fn801B5EA8Payload24;
+} ShopEquipmentDetailWindowTaskPayload24;
 
-typedef struct Fn801B5EA8Payload28 {
+typedef struct ShopEquipmentDetailWindowTaskPayload28 {
     f32 field_00;
     f32 field_04;
-} Fn801B5EA8Payload28;
+} ShopEquipmentDetailWindowTaskPayload28;
 
-typedef struct Fn801B5EA8Task {
+typedef struct ShopEquipmentDetailWindowTaskTask {
     char pad_00[0x18];
     u8 flags18;
     u8 state19;
     char pad_1a[0xa];
-    Fn801B5EA8Payload24 *payload24;
-    Fn801B5EA8Payload28 *payload28;
-} Fn801B5EA8Task;
+    ShopEquipmentDetailWindowTaskPayload24 *payload24;
+    ShopEquipmentDetailWindowTaskPayload28 *payload28;
+} ShopEquipmentDetailWindowTaskTask;
 
 extern const f32 lbl_8034B878;
 extern const f32 lbl_8034B8B4;
 extern char lbl_803082D0[];
 extern char lbl_802B6DD0[];
 
-extern void panel_record_step(Fn801B5EA8Payload28 *payload);
+extern void panel_record_step(ShopEquipmentDetailWindowTaskPayload28 *payload);
 extern void menu_sprites_draw_run(
     void *arg0,
     void *arg1,
@@ -37,12 +37,12 @@ extern void menu_sprites_draw_run(
 extern f32 text_style_get_depth(void);
 extern void text_colour_stack_push(void);
 extern void text_style_set_colour(s32 arg0);
-extern void shop_draw_equipment_detail_text(Fn801B5EA8Task *task);
+extern void shop_draw_equipment_detail_text(ShopEquipmentDetailWindowTaskTask *task);
 extern void text_style_set_depth(f32 arg0);
 extern void text_colour_stack_pop(s32 arg0);
-extern void panel_record_empty_stub(Fn801B5EA8Task *task);
+extern void panel_record_empty_stub(ShopEquipmentDetailWindowTaskTask *task);
 
-void shop_equipment_detail_window_task(Fn801B5EA8Task *self) {
+void shop_equipment_detail_window_task(ShopEquipmentDetailWindowTaskTask *self) {
     f32 saved;
 
     switch (self->state19) {

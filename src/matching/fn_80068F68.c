@@ -1,43 +1,43 @@
 typedef signed char s8;
 typedef signed short s16;
 
-typedef struct State80068F68 {
+typedef struct BattleActionHoldTargetState {
     unsigned char pad_00[0x3C];
     int resource_value;
     unsigned char pad_40[4];
     s16 value;
-} State80068F68;
+} BattleActionHoldTargetState;
 
-typedef struct Object80068F68 {
+typedef struct BattleActionHoldTargetObject {
     unsigned char pad_00[0x24];
-    State80068F68 *state;
-} Object80068F68;
+    BattleActionHoldTargetState *state;
+} BattleActionHoldTargetObject;
 
-typedef struct Slot80068F68 {
+typedef struct BattleActionHoldTargetSlot {
     unsigned char pad_00[6];
     s16 resource;
     unsigned char pad_08[0x18];
-} Slot80068F68;
+} BattleActionHoldTargetSlot;
 
-typedef struct Resource80068F68 {
+typedef struct BattleActionHoldTargetResource {
     unsigned char pad_00[0x18];
     s16 value;
     unsigned char pad_1A[0xA];
-} Resource80068F68;
+} BattleActionHoldTargetResource;
 
-typedef struct Data80068F68 {
+typedef struct BattleActionHoldTargetData {
     unsigned char pad_00[0x1C];
     int flags;
-} Data80068F68;
+} BattleActionHoldTargetData;
 
-extern Slot80068F68 battle_command_records[];
-extern Object80068F68 *battle_piece_tasks[];
-extern Data80068F68 *battle_members[];
-extern Resource80068F68 enemy_moves[];
+extern BattleActionHoldTargetSlot battle_command_records[];
+extern BattleActionHoldTargetObject *battle_piece_tasks[];
+extern BattleActionHoldTargetData *battle_members[];
+extern BattleActionHoldTargetResource enemy_moves[];
 
 void battle_action_hold_target(s16 slot, s16 index, int unused2, s8 value)
 {
-    Resource80068F68 *resource =
+    BattleActionHoldTargetResource *resource =
         &enemy_moves[(s16)(battle_command_records[slot].resource + 0x24)];
 
     battle_piece_tasks[slot]->state->value = value;

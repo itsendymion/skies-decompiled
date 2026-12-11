@@ -3,14 +3,14 @@ typedef unsigned short u16;
 typedef unsigned char u8;
 typedef float f32;
 
-typedef struct Fn800971C4State {
+typedef struct CameraRequestSetScalar54State {
     u8 pad0[0x2];
     s16 flags;
     u8 pad4[0x50];
     f32 scalar;
-} Fn800971C4State;
+} CameraRequestSetScalar54State;
 
-extern Fn800971C4State camera_request;
+extern CameraRequestSetScalar54State camera_request;
 
 /* Request setter on camera_request (see camera_view_request_start): scalar at +0x54, option bit 0x100. */
 void camera_request_set_scalar54(f32 scalar) {

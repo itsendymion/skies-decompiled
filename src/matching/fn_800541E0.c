@@ -4,43 +4,43 @@ typedef unsigned int u32;
 typedef signed short s16;
 typedef signed int s32;
 
-typedef struct Fn800541E0State {
+typedef struct BattleCommandAreaEffectTaskState {
     char pad_00[4];
     u8 type_04;
     char pad_05[0x55];
     u8 index_5A;
     char pad_5B[0x91];
     s32 flags_EC;
-} Fn800541E0State;
+} BattleCommandAreaEffectTaskState;
 
-typedef struct Fn800541E0StateHolder {
+typedef struct BattleCommandAreaEffectTaskStateHolder {
     char pad_00[0x4C];
-    Fn800541E0State *state_4C;
-} Fn800541E0StateHolder;
+    BattleCommandAreaEffectTaskState *state_4C;
+} BattleCommandAreaEffectTaskStateHolder;
 
-typedef struct Fn800541E0ObjectInner {
+typedef struct BattleCommandAreaEffectTaskObjectInner {
     char pad_00[0x4C];
-    Fn800541E0State *state_4C;
-} Fn800541E0ObjectInner;
+    BattleCommandAreaEffectTaskState *state_4C;
+} BattleCommandAreaEffectTaskObjectInner;
 
-typedef struct Fn800541E0Object {
+typedef struct BattleCommandAreaEffectTaskObject {
     char pad_00[0x24];
-    Fn800541E0ObjectInner *inner_24;
-} Fn800541E0Object;
+    BattleCommandAreaEffectTaskObjectInner *inner_24;
+} BattleCommandAreaEffectTaskObject;
 
-typedef struct Fn800541E0Payload {
+typedef struct BattleCommandAreaEffectTaskPayload {
     s16 cursor_00;
     s16 values_02[8];
     u8 count_12;
     u8 pad_13;
     s8 index_14;
     char pad_15[3];
-    Fn800541E0Object *object_18;
+    BattleCommandAreaEffectTaskObject *object_18;
     char pad_1C[4];
-    struct Fn800541E0Resource *resource_20;
-} Fn800541E0Payload;
+    struct BattleCommandAreaEffectTaskResource *resource_20;
+} BattleCommandAreaEffectTaskPayload;
 
-typedef struct Fn800541E0Resource {
+typedef struct BattleCommandAreaEffectTaskResource {
     char pad_00[6];
     s16 flags_06;
     char pad_08[8];
@@ -52,17 +52,17 @@ typedef struct Fn800541E0Resource {
     char pad_1C[4];
     s16 x_20;
     s16 y_22;
-} Fn800541E0Resource;
+} BattleCommandAreaEffectTaskResource;
 
-typedef struct Fn800541E0Task {
+typedef struct BattleCommandAreaEffectTaskTask {
     char pad_00[0x18];
     u8 flags_18;
     u8 state_19;
     char pad_1A[0xA];
-    Fn800541E0Payload *payload_24;
-} Fn800541E0Task;
+    BattleCommandAreaEffectTaskPayload *payload_24;
+} BattleCommandAreaEffectTaskTask;
 
-typedef struct Fn800541E0Globals {
+typedef struct BattleCommandAreaEffectTaskGlobals {
     char pad_00[0xC];
     void *field_0C;
     char pad_10[0x170];
@@ -71,22 +71,22 @@ typedef struct Fn800541E0Globals {
     s32 count_1C4;
     u32 flags_1C8;
     u32 flags_1CC;
-} Fn800541E0Globals;
+} BattleCommandAreaEffectTaskGlobals;
 
-extern Fn800541E0Globals battle_state;
-extern Fn800541E0Object *battle_character_find_by_id_or_first(s8 index);
-extern u8 battle_grid_collect_rectangle(Fn800541E0Object *object, s16 *values, s8 x,
+extern BattleCommandAreaEffectTaskGlobals battle_state;
+extern BattleCommandAreaEffectTaskObject *battle_character_find_by_id_or_first(s8 index);
+extern u8 battle_grid_collect_rectangle(BattleCommandAreaEffectTaskObject *object, s16 *values, s8 x,
                       s8 y, s32 zero, s8 enabled);
-extern void battle_match_dispatch_list_nodes(Fn800541E0Object *object, s16 x, s16 y,
+extern void battle_match_dispatch_list_nodes(BattleCommandAreaEffectTaskObject *object, s16 x, s16 y,
                         void *field_0C, void *field_180);
-extern void battle_object_prepare_update(Fn800541E0Object *object, s16 x, s16 y, s32 one);
-extern void battle_character_finish_history_entry(Fn800541E0State *state);
+extern void battle_object_prepare_update(BattleCommandAreaEffectTaskObject *object, s16 x, s16 y, s32 one);
+extern void battle_character_finish_history_entry(BattleCommandAreaEffectTaskState *state);
 
-void battle_command_area_effect_task(Fn800541E0Task *task)
+void battle_command_area_effect_task(BattleCommandAreaEffectTaskTask *task)
 {
     s8 enabled = 0;
-    Fn800541E0Payload *payload = task->payload_24;
-    Fn800541E0State *state = payload->object_18->inner_24->state_4C;
+    BattleCommandAreaEffectTaskPayload *payload = task->payload_24;
+    BattleCommandAreaEffectTaskState *state = payload->object_18->inner_24->state_4C;
 
     switch (task->state_19) {
     case 0:
@@ -94,7 +94,7 @@ void battle_command_area_effect_task(Fn800541E0Task *task)
         state->flags_EC |= 0x00040000;
         payload->index_14 = state->type_04;
         {
-            Fn800541E0Resource *resource = payload->resource_20;
+            BattleCommandAreaEffectTaskResource *resource = payload->resource_20;
             if ((resource->flags_10 & 0x00004000) != 0) {
                 enabled = 1;
             }
@@ -108,7 +108,7 @@ void battle_command_area_effect_task(Fn800541E0Task *task)
     case 2:
         if (payload->resource_20->min_14 < payload->resource_20->max_16) {
             if (payload->cursor_00 >= payload->resource_20->min_14) {
-                Fn800541E0Object *object = battle_character_find_by_id_or_first(payload->index_14);
+                BattleCommandAreaEffectTaskObject *object = battle_character_find_by_id_or_first(payload->index_14);
                 battle_match_dispatch_list_nodes(object, payload->resource_20->x_18,
                             payload->resource_20->y_1A,
                             battle_state.field_0C,
@@ -124,10 +124,10 @@ void battle_command_area_effect_task(Fn800541E0Task *task)
 
     case 3:
         if (payload->cursor_00 == payload->resource_20->max_16) {
-            Fn800541E0State *object_state = state;
+            BattleCommandAreaEffectTaskState *object_state = state;
             s16 i = 0;
             while (i < (s8)payload->count_12) {
-                Fn800541E0Object *object =
+                BattleCommandAreaEffectTaskObject *object =
                     battle_character_find_by_id_or_first((s8)payload->values_02[i]);
                 if ((payload->resource_20->flags_10 & 0x00008000) == 0) {
                     battle_match_dispatch_list_nodes(object, payload->resource_20->x_18,

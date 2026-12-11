@@ -3,7 +3,7 @@ typedef signed short s16;
 typedef signed int s32;
 typedef unsigned int u32;
 
-typedef struct Fn80021EB8State {
+typedef struct BattleActorResolveModeChangeState {
     char pad_00[0x4];
     u8 field_04;
     char pad_05[0x1];
@@ -23,26 +23,26 @@ typedef struct Fn80021EB8State {
     u32 flags_EC;
     char pad_F0[0x44];
     s32 field_134;
-} Fn80021EB8State;
+} BattleActorResolveModeChangeState;
 
-typedef struct Fn80021EB8Owner {
+typedef struct BattleActorResolveModeChangeOwner {
     char pad_00[0x4C];
-    Fn80021EB8State *state_4C;
-} Fn80021EB8Owner;
+    BattleActorResolveModeChangeState *state_4C;
+} BattleActorResolveModeChangeOwner;
 
-typedef struct Fn80021EB8Object {
+typedef struct BattleActorResolveModeChangeObject {
     char pad_00[0x24];
-    Fn80021EB8Owner *owner_24;
-} Fn80021EB8Object;
+    BattleActorResolveModeChangeOwner *owner_24;
+} BattleActorResolveModeChangeObject;
 
-extern int battle_actor_may_start_action(Fn80021EB8Object *object, s16 mode);
-extern s16 battle_actor_find_record_with_callback(Fn80021EB8Owner *owner, s16 mode, s16 sentinel,
+extern int battle_actor_may_start_action(BattleActorResolveModeChangeObject *object, s16 mode);
+extern s16 battle_actor_find_record_with_callback(BattleActorResolveModeChangeOwner *owner, s16 mode, s16 sentinel,
                        int arg3);
 
-s32 battle_actor_resolve_mode_change(Fn80021EB8Object *object)
+s32 battle_actor_resolve_mode_change(BattleActorResolveModeChangeObject *object)
 {
-    Fn80021EB8Owner *owner = object->owner_24;
-    Fn80021EB8State *state = owner->state_4C;
+    BattleActorResolveModeChangeOwner *owner = object->owner_24;
+    BattleActorResolveModeChangeState *state = owner->state_4C;
     s16 mode = 2;
     s16 sentinel = -1;
     s16 result;

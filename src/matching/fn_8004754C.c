@@ -5,34 +5,34 @@ typedef signed int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn8004754CVector { f32 x; f32 y; f32 z; } Fn8004754CVector;
-typedef struct Fn8004754CVertex { f32 x; f32 y; f32 z; } Fn8004754CVertex;
-typedef struct Fn8004754CState {
+typedef struct BattleDrawWavyLineVector { f32 x; f32 y; f32 z; } BattleDrawWavyLineVector;
+typedef struct BattleDrawWavyLineVertex { f32 x; f32 y; f32 z; } BattleDrawWavyLineVertex;
+typedef struct BattleDrawWavyLineState {
     f32 start_x; f32 start_y; f32 start_z;
     f32 end_x; f32 end_y; f32 end_z;
     s16 field_18; u8 reserved_1a[2]; u32 field_1c; u32 flags20; f32 field_24;
     s16 count28; u16 field_2a; f32 field_2c; u32 field_30;
     u8 padding_34[4]; f32 field_38; f32 field_3c; u8 color40;
-    s16 angle42; Fn8004754CVertex *vertices44;
-} Fn8004754CState;
-typedef struct Fn8004754CColor { u8 alpha, red, green, blue; } Fn8004754CColor;
-typedef struct Fn8004754CRecord {
+    s16 angle42; BattleDrawWavyLineVertex *vertices44;
+} BattleDrawWavyLineState;
+typedef struct BattleDrawWavyLineColor { u8 alpha, red, green, blue; } BattleDrawWavyLineColor;
+typedef struct BattleDrawWavyLineRecord {
     u8 kind; u8 reserved_01[3];
-    Fn8004754CVector first, second;
+    BattleDrawWavyLineVector first, second;
     u8 reserved_1c[0x0c];
     f32 width, height;
     u32 reserved_30;
     s16 material; u16 reserved_36;
     u32 flags;
-    Fn8004754CColor colors[4];
+    BattleDrawWavyLineColor colors[4];
     u32 resource;
-} Fn8004754CRecord;
+} BattleDrawWavyLineRecord;
 
-extern void battle_camera_project_distance_signed(Fn8004754CVector *, Fn8004754CState *, f32 *, f32, f32);
+extern void battle_camera_project_distance_signed(BattleDrawWavyLineVector *, BattleDrawWavyLineState *, f32 *, f32, f32);
 extern void draw_context_init_default(void *);
 extern int draw_context_push(void *);
 extern f32 angle_sine_16bit(int);
-extern void battle_draw_record_quad(Fn8004754CRecord *);
+extern void battle_draw_record_quad(BattleDrawWavyLineRecord *);
 extern void battle_character_pop_draw_context(void);
 extern void *memset(void *, int, unsigned long);
 extern void battle_vector_copy(const void *, void *);
@@ -41,11 +41,11 @@ extern const f32 lbl_803486BC;
 extern const f32 lbl_803486C0;
 
 #pragma fp_contract on
-void battle_draw_wavy_line(Fn8004754CState *state)
+void battle_draw_wavy_line(BattleDrawWavyLineState *state)
 {
-    Fn8004754CVector position;
-    Fn8004754CVector result;
-    Fn8004754CRecord record;
+    BattleDrawWavyLineVector position;
+    BattleDrawWavyLineVector result;
+    BattleDrawWavyLineRecord record;
     u32 query[10];
     u16 i;
     u16 color_index;

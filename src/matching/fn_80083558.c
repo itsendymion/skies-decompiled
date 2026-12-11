@@ -3,26 +3,26 @@ typedef signed char s8;
 typedef signed short s16;
 typedef signed int s32;
 
-typedef struct Fn80083558Shape {
+typedef struct BattlePieceTouchesShape {
     u8 pad_00[0xAC];
     s8 width_AC;
     s8 height_AD;
-} Fn80083558Shape;
+} BattlePieceTouchesShape;
 
-typedef struct Fn80083558Piece {
+typedef struct BattlePieceTouchesPiece {
     s16 index_00;
     u8 pad_02[0x06];
-    Fn80083558Shape *shape_08;
+    BattlePieceTouchesShape *shape_08;
     s8 x_0C;
     s8 y_0D;
-} Fn80083558Piece;
+} BattlePieceTouchesPiece;
 
-typedef struct Fn80083558Object {
+typedef struct BattlePieceTouchesObject {
     u8 pad_00[0x24];
-    Fn80083558Piece *piece_24;
-} Fn80083558Object;
+    BattlePieceTouchesPiece *piece_24;
+} BattlePieceTouchesObject;
 
-extern Fn80083558Object *battle_piece_tasks[];
+extern BattlePieceTouchesObject *battle_piece_tasks[];
 extern s8 *board_grid;
 
 /* Returns 1 when piece otherIndex's marker (0x50 + otherIndex) occupies a cell of the one-cell ring around piece
@@ -31,7 +31,7 @@ extern s8 *board_grid;
  * the scan position only advances after an in-range cell (retail behaviour). */
 s32 battle_piece_touches(s32 index, s32 otherIndex)
 {
-    Fn80083558Piece *piece;
+    BattlePieceTouchesPiece *piece;
     u8 key;
     u8 x;
     u8 y;

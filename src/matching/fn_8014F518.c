@@ -3,7 +3,7 @@ typedef signed short s16;
 typedef signed int s32;
 typedef float f32;
 
-typedef struct Fn8014F518Self {
+typedef struct ShipRecordClassifySlotsSelf {
     s8 slots[0xE];
     char pad_0E[0x2];
     s16 side;
@@ -18,7 +18,7 @@ typedef struct Fn8014F518Self {
     s8 flag;
     char pad_2A[0x2];
     s32 selected;
-} Fn8014F518Self;
+} ShipRecordClassifySlotsSelf;
 
 extern const f32 lbl_8034A7DC;
 
@@ -28,7 +28,7 @@ extern s32 ship_pick_slot_facing_farthest(s32 arg0, s32 arg1);
 extern void ship_owner_mark_output_pending(s32 arg0, s32 arg1);
 extern void ship_hit_cells_set_selector(s32 arg0, s32 arg1);
 
-void ship_record_classify_slots(Fn8014F518Self *self) {
+void ship_record_classify_slots(ShipRecordClassifySlotsSelf *self) {
     s32 i;
     s32 first;
     s32 count;

@@ -4,28 +4,28 @@ typedef unsigned short u16;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn8009D994Resource {
+typedef struct EffectObjectDrawOffsetResource {
     u32 pad_00;
     u32 count_04;
-} Fn8009D994Resource;
+} EffectObjectDrawOffsetResource;
 
-typedef struct Fn8009D994Entry {
+typedef struct EffectObjectDrawOffsetEntry {
     u32 value_00;
     u32 value_04;
     u32 value_08;
-} Fn8009D994Entry;
+} EffectObjectDrawOffsetEntry;
 
-typedef struct Fn8009D994Pair {
+typedef struct EffectObjectDrawOffsetPair {
     u32 entry;
     u32 resource;
-} Fn8009D994Pair;
+} EffectObjectDrawOffsetPair;
 
-typedef struct Fn8009D994Payload {
+typedef struct EffectObjectDrawOffsetPayload {
     char pad_000[0x1A0];
     u32 active_1A0;
-} Fn8009D994Payload;
+} EffectObjectDrawOffsetPayload;
 
-typedef struct Fn8009D994Object {
+typedef struct EffectObjectDrawOffsetObject {
     char pad_000[0x1C];
     f32 field_01C;
     char pad_020[0x18];
@@ -34,10 +34,10 @@ typedef struct Fn8009D994Object {
     f32 vector_050[3];
     char pad_05C[0x88];
     u32 handle_0E4;
-    Fn8009D994Resource *resource_0E8;
+    EffectObjectDrawOffsetResource *resource_0E8;
     u32 value_0EC;
     char pad_0F0[0x10];
-    Fn8009D994Entry *table_100;
+    EffectObjectDrawOffsetEntry *table_100;
     char pad_104[0x72];
     u16 flags_176;
     char pad_178[0x0C];
@@ -48,23 +48,23 @@ typedef struct Fn8009D994Object {
     char pad_194[0x04];
     s32 done_198;
     char pad_19C[0x2C];
-    struct Fn8009D994Context *context_1C8;
+    struct EffectObjectDrawOffsetContext *context_1C8;
     char pad_1CC[0x0C];
-    Fn8009D994Payload *payload_1D8;
-} Fn8009D994Object;
+    EffectObjectDrawOffsetPayload *payload_1D8;
+} EffectObjectDrawOffsetObject;
 
-typedef struct Fn8009D994ContextEntry {
+typedef struct EffectObjectDrawOffsetContextEntry {
     s32 value_00;
     char pad_04[0x0C];
     u32 value_10;
     char pad_14[0x04];
     u32 value_18;
-} Fn8009D994ContextEntry;
+} EffectObjectDrawOffsetContextEntry;
 
-typedef struct Fn8009D994Context {
+typedef struct EffectObjectDrawOffsetContext {
     char pad_00[0x10];
-    Fn8009D994ContextEntry *entry_10;
-} Fn8009D994Context;
+    EffectObjectDrawOffsetContextEntry *entry_10;
+} EffectObjectDrawOffsetContext;
 
 extern const f32 lbl_80348D70;
 extern const f32 lbl_80348D74;
@@ -82,9 +82,9 @@ extern void model_draw_with_motions(s32 flags, u32 handle, void *resource, u32 v
 extern void model_draw_with_staged_command(u16 flags, u32 handle);
 extern void draw_context_pop(s32 mode);
 extern void render_matrix_pop(void);
-extern void effect_object_draw_context_push(Fn8009D994Object *object);
+extern void effect_object_draw_context_push(EffectObjectDrawOffsetObject *object);
 
-static inline void advance_frame(Fn8009D994Object *object) {
+static inline void advance_frame(EffectObjectDrawOffsetObject *object) {
     object->frame_18C += object->step_190;
     if (lbl_80348D70 > object->step_190) {
         if (lbl_80348D70 > object->frame_18C) {
@@ -99,7 +99,7 @@ static inline void advance_frame(Fn8009D994Object *object) {
     }
 }
 
-static inline void update_frame(Fn8009D994Object *object) {
+static inline void update_frame(EffectObjectDrawOffsetObject *object) {
     if (object->resource_0E8 != 0) {
         advance_frame(object);
     } else {
@@ -107,9 +107,9 @@ static inline void update_frame(Fn8009D994Object *object) {
     }
 }
 
-void effect_object_draw_offset(Fn8009D994Object *object, s32 index, u32 resource) {
-    Fn8009D994Payload *payload;
-    Fn8009D994ContextEntry *entry;
+void effect_object_draw_offset(EffectObjectDrawOffsetObject *object, s32 index, u32 resource) {
+    EffectObjectDrawOffsetPayload *payload;
+    EffectObjectDrawOffsetContextEntry *entry;
     s32 active;
 
     payload = object->payload_1D8;
@@ -137,7 +137,7 @@ update:
 
 render:
     if (object->table_100 != 0) {
-        Fn8009D994Pair pair;
+        EffectObjectDrawOffsetPair pair;
         pair.resource = resource;
         pair.entry = object->table_100->value_00 + index * 12;
         render_texture_select_list(&pair);

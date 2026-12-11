@@ -4,21 +4,21 @@ typedef unsigned int u32;
 typedef signed int s32;
 typedef float f32;
 
-typedef struct Fn8010F648Owner Fn8010F648Owner;
-typedef struct Fn8010F648Object Fn8010F648Object;
-typedef struct Fn8010F648List Fn8010F648List;
-typedef struct Fn8010F648Group Fn8010F648Group;
-typedef struct Fn8010F648Ship Fn8010F648Ship;
-typedef struct Fn8010F648Resource Fn8010F648Resource;
+typedef struct CarriedObjectRouteTaskOwner CarriedObjectRouteTaskOwner;
+typedef struct CarriedObjectRouteTaskObject CarriedObjectRouteTaskObject;
+typedef struct CarriedObjectRouteTaskList CarriedObjectRouteTaskList;
+typedef struct CarriedObjectRouteTaskGroup CarriedObjectRouteTaskGroup;
+typedef struct CarriedObjectRouteTaskShip CarriedObjectRouteTaskShip;
+typedef struct CarriedObjectRouteTaskResource CarriedObjectRouteTaskResource;
 
-struct Fn8010F648Owner {
+struct CarriedObjectRouteTaskOwner {
     u8 pad_00[0x19];
     u8 state_19;
     u8 pad_1A[0x0A];
-    Fn8010F648Object *child_24;
+    CarriedObjectRouteTaskObject *child_24;
 };
 
-struct Fn8010F648List {
+struct CarriedObjectRouteTaskList {
     s32 count_00;
     u8 pad_04[0x20];
     s32 value_24;
@@ -28,16 +28,16 @@ struct Fn8010F648List {
     s32 value_34;
 };
 
-struct Fn8010F648Group {
+struct CarriedObjectRouteTaskGroup {
     u8 pad_00[0x10];
-    Fn8010F648List *list_10;
+    CarriedObjectRouteTaskList *list_10;
     u8 pad_14[0x30];
     f32 x_44;
     f32 y_48;
     f32 z_4C;
 };
 
-struct Fn8010F648Object {
+struct CarriedObjectRouteTaskObject {
     u8 pad_000[0x38];
     f32 x_038;
     f32 y_03C;
@@ -53,15 +53,15 @@ struct Fn8010F648Object {
     u8 pad_17C[0x40];
     void *resource_1BC;
     u8 pad_1C0[0x8];
-    Fn8010F648Group *group_1C8;
+    CarriedObjectRouteTaskGroup *group_1C8;
 };
 
-struct Fn8010F648Ship {
+struct CarriedObjectRouteTaskShip {
     u8 pad_00[0x24];
-    Fn8010F648Object *route_24;
+    CarriedObjectRouteTaskObject *route_24;
 };
 
-struct Fn8010F648Resource {
+struct CarriedObjectRouteTaskResource {
     u8 pad_00[0x1C];
     void *position_1C;
     u8 pad_20[4];
@@ -72,24 +72,24 @@ extern const char lbl_802B30FC[];
 extern u32 event_flag_bits[];
 extern const f32 lbl_80349DA8;
 
-extern Fn8010F648Ship *field_record_spawned_object(u32 key);
+extern CarriedObjectRouteTaskShip *field_record_spawned_object(u32 key);
 extern void debug_print_compiled_out(const char *format, ...);
 extern void texture_cache_register_list(void *resource);
 extern void *collision_resource_find(u16 first, u16 second);
-extern void actor_script_state_create(Fn8010F648Owner *owner);
-extern s32 script_actor_step(Fn8010F648Object *child);
-extern void actor_script_state_free(Fn8010F648Object *child);
-extern void field_object_release_model(Fn8010F648Owner *owner);
+extern void actor_script_state_create(CarriedObjectRouteTaskOwner *owner);
+extern s32 script_actor_step(CarriedObjectRouteTaskObject *child);
+extern void actor_script_state_free(CarriedObjectRouteTaskObject *child);
+extern void field_object_release_model(CarriedObjectRouteTaskOwner *owner);
 extern void texture_cache_release_list(void *resource, s32 mode);
 extern void collision_list_update_world(void *resource);
 
-void carried_object_route_task(Fn8010F648Owner *owner)
+void carried_object_route_task(CarriedObjectRouteTaskOwner *owner)
 {
-    Fn8010F648Object *route;
-    Fn8010F648Object *child;
-    Fn8010F648Ship *ship;
-    Fn8010F648List *list;
-    Fn8010F648Resource *resource;
+    CarriedObjectRouteTaskObject *route;
+    CarriedObjectRouteTaskObject *child;
+    CarriedObjectRouteTaskShip *ship;
+    CarriedObjectRouteTaskList *list;
+    CarriedObjectRouteTaskResource *resource;
     s32 id;
     s32 enabled;
     f32 value;

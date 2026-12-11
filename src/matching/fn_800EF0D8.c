@@ -1,13 +1,13 @@
 typedef unsigned char u8;
 typedef signed int s32;
 
-typedef struct Fn800EF0D8Map {
+typedef struct WorldmapGridEdgesBuildMap {
     u8 pad_00[0x74];
     u8 edges_74[12][14][4];
-} Fn800EF0D8Map;
+} WorldmapGridEdgesBuildMap;
 
 extern u8 worldmap_screen_cells_open[12][14];
-extern Fn800EF0D8Map *worldmap_screen_state;
+extern WorldmapGridEdgesBuildMap *worldmap_screen_state;
 
 /* Pass 2: turn one cell's four accumulated neighbour flag bytes into edge kinds. */
 static inline void decode_cell_edges(s32 row, s32 col)

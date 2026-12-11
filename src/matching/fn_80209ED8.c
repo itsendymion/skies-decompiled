@@ -5,15 +5,15 @@ typedef unsigned short u16;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn80209ED8Object {
+typedef struct ScriptCmdPostObjectTag2bObject {
     u32 state;
     u8 pad_04[0x14];
     u16 identifier;
     u8 pad_1A[2];
     f32 value;
-} Fn80209ED8Object;
+} ScriptCmdPostObjectTag2bObject;
 
-typedef struct Fn80209ED8State {
+typedef struct ScriptCmdPostObjectTag2bState {
     u8 pad_00[8];
     s32 handle;
     u8 pad_0C[4];
@@ -24,31 +24,31 @@ typedef struct Fn80209ED8State {
     void *handle_arg1;
     void *handle_arg2;
     void *handle_arg3;
-    Fn80209ED8Object *object;
-} Fn80209ED8State;
+    ScriptCmdPostObjectTag2bObject *object;
+} ScriptCmdPostObjectTag2bState;
 
-typedef struct Fn80209ED8Global {
+typedef struct ScriptCmdPostObjectTag2bGlobal {
     u8 pad_00[8];
     s16 next_id;
-} Fn80209ED8Global;
+} ScriptCmdPostObjectTag2bGlobal;
 
 __declspec(section ".sdata2") extern const f32 lbl_8034C1E0;
 extern char lbl_802D54CC[];
 extern char lbl_802D5544[];
-extern Fn80209ED8Global field_script_state;
+extern ScriptCmdPostObjectTag2bGlobal field_script_state;
 
 extern f32 script_eval_expression(u8 **cursor);
 extern void debug_print_compiled_out(char *format, ...);
-extern Fn80209ED8Object *arena_allocate_counted_list0(u32 count, u32 size);
+extern ScriptCmdPostObjectTag2bObject *arena_allocate_counted_list0(u32 count, u32 size);
 extern s32 field_message_post(void *arg0, void *arg1, void *arg2, void *arg3);
-extern void script_command_post_object(Fn80209ED8State *state, u32 type,
+extern void script_command_post_object(ScriptCmdPostObjectTag2bState *state, u32 type,
                         u32 identifier, u32 tag, u32 instance,
-                        Fn80209ED8Object *object);
+                        ScriptCmdPostObjectTag2bObject *object);
 
-s32 script_cmd_post_object_tag2b(u16 flags, Fn80209ED8State *state)
+s32 script_cmd_post_object_tag2b(u16 flags, ScriptCmdPostObjectTag2bState *state)
 {
     u8 *cursor;
-    Fn80209ED8Object *object;
+    ScriptCmdPostObjectTag2bObject *object;
     s32 value;
     u16 flag_bits;
 

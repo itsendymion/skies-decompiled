@@ -3,16 +3,16 @@ typedef signed short s16;
 typedef signed int s32;
 typedef unsigned char u8;
 
-typedef struct Fn8013A818Member {
+typedef struct ShipPartyMemberShowNameMember {
     char pad_00[0x04];
     s8 slot_04;
-} Fn8013A818Member;
+} ShipPartyMemberShowNameMember;
 
-typedef struct Fn8013A818Row {
+typedef struct ShipPartyMemberShowNameRow {
     char pad_00[0x12];
     s16 id_12;
     char pad_14[0x0E];
-} Fn8013A818Row;
+} ShipPartyMemberShowNameRow;
 
 extern char *ship_part_descriptions[];
 extern char lbl_8034A690[2];
@@ -21,9 +21,9 @@ extern u8 *ship_party_record(void);
 extern void ship_name_caption_set_side(s8 flag);
 extern void ship_name_caption_set_text(char *text);
 
-void ship_party_member_show_name(Fn8013A818Member *member)
+void ship_party_member_show_name(ShipPartyMemberShowNameMember *member)
 {
-    Fn8013A818Row *rows;
+    ShipPartyMemberShowNameRow *rows;
     s32 flag;
     s32 slot;
     char *text = 0;
@@ -31,7 +31,7 @@ void ship_party_member_show_name(Fn8013A818Member *member)
     s32 found;
     s32 index;
 
-    rows = (Fn8013A818Row *)(ship_party_record() + 0x298);
+    rows = (ShipPartyMemberShowNameRow *)(ship_party_record() + 0x298);
     if (member != 0 && rows != 0) {
         slot = member->slot_04;
         flag = slot >= 3;

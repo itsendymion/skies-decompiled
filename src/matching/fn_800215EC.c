@@ -1,26 +1,26 @@
 typedef signed char s8;
 
-typedef struct Fn800215ECState {
+typedef struct BattleCharacterFindByIdState {
     s8 index_00;
-} Fn800215ECState;
+} BattleCharacterFindByIdState;
 
-typedef struct Fn800215ECMiddle {
+typedef struct BattleCharacterFindByIdMiddle {
     char pad_00[0x4C];
-    Fn800215ECState *state_4C;
-} Fn800215ECMiddle;
+    BattleCharacterFindByIdState *state_4C;
+} BattleCharacterFindByIdMiddle;
 
-typedef struct Fn800215ECObject {
+typedef struct BattleCharacterFindByIdObject {
     char pad_00[0x24];
-    Fn800215ECMiddle *middle_24;
-} Fn800215ECObject;
+    BattleCharacterFindByIdMiddle *middle_24;
+} BattleCharacterFindByIdObject;
 
-extern Fn800215ECObject *battle_character_tasks[];
+extern BattleCharacterFindByIdObject *battle_character_tasks[];
 
-Fn800215ECObject *battle_character_find_by_id(s8 index) {
+BattleCharacterFindByIdObject *battle_character_find_by_id(s8 index) {
     s8 i;
 
     for (i = 0; i < 14; i++) {
-        Fn800215ECObject *object = battle_character_tasks[i];
+        BattleCharacterFindByIdObject *object = battle_character_tasks[i];
 
         if (object != 0 && object->middle_24->state_4C->index_00 == index) {
             return battle_character_tasks[i];

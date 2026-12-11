@@ -3,12 +3,12 @@ typedef struct {
     int field_C;
     int field_10;
     unsigned char pad_14[0x3C];
-} Fn801A471CRecord;
+} MemoryCardClearTransferCountersRecord;
 
-extern Fn801A471CRecord lbl_803081CC[];
+extern MemoryCardClearTransferCountersRecord lbl_803081CC[];
 
 void memory_card_clear_transfer_counters(int index) {
-    Fn801A471CRecord *record = &lbl_803081CC[index];
+    MemoryCardClearTransferCountersRecord *record = &lbl_803081CC[index];
 
     record->field_C = 0;
     record->field_10 = 0;

@@ -4,13 +4,13 @@ typedef signed int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn8011F000Vertex {
+typedef struct DiscoveryParticleTaskVertex {
     u8 data[0x40];
-} Fn8011F000Vertex;
+} DiscoveryParticleTaskVertex;
 
-typedef struct Fn8011F000State Fn8011F000State;
+typedef struct DiscoveryParticleTaskState DiscoveryParticleTaskState;
 
-typedef struct Fn8011F000Owner {
+typedef struct DiscoveryParticleTaskOwner {
     u8 pad_000[0x1C];
     f32 value_01C;
     u8 pad_020[0x30];
@@ -24,10 +24,10 @@ typedef struct Fn8011F000Owner {
     u8 pad_184[0x84];
     s16 next_mode_208;
     u8 pad_20A[0x52];
-    Fn8011F000State *state_25C;
-} Fn8011F000Owner;
+    DiscoveryParticleTaskState *state_25C;
+} DiscoveryParticleTaskOwner;
 
-struct Fn8011F000State {
+struct DiscoveryParticleTaskState {
     u32 flags_00;
     s32 kind_04;
     s32 frame_08;
@@ -35,47 +35,47 @@ struct Fn8011F000State {
     s32 count_10;
     s32 value_14;
     s32 pass_18;
-    Fn8011F000Vertex *vertices_1C;
+    DiscoveryParticleTaskVertex *vertices_1C;
     u8 pad_20[0x4];
     s32 vertex_count_24;
     const f32 *keys_28;
     u8 pad_2C[0xC];
     s32 value_38;
     s32 value_3C;
-    Fn8011F000Owner *owner_40;
+    DiscoveryParticleTaskOwner *owner_40;
 };
 
-typedef struct Fn8011F000Link {
+typedef struct DiscoveryParticleTaskLink {
     u8 pad_00[0x8];
-    Fn8011F000Owner *owner_08;
-} Fn8011F000Link;
+    DiscoveryParticleTaskOwner *owner_08;
+} DiscoveryParticleTaskLink;
 
-typedef struct Fn8011F000Task {
+typedef struct DiscoveryParticleTaskTask {
     u8 pad_000[0x1D8];
-    Fn8011F000Link *link_1D8;
-} Fn8011F000Task;
+    DiscoveryParticleTaskLink *link_1D8;
+} DiscoveryParticleTaskTask;
 
-typedef struct Fn8011F000Work {
+typedef struct DiscoveryParticleTaskWork {
     u8 pad_00[0x1C];
-    Fn8011F000State *buffer_1C;
-} Fn8011F000Work;
+    DiscoveryParticleTaskState *buffer_1C;
+} DiscoveryParticleTaskWork;
 
-typedef struct Fn8011F000Context {
+typedef struct DiscoveryParticleTaskContext {
     u32 words[10];
-} Fn8011F000Context;
+} DiscoveryParticleTaskContext;
 
 extern const f32 lbl_802B3200[5];
 extern const f32 lbl_8034A038;
 extern const f32 lbl_8034A03C;
 
-extern void discovery_effect_pass(Fn8011F000State *state);
-extern void discovery_particles_angle_walk(Fn8011F000State *state);
-extern void discovery_particles_seed(Fn8011F000State *state);
-extern void discovery_particles_build_quads(Fn8011F000State *state);
-extern void discovery_step_child_scale(Fn8011F000State *state);
-extern void discovery_step_position(Fn8011F000State *state);
-extern void draw_context_init_default(Fn8011F000Context *context);
-extern s32 draw_context_push(Fn8011F000Context *context);
+extern void discovery_effect_pass(DiscoveryParticleTaskState *state);
+extern void discovery_particles_angle_walk(DiscoveryParticleTaskState *state);
+extern void discovery_particles_seed(DiscoveryParticleTaskState *state);
+extern void discovery_particles_build_quads(DiscoveryParticleTaskState *state);
+extern void discovery_step_child_scale(DiscoveryParticleTaskState *state);
+extern void discovery_step_position(DiscoveryParticleTaskState *state);
+extern void draw_context_init_default(DiscoveryParticleTaskContext *context);
+extern s32 draw_context_push(DiscoveryParticleTaskContext *context);
 extern void draw_context_pop(s32 value);
 extern void primitive_begin_coloured_strip_3d(s32 value);
 extern void primitive_draw_coloured_strip_3d(void *entry, s32 value);
@@ -88,21 +88,21 @@ extern void primitive_end_coloured_strip_3d(void);
    are clear: flag 0x80000000 moves the owner to mode 2 with its +0x50 triple
    set to 1.0. Mode 2 returns 0; mode 0x100 counts down +0x180 and then enters
    the queued mode at +0x208; any other mode resets to 0. */
-s32 discovery_particle_task(Fn8011F000Task *task, Fn8011F000Work *work)
+s32 discovery_particle_task(DiscoveryParticleTaskTask *task, DiscoveryParticleTaskWork *work)
 {
-    Fn8011F000Owner *owner = task->link_1D8->owner_08;
-    Fn8011F000State *state = owner->state_25C;
-    Fn8011F000Vertex *vertex;
+    DiscoveryParticleTaskOwner *owner = task->link_1D8->owner_08;
+    DiscoveryParticleTaskState *state = owner->state_25C;
+    DiscoveryParticleTaskVertex *vertex;
     s32 count;
     s32 i;
-    Fn8011F000Context context;
+    DiscoveryParticleTaskContext context;
 
     if (owner == 0) {
         return 0;
     }
     switch (owner->mode_168) {
     case 0: {
-        Fn8011F000State *fresh = work->buffer_1C;
+        DiscoveryParticleTaskState *fresh = work->buffer_1C;
 
         owner->state_25C = fresh;
         fresh->flags_00 = 0x011E0105;

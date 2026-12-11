@@ -2,29 +2,29 @@ typedef signed int s32;
 typedef unsigned char u8;
 typedef unsigned int u32;
 
-typedef struct Resource80143060 {
+typedef struct ShipPartyMenuOpenResource {
     u8 state_00[0x18];
     u8 flags_18;
     u8 state_19[0x0B];
     u32 value_24;
     u32 value_28;
-} Resource80143060;
+} ShipPartyMenuOpenResource;
 
-typedef struct SharedState80143060 {
+typedef struct ShipPartyMenuOpenSharedState {
     u8 state_00[0x0C];
-    Resource80143060 *resource_0C;
-} SharedState80143060;
+    ShipPartyMenuOpenResource *resource_0C;
+} ShipPartyMenuOpenSharedState;
 
-typedef struct Handle80143060 {
+typedef struct ShipPartyMenuOpenHandle {
     s32 state_00;
-} Handle80143060;
+} ShipPartyMenuOpenHandle;
 
-extern Handle80143060 *ship_party_menu_caller;
+extern ShipPartyMenuOpenHandle *ship_party_menu_caller;
 extern s32 ship_menu_selection_first;
 extern s32 ship_menu_selection_second;
 extern s32 ship_menu_published_first;
 extern s32 ship_menu_published_second;
-extern SharedState80143060 ship_battle_menu;
+extern ShipPartyMenuOpenSharedState ship_battle_menu;
 
 extern void ship_status_hud_set_state(s32 value);
 extern void ship_status_hud_set_hide(s32 value);
@@ -37,9 +37,9 @@ extern void ship_display_slots_hide_all(void);
 extern void ship_fade_overlay_set_state(s32 value);
 extern void ship_menu_record_reset(void);
 
-void ship_party_menu_open(Handle80143060 *handle) {
-    SharedState80143060 *state;
-    Resource80143060 *resource;
+void ship_party_menu_open(ShipPartyMenuOpenHandle *handle) {
+    ShipPartyMenuOpenSharedState *state;
+    ShipPartyMenuOpenResource *resource;
 
     if (ship_party_menu_caller != 0) {
         if (ship_party_menu_caller != 0) {

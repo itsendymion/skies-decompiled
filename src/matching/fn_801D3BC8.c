@@ -18,47 +18,47 @@ typedef struct Vec2 {
     f32 y;
 } Vec2;
 
-typedef struct Fn801D3BC8Face {
+typedef struct GroundGridTriangleUnderFace {
     u16 vertex_00;
     u8 pad_02[2];
     u16 vertex_04;
     u8 pad_06[2];
     u16 vertex_08;
     s16 flags_0A;
-} Fn801D3BC8Face;
+} GroundGridTriangleUnderFace;
 
-typedef struct Fn801D3BC8Mesh {
+typedef struct GroundGridTriangleUnderMesh {
     Vec3 origin_00;
     f32 *vertices_0C;
     u32 *faces_10;
     u8 pad_14[4];
-} Fn801D3BC8Mesh;
+} GroundGridTriangleUnderMesh;
 
-typedef struct Fn801D3BC8Ref {
+typedef struct GroundGridTriangleUnderRef {
     s16 mesh_00;
     s16 face_02;
-} Fn801D3BC8Ref;
+} GroundGridTriangleUnderRef;
 
-typedef struct Fn801D3BC8Cell {
+typedef struct GroundGridTriangleUnderCell {
     s32 count_00;
-    Fn801D3BC8Ref *refs_04;
-} Fn801D3BC8Cell;
+    GroundGridTriangleUnderRef *refs_04;
+} GroundGridTriangleUnderCell;
 
-typedef struct Fn801D3BC8Grid {
-    Fn801D3BC8Mesh *meshes_00;
-    Fn801D3BC8Cell *cells_04;
+typedef struct GroundGridTriangleUnderGrid {
+    GroundGridTriangleUnderMesh *meshes_00;
+    GroundGridTriangleUnderCell *cells_04;
     f32 origin_x_08;
     f32 origin_z_0C;
     s16 columns_10;
     s16 rows_12;
     s16 cell_width_14;
     s16 cell_depth_16;
-} Fn801D3BC8Grid;
+} GroundGridTriangleUnderGrid;
 
-typedef struct Fn801D3BC8Hit {
+typedef struct GroundGridTriangleUnderHit {
     Vec3 corners_00[3];
     u16 flags_24;
-} Fn801D3BC8Hit;
+} GroundGridTriangleUnderHit;
 
 extern void render_matrix_push(void);
 extern void light_bank1_to_view_space(void);
@@ -69,7 +69,7 @@ extern void render_matrix_transform_point(const void *matrix, const void *input,
 extern void render_matrix_pop(void);
 extern s32 triangle_contains_xz(Vec2 *point, Vec3 *a, Vec3 *b, Vec3 *c);
 
-s32 ground_grid_triangle_under(Vec3 *position, Fn801D3BC8Grid *grid, Fn801D3BC8Hit *hit)
+s32 ground_grid_triangle_under(Vec3 *position, GroundGridTriangleUnderGrid *grid, GroundGridTriangleUnderHit *hit)
 {
     s32 column;
     s16 columns;
@@ -78,11 +78,11 @@ s32 ground_grid_triangle_under(Vec3 *position, Fn801D3BC8Grid *grid, Fn801D3BC8H
     Vec3 world;
     Vec2 local;
     s32 count;
-    Fn801D3BC8Ref *ref;
-    Fn801D3BC8Mesh *mesh;
+    GroundGridTriangleUnderRef *ref;
+    GroundGridTriangleUnderMesh *mesh;
     f32 *a;
     f32 *b;
-    Fn801D3BC8Face *face;
+    GroundGridTriangleUnderFace *face;
     f32 *c;
     s32 found;
 
@@ -114,7 +114,7 @@ s32 ground_grid_triangle_under(Vec3 *position, Fn801D3BC8Grid *grid, Fn801D3BC8H
                 u32 v2;
 
                 mesh = &grid->meshes_00[ref->mesh_00];
-                face = (Fn801D3BC8Face *)&mesh->faces_10[ref->face_02];
+                face = (GroundGridTriangleUnderFace *)&mesh->faces_10[ref->face_02];
                 c = mesh->vertices_0C;
                 local.x = world.x - mesh->origin_00.x;
                 local.y = world.z - mesh->origin_00.z;

@@ -2,30 +2,30 @@ typedef signed int s32;
 typedef unsigned char u8;
 typedef float f32;
 
-typedef struct Fn800DA564Owner {
+typedef struct WorldDomeRippleTaskOwner {
     char pad_00[0x18];
     u8 flags_18;
     char pad_19[0x0B];
     void *object_24;
-} Fn800DA564Owner;
+} WorldDomeRippleTaskOwner;
 
-typedef struct Fn800DA564Payload {
-    Fn800DA564Owner *owner_00;
+typedef struct WorldDomeRippleTaskPayload {
+    WorldDomeRippleTaskOwner *owner_00;
     s32 first_04;
     s32 countdown_08;
     s32 list_0C[0x25];
     s32 count_A0;
-} Fn800DA564Payload;
+} WorldDomeRippleTaskPayload;
 
-typedef struct Fn800DA564Task {
+typedef struct WorldDomeRippleTaskTask {
     char pad_00[0x08];
-    Fn800DA564Owner *parent_08;
+    WorldDomeRippleTaskOwner *parent_08;
     char pad_0C[0x0C];
     u8 flags_18;
     u8 state_19;
     char pad_1A[0x0A];
-    Fn800DA564Payload *payload_24;
-} Fn800DA564Task;
+    WorldDomeRippleTaskPayload *payload_24;
+} WorldDomeRippleTaskTask;
 
 extern const f32 lbl_80349604;
 extern const f32 lbl_80349608;
@@ -33,7 +33,7 @@ extern const f32 lbl_80349608;
 extern void radial_mesh_node_start_change(void *object, s32 id, s32 arg2, s32 arg3, f32 value);
 extern void storm_hex_cell_number(s32 id, s32 *results);
 
-static inline s32 fn_800DA564_contains(Fn800DA564Payload *payload, s32 value)
+static inline s32 fn_800DA564_contains(WorldDomeRippleTaskPayload *payload, s32 value)
 {
     s32 n = payload->count_A0;
 
@@ -46,11 +46,11 @@ static inline s32 fn_800DA564_contains(Fn800DA564Payload *payload, s32 value)
     return 1;
 }
 
-void world_dome_ripple_task(Fn800DA564Task *task)
+void world_dome_ripple_task(WorldDomeRippleTaskTask *task)
 {
-    Fn800DA564Owner *parent = task->parent_08;
-    Fn800DA564Payload *payload = task->payload_24;
-    Fn800DA564Owner *owner;
+    WorldDomeRippleTaskOwner *parent = task->parent_08;
+    WorldDomeRippleTaskPayload *payload = task->payload_24;
+    WorldDomeRippleTaskOwner *owner;
     s32 k;
     s32 j;
     s32 count;

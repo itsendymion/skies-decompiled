@@ -5,7 +5,7 @@ typedef unsigned int u32;
 typedef unsigned char u8;
 typedef float f32;
 
-typedef struct Fn8016E3E0Object {
+typedef struct LabelNodeDrawCupilEntryObject {
     s32 field_00;
     s32 field_04;
     s32 field_08;
@@ -31,7 +31,7 @@ typedef struct Fn8016E3E0Object {
     u16 field_4E;
     u32 fields_50[9];
     f32 field_74;
-} Fn8016E3E0Object;
+} LabelNodeDrawCupilEntryObject;
 
 extern const f32 lbl_8034ACA0;
 extern const f32 lbl_8034ACA4;
@@ -50,7 +50,7 @@ extern void sprite_group_draw_quads_state2_default(void *arg0, void *arg1, void 
 extern void *field_menu_cupil_name(void);
 extern void text_queue_at_position(s16 x, s16 y, void *text);
 
-void label_node_draw_cupil_entry(Fn8016E3E0Object *object)
+void label_node_draw_cupil_entry(LabelNodeDrawCupilEntryObject *object)
 {
     f32 saved;
     s16 x = (s16)object->field_2C;

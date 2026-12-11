@@ -3,43 +3,43 @@ typedef unsigned int u32;
 typedef struct {
     char pad0[0xC];
     void *unkC;
-} fn_80039C38_arg0;
+} BattleCommandOffsetMoveStartArg0;
 
 typedef struct {
     char pad0[0x4C];
     void *unk4C;
-} fn_80039C38_inner;
+} BattleCommandOffsetMoveStartInner;
 
 typedef struct {
     char pad0[0x24];
-    fn_80039C38_inner *unk24;
-} fn_80039C38_arg1;
+    BattleCommandOffsetMoveStartInner *unk24;
+} BattleCommandOffsetMoveStartArg1;
 
 typedef struct {
     char pad0[0x1C4];
     int unk1C4;
-} fn_80039C38_globals;
+} BattleCommandOffsetMoveStartGlobals;
 
 typedef struct {
     char pad0[0x4];
-    fn_80039C38_arg1 *unk4;
+    BattleCommandOffsetMoveStartArg1 *unk4;
     char pad8[0xC];
     void *unk14;
-} fn_80039C38_payload;
+} BattleCommandOffsetMoveStartPayload;
 
 typedef struct {
     char pad0[0x24];
-    fn_80039C38_payload *unk24;
-} fn_80039C38_node;
+    BattleCommandOffsetMoveStartPayload *unk24;
+} BattleCommandOffsetMoveStartNode;
 
 extern void *task_layer4;
-extern fn_80039C38_globals battle_state;
+extern BattleCommandOffsetMoveStartGlobals battle_state;
 extern char battle_task_null_message[];
 extern char battle_task_misaligned_message[];
 
 extern int battle_command_params_apply_to_actor(void *arg0, void *arg1);
 extern void battle_command_offset_move_task(void);
-extern fn_80039C38_node *task_set_task(void *arg0, void (*arg1)(void));
+extern BattleCommandOffsetMoveStartNode *task_set_task(void *arg0, void (*arg1)(void));
 extern void debug_print_compiled_out(char *fmt, ...);
 extern void arena_allocate_filled(void *arg0, int arg1, int arg2);
 
@@ -48,13 +48,13 @@ extern void arena_allocate_filled(void *arg0, int arg1, int arg2);
  * battle_match_dispatch_group3_handler): when the params (entry +0xC) apply to the context actor,
  * starts a battle_command_offset_move_task task with a 0x18-byte payload and returns 1; else 0.
  */
-int battle_command_offset_move_start(fn_80039C38_arg0 *arg0, fn_80039C38_arg1 *arg1) {
+int battle_command_offset_move_start(BattleCommandOffsetMoveStartArg0 *arg0, BattleCommandOffsetMoveStartArg1 *arg1) {
     void *unk4C = arg1->unk24->unk4C;
     void *unkC = arg0->unkC;
 
     /* Target applicability of params vs actor (context +0x24 -> +0x4C). */
     if (battle_command_params_apply_to_actor(unkC, unk4C) != 0) {
-        fn_80039C38_node *node = task_set_task(task_layer4, battle_command_offset_move_task);
+        BattleCommandOffsetMoveStartNode *node = task_set_task(task_layer4, battle_command_offset_move_task);
         /* debug_print_compiled_out is an empty diagnostic stub: failures fall through. */
         if (node == 0) {
             debug_print_compiled_out(battle_task_null_message);
@@ -68,7 +68,7 @@ int battle_command_offset_move_start(fn_80039C38_arg0 *arg0, fn_80039C38_arg1 *a
         battle_state.unk1C4++;
         arena_allocate_filled(&node->unk24, 0x18, 0);
         {
-            fn_80039C38_payload *payload = node->unk24;
+            BattleCommandOffsetMoveStartPayload *payload = node->unk24;
             payload->unk14 = unkC;
             payload->unk4 = arg1;
         }

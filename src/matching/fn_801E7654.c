@@ -4,22 +4,22 @@ typedef signed int s32;
 typedef unsigned int u32;
 typedef unsigned short u16;
 
-typedef struct Anim801E7654 {
+typedef struct MotionSampleCameraAnim {
     void *tracks_00;
     u32 frame_count_04;
     u16 channel_mask_08;
     u16 flags_0A;
-} Anim801E7654;
+} MotionSampleCameraAnim;
 
-typedef struct Vec3f801E7654 {
+typedef struct MotionSampleCameraVec3f {
     f32 x;
     f32 y;
     f32 z;
-} Vec3f801E7654;
+} MotionSampleCameraVec3f;
 
 extern f64 lbl_8034C018;
 
-extern void motion_sampler_select(Anim801E7654 *anim, f32 frame);
+extern void motion_sampler_select(MotionSampleCameraAnim *anim, f32 frame);
 extern void motion_sampler_position_channel(void *out, u32 flag);
 
 /*
@@ -27,7 +27,7 @@ extern void motion_sampler_position_channel(void *out, u32 flag);
  * channel 6 copies the target key, channels 7/8 copy integer keys. Returns
  * the number of enabled channels.
  */
-u16 motion_sample_camera(Anim801E7654 *anim, f32 frame, void *arg2, Vec3f801E7654 *arg3, s32 *arg4, s32 *arg5) {
+u16 motion_sample_camera(MotionSampleCameraAnim *anim, f32 frame, void *arg2, MotionSampleCameraVec3f *arg3, s32 *arg4, s32 *arg5) {
     u32 *base_track_ptrs;
     u32 *base_track_counts;
     u32 *track_ptrs;
@@ -82,7 +82,7 @@ u16 motion_sample_camera(Anim801E7654 *anim, f32 frame, void *arg2, Vec3f801E765
                 u32 count = *track_counts;
                 u32 table = *track_ptrs;
                 s32 index = (s32)(frame * ((f32)count / (f32)anim->frame_count_04));
-                Vec3f801E7654 *src = (Vec3f801E7654 *)(table + ((u32)index << 4) + 4);
+                MotionSampleCameraVec3f *src = (MotionSampleCameraVec3f *)(table + ((u32)index << 4) + 4);
 
                 arg3->x = src->x;
                 arg3->y = src->y;

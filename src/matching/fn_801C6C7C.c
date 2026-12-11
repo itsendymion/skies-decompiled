@@ -2,7 +2,7 @@ typedef signed int s32;
 typedef unsigned char u8;
 typedef unsigned int u32;
 
-typedef struct Fn801C6C7CLoader {
+typedef struct LoaderLoadSyncLoader {
     s32 state_00;
     u8 file_04[0x3C];
     s32 loaded_40;
@@ -22,7 +22,7 @@ typedef struct Fn801C6C7CLoader {
     u8 *buffer_78;
     u8 pad_7C[4];
     s32 count_80;
-} Fn801C6C7CLoader;
+} LoaderLoadSyncLoader;
 
 __declspec(section ".sdata2") extern const char lbl_8034BC14[];
 extern char lbl_802C3BC0[];
@@ -33,9 +33,9 @@ extern void system_poll_reset_and_disc(s32 arg0);
 extern s32 disc_error_message_for_status(void);
 extern s32 disc_error_show_until_recovered(void);
 extern s32 fn_8023CD10(void *file);
-extern void aklz_decode_file_sync(Fn801C6C7CLoader *loader);
+extern void aklz_decode_file_sync(LoaderLoadSyncLoader *loader);
 
-s32 loader_load_sync(Fn801C6C7CLoader *loader)
+s32 loader_load_sync(LoaderLoadSyncLoader *loader)
 {
     s32 i;
 

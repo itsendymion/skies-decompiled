@@ -3,33 +3,33 @@ typedef signed int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn8011E72CVec2 {
+typedef struct StreakQuadUpdateVec2 {
     f32 x;
     f32 y;
-} Fn8011E72CVec2;
+} StreakQuadUpdateVec2;
 
-typedef struct Fn8011E72CVec3 {
+typedef struct StreakQuadUpdateVec3 {
     f32 x;
     f32 y;
     f32 z;
-} Fn8011E72CVec3;
+} StreakQuadUpdateVec3;
 
-typedef struct Fn8011E72CVertex {
+typedef struct StreakQuadUpdateVertex {
     f32 x;
     f32 y;
     f32 z;
     f32 u;
     f32 v;
     u32 color;
-} Fn8011E72CVertex;
+} StreakQuadUpdateVertex;
 
-typedef struct Fn8011E72CQuad {
-    Fn8011E72CVertex vertices[4];
-} Fn8011E72CQuad;
+typedef struct StreakQuadUpdateQuad {
+    StreakQuadUpdateVertex vertices[4];
+} StreakQuadUpdateQuad;
 
-typedef struct Fn8011E72CData {
+typedef struct StreakQuadUpdateData {
     u32 flags;
-    Fn8011E72CVec2 target_04;
+    StreakQuadUpdateVec2 target_04;
     s32 size_0C;
     s32 size_10;
     s32 size_14;
@@ -47,75 +47,75 @@ typedef struct Fn8011E72CData {
     s16 mode_54;
     s16 operation_56;
     f32 curve_58[8];
-    Fn8011E72CVec2 curve_out_78;
+    StreakQuadUpdateVec2 curve_out_78;
     void *owner_80;
     char pad_84[4];
-    Fn8011E72CQuad *quads_88;
+    StreakQuadUpdateQuad *quads_88;
     char shadow_8C[0x4C];
-} Fn8011E72CData;
+} StreakQuadUpdateData;
 
-typedef struct Fn8011E72CRenderState {
+typedef struct StreakQuadUpdateRenderState {
     char pad_00[4];
     char pad_04[0x15];
     unsigned char kind_19;
-} Fn8011E72CRenderState;
+} StreakQuadUpdateRenderState;
 
-typedef struct Fn8011E72CRender {
+typedef struct StreakQuadUpdateRender {
     char pad_00[4];
-    Fn8011E72CRenderState *state_04;
-} Fn8011E72CRender;
+    StreakQuadUpdateRenderState *state_04;
+} StreakQuadUpdateRender;
 
-typedef struct Fn8011E72CView {
+typedef struct StreakQuadUpdateView {
     char pad_00[0x38];
-    Fn8011E72CVec3 position_38;
+    StreakQuadUpdateVec3 position_38;
     char pad_44[0x70];
-    Fn8011E72CVec3 offset_B4;
+    StreakQuadUpdateVec3 offset_B4;
     char pad_C0[0x118];
-    Fn8011E72CRender *render_1D8;
-} Fn8011E72CView;
+    StreakQuadUpdateRender *render_1D8;
+} StreakQuadUpdateView;
 
-typedef struct Fn8011E72CSub {
+typedef struct StreakQuadUpdateSub {
     char pad_00[0x1A0];
     s32 value_1A0;
-} Fn8011E72CSub;
+} StreakQuadUpdateSub;
 
-typedef struct Fn8011E72CInner {
+typedef struct StreakQuadUpdateInner {
     char pad_00[0x1D8];
-    Fn8011E72CSub *sub_1D8;
+    StreakQuadUpdateSub *sub_1D8;
     char pad_1DC[0x80];
-    Fn8011E72CData *data_25C;
-} Fn8011E72CInner;
+    StreakQuadUpdateData *data_25C;
+} StreakQuadUpdateInner;
 
-typedef struct Fn8011E72CContext {
+typedef struct StreakQuadUpdateContext {
     u32 words[7];
     s32 mode;
     s32 operation;
     u32 other;
-} Fn8011E72CContext;
+} StreakQuadUpdateContext;
 
-typedef struct Fn8011E72CMatrix {
+typedef struct StreakQuadUpdateMatrix {
     f32 m[4][4];
-} Fn8011E72CMatrix;
+} StreakQuadUpdateMatrix;
 
-extern Fn8011E72CView *actor_script_target(Fn8011E72CInner *inner);
-extern void render_matrix_copy_current_out(Fn8011E72CMatrix *matrix);
-extern void render_matrix_transform_direction(Fn8011E72CMatrix *matrix, const Fn8011E72CVec3 *source,
-                        Fn8011E72CVec3 *destination);
-extern void render_matrix_get_translation(Fn8011E72CMatrix *matrix, Fn8011E72CVec3 *output);
-extern void render_matrix_project_to_screen(Fn8011E72CMatrix *matrix, const Fn8011E72CVec3 *input,
-                        Fn8011E72CVec2 *output);
+extern StreakQuadUpdateView *actor_script_target(StreakQuadUpdateInner *inner);
+extern void render_matrix_copy_current_out(StreakQuadUpdateMatrix *matrix);
+extern void render_matrix_transform_direction(StreakQuadUpdateMatrix *matrix, const StreakQuadUpdateVec3 *source,
+                        StreakQuadUpdateVec3 *destination);
+extern void render_matrix_get_translation(StreakQuadUpdateMatrix *matrix, StreakQuadUpdateVec3 *output);
+extern void render_matrix_project_to_screen(StreakQuadUpdateMatrix *matrix, const StreakQuadUpdateVec3 *input,
+                        StreakQuadUpdateVec2 *output);
 extern void render_setup_empty_stub(void *value);
-extern s32 streak_strip_rebuild(f32 depth, f32 x, f32 y, Fn8011E72CData *data);
+extern s32 streak_strip_rebuild(f32 depth, f32 x, f32 y, StreakQuadUpdateData *data);
 extern double fn_802629B0(f32 y, f32 x);
-extern void bspline_point_2d(f32 t, f32 *points, s32 count, s32 degree, Fn8011E72CVec2 *output);
+extern void bspline_point_2d(f32 t, f32 *points, s32 count, s32 degree, StreakQuadUpdateVec2 *output);
 extern f32 angle_sine_16bit(s32 angle);
 extern f32 angle_cosine_16bit(s32 angle);
 extern void streak_quad_queue(void *source, void *owner);
-extern void draw_context_init_default(Fn8011E72CContext *context);
-extern s32 draw_context_push(Fn8011E72CContext *context);
+extern void draw_context_init_default(StreakQuadUpdateContext *context);
+extern s32 draw_context_push(StreakQuadUpdateContext *context);
 extern void draw_context_pop(s32 value);
 
-static inline void fn_8011E72C_rotate(Fn8011E72CVertex *vertex, f32 cx, f32 cy, f32 x,
+static inline void fn_8011E72C_rotate(StreakQuadUpdateVertex *vertex, f32 cx, f32 cy, f32 x,
                                       f32 y, s32 angle)
 {
     f32 s = angle_sine_16bit(angle);
@@ -127,14 +127,14 @@ static inline void fn_8011E72C_rotate(Fn8011E72CVertex *vertex, f32 cx, f32 cy, 
     vertex->y = cy + (dx * s + dy * c);
 }
 
-s32 streak_quad_update(Fn8011E72CInner *inner)
+s32 streak_quad_update(StreakQuadUpdateInner *inner)
 {
     s32 i;
-    Fn8011E72CData *data;
-    Fn8011E72CVec2 *target;
-    Fn8011E72CQuad *quads;
-    Fn8011E72CQuad *quad;
-    Fn8011E72CView *view;
+    StreakQuadUpdateData *data;
+    StreakQuadUpdateVec2 *target;
+    StreakQuadUpdateQuad *quads;
+    StreakQuadUpdateQuad *quad;
+    StreakQuadUpdateView *view;
     s32 j;
     s32 curve;
     void *owner;
@@ -150,12 +150,12 @@ s32 streak_quad_update(Fn8011E72CInner *inner)
     f32 size;
     f32 right;
     f32 t;
-    Fn8011E72CVec2 screen;
-    Fn8011E72CVec3 position;
-    Fn8011E72CVec3 offset;
-    Fn8011E72CVec3 transformed;
-    Fn8011E72CMatrix matrix;
-    Fn8011E72CContext context;
+    StreakQuadUpdateVec2 screen;
+    StreakQuadUpdateVec3 position;
+    StreakQuadUpdateVec3 offset;
+    StreakQuadUpdateVec3 transformed;
+    StreakQuadUpdateMatrix matrix;
+    StreakQuadUpdateContext context;
 
     data = inner->data_25C;
     target = &data->target_04;

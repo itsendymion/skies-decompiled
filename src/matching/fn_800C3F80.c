@@ -9,20 +9,20 @@ typedef struct Vec3f {
     f32 z;
 } Vec3f;
 
-typedef struct Fn800C3F80Resource {
+typedef struct CameraKind9SetupResource {
     u8 pad_00[0x14];
     s16 flags_14;
-} Fn800C3F80Resource;
+} CameraKind9SetupResource;
 
-typedef struct Fn800C3F80Config {
+typedef struct CameraKind9SetupConfig {
     u8 pad_00[2];
     s16 flags_02;
     u8 pad_04[0x48];
     f32 spread_4C;
     f32 height_50;
-} Fn800C3F80Config;
+} CameraKind9SetupConfig;
 
-typedef struct Fn800C3F80Object {
+typedef struct CameraKind9SetupObject {
     u8 pad_00[2];
     s16 flags_02;
     u8 pad_04[8];
@@ -40,8 +40,8 @@ typedef struct Fn800C3F80Object {
     f32 spread_B8;
     f32 height_BC;
     u8 pad_C0[0x48];
-    Fn800C3F80Resource *resource_108;
-} Fn800C3F80Object;
+    CameraKind9SetupResource *resource_108;
+} CameraKind9SetupObject;
 
 extern const f32 lbl_80349058;
 extern const f32 lbl_80349068;
@@ -50,13 +50,13 @@ extern f32 lbl_80349078;
 extern f32 lbl_8034907C;
 
 extern void camera_basis_from_player(Vec3f *angles, Vec3f *direction);
-extern void camera_motion_state_init(Fn800C3F80Object *object, s32 first, s32 second);
+extern void camera_motion_state_init(CameraKind9SetupObject *object, s32 first, s32 second);
 
 #pragma fp_contract on
-void camera_kind9_setup(Fn800C3F80Object *object, Fn800C3F80Config *config) {
-    Fn800C3F80Resource *resource;
+void camera_kind9_setup(CameraKind9SetupObject *object, CameraKind9SetupConfig *config) {
+    CameraKind9SetupResource *resource;
     s32 mode;
-    Fn800C3F80Object *target;
+    CameraKind9SetupObject *target;
 
     resource = object->resource_108;
     if (resource != 0) {

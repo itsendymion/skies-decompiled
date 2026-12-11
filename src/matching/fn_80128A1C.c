@@ -3,7 +3,7 @@ typedef unsigned short u16;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn80128A1CTemp {
+typedef struct ShipSelectorDescriptorInitMode4ATemp {
     u16 value_2AC;
     u8 value_2AE;
     u16 value_2A0;
@@ -13,7 +13,7 @@ typedef struct Fn80128A1CTemp {
     u32 value_298;
     u32 value_2A4;
     u16 value_2A8;
-} Fn80128A1CTemp;
+} ShipSelectorDescriptorInitMode4ATemp;
 
 extern u32 lbl_8034A298;
 extern u16 lbl_8034A29C;
@@ -32,7 +32,7 @@ extern const f32 lbl_8034A368;
 
 int ship_selector_descriptor_init_mode4_a(void *object)
 {
-    Fn80128A1CTemp value;
+    ShipSelectorDescriptorInitMode4ATemp value;
     f32 value_364 = lbl_8034A364;
     f32 value_360 = lbl_8034A360;
     f32 value_35C = lbl_8034A35C;

@@ -1,24 +1,24 @@
 typedef signed int s32;
 typedef unsigned char u8;
 
-typedef struct Fn8019E650Child {
+typedef struct CardMenuStateFormattingChild {
     unsigned char pad_00[0x04];
     u8 index_04;
-} Fn8019E650Child;
+} CardMenuStateFormattingChild;
 
-typedef struct Fn8019E650 {
+typedef struct CardMenuStateFormattingRecord {
     unsigned char pad_00[0x19];
     u8 state_19;
     unsigned char pad_1a[0x0a];
-    Fn8019E650Child *child_24;
-} Fn8019E650;
+    CardMenuStateFormattingChild *child_24;
+} CardMenuStateFormattingRecord;
 
 extern s32 memory_card_format_step(u8 index, s32 *result);
-extern void save_display_fade_create(Fn8019E650 *self, s32 mode);
+extern void save_display_fade_create(CardMenuStateFormattingRecord *self, s32 mode);
 extern void card_menu_set_help_text(void *object, u8 index);
 extern void menu_sound_play(s32 value);
 
-void card_menu_state_formatting(Fn8019E650 *self) {
+void card_menu_state_formatting(CardMenuStateFormattingRecord *self) {
     s32 result;
     u8 slot;
 

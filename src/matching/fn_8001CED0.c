@@ -4,11 +4,11 @@ typedef signed int s32;
 typedef unsigned char u8;
 typedef unsigned int u32;
 
-typedef struct Fn8001CED0State Fn8001CED0State;
-typedef struct Fn8001CED0Inner Fn8001CED0Inner;
-typedef struct Fn8001CED0Owner Fn8001CED0Owner;
+typedef struct BattleActorStartFollowUpRouteState BattleActorStartFollowUpRouteState;
+typedef struct BattleActorStartFollowUpRouteInner BattleActorStartFollowUpRouteInner;
+typedef struct BattleActorStartFollowUpRouteOwner BattleActorStartFollowUpRouteOwner;
 
-struct Fn8001CED0State {
+struct BattleActorStartFollowUpRouteState {
     s8 value_00;
     u8 pad_01[5];
     s16 coordinate_06;
@@ -29,27 +29,27 @@ struct Fn8001CED0State {
     void *field_298;
 };
 
-struct Fn8001CED0Inner {
+struct BattleActorStartFollowUpRouteInner {
     u8 pad_00[0x10];
     void *field_10;
     u8 pad_14[0x38];
-    Fn8001CED0State *state_4C;
+    BattleActorStartFollowUpRouteState *state_4C;
 };
 
-struct Fn8001CED0Owner {
+struct BattleActorStartFollowUpRouteOwner {
     u8 pad_00[0x24];
-    Fn8001CED0Inner *inner_24;
+    BattleActorStartFollowUpRouteInner *inner_24;
 };
 
 extern void *battle_state[];
 extern u32 battle_route_key_classify(s16 selector, s16 value);
-extern s32 battle_character_action_motion_id(Fn8001CED0Owner *, s16, s16);
-extern s8 battle_slot_status_code(u32, Fn8001CED0State *);
+extern s32 battle_character_action_motion_id(BattleActorStartFollowUpRouteOwner *, s16, s16);
+extern s8 battle_slot_status_code(u32, BattleActorStartFollowUpRouteState *);
 extern s32 battle_match_table_count(void *, s32, s32, s16, s16);
-extern void battle_work_task_create_derived(Fn8001CED0Owner *);
+extern void battle_work_task_create_derived(BattleActorStartFollowUpRouteOwner *);
 
-static inline int coordinate_match(Fn8001CED0Owner *owner) {
-    Fn8001CED0State *current;
+static inline int coordinate_match(BattleActorStartFollowUpRouteOwner *owner) {
+    BattleActorStartFollowUpRouteState *current;
     s16 first;
     s16 second;
     int valid;
@@ -92,10 +92,10 @@ static inline int coordinate_match(Fn8001CED0Owner *owner) {
     return valid;
 }
 
-extern s8 battle_object_collect_responders(Fn8001CED0Owner *, u32 *);
+extern s8 battle_object_collect_responders(BattleActorStartFollowUpRouteOwner *, u32 *);
 /* Retail passes sign-extended coordinates and the mode in full registers. */
-extern void battle_work_task_create(Fn8001CED0Owner *, s32, s32, s8);
-static inline int eligible(Fn8001CED0Owner *owner) {
+extern void battle_work_task_create(BattleActorStartFollowUpRouteOwner *, s32, s32, s8);
+static inline int eligible(BattleActorStartFollowUpRouteOwner *owner) {
     switch (owner->inner_24->state_4C->selector_10) {
     case 0x10:
     case 0x17:
@@ -105,9 +105,9 @@ static inline int eligible(Fn8001CED0Owner *owner) {
         return 1;
     }
 }
-void battle_actor_start_follow_up_route(Fn8001CED0Owner *owner) {
+void battle_actor_start_follow_up_route(BattleActorStartFollowUpRouteOwner *owner) {
     u32 flags = 0;
-    Fn8001CED0State *state = owner->inner_24->state_4C;
+    BattleActorStartFollowUpRouteState *state = owner->inner_24->state_4C;
     s8 mode = battle_object_collect_responders(owner, &flags);
     int valid;
     s32 first, second;
@@ -124,7 +124,7 @@ void battle_actor_start_follow_up_route(Fn8001CED0Owner *owner) {
         valid = coordinate_match(owner);
     coordinate_result:
         if (valid) {
-            Fn8001CED0State *current = owner->inner_24->state_4C;
+            BattleActorStartFollowUpRouteState *current = owner->inner_24->state_4C;
             if (current->flags_EC & 0x8000u) {
                 first = current->coordinate_14;
                 second = current->coordinate_16;
@@ -140,7 +140,7 @@ void battle_actor_start_follow_up_route(Fn8001CED0Owner *owner) {
         }
     }
     {
-        Fn8001CED0State *current = owner->inner_24->state_4C;
+        BattleActorStartFollowUpRouteState *current = owner->inner_24->state_4C;
         if (current->flags_EC & 0x8000u) {
             first = current->coordinate_14;
             second = current->coordinate_16;

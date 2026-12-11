@@ -1,27 +1,27 @@
 typedef signed char s8;
 typedef unsigned char u8;
 
-typedef struct Fn8018126CEntry {
+typedef struct MoonberryScreenNextSpecialArtEntry {
     int field00;
     int field04;
     u8 field08;
     unsigned char pad09[3];
     void *field0C;
     unsigned char pad10[0x70];
-} Fn8018126CEntry;
+} MoonberryScreenNextSpecialArtEntry;
 
-typedef struct Fn8018126CIndexState {
+typedef struct MoonberryScreenNextSpecialArtIndexState {
     unsigned char pad000[0x7C];
     int offset07C;
-} Fn8018126CIndexState;
+} MoonberryScreenNextSpecialArtIndexState;
 
-extern Fn8018126CIndexState menu_page_records;
+extern MoonberryScreenNextSpecialArtIndexState menu_page_records;
 extern unsigned char game_progress[];
-extern void inventory_query_run(Fn8018126CEntry *entry, s8 value,
+extern void inventory_query_run(MoonberryScreenNextSpecialArtEntry *entry, s8 value,
                         int arg2, int arg3, int mode);
 
 void *moonberry_screen_next_special_art(void) {
-    Fn8018126CEntry entry;
+    MoonberryScreenNextSpecialArtEntry entry;
     s8 value = (s8)game_progress[menu_page_records.offset07C + 0x328];
 
     inventory_query_run(&entry, value, 0, 0, 2);

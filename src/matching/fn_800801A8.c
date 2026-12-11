@@ -1,29 +1,29 @@
 typedef signed short s16;
 typedef unsigned char u8;
 
-typedef struct Fn800801A8State Fn800801A8State;
-typedef struct Fn800801A8Object Fn800801A8Object;
+typedef struct BattlePieceTaskWaitThenCallbackState BattlePieceTaskWaitThenCallbackState;
+typedef struct BattlePieceTaskWaitThenCallbackObject BattlePieceTaskWaitThenCallbackObject;
 
-struct Fn800801A8State {
+struct BattlePieceTaskWaitThenCallbackState {
     s16 index;
     char pad_02[0x0E];
-    void (*callback_10)(Fn800801A8Object *);
+    void (*callback_10)(BattlePieceTaskWaitThenCallbackObject *);
 };
 
-struct Fn800801A8Object {
-    void (*callback)(Fn800801A8Object *);
+struct BattlePieceTaskWaitThenCallbackObject {
+    void (*callback)(BattlePieceTaskWaitThenCallbackObject *);
     char pad_04[0x15];
     u8 state;
     char pad_1A[0x0A];
-    Fn800801A8State *state_24;
+    BattlePieceTaskWaitThenCallbackState *state_24;
 };
 
-extern Fn800801A8Object *battle_piece_tasks[];
+extern BattlePieceTaskWaitThenCallbackObject *battle_piece_tasks[];
 
 extern int battle_slot_readiness_filter(s16 index, int mode);
 extern void battle_slot_pick_idle_state(s16 index, int mode);
 
-void battle_piece_task_wait_then_callback(Fn800801A8Object *object) {
+void battle_piece_task_wait_then_callback(BattlePieceTaskWaitThenCallbackObject *object) {
     s16 index;
 
     index = object->state_24->index;

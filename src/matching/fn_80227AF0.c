@@ -3,54 +3,54 @@ typedef signed int s32;
 typedef unsigned char u8;
 typedef unsigned int u32;
 
-typedef struct Fn80227AF0Owner {
+typedef struct TextureCacheRegisterArchiveTextureOwner {
     u8 pad_00[0x0C];
-    struct Fn80227AF0Parent *parent_0C;
+    struct TextureCacheRegisterArchiveTextureParent *parent_0C;
     s32 count_10;
-} Fn80227AF0Owner;
+} TextureCacheRegisterArchiveTextureOwner;
 
-typedef struct Fn80227AF0Parent {
+typedef struct TextureCacheRegisterArchiveTextureParent {
     u8 pad_00[0x44];
     s32 count_44;
-} Fn80227AF0Parent;
+} TextureCacheRegisterArchiveTextureParent;
 
 /* 0x2C-byte table entry: name, registration record, stored size. */
-typedef struct Fn80227AF0Entry {
+typedef struct TextureCacheRegisterArchiveTextureEntry {
     s8 name_00[0x20];
     u8 registration_20[8];
     s32 size_28;
-} Fn80227AF0Entry;
+} TextureCacheRegisterArchiveTextureEntry;
 
 /* Loaded-resource node: a copy of the entry plus a reference count and link. */
-typedef struct Fn80227AF0Node {
+typedef struct TextureCacheRegisterArchiveTextureNode {
     u8 pad_00[0x28];
-    Fn80227AF0Owner *owner_28;
+    TextureCacheRegisterArchiveTextureOwner *owner_28;
     s32 refs_2C;
-    struct Fn80227AF0Node *next_30;
-} Fn80227AF0Node;
+    struct TextureCacheRegisterArchiveTextureNode *next_30;
+} TextureCacheRegisterArchiveTextureNode;
 
-typedef struct Fn80227AF0Archive {
+typedef struct TextureCacheRegisterArchiveTextureArchive {
     u8 pad_00[0x10];
     u32 offset_10;
-} Fn80227AF0Archive;
+} TextureCacheRegisterArchiveTextureArchive;
 
-extern Fn80227AF0Node *loaded_texture_list;
+extern TextureCacheRegisterArchiveTextureNode *loaded_texture_list;
 extern s32 loaded_texture_count;
 extern s32 texture_serial;
 extern void *text_heap;
 extern const s8 lbl_8034C5E8[5];
 extern const s8 lbl_8034C5F0[5];
 
-extern s32 string_compare_no_case(Fn80227AF0Node *node, s8 *name);
+extern s32 string_compare_no_case(TextureCacheRegisterArchiveTextureNode *node, s8 *name);
 extern s32 fn_8025EF48(const s8 *left, const s8 *right, u32 count);
 extern s32 texture_cache_register_gvr(void *registration, s32 index, void *data);
-extern Fn80227AF0Node *heap_allocate_zeroed(void *heap, u32 size);
+extern TextureCacheRegisterArchiveTextureNode *heap_allocate_zeroed(void *heap, u32 size);
 extern void words_copy_block(void *destination, const void *source, s32 size);
-extern void string_to_lower(Fn80227AF0Node *node);
+extern void string_to_lower(TextureCacheRegisterArchiveTextureNode *node);
 
-static inline Fn80227AF0Node *find_entry(Fn80227AF0Entry *entries, s32 index)
+static inline TextureCacheRegisterArchiveTextureNode *find_entry(TextureCacheRegisterArchiveTextureEntry *entries, s32 index)
 {
-    Fn80227AF0Node *node;
+    TextureCacheRegisterArchiveTextureNode *node;
     s8 *name;
 
     node = loaded_texture_list;
@@ -67,15 +67,15 @@ static inline Fn80227AF0Node *find_entry(Fn80227AF0Entry *entries, s32 index)
     return 0;
 }
 
-s32 texture_cache_register_archive_texture(s32 index, Fn80227AF0Archive *archive)
+s32 texture_cache_register_archive_texture(s32 index, TextureCacheRegisterArchiveTextureArchive *archive)
 {
     s8 *data;
     s32 size;
     s32 *header;
-    Fn80227AF0Entry *entries;
-    Fn80227AF0Entry *entry;
-    Fn80227AF0Node *node;
-    Fn80227AF0Owner *owner;
+    TextureCacheRegisterArchiveTextureEntry *entries;
+    TextureCacheRegisterArchiveTextureEntry *entry;
+    TextureCacheRegisterArchiveTextureNode *node;
+    TextureCacheRegisterArchiveTextureOwner *owner;
     s32 count;
     s8 *name;
     s32 offset;
@@ -86,8 +86,8 @@ s32 texture_cache_register_archive_texture(s32 index, Fn80227AF0Archive *archive
     if (count <= index) {
         return 0;
     }
-    entries = (Fn80227AF0Entry *)header;
-    node = find_entry((Fn80227AF0Entry *)header, index);
+    entries = (TextureCacheRegisterArchiveTextureEntry *)header;
+    node = find_entry((TextureCacheRegisterArchiveTextureEntry *)header, index);
     if (node != 0) {
         node->refs_2C++;
         owner = node->owner_28;

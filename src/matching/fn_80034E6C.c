@@ -4,26 +4,26 @@ typedef unsigned char u8;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn80034E6CRecord {
+typedef struct BattleModelReferenceDrawWithMotionRecord {
     u32 words[3];
-} Fn80034E6CRecord;
+} BattleModelReferenceDrawWithMotionRecord;
 
-typedef struct Fn80034E6CTable {
-    Fn80034E6CRecord *entries;
+typedef struct BattleModelReferenceDrawWithMotionTable {
+    BattleModelReferenceDrawWithMotionRecord *entries;
     u32 count;
-} Fn80034E6CTable;
+} BattleModelReferenceDrawWithMotionTable;
 
-typedef struct Fn80034E6CObject {
+typedef struct BattleModelReferenceDrawWithMotionObject {
     void *resource_00;
     u8 pad_04[4];
-    Fn80034E6CTable *table_08;
+    BattleModelReferenceDrawWithMotionTable *table_08;
     u8 pad_0c[0x10];
     f32 position_1c[3];
     u32 rotation_28[3];
     f32 scale_34[3];
     u8 pad_40[4];
     u8 mode_44;
-} Fn80034E6CObject;
+} BattleModelReferenceDrawWithMotionObject;
 
 extern void render_matrix_push(void);
 extern void light_bank1_to_view_space(void);
@@ -48,7 +48,7 @@ extern void render_command_run_00000080(void *handle, void *global);
 extern void render_command_run_00000010(void *handle, void *global);
 extern void render_command_run_00000020(void *handle, void *global);
 
-void battle_model_reference_draw_with_motion(Fn80034E6CObject *object, s16 index, void *matrix,
+void battle_model_reference_draw_with_motion(BattleModelReferenceDrawWithMotionObject *object, s16 index, void *matrix,
                  void *value0, f32 amount) {
     void *handle;
 
@@ -67,8 +67,8 @@ void battle_model_reference_draw_with_motion(Fn80034E6CObject *object, s16 index
 
     if (index >= 0) {
         if ((u16)index < object->table_08->count) {
-            Fn80034E6CTable *table = object->table_08;
-            Fn80034E6CRecord temporary;
+            BattleModelReferenceDrawWithMotionTable *table = object->table_08;
+            BattleModelReferenceDrawWithMotionRecord temporary;
 
             temporary = table->entries[0];
             table->entries[0] = table->entries[(u16)index];
@@ -115,8 +115,8 @@ void battle_model_reference_draw_with_motion(Fn80034E6CObject *object, s16 index
 
     if (index >= 0) {
         if ((u16)index < object->table_08->count) {
-            Fn80034E6CTable *table = object->table_08;
-            Fn80034E6CRecord temporary;
+            BattleModelReferenceDrawWithMotionTable *table = object->table_08;
+            BattleModelReferenceDrawWithMotionRecord temporary;
 
             temporary = table->entries[0];
             table->entries[0] = table->entries[(u16)index];

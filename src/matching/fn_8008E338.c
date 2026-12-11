@@ -1,17 +1,17 @@
 typedef signed char s8;
 typedef signed short s16;
 
-typedef struct Fn8008E338State {
+typedef struct BattleSlotsRouteAllExceptState {
     char pad_00[0x10];
     void (*callback_10)(void);
-} Fn8008E338State;
+} BattleSlotsRouteAllExceptState;
 
-typedef struct Fn8008E338Object {
+typedef struct BattleSlotsRouteAllExceptObject {
     char pad_00[0x24];
-    Fn8008E338State* state_24;
-} Fn8008E338Object;
+    BattleSlotsRouteAllExceptState* state_24;
+} BattleSlotsRouteAllExceptObject;
 
-extern Fn8008E338Object* battle_piece_tasks[];
+extern BattleSlotsRouteAllExceptObject* battle_piece_tasks[];
 extern s16 battle_turn_wait_bits;
 
 extern int battle_slot_is_able(s8 index);

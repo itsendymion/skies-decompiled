@@ -10,19 +10,19 @@ typedef struct Vec3 {
     f32 z;
 } Vec3;
 
-typedef struct Fn800BBA70Target {
+typedef struct PutmodelExRunFrameTarget {
     u8 pad_000[0x1A0];
     s32 blocked_1A0;
-} Fn800BBA70Target;
+} PutmodelExRunFrameTarget;
 
-typedef struct Fn800BBA70Context {
+typedef struct PutmodelExRunFrameContext {
     u32 flags_00;
     u8 pad_04[0x3C];
     Vec3 position_40;
     Vec3 rotation_4C;
-} Fn800BBA70Context;
+} PutmodelExRunFrameContext;
 
-typedef struct Fn800BBA70Owner {
+typedef struct PutmodelExRunFrameOwner {
     u8 pad_000[0x38];
     Vec3 position_38;
     Vec3 rotation_44;
@@ -30,29 +30,29 @@ typedef struct Fn800BBA70Owner {
     u8 pad_05C[0xC0];
     Vec3 base_scale_11C;
     u8 pad_128[0xB0];
-    Fn800BBA70Target *target_1D8;
+    PutmodelExRunFrameTarget *target_1D8;
     u8 pad_1DC[0x1E];
     s8 pending_1FA;
     u8 pad_1FB[0x6D];
-    Fn800BBA70Context *context_268;
-} Fn800BBA70Owner;
+    PutmodelExRunFrameContext *context_268;
+} PutmodelExRunFrameOwner;
 
-typedef struct Fn800BBA70Task {
+typedef struct PutmodelExRunFrameTask {
     u8 pad_00[0x19];
     u8 state_19;
-} Fn800BBA70Task;
+} PutmodelExRunFrameTask;
 
-extern void effect_attach_update(Fn800BBA70Owner *owner, Fn800BBA70Target *target);
-extern s32 script_actor_step(Fn800BBA70Owner *owner);
-extern void putmodel_ex_restart_pose(Fn800BBA70Task *task, Fn800BBA70Context *context);
-extern void putmodel_ex_step_pose(Fn800BBA70Owner *owner, Fn800BBA70Context *context);
-extern void putmodel_ex_draw_model(Fn800BBA70Owner *owner, Fn800BBA70Context *context);
-extern void putmodel_ex_draw_sprite(Fn800BBA70Owner *owner, Fn800BBA70Context *context);
-extern void putmodel_ex_advance_clock(Fn800BBA70Owner *owner, Fn800BBA70Context *context);
+extern void effect_attach_update(PutmodelExRunFrameOwner *owner, PutmodelExRunFrameTarget *target);
+extern s32 script_actor_step(PutmodelExRunFrameOwner *owner);
+extern void putmodel_ex_restart_pose(PutmodelExRunFrameTask *task, PutmodelExRunFrameContext *context);
+extern void putmodel_ex_step_pose(PutmodelExRunFrameOwner *owner, PutmodelExRunFrameContext *context);
+extern void putmodel_ex_draw_model(PutmodelExRunFrameOwner *owner, PutmodelExRunFrameContext *context);
+extern void putmodel_ex_draw_sprite(PutmodelExRunFrameOwner *owner, PutmodelExRunFrameContext *context);
+extern void putmodel_ex_advance_clock(PutmodelExRunFrameOwner *owner, PutmodelExRunFrameContext *context);
 
-void putmodel_ex_run_frame(Fn800BBA70Task *task, Fn800BBA70Owner *owner) {
-    Fn800BBA70Target *target = owner->target_1D8;
-    Fn800BBA70Context *context = owner->context_268;
+void putmodel_ex_run_frame(PutmodelExRunFrameTask *task, PutmodelExRunFrameOwner *owner) {
+    PutmodelExRunFrameTarget *target = owner->target_1D8;
+    PutmodelExRunFrameContext *context = owner->context_268;
     Vec3 saved_rotation;
     Vec3 saved_scale;
     Vec3 saved_position;

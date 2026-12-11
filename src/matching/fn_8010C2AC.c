@@ -1,8 +1,8 @@
 typedef signed short s16;
 typedef unsigned short u16;
 
-typedef struct Fn8010C2ACNode {
-    struct Fn8010C2ACNode *next_00;
+typedef struct MessageWindowShowUpToNode {
+    struct MessageWindowShowUpToNode *next_00;
     void *field_04;
     unsigned int field_08;
     float field_0C;
@@ -10,21 +10,21 @@ typedef struct Fn8010C2ACNode {
     u16 active_14;
     s16 field_16;
     s16 span_18;
-} Fn8010C2ACNode;
+} MessageWindowShowUpToNode;
 
-typedef struct Fn8010C2ACState {
+typedef struct MessageWindowShowUpToState {
     unsigned char pad_00[0x36];
     s16 field_36;
     unsigned char pad_38[2];
     s16 field_3A;
     unsigned char pad_3C[4];
-    Fn8010C2ACNode *field_40;
-} Fn8010C2ACState;
+    MessageWindowShowUpToNode *field_40;
+} MessageWindowShowUpToState;
 
-extern void message_window_apply_control_node(Fn8010C2ACState *state, Fn8010C2ACNode *node);
+extern void message_window_apply_control_node(MessageWindowShowUpToState *state, MessageWindowShowUpToNode *node);
 
-u16 message_window_show_up_to(Fn8010C2ACState *state, s16 count) {
-    Fn8010C2ACNode *node;
+u16 message_window_show_up_to(MessageWindowShowUpToState *state, s16 count) {
+    MessageWindowShowUpToNode *node;
     s16 result;
 
     if (state->field_36 < count) {

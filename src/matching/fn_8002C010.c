@@ -21,36 +21,36 @@ typedef struct {
     s16 field_f0;
     s16 field_f2;
     s16 field_f4;
-} Fn8002C010Object;
+} BattleMemberStartDeltasObject;
 
 typedef struct {
     char pad0[0x24];
     void *sub;
-} Fn8002C010Entry;
+} BattleMemberStartDeltasEntry;
 
 typedef struct {
     char pad0[0x3c];
     int value_3c;
-} Fn8002C010Sub;
+} BattleMemberStartDeltasSub;
 
-extern Fn8002C010Entry *battle_piece_tasks[];
-extern Fn8002C010Object *battle_members[];
+extern BattleMemberStartDeltasEntry *battle_piece_tasks[];
+extern BattleMemberStartDeltasObject *battle_members[];
 
 void battle_member_start_deltas(void *unused, s16 index) {
-    Fn8002C010Object *obj;
+    BattleMemberStartDeltasObject *obj;
     int offset;
 
     (void)unused;
 
     offset = index * 4;
-    obj = *(Fn8002C010Object **)((char *)battle_members + offset);
+    obj = *(BattleMemberStartDeltasObject **)((char *)battle_members + offset);
     obj->flags |= 0x200;
     obj->flags2 |= 0x00040000u;
-    obj->field_2 = ((Fn8002C010Sub *)
-        (*(Fn8002C010Entry **)((char *)battle_piece_tasks + offset))->sub)->value_3c;
+    obj->field_2 = ((BattleMemberStartDeltasSub *)
+        (*(BattleMemberStartDeltasEntry **)((char *)battle_piece_tasks + offset))->sub)->value_3c;
     obj->field_0 = obj->field_2;
 
-    obj = *(Fn8002C010Object **)((char *)battle_members + offset);
+    obj = *(BattleMemberStartDeltasObject **)((char *)battle_members + offset);
     obj->flags |= 0x8;
     obj->flags2 |= 0x00100000u;
     obj->field_a0 = obj->field_f2 / 4;
@@ -58,7 +58,7 @@ void battle_member_start_deltas(void *unused, s16 index) {
     obj->field_a2 = obj->field_f4 / 4;
     obj->field_96 += obj->field_a2;
 
-    obj = *(Fn8002C010Object **)((char *)battle_members + offset);
+    obj = *(BattleMemberStartDeltasObject **)((char *)battle_members + offset);
     obj->flags |= 0x4;
     obj->flags2 |= 0x00200000u;
     obj->field_92 = obj->field_f0 / 2;

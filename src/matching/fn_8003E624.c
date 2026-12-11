@@ -1,14 +1,14 @@
 typedef signed char s8;
 typedef signed short s16;
 
-typedef struct Fn8003E624State {
+typedef struct BattleMusicPickCategoryState {
     s16 mode;
     s16 value;
-} Fn8003E624State;
+} BattleMusicPickCategoryState;
 
-typedef struct Fn8003E624ObjectState {
-    Fn8003E624State *state;
-} Fn8003E624ObjectState;
+typedef struct BattleMusicPickCategoryObjectState {
+    BattleMusicPickCategoryState *state;
+} BattleMusicPickCategoryObjectState;
 
 extern void *battle_piece_tasks[];
 extern int battle_character_model_name_format(char *out, s16 value, s16 mode);
@@ -25,9 +25,9 @@ s16 battle_music_pick_category(void) {
         void *object = battle_piece_tasks[index];
 
         if (object != 0) {
-            Fn8003E624ObjectState *object_state =
-                (Fn8003E624ObjectState *)((unsigned char *)object + 0x24);
-            Fn8003E624State *state = object_state->state;
+            BattleMusicPickCategoryObjectState *object_state =
+                (BattleMusicPickCategoryObjectState *)((unsigned char *)object + 0x24);
+            BattleMusicPickCategoryState *state = object_state->state;
 
             battle_character_model_name_format(name, state->value, state->mode);
 

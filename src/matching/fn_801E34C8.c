@@ -1,7 +1,7 @@
 typedef int s32;
 typedef unsigned int size_t;
 
-typedef struct InitState801E34C8 {
+typedef struct TextResetDisplayStateInitState {
     s32 field_00;
     s32 field_04;
     s32 field_08;
@@ -12,7 +12,7 @@ typedef struct InitState801E34C8 {
     float field_1C;
     float field_20;
     float field_24;
-} InitState801E34C8;
+} TextResetDisplayStateInitState;
 
 extern s32 text_colour_depth;
 extern s32 text_queue_count;
@@ -23,7 +23,7 @@ extern s32 screen_width_pixels;
 extern const float lbl_8034BF90;
 extern const float lbl_8034BF84;
 extern const float lbl_8034BF88;
-extern InitState801E34C8 text_style;
+extern TextResetDisplayStateInitState text_style;
 extern unsigned char colour_stack[];
 
 extern void *memset(void *arg0, int arg1, size_t arg2);

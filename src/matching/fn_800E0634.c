@@ -2,12 +2,12 @@ typedef signed short s16;
 typedef signed int s32;
 typedef float f32;
 
-typedef struct Fn800E0634Item {
+typedef struct DoorTurnStepItem {
     char pad_00[0x54];
     f32 offset_54;
-} Fn800E0634Item;
+} DoorTurnStepItem;
 
-typedef struct Fn800E0634Object {
+typedef struct DoorTurnStepObject {
     char pad_00[0x48];
     s32 y_48;
     char pad_4C[0xC8];
@@ -15,13 +15,13 @@ typedef struct Fn800E0634Object {
     char pad_118[0x4C];
     f32 rate_164;
     char pad_168[0x60];
-    Fn800E0634Item *item_1C8;
+    DoorTurnStepItem *item_1C8;
     char pad_1CC[0x88];
     f32 goal_254;
-} Fn800E0634Object;
+} DoorTurnStepObject;
 
 
-extern s32 route_has_controller(Fn800E0634Object *object);
+extern s32 route_has_controller(DoorTurnStepObject *object);
 
 static inline s32 fn_800E0634_reached(f32 rate, s16 value, s32 target)
 {
@@ -34,7 +34,7 @@ static inline s32 fn_800E0634_reached(f32 rate, s16 value, s32 target)
 }
 
 
-static inline void fn_800E0634_set(Fn800E0634Object *object, s32 value)
+static inline void fn_800E0634_set(DoorTurnStepObject *object, s32 value)
 {
     if (object != 0) {
         object->target_114 = value;
@@ -46,7 +46,7 @@ static inline void fn_800E0634_set(Fn800E0634Object *object, s32 value)
 }
 
 
-static inline s32 fn_800E0634_turn(Fn800E0634Object *object, f32 rate, s32 target)
+static inline s32 fn_800E0634_turn(DoorTurnStepObject *object, f32 rate, s32 target)
 {
     s32 done = 0;
     s16 target16 = (s16)target;
@@ -67,7 +67,7 @@ static inline s32 fn_800E0634_turn(Fn800E0634Object *object, f32 rate, s32 targe
     return done;
 }
 
-s32 door_turn_step(Fn800E0634Object *object)
+s32 door_turn_step(DoorTurnStepObject *object)
 {
     f32 rate = object->rate_164;
     s32 target = (s32)(182.04445f * object->goal_254);

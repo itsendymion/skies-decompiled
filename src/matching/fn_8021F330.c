@@ -5,17 +5,17 @@ typedef unsigned char u8;
 typedef signed int s32;
 typedef float f32;
 
-typedef struct Fn8021F330Resource {
+typedef struct WindowEffectDigitTaskResource {
     u32 flags;
     u8 pad_04[0x8c];
     f32 field_90;
     f32 field_94;
     u8 pad_98[0x164];
     s16 field_1FC;
-} Fn8021F330Resource;
+} WindowEffectDigitTaskResource;
 
-typedef struct Fn8021F330Inner {
-    Fn8021F330Resource *resource;
+typedef struct WindowEffectDigitTaskInner {
+    WindowEffectDigitTaskResource *resource;
     u32 field_04;
     u32 field_08;
     f32 field_0C;
@@ -37,41 +37,41 @@ typedef struct Fn8021F330Inner {
     u8 pad_56[6];
     s16 field_5C;
     s16 field_5E;
-} Fn8021F330Inner;
+} WindowEffectDigitTaskInner;
 
-typedef struct Fn8021F330State {
+typedef struct WindowEffectDigitTaskState {
     u8 pad_00[0x18];
     u8 flags_18;
     u8 state_19;
     u8 pad_1A[6];
     f32 field_20;
-    Fn8021F330Inner *inner;
+    WindowEffectDigitTaskInner *inner;
     s16 *input;
-} Fn8021F330State;
+} WindowEffectDigitTaskState;
 
-typedef struct Fn8021F330Pair {
+typedef struct WindowEffectDigitTaskPair {
     s16 first;
     s16 second;
-} Fn8021F330Pair;
+} WindowEffectDigitTaskPair;
 
-typedef struct Fn8021F330Quad {
+typedef struct WindowEffectDigitTaskQuad {
     s16 first;
     s16 second;
     s16 third;
     s16 fourth;
-} Fn8021F330Quad;
+} WindowEffectDigitTaskQuad;
 
-typedef struct Fn8021F330Event {
+typedef struct WindowEffectDigitTaskEvent {
     f32 first;
     f32 second;
     f32 third;
     s16 kind;
     s16 duration;
-} Fn8021F330Event;
+} WindowEffectDigitTaskEvent;
 
-typedef struct Fn8021F330Context {
+typedef struct WindowEffectDigitTaskContext {
     u32 words[10];
-} Fn8021F330Context;
+} WindowEffectDigitTaskContext;
 
 extern const f32 lbl_8034C534;
 extern const f32 lbl_8034C538;
@@ -87,24 +87,24 @@ extern s32 main_mode;
 extern void *lbl_8034702C;
 extern u8 main_mode_states[];
 
-extern void window_effect_set_sprite_frame(Fn8021F330Inner *, const Fn8021F330Pair *,
-                        const Fn8021F330Quad *, s16);
+extern void window_effect_set_sprite_frame(WindowEffectDigitTaskInner *, const WindowEffectDigitTaskPair *,
+                        const WindowEffectDigitTaskQuad *, s16);
 extern f32 angle_sine_16bit(s32);
-extern Fn8021F330State *task_set_task(void *, void (*)(Fn8021F330State *));
-extern void window_effect_fading_copy_task(Fn8021F330State *);
+extern WindowEffectDigitTaskState *task_set_task(void *, void (*)(WindowEffectDigitTaskState *));
+extern void window_effect_fading_copy_task(WindowEffectDigitTaskState *);
 extern void *arena_allocate_tracked(u32);
 extern void *memset(void *, s32, u32);
 extern void words_copy_block(void *, const void *, u32);
-extern void draw_context_init_default(Fn8021F330Context *);
-extern void status_window_set_alpha_and_tint(Fn8021F330Context *, f32, s16);
-extern s32 draw_context_push(const Fn8021F330Context *);
+extern void draw_context_init_default(WindowEffectDigitTaskContext *);
+extern void status_window_set_alpha_and_tint(WindowEffectDigitTaskContext *, f32, s16);
+extern s32 draw_context_push(const WindowEffectDigitTaskContext *);
 extern f32 screen_depth_map_range(f32);
 extern void sprite_draw_record(void *sprite, s32 frame, s32 mode, f32 depth);
 extern void draw_context_pop(s32);
 
-void window_effect_digit_task(Fn8021F330State *self)
+void window_effect_digit_task(WindowEffectDigitTaskState *self)
 {
-    Fn8021F330Inner *inner = self->inner;
+    WindowEffectDigitTaskInner *inner = self->inner;
     s32 updated = 0;
     s32 vertical_adjustment = 0;
 
@@ -115,8 +115,8 @@ void window_effect_digit_task(Fn8021F330State *self)
             self->state_19 = 4;
             break;
         } else {
-            Fn8021F330Pair pair;
-            Fn8021F330Quad quad;
+            WindowEffectDigitTaskPair pair;
+            WindowEffectDigitTaskQuad quad;
 
             pair.first = 0x0d;
             pair.second = 0x10;
@@ -146,7 +146,7 @@ void window_effect_digit_task(Fn8021F330State *self)
         /* fall through */
     case 1:
         {
-            Fn8021F330Resource *resource = inner->resource;
+            WindowEffectDigitTaskResource *resource = inner->resource;
             resource->flags = resource->flags | 0x00400000;
         }
         if (inner->field_5C > 0x14 - inner->field_54 * 3) {
@@ -156,11 +156,11 @@ void window_effect_digit_task(Fn8021F330State *self)
             vertical_adjustment = (s32)(lbl_8034C558 * sampled);
         }
         if (inner->field_5C == 0x1e - inner->field_54 * 3) {
-            Fn8021F330Event event;
+            WindowEffectDigitTaskEvent event;
             void *new_input;
-            Fn8021F330State *spawned;
-            Fn8021F330Inner *old_inner;
-            Fn8021F330Inner *new_inner;
+            WindowEffectDigitTaskState *spawned;
+            WindowEffectDigitTaskInner *old_inner;
+            WindowEffectDigitTaskInner *new_inner;
 
             event.kind = 1;
             event.duration = 0x0a;
@@ -195,7 +195,7 @@ void window_effect_digit_task(Fn8021F330State *self)
 
     case 2:
         {
-            Fn8021F330Resource *resource = inner->resource;
+            WindowEffectDigitTaskResource *resource = inner->resource;
             resource->flags = resource->flags | 0x00400000;
         }
         inner->field_5C--;
@@ -208,7 +208,7 @@ void window_effect_digit_task(Fn8021F330State *self)
 
     case 3:
         {
-            Fn8021F330Resource *resource = inner->resource;
+            WindowEffectDigitTaskResource *resource = inner->resource;
             resource->flags = resource->flags | 0x00400000;
         }
         inner->field_5C--;
@@ -231,7 +231,7 @@ void window_effect_digit_task(Fn8021F330State *self)
     }
 
     if (updated == 1) {
-        Fn8021F330Context context;
+        WindowEffectDigitTaskContext context;
         f32 phase;
 
         inner->field_0C = inner->resource->field_90 +

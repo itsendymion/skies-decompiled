@@ -6,15 +6,15 @@ typedef struct Vec3 {
     f32 x, y, z;
 } Vec3;
 
-typedef struct Fn80291458Curve {
+typedef struct CurveBezierAnyDegreeCurve {
     void *field_00;
     s32 *count;
-} Fn80291458Curve;
+} CurveBezierAnyDegreeCurve;
 
 extern s32 curve_binomial_coefficient(s32 n, s32 k);
 extern f64 fn_802629F0(f64 base, f64 exponent);
 
-void curve_bezier_any_degree(const Vec3 *points, Vec3 *out, Fn80291458Curve *curve, f32 t)
+void curve_bezier_any_degree(const Vec3 *points, Vec3 *out, CurveBezierAnyDegreeCurve *curve, f32 t)
 {
     s32 n;
     s32 i;

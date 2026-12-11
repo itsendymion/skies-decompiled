@@ -5,68 +5,68 @@ typedef signed int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn8005C328Vec3f {
+typedef struct BattleCommandDragonmoveTaskVec3f {
     f32 x;
     f32 y;
     f32 z;
-} Fn8005C328Vec3f;
+} BattleCommandDragonmoveTaskVec3f;
 
-typedef struct Fn8005C328Resource {
+typedef struct BattleCommandDragonmoveTaskResource {
     u8 pad_00[0x10];
     u16 mode_10;
     u16 count_12;
-    Fn8005C328Vec3f vectors_14[4];
+    BattleCommandDragonmoveTaskVec3f vectors_14[4];
     f32 values_44[51];
-} Fn8005C328Resource;
+} BattleCommandDragonmoveTaskResource;
 
-typedef struct Fn8005C328State {
+typedef struct BattleCommandDragonmoveTaskState {
     u8 pad_00[0xF0];
     u32 flags_F0;
     u8 pad_F4[0x1C];
-    Fn8005C328Vec3f vector_110;
-} Fn8005C328State;
+    BattleCommandDragonmoveTaskVec3f vector_110;
+} BattleCommandDragonmoveTaskState;
 
-typedef struct Fn8005C328Object {
+typedef struct BattleCommandDragonmoveTaskObject {
     u8 pad_00[0x1C];
-    Fn8005C328Vec3f vector_1C;
+    BattleCommandDragonmoveTaskVec3f vector_1C;
     u8 pad_28[0x04];
     s32 result_2C;
     u8 pad_30[0x1C];
-    Fn8005C328State *state_4C;
-} Fn8005C328Object;
+    BattleCommandDragonmoveTaskState *state_4C;
+} BattleCommandDragonmoveTaskObject;
 
-typedef struct Fn8005C328Owner {
+typedef struct BattleCommandDragonmoveTaskOwner {
     u8 pad_00[0x24];
-    Fn8005C328Object *object_24;
-} Fn8005C328Owner;
+    BattleCommandDragonmoveTaskObject *object_24;
+} BattleCommandDragonmoveTaskOwner;
 
-typedef struct Fn8005C328Payload {
+typedef struct BattleCommandDragonmoveTaskPayload {
     u8 pad_00[0x04];
-    Fn8005C328Owner *owner_04;
-    Fn8005C328Resource *resource_08;
-} Fn8005C328Payload;
+    BattleCommandDragonmoveTaskOwner *owner_04;
+    BattleCommandDragonmoveTaskResource *resource_08;
+} BattleCommandDragonmoveTaskPayload;
 
-typedef struct Fn8005C328Task {
+typedef struct BattleCommandDragonmoveTaskTask {
     u8 pad_00[0x18];
     u8 flags_18;
     u8 state_19;
     u8 pad_1A[0x0A];
-    Fn8005C328Payload *payload_24;
-} Fn8005C328Task;
+    BattleCommandDragonmoveTaskPayload *payload_24;
+} BattleCommandDragonmoveTaskTask;
 
-typedef struct Fn8005C328Globals {
+typedef struct BattleCommandDragonmoveTaskGlobals {
     u8 pad_00[0x1C4];
     s32 pending_1C4;
-} Fn8005C328Globals;
+} BattleCommandDragonmoveTaskGlobals;
 
-extern Fn8005C328Globals battle_state;
+extern BattleCommandDragonmoveTaskGlobals battle_state;
 extern const f32 lbl_80348844;
 extern s32 game_rand(void);
-extern void battle_vector_copy(Fn8005C328Vec3f *src, Fn8005C328Vec3f *dst);
+extern void battle_vector_copy(BattleCommandDragonmoveTaskVec3f *src, BattleCommandDragonmoveTaskVec3f *dst);
 
-void battle_command_dragonmove_task(Fn8005C328Task *task) {
-    Fn8005C328Payload *payload = task->payload_24;
-    Fn8005C328State *state = payload->owner_04->object_24->state_4C;
+void battle_command_dragonmove_task(BattleCommandDragonmoveTaskTask *task) {
+    BattleCommandDragonmoveTaskPayload *payload = task->payload_24;
+    BattleCommandDragonmoveTaskState *state = payload->owner_04->object_24->state_4C;
 
     switch (task->state_19) {
     case 0:

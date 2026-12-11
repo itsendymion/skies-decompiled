@@ -1,35 +1,35 @@
 typedef signed int s32;
 
-typedef struct Fn801BD644Archive {
+typedef struct WantedListLoadArchiveArchive {
     char pad_00[4];
     signed short count_04;
     char pad_06[2];
-} Fn801BD644Archive;
+} WantedListLoadArchiveArchive;
 
-typedef struct Fn801BD644ResourceOwner {
+typedef struct WantedListLoadArchiveResourceOwner {
     char pad_00[0x20];
     void *model_20;
-} Fn801BD644ResourceOwner;
+} WantedListLoadArchiveResourceOwner;
 
-typedef struct Fn801BD644Resource {
+typedef struct WantedListLoadArchiveResource {
     char pad_00[4];
-    Fn801BD644ResourceOwner *owner_04;
-} Fn801BD644Resource;
+    WantedListLoadArchiveResourceOwner *owner_04;
+} WantedListLoadArchiveResource;
 
 extern char lbl_802C39A0[];
 extern void *lbl_803471A8;
 extern void *lbl_803471AC;
-extern Fn801BD644Archive *lbl_803471B0;
-extern Fn801BD644Resource *lbl_803471B4;
+extern WantedListLoadArchiveArchive *lbl_803471B0;
+extern WantedListLoadArchiveResource *lbl_803471B4;
 
-extern Fn801BD644Archive *archive_load_whole(char *path);
-extern s32 archive_member_size(Fn801BD644Archive *archive, s32 index);
-extern s32 archive_total_size(Fn801BD644Archive *archive);
+extern WantedListLoadArchiveArchive *archive_load_whole(char *path);
+extern s32 archive_member_size(WantedListLoadArchiveArchive *archive, s32 index);
+extern s32 archive_total_size(WantedListLoadArchiveArchive *archive);
 extern void *arena_allocate_tracked(s32 size);
-extern void *archive_member_data(Fn801BD644Archive *archive, s32 index);
+extern void *archive_member_data(WantedListLoadArchiveArchive *archive, s32 index);
 extern void words_copy_block(void *dst, void *src, s32 size);
-extern Fn801BD644Archive *arena_allocate_or_move_list0(Fn801BD644Archive *archive, s32 size);
-extern Fn801BD644Resource *model_load_register_textures(void *arg0);
+extern WantedListLoadArchiveArchive *arena_allocate_or_move_list0(WantedListLoadArchiveArchive *archive, s32 size);
+extern WantedListLoadArchiveResource *model_load_register_textures(void *arg0);
 extern void texture_cache_register_list(void *model);
 extern void sprite_file_index(void *arg0, void *arg1);
 
@@ -37,7 +37,7 @@ extern void sprite_file_index(void *arg0, void *arg1);
  * resource, trims the archive and wraps entries 0 and 1.
  */
 void wanted_list_load_archive(void) {
-    Fn801BD644Archive *archive;
+    WantedListLoadArchiveArchive *archive;
     void *copy;
     void *entry;
     s32 first_entry;

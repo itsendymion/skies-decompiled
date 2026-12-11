@@ -14,30 +14,30 @@ typedef struct Rotation3 {
     int z;
 } Rotation3;
 
-typedef struct Fn8015275CModel {
+typedef struct ShipCannonDisplayPoseModel {
     char pad0[0x38];
     Vec3 position;
     Rotation3 rotation;
-} Fn8015275CModel;
+} ShipCannonDisplayPoseModel;
 
-typedef struct Fn8015275CEntry {
+typedef struct ShipCannonDisplayPoseEntry {
     char pad0[0x24];
-    Fn8015275CModel *model;
-} Fn8015275CEntry;
+    ShipCannonDisplayPoseModel *model;
+} ShipCannonDisplayPoseEntry;
 
-typedef struct Fn8015275CState {
+typedef struct ShipCannonDisplayPoseState {
     int active;
-} Fn8015275CState;
+} ShipCannonDisplayPoseState;
 
-typedef struct Fn8015275CSelf {
+typedef struct ShipCannonDisplayPoseSelf {
     char pad0[0x0C];
     Vec3 source;
     Vec3 input;
     char pad24[0x20];
-    Fn8015275CEntry *entry;
+    ShipCannonDisplayPoseEntry *entry;
     char pad48[0x24];
-    Fn8015275CState *state;
-} Fn8015275CSelf;
+    ShipCannonDisplayPoseState *state;
+} ShipCannonDisplayPoseSelf;
 
 extern Vec3 ship_cannon_pose_zero;
 extern Vec3 ship_cannon_pose_point;
@@ -46,9 +46,9 @@ extern void render_matrix_transform_point(void *matrix, Vec3 *in, Vec3 *out);
 extern void render_matrix_copy(Matrix34 *out, void *matrix);
 extern void render_matrix_clear_translation(Matrix34 *matrix);
 extern void direction_to_masked_rotation(Rotation3 *out, Vec3 *vector);
-extern void ship_display_control_run_emitter(Fn8015275CState *state);
+extern void ship_display_control_run_emitter(ShipCannonDisplayPoseState *state);
 
-void ship_cannon_display_pose(Fn8015275CSelf *self, void *matrix) {
+void ship_cannon_display_pose(ShipCannonDisplayPoseSelf *self, void *matrix) {
     Vec3 in = ship_cannon_pose_point;
     Vec3 out = ship_cannon_pose_zero;
     Rotation3 rotation;

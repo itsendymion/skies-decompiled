@@ -1,9 +1,9 @@
-typedef struct Fn801533C4Entry {
+typedef struct ShipSmodeEnabledEffectNumberEntry {
     void *field0;
     signed char field4;
-} Fn801533C4Entry;
+} ShipSmodeEnabledEffectNumberEntry;
 
-extern Fn801533C4Entry *ship_smode_records[];
+extern ShipSmodeEnabledEffectNumberEntry *ship_smode_records[];
 extern char ship_smode_error[];
 extern void ship_diagnostic_format(char *message, int index);
 
@@ -11,7 +11,7 @@ extern void ship_diagnostic_format(char *message, int index);
  * (+4) is set, else 0. Over-range indices are reported and return 0. */
 void *ship_smode_enabled_effect_number(int index) {
     void *result = 0;
-    Fn801533C4Entry *entry;
+    ShipSmodeEnabledEffectNumberEntry *entry;
 
     if (index > 0x1a) {
         ship_diagnostic_format(ship_smode_error, index);

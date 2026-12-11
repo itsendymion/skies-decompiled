@@ -2,42 +2,42 @@ typedef signed int s32;
 typedef unsigned char u8;
 typedef unsigned int u32;
 
-typedef struct Fn80298FE4Desc {
+typedef struct RenderTextureBindCurrentListDesc {
     u32 header_00;
     u8 data_04[1];
-} Fn80298FE4Desc;
+} RenderTextureBindCurrentListDesc;
 
-typedef struct Fn80298FE4Sub {
+typedef struct RenderTextureBindCurrentListSub {
     u8 pad_00[0x08];
     u32 count_08;
-    Fn80298FE4Desc *desc_0C;
-} Fn80298FE4Sub;
+    RenderTextureBindCurrentListDesc *desc_0C;
+} RenderTextureBindCurrentListSub;
 
-typedef struct Fn80298FE4Entry {
+typedef struct RenderTextureBindCurrentListEntry {
     u8 pad_00[0x08];
-    Fn80298FE4Sub *sub_08;
-} Fn80298FE4Entry;
+    RenderTextureBindCurrentListSub *sub_08;
+} RenderTextureBindCurrentListEntry;
 
-typedef struct Fn80298FE4Table {
-    Fn80298FE4Entry *entries_00;
-} Fn80298FE4Table;
+typedef struct RenderTextureBindCurrentListTable {
+    RenderTextureBindCurrentListEntry *entries_00;
+} RenderTextureBindCurrentListTable;
 
-typedef struct Fn80298FE4State {
+typedef struct RenderTextureBindCurrentListState {
     u8 pad_00[0x44];
-    Fn80298FE4Table *resource;
+    RenderTextureBindCurrentListTable *resource;
     u32 header;
     u32 count;
-} Fn80298FE4State;
+} RenderTextureBindCurrentListState;
 
-extern Fn80298FE4State render_state_current;
+extern RenderTextureBindCurrentListState render_state_current;
 
 extern void render_texture_init_gx_object(void *data, s32 mode);
 
 /* Select resource entry index: publish its descriptor header and count, then load its data. */
 s32 render_texture_bind_current_list(s32 index)
 {
-    Fn80298FE4Sub *sub;
-    Fn80298FE4Desc *desc;
+    RenderTextureBindCurrentListSub *sub;
+    RenderTextureBindCurrentListDesc *desc;
 
     sub = render_state_current.resource->entries_00[index].sub_08;
     desc = sub->desc_0C;

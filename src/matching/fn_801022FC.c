@@ -3,21 +3,21 @@ typedef signed int s32;
 typedef unsigned char u8;
 typedef float f32;
 
-typedef struct Fn801022FCSpec {
+typedef struct FallingObjectSetupSpec {
     u8 pad_00[0x24];
     s32 offset_24[3];
     u8 pad_30[0x0C];
     s32 heading_3C;
-} Fn801022FCSpec;
+} FallingObjectSetupSpec;
 
-typedef struct Fn801022FCNode {
+typedef struct FallingObjectSetupNode {
     u8 pad_00[0x10];
-    Fn801022FCSpec *spec_10;
+    FallingObjectSetupSpec *spec_10;
     u8 pad_14[0x30];
     f32 position_44[3];
-} Fn801022FCNode;
+} FallingObjectSetupNode;
 
-typedef struct Fn801022FCRoute {
+typedef struct FallingObjectSetupRoute {
     u8 pad_000[0x38];
     f32 position_38[3];
     u8 pad_044[0x24];
@@ -32,24 +32,24 @@ typedef struct Fn801022FCRoute {
     u8 pad_184[0x38];
     void *resource_1BC;
     u8 pad_1C0[0x08];
-    Fn801022FCNode *node_1C8;
+    FallingObjectSetupNode *node_1C8;
     u8 pad_1CC[0x20];
     u8 flag_1EC;
     u8 pad_1ED[0x63];
     f32 scale_250;
     f32 value_254;
     f32 value_258;
-} Fn801022FCRoute;
+} FallingObjectSetupRoute;
 
 extern const f32 lbl_80349B30;
 
-extern void object_param_block_set_defaults(s32 value, Fn801022FCRoute *route);
-extern s32 route_has_controller(Fn801022FCRoute *route);
-extern s32 route_parameter_count_at_least(Fn801022FCRoute *route, s32 id);
-extern f32 route_table_value_fraction(Fn801022FCRoute *route, s32 id);
+extern void object_param_block_set_defaults(s32 value, FallingObjectSetupRoute *route);
+extern s32 route_has_controller(FallingObjectSetupRoute *route);
+extern s32 route_parameter_count_at_least(FallingObjectSetupRoute *route, s32 id);
+extern f32 route_table_value_fraction(FallingObjectSetupRoute *route, s32 id);
 extern void collision_list_update_world(void *resource);
 
-static inline s32 fn_801022FC_heading(Fn801022FCRoute *route)
+static inline s32 fn_801022FC_heading(FallingObjectSetupRoute *route)
 {
     s32 angle = 0;
 
@@ -62,7 +62,7 @@ static inline s32 fn_801022FC_heading(Fn801022FCRoute *route)
     return angle;
 }
 
-void falling_object_setup(Fn801022FCRoute *route)
+void falling_object_setup(FallingObjectSetupRoute *route)
 {
     f32 value;
 

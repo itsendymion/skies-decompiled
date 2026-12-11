@@ -5,19 +5,19 @@ typedef signed int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn800EDFA8Tween {
+typedef struct WorldmapScreenDrawTween {
     u8 pad_00[0x34];
-} Fn800EDFA8Tween;
+} WorldmapScreenDrawTween;
 
-typedef struct Fn800EDFA8Fade {
-    Fn800EDFA8Tween tween_00;
+typedef struct WorldmapScreenDrawFade {
+    WorldmapScreenDrawTween tween_00;
     f32 alpha_34;
     u8 pad_38[0xC];
     s32 count_44;
     u8 pad_48[8];
-} Fn800EDFA8Fade;
+} WorldmapScreenDrawFade;
 
-typedef struct Fn800EDFA8Map {
+typedef struct WorldmapScreenDrawMap {
     s32 route_00;
     u8 pad_004[8];
     s32 x_0C;
@@ -29,14 +29,14 @@ typedef struct Fn800EDFA8Map {
     u8 pad_02E[2];
     s32 selected_30;
     u8 pad_034[0xC28];
-    Fn800EDFA8Fade fades_C5C[5];
+    WorldmapScreenDrawFade fades_C5C[5];
     u8 pad_DEC[4];
     void *tile_data_DF0;
     void *icon_data_DF4;
     void *fade_data_DF8;
-} Fn800EDFA8Map;
+} WorldmapScreenDrawMap;
 
-extern Fn800EDFA8Map *worldmap_screen_state;
+extern WorldmapScreenDrawMap *worldmap_screen_state;
 
 extern s32 worldmap_cell_state_masked_at(s32 route, f32 x, f32 y);
 extern void stepped_values_advance_four(void *descriptor);
@@ -47,7 +47,7 @@ extern s32 map_screen_icon_column_draw(void);
 extern void route_marker_draw_coordinator(void);
 extern s32 worldmap_hotspot_hit_test(f32 x, f32 y);
 extern void map_screen_location_label(s32 index);
-extern void stepped_values_start_one(Fn800EDFA8Tween *tween, u32 duration, s32 delay, f32 first, f32 second);
+extern void stepped_values_start_one(WorldmapScreenDrawTween *tween, u32 duration, s32 delay, f32 first, f32 second);
 
 /* Draws the 8x10 tile grid front to back, returning the depth after the last tile. */
 static inline f32 fn_800EDFA8_draw_tiles(f32 depth)

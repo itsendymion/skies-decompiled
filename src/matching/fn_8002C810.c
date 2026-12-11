@@ -4,12 +4,12 @@ typedef struct {
     short inverse;
     char pad1[0x10];
     unsigned int flags;
-} Fn8002C810Record;
+} BattleEffectFillValueSetStatus4Record;
 
-extern Fn8002C810Record* battle_members[];
+extern BattleEffectFillValueSetStatus4Record* battle_members[];
 
 void battle_effect_fill_value_set_status_4(void* arg0, short index) {
-    Fn8002C810Record* record;
+    BattleEffectFillValueSetStatus4Record* record;
 
     record = battle_members[index];
     record->flags |= 4;

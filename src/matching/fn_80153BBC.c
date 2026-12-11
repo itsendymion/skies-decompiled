@@ -3,19 +3,19 @@ typedef signed int s32;
 typedef unsigned char u8;
 typedef unsigned int u32;
 
-typedef struct Fn80153BBCEntry {
+typedef struct ShipResourceSlotsRefreshEntry {
     u32 words_00[6];
-} Fn80153BBCEntry;
+} ShipResourceSlotsRefreshEntry;
 
-typedef struct Fn80153BBCOwner {
+typedef struct ShipResourceSlotsRefreshOwner {
     u8 pad_00[0x174];
-    Fn80153BBCEntry slots_174[4];
+    ShipResourceSlotsRefreshEntry slots_174[4];
     u8 pad_1D4[0x60];
-    Fn80153BBCEntry table_234[1];
-} Fn80153BBCOwner;
+    ShipResourceSlotsRefreshEntry table_234[1];
+} ShipResourceSlotsRefreshOwner;
 
 extern s8 *ship_hit_cells;
-__declspec(section ".sdata") extern Fn80153BBCOwner *route_owners[];
+__declspec(section ".sdata") extern ShipResourceSlotsRefreshOwner *route_owners[];
 extern s32 ship_rule_turn;
 extern s32 ship_round_counter;
 extern s32 lbl_803472B8;

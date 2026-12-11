@@ -3,20 +3,20 @@ typedef unsigned short u16;
 typedef unsigned char u8;
 typedef float f32;
 
-typedef struct Fn800D99B4Task Fn800D99B4Task;
-typedef struct Fn800D99B4Route Fn800D99B4Route;
-typedef struct Fn800D99B4Controller Fn800D99B4Controller;
-typedef struct Fn800D99B4Resource Fn800D99B4Resource;
-typedef struct Fn800D99B4List Fn800D99B4List;
+typedef struct PlatformActorTaskTask PlatformActorTaskTask;
+typedef struct PlatformActorTaskRoute PlatformActorTaskRoute;
+typedef struct PlatformActorTaskController PlatformActorTaskController;
+typedef struct PlatformActorTaskResource PlatformActorTaskResource;
+typedef struct PlatformActorTaskList PlatformActorTaskList;
 
-struct Fn800D99B4Task {
+struct PlatformActorTaskTask {
     u8 pad_00[0x19];
     u8 state_19;
     u8 pad_1A[0x0A];
-    Fn800D99B4Route *route_24;
+    PlatformActorTaskRoute *route_24;
 };
 
-struct Fn800D99B4Resource {
+struct PlatformActorTaskResource {
     u8 pad_00[0x06];
     u16 flags_06;
     u8 pad_08[0x14];
@@ -29,19 +29,19 @@ struct Fn800D99B4Resource {
     f32 x_38;
 };
 
-struct Fn800D99B4List {
+struct PlatformActorTaskList {
     s32 count_00;
     s32 id_04;
 };
 
-struct Fn800D99B4Controller {
+struct PlatformActorTaskController {
     u8 pad_00[0x04];
     s32 id_04;
     u8 pad_08[0x08];
-    Fn800D99B4List *list_10;
+    PlatformActorTaskList *list_10;
 };
 
-struct Fn800D99B4Route {
+struct PlatformActorTaskRoute {
     u8 pad_00[0x38];
     f32 x_38;
     f32 x_3C;
@@ -49,28 +49,28 @@ struct Fn800D99B4Route {
     u8 pad_44[0xA0];
     void *resource_1E4;
     u8 pad_E8[0xCC];
-    Fn800D99B4Resource *resource_1B4;
+    PlatformActorTaskResource *resource_1B4;
     u8 pad_1B8[0x10];
-    Fn800D99B4Controller *controller_1C8;
+    PlatformActorTaskController *controller_1C8;
     u8 pad_1CC[0x90];
-    Fn800D99B4Resource *resource_25C;
+    PlatformActorTaskResource *resource_25C;
 };
 
-extern Fn800D99B4Resource *collision_resource_find(u16 first, u16 second);
-extern void pool_resource_set_matrices(Fn800D99B4Resource *resource);
-extern void pool_resource_moved(Fn800D99B4Resource *resource);
+extern PlatformActorTaskResource *collision_resource_find(u16 first, u16 second);
+extern void pool_resource_set_matrices(PlatformActorTaskResource *resource);
+extern void pool_resource_moved(PlatformActorTaskResource *resource);
 extern void resource_carry_point_two(void *first, void *second,
-                        Fn800D99B4Resource *transform);
-extern void route_task_release_models(Fn800D99B4Task *task);
-extern void object_textures_register(Fn800D99B4Route *route);
-extern s32 fade_layer_object_shown(Fn800D99B4Route *route);
-extern void route_object_draw_with_textures(Fn800D99B4Route *route);
+                        PlatformActorTaskResource *transform);
+extern void route_task_release_models(PlatformActorTaskTask *task);
+extern void object_textures_register(PlatformActorTaskRoute *route);
+extern s32 fade_layer_object_shown(PlatformActorTaskRoute *route);
+extern void route_object_draw_with_textures(PlatformActorTaskRoute *route);
 
-void platform_actor_task(Fn800D99B4Task *task) {
-    Fn800D99B4Route *route = task->route_24;
-    Fn800D99B4Controller *controller;
-    Fn800D99B4Resource *resource;
-    Fn800D99B4Resource *other;
+void platform_actor_task(PlatformActorTaskTask *task) {
+    PlatformActorTaskRoute *route = task->route_24;
+    PlatformActorTaskController *controller;
+    PlatformActorTaskResource *resource;
+    PlatformActorTaskResource *other;
     u8 next_state;
 
     switch (task->state_19) {
@@ -102,8 +102,8 @@ void platform_actor_task(Fn800D99B4Task *task) {
         break;
     case 1:
         {
-            Fn800D99B4Resource *primary = route->resource_1B4;
-            Fn800D99B4Resource *secondary;
+            PlatformActorTaskResource *primary = route->resource_1B4;
+            PlatformActorTaskResource *secondary;
 
             if (primary != 0) {
                 pool_resource_moved(primary);

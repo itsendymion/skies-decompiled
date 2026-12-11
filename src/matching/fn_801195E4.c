@@ -1,27 +1,27 @@
 typedef signed char s8;
 typedef signed int s32;
 
-typedef struct RouteState801195E4 {
+typedef struct StageClassFromTableRouteState {
     s32 previous_route_id_00;
     s32 route_id_04;
     s8 route_letter_08;
     s8 pad_09[0xB];
-} RouteState801195E4;
+} StageClassFromTableRouteState;
 
-typedef struct RoutePair801195E4 {
+typedef struct StageClassFromTableRoutePair {
     s32 route_id;
     s8 route_letter;
     s8 pad_05[3];
-} RoutePair801195E4;
+} StageClassFromTableRoutePair;
 
-extern RouteState801195E4 party_route;
-extern RoutePair801195E4 follower_excluded_route;
-extern RoutePair801195E4 lbl_802E4FB8[];
+extern StageClassFromTableRouteState party_route;
+extern StageClassFromTableRoutePair follower_excluded_route;
+extern StageClassFromTableRoutePair lbl_802E4FB8[];
 extern s32 follower_stage_class;
 
 void stage_class_from_table(void) {
-    RouteState801195E4 *state;
-    RoutePair801195E4 *reference;
+    StageClassFromTableRouteState *state;
+    StageClassFromTableRoutePair *reference;
     s32 route_id;
     s8 route_letter;
     s32 signed_route_letter;

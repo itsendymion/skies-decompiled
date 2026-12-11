@@ -31,7 +31,7 @@ extern const float lbl_80348220;
 extern const double lbl_803481E8;
 extern const float lbl_80348224;
 extern const float lbl_80348228;
-extern void battle_camera_proximity_speed_limit();
+extern void battle_camera_fade_characters_near_eye();
 extern const float lbl_803481CC;
 extern const float lbl_803481C0;
 extern const float lbl_8034822C;
@@ -599,7 +599,7 @@ L_80012D94:
     li r4, -0x1
     li r5, 0x0
     extsb r3, r0
-    bl battle_camera_proximity_speed_limit
+    bl battle_camera_fade_characters_near_eye
     lwz r0, battle_party_left_to_act
     cmpwi r0, 0x0
     beq L_80012DBC

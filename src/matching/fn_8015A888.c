@@ -3,23 +3,23 @@ typedef signed int s32;
 typedef unsigned char u8;
 typedef unsigned short u16;
 
-typedef struct Fn8015A888Table {
+typedef struct ShipDisplaySlotsRebuildTable {
     u8 pad_00[0x17A];
     u16 active_17A;
-} Fn8015A888Table;
+} ShipDisplaySlotsRebuildTable;
 
-typedef struct Fn8015A888Owner {
+typedef struct ShipDisplaySlotsRebuildOwner {
     u8 pad_00[0x24];
-    Fn8015A888Table *table_24;
-} Fn8015A888Owner;
+    ShipDisplaySlotsRebuildTable *table_24;
+} ShipDisplaySlotsRebuildOwner;
 
-typedef struct Fn8015A888Entry {
-    Fn8015A888Owner *owner_00;
+typedef struct ShipDisplaySlotsRebuildEntry {
+    ShipDisplaySlotsRebuildOwner *owner_00;
     u8 pad_04[0x0C];
     s32 index_10;
-} Fn8015A888Entry;
+} ShipDisplaySlotsRebuildEntry;
 
-extern Fn8015A888Entry ship_crew_entries[];
+extern ShipDisplaySlotsRebuildEntry ship_crew_entries[];
 extern void *ship_command_pool_head[];
 extern s32 ship_crew_entry_count;
 

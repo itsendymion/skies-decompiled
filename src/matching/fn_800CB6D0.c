@@ -3,20 +3,20 @@ typedef signed short s16;
 typedef signed int s32;
 typedef float f32;
 
-typedef struct Fn800CB6D0Motion {
+typedef struct ParticleGridAllocateSphereMotion {
     f32 velocity[3];
     s32 countdown_0C;
-} Fn800CB6D0Motion;
+} ParticleGridAllocateSphereMotion;
 
-typedef struct Fn800CB6D0Vec3 {
+typedef struct ParticleGridAllocateSphereVec3 {
     f32 x;
     f32 y;
     f32 z;
-} Fn800CB6D0Vec3;
+} ParticleGridAllocateSphereVec3;
 
-typedef struct Fn800CB6D0Actor {
+typedef struct ParticleGridAllocateSphereActor {
     u8 pad_000[0x38];
-    Fn800CB6D0Vec3 position_038;
+    ParticleGridAllocateSphereVec3 position_038;
     u8 pad_044[0x13C];
     s32 count_180;
     u8 pad_184[0x78];
@@ -26,26 +26,26 @@ typedef struct Fn800CB6D0Actor {
     u8 pad_202[0x4E];
     f32 scale_250;
     u8 pad_254[8];
-    Fn800CB6D0Motion *motions_25C;
-    Fn800CB6D0Vec3 *positions_260;
-} Fn800CB6D0Actor;
+    ParticleGridAllocateSphereMotion *motions_25C;
+    ParticleGridAllocateSphereVec3 *positions_260;
+} ParticleGridAllocateSphereActor;
 
 extern const f32 lbl_80349270;
 
 extern f32 math_signed_sqrt(double value);
 extern void *arena_allocate_tracked(s32 size);
-extern void rotation_scaled_fixed_vector(Fn800CB6D0Vec3 *destination, const s32 rotation[2], s32 z, f32 scale);
+extern void rotation_scaled_fixed_vector(ParticleGridAllocateSphereVec3 *destination, const s32 rotation[2], s32 z, f32 scale);
 extern s32 game_rand(void);
 
-void particle_grid_allocate_sphere(Fn800CB6D0Actor *actor)
+void particle_grid_allocate_sphere(ParticleGridAllocateSphereActor *actor)
 {
     s32 rotation[3];
     s32 count;
     s32 rings;
     s32 total;
     s32 i;
-    Fn800CB6D0Motion *motion;
-    Fn800CB6D0Vec3 *position;
+    ParticleGridAllocateSphereMotion *motion;
+    ParticleGridAllocateSphereVec3 *position;
     s32 step_z;
     s32 angle;
     s32 step_ring;
@@ -69,10 +69,10 @@ void particle_grid_allocate_sphere(Fn800CB6D0Actor *actor)
     total = (s16)total;
     scale = actor->scale_250 / (f32)rings;
     step = scale;
-    motion = arena_allocate_tracked(total * sizeof(Fn800CB6D0Motion) + total * sizeof(Fn800CB6D0Vec3));
+    motion = arena_allocate_tracked(total * sizeof(ParticleGridAllocateSphereMotion) + total * sizeof(ParticleGridAllocateSphereVec3));
     if (motion != 0) {
         actor->motions_25C = motion;
-        position = (Fn800CB6D0Vec3 *)(motion + total);
+        position = (ParticleGridAllocateSphereVec3 *)(motion + total);
         actor->positions_260 = position;
         step_z = 0x10000 / count;
         base_x = actor->position_038.x;

@@ -4,12 +4,12 @@ typedef unsigned int u32;
 typedef signed int s32;
 typedef float f32;
 
-typedef struct Fn801A0E7CInterpolator {
+typedef struct CardMenuProbeThenScanInterpolator {
     u8 pad_00[0x28];
     void *value_28;
-} Fn801A0E7CInterpolator;
+} CardMenuProbeThenScanInterpolator;
 
-typedef struct Fn801A0E7CPayload {
+typedef struct CardMenuProbeThenScanPayload {
     u8 pad_00[4];
     u8 mode_04;
     u8 state_05;
@@ -20,35 +20,35 @@ typedef struct Fn801A0E7CPayload {
     u8 pad_0A[0x0E];
     f32 value_18;
     u8 pad_1C[0x1F4];
-    Fn801A0E7CInterpolator *interpolator_210;
+    CardMenuProbeThenScanInterpolator *interpolator_210;
     u8 pad_214[0x38];
     void *field_24C;
     u8 pad_250[0x0C];
     int slot_25C[16];
-} Fn801A0E7CPayload;
+} CardMenuProbeThenScanPayload;
 
-typedef struct Fn801A0E7CObject {
+typedef struct CardMenuProbeThenScanObject {
     u8 pad_00[0x19];
     u8 state_19;
     u8 pad_1A[0x0A];
-    Fn801A0E7CPayload *payload_24;
-} Fn801A0E7CObject;
+    CardMenuProbeThenScanPayload *payload_24;
+} CardMenuProbeThenScanObject;
 
 extern const f32 lbl_8034B650;
 extern const f32 lbl_8034B658;
 
 extern s32 memory_card_probe_status(u8 mode);
-extern void save_display_fade_create(Fn801A0E7CObject *object, u32 mode);
+extern void save_display_fade_create(CardMenuProbeThenScanObject *object, u32 mode);
 extern u8 save_menu_help_message_index(u8 mode, int resource);
-extern void card_menu_set_help_text(Fn801A0E7CObject *object, int index);
-extern int card_menu_any_display_animating(Fn801A0E7CObject *object);
-extern void *memory_card_create_scan_task(Fn801A0E7CObject *object);
+extern void card_menu_set_help_text(CardMenuProbeThenScanObject *object, int index);
+extern int card_menu_any_display_animating(CardMenuProbeThenScanObject *object);
+extern void *memory_card_create_scan_task(CardMenuProbeThenScanObject *object);
 extern void menu_sound_play(u32 index);
 extern void panel_record_set_animation_state(void *target, u16 value, u16 arg2);
-extern void panel_record_start_if_target_changed(Fn801A0E7CInterpolator *interpolator, u16 duration,
+extern void panel_record_start_if_target_changed(CardMenuProbeThenScanInterpolator *interpolator, u16 duration,
                         u16 target_id, f32 value);
 
-void card_menu_probe_then_scan(Fn801A0E7CObject *object) {
+void card_menu_probe_then_scan(CardMenuProbeThenScanObject *object) {
     int result;
     u8 index;
 

@@ -3,21 +3,21 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef float f32;
 
-typedef struct Fn801B6420Pair {
+typedef struct ShopDescriptionWindowTaskPair {
     void *data;
     void *extra;
-} Fn801B6420Pair;
+} ShopDescriptionWindowTaskPair;
 
-typedef struct Fn801B6420DataEntry {
+typedef struct ShopDescriptionWindowTaskDataEntry {
     f32 field_00;
     f32 field_04;
-} Fn801B6420DataEntry;
+} ShopDescriptionWindowTaskDataEntry;
 
-typedef struct Fn801B6420Payload24 {
+typedef struct ShopDescriptionWindowTaskPayload24 {
     u8 mode;
-} Fn801B6420Payload24;
+} ShopDescriptionWindowTaskPayload24;
 
-typedef struct Fn801B6420Payload28 {
+typedef struct ShopDescriptionWindowTaskPayload28 {
     f32 field_00;
     char pad_04[0x20];
     f32 field_24;
@@ -30,28 +30,28 @@ typedef struct Fn801B6420Payload28 {
     char pad_50[0x4];
     u16 field_54;
     u16 field_56;
-} Fn801B6420Payload28;
+} ShopDescriptionWindowTaskPayload28;
 
-typedef struct Fn801B6420 {
+typedef struct ShopDescriptionWindowTaskRecord {
     char pad_00[0x18];
     u8 flags18;
     u8 state19;
     char pad_1a[0xa];
-    Fn801B6420Payload24 *payload24;
-    Fn801B6420Payload28 *payload28;
-} Fn801B6420;
+    ShopDescriptionWindowTaskPayload24 *payload24;
+    ShopDescriptionWindowTaskPayload28 *payload28;
+} ShopDescriptionWindowTaskRecord;
 
-extern Fn801B6420Pair lbl_802B6DA0[];
+extern ShopDescriptionWindowTaskPair lbl_802B6DA0[];
 extern char lbl_802B6D8C[];
-extern Fn801B6420DataEntry lbl_802EC01C[];
+extern ShopDescriptionWindowTaskDataEntry lbl_802EC01C[];
 extern char lbl_803082D0[];
 extern s32 reset_in_progress;
 extern f32 lbl_8034B878;
 extern f32 lbl_8034B8B0;
 extern f32 lbl_8034B8B4;
 
-extern void panel_record_step(Fn801B6420Payload28 *arg0);
-extern void panel_record_update_corners(Fn801B6420Payload28 *arg0);
+extern void panel_record_step(ShopDescriptionWindowTaskPayload28 *arg0);
+extern void panel_record_update_corners(ShopDescriptionWindowTaskPayload28 *arg0);
 extern void menu_sprites_draw_run(
     void *arg0,
     void *arg1,
@@ -60,7 +60,7 @@ extern void menu_sprites_draw_run(
     f32 arg4,
     f32 arg5,
     void *arg6);
-extern void panel_record_empty_stub(Fn801B6420 *arg0);
+extern void panel_record_empty_stub(ShopDescriptionWindowTaskRecord *arg0);
 extern void text_queue_at_position(s32 arg0, s32 arg1, void *arg2);
 extern void text_style_set_depth(f32 arg0);
 extern f32 text_style_get_depth(void);
@@ -71,8 +71,8 @@ extern void text_colour_stack_push(void);
 /* Description window task callback: animates its panel record, draws the
  * frame items and the text pointer at +0x4C; state 0xFF finishes the task.
  */
-void shop_description_window_task(Fn801B6420 *self) {
-    Fn801B6420Payload28 *payload;
+void shop_description_window_task(ShopDescriptionWindowTaskRecord *self) {
+    ShopDescriptionWindowTaskPayload28 *payload;
     f32 saved;
     s32 x;
     s32 y;

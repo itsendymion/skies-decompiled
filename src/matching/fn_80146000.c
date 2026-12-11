@@ -4,21 +4,21 @@ typedef signed int s32;
 typedef float f32;
 typedef unsigned char u8;
 
-struct Fn80146000State {
+struct ShipCommandRecordsProcess6475State {
     u8 pad_00[0x2C];
     s16 kind_2C;
     u8 pad_2E[0x10];
 };
 
-extern struct Fn80146000State *ship_battle_table;
-extern struct Fn80146000Source *ship_route_entry;
+extern struct ShipCommandRecordsProcess6475State *ship_battle_table;
+extern struct ShipCommandRecordsProcess6475Source *ship_route_entry;
 extern s16 game_progress[][0x2E];
 extern s16 ship_templates[][0x3C];
 extern s32 game_rand(void);
 extern s32 ship_roll_card_miss(s8 *record, s32 index);
 extern void (*card_effect_handlers[])(s8 *record, s32 index);
 
-struct Fn80146000Source {
+struct ShipCommandRecordsProcess6475Source {
     u8 pad_00[0x34];
     f32 limit_34;
     f32 limit_38;

@@ -1,42 +1,42 @@
 typedef signed short s16;
 typedef unsigned char u8;
 
-typedef struct Fn8008CBB8Owner {
+typedef struct BattleSlotTaskAfterState16Owner {
     char pad_00[0xAE];
     s16 flags_AE;
-} Fn8008CBB8Owner;
+} BattleSlotTaskAfterState16Owner;
 
-typedef struct Fn8008CBB8Data {
+typedef struct BattleSlotTaskAfterState16Data {
     s16 index;
     char pad_02[0x06];
-    Fn8008CBB8Owner *owner_08;
+    BattleSlotTaskAfterState16Owner *owner_08;
     char pad_0C[0x40];
     int value_4C;
     u8 state_50;
-} Fn8008CBB8Data;
+} BattleSlotTaskAfterState16Data;
 
-typedef struct Fn8008CBB8Object {
+typedef struct BattleSlotTaskAfterState16Object {
     char pad_00[0x19];
     u8 state;
     char pad_1A[0xA];
-    Fn8008CBB8Data *data;
-} Fn8008CBB8Object;
+    BattleSlotTaskAfterState16Data *data;
+} BattleSlotTaskAfterState16Object;
 
-typedef struct Fn8008CBB8Slot {
+typedef struct BattleSlotTaskAfterState16Slot {
     int value_00;
     char pad_04[9];
     u8 field_0D;
     char pad_0E[2];
-} Fn8008CBB8Slot;
+} BattleSlotTaskAfterState16Slot;
 
-typedef struct Fn8008CBB8Node {
+typedef struct BattleSlotTaskAfterState16Node {
     void (*callback)(void);
     char pad_04[0x15];
     u8 state;
-} Fn8008CBB8Node;
+} BattleSlotTaskAfterState16Node;
 
-extern Fn8008CBB8Slot battle_slots[];
-extern Fn8008CBB8Node *battle_piece_tasks[];
+extern BattleSlotTaskAfterState16Slot battle_slots[];
+extern BattleSlotTaskAfterState16Node *battle_piece_tasks[];
 
 extern int battle_slot_readiness_filter(int index, int mode);
 extern void battle_slot_pick_idle_state(s16 index, int value);
@@ -44,10 +44,10 @@ extern int battle_board_pick_first_candidate(int index, int value);
 extern void battle_slot_update_low_value_flag(s16 index);
 extern void battle_piece_task_mode_gate(void);
 
-void battle_slot_task_after_state16(Fn8008CBB8Object* object) {
+void battle_slot_task_after_state16(BattleSlotTaskAfterState16Object* object) {
     s16 index;
-    Fn8008CBB8Data* data;
-    Fn8008CBB8Owner* owner;
+    BattleSlotTaskAfterState16Data* data;
+    BattleSlotTaskAfterState16Owner* owner;
 
     data = object->data;
     owner = data->owner_08;

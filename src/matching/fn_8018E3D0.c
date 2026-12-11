@@ -8,27 +8,27 @@ typedef unsigned char u8;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn8018E3D0Entry {
+typedef struct DiscoveryNamesPrintPageEntry {
     const char *text_00;
     u8 pad_04[0x24];
-} Fn8018E3D0Entry;
+} DiscoveryNamesPrintPageEntry;
 
-typedef struct Fn8018E3D0Inner {
+typedef struct DiscoveryNamesPrintPageInner {
     u8 pad_00[0x44];
     s32 count_44;
-} Fn8018E3D0Inner;
+} DiscoveryNamesPrintPageInner;
 
-typedef struct Fn8018E3D0Slot {
-    Fn8018E3D0Inner *inner_00;
-} Fn8018E3D0Slot;
+typedef struct DiscoveryNamesPrintPageSlot {
+    DiscoveryNamesPrintPageInner *inner_00;
+} DiscoveryNamesPrintPageSlot;
 
-typedef struct Fn8018E3D0World {
+typedef struct DiscoveryNamesPrintPageWorld {
     u8 pad_00[0x24];
-    Fn8018E3D0Slot *slot_24;
-} Fn8018E3D0World;
+    DiscoveryNamesPrintPageSlot *slot_24;
+} DiscoveryNamesPrintPageWorld;
 
-extern Fn8018E3D0World *field_menu_root;
-extern Fn8018E3D0Entry discovery_entries[];
+extern DiscoveryNamesPrintPageWorld *field_menu_root;
+extern DiscoveryNamesPrintPageEntry discovery_entries[];
 extern char lbl_802B45D8[];
 
 extern f32 text_style_get_depth(void);
@@ -54,7 +54,7 @@ void discovery_names_print_page(s16 x, s16 y, f32 scale)
     s32 column;
     s16 px;
     s16 py;
-    Fn8018E3D0Inner *inner;
+    DiscoveryNamesPrintPageInner *inner;
     s32 half;
     s16 right;
     s16 bottom;

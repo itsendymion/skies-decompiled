@@ -5,45 +5,45 @@ typedef unsigned char u8;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn8005ACD4Vec3 {
+typedef struct BattleEffectHoldMemberTaskVec3 {
     f32 x;
     f32 y;
     f32 z;
-} Fn8005ACD4Vec3;
+} BattleEffectHoldMemberTaskVec3;
 
-typedef struct Fn8005ACD4Copy {
+typedef struct BattleEffectHoldMemberTaskCopy {
     void *value_00;
     u8 pad_04[0x04];
     void *value_08;
     void *value_0C;
-    struct Fn8005ACD4Root *root_10;
+    struct BattleEffectHoldMemberTaskRoot *root_10;
     u8 pad_14[0x02];
     s16 index_16;
     u8 pad_18[0x04];
-    Fn8005ACD4Vec3 vector_1C;
+    BattleEffectHoldMemberTaskVec3 vector_1C;
     u32 words_28[3];
     u8 pad_34[0x18];
-} Fn8005ACD4Copy;
+} BattleEffectHoldMemberTaskCopy;
 
-typedef struct Fn8005ACD4Root {
+typedef struct BattleEffectHoldMemberTaskRoot {
     u8 pad_00[0x08];
     void *values_08;
-} Fn8005ACD4Root;
+} BattleEffectHoldMemberTaskRoot;
 
-typedef struct Fn8005ACD4ResolvedInner {
+typedef struct BattleEffectHoldMemberTaskResolvedInner {
     u8 pad_00[0x1C];
-    Fn8005ACD4Vec3 vector_1C;
+    BattleEffectHoldMemberTaskVec3 vector_1C;
     u32 words_28[3];
     u8 pad_34[0x18];
     void *state_4C;
-} Fn8005ACD4ResolvedInner;
+} BattleEffectHoldMemberTaskResolvedInner;
 
-typedef struct Fn8005ACD4Resolved {
+typedef struct BattleEffectHoldMemberTaskResolved {
     u8 pad_00[0x24];
-    Fn8005ACD4ResolvedInner *inner_24;
-} Fn8005ACD4Resolved;
+    BattleEffectHoldMemberTaskResolvedInner *inner_24;
+} BattleEffectHoldMemberTaskResolved;
 
-typedef struct Fn8005ACD4Owner {
+typedef struct BattleEffectHoldMemberTaskOwner {
     u8 pad_00[0x08];
     int helper_08;
     u32 flags_0C;
@@ -51,56 +51,56 @@ typedef struct Fn8005ACD4Owner {
     u8 pad_14[0x04];
     s16 id_18;
     u8 pad_1A[0x02];
-    Fn8005ACD4Vec3 vector_1C;
+    BattleEffectHoldMemberTaskVec3 vector_1C;
     f32 values_28[3];
     f32 step_34;
     s16 threshold_38;
     s16 threshold_3A;
-} Fn8005ACD4Owner;
+} BattleEffectHoldMemberTaskOwner;
 
-typedef struct Fn8005ACD4Inner {
+typedef struct BattleEffectHoldMemberTaskInner {
     s16 count_00;
     u8 pad_02[0x06];
     void *handle_08;
     f32 value_0C;
     u8 pad_10[0x0C];
-    Fn8005ACD4Vec3 vector_1C;
+    BattleEffectHoldMemberTaskVec3 vector_1C;
     u32 words_28[3];
-    Fn8005ACD4Owner *owner_34;
+    BattleEffectHoldMemberTaskOwner *owner_34;
     s32 ready_38;
-} Fn8005ACD4Inner;
+} BattleEffectHoldMemberTaskInner;
 
-typedef struct Fn8005ACD4Payload {
-    Fn8005ACD4Copy copy_00;
-    Fn8005ACD4Inner *inner_4C;
+typedef struct BattleEffectHoldMemberTaskPayload {
+    BattleEffectHoldMemberTaskCopy copy_00;
+    BattleEffectHoldMemberTaskInner *inner_4C;
     int helper_50;
     int value_54;
-} Fn8005ACD4Payload;
+} BattleEffectHoldMemberTaskPayload;
 
-typedef struct Fn8005ACD4Task {
+typedef struct BattleEffectHoldMemberTaskTask {
     u8 pad_00[0x18];
     u8 flags_18;
     u8 state_19;
     u8 pad_1A[0x0A];
-    Fn8005ACD4Payload *payload_24;
-} Fn8005ACD4Task;
+    BattleEffectHoldMemberTaskPayload *payload_24;
+} BattleEffectHoldMemberTaskTask;
 
-typedef struct Fn8005ACD4Globals {
+typedef struct BattleEffectHoldMemberTaskGlobals {
     u8 pad_00[0xF0];
     u32 flags_F0;
     u8 pad_F4[0xD0];
     s32 pending_1C4;
-} Fn8005ACD4Globals;
+} BattleEffectHoldMemberTaskGlobals;
 
-typedef struct Fn8005ACD4Context {
+typedef struct BattleEffectHoldMemberTaskContext {
     u32 words[10];
-} Fn8005ACD4Context;
+} BattleEffectHoldMemberTaskContext;
 
-extern Fn8005ACD4Globals battle_state;
+extern BattleEffectHoldMemberTaskGlobals battle_state;
 extern const f32 lbl_80348820;
 extern const f32 lbl_80348838;
 extern const f32 lbl_80348844;
-extern Fn8005ACD4Resolved *battle_character_find_by_id(s8 index);
+extern BattleEffectHoldMemberTaskResolved *battle_character_find_by_id(s8 index);
 extern void battle_mld_add_reference(int value);
 extern void battle_mld_file_id_release(int value);
 extern void battle_effect_joint_matrix_create(void *source, u32 value, void **handle);
@@ -109,19 +109,19 @@ extern void battle_model_record_read_chunk_value(void *root, s32 *out, u32 value
 extern void battle_vector_copy(void *source, void *destination);
 extern void battle_vector_copy_words(void *source, void *destination);
 extern void arena_free_list0_clone(void *value);
-extern void draw_context_init_default(Fn8005ACD4Context *context);
-extern int draw_context_push(Fn8005ACD4Context *context);
+extern void draw_context_init_default(BattleEffectHoldMemberTaskContext *context);
+extern int draw_context_push(BattleEffectHoldMemberTaskContext *context);
 extern void draw_context_pop(int mode);
 extern void battle_object_bind_texture_list(void *value);
 extern void battle_model_reference_draw_attached(void *value, int arg1, int arg2, void *arg3, int arg4, int arg5,
                         f32 amount);
 extern void battle_command_task_abort_check(void *value, u8 *state);
 
-void battle_effect_hold_member_task(Fn8005ACD4Task *task) {
-    Fn8005ACD4Payload *payload = task->payload_24;
-    Fn8005ACD4Inner *inner = payload->inner_4C;
+void battle_effect_hold_member_task(BattleEffectHoldMemberTaskTask *task) {
+    BattleEffectHoldMemberTaskPayload *payload = task->payload_24;
+    BattleEffectHoldMemberTaskInner *inner = payload->inner_4C;
     void *resolved_state = 0;
-    Fn8005ACD4Resolved *resolved =
+    BattleEffectHoldMemberTaskResolved *resolved =
         battle_character_find_by_id((s8)inner->owner_34->id_18);
 
     if (resolved != 0) {
@@ -219,7 +219,7 @@ void battle_effect_hold_member_task(Fn8005ACD4Task *task) {
     }
 
     {
-        Fn8005ACD4Context context;
+        BattleEffectHoldMemberTaskContext context;
 
         draw_context_init_default(&context);
         if (draw_context_push(&context) != 0) {

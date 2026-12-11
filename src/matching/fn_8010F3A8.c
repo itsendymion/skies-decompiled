@@ -10,13 +10,13 @@ typedef struct Vec3 {
     f32 z;
 } Vec3;
 
-typedef struct Fn8010F3A8Gate {
+typedef struct PlayerCarriedStandStepGate {
     s32 first;
     s32 second;
     s32 third;
-} Fn8010F3A8Gate;
+} PlayerCarriedStandStepGate;
 
-typedef struct Fn8010F3A8State {
+typedef struct PlayerCarriedStandStepState {
     u8 pad_000[0x44];
     s32 rotation_044[3];
     u8 pad_050[0x70];
@@ -28,7 +28,7 @@ typedef struct Fn8010F3A8State {
     u16 state_172;
     u8 pad_174[0x18];
     f32 field_18C;
-} Fn8010F3A8State;
+} PlayerCarriedStandStepState;
 
 extern const f32 lbl_80349D44;
 extern const f32 lbl_80349D70;
@@ -40,17 +40,17 @@ extern u8 event_flag_bits[];
 
 extern void rotation_turn_fixed_pair_reversed(Vec3 *destination_a, Vec3 *destination_b,
                         Vec3 *rotation);
-extern void field_ship_ground_feet(Fn8010F3A8State *state);
+extern void field_ship_ground_feet(PlayerCarriedStandStepState *state);
 extern s32 actor_surface_move(u8 *object, s32 angle_offset, f32 scale);
 extern void rotation_against_direction_with_roll(s32 rotation[3], const Vec3 *direction,
                         const Vec3 *source);
-extern void player_object_draw_with_follower(Fn8010F3A8State *state);
+extern void player_object_draw_with_follower(PlayerCarriedStandStepState *state);
 extern f32 controller_stick_magnitude(s32 index, s32 threshold);
-extern void actor_note_selected_change(s32 event, Fn8010F3A8State *state);
+extern void actor_note_selected_change(s32 event, PlayerCarriedStandStepState *state);
 
-void player_carried_stand_step(Fn8010F3A8State *state)
+void player_carried_stand_step(PlayerCarriedStandStepState *state)
 {
-    Fn8010F3A8Gate gate;
+    PlayerCarriedStandStepGate gate;
 
     switch (state->state_172) {
     case 0:

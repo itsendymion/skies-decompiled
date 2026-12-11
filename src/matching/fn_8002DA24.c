@@ -1,20 +1,20 @@
 typedef struct {
     char pad0[0x46];
     short field_46;
-} Obj8002DA24Inner;
+} BattleEffectHandlerKind6ObjInner;
 
 typedef struct {
     char pad0[0x24];
-    Obj8002DA24Inner* inner;
-} Obj8002DA24Outer;
+    BattleEffectHandlerKind6ObjInner* inner;
+} BattleEffectHandlerKind6ObjOuter;
 
 typedef struct {
     char pad0[0x14];
     int field_14;
-} Obj8002DA24;
+} BattleEffectHandlerKind6Obj;
 
-extern Obj8002DA24Outer* battle_piece_tasks[];
-extern Obj8002DA24* battle_members[];
+extern BattleEffectHandlerKind6ObjOuter* battle_piece_tasks[];
+extern BattleEffectHandlerKind6Obj* battle_members[];
 
 extern void battle_member_retire_defeated(short index);
 extern void battle_effect_damage_member(void* arg0, short index);
@@ -25,8 +25,8 @@ extern void battle_effect_damage_member(void* arg0, short index);
  * otherwise apply the kind-0 effect (battle_effect_damage_member).
  */
 void battle_effect_handler_kind_6(void* arg0, short index) {
-    Obj8002DA24Inner* inner;
-    Obj8002DA24* obj;
+    BattleEffectHandlerKind6ObjInner* inner;
+    BattleEffectHandlerKind6Obj* obj;
 
     inner = battle_piece_tasks[index]->inner;
     if (inner->field_46 != -1) {

@@ -3,7 +3,7 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
 
-typedef struct Fn8007E4F8Work {
+typedef struct BattleStageNodePathWaveTaskWork {
     u16 counter;
     u16 limit;
     s16 wait_id;
@@ -13,21 +13,21 @@ typedef struct Fn8007E4F8Work {
     void *resource_20;
     char pad_24[8];
     void *resource_2C;
-} Fn8007E4F8Work;
+} BattleStageNodePathWaveTaskWork;
 
-typedef struct Fn8007E4F8Inner {
+typedef struct BattleStageNodePathWaveTaskInner {
     void *target;
     char pad_04[0x48];
-    Fn8007E4F8Work *work;
-} Fn8007E4F8Inner;
+    BattleStageNodePathWaveTaskWork *work;
+} BattleStageNodePathWaveTaskInner;
 
-typedef struct Fn8007E4F8State {
+typedef struct BattleStageNodePathWaveTaskState {
     char pad_00[0x18];
     u8 flags;
     u8 mode;
     char pad_1A[0xA];
-    Fn8007E4F8Inner *inner;
-} Fn8007E4F8State;
+    BattleStageNodePathWaveTaskInner *inner;
+} BattleStageNodePathWaveTaskState;
 
 extern float lbl_80348AB4;
 
@@ -41,10 +41,10 @@ extern void chunk_edit_measure_vertex_distances(void *target, void *payload);
    that animates a path wave. Mode 0 waits `limit` frames, mode 1 builds the
    path tables and mode 2 applies chunk_edit_wave_vertices each frame. Mode 3 frees the
    tables and ends the task. */
-void battle_stage_node_path_wave_task(Fn8007E4F8State *state) {
-    Fn8007E4F8Inner *inner = state->inner;
+void battle_stage_node_path_wave_task(BattleStageNodePathWaveTaskState *state) {
+    BattleStageNodePathWaveTaskInner *inner = state->inner;
     void *target = inner->target;
-    Fn8007E4F8Work *work = inner->work;
+    BattleStageNodePathWaveTaskWork *work = inner->work;
 
     if (target == 0) {
         state->mode = 3;

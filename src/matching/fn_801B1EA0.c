@@ -6,7 +6,7 @@ typedef signed int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn801B1EA0Layout {
+typedef struct ShopDrawItemListPageLayout {
     f32 alpha_00;
     f32 x_04;
     f32 y_08;
@@ -15,42 +15,42 @@ typedef struct Fn801B1EA0Layout {
     f32 offset_y_20;
     u8 pad_24[0x32];
     u16 hide_56;
-} Fn801B1EA0Layout;
+} ShopDrawItemListPageLayout;
 
-typedef struct Fn801B1EA0Cursor {
+typedef struct ShopDrawItemListPageCursor {
     u8 pad_00[0x18];
     u16 page_18;
     u8 pad_1A[2];
     u16 kind_1C;
-} Fn801B1EA0Cursor;
+} ShopDrawItemListPageCursor;
 
-typedef struct Fn801B1EA0Record {
+typedef struct ShopDrawItemListPageRecord {
     s16 id_00;
     s8 level_02;
-} Fn801B1EA0Record;
+} ShopDrawItemListPageRecord;
 
-typedef struct Fn801B1EA0Group {
+typedef struct ShopDrawItemListPageGroup {
     u32 count_00;
-    Fn801B1EA0Record *records_04[80];
-} Fn801B1EA0Group;
+    ShopDrawItemListPageRecord *records_04[80];
+} ShopDrawItemListPageGroup;
 
-typedef struct Fn801B1EA0Table {
-    Fn801B1EA0Group groups_000[5];
-} Fn801B1EA0Table;
+typedef struct ShopDrawItemListPageTable {
+    ShopDrawItemListPageGroup groups_000[5];
+} ShopDrawItemListPageTable;
 
-typedef struct Fn801B1EA0Owner {
+typedef struct ShopDrawItemListPageOwner {
     u8 pad_00[0x30];
-    Fn801B1EA0Table *table_30;
-} Fn801B1EA0Owner;
+    ShopDrawItemListPageTable *table_30;
+} ShopDrawItemListPageOwner;
 
-typedef struct Fn801B1EA0Task {
+typedef struct ShopDrawItemListPageTask {
     u8 pad_00[0x28];
-    Fn801B1EA0Layout *layout_28;
+    ShopDrawItemListPageLayout *layout_28;
     u8 pad_2C[4];
-    Fn801B1EA0Cursor *cursor_30;
-} Fn801B1EA0Task;
+    ShopDrawItemListPageCursor *cursor_30;
+} ShopDrawItemListPageTask;
 
-extern Fn801B1EA0Owner *shop_screen_task;
+extern ShopDrawItemListPageOwner *shop_screen_task;
 extern void *lbl_802EC04C[];
 __declspec(section ".sdata2") extern char lbl_8034B984[];
 
@@ -63,7 +63,7 @@ extern s32 shop_has_items(void);
 extern u32 item_sell_price(s32 id);
 extern u16 shop_equipped_count(s32 id);
 extern void *item_data_row_or_blank(s16 id);
-extern void menu_draw_item_icon(Fn801B1EA0Layout *layout, f32 *position, s16 id, s32 mode, s32 dx, s16 dy, f32 alpha);
+extern void menu_draw_item_icon(ShopDrawItemListPageLayout *layout, f32 *position, s16 id, s32 mode, s32 dx, s16 dy, f32 alpha);
 extern void *text_queue_at_position(s32 x, s32 y, void *text);
 extern void *text_queue_number(s32 x, s32 y, u32 value, u32 format);
 
@@ -71,10 +71,10 @@ extern void *text_queue_number(s32 x, s32 y, u32 value, u32 format);
  * zero-count early return (which bypasses restoration of the drawing state).
  * The per-file processor scheduling option is set per file;
  * it reproduces the label-coordinate schedule without changing this logic. */
-void shop_draw_item_list_page(Fn801B1EA0Task *task)
+void shop_draw_item_list_page(ShopDrawItemListPageTask *task)
 {
     u32 shown;
-    Fn801B1EA0Record **entry;
+    ShopDrawItemListPageRecord **entry;
     s32 row;
     u32 offset;
     u32 i;
@@ -82,9 +82,9 @@ void shop_draw_item_list_page(Fn801B1EA0Task *task)
     s32 remaining;
     u32 known;
     s16 id;
-    Fn801B1EA0Record **list;
-    Fn801B1EA0Layout *layout;
-    Fn801B1EA0Record *record;
+    ShopDrawItemListPageRecord **list;
+    ShopDrawItemListPageLayout *layout;
+    ShopDrawItemListPageRecord *record;
     u32 rest;
     u32 first;
     f32 saved;

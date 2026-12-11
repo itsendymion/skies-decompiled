@@ -3,13 +3,13 @@ typedef signed int s32;
 typedef unsigned char u8;
 typedef unsigned int u32;
 
-typedef struct Fn800D5584Resource Fn800D5584Resource;
-typedef struct Fn800D5584Object Fn800D5584Object;
-typedef struct Fn800D5584Inner Fn800D5584Inner;
-typedef struct Fn800D5584Record Fn800D5584Record;
-typedef struct Fn800D5584State Fn800D5584State;
+typedef struct AnimatedTextureActorSetupResource AnimatedTextureActorSetupResource;
+typedef struct AnimatedTextureActorSetupObject AnimatedTextureActorSetupObject;
+typedef struct AnimatedTextureActorSetupInner AnimatedTextureActorSetupInner;
+typedef struct AnimatedTextureActorSetupRecord AnimatedTextureActorSetupRecord;
+typedef struct AnimatedTextureActorSetupState AnimatedTextureActorSetupState;
 
-struct Fn800D5584Resource {
+struct AnimatedTextureActorSetupResource {
     void *parser_00;
     u8 pad_04[0x0C];
     void *model_10;
@@ -19,38 +19,38 @@ struct Fn800D5584Resource {
     s16 height_1E;
 };
 
-struct Fn800D5584Record {
+struct AnimatedTextureActorSetupRecord {
     s16 count_00;
     s16 value_02;
     s32 entries_04[1];
 };
 
-struct Fn800D5584Inner {
+struct AnimatedTextureActorSetupInner {
     u32 count_00;
     u8 pad_04[0x20];
     u32 field_24;
     u32 field_28;
     u32 field_2C;
-    Fn800D5584Record records_30[1];
+    AnimatedTextureActorSetupRecord records_30[1];
 };
 
-struct Fn800D5584Object {
+struct AnimatedTextureActorSetupObject {
     u8 pad_00[0x10];
-    Fn800D5584Inner *inner_10;
+    AnimatedTextureActorSetupInner *inner_10;
     u8 pad_14[0x0C];
     void *field_20;
 };
 
-struct Fn800D5584State {
+struct AnimatedTextureActorSetupState {
     u8 pad_000[0xE4];
     void *field_E4;
     u8 pad_0E8[0x18];
     void *field_100;
     u8 pad_104[0xA8];
-    Fn800D5584Resource *resource_1AC;
+    AnimatedTextureActorSetupResource *resource_1AC;
     void *model_1B0;
     u8 pad_1B4[0x14];
-    Fn800D5584Object *object_1C8;
+    AnimatedTextureActorSetupObject *object_1C8;
     u8 pad_1CC[0x30];
     s16 parser_mode_1FC;
     s16 table_index_1FE;
@@ -61,21 +61,21 @@ struct Fn800D5584State {
     void *animation_260;
 };
 
-extern int field_object_register_textures(Fn800D5584State *state);
-extern int object_textures_register(Fn800D5584State *state);
+extern int field_object_register_textures(AnimatedTextureActorSetupState *state);
+extern int object_textures_register(AnimatedTextureActorSetupState *state);
 extern void texcoord_clear_tree_flags(void *resource);
 extern void *arena_allocate_tracked(s32 size);
-extern void texture_slot_init_buffers(Fn800D5584Resource *resource, void *field_E4,
+extern void texture_slot_init_buffers(AnimatedTextureActorSetupResource *resource, void *field_E4,
                         void *field_100, void *field_20);
-extern void *texture_slot_allocate_placeholder(Fn800D5584Resource *resource);
-extern void texture_slot_free_buffers(Fn800D5584Resource *resource);
-extern void arena_free_list0_clone(Fn800D5584Resource *resource);
-extern void *command_record_find_key(Fn800D5584Record *record, s16 value);
+extern void *texture_slot_allocate_placeholder(AnimatedTextureActorSetupResource *resource);
+extern void texture_slot_free_buffers(AnimatedTextureActorSetupResource *resource);
+extern void arena_free_list0_clone(AnimatedTextureActorSetupResource *resource);
+extern void *command_record_find_key(AnimatedTextureActorSetupRecord *record, s16 value);
 extern void keyframe_animation_start(void *animation, void *data, u32 length, s32 mode);
 
-void animated_texture_actor_setup(Fn800D5584State *state) {
-    Fn800D5584Object *object;
-    Fn800D5584Inner *inner;
+void animated_texture_actor_setup(AnimatedTextureActorSetupState *state) {
+    AnimatedTextureActorSetupObject *object;
+    AnimatedTextureActorSetupInner *inner;
     s32 has_resource;
 
     object = state->object_1C8;
@@ -90,7 +90,7 @@ void animated_texture_actor_setup(Fn800D5584State *state) {
 
     if (has_resource != 0) {
         texcoord_clear_tree_flags(state->field_E4);
-        state->resource_1AC = (Fn800D5584Resource *)arena_allocate_tracked(0x20);
+        state->resource_1AC = (AnimatedTextureActorSetupResource *)arena_allocate_tracked(0x20);
         if (state->resource_1AC != 0) {
             state->resource_1AC->parser_00 = 0;
             if (inner->count_00 > 0xA) {
@@ -123,10 +123,10 @@ void animated_texture_actor_setup(Fn800D5584State *state) {
     }
 
     {
-        Fn800D5584Record *record;
+        AnimatedTextureActorSetupRecord *record;
         s32 *payload;
         if (state->object_1C8->inner_10->count_00 > 0xB) {
-            record = (Fn800D5584Record *)command_record_find_key(
+            record = (AnimatedTextureActorSetupRecord *)command_record_find_key(
                 &state->object_1C8->inner_10->records_30[0], 2);
         } else {
             record = 0;
@@ -143,10 +143,10 @@ void animated_texture_actor_setup(Fn800D5584State *state) {
     }
 
     {
-        Fn800D5584Record *record;
+        AnimatedTextureActorSetupRecord *record;
         s16 *table;
         if (state->object_1C8->inner_10->count_00 > 0xB) {
-            record = (Fn800D5584Record *)command_record_find_key(
+            record = (AnimatedTextureActorSetupRecord *)command_record_find_key(
                 &state->object_1C8->inner_10->records_30[0], 3);
         } else {
             record = 0;

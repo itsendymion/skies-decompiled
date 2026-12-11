@@ -1,4 +1,4 @@
-typedef struct Fn80090664Args {
+typedef struct ModelDrawPosedPlainArgs {
     void *field_00;
     void *field_04;
     float field_08;
@@ -10,7 +10,7 @@ typedef struct Fn80090664Args {
     float field_20;
     float field_24;
     float field_28;
-} Fn80090664Args;
+} ModelDrawPosedPlainArgs;
 
 extern void render_texture_select_list(void *value);
 extern void render_matrix_push(void);
@@ -22,7 +22,7 @@ extern void render_matrix_scale(int index, float x, float y, float z);
 extern void chunk_cpu_draw_tree_plain(void *value);
 extern void render_matrix_pop(void);
 
-void model_draw_posed_plain(Fn80090664Args *args)
+void model_draw_posed_plain(ModelDrawPosedPlainArgs *args)
 {
     render_texture_select_list(args->field_00);
     render_matrix_push();

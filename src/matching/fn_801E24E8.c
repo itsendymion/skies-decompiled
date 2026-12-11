@@ -2,24 +2,24 @@ typedef unsigned int u32;
 typedef int s32;
 typedef float f32;
 
-typedef struct Fn801E24E8Input {
+typedef struct TextPlaceCharacterQuadInput {
     f32 x;
     f32 y;
-} Fn801E24E8Input;
+} TextPlaceCharacterQuadInput;
 
-typedef struct Fn801E24E8Vertex {
+typedef struct TextPlaceCharacterQuadVertex {
     f32 x;
     f32 y;
     f32 z;
     f32 w;
-} Fn801E24E8Vertex;
+} TextPlaceCharacterQuadVertex;
 
-typedef struct Fn801E24E8Quad {
-    Fn801E24E8Vertex first;
-    Fn801E24E8Vertex second;
-    Fn801E24E8Vertex third;
-    Fn801E24E8Vertex fourth;
-} Fn801E24E8Quad;
+typedef struct TextPlaceCharacterQuadQuad {
+    TextPlaceCharacterQuadVertex first;
+    TextPlaceCharacterQuadVertex second;
+    TextPlaceCharacterQuadVertex third;
+    TextPlaceCharacterQuadVertex fourth;
+} TextPlaceCharacterQuadQuad;
 
 extern const f32 lbl_8034BF84;
 extern const f32 lbl_8034BF8C;
@@ -27,8 +27,8 @@ extern const f32 lbl_8034BF90;
 extern const f32 lbl_8034BFA0;
 extern const f32 lbl_8034BFA4;
 
-void text_place_character_quad(s32 mode, s32 glyph, Fn801E24E8Input* input,
-                 Fn801E24E8Quad* quad, f32* width, f32* height,
+void text_place_character_quad(s32 mode, s32 glyph, TextPlaceCharacterQuadInput* input,
+                 TextPlaceCharacterQuadQuad* quad, f32* width, f32* height,
                  f32 glyph_width, f32 glyph_height) {
     f32* tail;
     f32 first_z;

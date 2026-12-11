@@ -1,4 +1,4 @@
-typedef struct Fn801C516CLeaf {
+typedef struct MenuResourceRootReleaseLeaf {
     void *field_00;
     void *field_04;
     void *field_08;
@@ -8,24 +8,24 @@ typedef struct Fn801C516CLeaf {
     void *field_18;
     void *field_1C;
     void *field_20;
-} Fn801C516CLeaf;
+} MenuResourceRootReleaseLeaf;
 
-typedef struct Fn801C516CRootChild {
+typedef struct MenuResourceRootReleaseRootChild {
     void *field_00;
-    Fn801C516CLeaf *leaf_04;
-} Fn801C516CRootChild;
+    MenuResourceRootReleaseLeaf *leaf_04;
+} MenuResourceRootReleaseRootChild;
 
-typedef struct Fn801C516CRoot {
-    Fn801C516CRootChild *child_00;
+typedef struct MenuResourceRootReleaseRoot {
+    MenuResourceRootReleaseRootChild *child_00;
     void *field_04;
     void *field_08;
     void *field_0C;
     void *field_10;
     void *slots_14[4];
     void *resource_24;
-} Fn801C516CRoot;
+} MenuResourceRootReleaseRoot;
 
-extern Fn801C516CRoot lbl_803082D0;
+extern MenuResourceRootReleaseRoot lbl_803082D0;
 
 extern void sprite_file_release_table(void *resource);
 extern void texture_cache_release_list(void *resource, int mode);

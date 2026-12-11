@@ -5,13 +5,13 @@ typedef unsigned int u32;
 typedef unsigned char u8;
 typedef float f32;
 
-typedef struct Fn8015FAD4Query {
+typedef struct GroundSnapPointSurfaceIdQuery {
     f32 x;
     f32 y;
     f32 z;
-} Fn8015FAD4Query;
+} GroundSnapPointSurfaceIdQuery;
 
-typedef struct Fn8015FAD4Result {
+typedef struct GroundSnapPointSurfaceIdResult {
     f32 x;
     f32 y;
     f32 z;
@@ -23,13 +23,13 @@ typedef struct Fn8015FAD4Result {
     u16 selector_1E;
     u8 pad_20[2];
     u16 selector_22;
-} Fn8015FAD4Result;
+} GroundSnapPointSurfaceIdResult;
 
 extern f32 lbl_8034AA88;
-extern s32 ground_heights_above_below(u32 selector, Fn8015FAD4Result *result, s32 count);
+extern s32 ground_heights_above_below(u32 selector, GroundSnapPointSurfaceIdResult *result, s32 count);
 
-s32 ground_snap_point_surface_id(Fn8015FAD4Query *query) {
-    Fn8015FAD4Result result;
+s32 ground_snap_point_surface_id(GroundSnapPointSurfaceIdQuery *query) {
+    GroundSnapPointSurfaceIdResult result;
     u32 selector = -1;
     f32 value;
 

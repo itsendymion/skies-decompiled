@@ -1,11 +1,11 @@
 typedef signed int s32;
 typedef float f32;
 
-typedef struct Fn801C7A2CRecord {
+typedef struct BoxCornersSortTwinRecord {
     f32 x;
     f32 y;
     f32 z;
-} Fn801C7A2CRecord;
+} BoxCornersSortTwinRecord;
 
 #define SWAP_WITH_TEMP(temp, left, right) \
     do { \
@@ -14,9 +14,9 @@ typedef struct Fn801C7A2CRecord {
         *(right) = (temp); \
     } while (0)
 
-void box_corners_sort_twin(Fn801C7A2CRecord *records)
+void box_corners_sort_twin(BoxCornersSortTwinRecord *records)
 {
-    Fn801C7A2CRecord temp[7];
+    BoxCornersSortTwinRecord temp[7];
     s32 i;
     s32 j;
 

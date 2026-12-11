@@ -4,59 +4,59 @@ typedef signed short s16;
 typedef signed int s32;
 typedef unsigned int u32;
 
-typedef struct Fn80016E1CRecord {
+typedef struct BattleEndOfTurnRegenerationTaskRecord {
     s16 value_00;
     u8 pad_02[0x1A];
     s32 flags_1C;
-} Fn80016E1CRecord;
+} BattleEndOfTurnRegenerationTaskRecord;
 
-typedef struct Fn80016E1CState {
+typedef struct BattleEndOfTurnRegenerationTaskState {
     s8 index_00;
-} Fn80016E1CState;
+} BattleEndOfTurnRegenerationTaskState;
 
-typedef struct Fn80016E1CInner {
+typedef struct BattleEndOfTurnRegenerationTaskInner {
     u8 pad_00[0x4C];
-    Fn80016E1CState *state_4C;
-} Fn80016E1CInner;
+    BattleEndOfTurnRegenerationTaskState *state_4C;
+} BattleEndOfTurnRegenerationTaskInner;
 
-typedef struct Fn80016E1CRoot {
+typedef struct BattleEndOfTurnRegenerationTaskRoot {
     u8 pad_00[0x24];
-    Fn80016E1CInner *inner_24;
-} Fn80016E1CRoot;
+    BattleEndOfTurnRegenerationTaskInner *inner_24;
+} BattleEndOfTurnRegenerationTaskRoot;
 
-typedef struct Fn80016E1CObject {
+typedef struct BattleEndOfTurnRegenerationTaskObject {
     u8 pad_00[0x04];
     u32 flags_04;
-} Fn80016E1CObject;
+} BattleEndOfTurnRegenerationTaskObject;
 
-typedef struct Fn80016E1CPayload {
+typedef struct BattleEndOfTurnRegenerationTaskPayload {
     s16 timer_00;
     u8 pad_02[0x02];
-    Fn80016E1CObject *object_04;
+    BattleEndOfTurnRegenerationTaskObject *object_04;
     u8 side_08;
-} Fn80016E1CPayload;
+} BattleEndOfTurnRegenerationTaskPayload;
 
-typedef struct Fn80016E1CTask {
+typedef struct BattleEndOfTurnRegenerationTaskTask {
     u8 pad_00[0x18];
     u8 flags_18;
     u8 state_19;
     u8 pad_1A[0x0A];
-    Fn80016E1CPayload *payload_24;
-} Fn80016E1CTask;
+    BattleEndOfTurnRegenerationTaskPayload *payload_24;
+} BattleEndOfTurnRegenerationTaskTask;
 
-typedef struct Fn80016E1CGlobals {
+typedef struct BattleEndOfTurnRegenerationTaskGlobals {
     u8 pad_000[0x10];
     s32 value_10;
     u8 pad_014[0x170];
     void *list_184;
     u8 pad_188[0x3C];
     s32 queued_1C4;
-} Fn80016E1CGlobals;
+} BattleEndOfTurnRegenerationTaskGlobals;
 
-extern Fn80016E1CRecord *battle_members[];
-extern Fn80016E1CGlobals battle_state;
+extern BattleEndOfTurnRegenerationTaskRecord *battle_members[];
+extern BattleEndOfTurnRegenerationTaskGlobals battle_state;
 
-extern Fn80016E1CRoot *battle_character_find_by_id(s32 index);
+extern BattleEndOfTurnRegenerationTaskRoot *battle_character_find_by_id(s32 index);
 extern void battle_status_window_show_or_hide_gated(u8 index, s32 state);
 extern void battle_status_window_set_step_gated(u8 index, s32 state);
 extern s32 battle_slot_is_able(u8 index);
@@ -66,11 +66,11 @@ extern void battle_status_window_set_mask_gated(u8 index, s32 state);
 extern void battle_match_dispatch_list_nodes(void *actor, s32 first, s32 second, s32 third, void *list);
 extern void battle_status_window_reset_forward(void);
 
-void battle_end_of_turn_regeneration_task(Fn80016E1CTask *task) {
+void battle_end_of_turn_regeneration_task(BattleEndOfTurnRegenerationTaskTask *task) {
     s32 start;
-    Fn80016E1CRoot *root;
-    Fn80016E1CState *state;
-    Fn80016E1CPayload *payload = task->payload_24;
+    BattleEndOfTurnRegenerationTaskRoot *root;
+    BattleEndOfTurnRegenerationTaskState *state;
+    BattleEndOfTurnRegenerationTaskPayload *payload = task->payload_24;
     s8 end;
     s32 start_temp;
     s8 end_temp;

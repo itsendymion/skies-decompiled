@@ -9,13 +9,13 @@ typedef struct Vec3f {
     f32 z;
 } Vec3f;
 
-typedef struct Fn8022D1F8State {
+typedef struct CameraOffsetEyeState {
     char pad_00[0x3C];
     f32 y_scale;
     s32 y_angle;
     f32 x_scale;
     s32 x_angle;
-} Fn8022D1F8State;
+} CameraOffsetEyeState;
 
 typedef struct Rotation {
     s32 x;
@@ -33,7 +33,7 @@ extern void render_matrix_transform_direction(Matrix4x4 matrix, const Vec3f *sou
 extern f32 angle_cosine_16bit(s32 angle);
 
 #pragma fp_contract on
-void camera_offset_eye(Vec3f *output, const Fn8022D1F8State *state,
+void camera_offset_eye(Vec3f *output, const CameraOffsetEyeState *state,
                 const Rotation *rotation) {
     Matrix4x4 matrix;
     Vec3f source;

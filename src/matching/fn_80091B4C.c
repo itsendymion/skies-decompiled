@@ -5,13 +5,13 @@ typedef unsigned short u16;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn80091B4CVec3 {
+typedef struct CameraProbeSampleHeightsVec3 {
     f32 x;
     f32 y;
     f32 z;
-} Fn80091B4CVec3;
+} CameraProbeSampleHeightsVec3;
 
-typedef struct Fn80091B4CResult {
+typedef struct CameraProbeSampleHeightsResult {
     f32 x;
     f32 y;
     f32 z;
@@ -22,21 +22,21 @@ typedef struct Fn80091B4CResult {
     u16 lower_flags;
     u16 upper_flags;
     u8 pad_1C[8];
-} Fn80091B4CResult;
+} CameraProbeSampleHeightsResult;
 
 extern const f32 lbl_80348B80;
 extern const f32 lbl_80348B90;
-extern s32 ground_heights_above_below(u32 selector, Fn80091B4CResult *result, s32 count);
-extern s32 camera_probe_height_valid(Fn80091B4CResult *result);
+extern s32 ground_heights_above_below(u32 selector, CameraProbeSampleHeightsResult *result, s32 count);
+extern s32 camera_probe_height_valid(CameraProbeSampleHeightsResult *result);
 
 #pragma fp_contract on
-void camera_probe_sample_heights(s32 count, Fn80091B4CVec3 *position,
-                 Fn80091B4CVec3 *velocity,
-                 Fn80091B4CResult *results) {
-    Fn80091B4CVec3 *current = position;
-    Fn80091B4CVec3 *step = velocity;
+void camera_probe_sample_heights(s32 count, CameraProbeSampleHeightsVec3 *position,
+                 CameraProbeSampleHeightsVec3 *velocity,
+                 CameraProbeSampleHeightsResult *results) {
+    CameraProbeSampleHeightsVec3 *current = position;
+    CameraProbeSampleHeightsVec3 *step = velocity;
     s32 remaining;
-    Fn80091B4CResult *output;
+    CameraProbeSampleHeightsResult *output;
     f32 time_step;
     f32 time;
 

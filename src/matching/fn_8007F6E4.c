@@ -4,14 +4,14 @@ typedef unsigned char u8;
 typedef unsigned int u32;
 typedef int s32;
 
-typedef struct Fn8007F6E4State {
+typedef struct BattleCommandAttackHitReactionOneState {
     u32 state_00;
     char pad_04[2];
     s16 value_06;
     char pad_08[0x18];
-} Fn8007F6E4State;
+} BattleCommandAttackHitReactionOneState;
 
-typedef struct Fn8007F6E4Inner {
+typedef struct BattleCommandAttackHitReactionOneInner {
     char pad_00[4];
     u32 flags_04;
     char pad_08[0x34];
@@ -23,28 +23,28 @@ typedef struct Fn8007F6E4Inner {
     s16 field_4A;
     char pad_4C[4];
     s8 state_50;
-} Fn8007F6E4Inner;
+} BattleCommandAttackHitReactionOneInner;
 
-typedef struct Fn8007F6E4Outer {
+typedef struct BattleCommandAttackHitReactionOneOuter {
     char pad_00[0x24];
-    Fn8007F6E4Inner *inner_24;
-} Fn8007F6E4Outer;
+    BattleCommandAttackHitReactionOneInner *inner_24;
+} BattleCommandAttackHitReactionOneOuter;
 
-typedef struct Fn8007F6E4Record {
+typedef struct BattleCommandAttackHitReactionOneRecord {
     char pad_00[0x1C];
     u32 flags_1C;
-} Fn8007F6E4Record;
+} BattleCommandAttackHitReactionOneRecord;
 
-typedef struct Fn8007F6E4Slot {
+typedef struct BattleCommandAttackHitReactionOneSlot {
     char pad_00[9];
     u8 field_09;
     char pad_0A[6];
-} Fn8007F6E4Slot;
+} BattleCommandAttackHitReactionOneSlot;
 
-extern Fn8007F6E4State battle_command_records[];
-extern Fn8007F6E4Outer *battle_piece_tasks[];
-extern Fn8007F6E4Slot battle_slots[];
-extern Fn8007F6E4Record *battle_members[];
+extern BattleCommandAttackHitReactionOneState battle_command_records[];
+extern BattleCommandAttackHitReactionOneOuter *battle_piece_tasks[];
+extern BattleCommandAttackHitReactionOneSlot battle_slots[];
+extern BattleCommandAttackHitReactionOneRecord *battle_members[];
 
 extern s32 battle_weapon_class_byte(s32 index);
 extern s32 battle_slot_is_able(s8 index);

@@ -5,16 +5,16 @@ typedef signed int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn80208A20Object {
+typedef struct ScriptCmdChangePartsObject {
     u32 state;
     u8 pad_04[0x14];
     u16 identifier;
     u8 pad_1A[2];
     u32 value_1C;
     u32 value_20;
-} Fn80208A20Object;
+} ScriptCmdChangePartsObject;
 
-typedef struct Fn80208A20State {
+typedef struct ScriptCmdChangePartsState {
     u8 pad_00[8];
     s32 handle;
     u8 pad_0C[4];
@@ -25,26 +25,26 @@ typedef struct Fn80208A20State {
     void *handle_arg1;
     void *handle_arg2;
     void *handle_arg3;
-    Fn80208A20Object *object;
-} Fn80208A20State;
+    ScriptCmdChangePartsObject *object;
+} ScriptCmdChangePartsState;
 
-typedef struct Fn80208A20Global {
+typedef struct ScriptCmdChangePartsGlobal {
     u8 pad_00[8];
     s16 next_id;
-} Fn80208A20Global;
+} ScriptCmdChangePartsGlobal;
 
 __declspec(section ".sdata2") extern const f32 lbl_8034C1E0;
 extern char lbl_802D52E8[];
 extern char lbl_802D5308[];
-extern Fn80208A20Global field_script_state;
+extern ScriptCmdChangePartsGlobal field_script_state;
 
 extern f32 script_eval_expression(u8 **cursor);
 extern void debug_print_compiled_out(char *format, ...);
-extern Fn80208A20Object *arena_allocate_counted_list0(u32 count, u32 size);
+extern ScriptCmdChangePartsObject *arena_allocate_counted_list0(u32 count, u32 size);
 extern s32 field_message_post(void *arg0, void *arg1, void *arg2, void *arg3);
-extern void script_command_post_object(Fn80208A20State *state, u32 type,
+extern void script_command_post_object(ScriptCmdChangePartsState *state, u32 type,
                         u32 identifier, u32 tag, u32 instance,
-                        Fn80208A20Object *object);
+                        ScriptCmdChangePartsObject *object);
 
 /*
  * Script command handler (descriptor script_opcode_table[0x61], flags 1): message 1 = parse
@@ -52,10 +52,10 @@ extern void script_command_post_object(Fn80208A20State *state, u32 type,
  * "ChangeParts": posts a type-6 message (tag 0x0E) for a new 0x44-byte object, retries
  * the post each tick while unhandled, and finishes at object state 2.
  */
-s32 script_cmd_change_parts(u32 flags, Fn80208A20State *state)
+s32 script_cmd_change_parts(u32 flags, ScriptCmdChangePartsState *state)
 {
     u16 flag_bits;
-    Fn80208A20Object *object;
+    ScriptCmdChangePartsObject *object;
     u8 *cursor;
     s32 value;
     u16 identifier;

@@ -2,20 +2,20 @@ typedef signed int s32;
 typedef unsigned int u32;
 typedef unsigned long long u64;
 
-typedef struct Fn801692F8Manager {
+typedef struct PositionalSfxListResetManager {
     u32 activeCount;
     u32 pendingCount;
     u32 firstSequence;
     u32 lastSequence;
     u32 currentGeneration;
     u32 nextGeneration;
-} Fn801692F8Manager;
+} PositionalSfxListResetManager;
 
 extern u64 sound_emitter_previous_pans;
 extern u64 sound_emitter_pans;
 extern s32 sfx_sequence_serial;
 extern void *sound_emitter_list;
-extern Fn801692F8Manager sfx_slot_table;
+extern PositionalSfxListResetManager sfx_slot_table;
 void *memset(void *destination, int value, u32 length);
 
 void positional_sfx_list_reset(void) {

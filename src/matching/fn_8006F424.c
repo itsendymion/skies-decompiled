@@ -3,12 +3,12 @@ typedef signed char s8;
 typedef signed short s16;
 typedef signed int s32;
 
-typedef struct Fn8006F424Record {
+typedef struct BattlePhaseLossRecord {
     u8 pad_00[0x04];
     s8 kind_04;
-} Fn8006F424Record;
+} BattlePhaseLossRecord;
 
-extern Fn8006F424Record *party_spirit;
+extern BattlePhaseLossRecord *party_spirit;
 extern s16 battle_exit_route;
 extern s32 battle_mode_state;
 extern s32 battle_win_music;

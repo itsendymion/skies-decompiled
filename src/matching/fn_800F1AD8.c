@@ -4,24 +4,24 @@ typedef unsigned char u8;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn800F1AD8Node {
+typedef struct RoutePathTaskNode {
     u8 pad_00[4];
     void *next_04;
-} Fn800F1AD8Node;
+} RoutePathTaskNode;
 
-typedef struct Fn800F1AD8Model {
+typedef struct RoutePathTaskModel {
     u8 pad_00[0x14];
     u32 flags_14;
-} Fn800F1AD8Model;
+} RoutePathTaskModel;
 
-typedef struct Fn800F1AD8Scene {
+typedef struct RoutePathTaskScene {
     u8 pad_00[0x10];
-    Fn800F1AD8Model *model_10;
+    RoutePathTaskModel *model_10;
     u8 pad_14[0xC];
-    Fn800F1AD8Node *resource_20;
-} Fn800F1AD8Scene;
+    RoutePathTaskNode *resource_20;
+} RoutePathTaskScene;
 
-typedef struct Fn800F1AD8Route {
+typedef struct RoutePathTaskRoute {
     u8 pad_000[0x100];
     void *resource_100;
     u8 pad_104[0x68];
@@ -30,7 +30,7 @@ typedef struct Fn800F1AD8Route {
     u8 pad_170[0x18];
     u32 flags_188;
     u8 pad_18C[0x3C];
-    Fn800F1AD8Scene *scene_1C8;
+    RoutePathTaskScene *scene_1C8;
     u8 pad_1CC[0x3E];
     s16 next_state_20A;
     u8 pad_20C[0x40];
@@ -42,30 +42,30 @@ typedef struct Fn800F1AD8Route {
     void *buffer_260;
     u8 pad_264[4];
     void *table_268;
-} Fn800F1AD8Route;
+} RoutePathTaskRoute;
 
-typedef struct Fn800F1AD8Task {
+typedef struct RoutePathTaskTask {
     u8 pad_00[0x19];
     u8 state_19;
     u8 pad_1A[6];
     f32 depth_20;
-    Fn800F1AD8Route *route_24;
-} Fn800F1AD8Task;
+    RoutePathTaskRoute *route_24;
+} RoutePathTaskTask;
 
-extern s32 fade_layer_object_shown(Fn800F1AD8Route *route);
+extern s32 fade_layer_object_shown(RoutePathTaskRoute *route);
 extern void texture_cache_register_list(void *resource);
 extern s32 texture_cache_release_list(void *table, s32 force);
 extern void arena_free_list0_clone(void *value);
-extern void route_task_release(Fn800F1AD8Task *task);
-extern void route_path_update(Fn800F1AD8Route *route);
-extern void route_path_particles_spawn(Fn800F1AD8Task *task, Fn800F1AD8Route *route);
-extern s32 route_setup_packets_dispatch(Fn800F1AD8Route *route);
-extern void route_path_install_default(Fn800F1AD8Route *route);
-extern s32 actor_poll_sync_record(Fn800F1AD8Route *route);
-extern void route_sequence_snap_points(Fn800F1AD8Task *task, Fn800F1AD8Route *route);
-extern void route_sequence_match_packet(Fn800F1AD8Task *task, Fn800F1AD8Route *route);
+extern void route_task_release(RoutePathTaskTask *task);
+extern void route_path_update(RoutePathTaskRoute *route);
+extern void route_path_particles_spawn(RoutePathTaskTask *task, RoutePathTaskRoute *route);
+extern s32 route_setup_packets_dispatch(RoutePathTaskRoute *route);
+extern void route_path_install_default(RoutePathTaskRoute *route);
+extern s32 actor_poll_sync_record(RoutePathTaskRoute *route);
+extern void route_sequence_snap_points(RoutePathTaskTask *task, RoutePathTaskRoute *route);
+extern void route_sequence_match_packet(RoutePathTaskTask *task, RoutePathTaskRoute *route);
 
-static inline void step_sequence(Fn800F1AD8Task *task, Fn800F1AD8Route *route)
+static inline void step_sequence(RoutePathTaskTask *task, RoutePathTaskRoute *route)
 {
     switch (actor_poll_sync_record(route)) {
     case 0:
@@ -79,9 +79,9 @@ static inline void step_sequence(Fn800F1AD8Task *task, Fn800F1AD8Route *route)
     }
 }
 
-void route_path_task(Fn800F1AD8Task *task)
+void route_path_task(RoutePathTaskTask *task)
 {
-    Fn800F1AD8Route *route = task->route_24;
+    RoutePathTaskRoute *route = task->route_24;
     void *resource;
 
     if (fade_layer_object_shown(route) != 0) {
@@ -93,7 +93,7 @@ void route_path_task(Fn800F1AD8Task *task)
     case 0:
         resource = route->scene_1C8->resource_20;
         if (resource != 0) {
-            if (((Fn800F1AD8Node *)resource)->next_04 == 0) {
+            if (((RoutePathTaskNode *)resource)->next_04 == 0) {
                 resource = route->resource_100;
             }
         } else {

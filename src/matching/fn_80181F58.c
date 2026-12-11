@@ -2,31 +2,31 @@ typedef signed char s8;
 typedef signed short s16;
 typedef unsigned char u8;
 
-typedef struct Fn80181F58Query {
+typedef struct ItemUseScreenPlaceTargetsQuery {
     u8 bytes[0x88];
-} Fn80181F58Query;
+} ItemUseScreenPlaceTargetsQuery;
 
-typedef struct Fn80181F58Item {
+typedef struct ItemUseScreenPlaceTargetsItem {
     s16 value;
     u8 pad[0x12];
-} Fn80181F58Item;
+} ItemUseScreenPlaceTargetsItem;
 
-typedef struct Fn80181F58Category {
+typedef struct ItemUseScreenPlaceTargetsCategory {
     u8 pad[0x12];
     s8 value;
     u8 tail[0x11];
-} Fn80181F58Category;
+} ItemUseScreenPlaceTargetsCategory;
 
 extern u8 menu_screen_table[];
 extern u8 menu_page_records[];
 extern u8 game_progress[];
-extern Fn80181F58Category item_records[];
+extern ItemUseScreenPlaceTargetsCategory item_records[];
 extern const float lbl_8034B1B8;
 extern const float lbl_8034B1D0;
 extern const float lbl_8034B1D4;
 extern const float lbl_8034B1D8;
 
-extern void inventory_query_run(Fn80181F58Query *entry, s8 selector, int value,
+extern void inventory_query_run(ItemUseScreenPlaceTargetsQuery *entry, s8 selector, int value,
                         int flags, int mode);
 extern int field_menu_ship_target_available(void);
 extern void panel_record_set_target(float *record, float first, float second);
@@ -35,7 +35,7 @@ extern void panel_record_reset_to_lower(void *record);
 
 void item_use_screen_place_targets(void)
 {
-    Fn80181F58Query entry;
+    ItemUseScreenPlaceTargetsQuery entry;
     int mode;
     s8 value;
     int category_index;
@@ -58,7 +58,7 @@ void item_use_screen_place_targets(void)
                 *(int *)(menu_page_records + 0x35C),
                 *(int *)(menu_page_records + 0x38C), 0);
             item_value =
-                ((Fn80181F58Item *)((u8 *)&entry + 0x16))
+                ((ItemUseScreenPlaceTargetsItem *)((u8 *)&entry + 0x16))
                     [*(int *)(menu_page_records + 0x34C)]
                         .value;
             category_index = item_value - 0xF0;

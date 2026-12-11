@@ -1,33 +1,33 @@
 typedef unsigned char u8;
 typedef unsigned int u32;
 
-typedef struct Vec80167428 {
+typedef struct ActorChainFindEntryVec {
     int x;
     int y;
     int z;
-} Vec80167428;
+} ActorChainFindEntryVec;
 
-typedef struct VecArray80167428 {
-    Vec80167428 *items;
+typedef struct ActorChainFindEntryVecArray {
+    ActorChainFindEntryVec *items;
     u32 count;
-} VecArray80167428;
+} ActorChainFindEntryVecArray;
 
-typedef struct VecOwner80167428 {
+typedef struct ActorChainFindEntryVecOwner {
     u8 pad_000[0x20];
-    VecArray80167428 *array_020;
-} VecOwner80167428;
+    ActorChainFindEntryVecArray *array_020;
+} ActorChainFindEntryVecOwner;
 
-typedef struct Node80167428 {
+typedef struct ActorChainFindEntryNode {
     u8 pad_000[0x1C8];
-    VecOwner80167428 *owner_1C8;
+    ActorChainFindEntryVecOwner *owner_1C8;
     u8 pad_1CC[4];
-    struct Node80167428 *next_1D0;
-} Node80167428;
+    struct ActorChainFindEntryNode *next_1D0;
+} ActorChainFindEntryNode;
 
-Vec80167428 *actor_chain_find_entry(Node80167428 *root, u32 index)
+ActorChainFindEntryVec *actor_chain_find_entry(ActorChainFindEntryNode *root, u32 index)
 {
-    Node80167428 *node;
-    VecArray80167428 *array;
+    ActorChainFindEntryNode *node;
+    ActorChainFindEntryVecArray *array;
 
     array = root->owner_1C8->array_020;
     if (index < array->count) {

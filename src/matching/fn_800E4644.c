@@ -6,28 +6,28 @@ typedef signed int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn800E4644Member {
+typedef struct BattleResultsStepMember {
     s16 id_00;
     s8 level_02;
     u8 pad_03;
-} Fn800E4644Member;
+} BattleResultsStepMember;
 
-typedef struct Fn800E4644Status {
+typedef struct BattleResultsStepStatus {
     u8 pending_00;
     u8 pad_01;
     u8 mode_02;
     u8 pad_03[0x14];
     u8 learned_17;
     u8 pad_18[0x2A];
-} Fn800E4644Status;
+} BattleResultsStepStatus;
 
-typedef struct Fn800E4644Slot {
+typedef struct BattleResultsStepSlot {
     s16 current_00;
     s8 shown_02[6];
     s16 widgets_08[6];
-} Fn800E4644Slot;
+} BattleResultsStepSlot;
 
-typedef struct Fn800E4644Panel {
+typedef struct BattleResultsStepPanel {
     s16 flags_00;
     u8 pad_02[0x02];
     u32 color_04;
@@ -37,18 +37,18 @@ typedef struct Fn800E4644Panel {
     s16 value_12;
     s16 value_14;
     s16 value_16;
-} Fn800E4644Panel;
+} BattleResultsStepPanel;
 
-typedef struct Fn800E4644Widget {
+typedef struct BattleResultsStepWidget {
     u8 pad_00[0x04];
     f32 x_04;
     f32 y_08;
     u8 pad_0c[0x38];
     s16 value_44;
     u8 pad_46[0x26];
-} Fn800E4644Widget;
+} BattleResultsStepWidget;
 
-typedef struct Fn800E4644Growth {
+typedef struct BattleResultsStepGrowth {
     s16 value_00;
     s16 value_02;
     u8 pad_04[0x04];
@@ -56,17 +56,17 @@ typedef struct Fn800E4644Growth {
     u8 list_09[99];
     u8 flag_6c;
     u8 flag_6d;
-} Fn800E4644Growth;
+} BattleResultsStepGrowth;
 
-typedef struct Fn800E4644Event {
+typedef struct BattleResultsStepEvent {
     u8 pad_00[0x04];
     s16 type_04;
     s16 value_06;
     s16 flags_08;
     s16 value_0a;
-} Fn800E4644Event;
+} BattleResultsStepEvent;
 
-typedef struct Fn800E4644Screen {
+typedef struct BattleResultsStepScreen {
     u32 escaped_00;
     u32 state_04;
     u32 done_08;
@@ -77,7 +77,7 @@ typedef struct Fn800E4644Screen {
     s32 remaining_1c;
     s32 bonus_20;
     s32 shown_24;
-    Fn800E4644Member members_28[3];
+    BattleResultsStepMember members_28[3];
     s8 pending_34[4];
     s8 mode_38[4];
     u8 pad_3c[0x04];
@@ -86,29 +86,29 @@ typedef struct Fn800E4644Screen {
     s32 value_48;
     f32 fade_4c;
     u8 pad_050[0x170];
-    Fn800E4644Status status_1c0[4];
-    Fn800E4644Slot slots_2c8[4];
+    BattleResultsStepStatus status_1c0[4];
+    BattleResultsStepSlot slots_2c8[4];
     u8 pad_318[0x58];
-    Fn800E4644Panel panels_370[22];
-    Fn800E4644Widget widgets_580[22];
-    Fn800E4644Growth growth_ec8[4];
+    BattleResultsStepPanel panels_370[22];
+    BattleResultsStepWidget widgets_580[22];
+    BattleResultsStepGrowth growth_ec8[4];
     u8 pad_1080[0x470];
     s16 event_index_14f0;
     s16 levelled_14f2;
     u8 pad_14f4[0x44];
-    Fn800E4644Event events_1538[16];
-} Fn800E4644Screen;
+    BattleResultsStepEvent events_1538[16];
+} BattleResultsStepScreen;
 
-extern Fn800E4644Screen *battle_results_state;
+extern BattleResultsStepScreen *battle_results_state;
 extern s32 battle_results_run_state;
 
-typedef struct Fn800E4644Pad {
+typedef struct BattleResultsStepPad {
     u32 held_00;
     u8 pad_04[4];
     u32 pressed_08;
-} Fn800E4644Pad;
+} BattleResultsStepPad;
 
-extern Fn800E4644Pad *pad_record_table[];
+extern BattleResultsStepPad *pad_record_table[];
 extern const f32 lbl_80349778;
 extern const f32 lbl_8034977C;
 extern const f32 lbl_80349780;
@@ -116,10 +116,10 @@ extern const f32 lbl_80349784;
 extern const f32 lbl_80349788;
 extern const f32 lbl_80349790;
 
-extern void panel_record_finish_animation(Fn800E4644Widget *widget);
-extern s32 panel_record_is_animating(Fn800E4644Widget *widget);
-extern void panel_record_start_two_axis(Fn800E4644Widget *widget, s32 duration, s32 mode, f32 first, f32 second);
-extern void panel_record_set_animation_state(Fn800E4644Widget *widget, s32 duration, u16 delay);
+extern void panel_record_finish_animation(BattleResultsStepWidget *widget);
+extern s32 panel_record_is_animating(BattleResultsStepWidget *widget);
+extern void panel_record_start_two_axis(BattleResultsStepWidget *widget, s32 duration, s32 mode, f32 first, f32 second);
+extern void panel_record_set_animation_state(BattleResultsStepWidget *widget, s32 duration, u16 delay);
 extern s32 level_up_flag_pending_twin(s32 count);
 extern void battle_results_award_experience(void);
 extern s32 battle_results_update_member_panels(s32 kind, s32 duration, s32 selector);
@@ -132,17 +132,17 @@ extern void battle_results_advance_level_up_queue(void);
 extern void battle_results_draw_member_rows(void);
 extern void battle_results_sounds_step(void);
 
-static inline Fn800E4644Widget *fn_800E4644_slot_widget(Fn800E4644Screen *screen, s16 i)
+static inline BattleResultsStepWidget *fn_800E4644_slot_widget(BattleResultsStepScreen *screen, s16 i)
 {
     return &screen->widgets_580[screen->slots_2c8[i].widgets_08[screen->slots_2c8[i].current_00]];
 }
 
-static inline Fn800E4644Panel *fn_800E4644_slot_panel(Fn800E4644Screen *screen, s16 i)
+static inline BattleResultsStepPanel *fn_800E4644_slot_panel(BattleResultsStepScreen *screen, s16 i)
 {
     return &screen->panels_370[screen->slots_2c8[i].widgets_08[screen->slots_2c8[i].current_00]];
 }
 
-static inline s16 fn_800E4644_current(Fn800E4644Screen *screen, s16 i)
+static inline s16 fn_800E4644_current(BattleResultsStepScreen *screen, s16 i)
 {
     return screen->slots_2c8[i].current_00;
 }
@@ -150,7 +150,7 @@ static inline s16 fn_800E4644_current(Fn800E4644Screen *screen, s16 i)
 static inline void fn_800E4644_push_event(s16 type, s16 value)
 {
     s16 index = battle_results_state->event_index_14f0;
-    Fn800E4644Event *event;
+    BattleResultsStepEvent *event;
 
     if (index < 0xE) {
         battle_results_state->event_index_14f0 = index + 1;
@@ -178,7 +178,7 @@ static inline s16 fn_800E4644_count_busy(void)
     return busy;
 }
 
-static inline void fn_800E4644_fade_panel(Fn800E4644Panel *panel, s16 duration, u32 start, u32 end)
+static inline void fn_800E4644_fade_panel(BattleResultsStepPanel *panel, s16 duration, u32 start, u32 end)
 {
     panel->value_10 = duration;
     panel->value_16 = 0;
@@ -191,29 +191,29 @@ static inline void fn_800E4644_fade_panel(Fn800E4644Panel *panel, s16 duration, 
     panel->flags_00 &= ~0x38;
 }
 
-static inline void fn_800E4644_show_panel(Fn800E4644Panel *panel)
+static inline void fn_800E4644_show_panel(BattleResultsStepPanel *panel)
 {
     panel->flags_00 |= 0x30;
     panel->flags_00 &= ~0x8000;
 }
 
-static inline void fn_800E4644_show_slot(Fn800E4644Screen *screen, s16 i)
+static inline void fn_800E4644_show_slot(BattleResultsStepScreen *screen, s16 i)
 {
-    Fn800E4644Panel *panel = &screen->panels_370[screen->slots_2c8[i].widgets_08[screen->slots_2c8[i].current_00]];
+    BattleResultsStepPanel *panel = &screen->panels_370[screen->slots_2c8[i].widgets_08[screen->slots_2c8[i].current_00]];
 
     panel->flags_00 |= 0x30;
     panel->flags_00 &= ~0x8000;
 }
 
-static inline void fn_800E4644_hide_slot(Fn800E4644Screen *screen, s16 i)
+static inline void fn_800E4644_hide_slot(BattleResultsStepScreen *screen, s16 i)
 {
-    Fn800E4644Panel *panel = &screen->panels_370[screen->slots_2c8[i].widgets_08[screen->slots_2c8[i].current_00]];
+    BattleResultsStepPanel *panel = &screen->panels_370[screen->slots_2c8[i].widgets_08[screen->slots_2c8[i].current_00]];
 
     panel->flags_00 &= ~0x10;
     panel->flags_00 &= ~0x8000;
 }
 
-static inline s16 fn_800E4644_any_member(Fn800E4644Screen *screen)
+static inline s16 fn_800E4644_any_member(BattleResultsStepScreen *screen)
 {
     s16 i;
 
@@ -270,7 +270,7 @@ static inline s16 fn_800E4644_count_pending(void)
     return pending;
 }
 
-static inline s16 fn_800E4644_count_modes(Fn800E4644Screen *screen)
+static inline s16 fn_800E4644_count_modes(BattleResultsStepScreen *screen)
 {
     s16 count;
     s16 i;
@@ -294,14 +294,14 @@ static inline s16 fn_800E4644_step_shown(s32 step)
     return 1;
 }
 
-static inline s16 fn_800E4644_slot_widget_index(Fn800E4644Screen *screen, s16 i)
+static inline s16 fn_800E4644_slot_widget_index(BattleResultsStepScreen *screen, s16 i)
 {
     return screen->slots_2c8[i].widgets_08[screen->slots_2c8[i].current_00];
 }
 
 static inline void fn_800E4644_show_pending_slots(void)
 {
-    Fn800E4644Widget *widget;
+    BattleResultsStepWidget *widget;
     s32 channel;
 
     for (channel = 0; channel < battle_results_state->count_0c; channel++) {
@@ -367,7 +367,7 @@ static inline s16 fn_800E4644_count_learned(void)
 
 static inline void fn_800E4644_close_summary(void)
 {
-    Fn800E4644Widget *summary;
+    BattleResultsStepWidget *summary;
 
     if (fn_800E4644_any_member(battle_results_state)) {
         summary = &battle_results_state->widgets_580[21];
@@ -381,7 +381,7 @@ static inline void fn_800E4644_close_summary(void)
 
 static inline void fn_800E4644_close_title(void)
 {
-    Fn800E4644Widget *title = &battle_results_state->widgets_580[20];
+    BattleResultsStepWidget *title = &battle_results_state->widgets_580[20];
 
     title->x_04 = lbl_80349778;
     title->y_08 = lbl_80349778;
@@ -392,7 +392,7 @@ static inline void fn_800E4644_close_title(void)
 
 static inline void fn_800E4644_close_slot(s16 i, s16 delay)
 {
-    Fn800E4644Widget *widget = &battle_results_state->widgets_580[fn_800E4644_slot_widget_index(battle_results_state, i)];
+    BattleResultsStepWidget *widget = &battle_results_state->widgets_580[fn_800E4644_slot_widget_index(battle_results_state, i)];
 
     widget->x_04 = lbl_80349778;
     widget->y_08 = lbl_80349778;
@@ -403,7 +403,7 @@ static inline void fn_800E4644_close_slot(s16 i, s16 delay)
 
 void battle_results_step(void)
 {
-    Fn800E4644Widget *widget;
+    BattleResultsStepWidget *widget;
     s16 i;
     s16 result;
 
@@ -442,7 +442,7 @@ void battle_results_step(void)
                 }
             }
             if (idle == 1) {
-                Fn800E4644Event *event;
+                BattleResultsStepEvent *event;
 
                 battle_results_state->state_04 = 2;
                 battle_results_state->levelled_14f2 = 1;

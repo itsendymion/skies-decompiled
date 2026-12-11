@@ -4,20 +4,20 @@ typedef signed int s32;
 typedef unsigned char u8;
 typedef unsigned int u32;
 
-typedef struct Fn8015AB68Slot {
+typedef struct ShipCommandSummaryFromListSlot {
     s32 value;
     u8 pad_04[0x18];
-} Fn8015AB68Slot;
+} ShipCommandSummaryFromListSlot;
 
-typedef struct Fn8015AB68Result {
+typedef struct ShipCommandSummaryFromListResult {
     s32 result_00;
     s32 flag_04;
     s32 kind_08;
     u8 pad_0C[8];
-    Fn8015AB68Slot slots_14[4];
-} Fn8015AB68Result;
+    ShipCommandSummaryFromListSlot slots_14[4];
+} ShipCommandSummaryFromListResult;
 
-typedef struct Fn8015AB68Entry {
+typedef struct ShipCommandSummaryFromListEntry {
     u8 pad_00[0x10];
     s8 kind_10;
     u8 pad_11[3];
@@ -26,21 +26,21 @@ typedef struct Fn8015AB68Entry {
     s8 value_16;
     s8 flag_17;
     s16 id_18;
-} Fn8015AB68Entry;
+} ShipCommandSummaryFromListEntry;
 
-typedef struct Fn8015AB68List {
+typedef struct ShipCommandSummaryFromListList {
     s16 count_00;
-} Fn8015AB68List;
+} ShipCommandSummaryFromListList;
 
 extern s8 ship_card_kinds[];
 extern s8 ship_command_pool_tail[];
 extern s32 ship_state_map_sparse(s32 value);
 
-void ship_command_summary_from_list(Fn8015AB68Result *out, Fn8015AB68List *list)
+void ship_command_summary_from_list(ShipCommandSummaryFromListResult *out, ShipCommandSummaryFromListList *list)
 {
-    Fn8015AB68Entry *entry;
+    ShipCommandSummaryFromListEntry *entry;
     s32 i;
-    Fn8015AB68Slot *slots;
+    ShipCommandSummaryFromListSlot *slots;
     s8 sub;
     s32 result;
     u32 index;
@@ -50,7 +50,7 @@ void ship_command_summary_from_list(Fn8015AB68Result *out, Fn8015AB68List *list)
     slots = out->slots_14;
     out->flag_04 = 1;
     out->kind_08 = 6;
-    for (i = list->count_00 - 1, entry = (Fn8015AB68Entry *)((s8 (*)[0x10])list + i); i >= 0; entry = (Fn8015AB68Entry *)((s8 (*)[0x10])entry - 1), i--) {
+    for (i = list->count_00 - 1, entry = (ShipCommandSummaryFromListEntry *)((s8 (*)[0x10])list + i); i >= 0; entry = (ShipCommandSummaryFromListEntry *)((s8 (*)[0x10])entry - 1), i--) {
         switch (entry->kind_10) {
         case 4:
             sub = entry->sub_14;

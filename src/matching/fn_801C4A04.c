@@ -1,6 +1,6 @@
 typedef unsigned int u32;
 
-typedef struct Fn801C4A04Output {
+typedef struct MenuSpriteQuadFillScaledOutput {
     float field_00;
     float field_04;
     float field_08;
@@ -25,31 +25,31 @@ typedef struct Fn801C4A04Output {
     float field_54;
     float field_58;
     u32 field_5C;
-} Fn801C4A04Output;
+} MenuSpriteQuadFillScaledOutput;
 
-typedef struct Fn801C4A04Source {
+typedef struct MenuSpriteQuadFillScaledSource {
     u32 field_00;
     float field_04;
     float field_08;
     float field_0C;
     float field_10;
-} Fn801C4A04Source;
+} MenuSpriteQuadFillScaledSource;
 
-typedef struct Fn801C4A04Event {
-    Fn801C4A04Output *output;
-    Fn801C4A04Source *input;
-    Fn801C4A04Source *source;
+typedef struct MenuSpriteQuadFillScaledEvent {
+    MenuSpriteQuadFillScaledOutput *output;
+    MenuSpriteQuadFillScaledSource *input;
+    MenuSpriteQuadFillScaledSource *source;
     float x;
     float y;
     float z;
     u32 color;
-} Fn801C4A04Event;
+} MenuSpriteQuadFillScaledEvent;
 
 extern float screen_depth_map_range(float value);
-extern void menu_sprite_quad_set_uvs(Fn801C4A04Output *output,
-                        Fn801C4A04Source *source, int mode);
+extern void menu_sprite_quad_set_uvs(MenuSpriteQuadFillScaledOutput *output,
+                        MenuSpriteQuadFillScaledSource *source, int mode);
 
-void menu_sprite_quad_fill_scaled(Fn801C4A04Event *event, float x_scale, float y_scale,
+void menu_sprite_quad_fill_scaled(MenuSpriteQuadFillScaledEvent *event, float x_scale, float y_scale,
                  int mode) {
     float z = screen_depth_map_range(event->z);
 

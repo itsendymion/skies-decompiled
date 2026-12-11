@@ -2,14 +2,14 @@ typedef signed short s16;
 typedef unsigned char u8;
 typedef unsigned int u32;
 
-typedef struct Fn8009B61CRecord {
+typedef struct LightEffectSetAnimRangeRecord {
     s16 first;
     s16 second;
-} Fn8009B61CRecord;
+} LightEffectSetAnimRangeRecord;
 
 extern void texcoord_clear_tree_flags(void *value);
 
-int light_effect_set_anim_range(void *unused, u8 *object, Fn8009B61CRecord *record)
+int light_effect_set_anim_range(void *unused, u8 *object, LightEffectSetAnimRangeRecord *record)
 {
     texcoord_clear_tree_flags(*(void **)(object + 0xE4));
 

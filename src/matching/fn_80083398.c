@@ -3,35 +3,35 @@ typedef signed char s8;
 typedef signed short s16;
 typedef signed int s32;
 
-typedef struct Fn80083398Shape {
+typedef struct BattleBoardFindAdjacentCellShape {
     u8 pad_00[0xAC];
     s8 width_AC;
     s8 height_AD;
-} Fn80083398Shape;
+} BattleBoardFindAdjacentCellShape;
 
-typedef struct Fn80083398Piece {
+typedef struct BattleBoardFindAdjacentCellPiece {
     s16 index_00;
     u8 pad_02[0x06];
-    Fn80083398Shape *shape_08;
+    BattleBoardFindAdjacentCellShape *shape_08;
     s8 x_0C;
     s8 y_0D;
-} Fn80083398Piece;
+} BattleBoardFindAdjacentCellPiece;
 
-typedef struct Fn80083398Object {
+typedef struct BattleBoardFindAdjacentCellObject {
     u8 pad_00[0x24];
-    Fn80083398Piece *piece_24;
-} Fn80083398Object;
+    BattleBoardFindAdjacentCellPiece *piece_24;
+} BattleBoardFindAdjacentCellObject;
 
-extern Fn80083398Object *battle_piece_tasks[];
+extern BattleBoardFindAdjacentCellObject *battle_piece_tasks[];
 
-extern s32 battle_board_ship_footprint_fits(Fn80083398Piece *piece, Fn80083398Piece *other, s8 column, s8 row);
+extern s32 battle_board_ship_footprint_fits(BattleBoardFindAdjacentCellPiece *piece, BattleBoardFindAdjacentCellPiece *other, s8 column, s8 row);
 
 s32 battle_board_find_adjacent_cell(s32 index, s32 otherIndex)
 {
     s16 i;
     s16 count;
-    Fn80083398Piece *piece;
-    Fn80083398Piece *other;
+    BattleBoardFindAdjacentCellPiece *piece;
+    BattleBoardFindAdjacentCellPiece *other;
     u8 x;
     u8 y;
     u8 otherHeight;

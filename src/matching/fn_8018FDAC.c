@@ -4,13 +4,13 @@ typedef unsigned char u8;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn8018FDACResource {
+typedef struct ShipAccessoryDrawRowResource {
     u8 pad_00[0x14];
     f32 x_14;
     f32 y_18;
-} Fn8018FDACResource;
+} ShipAccessoryDrawRowResource;
 
-typedef struct Fn8018FDACPayload {
+typedef struct ShipAccessoryDrawRowPayload {
     u8 pad_00[0x2C];
     f32 x_2C;
     f32 y_30;
@@ -24,7 +24,7 @@ typedef struct Fn8018FDACPayload {
     u8 pad_84[8];
     f32 width_8C;
     f32 height_90;
-} Fn8018FDACPayload;
+} ShipAccessoryDrawRowPayload;
 
 extern void *field_menu_sprites2;
 extern void *field_menu_sprites3;
@@ -33,7 +33,7 @@ extern const f32 lbl_8034B444;
 extern const char ship_accessory_records[];
 extern const char lbl_802EBB20[];
 
-extern Fn8018FDACResource *sprite_file_find_group(void *owner, s32 id);
+extern ShipAccessoryDrawRowResource *sprite_file_find_group(void *owner, s32 id);
 extern void sprite_group_draw_quads_state2_default(f32 depth, f32 left, void *resource, u32 flags_a, u32 flags_b, f32 scale, f32 amount, s32 mode);
 extern void sprite_group_emit_menu_fourth(void *resource, f32 depth, f32 left, u32 flags_a, u32 flags_b, f32 scale, f32 amount);
 extern f32 text_style_get_depth(void);
@@ -43,7 +43,7 @@ extern void text_style_set_colour(s32 value);
 extern void text_colour_stack_pop(s32 value);
 extern void text_queue_at_position(s16 x, s16 y, const char *text);
 
-void ship_accessory_draw_row(Fn8018FDACPayload *self, s32 arg1)
+void ship_accessory_draw_row(ShipAccessoryDrawRowPayload *self, s32 arg1)
 {
     s16 x = (s16)self->x_2C;
     s16 y = (s16)self->y_30;
@@ -53,7 +53,7 @@ void ship_accessory_draw_row(Fn8018FDACPayload *self, s32 arg1)
     f32 scale;
 
     if (arg1 != -1) {
-        Fn8018FDACResource *resource = sprite_file_find_group(field_menu_sprites2, 0x42);
+        ShipAccessoryDrawRowResource *resource = sprite_file_find_group(field_menu_sprites2, 0x42);
 
         resource->x_14 = (f32)(x + 0x10);
         resource->y_18 = (f32)(y + 6);
@@ -79,28 +79,28 @@ void ship_accessory_draw_row(Fn8018FDACPayload *self, s32 arg1)
     text_style_set_depth(saved);
 
     {
-        Fn8018FDACResource *resource = sprite_file_find_group(field_menu_sprites3, 0x11);
+        ShipAccessoryDrawRowResource *resource = sprite_file_find_group(field_menu_sprites3, 0x11);
         resource->x_14 = (f32)(x + 4);
         resource->y_18 = (f32)(y + 0x1E);
         scale = self->depth_3C;
         sprite_group_emit_menu_fourth(resource, lbl_8034B444 + self->scale_74, self->z_78, self->data_80, self->data_7C, scale, self->width_8C + self->height_90);
     }
     {
-        Fn8018FDACResource *resource = sprite_file_find_group(field_menu_sprites3, 0x13);
+        ShipAccessoryDrawRowResource *resource = sprite_file_find_group(field_menu_sprites3, 0x13);
         resource->x_14 = (f32)(x + 0x4C);
         resource->y_18 = (f32)(y + 0x1E);
         scale = self->depth_3C;
         sprite_group_emit_menu_fourth(resource, lbl_8034B444 + self->scale_74, self->z_78, self->data_80, self->data_7C, scale, self->width_8C + self->height_90);
     }
     {
-        Fn8018FDACResource *resource = sprite_file_find_group(field_menu_sprites3, 0x15);
+        ShipAccessoryDrawRowResource *resource = sprite_file_find_group(field_menu_sprites3, 0x15);
         resource->x_14 = (f32)(x + 0x94);
         resource->y_18 = (f32)(y + 0x1E);
         scale = self->depth_3C;
         sprite_group_emit_menu_fourth(resource, lbl_8034B444 + self->scale_74, self->z_78, self->data_80, self->data_7C, scale, self->width_8C + self->height_90);
     }
     {
-        Fn8018FDACResource *resource = sprite_file_find_group(field_menu_sprites3, 0x16);
+        ShipAccessoryDrawRowResource *resource = sprite_file_find_group(field_menu_sprites3, 0x16);
         resource->x_14 = (f32)(x + 0xDC);
         resource->y_18 = (f32)(y + 0x1E);
         sprite_group_emit_menu_fourth(resource, lbl_8034B444 + self->scale_74, self->z_78, self->data_80, self->data_7C, self->depth_3C, self->width_8C + self->height_90);

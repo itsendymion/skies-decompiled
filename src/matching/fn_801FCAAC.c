@@ -5,7 +5,7 @@ typedef unsigned int u32;
 typedef unsigned char u8;
 typedef float f32;
 
-typedef struct Fn801FCAACObject {
+typedef struct ScriptCmdRoutePathTag6Object {
     u32 state;
     u8 pad_04[0x14];
     u16 identifier;
@@ -13,31 +13,31 @@ typedef struct Fn801FCAACObject {
     u32 count;
     u8 *entries;
     void *path_24;
-} Fn801FCAACObject;
+} ScriptCmdRoutePathTag6Object;
 
-typedef struct Fn801FCAACTarget {
+typedef struct ScriptCmdRoutePathTag6Target {
     u8 pad_00[0x38];
     f32 x_38;
     f32 y_3C;
     f32 z_40;
-} Fn801FCAACTarget;
+} ScriptCmdRoutePathTag6Target;
 
-typedef struct Fn801FCAACNode {
+typedef struct ScriptCmdRoutePathTag6Node {
     u8 pad_00[8];
-    Fn801FCAACTarget *target_08;
-} Fn801FCAACNode;
+    ScriptCmdRoutePathTag6Target *target_08;
+} ScriptCmdRoutePathTag6Node;
 
-typedef struct Fn801FCAACActor {
+typedef struct ScriptCmdRoutePathTag6Actor {
     u8 pad_00[0x1D8];
-    Fn801FCAACNode *node_1D8;
-} Fn801FCAACActor;
+    ScriptCmdRoutePathTag6Node *node_1D8;
+} ScriptCmdRoutePathTag6Actor;
 
-typedef struct Fn801FCAACRecord {
+typedef struct ScriptCmdRoutePathTag6Record {
     u8 pad_00[0x24];
-    Fn801FCAACActor *actor_24;
-} Fn801FCAACRecord;
+    ScriptCmdRoutePathTag6Actor *actor_24;
+} ScriptCmdRoutePathTag6Record;
 
-typedef struct Fn801FCAACState {
+typedef struct ScriptCmdRoutePathTag6State {
     u8 pad_00[8];
     s32 handle;
     u8 pad_0C[4];
@@ -48,20 +48,20 @@ typedef struct Fn801FCAACState {
     void *handle_arg1;
     void *handle_arg2;
     void *handle_arg3;
-    Fn801FCAACObject *object;
-} Fn801FCAACState;
+    ScriptCmdRoutePathTag6Object *object;
+} ScriptCmdRoutePathTag6State;
 
-typedef struct Fn801FCAACGlobal {
+typedef struct ScriptCmdRoutePathTag6Global {
     u8 pad_00[8];
     s16 next_id;
-} Fn801FCAACGlobal;
+} ScriptCmdRoutePathTag6Global;
 
 extern char lbl_802D4838[];
 extern const f32 lbl_8034C1A0;
 extern const f32 lbl_8034C1B0;
 extern const f32 lbl_8034C1DC;
-extern Fn801FCAACGlobal field_script_state;
-extern Fn801FCAACActor *player_actor;
+extern ScriptCmdRoutePathTag6Global field_script_state;
+extern ScriptCmdRoutePathTag6Actor *player_actor;
 
 extern f32 script_eval_expression(u8 **cursor);
 extern void debug_print_compiled_out(char *format, ...);
@@ -69,28 +69,28 @@ extern void *arena_allocate_counted_list0(s32 heap, u32 size);
 extern void arena_free_list0(void *resource);
 extern void *field_record_find_first(u32 kind, u32 identifier);
 extern s32 field_message_post(void *arg0, void *arg1, void *arg2, void *arg3);
-extern Fn801FCAACRecord *field_index_spawned_object(u32 key);
-extern void script_path_snap_ground(s32 count, void *records, Fn801FCAACTarget *target);
+extern ScriptCmdRoutePathTag6Record *field_index_spawned_object(u32 key);
+extern void script_path_snap_ground(s32 count, void *records, ScriptCmdRoutePathTag6Target *target);
 extern void *spline_path_build_twin(s32 count, void *records, f32 *initial);
 extern void spline_path_free(void *path);
-extern void script_command_post_object(Fn801FCAACState *state, s32 type, s32 identifier,
-                        s32 tag, s32 instance, Fn801FCAACObject *object);
+extern void script_command_post_object(ScriptCmdRoutePathTag6State *state, s32 type, s32 identifier,
+                        s32 tag, s32 instance, ScriptCmdRoutePathTag6Object *object);
 
-s32 script_cmd_route_path_tag6(u32 flags, Fn801FCAACState *state) {
+s32 script_cmd_route_path_tag6(u32 flags, ScriptCmdRoutePathTag6State *state) {
     u32 offset;
     u16 flag_bits;
-    Fn801FCAACObject *object;
+    ScriptCmdRoutePathTag6Object *object;
     u8 *entries;
     u32 i;
     char *messages;
     u8 *cursor;
     s32 value;
-    Fn801FCAACRecord *lookup;
-    Fn801FCAACNode *node;
-    Fn801FCAACActor *actor;
+    ScriptCmdRoutePathTag6Record *lookup;
+    ScriptCmdRoutePathTag6Node *node;
+    ScriptCmdRoutePathTag6Actor *actor;
     s32 k;
     f32 *heights;
-    Fn801FCAACTarget *target;
+    ScriptCmdRoutePathTag6Target *target;
     f32 saved_x;
     f32 saved_y;
     f32 saved_z;
@@ -188,7 +188,7 @@ s32 script_cmd_route_path_tag6(u32 flags, Fn801FCAACState *state) {
         if (node != 0) {
             target = node->target_08;
             if (target == 0) {
-                target = (Fn801FCAACTarget *)actor;
+                target = (ScriptCmdRoutePathTag6Target *)actor;
             }
             saved_x = target->x_38;
             saved_y = target->y_3C;
@@ -223,7 +223,7 @@ s32 script_cmd_route_path_tag6(u32 flags, Fn801FCAACState *state) {
     }
 
     if (flag_bits & 2) {
-        Fn801FCAACObject *current = state->object;
+        ScriptCmdRoutePathTag6Object *current = state->object;
 
         if (state->handle == 0) {
             state->handle = field_message_post(state->handle_arg0, state->handle_arg1,
@@ -243,7 +243,7 @@ s32 script_cmd_route_path_tag6(u32 flags, Fn801FCAACState *state) {
     }
 
     if (flag_bits & 8) {
-        Fn801FCAACObject *current = state->object;
+        ScriptCmdRoutePathTag6Object *current = state->object;
 
         if (current->path_24 != 0) {
             spline_path_free(current->path_24);

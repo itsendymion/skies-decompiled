@@ -3,45 +3,45 @@ typedef unsigned char u8;
 typedef signed short s16;
 typedef signed int s32;
 
-typedef struct Fn80069DA0State {
+typedef struct BattleActionPowerLookupKind4State {
     u8 pad_00[0x3C];
     s32 result_3C;
     u8 pad_40[4];
     s16 value_44;
-} Fn80069DA0State;
+} BattleActionPowerLookupKind4State;
 
-typedef struct Fn80069DA0Object {
+typedef struct BattleActionPowerLookupKind4Object {
     u8 pad_00[0x24];
-    Fn80069DA0State *state_24;
-} Fn80069DA0Object;
+    BattleActionPowerLookupKind4State *state_24;
+} BattleActionPowerLookupKind4Object;
 
-typedef struct Fn80069DA0Slot {
+typedef struct BattleActionPowerLookupKind4Slot {
     u8 pad_00[6];
     s16 resource_06;
     u8 flag_08;
     u8 pad_09[0x17];
-} Fn80069DA0Slot;
+} BattleActionPowerLookupKind4Slot;
 
-typedef struct Fn80069DA0Status {
+typedef struct BattleActionPowerLookupKind4Status {
     u8 pad_00[8];
     u8 state_08;
     u8 pad_09[7];
-} Fn80069DA0Status;
+} BattleActionPowerLookupKind4Status;
 
-typedef struct Fn80069DA0Special {
+typedef struct BattleActionPowerLookupKind4Special {
     u8 pad_00[0x1C];
     s16 power_1C;
     u8 pad_1E[6];
-} Fn80069DA0Special;
+} BattleActionPowerLookupKind4Special;
 
-extern Fn80069DA0Object *battle_piece_tasks[];
-extern Fn80069DA0Slot battle_command_records[];
-extern Fn80069DA0Status battle_slots[];
-extern const Fn80069DA0Special item_records[];
+extern BattleActionPowerLookupKind4Object *battle_piece_tasks[];
+extern BattleActionPowerLookupKind4Slot battle_command_records[];
+extern BattleActionPowerLookupKind4Status battle_slots[];
+extern const BattleActionPowerLookupKind4Special item_records[];
 
 static inline s16 GetSpecialPower(s16 source) {
     s32 index = battle_command_records[source].resource_06 - 0xF0;
-    const Fn80069DA0Special *special = item_records + index;
+    const BattleActionPowerLookupKind4Special *special = item_records + index;
 
     return special->power_1C;
 }

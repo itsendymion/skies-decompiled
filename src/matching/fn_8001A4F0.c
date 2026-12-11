@@ -6,24 +6,24 @@ typedef signed int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Record8001A4F0 {
+typedef struct BattlePartyCharacterTaskRecord {
     u8 pad_00[0x10];
     f32 value_10;
     f32 value_14;
-} Record8001A4F0;
+} BattlePartyCharacterTaskRecord;
 
-typedef struct Path8001A4F0 {
+typedef struct BattlePartyCharacterTaskPath {
     u8 pad_00[0x30];
     void *resource_30;
-} Path8001A4F0;
+} BattlePartyCharacterTaskPath;
 
-typedef union ActorId8001A4F0 {
+typedef union BattlePartyCharacterTaskActorId {
     s8 signed_value;
     u8 unsigned_value;
-} ActorId8001A4F0;
+} BattlePartyCharacterTaskActorId;
 
-typedef struct State8001A4F0 {
-    ActorId8001A4F0 id_00;
+typedef struct BattlePartyCharacterTaskState {
+    BattlePartyCharacterTaskActorId id_00;
     u8 pad_01;
     s16 animation_02;
     u8 pad_04[2];
@@ -34,7 +34,7 @@ typedef struct State8001A4F0 {
     u8 pad_14[0x3C];
     s32 flags_50;
     u8 pad_54[0x88];
-    Record8001A4F0 *records_DC;
+    BattlePartyCharacterTaskRecord *records_DC;
     u8 pad_E0[4];
     s16 animation_E4;
     s16 animation_E6;
@@ -60,24 +60,24 @@ typedef struct State8001A4F0 {
     u32 retry_214;
     u8 pad_218[0x80];
     u32 handle_298;
-} State8001A4F0;
+} BattlePartyCharacterTaskState;
 
-typedef struct Inner8001A4F0 {
+typedef struct BattlePartyCharacterTaskInner {
     u8 pad_00[0x10];
-    Path8001A4F0 *path_10;
+    BattlePartyCharacterTaskPath *path_10;
     u8 pad_14[0x18];
     s32 field_2C;
     u8 pad_30[0x18];
     void *field_48;
-    State8001A4F0 *state_4C;
-} Inner8001A4F0;
+    BattlePartyCharacterTaskState *state_4C;
+} BattlePartyCharacterTaskInner;
 
-typedef struct Object8001A4F0 {
+typedef struct BattlePartyCharacterTaskObject {
     u8 pad_00[0x24];
-    Inner8001A4F0 *inner_24;
-} Object8001A4F0;
+    BattlePartyCharacterTaskInner *inner_24;
+} BattlePartyCharacterTaskObject;
 
-typedef struct Global8001A4F0 {
+typedef struct BattlePartyCharacterTaskGlobal {
     u8 pad_00[0x0C];
     u32 field_0C;
     u32 field_10;
@@ -85,45 +85,45 @@ typedef struct Global8001A4F0 {
     f32 scale_EC;
     u8 pad_F0[0x94];
     u32 field_184;
-} Global8001A4F0;
+} BattlePartyCharacterTaskGlobal;
 
-extern Global8001A4F0 battle_state;
+extern BattlePartyCharacterTaskGlobal battle_state;
 extern s16 battle_slot_wait_bits;
 extern f32 lbl_80348294;
 
 extern s16 battle_action_id_range_group(s16 animation);
-extern void battle_match_dispatch_list_nodes(Object8001A4F0 *object, s32 action, s32 slot, u32 resource, u32 handle);
+extern void battle_match_dispatch_list_nodes(BattlePartyCharacterTaskObject *object, s32 action, s32 slot, u32 resource, u32 handle);
 extern s32 battle_slot_status_bits(u8 id, s32 mask);
-extern s32 battle_input_selected_object_ready(State8001A4F0 *state);
+extern s32 battle_input_selected_object_ready(BattlePartyCharacterTaskState *state);
 extern s32 record_present_and_above_one(void *value);
 extern void battle_character_set_scale_from_record(u8 id);
 extern void battle_character_record_size(u8 id, void *destination);
-extern void battle_character_draw_and_advance(Object8001A4F0 *object, s16 animation, s32, s32, s16 value);
-extern s32 battle_actor_state_allows_mode(Object8001A4F0 *object);
-extern void battle_actor_clear_pending_action_bits(Object8001A4F0 *object);
-extern void battle_actor_react_to_hit(Object8001A4F0 *object);
-extern void battle_character_record_history_value(State8001A4F0 *state);
-extern void battle_record_apply_entry_30007(Object8001A4F0 *object, s32 mode, u32 value);
-extern s8 battle_actor_move_finished(Object8001A4F0 *object);
-extern void battle_actor_start_motion(Object8001A4F0 *object, s16 value);
-extern s8 battle_actor_choose_record_for_motion(Object8001A4F0 *object, s32 action, s16 *output, s32 slot);
-extern s32 battle_actor_turn_toward_target(Object8001A4F0 *object);
-extern s16 battle_record_table_first_type0(Record8001A4F0 *records);
-extern s16 battle_actor_find_record_with_callback(Inner8001A4F0 *inner, s32, s32, s32, Record8001A4F0 *record, f32 scale);
-extern void battle_actor_resolve_queued_actions_second(Object8001A4F0 *object);
-extern void battle_active_state_event_publish(Object8001A4F0 *object);
-extern s32 battle_actor_pending_bit31_done(Object8001A4F0 *object);
-extern void battle_character_restart_looping_motion(Object8001A4F0 *object);
-extern void battle_character_start_action_motion(Object8001A4F0 *object, s32 action, s32 slot);
+extern void battle_character_draw_and_advance(BattlePartyCharacterTaskObject *object, s16 animation, s32, s32, s16 value);
+extern s32 battle_actor_state_allows_mode(BattlePartyCharacterTaskObject *object);
+extern void battle_actor_clear_pending_action_bits(BattlePartyCharacterTaskObject *object);
+extern void battle_actor_react_to_hit(BattlePartyCharacterTaskObject *object);
+extern void battle_character_record_history_value(BattlePartyCharacterTaskState *state);
+extern void battle_record_apply_entry_30007(BattlePartyCharacterTaskObject *object, s32 mode, u32 value);
+extern s8 battle_actor_move_finished(BattlePartyCharacterTaskObject *object);
+extern void battle_actor_start_motion(BattlePartyCharacterTaskObject *object, s16 value);
+extern s8 battle_actor_choose_record_for_motion(BattlePartyCharacterTaskObject *object, s32 action, s16 *output, s32 slot);
+extern s32 battle_actor_turn_toward_target(BattlePartyCharacterTaskObject *object);
+extern s16 battle_record_table_first_type0(BattlePartyCharacterTaskRecord *records);
+extern s16 battle_actor_find_record_with_callback(BattlePartyCharacterTaskInner *inner, s32, s32, s32, BattlePartyCharacterTaskRecord *record, f32 scale);
+extern void battle_actor_resolve_queued_actions_second(BattlePartyCharacterTaskObject *object);
+extern void battle_active_state_event_publish(BattlePartyCharacterTaskObject *object);
+extern s32 battle_actor_pending_bit31_done(BattlePartyCharacterTaskObject *object);
+extern void battle_character_restart_looping_motion(BattlePartyCharacterTaskObject *object);
+extern void battle_character_start_action_motion(BattlePartyCharacterTaskObject *object, s32 action, s32 slot);
 
-void battle_party_character_task(Object8001A4F0 *object)
+void battle_party_character_task(BattlePartyCharacterTaskObject *object)
 {
-    Inner8001A4F0 *inner;
-    State8001A4F0 *state;
-    Inner8001A4F0 *current_inner;
-    Record8001A4F0 *records;
-    State8001A4F0 *current_state;
-    Record8001A4F0 *record;
+    BattlePartyCharacterTaskInner *inner;
+    BattlePartyCharacterTaskState *state;
+    BattlePartyCharacterTaskInner *current_inner;
+    BattlePartyCharacterTaskRecord *records;
+    BattlePartyCharacterTaskState *current_state;
+    BattlePartyCharacterTaskRecord *record;
     s16 record_index;
     f32 scale;
     f32 record_value;
@@ -150,7 +150,7 @@ void battle_party_character_task(Object8001A4F0 *object)
         current_state = current_inner->state_4C;
         records = current_state->records_DC;
         record_index = battle_record_table_first_type0(records);
-        record = (Record8001A4F0 *)((u8 *)records + record_index * 0x18);
+        record = (BattlePartyCharacterTaskRecord *)((u8 *)records + record_index * 0x18);
         current_state->value_128 = record->value_14;
         scale = battle_state.scale_EC;
         current_state->value_12C = scale * record->value_10;

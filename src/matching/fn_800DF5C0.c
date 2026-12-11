@@ -2,21 +2,21 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
 
-typedef struct Fn800DF5C0ControllerData {
+typedef struct RouteLoaderTaskControllerData {
     u8 pad_00[0x24];
     u32 value_24;
-} Fn800DF5C0ControllerData;
+} RouteLoaderTaskControllerData;
 
-typedef struct Fn800DF5C0Controller {
+typedef struct RouteLoaderTaskController {
     u8 pad_00[0x10];
-    Fn800DF5C0ControllerData *data_10;
-} Fn800DF5C0Controller;
+    RouteLoaderTaskControllerData *data_10;
+} RouteLoaderTaskController;
 
-typedef struct Fn800DF5C0Route {
+typedef struct RouteLoaderTaskRoute {
     u8 pad_00[0x168];
     short state_168;
     u8 pad_16A[0x1C8 - 0x16A];
-    Fn800DF5C0Controller *controller_1C8;
+    RouteLoaderTaskController *controller_1C8;
     u8 pad_1CC[0x1EC - 0x1CC];
     u8 value_1EC;
     u8 value_1ED;
@@ -28,29 +28,29 @@ typedef struct Fn800DF5C0Route {
     void *value_260;
     void **value_264;
     void *value_268;
-} Fn800DF5C0Route;
+} RouteLoaderTaskRoute;
 
-typedef struct Fn800DF5C0Task {
+typedef struct RouteLoaderTaskTask {
     u8 pad_00[0x19];
     u8 state_19;
     u8 pad_1A[0x24 - 0x1A];
-    Fn800DF5C0Route *route_24;
-} Fn800DF5C0Task;
+    RouteLoaderTaskRoute *route_24;
+} RouteLoaderTaskTask;
 
-extern void route_loader_machine(Fn800DF5C0Task *task);
+extern void route_loader_machine(RouteLoaderTaskTask *task);
 extern void menu_release_route_task(void *value);
-extern int route_parameter_count_at_least(Fn800DF5C0Route *route, int value);
+extern int route_parameter_count_at_least(RouteLoaderTaskRoute *route, int value);
 extern void arena_free_list0(void *value);
 extern void arena_free_list0_clone(void *value);
 extern void route_file_drop_node(int value, void *state);
 extern void collision_pool_release(u16 value);
 extern void texture_cache_release_archive(void *value, int state);
-extern void route_task_release(Fn800DF5C0Task *task);
+extern void route_task_release(RouteLoaderTaskTask *task);
 
-void route_loader_task(Fn800DF5C0Task *task) {
+void route_loader_task(RouteLoaderTaskTask *task) {
     int count;
     void **cursor;
-    Fn800DF5C0Route *route;
+    RouteLoaderTaskRoute *route;
     void **list;
     int state;
 

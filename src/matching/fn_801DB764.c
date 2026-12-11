@@ -1,19 +1,19 @@
 typedef signed int s32;
 typedef unsigned char u8;
 
-typedef struct Fn801DB764State {
+typedef struct ModelLoadCancelBackgroundState {
     u8 data_00[0x10];
     s32 cancel_10;
-} Fn801DB764State;
+} ModelLoadCancelBackgroundState;
 
-typedef struct Fn801DB764Task {
+typedef struct ModelLoadCancelBackgroundTask {
     u8 data_00[0x24];
-    Fn801DB764State *state_24;
-} Fn801DB764Task;
+    ModelLoadCancelBackgroundState *state_24;
+} ModelLoadCancelBackgroundTask;
 
-extern Fn801DB764Task *model_load_tasks[16];
+extern ModelLoadCancelBackgroundTask *model_load_tasks[16];
 
-void model_load_cancel_background(Fn801DB764Task *task)
+void model_load_cancel_background(ModelLoadCancelBackgroundTask *task)
 {
     s32 index;
 

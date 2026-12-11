@@ -10,7 +10,7 @@ typedef struct {
     s16 field_6;
     s8 field_8;
     char pad9[0x17];
-} Obj8002DC14Row;
+} BattleEffectDamageMemberObjRow;
 
 typedef struct {
     s16 field_0;
@@ -21,25 +21,25 @@ typedef struct {
     int field_14;
     char pad18[4];
     u32 flags2;
-} Obj8002DC14Obj;
+} BattleEffectDamageMemberObjObj;
 
 typedef struct {
     char pad0[2];
     s16 field_2;
     char pad4[4];
     int field_8;
-} Obj8002DC14Input;
+} BattleEffectDamageMemberObjInput;
 
-extern Obj8002DC14Row battle_command_records[];
-extern Obj8002DC14Obj* battle_members[];
+extern BattleEffectDamageMemberObjRow battle_command_records[];
+extern BattleEffectDamageMemberObjObj* battle_members[];
 extern u8 acting_battle_slot;
 
 extern void battle_slot_advance_accumulator(s16 index);
 extern void battle_member_retire_defeated(s16 index);
 extern void battle_slot_update_low_value_flag(s16 index);
 
-void battle_effect_damage_member(Obj8002DC14Input* input, s16 index) {
-    Obj8002DC14Obj* obj;
+void battle_effect_damage_member(BattleEffectDamageMemberObjInput* input, s16 index) {
+    BattleEffectDamageMemberObjObj* obj;
     int value;
     int input_delta;
     s16 signed_index;

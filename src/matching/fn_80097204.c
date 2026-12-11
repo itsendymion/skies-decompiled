@@ -3,16 +3,16 @@ typedef unsigned short u16;
 typedef unsigned char u8;
 typedef float f32;
 
-typedef struct Fn80097204State {
+typedef struct CameraRequestSetVector28State {
     u8 pad0[0x2];
     s16 flags;
     u8 pad4[0x24];
     f32 scalar0;
     f32 scalar1;
     f32 scalar2;
-} Fn80097204State;
+} CameraRequestSetVector28State;
 
-extern Fn80097204State camera_request;
+extern CameraRequestSetVector28State camera_request;
 
 /* Request setter on camera_request (see camera_view_request_start): vector at +0x28, option bit 0x10. */
 void camera_request_set_vector28(f32 scalar0, f32 scalar1, f32 scalar2) {

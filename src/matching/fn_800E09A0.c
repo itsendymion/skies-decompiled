@@ -2,32 +2,32 @@ typedef signed int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn800E09A0Record {
+typedef struct DoorTurnBeginOpenRecord {
     char pad_00[0x28];
     u32 duration_28;
     s32 offset_2C;
-} Fn800E09A0Record;
+} DoorTurnBeginOpenRecord;
 
-typedef struct Fn800E09A0Item {
+typedef struct DoorTurnBeginOpenItem {
     char pad_00[0x10];
-    Fn800E09A0Record *record_10;
-} Fn800E09A0Item;
+    DoorTurnBeginOpenRecord *record_10;
+} DoorTurnBeginOpenItem;
 
-typedef struct Fn800E09A0Object {
+typedef struct DoorTurnBeginOpenObject {
     char pad_00[0x164];
     f32 rate_164;
     char pad_168[0x60];
-    Fn800E09A0Item *item_1C8;
+    DoorTurnBeginOpenItem *item_1C8;
     char pad_1CC[0x88];
     f32 target_254;
-} Fn800E09A0Object;
+} DoorTurnBeginOpenObject;
 
 extern const f32 lbl_80349698;
 extern const f32 lbl_803496BC;
 
-extern s32 route_parameter_count_at_least(Fn800E09A0Object *object, s32 kind);
+extern s32 route_parameter_count_at_least(DoorTurnBeginOpenObject *object, s32 kind);
 
-void door_turn_begin_open(Fn800E09A0Object *object)
+void door_turn_begin_open(DoorTurnBeginOpenObject *object)
 {
     f32 target;
 

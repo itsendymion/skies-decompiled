@@ -5,16 +5,16 @@ typedef struct {
     char pad_00[0x6];
     s16 value_06;
     s16 value_08;
-} Record8008B4A0;
+} BattleAiSpiritAtMostHalfRecord;
 
-extern Record8008B4A0 *party_spirit;
+extern BattleAiSpiritAtMostHalfRecord *party_spirit;
 
 /* AI condition (ai_tests[19]): shared gauge check
  * value_06 >= value_08 * 2 on party_spirit, written as CodeWarrior's
  * branchless signed >= expansion (a clear sign bit gives 1).
  */
 u32 battle_ai_spirit_at_most_half(void) {
-    Record8008B4A0 *record = party_spirit;
+    BattleAiSpiritAtMostHalfRecord *record = party_spirit;
     int rhs = record->value_08;
     int lhs = record->value_06;
     int shifted = rhs << 1;

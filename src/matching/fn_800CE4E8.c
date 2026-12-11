@@ -4,35 +4,35 @@ typedef unsigned short u16;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn800CE4E8Position {
+typedef struct ShipBarrierHeightOffsetPosition {
     f32 x;
     f32 y;
     f32 z;
-} Fn800CE4E8Position;
+} ShipBarrierHeightOffsetPosition;
 
-typedef struct Fn800CE4E8Candidate {
+typedef struct ShipBarrierHeightOffsetCandidate {
     unsigned char pad_00[0x24];
     u16 flags_24;
-} Fn800CE4E8Candidate;
+} ShipBarrierHeightOffsetCandidate;
 
-typedef struct Fn800CE4E8Entry {
+typedef struct ShipBarrierHeightOffsetEntry {
     f32 value_00;
     u32 flags_04;
     unsigned char pad_08[0x18];
-} Fn800CE4E8Entry;
+} ShipBarrierHeightOffsetEntry;
 
 extern s8 script_byte_variables[];
-extern Fn800CE4E8Entry bridge_ship_records[];
+extern ShipBarrierHeightOffsetEntry bridge_ship_records[];
 __declspec(section ".sdata2") extern const f32 lbl_80349310;
 __declspec(section ".sdata2") extern const f32 lbl_80349314;
 __declspec(section ".sdata2") extern const f32 lbl_80349318;
 __declspec(section ".sdata2") extern const f32 lbl_8034931C;
 __declspec(section ".sdata2") extern const f32 lbl_80349320;
 
-f32 ship_barrier_height_offset(Fn800CE4E8Position *position,
-                Fn800CE4E8Candidate *candidate)
+f32 ship_barrier_height_offset(ShipBarrierHeightOffsetPosition *position,
+                ShipBarrierHeightOffsetCandidate *candidate)
 {
-    Fn800CE4E8Entry *entry;
+    ShipBarrierHeightOffsetEntry *entry;
     u16 flags;
     s32 type;
     f32 result;

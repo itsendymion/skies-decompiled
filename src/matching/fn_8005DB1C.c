@@ -5,7 +5,7 @@ typedef unsigned int u32;
 typedef float f32;
 typedef double f64;
 
-typedef struct Fn8005DB1CResource {
+typedef struct BattleCommandScreenEffTaskResource {
     u8 pad_00[0x10];
     u32 flags_10;
     s16 threshold_14;
@@ -26,9 +26,9 @@ typedef struct Fn8005DB1CResource {
     f32 value_38;
     f32 delta_3C;
     f32 value_40;
-} Fn8005DB1CResource;
+} BattleCommandScreenEffTaskResource;
 
-typedef struct Fn8005DB1CPayload {
+typedef struct BattleCommandScreenEffTaskPayload {
     s16 count_00;
     u8 pad_02[0x1E];
     f32 value_20;
@@ -40,25 +40,25 @@ typedef struct Fn8005DB1CPayload {
     s16 value_36;
     s16 value_38;
     u8 pad_3A[0x02];
-    Fn8005DB1CResource *resource_3C;
-} Fn8005DB1CPayload;
+    BattleCommandScreenEffTaskResource *resource_3C;
+} BattleCommandScreenEffTaskPayload;
 
-typedef struct Fn8005DB1CTask {
+typedef struct BattleCommandScreenEffTaskTask {
     u8 pad_00[0x18];
     u8 flags_18;
     u8 state_19;
     u8 pad_1A[0x0A];
-    Fn8005DB1CPayload *payload_24;
-} Fn8005DB1CTask;
+    BattleCommandScreenEffTaskPayload *payload_24;
+} BattleCommandScreenEffTaskTask;
 
-typedef struct Fn8005DB1CGlobals {
+typedef struct BattleCommandScreenEffTaskGlobals {
     u8 pad_00[0x6C];
     u32 flags_6C;
     u8 pad_70[0x154];
     s32 pending_1C4;
-} Fn8005DB1CGlobals;
+} BattleCommandScreenEffTaskGlobals;
 
-extern Fn8005DB1CGlobals battle_state;
+extern BattleCommandScreenEffTaskGlobals battle_state;
 extern const f32 lbl_8034886C;
 extern const f32 lbl_80348888;
 extern const f64 lbl_80348878;
@@ -67,10 +67,10 @@ extern void battle_deferred_queue_append(void *callback, void *argument, int fla
 extern void battle_draw_fullscreen_fade(void);
 extern void capture_release_texture(void);
 extern f32 angle_sine_16bit(s32 angle);
-extern void battle_command_task_abort_check(Fn8005DB1CResource *resource, u8 *state);
+extern void battle_command_task_abort_check(BattleCommandScreenEffTaskResource *resource, u8 *state);
 
-void battle_command_screen_eff_task(Fn8005DB1CTask *task) {
-    Fn8005DB1CPayload *payload = task->payload_24;
+void battle_command_screen_eff_task(BattleCommandScreenEffTaskTask *task) {
+    BattleCommandScreenEffTaskPayload *payload = task->payload_24;
 
     switch (task->state_19) {
     case 0:

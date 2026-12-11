@@ -3,30 +3,30 @@ typedef signed short s16;
 typedef signed int s32;
 typedef unsigned char u8;
 
-typedef struct Fn80146828Effect {
+typedef struct ShipCardEffectAccumulateDamageEffect {
     u8 pad_00[0x1C];
     s16 power_1C;
     s8 category_1E;
     s8 magic_1F;
     u8 pad_20[4];
-} Fn80146828Effect;
+} ShipCardEffectAccumulateDamageEffect;
 
-typedef struct Fn80146828Spell {
+typedef struct ShipCardEffectAccumulateDamageSpell {
     u8 pad_00[0x11];
     s8 category_11;
     u8 pad_12[0x18];
     s16 power_2A;
     u8 pad_2C[4];
-} Fn80146828Spell;
+} ShipCardEffectAccumulateDamageSpell;
 
-typedef struct Fn80146828Skill {
+typedef struct ShipCardEffectAccumulateDamageSkill {
     s16 power_00;
     u8 pad_02[7];
     s8 cost_09;
     u8 pad_0A[0x18];
-} Fn80146828Skill;
+} ShipCardEffectAccumulateDamageSkill;
 
-typedef struct Fn80146828Stats {
+typedef struct ShipCardEffectAccumulateDamageStats {
     u8 pad_00[0x1C];
     s16 defense_1C;
     u8 pad_1E[2];
@@ -34,29 +34,29 @@ typedef struct Fn80146828Stats {
     u8 pad_22[0x22];
     s16 power_44;
     u8 pad_46[0x30];
-    Fn80146828Skill skills_76[5];
-} Fn80146828Stats;
+    ShipCardEffectAccumulateDamageSkill skills_76[5];
+} ShipCardEffectAccumulateDamageStats;
 
-typedef struct Fn80146828Member {
+typedef struct ShipCardEffectAccumulateDamageMember {
     u8 pad_00[0x48];
     s16 attack_bonus_48;
     s16 magic_bonus_4A;
     s16 defense_bonus_4C;
     u8 pad_4E[0x2A];
-} Fn80146828Member;
+} ShipCardEffectAccumulateDamageMember;
 
-typedef struct Fn80146828Art {
+typedef struct ShipCardEffectAccumulateDamageArt {
     s16 power_00;
     u8 pad_02[8];
-} Fn80146828Art;
+} ShipCardEffectAccumulateDamageArt;
 
-typedef struct Fn80146828Arts {
+typedef struct ShipCardEffectAccumulateDamageArts {
     u8 pad_00[0x32];
-    Fn80146828Art arts_32[7];
+    ShipCardEffectAccumulateDamageArt arts_32[7];
     u8 pad_78[0x78 - 0x32 - 7 * 10];
-} Fn80146828Arts;
+} ShipCardEffectAccumulateDamageArts;
 
-typedef struct Fn80146828Slot {
+typedef struct ShipCardEffectAccumulateDamageSlot {
     s16 kind_00;
     u8 pad_02[0xF];
     s8 element_11;
@@ -65,34 +65,34 @@ typedef struct Fn80146828Slot {
     u8 pad_22[7];
     s8 element_29;
     u8 pad_2A[0x14];
-} Fn80146828Slot;
+} ShipCardEffectAccumulateDamageSlot;
 
-typedef struct Fn80146828Battle {
+typedef struct ShipCardEffectAccumulateDamageBattle {
     u8 pad_00[0x20];
-    Fn80146828Stats *stats_20;
-    Fn80146828Stats *stats_24;
+    ShipCardEffectAccumulateDamageStats *stats_20;
+    ShipCardEffectAccumulateDamageStats *stats_24;
     u8 pad_28;
     u8 flags_29;
     u8 flags_2A;
     u8 pad_2B;
-    Fn80146828Slot slots_2C[1];
-} Fn80146828Battle;
+    ShipCardEffectAccumulateDamageSlot slots_2C[1];
+} ShipCardEffectAccumulateDamageBattle;
 
-extern Fn80146828Battle *ship_battle_table;
-extern Fn80146828Spell magic_records[];
-extern Fn80146828Effect item_records[];
-extern Fn80146828Arts ship_templates[];
-extern Fn80146828Effect ship_item_records[];
-extern Fn80146828Effect crew_records[];
-extern Fn80146828Member party_derived_stats[];
+extern ShipCardEffectAccumulateDamageBattle *ship_battle_table;
+extern ShipCardEffectAccumulateDamageSpell magic_records[];
+extern ShipCardEffectAccumulateDamageEffect item_records[];
+extern ShipCardEffectAccumulateDamageArts ship_templates[];
+extern ShipCardEffectAccumulateDamageEffect ship_item_records[];
+extern ShipCardEffectAccumulateDamageEffect crew_records[];
+extern ShipCardEffectAccumulateDamageMember party_derived_stats[];
 
 extern u8 *ship_party_record(void);
 extern s32 ship_card_damage_roll(s32 first, s32 second, s32 category, s32 index, s8 *selector);
 
 void ship_card_effect_accumulate_damage(s8 *selector, s32 index)
 {
-    Fn80146828Stats *self;
-    Fn80146828Stats *other;
+    ShipCardEffectAccumulateDamageStats *self;
+    ShipCardEffectAccumulateDamageStats *other;
     s8 side;
     s32 element;
     s32 power;

@@ -2,12 +2,12 @@ typedef signed int s32;
 typedef unsigned char u8;
 typedef unsigned int u32;
 
-typedef struct Fn801DB244Resource {
+typedef struct ModelLoadWithTexturesResource {
     u8 data_00[0x10];
     u32 tableOffset_10;
-} Fn801DB244Resource;
+} ModelLoadWithTexturesResource;
 
-extern Fn801DB244Resource *file_load_whole(void *value);
+extern ModelLoadWithTexturesResource *file_load_whole(void *value);
 extern void fn_80250850(void);
 extern s32 texture_cache_register_archive_texture(s32 index, void *resource);
 extern void *arena_resize_any_list(void *value, u32 size);
@@ -15,7 +15,7 @@ extern void model_load_relocate_mld(void *resource);
 
 void *model_load_with_textures(void *value) {
     s32 index;
-    Fn801DB244Resource *resource;
+    ModelLoadWithTexturesResource *resource;
 
     resource = file_load_whole(value);
     fn_80250850();

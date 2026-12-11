@@ -11,10 +11,10 @@ typedef struct {
     char pad_26[0x6];
     s16 value_2C;
     s16 value_2E;
-} Unk8014F4E8;
+} ShipRecordResetFrameFieldsUnk;
 
 /* Clears per-frame fields and counts down the +0x2E halfword. */
-void ship_record_reset_frame_fields(Unk8014F4E8 *arg0) {
+void ship_record_reset_frame_fields(ShipRecordResetFrameFieldsUnk *arg0) {
     arg0->value_20 = 0;
     arg0->value_18 = 0;
     arg0->value_1C = 0;

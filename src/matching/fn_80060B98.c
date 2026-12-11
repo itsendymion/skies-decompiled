@@ -6,23 +6,23 @@ typedef struct {
     f32 x;
     f32 y;
     f32 z;
-} Fn80060B98Vec3;
+} PointInTriangleXzVec3;
 
 typedef struct {
     f32 x;
     f32 z;
-} Fn80060B98Point;
+} PointInTriangleXzPoint;
 
 typedef struct {
-    Fn80060B98Point start;
-    Fn80060B98Point end;
+    PointInTriangleXzPoint start;
+    PointInTriangleXzPoint end;
     f32 slope;
     f32 offset;
-} Fn80060B98Edge;
+} PointInTriangleXzEdge;
 
-static inline void fn_80060B98_edge(Fn80060B98Edge *edge, const Fn80060B98Vec3 *a, const Fn80060B98Vec3 *b)
+static inline void fn_80060B98_edge(PointInTriangleXzEdge *edge, const PointInTriangleXzVec3 *a, const PointInTriangleXzVec3 *b)
 {
-    Fn80060B98Point swap;
+    PointInTriangleXzPoint swap;
 
     edge->start.x = a->x;
     edge->start.z = a->z;
@@ -37,15 +37,15 @@ static inline void fn_80060B98_edge(Fn80060B98Edge *edge, const Fn80060B98Vec3 *
     edge->offset = edge->start.z - edge->slope * edge->start.x;
 }
 
-static inline f32 fn_80060B98_height(const Fn80060B98Edge *edges, s8 index, f32 x)
+static inline f32 fn_80060B98_height(const PointInTriangleXzEdge *edges, s8 index, f32 x)
 {
     return x * edges[index].slope + edges[index].offset;
 }
 
-s32 point_in_triangle_xz(const Fn80060B98Vec3 *a, const Fn80060B98Vec3 *b, const Fn80060B98Vec3 *c, const Fn80060B98Vec3 *point)
+s32 point_in_triangle_xz(const PointInTriangleXzVec3 *a, const PointInTriangleXzVec3 *b, const PointInTriangleXzVec3 *c, const PointInTriangleXzVec3 *point)
 {
-    Fn80060B98Edge edges[3];
-    Fn80060B98Edge *edge;
+    PointInTriangleXzEdge edges[3];
+    PointInTriangleXzEdge *edge;
     s8 i;
     s8 first;
     s8 second;

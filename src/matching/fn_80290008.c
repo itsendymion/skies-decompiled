@@ -1,17 +1,17 @@
 typedef float f32;
 
-typedef struct Fn80290008Vector {
+typedef struct GeometryPointsDistanceVector {
     f32 x;
     f32 y;
     f32 z;
-} Fn80290008Vector;
+} GeometryPointsDistanceVector;
 
 #include "msl_sqrtf.h"
 extern const f32 lbl_8034D060;
 extern const f32 lbl_8034D064;
 
 
-f32 geometry_points_distance(Fn80290008Vector *first, Fn80290008Vector *second)
+f32 geometry_points_distance(GeometryPointsDistanceVector *first, GeometryPointsDistanceVector *second)
 {
     f32 dx = first->x - second->x;
     f32 dy = first->y - second->y;

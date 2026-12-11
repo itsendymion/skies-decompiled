@@ -11,7 +11,7 @@ typedef struct Vec3f {
     f32 z;
 } Vec3f;
 
-typedef struct Fn800949BCObject {
+typedef struct CameraFollowTurnResolveObject {
     u8 pad_000[0x3C];
     s32 angle_3C;
     u8 pad_040[0x0C];
@@ -26,18 +26,18 @@ typedef struct Fn800949BCObject {
     Vec3f target_F0;
     u8 pad_0FC[0x10];
     s32 mode_10C;
-} Fn800949BCObject;
+} CameraFollowTurnResolveObject;
 
 extern void angle_pitch_and_yaw_of_vector(s32 rotation[3], const Vec3f *vector);
 extern s32 angle_yaw_of_xz(f32 x, f32 z);
-extern s32 camera_probe_resolve_pairs(s32 yaw, s32 turn, Vec3f *origin, Fn800949BCObject *object);
-extern f32 camera_probe_resolve(s32 rotation[3], s32 value, Vec3f *origin, Fn800949BCObject *object);
+extern s32 camera_probe_resolve_pairs(s32 yaw, s32 turn, Vec3f *origin, CameraFollowTurnResolveObject *object);
+extern f32 camera_probe_resolve(s32 rotation[3], s32 value, Vec3f *origin, CameraFollowTurnResolveObject *object);
 
 static inline s32 angle_difference(s32 arg0, s32 arg1) {
     return (s32)(u16)(arg0 + (0x8000 - (u16)arg1)) - 0x8000;
 }
 
-void camera_follow_turn_resolve(Fn800949BCObject *object) {
+void camera_follow_turn_resolve(CameraFollowTurnResolveObject *object) {
     s32 rotation[3];
     Vec3f delta;
     s32 turn;

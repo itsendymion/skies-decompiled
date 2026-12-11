@@ -1,7 +1,7 @@
 typedef signed short s16;
 typedef unsigned char u8;
 
-typedef struct Fn80158BE8State {
+typedef struct ShipGaugeSlotFadeStepState {
     char pad_00[0x04];
     int field_04;
     char pad_08[0x3C];
@@ -28,19 +28,19 @@ typedef struct Fn80158BE8State {
     u8 field_1BA;
     char pad_1BB[0x35];
     u8 field_1F0;
-} Fn80158BE8State;
+} ShipGaugeSlotFadeStepState;
 
-typedef struct Fn80158BE8Object {
+typedef struct ShipGaugeSlotFadeStepObject {
     char pad_00[0x24];
-    Fn80158BE8State *state;
-} Fn80158BE8Object;
+    ShipGaugeSlotFadeStepState *state;
+} ShipGaugeSlotFadeStepObject;
 
 extern double lbl_8034A938;
 extern double fn_802623AC(float value);
 
-void ship_gauge_slot_fade_step(Fn80158BE8Object *object)
+void ship_gauge_slot_fade_step(ShipGaugeSlotFadeStepObject *object)
 {
-    Fn80158BE8State *state = object->state;
+    ShipGaugeSlotFadeStepState *state = object->state;
 
     if (state->field_44 == 0) {
         state->field_1F0 = 0xFF;

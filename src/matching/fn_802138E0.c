@@ -1,16 +1,16 @@
 typedef unsigned char u8;
 typedef unsigned int u32;
 
-typedef struct fn_802138E0State {
+typedef struct ScriptOpRefreshPartyRowState {
     u8 pad_00[0x1C];
     u8* cursor_1C;
-} fn_802138E0State;
+} ScriptOpRefreshPartyRowState;
 
 extern void ship_party_menu_rows(u8* cursor);
 
 /* Script opcode 0xFE (script_opcode_table handler): consume the opcode word and run
  * ship_party_menu_rows (party row panel refresh) once; the old cursor it receives is ignored. */
-int script_op_refresh_party_row(u32 message, fn_802138E0State* state) {
+int script_op_refresh_party_row(u32 message, ScriptOpRefreshPartyRowState* state) {
     u8* cursor;
 
     /* Bit 0 of the message word is the parse message; returning 0 inserts no record. */

@@ -5,41 +5,41 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
 
-typedef struct Fn801BDAC8Item {
+typedef struct DiscoveryListBuildSortedStageItem {
     s8 stage_00;
     s8 flag_01;
     s16 index_02;
     s16 order_04;
-} Fn801BDAC8Item;
+} DiscoveryListBuildSortedStageItem;
 
-typedef struct Fn801BDAC8Entry {
+typedef struct DiscoveryListBuildSortedStageEntry {
     u8 pad_00[0x0E];
     u8 low_0E;
     u8 high_0F;
     u8 pad_10[0x14];
     s32 order_24;
-} Fn801BDAC8Entry;
+} DiscoveryListBuildSortedStageEntry;
 
-typedef struct Fn801BDAC8Buffer {
+typedef struct DiscoveryListBuildSortedStageBuffer {
     u32 level_00;
     s16 rows_04;
     s16 count_06;
-    Fn801BDAC8Item items_08[1];
-} Fn801BDAC8Buffer;
+    DiscoveryListBuildSortedStageItem items_08[1];
+} DiscoveryListBuildSortedStageBuffer;
 
-typedef struct Fn801BDAC8Owner {
+typedef struct DiscoveryListBuildSortedStageOwner {
     u8 pad_00[0x2C];
-    Fn801BDAC8Buffer *buffer_2C;
-} Fn801BDAC8Owner;
+    DiscoveryListBuildSortedStageBuffer *buffer_2C;
+} DiscoveryListBuildSortedStageOwner;
 
-extern Fn801BDAC8Entry discovery_entries[];
+extern DiscoveryListBuildSortedStageEntry discovery_entries[];
 extern u32 event_flag_bits[];
 extern u8 lbl_803473BE;
 extern u16 lbl_803473BC;
 
 extern void *arena_allocate_counted_flagged_list0(s32 heap, s32 size);
 extern void arena_free_list0_clone(void *block);
-extern void discovery_item_fill_rank(Fn801BDAC8Item *item, u8 mode);
+extern void discovery_item_fill_rank(DiscoveryListBuildSortedStageItem *item, u8 mode);
 
 static inline s32 fn_801BDAC8_flag(u32 bit)
 {
@@ -71,13 +71,13 @@ static inline s8 fn_801BDAC8_stage(s16 index)
     return stage;
 }
 
-void discovery_list_build_sorted_stage(Fn801BDAC8Owner *owner)
+void discovery_list_build_sorted_stage(DiscoveryListBuildSortedStageOwner *owner)
 {
     s32 a;
     s32 i;
     s32 count;
     s32 total;
-    Fn801BDAC8Item *list;
+    DiscoveryListBuildSortedStageItem *list;
     s32 b;
     s16 index;
     s16 order;

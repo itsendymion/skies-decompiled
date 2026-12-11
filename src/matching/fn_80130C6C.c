@@ -1,18 +1,18 @@
 typedef unsigned char u8;
 typedef unsigned int u32;
 
-typedef struct Destination80130C6C {
+typedef struct ShipRankPanelColoursAllDestination {
     u8 pad_00[0x0C];
     u32 values_0C[8];
     u32 colors_2C[8];
-} Destination80130C6C;
+} ShipRankPanelColoursAllDestination;
 
-typedef struct GlobalOwner80130C6C {
+typedef struct ShipRankPanelColoursAllGlobalOwner {
     u8 pad_00[0x24];
-    Destination80130C6C *destination_24;
-} GlobalOwner80130C6C;
+    ShipRankPanelColoursAllDestination *destination_24;
+} ShipRankPanelColoursAllGlobalOwner;
 
-extern GlobalOwner80130C6C *ship_rank_panel;
+extern ShipRankPanelColoursAllGlobalOwner *ship_rank_panel;
 
 void ship_rank_panel_colours_all(void)
 {

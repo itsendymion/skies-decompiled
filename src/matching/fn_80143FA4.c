@@ -3,7 +3,7 @@ typedef signed short s16;
 typedef signed int s32;
 typedef unsigned char u8;
 
-typedef struct Input80143FA4 {
+typedef struct ShipRecordPartyAttackInput {
     u8 byte_00;
     u8 byte_01;
     u8 byte_02;
@@ -17,9 +17,9 @@ typedef struct Input80143FA4 {
     s16 value_0C;
     u8 pad_0E[6];
     s16 value_14;
-} Input80143FA4;
+} ShipRecordPartyAttackInput;
 
-typedef struct Output80143FA4 {
+typedef struct ShipRecordPartyAttackOutput {
     u8 byte_00;
     u8 byte_01;
     u8 byte_02;
@@ -30,37 +30,37 @@ typedef struct Output80143FA4 {
     u8 state_07;
     s16 value_08;
     s16 value_0A;
-} Output80143FA4;
+} ShipRecordPartyAttackOutput;
 
-typedef struct Source80143FA4 {
+typedef struct ShipRecordPartyAttackSource {
     u8 pad_00[0x34];
     float value_34;
     float value_38;
-} Source80143FA4;
+} ShipRecordPartyAttackSource;
 
-typedef struct RecordEntry80143FA4 {
+typedef struct ShipRecordPartyAttackRecordEntry {
     u8 pad_00[0x2C];
     s16 state_2C;
     u8 pad_2E[0x10];
-} RecordEntry80143FA4;
+} ShipRecordPartyAttackRecordEntry;
 
 extern u8 *ship_battle_table;
-extern Source80143FA4 *ship_route_entry;
-extern s32 ship_roll_card_miss(Output80143FA4 *output, s32 index);
-extern void ship_roll_table_percentage(Output80143FA4 *output, s32 index);
+extern ShipRecordPartyAttackSource *ship_route_entry;
+extern s32 ship_roll_card_miss(ShipRecordPartyAttackOutput *output, s32 index);
+extern void ship_roll_table_percentage(ShipRecordPartyAttackOutput *output, s32 index);
 
-void ship_record_party_attack(Input80143FA4 *input, s32 outer, s32 inner)
+void ship_record_party_attack(ShipRecordPartyAttackInput *input, s32 outer, s32 inner)
 {
-    Output80143FA4 *output;
+    ShipRecordPartyAttackOutput *output;
     u8 *state;
     s32 outer_offset;
     s32 value;
     s32 limit;
     s16 *state_words;
-    RecordEntry80143FA4 *records;
+    ShipRecordPartyAttackRecordEntry *records;
 
     outer_offset = outer * 0x90;
-    output = (Output80143FA4 *)(ship_battle_table + outer_offset + inner * 0x10 + 0x5B4);
+    output = (ShipRecordPartyAttackOutput *)(ship_battle_table + outer_offset + inner * 0x10 + 0x5B4);
 
     output->byte_00 = input->byte_00;
     output->byte_01 = input->byte_01;
@@ -81,7 +81,7 @@ void ship_record_party_attack(Input80143FA4 *input, s32 outer, s32 inner)
         state_words[outer * 0x48 + 0x93] += value;
     }
 
-    records = (RecordEntry80143FA4 *)ship_battle_table;
+    records = (ShipRecordPartyAttackRecordEntry *)ship_battle_table;
     if (records[inner].state_2C == 1) {
         limit = (s32)ship_route_entry->value_34;
     } else {

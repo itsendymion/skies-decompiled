@@ -4,30 +4,30 @@ typedef unsigned char u8;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn80104D64Spec {
+typedef struct RisingParticleStartSpec {
     u8 pad_00[0x30];
     u32 scale_30;
     u32 rate_34;
     u32 fall_38;
-} Fn80104D64Spec;
+} RisingParticleStartSpec;
 
-typedef struct Fn80104D64Resource {
+typedef struct RisingParticleStartResource {
     u8 pad_00[4];
     u32 count_04;
-} Fn80104D64Resource;
+} RisingParticleStartResource;
 
-typedef struct Fn80104D64Controller {
+typedef struct RisingParticleStartController {
     u8 pad_00[0x10];
-    Fn80104D64Spec *spec_10;
+    RisingParticleStartSpec *spec_10;
     u8 pad_14[0x0C];
-    Fn80104D64Resource *resource_20;
+    RisingParticleStartResource *resource_20;
     u8 pad_24[0x38];
     f32 direction_5C;
     f32 direction_60;
     f32 direction_64;
-} Fn80104D64Controller;
+} RisingParticleStartController;
 
-typedef struct Fn80104D64Route {
+typedef struct RisingParticleStartRoute {
     u8 pad_00[0x1C];
     f32 rate_1C;
     u8 pad_20[0x18];
@@ -39,7 +39,7 @@ typedef struct Fn80104D64Route {
     u8 pad_68[0x0C];
     s16 state_74;
     u8 pad_76[0x8A];
-    Fn80104D64Resource *resource_100;
+    RisingParticleStartResource *resource_100;
     u8 pad_104[0x18];
     f32 offset_11C;
     f32 offset_120;
@@ -47,14 +47,14 @@ typedef struct Fn80104D64Route {
     u8 pad_128[0x46];
     s16 flag_16E;
     u8 pad_170[0x58];
-    Fn80104D64Controller *controller_1C8;
+    RisingParticleStartController *controller_1C8;
     u8 pad_1CC[0x50];
     u8 index_21C;
     u8 count_21D;
     u8 phase_21E;
     u8 pad_21F[0x31];
     f32 fall_250;
-} Fn80104D64Route;
+} RisingParticleStartRoute;
 
 extern const f32 lbl_80349B34;
 extern const f32 lbl_80349B38;
@@ -66,16 +66,16 @@ extern const f32 lbl_80349B8C;
 extern const f32 lbl_80349B90;
 extern const f32 lbl_80349B94;
 
-extern s32 route_record100_active(Fn80104D64Route *route);
-extern s32 route_controller_record20_active(Fn80104D64Route *route);
+extern s32 route_record100_active(RisingParticleStartRoute *route);
+extern s32 route_controller_record20_active(RisingParticleStartRoute *route);
 extern void texture_cache_register_list(void *resource);
-extern void object_param_block_set_defaults(s32 value, Fn80104D64Route *route);
-extern s32 route_parameter_count_at_least(Fn80104D64Route *route, s32 id);
-extern s32 route_has_controller(Fn80104D64Route *route);
-extern void rising_particle_axis_velocity(Fn80104D64Route *route, f32 *output);
+extern void object_param_block_set_defaults(s32 value, RisingParticleStartRoute *route);
+extern s32 route_parameter_count_at_least(RisingParticleStartRoute *route, s32 id);
+extern s32 route_has_controller(RisingParticleStartRoute *route);
+extern void rising_particle_axis_velocity(RisingParticleStartRoute *route, f32 *output);
 extern s32 game_rand(void);
 
-static inline void fn_80104D64_start(Fn80104D64Route *route)
+static inline void fn_80104D64_start(RisingParticleStartRoute *route)
 {
     f32 value;
     f32 clamped;
@@ -109,7 +109,7 @@ static inline void fn_80104D64_start(Fn80104D64Route *route)
     route->state_74 = 5;
 }
 
-void rising_particle_start(Fn80104D64Route *route)
+void rising_particle_start(RisingParticleStartRoute *route)
 {
     u32 count;
     u32 span;

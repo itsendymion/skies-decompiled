@@ -2,23 +2,23 @@ typedef signed int s32;
 typedef unsigned char u8;
 typedef unsigned int u32;
 
-typedef struct Fn80216B88Slot {
+typedef struct AudioStreamClaimSlotSlot {
     u8 used_00;
     u8 pad_01[3];
     u32 id_04;
     s32 a_08;
     s32 b_0C;
     u8 pad_10[0x70];
-} Fn80216B88Slot;
+} AudioStreamClaimSlotSlot;
 
-typedef struct Fn80216B88Pool {
-    Fn80216B88Slot slots_00[4];
+typedef struct AudioStreamClaimSlotPool {
+    AudioStreamClaimSlotSlot slots_00[4];
     u32 next_200;
-} Fn80216B88Pool;
+} AudioStreamClaimSlotPool;
 
-extern Fn80216B88Pool audio_stream_pool;
+extern AudioStreamClaimSlotPool audio_stream_pool;
 
-s32 audio_stream_claim_slot(Fn80216B88Slot **out)
+s32 audio_stream_claim_slot(AudioStreamClaimSlotSlot **out)
 {
     s32 i;
     s32 k;

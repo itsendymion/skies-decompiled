@@ -1,17 +1,17 @@
 typedef signed short s16;
 typedef unsigned int u32;
 
-typedef struct Fn8021EB44Record {
+typedef struct StatusWindowChooseBlinkColoursRecord {
     unsigned char pad_00[0x1C];
     u32 flags_1C;
-} Fn8021EB44Record;
+} StatusWindowChooseBlinkColoursRecord;
 
-extern Fn8021EB44Record *battle_members[];
+extern StatusWindowChooseBlinkColoursRecord *battle_members[];
 extern void status_window_blend_blink_colours(u32 *colors, s16 value, u32 alpha);
 
 void status_window_choose_blink_colours(u32 *colors, s16 index, s16 value, u32 alpha)
 {
-    Fn8021EB44Record *record;
+    StatusWindowChooseBlinkColoursRecord *record;
     u32 values[5];
     u32 mask;
     s16 count;

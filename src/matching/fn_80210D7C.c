@@ -4,7 +4,7 @@ typedef signed int s32;
 typedef unsigned short u16;
 typedef unsigned int u32;
 
-typedef struct Fn80210D7CRecord {
+typedef struct ScriptTaskDestructByIdRecord {
     s32 active;
     u8 pad_04[0x1C];
     u32 type;
@@ -12,16 +12,16 @@ typedef struct Fn80210D7CRecord {
     u32 value;
     u8 pad_2C[4];
     void *object;
-} Fn80210D7CRecord;
+} ScriptTaskDestructByIdRecord;
 
-typedef struct Fn80210D7CGlobal {
+typedef struct ScriptTaskDestructByIdGlobal {
     u8 pad_00[0x0A];
     s16 activeCount;
     u8 pad_0C[4];
-    Fn80210D7CRecord *records;
-} Fn80210D7CGlobal;
+    ScriptTaskDestructByIdRecord *records;
+} ScriptTaskDestructByIdGlobal;
 
-extern Fn80210D7CGlobal field_script_state;
+extern ScriptTaskDestructByIdGlobal field_script_state;
 extern char lbl_802D66B0[];
 extern void *actor_find_by_id(u32 id);
 extern int field_record_remove(u32 kind, u32 id, u32 value);
@@ -32,7 +32,7 @@ extern void debug_print_compiled_out(char *format, ...);
 static inline void DestructRecord(u16 index)
 {
     if (index < 0x100) {
-        Fn80210D7CRecord *record = &field_script_state.records[index];
+        ScriptTaskDestructByIdRecord *record = &field_script_state.records[index];
 
         if (record->type != 0 || record->value != 0) {
             field_record_remove(record->type, record->identifier, record->value);
@@ -61,15 +61,15 @@ void script_task_destruct_by_id(u32 identifier)
         index = 0;
         byteOffset = 0;
         do {
-            Fn80210D7CRecord *record =
-                (Fn80210D7CRecord *)((u8 *)field_script_state.records + byteOffset);
+            ScriptTaskDestructByIdRecord *record =
+                (ScriptTaskDestructByIdRecord *)((u8 *)field_script_state.records + byteOffset);
 
             if ((record->type == 6 || record->type == 9) &&
                 (u16)identifier == (u16)record->identifier) {
                 DestructRecord(index);
             }
             index++;
-            byteOffset += sizeof(Fn80210D7CRecord);
+            byteOffset += sizeof(ScriptTaskDestructByIdRecord);
         } while (index < 0x180);
     }
 }

@@ -2,15 +2,15 @@ typedef signed int s32;
 typedef unsigned char u8;
 typedef float f32;
 
-typedef struct Fn800AE300Owner {
+typedef struct RadialMeshSpreadTaskOwner {
     char pad_00[0x18];
     u8 flags_18;
     char pad_19[0x0B];
     void *object_24;
-} Fn800AE300Owner;
+} RadialMeshSpreadTaskOwner;
 
-typedef struct Fn800AE300Payload {
-    Fn800AE300Owner *owner_00;
+typedef struct RadialMeshSpreadTaskPayload {
+    RadialMeshSpreadTaskOwner *owner_00;
     s32 first_04;
     s32 countdown_08;
     s32 list_0C[0x25];
@@ -18,17 +18,17 @@ typedef struct Fn800AE300Payload {
     s32 pad_A4;
     s32 arg_A8;
     s32 arg_AC;
-} Fn800AE300Payload;
+} RadialMeshSpreadTaskPayload;
 
-typedef struct Fn800AE300Task {
+typedef struct RadialMeshSpreadTaskTask {
     char pad_00[0x08];
-    Fn800AE300Owner *parent_08;
+    RadialMeshSpreadTaskOwner *parent_08;
     char pad_0C[0x0C];
     u8 flags_18;
     u8 state_19;
     char pad_1A[0x0A];
-    Fn800AE300Payload *payload_24;
-} Fn800AE300Task;
+    RadialMeshSpreadTaskPayload *payload_24;
+} RadialMeshSpreadTaskTask;
 
 extern const f32 lbl_80348E70;
 extern const f32 lbl_80348E74;
@@ -36,7 +36,7 @@ extern const f32 lbl_80348E74;
 extern void radial_mesh_node_start_change(void *object, s32 id, s32 arg2, s32 arg3, f32 value);
 extern void hex_cell_number(s32 id, s32 *results);
 
-static inline s32 fn_800AE300_contains(Fn800AE300Payload *payload, s32 value)
+static inline s32 fn_800AE300_contains(RadialMeshSpreadTaskPayload *payload, s32 value)
 {
     s32 n = payload->count_A0;
 
@@ -49,11 +49,11 @@ static inline s32 fn_800AE300_contains(Fn800AE300Payload *payload, s32 value)
     return 1;
 }
 
-void radial_mesh_spread_task(Fn800AE300Task *task)
+void radial_mesh_spread_task(RadialMeshSpreadTaskTask *task)
 {
-    Fn800AE300Owner *parent = task->parent_08;
-    Fn800AE300Payload *payload = task->payload_24;
-    Fn800AE300Owner *owner;
+    RadialMeshSpreadTaskOwner *parent = task->parent_08;
+    RadialMeshSpreadTaskPayload *payload = task->payload_24;
+    RadialMeshSpreadTaskOwner *owner;
     s32 k;
     s32 j;
     s32 count;

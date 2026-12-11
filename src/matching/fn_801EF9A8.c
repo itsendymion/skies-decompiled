@@ -4,7 +4,7 @@ typedef signed short s16;
 typedef signed int s32;
 typedef float f32;
 
-typedef struct Fn801EF9A8Member {
+typedef struct PartyMemberResetFromGrowthMember {
     char name_00[0x0B];
     s8 level_0B;
     u8 value_0C;
@@ -25,9 +25,9 @@ typedef struct Fn801EF9A8Member {
     u8 pad_34[0x06];
     s16 stats_3A[5];
     s32 skill_exp_44[6];
-} Fn801EF9A8Member;
+} PartyMemberResetFromGrowthMember;
 
-typedef struct Fn801EF9A8Growth {
+typedef struct PartyMemberResetFromGrowthGrowth {
     char name_00[0x0B];
     u8 pad_0B[0x04];
     s8 hp_0F;
@@ -41,18 +41,18 @@ typedef struct Fn801EF9A8Growth {
     s16 base_60[5];
     u8 pad_6A[0x16];
     s32 skill_exp_80[6];
-} Fn801EF9A8Growth;
+} PartyMemberResetFromGrowthGrowth;
 
-extern Fn801EF9A8Member game_progress[];
-extern const Fn801EF9A8Growth character_records[];
+extern PartyMemberResetFromGrowthMember game_progress[];
+extern const PartyMemberResetFromGrowthGrowth character_records[];
 extern const s8 level_pairs[][2];
 
 extern void party_member_rebuild_growth(s32 index);
 
 void party_member_reset_from_growth(s32 member)
 {
-    Fn801EF9A8Member *record = &game_progress[member];
-    const Fn801EF9A8Growth *growth = &character_records[member];
+    PartyMemberResetFromGrowthMember *record = &game_progress[member];
+    const PartyMemberResetFromGrowthGrowth *growth = &character_records[member];
     s32 i;
 
     for (i = 0; i < 0x0B; i++) {

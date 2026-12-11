@@ -5,15 +5,15 @@ typedef unsigned int u32;
 typedef s32 (*Fn8003732CCallback)(void*, void*);
 
 /* 0x2C-byte table entry: id, group, char name[0x20] at +0x4, hook at +0x24. */
-typedef struct Fn8003732CEntry {
+typedef struct BattleCommandDispatchGroup5Entry {
     s16 field_00;
     s16 field_02;
     char pad_04[0x24];
     Fn8003732CCallback callback_28;
-} Fn8003732CEntry;
+} BattleCommandDispatchGroup5Entry;
 
-extern Fn8003732CEntry effect_commands_group5[];
-extern Fn8003732CCallback battle_command_table_find_handler(u32, Fn8003732CEntry*, s16);
+extern BattleCommandDispatchGroup5Entry effect_commands_group5[];
+extern Fn8003732CCallback battle_command_table_find_handler(u32, BattleCommandDispatchGroup5Entry*, s16);
 
 /* Retail keeps one copy of this body per case. */
 #define DISPATCH_CASE(value)                                                   \

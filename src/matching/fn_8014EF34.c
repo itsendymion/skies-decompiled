@@ -5,23 +5,23 @@ typedef signed int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn8014EF34Row {
+typedef struct ShipRecordUpdateFromInputRow {
     s32 mode_00;
     s32 slot_04;
     u8 pad_08[8];
     s32 byte_10;
     u8 pad_14[8];
-} Fn8014EF34Row;
+} ShipRecordUpdateFromInputRow;
 
-typedef struct Fn8014EF34Input {
+typedef struct ShipRecordUpdateFromInputInput {
     s32 kind_00;
     s32 index_04;
     s32 value_08;
     u8 pad_0C[8];
-    Fn8014EF34Row rows_14[4];
-} Fn8014EF34Input;
+    ShipRecordUpdateFromInputRow rows_14[4];
+} ShipRecordUpdateFromInputInput;
 
-typedef struct Fn8014EF34Entry {
+typedef struct ShipRecordUpdateFromInputEntry {
     s16 mode_00;
     u8 pad_02[2];
     s32 field_04;
@@ -36,16 +36,16 @@ typedef struct Fn8014EF34Entry {
     u8 pad_28[8];
     s8 byte_30;
     u8 pad_31[3];
-} Fn8014EF34Entry;
+} ShipRecordUpdateFromInputEntry;
 
-typedef struct Fn8014EF34Frame {
-    Fn8014EF34Entry entries[4];
-} Fn8014EF34Frame;
+typedef struct ShipRecordUpdateFromInputFrame {
+    ShipRecordUpdateFromInputEntry entries[4];
+} ShipRecordUpdateFromInputFrame;
 
 /* Per-row view of the ship's 0xA00-byte battle record (rows 0/1 are the
  * main/sub cannons): the four 0xA8-byte row records are addressed from the
  * record base, so the fields keep their record offsets. */
-typedef struct Fn8014EF34Slot {
+typedef struct ShipRecordUpdateFromInputSlot {
     u8 pad_00[0x3A];
     s16 state_3A;
     u8 pad_3C[6];
@@ -54,17 +54,17 @@ typedef struct Fn8014EF34Slot {
     s16 count_48;
     s16 timer_4A;
     u8 pad_4C[0x5C];
-} Fn8014EF34Slot;
+} ShipRecordUpdateFromInputSlot;
 
-typedef struct Fn8014EF34Mark {
+typedef struct ShipRecordUpdateFromInputMark {
     u8 flag_00;
     u8 value_01;
-} Fn8014EF34Mark;
+} ShipRecordUpdateFromInputMark;
 
-typedef struct Fn8014EF34Ship {
+typedef struct ShipRecordUpdateFromInputShip {
     u32 owner_00;
     u8 pad_04[4];
-    Fn8014EF34Input *input_08;
+    ShipRecordUpdateFromInputInput *input_08;
     u8 pad_0C[2];
     s16 side_0E;
     s16 kind_10;
@@ -81,7 +81,7 @@ typedef struct Fn8014EF34Ship {
     s16 timer_2E;
     s16 flag_30;
     u8 pad_32[0x2AA];
-    Fn8014EF34Frame frames_2DC[8];
+    ShipRecordUpdateFromInputFrame frames_2DC[8];
     u8 pad_95C[0x4C];
     s32 timer_9A8;
     s32 handle_9AC;
@@ -89,10 +89,10 @@ typedef struct Fn8014EF34Ship {
     s32 handle_9B4;
     s32 timer_9B8;
     s32 value_9BC;
-    Fn8014EF34Mark marks_9C0[10];
+    ShipRecordUpdateFromInputMark marks_9C0[10];
     f32 field_9D4;
     f32 field_9D8;
-} Fn8014EF34Ship;
+} ShipRecordUpdateFromInputShip;
 
 extern char ship_no_main_cannon_message[];
 extern char ship_no_sub_cannon_message[];
@@ -100,7 +100,7 @@ extern f32 lbl_8034A7D8;
 
 extern void *memcpy(void *destination, const void *source, u32 size);
 extern void *memset(void *destination, s32 value, u32 size);
-extern void ship_record_classify_slots(Fn8014EF34Mark *marks);
+extern void ship_record_classify_slots(ShipRecordUpdateFromInputMark *marks);
 extern void ship_impact_spell_spawn_effect(s32 handle, u32 owner, s32 side);
 extern s32 ship_impact_spell_pcm_number(s32 slot);
 extern s32 ship_impact_spell_effect_number(s32 handle);
@@ -118,15 +118,15 @@ extern void ship_diagnostic_format(char *message, s32 value);
 
 void ship_record_update_from_input(void *arg)
 {
-    Fn8014EF34Input *input;
+    ShipRecordUpdateFromInputInput *input;
     s32 any_changed;
-    Fn8014EF34Ship *ship;
+    ShipRecordUpdateFromInputShip *ship;
     s32 k;
-    Fn8014EF34Slot *slot;
-    Fn8014EF34Input *cursor;
-    Fn8014EF34Entry *previous;
+    ShipRecordUpdateFromInputSlot *slot;
+    ShipRecordUpdateFromInputInput *cursor;
+    ShipRecordUpdateFromInputEntry *previous;
     s32 i;
-    Fn8014EF34Entry *entry;
+    ShipRecordUpdateFromInputEntry *entry;
     s32 result_a;
     s32 result_b;
     s32 chosen;
@@ -147,7 +147,7 @@ void ship_record_update_from_input(void *arg)
     entry = ship->frames_2DC[0].entries;
     input = ship->input_08;
     for (k = 7; k >= 1; k--) {
-        memcpy(&ship->frames_2DC[k], &ship->frames_2DC[k - 1], sizeof(Fn8014EF34Frame));
+        memcpy(&ship->frames_2DC[k], &ship->frames_2DC[k - 1], sizeof(ShipRecordUpdateFromInputFrame));
     }
 
     previous_kind = ship->kind_10;
@@ -194,8 +194,8 @@ void ship_record_update_from_input(void *arg)
         result_a = ship_smode_effect_number(input->kind_00, input->value_08);
     }
 
-    memset(entry, 0, sizeof(Fn8014EF34Frame));
-    slot = (Fn8014EF34Slot *)ship;
+    memset(entry, 0, sizeof(ShipRecordUpdateFromInputFrame));
+    slot = (ShipRecordUpdateFromInputSlot *)ship;
     /* The row cursor walks the input in whole-row steps and reads the row
      * through the header's first row slot. */
     cursor = input;
@@ -298,7 +298,7 @@ void ship_record_update_from_input(void *arg)
             break;
         }
         slot++;
-        cursor = (Fn8014EF34Input *)((u8 *)cursor + sizeof(Fn8014EF34Row));
+        cursor = (ShipRecordUpdateFromInputInput *)((u8 *)cursor + sizeof(ShipRecordUpdateFromInputRow));
         previous++;
         entry++;
     }

@@ -6,14 +6,14 @@ typedef struct Vec3f {
     f32 z;
 } Vec3f;
 
-typedef struct Fn80090EECGlobals {
+typedef struct CameraReferenceDistanceSquaredGlobals {
     char pad_00[0x10];
     f32 x;
     f32 y;
     f32 z;
-} Fn80090EECGlobals;
+} CameraReferenceDistanceSquaredGlobals;
 
-extern Fn80090EECGlobals live_camera;
+extern CameraReferenceDistanceSquaredGlobals live_camera;
 
 extern void camera_actor_pose(void *arg0, Vec3f *position, Vec3f *rotation);
 extern void rotation_turn_fixed_pair_reversed(Vec3f *out0, Vec3f *out1, Vec3f *rotation);

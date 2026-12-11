@@ -3,33 +3,33 @@ typedef signed int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn8018E0A8Mode {
+typedef struct PanelLabelDrawMode {
     s32 mode_00;
-} Fn8018E0A8Mode;
+} PanelLabelDrawMode;
 
-typedef struct Fn8018E0A8Panel {
+typedef struct PanelLabelDrawPanel {
     char pad_00[0x2C];
     f32 x_2C;
     f32 y_30;
     char pad_34[0x88];
-    Fn8018E0A8Mode *mode_BC;
-} Fn8018E0A8Panel;
+    PanelLabelDrawMode *mode_BC;
+} PanelLabelDrawPanel;
 
-typedef struct Fn8018E0A8Entry12 {
+typedef struct PanelLabelDrawEntry12 {
     char pad_00[8];
     void *text_08;
-} Fn8018E0A8Entry12;
+} PanelLabelDrawEntry12;
 
-typedef struct Fn8018E0A8Entry40 {
+typedef struct PanelLabelDrawEntry40 {
     void *text_00;
     char pad_04[0x24];
-} Fn8018E0A8Entry40;
+} PanelLabelDrawEntry40;
 
 extern const f32 lbl_8034B408;
-extern Fn8018E0A8Entry12 panel_labels[];
+extern PanelLabelDrawEntry12 panel_labels[];
 extern void *lbl_802EB080[];
-extern Fn8018E0A8Entry40 discovery_entries[];
-extern Fn8018E0A8Entry12 item_texts[];
+extern PanelLabelDrawEntry40 discovery_entries[];
+extern PanelLabelDrawEntry12 item_texts[];
 
 extern f32 text_style_get_depth(void);
 extern void text_style_set_depth(f32 scale);
@@ -46,14 +46,14 @@ extern void *field_menu_selected_grid_row(void);
 extern s32 discovery_index_for_grid_position(s32 key);
 extern void text_queue_at_position(s16 x, s16 y, const char *text);
 
-void panel_label_draw(Fn8018E0A8Panel *panel, f32 scale)
+void panel_label_draw(PanelLabelDrawPanel *panel, f32 scale)
 {
     const char *first;
     const char *second;
     void *texture;
     s16 x;
     s16 y;
-    Fn8018E0A8Mode *mode;
+    PanelLabelDrawMode *mode;
     f32 previous;
 
     x = (s16)panel->x_2C;

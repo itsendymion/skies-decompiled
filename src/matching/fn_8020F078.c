@@ -2,29 +2,29 @@ typedef unsigned char u8;
 typedef signed int s32;
 typedef float f32;
 
-typedef struct Fn8020F078Vector {
+typedef struct ScriptPoseSetPositionRotationVector {
     f32 x;
     f32 y;
     f32 z;
-} Fn8020F078Vector;
+} ScriptPoseSetPositionRotationVector;
 
-typedef struct Fn8020F078State {
-    Fn8020F078Vector position;
+typedef struct ScriptPoseSetPositionRotationState {
+    ScriptPoseSetPositionRotationVector position;
     s32 rotationX;
     s32 rotationY;
     s32 rotationZ;
-} Fn8020F078State;
+} ScriptPoseSetPositionRotationState;
 
-typedef struct Fn8020F078Global {
+typedef struct ScriptPoseSetPositionRotationGlobal {
     u8 unknown_0000[0x18FC];
-    Fn8020F078State state;
-} Fn8020F078Global;
+    ScriptPoseSetPositionRotationState state;
+} ScriptPoseSetPositionRotationGlobal;
 
-extern Fn8020F078Global field_script_state;
+extern ScriptPoseSetPositionRotationGlobal field_script_state;
 extern const f32 lbl_8034C2C0;
 
-void script_pose_set_position_rotation(const Fn8020F078Vector *position,
-                 const Fn8020F078Vector *rotation)
+void script_pose_set_position_rotation(const ScriptPoseSetPositionRotationVector *position,
+                 const ScriptPoseSetPositionRotationVector *rotation)
 {
     field_script_state.state.position.x = position->x;
     field_script_state.state.position.y = position->y;

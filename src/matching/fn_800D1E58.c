@@ -4,7 +4,7 @@ typedef unsigned short u16;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn800D1E58Route {
+typedef struct PlayerShipTaskRoute {
     u8 pad_000[0x38];
     f32 field_038;
     f32 field_03C;
@@ -21,36 +21,36 @@ typedef struct Fn800D1E58Route {
     void *field_1C4;
     u8 pad_1C8[0x80];
     void *field_248;
-} Fn800D1E58Route;
+} PlayerShipTaskRoute;
 
-typedef struct Fn800D1E58Task {
+typedef struct PlayerShipTaskTask {
     u8 pad_00[0x19];
     u8 state_19;
     u8 pad_1A[6];
     f32 field_20;
-    Fn800D1E58Route *route_24;
-} Fn800D1E58Task;
+    PlayerShipTaskRoute *route_24;
+} PlayerShipTaskTask;
 
-typedef struct Fn800D1E58Flags {
+typedef struct PlayerShipTaskFlags {
     u8 pad_00[0x88];
     u32 flags_88;
-} Fn800D1E58Flags;
+} PlayerShipTaskFlags;
 
-extern Fn800D1E58Task *player_task;
-extern Fn800D1E58Route *player_actor;
+extern PlayerShipTaskTask *player_task;
+extern PlayerShipTaskRoute *player_actor;
 extern s32 player_script_held;
 extern s32 player_control_locked;
 extern s32 player_ship_placed;
 extern const f32 lbl_803493C0;
 extern const f32 lbl_803493B4;
-extern Fn800D1E58Flags event_flag_bits;
+extern PlayerShipTaskFlags event_flag_bits;
 
-extern void field_ship_actor_setup(Fn800D1E58Task *task);
-extern void field_ship_route_update(Fn800D1E58Task *task);
-extern void player_ship_scripted_step(Fn800D1E58Task *task);
-extern void actor_entry_table_release(Fn800D1E58Route *route);
-extern s32 script_actor_step(Fn800D1E58Route *route);
-extern void player_apply_route_command(Fn800D1E58Route *route);
+extern void field_ship_actor_setup(PlayerShipTaskTask *task);
+extern void field_ship_route_update(PlayerShipTaskTask *task);
+extern void player_ship_scripted_step(PlayerShipTaskTask *task);
+extern void actor_entry_table_release(PlayerShipTaskRoute *route);
+extern s32 script_actor_step(PlayerShipTaskRoute *route);
+extern void player_apply_route_command(PlayerShipTaskRoute *route);
 extern void altitude_panel_set_done(s32 value);
 extern void altitude_panel_set_step_kind(s32 value);
 extern void camera_angle_panel_set_done(s32 value);
@@ -59,14 +59,14 @@ extern void altitude_panel_snap_spring(f32 first, f32 second);
 extern void camera_angle_panel_set_first_channel(s32 first, s32 second);
 extern void camera_angle_panel_set_second_channel(u32 first, u32 second);
 extern void sound_request_stop_by_id(void *resource);
-extern void actor_script_state_free(Fn800D1E58Route *route);
+extern void actor_script_state_free(PlayerShipTaskRoute *route);
 extern void sailing_panels_close_all(void);
 extern void camera_task_request_shutdown(void);
 extern void arena_free_list0_clone(void *resource);
-extern void route_task_release(Fn800D1E58Task *task);
+extern void route_task_release(PlayerShipTaskTask *task);
 
-void player_ship_task(Fn800D1E58Task *task) {
-    Fn800D1E58Route *route = task->route_24;
+void player_ship_task(PlayerShipTaskTask *task) {
+    PlayerShipTaskRoute *route = task->route_24;
 
     player_task = task;
     player_actor = route;

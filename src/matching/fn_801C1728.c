@@ -5,68 +5,68 @@ typedef unsigned short u16;
 typedef signed int s32;
 typedef unsigned int u32;
 
-typedef struct Fn801C1728Stats {
+typedef struct ShopPreviewShipPartStats {
     s16 id_00;
     s16 category_02;
     s16 unknown_04;
     s16 values_06[9];
-} Fn801C1728Stats;
+} ShopPreviewShipPartStats;
 
-typedef struct Fn801C1728Work {
-    Fn801C1728Stats current_00;
+typedef struct ShopPreviewShipPartWork {
+    ShopPreviewShipPartStats current_00;
     u32 current_colors_18[9];
-    Fn801C1728Stats next_3C;
+    ShopPreviewShipPartStats next_3C;
     u32 next_colors_54[9];
-    Fn801C1728Stats scratch_78;
-    Fn801C1728Stats scratch_90;
-} Fn801C1728Work;
+    ShopPreviewShipPartStats scratch_78;
+    ShopPreviewShipPartStats scratch_90;
+} ShopPreviewShipPartWork;
 
-typedef struct Fn801C1728Weapon {
+typedef struct ShopPreviewShipPartWeapon {
     s16 id_00;
     s16 value_02;
     s16 attack_04;
     s16 hit_06;
     s8 bonus_08;
     s8 bonus_09;
-} Fn801C1728Weapon;
+} ShopPreviewShipPartWeapon;
 
-typedef struct Fn801C1728Member {
+typedef struct ShopPreviewShipPartMember {
     u8 pad_00[0xCE];
     s16 stat_CE;
     s16 stat_D0;
     u8 pad_D2[6];
-    Fn801C1728Weapon weapons_D8[4];
+    ShopPreviewShipPartWeapon weapons_D8[4];
     u8 pad_100[0xA];
     s16 accessories_10A[4];
     s16 stat_112;
     s16 stat_114;
     s16 stat_116;
-} Fn801C1728Member;
+} ShopPreviewShipPartMember;
 
-typedef struct Fn801C1728Menu {
+typedef struct ShopPreviewShipPartMenu {
     u8 pad_000[0x270];
-    Fn801C1728Work works_270[4];
-} Fn801C1728Menu;
+    ShopPreviewShipPartWork works_270[4];
+} ShopPreviewShipPartMenu;
 
-typedef struct Fn801C1728Root {
+typedef struct ShopPreviewShipPartRoot {
     u8 pad_00[0x24];
-    Fn801C1728Member *member_24;
-    Fn801C1728Menu *menu_28;
-} Fn801C1728Root;
+    ShopPreviewShipPartMember *member_24;
+    ShopPreviewShipPartMenu *menu_28;
+} ShopPreviewShipPartRoot;
 
-typedef struct Fn801C1728Party {
+typedef struct ShopPreviewShipPartParty {
     u8 pad_0000[0x1580];
     s16 weapons_1580[5];
     s16 accessories_158A[4];
-} Fn801C1728Party;
+} ShopPreviewShipPartParty;
 
-extern Fn801C1728Root *shop_screen_task;
-extern Fn801C1728Party game_progress;
+extern ShopPreviewShipPartRoot *shop_screen_task;
+extern ShopPreviewShipPartParty game_progress;
 extern char lbl_802C3B14[];
 
 extern void debug_print_compiled_out(const char *format, ...);
 extern s32 item_category(s32 id);
-extern s32 shop_fill_ship_part_stats(Fn801C1728Stats *stats, s32 id);
+extern s32 shop_fill_ship_part_stats(ShopPreviewShipPartStats *stats, s32 id);
 extern void ship_stats_selectors_apply_shared(void);
 extern void shop_copy_ship(void);
 
@@ -78,7 +78,7 @@ static inline s32 fn_801C1728_kind(s32 id)
     return item_category(id);
 }
 
-static inline void fn_801C1728_common(Fn801C1728Stats *stats)
+static inline void fn_801C1728_common(ShopPreviewShipPartStats *stats)
 {
     stats->values_06[4] = shop_screen_task->member_24->stat_112;
     stats->values_06[1] = shop_screen_task->member_24->stat_CE;
@@ -87,7 +87,7 @@ static inline void fn_801C1728_common(Fn801C1728Stats *stats)
     stats->values_06[8] = shop_screen_task->member_24->stat_116;
 }
 
-static inline void fn_801C1728_weapon_stats(Fn801C1728Stats *stats, u8 slot)
+static inline void fn_801C1728_weapon_stats(ShopPreviewShipPartStats *stats, u8 slot)
 {
     stats->values_06[0] = shop_screen_task->member_24->weapons_D8[slot].attack_04;
     stats->values_06[3] = shop_screen_task->member_24->weapons_D8[slot].hit_06;
@@ -96,7 +96,7 @@ static inline void fn_801C1728_weapon_stats(Fn801C1728Stats *stats, u8 slot)
     fn_801C1728_common(stats);
 }
 
-static inline void fn_801C1728_accessory_stats(Fn801C1728Stats *stats)
+static inline void fn_801C1728_accessory_stats(ShopPreviewShipPartStats *stats)
 {
     stats->values_06[5] = 0;
     stats->values_06[6] = 0;
@@ -133,7 +133,7 @@ void shop_preview_ship_part(s32 id, u16 slot)
 {
     u16 index;
     s16 previous;
-    Fn801C1728Work *work;
+    ShopPreviewShipPartWork *work;
 
     if (slot >= 4) {
         debug_print_compiled_out(lbl_802C3B14, slot);

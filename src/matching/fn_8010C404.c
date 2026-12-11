@@ -4,14 +4,14 @@ typedef unsigned char u8;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn8010C404Vertex {
+typedef struct MessageWindowDrawSelectionBarVertex {
     f32 x;
     f32 y;
     f32 z;
     u32 color;
-} Fn8010C404Vertex;
+} MessageWindowDrawSelectionBarVertex;
 
-typedef struct Fn8010C404Object {
+typedef struct MessageWindowDrawSelectionBarObject {
     u8 pad_00[0x10];
     s16 x_10;
     s16 y_12;
@@ -19,18 +19,18 @@ typedef struct Fn8010C404Object {
     s16 row_1C;
     u8 pad_1E[0x14];
     s16 offset_32;
-} Fn8010C404Object;
+} MessageWindowDrawSelectionBarObject;
 
 extern void render_set_blend_side(s32 arg0, s32 arg1);
 extern u32 fn_8025A1A4(f32 value);
 extern f32 screen_depth_map_range(f32 value);
-extern void primitive_coloured_strip_2d(Fn8010C404Vertex *vertices, s32 count, s32 mode);
+extern void primitive_coloured_strip_2d(MessageWindowDrawSelectionBarVertex *vertices, s32 count, s32 mode);
 
 /* Whole-body inline wrapper: the retail FPR colouring of the x1 / 24 + y temporaries only
  * appears when the body is inlined into the exported function. */
-static inline void fn_8010C404_body(f32 alpha, Fn8010C404Object *object)
+static inline void fn_8010C404_body(f32 alpha, MessageWindowDrawSelectionBarObject *object)
 {
-    Fn8010C404Vertex vertices[4];
+    MessageWindowDrawSelectionBarVertex vertices[4];
     u32 color;
     u32 red;
     u32 white;
@@ -77,7 +77,7 @@ static inline void fn_8010C404_body(f32 alpha, Fn8010C404Object *object)
     primitive_coloured_strip_2d(vertices, 4, 1);
 }
 
-void message_window_draw_selection_bar(f32 alpha, Fn8010C404Object *object)
+void message_window_draw_selection_bar(f32 alpha, MessageWindowDrawSelectionBarObject *object)
 {
     fn_8010C404_body(alpha, object);
 }

@@ -4,48 +4,48 @@ typedef signed int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn8020DA2CNode {
+typedef struct DiscoveryBannerDrawNode {
     u8 red_00;
     u8 green_01;
     u8 blue_02;
     u8 alpha_03;
     u8 pad_04[0x08];
     f32 scale_0C;
-} Fn8020DA2CNode;
+} DiscoveryBannerDrawNode;
 
-typedef struct Fn8020DA2CBanner {
+typedef struct DiscoveryBannerDrawBanner {
     f32 x_00;
     s16 y_04;
     s16 width_06;
     f32 scale_x_08;
     f32 scale_y_0C;
-} Fn8020DA2CBanner;
+} DiscoveryBannerDrawBanner;
 
-typedef struct Fn8020DA2COwner {
+typedef struct DiscoveryBannerDrawOwner {
     u8 pad_000[0x100];
     void *handle_100;
-} Fn8020DA2COwner;
+} DiscoveryBannerDrawOwner;
 
-typedef struct Fn8020DA2CQuest {
+typedef struct DiscoveryBannerDrawQuest {
     const char *name_00;
     u8 pad_04[0x24];
-} Fn8020DA2CQuest;
+} DiscoveryBannerDrawQuest;
 
-typedef struct Fn8020DA2CLabel {
+typedef struct DiscoveryBannerDrawLabel {
     u8 pad_00[0x08];
     const char *text_08;
-} Fn8020DA2CLabel;
+} DiscoveryBannerDrawLabel;
 
-extern Fn8020DA2CBanner discovery_banner_frame_state;
-extern Fn8020DA2CQuest discovery_entries[];
-extern Fn8020DA2CLabel item_texts[];
+extern DiscoveryBannerDrawBanner discovery_banner_frame_state;
+extern DiscoveryBannerDrawQuest discovery_entries[];
+extern DiscoveryBannerDrawLabel item_texts[];
 
-extern Fn8020DA2COwner *actor_find_by_id(u32 id);
+extern DiscoveryBannerDrawOwner *actor_find_by_id(u32 id);
 extern f32 discovery_banner_frame_draw(void *record);
-extern Fn8020DA2CNode *text_queue_at_position(s32 x, s32 y, const char *text);
+extern DiscoveryBannerDrawNode *text_queue_at_position(s32 x, s32 y, const char *text);
 extern void screen_rectangle_draw_textured(s32 x, s32 y, s32 x2, s32 y2, void *handle, s32 index, f32 timer, f32 z);
 
-static inline void banner_set(Fn8020DA2CBanner *banner, f32 x, s16 y, s16 width, f32 scale_x, f32 scale_y) {
+static inline void banner_set(DiscoveryBannerDrawBanner *banner, f32 x, s16 y, s16 width, f32 scale_x, f32 scale_y) {
     banner->x_00 = x;
     banner->y_04 = y;
     banner->width_06 = width;
@@ -54,8 +54,8 @@ static inline void banner_set(Fn8020DA2CBanner *banner, f32 x, s16 y, s16 width,
 }
 
 void discovery_banner_draw(f32 y, f32 timer, s32 index) {
-    Fn8020DA2COwner *owner;
-    Fn8020DA2CNode *node;
+    DiscoveryBannerDrawOwner *owner;
+    DiscoveryBannerDrawNode *node;
     f32 scale;
     f32 top;
 

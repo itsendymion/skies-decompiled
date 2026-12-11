@@ -3,7 +3,7 @@ typedef signed short s16;
 typedef signed int s32;
 typedef unsigned char u8;
 
-typedef struct Fn8007C194Entry {
+typedef struct BattleSpecialMenuFillEntry {
     u8 active;
     s8 value_01;
     u8 pad_02[2];
@@ -11,28 +11,28 @@ typedef struct Fn8007C194Entry {
     u8 pad_06[2];
     void *resource_08;
     void *aux_0C;
-} Fn8007C194Entry;
+} BattleSpecialMenuFillEntry;
 
-typedef struct Fn8007C194State {
+typedef struct BattleSpecialMenuFillState {
     u8 count;
     u8 field_01;
     u8 field_02;
     u8 pad_03[3];
     u8 field_06;
     u8 field_07;
-    Fn8007C194Entry entries[8];
-} Fn8007C194State;
+    BattleSpecialMenuFillEntry entries[8];
+} BattleSpecialMenuFillState;
 
 extern s8 battle_menu_readiness;
 extern s16 *party_spirit;
 extern u8 magic_records[];
 extern u8 magic_descriptions[];
 
-void battle_special_menu_fill(Fn8007C194State *state) {
+void battle_special_menu_fill(BattleSpecialMenuFillState *state) {
     s16 value;
     s32 count;
     s32 index;
-    Fn8007C194Entry *entry;
+    BattleSpecialMenuFillEntry *entry;
 
     state->field_01 = 0;
     count = 0;

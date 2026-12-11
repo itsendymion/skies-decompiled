@@ -3,12 +3,12 @@ typedef unsigned short u16;
 typedef unsigned int u32;
 typedef signed int s32;
 
-typedef struct Fn801F7958Pair {
+typedef struct FieldScriptRuntimeInitPair {
     s32 field_00;
     s32 field_04;
-} Fn801F7958Pair;
+} FieldScriptRuntimeInitPair;
 
-typedef struct Fn801F7958Global {
+typedef struct FieldScriptRuntimeInitGlobal {
     u32 field_00;
     void *field_04;
     u8 pad_08[2];
@@ -16,7 +16,7 @@ typedef struct Fn801F7958Global {
     u32 field_0C;
     void *field_10;
     void *field_14;
-    Fn801F7958Pair slots[0x100];
+    FieldScriptRuntimeInitPair slots[0x100];
     u32 field_818;
     u8 pad_81C[0x1058];
     u32 field_1874;
@@ -24,9 +24,9 @@ typedef struct Fn801F7958Global {
     u16 field_187A;
     u8 pad_187C_tail[0x98];
     void *field_1914;
-} Fn801F7958Global;
+} FieldScriptRuntimeInitGlobal;
 
-extern Fn801F7958Global field_script_state;
+extern FieldScriptRuntimeInitGlobal field_script_state;
 extern char lbl_802D4720[];
 extern void debug_print_compiled_out(const char *format, ...);
 extern void *arena_allocate_counted_list0(s32 heap, u32 size);
@@ -35,7 +35,7 @@ extern void *memset(void *destination, s32 value, u32 size);
 s32 field_script_runtime_init(void)
 {
     s32 index;
-    Fn801F7958Global *state;
+    FieldScriptRuntimeInitGlobal *state;
     char *strings = lbl_802D4720;
 
     field_script_state.field_818 = 0xC;

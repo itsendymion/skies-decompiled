@@ -2,21 +2,21 @@ typedef signed short s16;
 typedef unsigned char u8;
 typedef unsigned int u32;
 
-typedef struct Fn8006DCFCDescriptor {
+typedef struct BattleStartCharacterArchiveLoaderDescriptor {
     char pad_0[0x24];
     void *payload;
-} Fn8006DCFCDescriptor;
+} BattleStartCharacterArchiveLoaderDescriptor;
 
 extern u8 battle_state[];
 extern void *task_layer4;
 
 extern void battle_loader_fetch_model_archives_task(void *);
 extern int arena_allocate_filled(void **out, int size, u8 value);
-extern Fn8006DCFCDescriptor *task_set_task(void *arg0, void (*arg1)(void *));
+extern BattleStartCharacterArchiveLoaderDescriptor *task_set_task(void *arg0, void (*arg1)(void *));
 
 int battle_start_character_archive_loader(void *arg0, s16 arg1, s16 arg2) {
     u32 *flags = (u32 *)(battle_state + 0x6C);
-    Fn8006DCFCDescriptor *descriptor;
+    BattleStartCharacterArchiveLoaderDescriptor *descriptor;
     int claimed;
 
     if ((*flags & 0x80000000) != 0) {

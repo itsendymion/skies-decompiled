@@ -3,12 +3,12 @@ typedef unsigned int u32;
 typedef unsigned short u16;
 typedef float f32;
 
-typedef struct Fn80119E50Task {
+typedef struct PlayerChangeTakeMotionTask {
     unsigned char pad_00[0x24];
-    struct Fn80119E50Route *route_24;
-} Fn80119E50Task;
+    struct PlayerChangeTakeMotionRoute *route_24;
+} PlayerChangeTakeMotionTask;
 
-typedef struct Fn80119E50Route {
+typedef struct PlayerChangeTakeMotionRoute {
     unsigned char pad_000[0x44];
     u32 field_044;
     unsigned char pad_048[0xE8 - 0x48];
@@ -23,16 +23,16 @@ typedef struct Fn80119E50Route {
     unsigned char pad_190[0x19C - 0x190];
     s32 field_19C;
     f32 field_1A0;
-} Fn80119E50Route;
+} PlayerChangeTakeMotionRoute;
 
 extern f32 stick_history[];
 extern const f32 lbl_80349E18;
 extern s32 player_change_skip_motion;
 
 extern s32 player_action_class(void);
-extern void actor_note_selected_change(s32 selector, Fn80119E50Route *route);
+extern void actor_note_selected_change(s32 selector, PlayerChangeTakeMotionRoute *route);
 
-void player_change_take_motion(Fn80119E50Task *task, Fn80119E50Route *source) {
+void player_change_take_motion(PlayerChangeTakeMotionTask *task, PlayerChangeTakeMotionRoute *source) {
     u16 state;
 
     stick_history[0] = lbl_80349E18;

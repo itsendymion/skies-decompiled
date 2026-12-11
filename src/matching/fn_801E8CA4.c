@@ -17,13 +17,13 @@ typedef struct Vec2 {
     f32 y;
 } Vec2;
 
-typedef struct Fn801E8CA4Rect {
+typedef struct FieldPuzzleControllerTaskRect {
     s16 values[8];
     s16 visible_10;
     s16 pad_12;
-} Fn801E8CA4Rect;
+} FieldPuzzleControllerTaskRect;
 
-typedef struct Fn801E8CA4Sprite {
+typedef struct FieldPuzzleControllerTaskSprite {
     f32 x;
     f32 y;
     u8 pad_08[4];
@@ -31,10 +31,10 @@ typedef struct Fn801E8CA4Sprite {
     f32 scale_y;
     s32 index;
     void *owner;
-    Fn801E8CA4Rect *rect;
-} Fn801E8CA4Sprite;
+    FieldPuzzleControllerTaskRect *rect;
+} FieldPuzzleControllerTaskSprite;
 
-typedef struct Fn801E8CA4Record {
+typedef struct FieldPuzzleControllerTaskRecord {
     u8 pad_00[0x24];
     u32 near_24;
     u32 far_28;
@@ -43,34 +43,34 @@ typedef struct Fn801E8CA4Record {
     u8 pad_34[0x4];
     s32 mode_38;
     s32 flag_3C;
-} Fn801E8CA4Record;
+} FieldPuzzleControllerTaskRecord;
 
-typedef struct Fn801E8CA4Resource {
+typedef struct FieldPuzzleControllerTaskResource {
     void *header_00;
     u8 pad_04[0x4];
     u8 data_08[1];
-} Fn801E8CA4Resource;
+} FieldPuzzleControllerTaskResource;
 
-typedef struct Fn801E8CA4Config {
+typedef struct FieldPuzzleControllerTaskConfig {
     u8 pad_00[0x10];
-    Fn801E8CA4Record *record_10;
-    Fn801E8CA4Resource **resources_14;
+    FieldPuzzleControllerTaskRecord *record_10;
+    FieldPuzzleControllerTaskResource **resources_14;
     u8 pad_18[0x4];
     s32 *params_1C;
     void *owner_20;
-} Fn801E8CA4Config;
+} FieldPuzzleControllerTaskConfig;
 
-typedef struct Fn801E8CA4Model {
+typedef struct FieldPuzzleControllerTaskModel {
     u8 pad_00[0x4];
     void *data_04;
-} Fn801E8CA4Model;
+} FieldPuzzleControllerTaskModel;
 
-typedef struct Fn801E8CA4Link {
+typedef struct FieldPuzzleControllerTaskLink {
     u8 pad_00[0x4];
     s32 value_04;
-} Fn801E8CA4Link;
+} FieldPuzzleControllerTaskLink;
 
-typedef struct Fn801E8CA4State {
+typedef struct FieldPuzzleControllerTaskState {
     u8 pad_00[0x4];
     s32 field_04;
     u8 pad_08[0x30];
@@ -91,10 +91,10 @@ typedef struct Fn801E8CA4State {
     f32 speed_BC;
     u8 pad_C0[0x24];
     void *data_E4;
-    Fn801E8CA4Link *link_E8;
+    FieldPuzzleControllerTaskLink *link_E8;
     s32 param_EC;
     u8 pad_F0[0x10];
-    Fn801E8CA4Model *model_100;
+    FieldPuzzleControllerTaskModel *model_100;
     u8 pad_104[0x60];
     f32 height_164;
     s16 phase_168;
@@ -108,7 +108,7 @@ typedef struct Fn801E8CA4State {
     u8 pad_178[0x18];
     f32 radius_190;
     u8 pad_194[0x34];
-    Fn801E8CA4Config *config_1C8;
+    FieldPuzzleControllerTaskConfig *config_1C8;
     u8 pad_1CC[0x20];
     s8 stage_1EC;
     s8 timer_1ED;
@@ -134,31 +134,31 @@ typedef struct Fn801E8CA4State {
     s32 sound_b_240;
     u8 pad_244[0x8];
     Vec3 home_24C;
-} Fn801E8CA4State;
+} FieldPuzzleControllerTaskState;
 
-typedef struct Fn801E8CA4Task {
+typedef struct FieldPuzzleControllerTaskTask {
     u8 pad_00[0x19];
     u8 state_19;
     u8 pad_1A[0xA];
-    Fn801E8CA4State *state_24;
-} Fn801E8CA4Task;
+    FieldPuzzleControllerTaskState *state_24;
+} FieldPuzzleControllerTaskTask;
 
-typedef struct Fn801E8CA4System {
+typedef struct FieldPuzzleControllerTaskSystem {
     u8 pad_00[0x48];
     u32 flags_48;
     u8 pad_4C[0x34];
     u32 flags_80;
     u8 pad_84[0xDC];
     u32 flags_160;
-} Fn801E8CA4System;
+} FieldPuzzleControllerTaskSystem;
 
-typedef struct Fn801E8CA4Global {
+typedef struct FieldPuzzleControllerTaskGlobal {
     u8 pad_00[0x8];
     u32 flags_08;
-} Fn801E8CA4Global;
+} FieldPuzzleControllerTaskGlobal;
 
 
-extern Fn801E8CA4System event_flag_bits;
+extern FieldPuzzleControllerTaskSystem event_flag_bits;
 /*
  * Translation-unit statics at field_puzzle_statics (addressed through the .bss section base).
  * The Vec3s at +0x24/+0x30 of the 0x3C block are used only by field_puzzle_marker_task / field_puzzle_pointer_task.
@@ -167,14 +167,14 @@ static Vec3 s_tint;
 static Vec3 s_camera_previous;
 static Vec3 s_camera_current;
 extern Vec3 camera_view[2];
-extern Fn801E8CA4Global *pad_record_table[];
-extern Fn801E8CA4Rect lbl_802C47A0;
-extern Fn801E8CA4State *player_actor;
+extern FieldPuzzleControllerTaskGlobal *pad_record_table[];
+extern FieldPuzzleControllerTaskRect lbl_802C47A0;
+extern FieldPuzzleControllerTaskState *player_actor;
 extern s32 player_script_held;
 extern s32 encounter_gate;
 extern s32 field_puzzle_mode;
 extern s32 field_puzzle_steer_speed;
-extern Fn801E8CA4Task *field_puzzle_pointer;
+extern FieldPuzzleControllerTaskTask *field_puzzle_pointer;
 extern s16 field_puzzle_a_presses;
 extern s32 lbl_8034778C;
 extern s32 field_puzzle_search_held;
@@ -183,32 +183,32 @@ extern s32 field_puzzle_marker_grown;
 extern s32 field_puzzle_miss_timer;
 
 extern s32 player_variant_index(void);
-extern void actor_script_state_create(Fn801E8CA4Task *task);
+extern void actor_script_state_create(FieldPuzzleControllerTaskTask *task);
 extern void player_action_gate_set(s32 value);
 extern void texture_cache_register_list(void *data);
-extern void object_param_block_set_defaults(s32 value, Fn801E8CA4State *state);
-extern Fn801E8CA4Task *route_actor_task_spawn(Fn801E8CA4Task *task, void (*callback)(Fn801E8CA4Task *));
-extern void actor_record_motion_restart(Fn801E8CA4State *state, u16 level);
-extern f32 route_table_value_fraction_twin(Fn801E8CA4State *state, s32 kind);
-extern s32 route_parameter_count_at_least(Fn801E8CA4State *state, s32 kind);
-extern void field_puzzle_pointer_task(Fn801E8CA4Task *task);
-extern void field_puzzle_marker_task(Fn801E8CA4Task *task);
-extern void field_puzzle_part_face_and_pulse(Fn801E8CA4Task *task);
-extern void field_puzzle_falling_particle_step(Fn801E8CA4Task *task);
-extern void script_actor_step(Fn801E8CA4State *state);
+extern void object_param_block_set_defaults(s32 value, FieldPuzzleControllerTaskState *state);
+extern FieldPuzzleControllerTaskTask *route_actor_task_spawn(FieldPuzzleControllerTaskTask *task, void (*callback)(FieldPuzzleControllerTaskTask *));
+extern void actor_record_motion_restart(FieldPuzzleControllerTaskState *state, u16 level);
+extern f32 route_table_value_fraction_twin(FieldPuzzleControllerTaskState *state, s32 kind);
+extern s32 route_parameter_count_at_least(FieldPuzzleControllerTaskState *state, s32 kind);
+extern void field_puzzle_pointer_task(FieldPuzzleControllerTaskTask *task);
+extern void field_puzzle_marker_task(FieldPuzzleControllerTaskTask *task);
+extern void field_puzzle_part_face_and_pulse(FieldPuzzleControllerTaskTask *task);
+extern void field_puzzle_falling_particle_step(FieldPuzzleControllerTaskTask *task);
+extern void script_actor_step(FieldPuzzleControllerTaskState *state);
 extern f32 geometry_points_distance(const Vec3 *first, const Vec3 *second);
-extern void field_puzzle_part_bob_and_fade(Fn801E8CA4Task *task);
+extern void field_puzzle_part_bob_and_fade(FieldPuzzleControllerTaskTask *task);
 extern f32 screen_depth_map_range(f32 value);
 extern void sprite_draw_record(void *sprite, s32 frame, s32 mode, f32 depth);
-extern void field_puzzle_proximity_sounds(Fn801E8CA4State *state, s32 distance);
+extern void field_puzzle_proximity_sounds(FieldPuzzleControllerTaskState *state, s32 distance);
 extern void sound_request_stop_by_id(s32 handle);
-extern void route_object_message_transition(Fn801E8CA4State *state);
+extern void route_object_message_transition(FieldPuzzleControllerTaskState *state);
 extern void camera_free_look_publish(Vec2 *value, s32 arg);
-extern void texture_cache_release_list(Fn801E8CA4Model *model, s32 arg);
-extern void actor_script_state_free(Fn801E8CA4State *state);
-extern void route_task_release(Fn801E8CA4Task *task);
+extern void texture_cache_release_list(FieldPuzzleControllerTaskModel *model, s32 arg);
+extern void actor_script_state_free(FieldPuzzleControllerTaskState *state);
+extern void route_task_release(FieldPuzzleControllerTaskTask *task);
 
-static inline void fn_801E8CA4_apply_level(Fn801E8CA4State *state, u16 level)
+static inline void fn_801E8CA4_apply_level(FieldPuzzleControllerTaskState *state, u16 level)
 {
     if (state != 0) {
         state->level_170 = level;
@@ -216,7 +216,7 @@ static inline void fn_801E8CA4_apply_level(Fn801E8CA4State *state, u16 level)
     }
 }
 
-static inline void fn_801E8CA4_stop_sounds(Fn801E8CA4State *state)
+static inline void fn_801E8CA4_stop_sounds(FieldPuzzleControllerTaskState *state)
 {
     if (state->sound_a_21E != 0) {
         sound_request_stop_by_id(state->sound_a_23C);
@@ -228,10 +228,10 @@ static inline void fn_801E8CA4_stop_sounds(Fn801E8CA4State *state)
     }
 }
 
-static inline void fn_801E8CA4_draw_gauge(Fn801E8CA4State *state, s16 matched, u32 limit)
+static inline void fn_801E8CA4_draw_gauge(FieldPuzzleControllerTaskState *state, s16 matched, u32 limit)
 {
-    Fn801E8CA4Sprite sprite;
-    Fn801E8CA4Rect rect;
+    FieldPuzzleControllerTaskSprite sprite;
+    FieldPuzzleControllerTaskRect rect;
     f32 depth;
     s32 hidden;
 
@@ -267,11 +267,11 @@ Vec3 *fn_801E8CA4_statics(s32 index)
     return &s_camera_current;
 }
 
-void field_puzzle_controller_task(Fn801E8CA4Task *task)
+void field_puzzle_controller_task(FieldPuzzleControllerTaskTask *task)
 {
-    Fn801E8CA4State *state;
-    Fn801E8CA4Task *child;
-    Fn801E8CA4State *route;
+    FieldPuzzleControllerTaskState *state;
+    FieldPuzzleControllerTaskTask *child;
+    FieldPuzzleControllerTaskState *route;
     s32 blocked;
     f32 distance;
     s16 matched;
@@ -332,7 +332,7 @@ void field_puzzle_controller_task(Fn801E8CA4Task *task)
         field_puzzle_pointer = route_actor_task_spawn(task, field_puzzle_pointer_task);
         field_puzzle_pointer->state_24->data_E4 = state->config_1C8->resources_14[2]->header_00;
         field_puzzle_pointer->state_24->model_100 =
-            (Fn801E8CA4Model *)state->config_1C8->resources_14[2]->data_08;
+            (FieldPuzzleControllerTaskModel *)state->config_1C8->resources_14[2]->data_08;
         field_puzzle_pointer->state_24->config_1C8 = state->config_1C8;
         route = field_puzzle_pointer->state_24;
         if (route != 0 && route->level_170 != 10) {
@@ -375,7 +375,7 @@ void field_puzzle_controller_task(Fn801E8CA4Task *task)
             child = route_actor_task_spawn(task, field_puzzle_marker_task);
             child->state_24->data_E4 = state->config_1C8->resources_14[3]->header_00;
             child->state_24->model_100 =
-                (Fn801E8CA4Model *)state->config_1C8->resources_14[3]->data_08;
+                (FieldPuzzleControllerTaskModel *)state->config_1C8->resources_14[3]->data_08;
             child->state_24->config_1C8 = state->config_1C8;
             texture_cache_register_list(child->state_24->model_100);
             route = child->state_24;
@@ -404,7 +404,7 @@ void field_puzzle_controller_task(Fn801E8CA4Task *task)
             child = route_actor_task_spawn(task, field_puzzle_part_face_and_pulse);
             child->state_24->data_E4 = state->config_1C8->resources_14[4]->header_00;
             child->state_24->model_100 =
-                (Fn801E8CA4Model *)state->config_1C8->resources_14[4]->data_08;
+                (FieldPuzzleControllerTaskModel *)state->config_1C8->resources_14[4]->data_08;
             child->state_24->config_1C8 = state->config_1C8;
             params = state->config_1C8->params_1C;
             child->state_24->param_EC = params[0] > 3 ? params[4] : 0;
@@ -426,7 +426,7 @@ void field_puzzle_controller_task(Fn801E8CA4Task *task)
             child = route_actor_task_spawn(task, field_puzzle_falling_particle_step);
             child->state_24->data_E4 = state->config_1C8->resources_14[4]->header_00;
             child->state_24->model_100 =
-                (Fn801E8CA4Model *)state->config_1C8->resources_14[4]->data_08;
+                (FieldPuzzleControllerTaskModel *)state->config_1C8->resources_14[4]->data_08;
             child->state_24->config_1C8 = state->config_1C8;
             params = state->config_1C8->params_1C;
             child->state_24->param_EC = params[0] > 3 ? params[4] : 0;

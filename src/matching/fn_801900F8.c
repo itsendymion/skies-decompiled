@@ -5,7 +5,7 @@ typedef unsigned int u32;
 typedef unsigned char u8;
 typedef float f32;
 
-typedef struct Fn801900F8Panel {
+typedef struct ShipPartDrawStatColumnsPanel {
     u8 pad_00[4];
     s32 kind_04;
     u8 pad_08[0x24];
@@ -13,36 +13,36 @@ typedef struct Fn801900F8Panel {
     f32 y_30;
     u8 pad_34[0x40];
     f32 layer_74;
-} Fn801900F8Panel;
+} ShipPartDrawStatColumnsPanel;
 
-typedef struct Fn801900F8Equipment {
+typedef struct ShipPartDrawStatColumnsEquipment {
     u8 pad_00[0x14];
     s16 stat_14;
     s16 stat_16;
     s8 stat_18;
     s8 stat_19;
     u8 pad_1A[0xA];
-} Fn801900F8Equipment;
+} ShipPartDrawStatColumnsEquipment;
 
-typedef struct Fn801900F8Loadout {
+typedef struct ShipPartDrawStatColumnsLoadout {
     u8 pad_00[0x18];
     s16 equipment_18[5];
-} Fn801900F8Loadout;
+} ShipPartDrawStatColumnsLoadout;
 
-typedef struct Fn801900F8State {
+typedef struct ShipPartDrawStatColumnsState {
     u8 pad_00[4];
-    Fn801900F8Loadout *loadout_04;
+    ShipPartDrawStatColumnsLoadout *loadout_04;
     void *values_08;
-} Fn801900F8State;
+} ShipPartDrawStatColumnsState;
 
-typedef struct Fn801900F8Config {
+typedef struct ShipPartDrawStatColumnsConfig {
     u8 pad_000[0x52C];
     s32 slot_52C;
-} Fn801900F8Config;
+} ShipPartDrawStatColumnsConfig;
 
-extern Fn801900F8State menu_screen_table;
-extern Fn801900F8Config menu_page_records;
-extern Fn801900F8Equipment ship_cannon_records[];
+extern ShipPartDrawStatColumnsState menu_screen_table;
+extern ShipPartDrawStatColumnsConfig menu_page_records;
+extern ShipPartDrawStatColumnsEquipment ship_cannon_records[];
 extern const f32 lbl_8034B444;
 extern char lbl_8034B448[2];
 
@@ -85,7 +85,7 @@ static inline u32 fn_801900F8_color_low(s32 value, s32 other)
 }
 
 /* Unchanged values draw a dash, changed values a coloured number. */
-static inline void fn_801900F8_number(Fn801900F8Panel *panel, f32 x, f32 y, s32 value, u32 color)
+static inline void fn_801900F8_number(ShipPartDrawStatColumnsPanel *panel, f32 x, f32 y, s32 value, u32 color)
 {
     if (color == 0xFF201008) {
         text_queue_at_position((s32)x, (s32)y, lbl_8034B448);
@@ -95,14 +95,14 @@ static inline void fn_801900F8_number(Fn801900F8Panel *panel, f32 x, f32 y, s32 
 }
 
 /* Draws the four stat columns of ship part `id` against the part in the current slot. */
-void ship_part_draw_stat_columns(Fn801900F8Panel *panel, s32 id)
+void ship_part_draw_stat_columns(ShipPartDrawStatColumnsPanel *panel, s32 id)
 {
     s16 x;
     s16 y;
     s32 highlight;
     s16 current;
-    Fn801900F8Loadout *loadout;
-    Fn801900F8Config *config;
+    ShipPartDrawStatColumnsLoadout *loadout;
+    ShipPartDrawStatColumnsConfig *config;
     f32 saved;
     s32 value;
     u32 color;

@@ -1,18 +1,18 @@
 typedef signed short s16;
 typedef unsigned int u32;
 
-typedef struct Fn8002C998Record {
+typedef struct BattleEffectFillValueSetStatus3Record {
     char pad_00[0x8];
     s16 value_08;
     s16 delta_0A;
     char pad_0C[0x10];
     u32 flags_1C;
-} Fn8002C998Record;
+} BattleEffectFillValueSetStatus3Record;
 
-extern Fn8002C998Record *battle_members[];
+extern BattleEffectFillValueSetStatus3Record *battle_members[];
 
 void battle_effect_fill_value_set_status_3(void *context, s16 index) {
-    Fn8002C998Record *record;
+    BattleEffectFillValueSetStatus3Record *record;
 
     (void)context;
     record = battle_members[index];

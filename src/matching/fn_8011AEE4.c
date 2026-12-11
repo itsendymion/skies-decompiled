@@ -1,17 +1,17 @@
 typedef signed int s32;
 typedef float f32;
 
-typedef struct Vec2f8011AEE4 {
+typedef struct BsplinePoint2dVec2f {
     f32 x;
     f32 y;
-} Vec2f8011AEE4;
+} BsplinePoint2dVec2f;
 
 extern const f32 lbl_80349F0C;
 extern const f32 lbl_80349F20;
 
 extern f32 bspline_basis(s32 index, s32 degree, void *knots, void *weights, f32 position);
 
-void bspline_point_2d(Vec2f8011AEE4 *points, s32 count, void *knots, Vec2f8011AEE4 *out, f32 t)
+void bspline_point_2d(BsplinePoint2dVec2f *points, s32 count, void *knots, BsplinePoint2dVec2f *out, f32 t)
 {
     f32 position;
     f32 sum_x;
@@ -20,7 +20,7 @@ void bspline_point_2d(Vec2f8011AEE4 *points, s32 count, void *knots, Vec2f8011AE
     s32 last;
     void *table;
     s32 i;
-    Vec2f8011AEE4 *cursor;
+    BsplinePoint2dVec2f *cursor;
 
     table = knots;
     out->x = lbl_80349F0C;

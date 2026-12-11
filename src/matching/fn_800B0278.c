@@ -4,17 +4,17 @@ typedef unsigned int u32;
 typedef unsigned char u8;
 typedef float f32;
 
-typedef struct Fn800B0278Vertex {
+typedef struct ScreenTransitionWaveDrawVertex {
     f32 x;
     f32 y;
     f32 z;
     f32 u;
     f32 v;
     u32 color;
-} Fn800B0278Vertex;
+} ScreenTransitionWaveDrawVertex;
 
-typedef struct Fn800B0278Wave {
-    Fn800B0278Vertex *vertices_00;
+typedef struct ScreenTransitionWaveDrawWave {
+    ScreenTransitionWaveDrawVertex *vertices_00;
     s16 count_04;
     s16 state_06;
     f32 scale_08;
@@ -22,17 +22,17 @@ typedef struct Fn800B0278Wave {
     f32 phase_10;
     f32 phase2_14;
     f32 speed_18;
-} Fn800B0278Wave;
+} ScreenTransitionWaveDrawWave;
 
-typedef struct Fn800B0278Screen {
+typedef struct ScreenTransitionWaveDrawScreen {
     u32 pad_00;
     u8 record_04[0x20];
     s32 mode_24;
     u8 pad_28[0x70];
-} Fn800B0278Screen;
+} ScreenTransitionWaveDrawScreen;
 
-extern Fn800B0278Wave screen_transition_wave;
-extern Fn800B0278Screen screen_transition_render;
+extern ScreenTransitionWaveDrawWave screen_transition_wave;
+extern ScreenTransitionWaveDrawScreen screen_transition_render;
 extern const f32 lbl_80348E70;   /* 1.0f */
 extern const f32 lbl_80348E74;   /* 0.25f */
 extern const f32 lbl_80348E88;   /* 0.0f */
@@ -55,7 +55,7 @@ extern const f32 lbl_80348EE8;   /* -3.1415927f */
 extern int draw_context_push(const void *record);
 extern int draw_context_pop(void *record);
 extern s32 render_texture_bind_by_key(s32 id);
-extern void primitive_textured_strip_2d(Fn800B0278Vertex *vertices, s32 count, s32 mode);
+extern void primitive_textured_strip_2d(ScreenTransitionWaveDrawVertex *vertices, s32 count, s32 mode);
 extern f32 angle_sine_16bit(s32 angle);
 extern f32 angle_cosine_16bit(s32 angle);
 
@@ -68,7 +68,7 @@ void screen_transition_wave_draw(void)
     f32 height;
     s32 i;
     f32 amp;
-    Fn800B0278Vertex *pair;
+    ScreenTransitionWaveDrawVertex *pair;
     f32 scale_uv;
     f32 step = 0.0f;
 
@@ -193,7 +193,7 @@ void screen_transition_wave_draw(void)
     }
 
     {
-        Fn800B0278Wave *wave = &screen_transition_wave;
+        ScreenTransitionWaveDrawWave *wave = &screen_transition_wave;
         wave->phase_10 += wave->speed_18;
         wave->phase2_14 += lbl_80348EDC * wave->speed_18;
         if (wave->phase_10 > lbl_80348EE0) {

@@ -3,19 +3,19 @@ typedef signed int s32;
 typedef unsigned char u8;
 typedef unsigned int u32;
 
-typedef struct Fn801729D0Owner {
+typedef struct CardScreenOpenListPageOwner {
     u8 pad_00[0x24];
     u8 **slot_24;
-} Fn801729D0Owner;
+} CardScreenOpenListPageOwner;
 
-typedef struct Fn801729D0Node {
+typedef struct CardScreenOpenListPageNode {
     u8 pad_00[0x24];
     u8 *payload_24;
-} Fn801729D0Node;
+} CardScreenOpenListPageNode;
 
 extern u8 *menu_screen_table[];
 extern u8 menu_page_records[];
-extern Fn801729D0Owner *field_menu_root;
+extern CardScreenOpenListPageOwner *field_menu_root;
 
 extern void menu_record_set_five_flags(u8 *state, s32 a, s32 b, s32 c, s32 d, s32 e);
 extern s32 crew_role_shown_member(void *record);
@@ -32,7 +32,7 @@ static inline void fn_801729d0_body(void)
 {
     u8 *state = field_menu_root->slot_24[0];
     u8 *config = menu_page_records;
-    u8 *payload = *(u8 **)(((Fn801729D0Node *)menu_screen_table[0x86])->payload_24 + 0xBC);
+    u8 *payload = *(u8 **)(((CardScreenOpenListPageNode *)menu_screen_table[0x86])->payload_24 + 0xBC);
     u8 *view;
     u8 *child;
 
@@ -48,15 +48,15 @@ static inline void fn_801729d0_body(void)
     *(u32 *)(state + 0x44) = *(u32 *)(config + 0x61C);
     menu_record_set_five_flags(state, 1, 0, 0, 0, 1);
     child = field_menu_root->slot_24[0];
-    view = *(u8 **)(((Fn801729D0Node *)menu_screen_table[0x89])->payload_24 + 0xBC);
+    view = *(u8 **)(((CardScreenOpenListPageNode *)menu_screen_table[0x89])->payload_24 + 0xBC);
     *(s32 *)(view + 0x10) = crew_role_shown_member(*(void **)(child + 0x44));
-    view = *(u8 **)(((Fn801729D0Node *)menu_screen_table[0x87])->payload_24 + 0xBC);
+    view = *(u8 **)(((CardScreenOpenListPageNode *)menu_screen_table[0x87])->payload_24 + 0xBC);
     *(s32 *)(view + 0x08) = crew_role_shown_member(*(void **)(child + 0x44));
-    view = *(u8 **)(((Fn801729D0Node *)menu_screen_table[0x8A])->payload_24 + 0xBC);
+    view = *(u8 **)(((CardScreenOpenListPageNode *)menu_screen_table[0x8A])->payload_24 + 0xBC);
     *(s32 *)(view + 0x10) = crew_role_off_duty_member(*(void **)(child + 0x44));
-    view = *(u8 **)(((Fn801729D0Node *)menu_screen_table[0x88])->payload_24 + 0xBC);
+    view = *(u8 **)(((CardScreenOpenListPageNode *)menu_screen_table[0x88])->payload_24 + 0xBC);
     *(s32 *)(view + 0x08) = crew_role_off_duty_member(*(void **)(child + 0x44));
-    view = *(u8 **)(((Fn801729D0Node *)Fn80176D70Entry((s8)*(u32 *)(state + 0x04), 0x89))->payload_24 + 0xBC);
+    view = *(u8 **)(((CardScreenOpenListPageNode *)Fn80176D70Entry((s8)*(u32 *)(state + 0x04), 0x89))->payload_24 + 0xBC);
     field_menu_set_help_text(crew_member_description((s8)*(u32 *)(view + 0x10)));
 }
 

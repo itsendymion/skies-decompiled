@@ -3,18 +3,18 @@ typedef signed short s16;
 typedef unsigned short u16;
 typedef float f32;
 
-typedef struct Fn8010E270Obj {
+typedef struct StickSectorRelativeToActorObj {
     unsigned char pad_00[0x48];
     s32 angle_48;
-} Fn8010E270Obj;
+} StickSectorRelativeToActorObj;
 
-typedef struct Fn8010E270Controller {
+typedef struct StickSectorRelativeToActorController {
     unsigned char pad_00[0x14];
     s16 field_14;
     s16 field_16;
-} Fn8010E270Controller;
+} StickSectorRelativeToActorController;
 
-extern Fn8010E270Controller *pad_record_table[];
+extern StickSectorRelativeToActorController *pad_record_table[];
 extern f32 lbl_80349D6C;
 extern f32 lbl_80349D70;
 
@@ -25,7 +25,7 @@ extern f32 math_signed_sqrt(double value);
  * Classify controller 0's stick direction relative to the actor heading and the
  * camera angle into four 90-degree sectors (0..3); -1 inside the dead zone.
  */
-s32 stick_sector_relative_to_actor(Fn8010E270Obj *arg0, s32 arg1) {
+s32 stick_sector_relative_to_actor(StickSectorRelativeToActorObj *arg0, s32 arg1) {
     s32 angle;
     s32 heading;
 

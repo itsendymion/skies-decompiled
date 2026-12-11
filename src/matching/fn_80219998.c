@@ -3,7 +3,7 @@ typedef signed int s32;
 typedef signed char s8;
 typedef unsigned short u16;
 
-typedef struct Fn80219998Entry {
+typedef struct SoundTrackIndexFromNameEntry {
     u32 word_00;
     u32 word_04;
     u32 word_08;
@@ -20,9 +20,9 @@ typedef struct Fn80219998Entry {
     u32 word_34;
     s8 kind_38;
     u16 word_3A;
-} Fn80219998Entry;
+} SoundTrackIndexFromNameEntry;
 
-extern Fn80219998Entry sound_tracks[];
+extern SoundTrackIndexFromNameEntry sound_tracks[];
 
 int sound_track_index_from_name(s8 *path)
 {

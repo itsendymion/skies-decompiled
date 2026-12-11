@@ -6,25 +6,25 @@ typedef unsigned short u16;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn800B63A4Task Fn800B63A4Task;
-typedef struct Fn800B63A4Owner Fn800B63A4Owner;
-typedef struct Fn800B63A4Settings Fn800B63A4Settings;
-typedef struct Fn800B63A4Container Fn800B63A4Container;
-typedef struct Fn800B63A4RecordTask Fn800B63A4RecordTask;
-typedef struct Fn800B63A4Node Fn800B63A4Node;
-typedef struct Fn800B63A4Resource Fn800B63A4Resource;
-typedef struct Fn800B63A4ResourceInner Fn800B63A4ResourceInner;
+typedef struct TrailEffectTaskTask TrailEffectTaskTask;
+typedef struct TrailEffectTaskOwner TrailEffectTaskOwner;
+typedef struct TrailEffectTaskSettings TrailEffectTaskSettings;
+typedef struct TrailEffectTaskContainer TrailEffectTaskContainer;
+typedef struct TrailEffectTaskRecordTask TrailEffectTaskRecordTask;
+typedef struct TrailEffectTaskNode TrailEffectTaskNode;
+typedef struct TrailEffectTaskResource TrailEffectTaskResource;
+typedef struct TrailEffectTaskResourceInner TrailEffectTaskResourceInner;
 
-struct Fn800B63A4Task {
+struct TrailEffectTaskTask {
     u8 pad_00[0x18];
     u8 flags_18;
     u8 state_19;
     u8 pad_1a[0x20 - 0x1a];
     f32 value_20;
-    Fn800B63A4Owner *owner_24;
+    TrailEffectTaskOwner *owner_24;
 };
 
-struct Fn800B63A4Settings {
+struct TrailEffectTaskSettings {
     u32 frame_00;
     u8 pad_04[0x48 - 0x04];
     u32 mode_48;
@@ -32,82 +32,82 @@ struct Fn800B63A4Settings {
     u32 delay_cc;
 };
 
-struct Fn800B63A4Container {
+struct TrailEffectTaskContainer {
     u8 pad_00[0x10];
-    Fn800B63A4Settings *settings_10;
+    TrailEffectTaskSettings *settings_10;
 };
 
-struct Fn800B63A4RecordTask {
+struct TrailEffectTaskRecordTask {
     u8 pad_000[0x1a0];
     s32 ready_1a0;
 };
 
-struct Fn800B63A4Node {
+struct TrailEffectTaskNode {
     u8 pad_00[0x58];
-    Fn800B63A4Node *next_58;
+    TrailEffectTaskNode *next_58;
 };
 
-struct Fn800B63A4Resource {
-    Fn800B63A4ResourceInner *inner_00;
+struct TrailEffectTaskResource {
+    TrailEffectTaskResourceInner *inner_00;
 };
 
-struct Fn800B63A4ResourceInner {
+struct TrailEffectTaskResourceInner {
     u8 pad_00[0x8];
     void *field_08;
 };
 
-struct Fn800B63A4Owner {
+struct TrailEffectTaskOwner {
     u8 pad_000[0x18];
     u32 flags_18;
     u8 pad_01c[0xe4];
-    Fn800B63A4Resource *resource_100;
+    TrailEffectTaskResource *resource_100;
     u8 pad_104[0x80];
     s32 field_184;
     u8 pad_188[0x40];
-    Fn800B63A4Container *container_1c8;
+    TrailEffectTaskContainer *container_1c8;
     u8 pad_1cc[0xc];
-    Fn800B63A4RecordTask *record_task_1d8;
+    TrailEffectTaskRecordTask *record_task_1d8;
     u8 pad_1dc[0x1e];
     s8 pending_1fa;
     s8 active_1fb;
     s16 delay_1fc;
     u8 pad_1fe[0x5e];
-    Fn800B63A4Node *nodes_25c;
+    TrailEffectTaskNode *nodes_25c;
     void *field_260;
     void *field_264;
     u8 pad_268[4];
     u8 field_26c;
 };
 
-typedef struct Fn800B63A4Global {
+typedef struct TrailEffectTaskGlobal {
     u8 pad_00[0x18];
     s32 state_18;
-} Fn800B63A4Global;
+} TrailEffectTaskGlobal;
 
-extern Fn800B63A4Global main_mode_states;
+extern TrailEffectTaskGlobal main_mode_states;
 extern f32 lbl_80348F48;
 
-extern void actor_script_state_create(Fn800B63A4Task *task);
-extern s32 script_actor_step(Fn800B63A4Owner *owner);
-extern s32 actor_poll_sync_record(Fn800B63A4Owner *owner);
-extern void actor_script_state_free(Fn800B63A4Owner *owner);
+extern void actor_script_state_create(TrailEffectTaskTask *task);
+extern s32 script_actor_step(TrailEffectTaskOwner *owner);
+extern s32 actor_poll_sync_record(TrailEffectTaskOwner *owner);
+extern void actor_script_state_free(TrailEffectTaskOwner *owner);
 extern void arena_free_list0(void *resource);
 extern void texture_cache_release_list(void *resource, s32 mode);
 extern void texture_cache_register_list(void *resource);
-extern void route_task_release(Fn800B63A4Task *task);
-extern void effect_attach_update(Fn800B63A4Owner *owner, Fn800B63A4RecordTask *record_task);
-extern void effect_object_resolve_placement(Fn800B63A4Owner *owner);
-extern void *object_texture_list(Fn800B63A4Owner *owner);
-extern void effect_attach_apply_if_fixed(Fn800B63A4Owner *owner);
-extern void trail_push_node(Fn800B63A4Owner *owner);
-extern void trail_effect_draw(Fn800B63A4Owner *owner);
+extern void route_task_release(TrailEffectTaskTask *task);
+extern void effect_attach_update(TrailEffectTaskOwner *owner, TrailEffectTaskRecordTask *record_task);
+extern void effect_object_resolve_placement(TrailEffectTaskOwner *owner);
+extern void *object_texture_list(TrailEffectTaskOwner *owner);
+extern void effect_attach_apply_if_fixed(TrailEffectTaskOwner *owner);
+extern void trail_push_node(TrailEffectTaskOwner *owner);
+extern void trail_effect_draw(TrailEffectTaskOwner *owner);
 extern void effect_callback0_empty(void);
 extern void particle_emitter_callback13(void);
 
-void trail_effect_task(Fn800B63A4Task *task) {
-    Fn800B63A4Owner *owner;
-    Fn800B63A4RecordTask *record_task;
-    Fn800B63A4Node *node;
+void trail_effect_task(TrailEffectTaskTask *task) {
+    TrailEffectTaskOwner *owner;
+    TrailEffectTaskRecordTask *record_task;
+    TrailEffectTaskNode *node;
     s32 state;
     u32 flags_18;
     f32 value_20;
@@ -166,7 +166,7 @@ state_0:
         *(void **)((u8 *)record_task + 0x260) = (void *)effect_callback0_empty;
         *(void **)((u8 *)record_task + 0x31c) = (void *)particle_emitter_callback13;
     }
-    owner->resource_100 = (Fn800B63A4Resource *)object_texture_list(owner);
+    owner->resource_100 = (TrailEffectTaskResource *)object_texture_list(owner);
     if (owner->resource_100 != 0) {
         texture_cache_register_list(owner->resource_100);
     }
@@ -187,7 +187,7 @@ state_1:
         node = owner->nodes_25c;
         if (node != 0) {
             while (node != 0) {
-                Fn800B63A4Node *old_node = node;
+                TrailEffectTaskNode *old_node = node;
                 node = node->next_58;
                 if (old_node != 0) {
                     arena_free_list0(old_node);
@@ -223,7 +223,7 @@ state_2:
         node = owner->nodes_25c;
         if (node != 0) {
             while (node != 0) {
-                Fn800B63A4Node *old_node = node;
+                TrailEffectTaskNode *old_node = node;
                 node = node->next_58;
                 if (old_node != 0) {
                     arena_free_list0(old_node);
@@ -266,7 +266,7 @@ state_cleanup:
     node = owner->nodes_25c;
     if (node != 0) {
         while (node != 0) {
-            Fn800B63A4Node *old_node = node;
+            TrailEffectTaskNode *old_node = node;
             node = node->next_58;
             if (old_node != 0) {
                 arena_free_list0(old_node);

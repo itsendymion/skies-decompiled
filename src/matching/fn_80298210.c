@@ -1,35 +1,35 @@
 typedef signed int s32;
 typedef unsigned int u32;
 
-typedef struct Fn80298210Record {
+typedef struct RenderTextureTakeFreeRecordRecord {
     u32 field00;
     u32 field04;
     u32 field08;
     void *object;
     u32 field10;
     u32 field14;
-} Fn80298210Record;
+} RenderTextureTakeFreeRecordRecord;
 
-typedef struct Fn80298210Slot {
+typedef struct RenderTextureTakeFreeRecordSlot {
     u32 value;
     unsigned char pad04[0x44];
-} Fn80298210Slot;
+} RenderTextureTakeFreeRecordSlot;
 
-typedef struct Fn80298210ErrorState {
+typedef struct RenderTextureTakeFreeRecordErrorState {
     u32 field00;
     u32 field04;
     s32 error;
-} Fn80298210ErrorState;
+} RenderTextureTakeFreeRecordErrorState;
 
 extern s32 texture_record_count;
-extern Fn80298210Record *texture_record_table;
+extern RenderTextureTakeFreeRecordRecord *texture_record_table;
 extern s32 texture_slot_count;
-extern Fn80298210Slot *texture_slot_table;
-extern Fn80298210ErrorState texture_cache_error;
+extern RenderTextureTakeFreeRecordSlot *texture_slot_table;
+extern RenderTextureTakeFreeRecordErrorState texture_cache_error;
 
-int render_texture_take_free_record(Fn80298210Record **out_record, Fn80298210Slot **out_slot) {
+int render_texture_take_free_record(RenderTextureTakeFreeRecordRecord **out_record, RenderTextureTakeFreeRecordSlot **out_slot) {
     s32 i;
-    Fn80298210Record *record;
+    RenderTextureTakeFreeRecordRecord *record;
     s32 result;
 
     *out_record = 0;
@@ -49,7 +49,7 @@ int render_texture_take_free_record(Fn80298210Record **out_record, Fn80298210Slo
 
     if (out_slot != 0) {
         s32 j;
-        Fn80298210Slot *slot;
+        RenderTextureTakeFreeRecordSlot *slot;
 
         *out_slot = 0;
         slot = texture_slot_table;

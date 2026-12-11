@@ -3,23 +3,23 @@ typedef unsigned short u16;
 typedef unsigned char u8;
 typedef float f32;
 
-typedef struct Fn80230280Vec3 {
+typedef struct ChunkEditCopyVertexPositionsVec3 {
     f32 x;
     f32 y;
     f32 z;
-} Fn80230280Vec3;
+} ChunkEditCopyVertexPositionsVec3;
 
-typedef struct Fn80230280Input {
+typedef struct ChunkEditCopyVertexPositionsInput {
     u8 pad_00[4];
     void *data_04;
-} Fn80230280Input;
+} ChunkEditCopyVertexPositionsInput;
 
-typedef struct Fn80230280Payload {
+typedef struct ChunkEditCopyVertexPositionsPayload {
     u8 pad_00[0x20];
-    Fn80230280Vec3 *points_20;
-} Fn80230280Payload;
+    ChunkEditCopyVertexPositionsVec3 *points_20;
+} ChunkEditCopyVertexPositionsPayload;
 
-extern int chunk_edit_find_chunk(u8 kind, Fn80230280Input *input, s16 **cursor);
+extern int chunk_edit_find_chunk(u8 kind, ChunkEditCopyVertexPositionsInput *input, s16 **cursor);
 extern void *arena_allocate_tracked(int size);
 extern u8 vertex_chunk_stride_words[];
 
@@ -28,7 +28,7 @@ extern u8 vertex_chunk_stride_words[];
  * allocated Vec3 array at payload->points_20. Returns 1 when the points were copied, else 0.
  * Retail reads cursor, tag and count unassigned when points_20 is already set on entry.
  */
-int chunk_edit_copy_vertex_positions(Fn80230280Input *input, Fn80230280Payload *payload) {
+int chunk_edit_copy_vertex_positions(ChunkEditCopyVertexPositionsInput *input, ChunkEditCopyVertexPositionsPayload *payload) {
     s16 *cursor;
     u16 kind;
     s16 tag;

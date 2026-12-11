@@ -2,29 +2,29 @@ typedef signed int s32;
 typedef unsigned char u8;
 typedef unsigned int u32;
 
-typedef struct Fn8015F218Child {
+typedef struct ActorPollSyncRecordChild {
     u8 pad_00[0x04];
     u32 id_04;
-} Fn8015F218Child;
+} ActorPollSyncRecordChild;
 
-typedef struct Fn8015F218Root {
+typedef struct ActorPollSyncRecordRoot {
     u8 pad_000[0x1C8];
-    Fn8015F218Child* child_1C8;
-} Fn8015F218Root;
+    ActorPollSyncRecordChild* child_1C8;
+} ActorPollSyncRecordRoot;
 
-typedef struct Fn8015F218Payload {
+typedef struct ActorPollSyncRecordPayload {
     s32 mode_00;
     void* value_04;
-} Fn8015F218Payload;
+} ActorPollSyncRecordPayload;
 
-typedef struct Fn8015F218Record {
+typedef struct ActorPollSyncRecordRecord {
     u32 kind_00;
     u32 id_04;
     u32 packed_08;
-    Fn8015F218Payload* payload_0C;
-} Fn8015F218Record;
+    ActorPollSyncRecordPayload* payload_0C;
+} ActorPollSyncRecordRecord;
 
-extern Fn8015F218Record* field_record_find_lowest(s32 kind, u32 id);
+extern ActorPollSyncRecordRecord* field_record_find_lowest(s32 kind, u32 id);
 extern void script_task_destruct(void* value);
 
 /*
@@ -32,10 +32,10 @@ extern void script_task_destruct(void* value);
  * status (high half of +0x08), or 0 when the actor, context or record is
  * missing. Statuses below 3 also destroy the record's script task.
  */
-s32 actor_poll_sync_record(Fn8015F218Root* root) {
-    Fn8015F218Child* child;
-    Fn8015F218Record* record;
-    Fn8015F218Payload* payload;
+s32 actor_poll_sync_record(ActorPollSyncRecordRoot* root) {
+    ActorPollSyncRecordChild* child;
+    ActorPollSyncRecordRecord* record;
+    ActorPollSyncRecordPayload* payload;
     s32 result;
 
     if (root == 0) {

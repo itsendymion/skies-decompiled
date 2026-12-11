@@ -5,21 +5,21 @@ typedef unsigned short u16;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn8010C978Vertex {
+typedef struct MessageWindowDrawContinueMarkerVertex {
     f32 x;
     f32 y;
     f32 z;
     u32 color;
-} Fn8010C978Vertex;
+} MessageWindowDrawContinueMarkerVertex;
 
-typedef struct Fn8010C978Marker {
+typedef struct MessageWindowDrawContinueMarkerMarker {
     u16 flags_00;
     u8 pad_02[0x0E];
     s16 x_10;
     s16 y_12;
     u8 pad_14[4];
     u16 angle_18;
-} Fn8010C978Marker;
+} MessageWindowDrawContinueMarkerMarker;
 
 extern const f32 lbl_80349C88;
 extern const f32 lbl_80349C8C;
@@ -36,11 +36,11 @@ extern const f32 lbl_80349CDC;
 extern f32 screen_depth_map_range(f32 depth);
 extern f32 angle_sine_16bit(s32 angle);
 extern void render_set_blend_side(s32 stage, s32 mode);
-extern void primitive_coloured_strip_2d(Fn8010C978Vertex *vertices, s32 count, s32 mode);
+extern void primitive_coloured_strip_2d(MessageWindowDrawContinueMarkerVertex *vertices, s32 count, s32 mode);
 
-void message_window_draw_continue_marker(Fn8010C978Marker *marker, f32 fade)
+void message_window_draw_continue_marker(MessageWindowDrawContinueMarkerMarker *marker, f32 fade)
 {
-    Fn8010C978Vertex vertices[3];
+    MessageWindowDrawContinueMarkerVertex vertices[3];
     s32 mode;
     f32 z;
     f32 pulse;

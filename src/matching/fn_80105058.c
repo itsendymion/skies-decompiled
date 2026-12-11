@@ -3,62 +3,62 @@ typedef unsigned char u8;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn80105058Route Fn80105058Route;
-typedef struct Fn80105058OwnerRoute Fn80105058OwnerRoute;
-typedef struct Fn80105058Owner Fn80105058Owner;
-typedef struct Fn80105058Task Fn80105058Task;
+typedef struct RisingParticleTaskRoute RisingParticleTaskRoute;
+typedef struct RisingParticleTaskOwnerRoute RisingParticleTaskOwnerRoute;
+typedef struct RisingParticleTaskOwner RisingParticleTaskOwner;
+typedef struct RisingParticleTaskTask RisingParticleTaskTask;
 
-typedef struct Fn80105058Vec3 {
+typedef struct RisingParticleTaskVec3 {
     f32 x;
     f32 y;
     f32 z;
-} Fn80105058Vec3;
+} RisingParticleTaskVec3;
 
-struct Fn80105058Route {
+struct RisingParticleTaskRoute {
     u8 pad_00[0x1C];
     f32 value_1C;
     u8 pad_20[0x18];
-    Fn80105058Vec3 position_38;
+    RisingParticleTaskVec3 position_38;
     u8 pad_44[0xBC];
     void *resource_100;
     u8 pad_104[0x108];
     s32 slot_20C;
 };
 
-struct Fn80105058OwnerRoute {
+struct RisingParticleTaskOwnerRoute {
     u8 pad_00[0x25C];
     u32 *slots_25C;
 };
 
-struct Fn80105058Owner {
+struct RisingParticleTaskOwner {
     u8 pad_00[0x24];
-    Fn80105058OwnerRoute *route_24;
+    RisingParticleTaskOwnerRoute *route_24;
 };
 
-struct Fn80105058Task {
+struct RisingParticleTaskTask {
     u8 pad_00[0x08];
-    Fn80105058Owner *owner_08;
+    RisingParticleTaskOwner *owner_08;
     u8 pad_0C[0x0D];
     u8 state_19;
     u8 pad_1A[0x06];
     f32 value_20;
-    Fn80105058Route *route_24;
+    RisingParticleTaskRoute *route_24;
 };
 
 extern const f32 lbl_80349B7C;
 extern const f32 lbl_80349B80;
 
-extern void rising_particle_start(Fn80105058Route *route);
-extern void rising_particle_move_draw(Fn80105058Route *route, Fn80105058Owner *owner);
-extern void render_matrix_transform_point(s32 mode, Fn80105058Vec3 *input,
-                        Fn80105058Vec3 *output);
-extern s32 route_record100_active(Fn80105058Route *route);
+extern void rising_particle_start(RisingParticleTaskRoute *route);
+extern void rising_particle_move_draw(RisingParticleTaskRoute *route, RisingParticleTaskOwner *owner);
+extern void render_matrix_transform_point(s32 mode, RisingParticleTaskVec3 *input,
+                        RisingParticleTaskVec3 *output);
+extern s32 route_record100_active(RisingParticleTaskRoute *route);
 extern void texture_cache_release_list(void *resource, s32 value);
-extern void route_task_release(Fn80105058Task *task);
+extern void route_task_release(RisingParticleTaskTask *task);
 
-void rising_particle_task(Fn80105058Task *task) {
-    Fn80105058Route *route;
-    Fn80105058OwnerRoute *owner_route;
+void rising_particle_task(RisingParticleTaskTask *task) {
+    RisingParticleTaskRoute *route;
+    RisingParticleTaskOwnerRoute *owner_route;
     u32 *slots;
     s32 state;
     f32 height_base;
@@ -110,7 +110,7 @@ state_0:
 
 state_2:
     {
-        Fn80105058Vec3 output;
+        RisingParticleTaskVec3 output;
         f32 height;
 
         rising_particle_move_draw(route, task->owner_08);

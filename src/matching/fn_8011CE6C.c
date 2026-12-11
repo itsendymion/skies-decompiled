@@ -3,16 +3,16 @@ typedef unsigned int u32;
 typedef unsigned char u8;
 typedef float f32;
 
-typedef struct Fn8011CE6CVertex {
+typedef struct ScreenFx1OverlayStepVertex {
     f32 x;
     f32 y;
     f32 z;
     f32 u;
     f32 v;
     u32 color;
-} Fn8011CE6CVertex;
+} ScreenFx1OverlayStepVertex;
 
-typedef struct Fn8011CE6CData {
+typedef struct ScreenFx1OverlayStepData {
     u8 pad_00[0x08];
     s32 state_08;
     u8 pad_0C[0x08];
@@ -22,25 +22,25 @@ typedef struct Fn8011CE6CData {
     void *buffer_28;
     u8 pad_2C[0x10];
     u8 manager_3C[0x04];
-} Fn8011CE6CData;
+} ScreenFx1OverlayStepData;
 
-typedef struct Fn8011CE6CSource {
+typedef struct ScreenFx1OverlayStepSource {
     u8 pad_00[0x19];
     u8 kind_19;
-} Fn8011CE6CSource;
+} ScreenFx1OverlayStepSource;
 
-typedef struct Fn8011CE6COwner {
+typedef struct ScreenFx1OverlayStepOwner {
     u8 pad_00[0x18];
     u8 flags_18;
     u8 pad_19[0x0B];
-    Fn8011CE6CData *data_24;
+    ScreenFx1OverlayStepData *data_24;
     u8 pad_28[0x04];
-    Fn8011CE6CSource *source_2C;
-} Fn8011CE6COwner;
+    ScreenFx1OverlayStepSource *source_2C;
+} ScreenFx1OverlayStepOwner;
 
-typedef struct Fn8011CE6CContext {
+typedef struct ScreenFx1OverlayStepContext {
     u32 words[10];
-} Fn8011CE6CContext;
+} ScreenFx1OverlayStepContext;
 
 extern const f32 lbl_80349F98;
 extern const f32 lbl_80349F9C;
@@ -50,22 +50,22 @@ extern const f32 lbl_80349FA8;
 
 extern void debug_text_set_glyph_size(s32 value);
 extern void capture_copy_frame(void);
-extern void draw_context_init_default(Fn8011CE6CContext *context);
-extern void effect_blend_mode_apply(Fn8011CE6CContext *context, s32 mode, u8 *value);
-extern void draw_context_push(Fn8011CE6CContext *context);
+extern void draw_context_init_default(ScreenFx1OverlayStepContext *context);
+extern void effect_blend_mode_apply(ScreenFx1OverlayStepContext *context, s32 mode, u8 *value);
+extern void draw_context_push(ScreenFx1OverlayStepContext *context);
 extern void render_set_texture_filter(s32 mode);
 extern void render_texture_bind_by_key(void *resource);
-extern void primitive_textured_strip_2d(Fn8011CE6CVertex *vertices, s32 count, s32 mode);
+extern void primitive_textured_strip_2d(ScreenFx1OverlayStepVertex *vertices, s32 count, s32 mode);
 extern s32 draw_context_pop(s32 mode);
-extern void screen_fx1_draw_capture(Fn8011CE6COwner *owner);
+extern void screen_fx1_draw_capture(ScreenFx1OverlayStepOwner *owner);
 extern void arena_free_list0(void *buffer);
 extern void render_texture_release_list(void *manager);
 
-void screen_fx1_overlay_step(Fn8011CE6COwner *owner) {
-    Fn8011CE6CVertex vertices[4];
-    Fn8011CE6CContext context;
+void screen_fx1_overlay_step(ScreenFx1OverlayStepOwner *owner) {
+    ScreenFx1OverlayStepVertex vertices[4];
+    ScreenFx1OverlayStepContext context;
     u8 value = 0xFF;
-    Fn8011CE6CData *data;
+    ScreenFx1OverlayStepData *data;
     f32 depth;
 
     if ((owner->flags_18 & 0x20) != 0) {

@@ -5,13 +5,13 @@ typedef unsigned short u16;
 typedef float f32;
 typedef double f64;
 
-typedef struct Fn801E9EA8Vec3 {
+typedef struct FieldPuzzleFallingParticleStepVec3 {
     f32 x;
     f32 y;
     f32 z;
-} Fn801E9EA8Vec3;
+} FieldPuzzleFallingParticleStepVec3;
 
-typedef struct Fn801E9EA8Child {
+typedef struct FieldPuzzleFallingParticleStepChild {
     u8 pad_000[0x1C];
     f32 life_01c;
     u8 pad_020[0x18];
@@ -31,16 +31,16 @@ typedef struct Fn801E9EA8Child {
     u16 phase_172;
     u8 pad_174[0xBE];
     u16 index_232;
-} Fn801E9EA8Child;
+} FieldPuzzleFallingParticleStepChild;
 
-typedef struct Fn801E9EA8Object {
+typedef struct FieldPuzzleFallingParticleStepObject {
     u8 pad_00[0x08];
     u8 *resource_08;
     u8 pad_0c[0x0C];
     u8 flags_18;
     u8 pad_19[0x0B];
-    Fn801E9EA8Child *child_24;
-} Fn801E9EA8Object;
+    FieldPuzzleFallingParticleStepChild *child_24;
+} FieldPuzzleFallingParticleStepObject;
 
 extern f32 camera_view[];
 extern f32 field_puzzle_slots[];
@@ -61,12 +61,12 @@ extern const f32 lbl_8034C07C;
 extern s32 game_rand(void);
 extern f64 fn_80262840(f32 value);
 extern f64 fn_802622D8(f32 value);
-extern void angle_pitch_and_yaw_of_vector(s32 rotation[3], const Fn801E9EA8Vec3 *vector);
-extern void route_object_draw_with_textures(Fn801E9EA8Child *child);
+extern void angle_pitch_and_yaw_of_vector(s32 rotation[3], const FieldPuzzleFallingParticleStepVec3 *vector);
+extern void route_object_draw_with_textures(FieldPuzzleFallingParticleStepChild *child);
 
-void field_puzzle_falling_particle_step(Fn801E9EA8Object *object)
+void field_puzzle_falling_particle_step(FieldPuzzleFallingParticleStepObject *object)
 {
-    Fn801E9EA8Child *child;
+    FieldPuzzleFallingParticleStepChild *child;
     s32 rotation[3];
     f32 size;
     f32 radius;
@@ -112,7 +112,7 @@ void field_puzzle_falling_particle_step(Fn801E9EA8Object *object)
                 child->state_168 = 2;
             }
         }
-        angle_pitch_and_yaw_of_vector(rotation, (const Fn801E9EA8Vec3 *)((u8 *)camera_view + 0xC));
+        angle_pitch_and_yaw_of_vector(rotation, (const FieldPuzzleFallingParticleStepVec3 *)((u8 *)camera_view + 0xC));
         child->rotation_044 = rotation[0] - 0x4000;
         child->rotation_048 = rotation[1];
         child->rotation_04c = rotation[2];

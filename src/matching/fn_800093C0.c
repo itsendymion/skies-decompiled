@@ -1,39 +1,39 @@
 typedef signed short s16;
 typedef unsigned char u8;
 
-typedef struct Fn800093C0Output {
+typedef struct BattleResourceRegisterModelsOutput {
     int id;
     int unk4;
     u8 pad8[0x10];
     int sentinel;
-} Fn800093C0Output;
+} BattleResourceRegisterModelsOutput;
 
-typedef struct Fn800093C0Payload {
+typedef struct BattleResourceRegisterModelsPayload {
     s16 first;
     u8 pad2[2];
     s16 second;
     u8 pad6[2];
     int id;
-} Fn800093C0Payload;
+} BattleResourceRegisterModelsPayload;
 
-typedef struct Fn800093C0Descriptor {
+typedef struct BattleResourceRegisterModelsDescriptor {
     s16 first;
     s16 kind;
     u8 pad4[8];
-    Fn800093C0Payload* payload;
-} Fn800093C0Descriptor;
+    BattleResourceRegisterModelsPayload* payload;
+} BattleResourceRegisterModelsDescriptor;
 
 extern int battle_kind_sub_match(s16 a, s16 b, s16 c, s16 d);
 extern void* battle_resource_node_find_by_id(int identifier);
 
 void battle_resource_register_models(
-    Fn800093C0Output* entries,
+    BattleResourceRegisterModelsOutput* entries,
     s16 arg1,
     s16 arg2,
-    Fn800093C0Descriptor* table
+    BattleResourceRegisterModelsDescriptor* table
 ) {
-    Fn800093C0Descriptor* descriptor;
-    Fn800093C0Output* current;
+    BattleResourceRegisterModelsDescriptor* descriptor;
+    BattleResourceRegisterModelsOutput* current;
     s16 index = 0;
     s16 first;
     s16 kind;
@@ -61,7 +61,7 @@ void battle_resource_register_models(
 
     kind_body:
         {
-            Fn800093C0Payload* payload;
+            BattleResourceRegisterModelsPayload* payload;
 
             payload = descriptor->payload;
             if (payload->id == 0) {

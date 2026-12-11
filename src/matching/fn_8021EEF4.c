@@ -7,7 +7,7 @@ typedef struct {
     float value_10;
     float value_14;
     float value_18;
-} Fn8021EEF4State;
+} StatusWindowSetAlphaAndTintState;
 
 extern const float lbl_8034C520;
 extern const float lbl_8034C524;
@@ -16,7 +16,7 @@ extern const float lbl_8034C52C;
 extern const float lbl_8034C530;
 extern const float lbl_8034C534;
 
-void status_window_set_alpha_and_tint(Fn8021EEF4State *state, s16 mode, float input)
+void status_window_set_alpha_and_tint(StatusWindowSetAlphaAndTintState *state, s16 mode, float input)
 {
     state->input_0C = input;
 

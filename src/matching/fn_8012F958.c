@@ -5,24 +5,24 @@ typedef unsigned char u8;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn8012F958Asset {
+typedef struct ShipPartyPanelTaskAsset {
     void *field_0;
-} Fn8012F958Asset;
+} ShipPartyPanelTaskAsset;
 
-typedef struct Fn8012F958State {
+typedef struct ShipPartyPanelTaskState {
     unsigned char pad[0x24];
     s8 *field_24;
-    Fn8012F958Asset *field_28;
-} Fn8012F958State;
+    ShipPartyPanelTaskAsset *field_28;
+} ShipPartyPanelTaskState;
 
-typedef struct Fn8012F958Object {
+typedef struct ShipPartyPanelTaskObject {
     unsigned char pad[0x18];
     u8 flags;
     u8 state;
-} Fn8012F958Object;
+} ShipPartyPanelTaskObject;
 
 extern void *ship_hud_sprites0;
-extern Fn8012F958State *ship_party_panel;
+extern ShipPartyPanelTaskState *ship_party_panel;
 extern const f32 lbl_8034A530;
 
 void *arena_allocate_tracked(int size);
@@ -33,7 +33,7 @@ f32 text_style_get_depth(void);
 void text_style_set_depth(f32 value);
 void text_queue_at_position(int x, int y, void *asset);
 
-static inline void fn_8012F958_update(Fn8012F958Object *arg0)
+static inline void fn_8012F958_update(ShipPartyPanelTaskObject *arg0)
 {
     s8 slot;
     f32 saved;
@@ -88,7 +88,7 @@ static inline void fn_8012F958_update(Fn8012F958Object *arg0)
     }
 }
 
-void ship_party_panel_task(Fn8012F958Object *arg0)
+void ship_party_panel_task(ShipPartyPanelTaskObject *arg0)
 {
     fn_8012F958_update(arg0);
 }

@@ -4,7 +4,7 @@ typedef unsigned int u32;
 typedef signed int s32;
 typedef float f32;
 
-typedef struct Fn800B0F54Transition {
+typedef struct ScreenTransitionResetTransition {
     s32 mode;
     void *entries;
     u16 count;
@@ -14,15 +14,15 @@ typedef struct Fn800B0F54Transition {
     u32 sequence;
     f32 scale;
     f32 depth;
-} Fn800B0F54Transition;
+} ScreenTransitionResetTransition;
 
-typedef struct Fn800B0F54Capture {
+typedef struct ScreenTransitionResetCapture {
     u32 mode;
     u16 count;
     u8 pad_06[0x16];
-} Fn800B0F54Capture;
+} ScreenTransitionResetCapture;
 
-typedef struct Fn800B0F54Render {
+typedef struct ScreenTransitionResetRender {
     u32 flags;
     u8 state_04[0x28];
     u32 field_2C;
@@ -30,7 +30,7 @@ typedef struct Fn800B0F54Render {
     void *buffer;
     u32 id;
     u8 pad_3C[0x5C];
-} Fn800B0F54Render;
+} ScreenTransitionResetRender;
 
 extern void memset(void *destination, s32 value, u32 size);
 extern void draw_context_init_default(void *state);
@@ -39,9 +39,9 @@ extern void draw_context_init_default(void *state);
  * addressed from one section base in retail, which the compiler only emits
  * for translation-unit-local data; the split exposes them as global symbols
  * for the neighbouring functions of the same unit. */
-static Fn800B0F54Transition screen_transition_grid;
-static Fn800B0F54Capture screen_transition_wave;
-static Fn800B0F54Render screen_transition_render;
+static ScreenTransitionResetTransition screen_transition_grid;
+static ScreenTransitionResetCapture screen_transition_wave;
+static ScreenTransitionResetRender screen_transition_render;
 
 void screen_transition_reset(void)
 {

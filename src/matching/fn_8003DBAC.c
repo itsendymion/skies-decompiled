@@ -2,18 +2,18 @@ typedef signed char s8;
 typedef signed short s16;
 typedef signed int s32;
 
-typedef struct Fn8003DBACDigits {
+typedef struct BattleResourceIdFormatNameDigits {
     s8 digits[4];
-} Fn8003DBACDigits;
+} BattleResourceIdFormatNameDigits;
 
-extern Fn8003DBACDigits lbl_803485D0;
+extern BattleResourceIdFormatNameDigits lbl_803485D0;
 extern const char battle_resource_name_format[];
 extern const char battle_resource_id_format[];
 
 extern s32 fn_8025CB24(char *destination, const char *format, ...);
 
 s32 battle_resource_id_format_name(s32 value, char *destination) {
-    Fn8003DBACDigits table = lbl_803485D0;
+    BattleResourceIdFormatNameDigits table = lbl_803485D0;
 
     if (value == 9999999) {
         return 0;

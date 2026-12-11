@@ -5,43 +5,43 @@ typedef unsigned short u16;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn80072770Vec3 {
+typedef struct BattleStateUnwrapRotationKeysVec3 {
     s32 x;
     s32 y;
     s32 z;
-} Fn80072770Vec3;
+} BattleStateUnwrapRotationKeysVec3;
 
-typedef struct Fn80072770Payload Fn80072770Payload;
-typedef struct Fn80072770State Fn80072770State;
+typedef struct BattleStateUnwrapRotationKeysPayload BattleStateUnwrapRotationKeysPayload;
+typedef struct BattleStateUnwrapRotationKeysState BattleStateUnwrapRotationKeysState;
 
-typedef struct Fn80072770Task {
+typedef struct BattleStateUnwrapRotationKeysTask {
     u8 pad_00[0x24];
-    Fn80072770Payload *payload_24;
-} Fn80072770Task;
+    BattleStateUnwrapRotationKeysPayload *payload_24;
+} BattleStateUnwrapRotationKeysTask;
 
-typedef struct Fn80072770TableEntry {
+typedef struct BattleStateUnwrapRotationKeysTableEntry {
     u8 pad_00[4];
     s32 data_04;
     u8 pad_08[4];
     s32 active_0C;
-} Fn80072770TableEntry;
+} BattleStateUnwrapRotationKeysTableEntry;
 
-typedef struct Fn80072770TableEntry3 {
+typedef struct BattleStateUnwrapRotationKeysTableEntry3 {
     u8 pad_00[4];
     s32 data_04;
     u8 pad_08[8];
     s32 active_10;
     u8 pad_14[4];
-} Fn80072770TableEntry3;
+} BattleStateUnwrapRotationKeysTableEntry3;
 
-typedef struct Fn80072770Result {
+typedef struct BattleStateUnwrapRotationKeysResult {
     void *table;
     s32 value_04;
     u16 value_08;
     u16 mode_0A;
-} Fn80072770Result;
+} BattleStateUnwrapRotationKeysResult;
 
-struct Fn80072770State {
+struct BattleStateUnwrapRotationKeysState {
     u8 pad_00[0x74];
     s32 source_74;
     s32 source_78;
@@ -49,19 +49,19 @@ struct Fn80072770State {
     f32 frame_80;
     u8 pad_84[0x10];
     u8 records_94[0x3C];
-    Fn80072770Result result_D0;
+    BattleStateUnwrapRotationKeysResult result_D0;
     u8 pad_DC[0x78];
     void *table_154;
 };
 
-struct Fn80072770Payload {
+struct BattleStateUnwrapRotationKeysPayload {
     u8 pad_00[0x14];
     s16 count_14;
     u8 pad_16[0x36];
-    Fn80072770State *state_4C;
+    BattleStateUnwrapRotationKeysState *state_4C;
 };
 
-extern void battle_state_free_rotation_track(Fn80072770Task *task);
+extern void battle_state_free_rotation_track(BattleStateUnwrapRotationKeysTask *task);
 extern void battle_animation_track_copy(void *source, void *destination, s16 count);
 /* ABI-identical to battle_animation_track_apply_record's definition (r3, r4, r5, f1, r6, r7, r8); retail evaluates the arguments in
  * this declaration order. */
@@ -76,21 +76,21 @@ extern void *memset(void *destination, s32 value, unsigned long size);
  * between source_74 and source_78 (angles in 65536 units), source_78 is rebuilt into result_D0 and each flagged
  * key gets a fresh 0x10-byte block whose angles are the second track's, shifted by +-360 degrees where the
  * pair wraps. result_D0 then becomes source_78. */
-void battle_state_unwrap_rotation_keys(Fn80072770Task *task) {
-    Fn80072770Payload *payload;
-    Fn80072770State *state;
+void battle_state_unwrap_rotation_keys(BattleStateUnwrapRotationKeysTask *task) {
+    BattleStateUnwrapRotationKeysPayload *payload;
+    BattleStateUnwrapRotationKeysState *state;
     s32 *allocated;
-    Fn80072770Vec3 position;
+    BattleStateUnwrapRotationKeysVec3 position;
     s32 first[3];
     s32 second[3];
-    Fn80072770Vec3 scale;
+    BattleStateUnwrapRotationKeysVec3 scale;
     int mode;
     s16 limit;
     s16 i;
     s16 matches;
     s16 j;
-    Fn80072770TableEntry *table2;
-    Fn80072770TableEntry3 *table3;
+    BattleStateUnwrapRotationKeysTableEntry *table2;
+    BattleStateUnwrapRotationKeysTableEntry3 *table3;
     f32 first_value;
     f32 second_value;
     f32 delta;

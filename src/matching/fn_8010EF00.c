@@ -4,29 +4,29 @@ typedef signed int s32;
 typedef signed short s16;
 typedef float f32;
 
-typedef struct Fn8010EF00Resource {
+typedef struct PlayerCarriedRunStepResource {
     u8 pad_000[4];
     u32 field_004;
-} Fn8010EF00Resource;
+} PlayerCarriedRunStepResource;
 
-typedef struct Fn8010EF00Global {
+typedef struct PlayerCarriedRunStepGlobal {
     u8 pad_000[0x84];
     u32 field_084;
-} Fn8010EF00Global;
+} PlayerCarriedRunStepGlobal;
 
-typedef struct Fn8010EF00Gate {
+typedef struct PlayerCarriedRunStepGate {
     s32 first;
     s32 second;
     s32 third;
-} Fn8010EF00Gate;
+} PlayerCarriedRunStepGate;
 
-typedef struct Fn8010EF00Object {
+typedef struct PlayerCarriedRunStepObject {
     u8 pad_000[0x38];
     f32 field_038;
     f32 field_03C;
     f32 field_040;
     u8 pad_044[0xA4];
-    Fn8010EF00Resource *resource_0E8;
+    PlayerCarriedRunStepResource *resource_0E8;
     u8 pad_0EC[0x18];
     u8 field_104[0x24];
     u8 pad_128[0x3C];
@@ -43,9 +43,9 @@ typedef struct Fn8010EF00Object {
     f32 field_1A0;
     u8 pad_1A4[4];
     f32 field_1A8;
-} Fn8010EF00Object;
+} PlayerCarriedRunStepObject;
 
-extern Fn8010EF00Global event_flag_bits;
+extern PlayerCarriedRunStepGlobal event_flag_bits;
 extern s32 player_still_frames;
 extern s32 encounter_gate;
 extern s32 player_input_diverted;
@@ -56,15 +56,15 @@ extern const f32 lbl_80349D44;
 extern const f32 lbl_80349D68;
 extern const f32 lbl_80349D94;
 
-extern void player_pose_carry_and_snapshot(Fn8010EF00Object *object);
-extern void player_object_draw_with_follower(Fn8010EF00Object *object);
-extern f32 player_carried_move_by_stick(Fn8010EF00Object *object);
+extern void player_pose_carry_and_snapshot(PlayerCarriedRunStepObject *object);
+extern void player_object_draw_with_follower(PlayerCarriedRunStepObject *object);
+extern f32 player_carried_move_by_stick(PlayerCarriedRunStepObject *object);
 extern s32 words_blocks_equal(const void *left, const void *right, u32 count);
-extern void actor_note_selected_change(s32 event, Fn8010EF00Object *object);
+extern void actor_note_selected_change(s32 event, PlayerCarriedRunStepObject *object);
 
-void player_carried_run_step(Fn8010EF00Object *object)
+void player_carried_run_step(PlayerCarriedRunStepObject *object)
 {
-    Fn8010EF00Gate gate;
+    PlayerCarriedRunStepGate gate;
     f32 wrapped_position;
 
     player_pose_carry_and_snapshot(object);

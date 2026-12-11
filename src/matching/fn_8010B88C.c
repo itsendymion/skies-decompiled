@@ -5,8 +5,8 @@ typedef unsigned short u16;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn8010B88CNode {
-    struct Fn8010B88CNode *next_00;
+typedef struct MessageWindowAppendTextNodeNode {
+    struct MessageWindowAppendTextNodeNode *next_00;
     void *field_04;
     u32 color_08;
     f32 field_0C;
@@ -14,24 +14,24 @@ typedef struct Fn8010B88CNode {
     u16 active_14;
     s16 field_16;
     s16 span_18;
-} Fn8010B88CNode;
+} MessageWindowAppendTextNodeNode;
 
-typedef struct Fn8010B88CStateTail {
+typedef struct MessageWindowAppendTextNodeStateTail {
     s16 field_3C;
     s16 field_3E;
-    Fn8010B88CNode *head_40;
-    Fn8010B88CNode *tail_44;
+    MessageWindowAppendTextNodeNode *head_40;
+    MessageWindowAppendTextNodeNode *tail_44;
     u32 color_48;
     f32 field_4C;
     f32 field_50;
-} Fn8010B88CStateTail;
+} MessageWindowAppendTextNodeStateTail;
 
-#define STATE_TAIL(state) ((Fn8010B88CStateTail *)((u8 *)(state) + 0x3C))
+#define STATE_TAIL(state) ((MessageWindowAppendTextNodeStateTail *)((u8 *)(state) + 0x3C))
 
-extern Fn8010B88CNode *arena_allocate_tracked(s32 size);
+extern MessageWindowAppendTextNodeNode *arena_allocate_tracked(s32 size);
 
-Fn8010B88CNode *message_window_append_text_node(void *state, s32 length) {
-    Fn8010B88CNode *node;
+MessageWindowAppendTextNodeNode *message_window_append_text_node(void *state, s32 length) {
+    MessageWindowAppendTextNodeNode *node;
     s32 size;
 
     length--;

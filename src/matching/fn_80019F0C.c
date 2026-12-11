@@ -5,7 +5,7 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
 
-typedef struct Fn80019F0CState {
+typedef struct BattleActorArrivalDeparturePhasesState {
     s8 field_00;
     u8 pad_01[0x1];
     s16 field_02;
@@ -33,63 +33,63 @@ typedef struct Fn80019F0CState {
     s16 field_1F8;
     u8 pad_1FA[0x9E];
     void *field_298;
-} Fn80019F0CState;
+} BattleActorArrivalDeparturePhasesState;
 
-typedef struct Fn80019F0CModel {
+typedef struct BattleActorArrivalDeparturePhasesModel {
     u8 pad_00[0xC];
     char field_0C[0x24];
     void *field_30;
-} Fn80019F0CModel;
+} BattleActorArrivalDeparturePhasesModel;
 
-typedef struct Fn80019F0CInner {
+typedef struct BattleActorArrivalDeparturePhasesInner {
     u8 pad_00[0x10];
-    Fn80019F0CModel *model_10;
+    BattleActorArrivalDeparturePhasesModel *model_10;
     u8 pad_14[0x38];
-    Fn80019F0CState *state_4C;
-} Fn80019F0CInner;
+    BattleActorArrivalDeparturePhasesState *state_4C;
+} BattleActorArrivalDeparturePhasesInner;
 
-typedef struct Fn80019F0CObject {
+typedef struct BattleActorArrivalDeparturePhasesObject {
     u8 pad_00[0x24];
-    Fn80019F0CInner *inner_24;
-} Fn80019F0CObject;
+    BattleActorArrivalDeparturePhasesInner *inner_24;
+} BattleActorArrivalDeparturePhasesObject;
 
-typedef struct Fn80019F0CGlobal {
+typedef struct BattleActorArrivalDeparturePhasesGlobal {
     u8 pad_00[0xC];
     void *field_0C;
     u8 pad_10[0x4];
     s8 cells_14[9][9];
     u8 pad_65[0x11B];
     void *field_180;
-} Fn80019F0CGlobal;
+} BattleActorArrivalDeparturePhasesGlobal;
 
-extern Fn80019F0CGlobal battle_state;
+extern BattleActorArrivalDeparturePhasesGlobal battle_state;
 extern s16 battle_slot_wait_bits;
 extern void *lbl_80347394;
 
-extern s32 battle_character_is_acting(s32 id, Fn80019F0CObject *object);
-extern s8 battle_voice_is_ready(Fn80019F0CObject *object);
+extern s32 battle_character_is_acting(s32 id, BattleActorArrivalDeparturePhasesObject *object);
+extern s8 battle_voice_is_ready(BattleActorArrivalDeparturePhasesObject *object);
 extern s32 battle_registry_resources_loaded(void);
 extern s32 battle_match_list_predicate(void *path, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, void *arg6);
-extern s8 battle_actor_request_voice_for_mode(Fn80019F0CObject *object, s16 action, s16 argument, s16 slot, s16 extra);
-extern s32 battle_actor_choose_record_for_motion(Fn80019F0CObject *object, s16 first, s16 *output, s16 second);
-extern void battle_actor_start_motion(Fn80019F0CObject *object, s16 value);
-extern s32 battle_character_start_action_motion(Fn80019F0CObject *object, s16 action, s16 slot);
-extern s32 battle_character_restart_looping_motion(Fn80019F0CObject *object);
-extern s32 battle_actor_pending_bit31_done(Fn80019F0CObject *object);
-extern void battle_state_free_rotation_track(Fn80019F0CObject *object);
-extern s16 battle_match_dispatch_list_nodes(Fn80019F0CObject *object, s32 first, s32 second, void *model, void *arg4);
-extern s16 battle_actor_find_record_with_callback(Fn80019F0CInner *inner, s16 first, s16 second, s8 third);
+extern s8 battle_actor_request_voice_for_mode(BattleActorArrivalDeparturePhasesObject *object, s16 action, s16 argument, s16 slot, s16 extra);
+extern s32 battle_actor_choose_record_for_motion(BattleActorArrivalDeparturePhasesObject *object, s16 first, s16 *output, s16 second);
+extern void battle_actor_start_motion(BattleActorArrivalDeparturePhasesObject *object, s16 value);
+extern s32 battle_character_start_action_motion(BattleActorArrivalDeparturePhasesObject *object, s16 action, s16 slot);
+extern s32 battle_character_restart_looping_motion(BattleActorArrivalDeparturePhasesObject *object);
+extern s32 battle_actor_pending_bit31_done(BattleActorArrivalDeparturePhasesObject *object);
+extern void battle_state_free_rotation_track(BattleActorArrivalDeparturePhasesObject *object);
+extern s16 battle_match_dispatch_list_nodes(BattleActorArrivalDeparturePhasesObject *object, s32 first, s32 second, void *model, void *arg4);
+extern s16 battle_actor_find_record_with_callback(BattleActorArrivalDeparturePhasesInner *inner, s16 first, s16 second, s8 third);
 extern s8 battle_name_classify_six_pairs(char *value);
-extern void battle_record_apply_entry_30007(Fn80019F0CObject *object, s32 mode, void *value);
+extern void battle_record_apply_entry_30007(BattleActorArrivalDeparturePhasesObject *object, s32 mode, void *value);
 extern void battle_slot_set_activity_mode_guarded(s32 index, s8 kind, s32 arg2, s32 arg3);
 extern void battle_availability_bit_clear_if_inactive(s32 index);
-extern void battle_character_record_history_value(Fn80019F0CState *state);
+extern void battle_character_record_history_value(BattleActorArrivalDeparturePhasesState *state);
 extern s32 battle_status_window_test_mask(s16 index, u16 mask);
 extern void battle_status_window_set_mask_gated(u8 index, s32 state);
 extern s16 battle_slot_activity_mode(s16 index);
 extern s32 battle_resources_ready(void);
-extern s32 battle_actor_animation_in_six_groups(Fn80019F0CObject *object);
-extern void battle_character_draw_and_advance(Fn80019F0CObject *object, s16 field, s32 arg2, s32 arg3, s16 value);
+extern s32 battle_actor_animation_in_six_groups(BattleActorArrivalDeparturePhasesObject *object);
+extern void battle_character_draw_and_advance(BattleActorArrivalDeparturePhasesObject *object, s16 field, s32 arg2, s32 arg3, s16 value);
 
 /* Clears every grid cell that still refers to this object. */
 static inline void fn_80019F0C_clear_cells(s8 member)
@@ -106,10 +106,10 @@ static inline void fn_80019F0C_clear_cells(s8 member)
     }
 }
 
-void battle_actor_arrival_departure_phases(Fn80019F0CObject *object)
+void battle_actor_arrival_departure_phases(BattleActorArrivalDeparturePhasesObject *object)
 {
-    Fn80019F0CInner *inner = object->inner_24;
-    Fn80019F0CState *state = object->inner_24->state_4C;
+    BattleActorArrivalDeparturePhasesInner *inner = object->inner_24;
+    BattleActorArrivalDeparturePhasesState *state = object->inner_24->state_4C;
     void *model = object->inner_24->model_10->field_30;
     s16 output;
     s16 result;

@@ -5,19 +5,19 @@ typedef unsigned short u16;
 typedef unsigned char u8;
 typedef float f32;
 
-typedef struct Fn80163D8CVector {
+typedef struct ScriptCmdMoveCurveAnimatingVector {
     f32 x;
     f32 y;
     f32 z;
-} Fn80163D8CVector;
+} ScriptCmdMoveCurveAnimatingVector;
 
-typedef struct Fn80163D8CRoute {
+typedef struct ScriptCmdMoveCurveAnimatingRoute {
     u32 pad_00;
     u32 count_04;
-} Fn80163D8CRoute;
+} ScriptCmdMoveCurveAnimatingRoute;
 
-typedef struct Fn80163D8CEntry {
-    Fn80163D8CVector position_00;
+typedef struct ScriptCmdMoveCurveAnimatingEntry {
+    ScriptCmdMoveCurveAnimatingVector position_00;
     u8 pad_0C[0x0C];
     f32 duration_18;
     u32 selector_1C;
@@ -25,38 +25,38 @@ typedef struct Fn80163D8CEntry {
     f32 divisor_24;
     u32 collision_28;
     void *gate_2C;
-} Fn80163D8CEntry;
+} ScriptCmdMoveCurveAnimatingEntry;
 
-typedef struct Fn80163D8CCurve {
+typedef struct ScriptCmdMoveCurveAnimatingCurve {
     u8 pad_00C[0x0C];
-    Fn80163D8CVector **positions_0C;
-} Fn80163D8CCurve;
+    ScriptCmdMoveCurveAnimatingVector **positions_0C;
+} ScriptCmdMoveCurveAnimatingCurve;
 
-typedef struct Fn80163D8CCandidate {
+typedef struct ScriptCmdMoveCurveAnimatingCandidate {
     u8 pad_00[0x1C];
     s32 count_1C;
-    Fn80163D8CEntry *entries_20;
-    Fn80163D8CCurve *curve_24;
-} Fn80163D8CCandidate;
+    ScriptCmdMoveCurveAnimatingEntry *entries_20;
+    ScriptCmdMoveCurveAnimatingCurve *curve_24;
+} ScriptCmdMoveCurveAnimatingCandidate;
 
-typedef struct Fn80163D8CGroundQuery {
-    Fn80163D8CVector position_00;
+typedef struct ScriptCmdMoveCurveAnimatingGroundQuery {
+    ScriptCmdMoveCurveAnimatingVector position_00;
     f32 value_0C;
     s16 valid_10;
     u8 pad_12[6];
-} Fn80163D8CGroundQuery;
+} ScriptCmdMoveCurveAnimatingGroundQuery;
 
-typedef struct Fn80163D8CState {
+typedef struct ScriptCmdMoveCurveAnimatingState {
     u8 pad_000[0x38];
-    Fn80163D8CVector position_038;
+    ScriptCmdMoveCurveAnimatingVector position_038;
     s32 rotation_044[3];
     u8 pad_050[0x98];
-    Fn80163D8CRoute *route_0E8;
-    Fn80163D8CRoute *resource_0EC;
-    Fn80163D8CRoute *previous_0F0;
-    Fn80163D8CRoute *previous_resource_0F4;
+    ScriptCmdMoveCurveAnimatingRoute *route_0E8;
+    ScriptCmdMoveCurveAnimatingRoute *resource_0EC;
+    ScriptCmdMoveCurveAnimatingRoute *previous_0F0;
+    ScriptCmdMoveCurveAnimatingRoute *previous_resource_0F4;
     u8 pad_0F8[0x0C];
-    Fn80163D8CVector target_104;
+    ScriptCmdMoveCurveAnimatingVector target_104;
     s32 output_rotation_110[3];
     u8 pad_11C[0x4C];
     s16 mode_168;
@@ -73,12 +73,12 @@ typedef struct Fn80163D8CState {
     void *collision_1B8;
     void *child_1BC;
     u8 pad_1C0[0x8C];
-    Fn80163D8CVector saved_24C;
-} Fn80163D8CState;
+    ScriptCmdMoveCurveAnimatingVector saved_24C;
+} ScriptCmdMoveCurveAnimatingState;
 
-typedef struct Fn80163D8COwner {
+typedef struct ScriptCmdMoveCurveAnimatingOwner {
     u8 pad_000[8];
-    Fn80163D8CState *state_008;
+    ScriptCmdMoveCurveAnimatingState *state_008;
     u8 pad_00C[0x0E];
     s16 time_01A;
     u16 entry_01C;
@@ -86,33 +86,33 @@ typedef struct Fn80163D8COwner {
     void *fallback_090;
     u8 pad_094[0xE4];
     s32 state_178;
-} Fn80163D8COwner;
+} ScriptCmdMoveCurveAnimatingOwner;
 
-typedef struct Fn80163D8CSelf {
+typedef struct ScriptCmdMoveCurveAnimatingSelf {
     u8 pad_000[0x1D8];
-    Fn80163D8COwner *owner_1D8;
-} Fn80163D8CSelf;
+    ScriptCmdMoveCurveAnimatingOwner *owner_1D8;
+} ScriptCmdMoveCurveAnimatingSelf;
 
 extern const f32 lbl_8034AA88;
 extern const f32 lbl_8034AA98;
 extern const f32 lbl_8034AAAC;
 extern const f32 lbl_8034AADC;
 
-extern s32 keyed_path_sample(Fn80163D8CCurve *curve, s32 time, Fn80163D8CVector *output);
-extern void actor_route_animation_if_new(s32 selector, Fn80163D8CState *state, f32 divisor);
-extern Fn80163D8CRoute *route_chain_list_word(Fn80163D8CState *state, s32 selector);
-extern void actor_snap_to_named_floor(Fn80163D8CState *state, u32 selector);
-extern void actor_switch_animation(void *field, Fn80163D8CState *state, f32 current, f32 delta);
-extern void actor_copy_motion_state(Fn80163D8CSelf *self, Fn80163D8CState *state);
-extern void actor_sync_collision_list(Fn80163D8CState *state);
+extern s32 keyed_path_sample(ScriptCmdMoveCurveAnimatingCurve *curve, s32 time, ScriptCmdMoveCurveAnimatingVector *output);
+extern void actor_route_animation_if_new(s32 selector, ScriptCmdMoveCurveAnimatingState *state, f32 divisor);
+extern ScriptCmdMoveCurveAnimatingRoute *route_chain_list_word(ScriptCmdMoveCurveAnimatingState *state, s32 selector);
+extern void actor_snap_to_named_floor(ScriptCmdMoveCurveAnimatingState *state, u32 selector);
+extern void actor_switch_animation(void *field, ScriptCmdMoveCurveAnimatingState *state, f32 current, f32 delta);
+extern void actor_copy_motion_state(ScriptCmdMoveCurveAnimatingSelf *self, ScriptCmdMoveCurveAnimatingState *state);
+extern void actor_sync_collision_list(ScriptCmdMoveCurveAnimatingState *state);
 extern void collision_list_update_world(void *child);
-extern s32 ground_floor_position(Fn80163D8CVector *position, void *collision);
-extern s32 ground_heights_below(u32 selector, Fn80163D8CGroundQuery *query, s32 count);
-extern void points_to_rotation(Fn80163D8CVector *first, Fn80163D8CVector *second, s32 output[3]);
+extern s32 ground_floor_position(ScriptCmdMoveCurveAnimatingVector *position, void *collision);
+extern s32 ground_heights_below(u32 selector, ScriptCmdMoveCurveAnimatingGroundQuery *query, s32 count);
+extern void points_to_rotation(ScriptCmdMoveCurveAnimatingVector *first, ScriptCmdMoveCurveAnimatingVector *second, s32 output[3]);
 
-static inline s32 fn_80163D8CSetInitialRoute(Fn80163D8CState *state, Fn80163D8CCandidate *candidate)
+static inline s32 fn_80163D8CSetInitialRoute(ScriptCmdMoveCurveAnimatingState *state, ScriptCmdMoveCurveAnimatingCandidate *candidate)
 {
-    Fn80163D8CEntry *entry;
+    ScriptCmdMoveCurveAnimatingEntry *entry;
     s32 initial_kind;
     f32 initial_value;
     f32 raw_divisor;
@@ -149,7 +149,7 @@ static inline s32 fn_80163D8CSetInitialRoute(Fn80163D8CState *state, Fn80163D8CC
         state->previous_0F0 = state->route_0E8;
         state->route_0E8 = 0;
     } else {
-        Fn80163D8CRoute *route = route_chain_list_word(state, entry->resource_20);
+        ScriptCmdMoveCurveAnimatingRoute *route = route_chain_list_word(state, entry->resource_20);
         if (route != state->route_0E8) {
             state->previous_0F0 = state->route_0E8;
             state->route_0E8 = route;
@@ -159,10 +159,10 @@ static inline s32 fn_80163D8CSetInitialRoute(Fn80163D8CState *state, Fn80163D8CC
     return initial_kind;
 }
 
-static inline void fn_80163D8CSetIndexedRoute(Fn80163D8CState *state, Fn80163D8CCandidate *candidate,
+static inline void fn_80163D8CSetIndexedRoute(ScriptCmdMoveCurveAnimatingState *state, ScriptCmdMoveCurveAnimatingCandidate *candidate,
                                               s32 index)
 {
-    Fn80163D8CEntry *entry;
+    ScriptCmdMoveCurveAnimatingEntry *entry;
     f32 divisor;
 
     if (lbl_8034AA98 == candidate->entries_20[index].divisor_24) {
@@ -194,7 +194,7 @@ static inline void fn_80163D8CSetIndexedRoute(Fn80163D8CState *state, Fn80163D8C
         state->previous_resource_0F4 = state->resource_0EC;
         state->resource_0EC = 0;
     } else {
-        Fn80163D8CRoute *route = route_chain_list_word(state, entry->resource_20);
+        ScriptCmdMoveCurveAnimatingRoute *route = route_chain_list_word(state, entry->resource_20);
         if (route != state->resource_0EC) {
             state->previous_resource_0F4 = state->resource_0EC;
             state->resource_0EC = route;
@@ -207,7 +207,7 @@ static inline void fn_80163D8CSetIndexedRoute(Fn80163D8CState *state, Fn80163D8C
     }
 }
 
-static inline void fn_80163D8CGround(Fn80163D8CState *state, f32 fallback, Fn80163D8CGroundQuery *query)
+static inline void fn_80163D8CGround(ScriptCmdMoveCurveAnimatingState *state, f32 fallback, ScriptCmdMoveCurveAnimatingGroundQuery *query)
 {
     if (state->collision_1B8 != 0) {
         if (ground_floor_position(&state->position_038, state->collision_1B8) == 0) {
@@ -227,28 +227,28 @@ static inline void fn_80163D8CGround(Fn80163D8CState *state, f32 fallback, Fn801
     }
 }
 
-static inline s32 fn_80163D8C_owner_busy(Fn80163D8COwner *owner)
+static inline s32 fn_80163D8C_owner_busy(ScriptCmdMoveCurveAnimatingOwner *owner)
 {
     return (owner->state_178 == 1 || owner->state_178 == 3) != 0;
 }
 
-s32 script_cmd_move_curve_animating(Fn80163D8CSelf *self, Fn80163D8CCandidate *candidate)
+s32 script_cmd_move_curve_animating(ScriptCmdMoveCurveAnimatingSelf *self, ScriptCmdMoveCurveAnimatingCandidate *candidate)
 {
-    Fn80163D8COwner *owner;
-    Fn80163D8CEntry *entry;
+    ScriptCmdMoveCurveAnimatingOwner *owner;
+    ScriptCmdMoveCurveAnimatingEntry *entry;
     s32 active;
     s32 initial_kind;
     s32 index;
-    Fn80163D8CState *state;
+    ScriptCmdMoveCurveAnimatingState *state;
     f32 initial_value;
     f32 raw_divisor;
     f32 divisor;
     f32 previous_y;
-    Fn80163D8CGroundQuery movement_query;
-    Fn80163D8CGroundQuery entry_query;
+    ScriptCmdMoveCurveAnimatingGroundQuery movement_query;
+    ScriptCmdMoveCurveAnimatingGroundQuery entry_query;
     s32 movement_rotation[3];
     s32 entry_rotation[3];
-    Fn80163D8CVector entry_position;
+    ScriptCmdMoveCurveAnimatingVector entry_position;
 
     state = self->owner_1D8->state_008;
     owner = self->owner_1D8;
@@ -292,7 +292,7 @@ s32 script_cmd_move_curve_animating(Fn80163D8CSelf *self, Fn80163D8CCandidate *c
             state->previous_resource_0F4 = state->resource_0EC;
             state->resource_0EC = 0;
         } else {
-            Fn80163D8CRoute *route = route_chain_list_word(state, entry->resource_20);
+            ScriptCmdMoveCurveAnimatingRoute *route = route_chain_list_word(state, entry->resource_20);
             if (route != state->resource_0EC) {
                 state->previous_resource_0F4 = state->resource_0EC;
                 state->resource_0EC = route;
@@ -373,7 +373,7 @@ s32 script_cmd_move_curve_animating(Fn80163D8CSelf *self, Fn80163D8CCandidate *c
                 state->previous_resource_0F4 = state->resource_0EC;
                 state->resource_0EC = 0;
             } else {
-                Fn80163D8CRoute *route = route_chain_list_word(state, entry->resource_20);
+                ScriptCmdMoveCurveAnimatingRoute *route = route_chain_list_word(state, entry->resource_20);
                 if (route != state->resource_0EC) {
                     state->previous_resource_0F4 = state->resource_0EC;
                     state->resource_0EC = route;

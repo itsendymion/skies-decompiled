@@ -1,14 +1,14 @@
 typedef signed char s8;
 
-typedef struct Fn801CA66CState {
+typedef struct EndingFillCreditEntriesState {
     char pad[0x24];
     int *values;
-} Fn801CA66CState;
+} EndingFillCreditEntriesState;
 
 extern int flag_40f_test(s8 selector);
 extern int lbl_802C3EA8[];
 
-void ending_fill_credit_entries(Fn801CA66CState *state)
+void ending_fill_credit_entries(EndingFillCreditEntriesState *state)
 {
     int i;
     int offset;

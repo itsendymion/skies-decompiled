@@ -4,10 +4,10 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef float f32;
 
-typedef struct Fn80198B80Node {
+typedef struct FieldMenuCreateCounterNodesNode {
     u8 pad0[0x24];
     u8 *payload;
-} Fn80198B80Node;
+} FieldMenuCreateCounterNodesNode;
 
 extern u8 *field_menu_root;
 extern u8 menu_screen_table[];
@@ -20,13 +20,13 @@ extern void mode_label_node_init(void *arg0, s32 arg1, s32 arg2, f32 arg3);
 extern void mode_label_node_task(void);
 extern void party_panel_setup_state_by_variant(void *arg0, s8 arg1, f32 arg2);
 extern void *arena_allocate_tracked(s32 size);
-extern Fn80198B80Node *task_set_task(void *owner, void (*callback)(void));
+extern FieldMenuCreateCounterNodesNode *task_set_task(void *owner, void (*callback)(void));
 
 void field_menu_create_counter_nodes(void) {
     s32 i;
     s32 variant;
     s32 type;
-    Fn80198B80Node *node;
+    FieldMenuCreateCounterNodesNode *node;
     u8 *payload;
     u8 *inner;
     u8 *base;
@@ -71,7 +71,7 @@ void field_menu_create_counter_nodes(void) {
         *(s32 *)(payload + 0x44) = 0;
         *(u8 *)(payload + 0x49) = 0;
 
-        *(Fn80198B80Node **)(base + (type << 2) + 0x10) = node;
+        *(FieldMenuCreateCounterNodesNode **)(base + (type << 2) + 0x10) = node;
         *(s32 *)(node->payload + 0x04) = type;
     }
 }

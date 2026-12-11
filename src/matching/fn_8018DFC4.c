@@ -6,26 +6,26 @@ typedef struct {
     u8 state19;
     char pad1A[0xA];
     void *unk24;
-} Fn8018DFC4Node;
+} PanelLabelNodeRunNode;
 
 typedef struct {
     int mode;
     char pad4[0x14];
     u8 flags18;
     u8 state19;
-} Fn8018DFC4Payload;
+} PanelLabelNodeRunPayload;
 
 extern int reset_in_progress;
 
-extern void node_panel_record_step(Fn8018DFC4Payload *arg0);
-extern void panel_record_update_corners(Fn8018DFC4Payload *arg0);
-extern void menu_node_draw_object_marker(Fn8018DFC4Payload *payload);
-extern void panel_label_draw(Fn8018DFC4Payload *arg0);
-extern void menu_node_free_record(Fn8018DFC4Payload *arg0);
+extern void node_panel_record_step(PanelLabelNodeRunPayload *arg0);
+extern void panel_record_update_corners(PanelLabelNodeRunPayload *arg0);
+extern void menu_node_draw_object_marker(PanelLabelNodeRunPayload *payload);
+extern void panel_label_draw(PanelLabelNodeRunPayload *arg0);
+extern void menu_node_free_record(PanelLabelNodeRunPayload *arg0);
 
-void panel_label_node_run(Fn8018DFC4Node *arg0) {
-    Fn8018DFC4Node *self = arg0;
-    Fn8018DFC4Payload *payload8 = (Fn8018DFC4Payload *)((char *)self->unk24 + 8);
+void panel_label_node_run(PanelLabelNodeRunNode *arg0) {
+    PanelLabelNodeRunNode *self = arg0;
+    PanelLabelNodeRunPayload *payload8 = (PanelLabelNodeRunPayload *)((char *)self->unk24 + 8);
 
     if (reset_in_progress != 0) {
         self->state19 = 0xff;
@@ -38,7 +38,7 @@ void panel_label_node_run(Fn8018DFC4Node *arg0) {
     case 1:
         node_panel_record_step(payload8);
         panel_record_update_corners(payload8);
-        if (((Fn8018DFC4Payload *)self->unk24)->mode == 1) {
+        if (((PanelLabelNodeRunPayload *)self->unk24)->mode == 1) {
             menu_node_draw_object_marker(self->unk24);
             panel_label_draw(self->unk24);
         }

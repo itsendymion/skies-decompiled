@@ -1,6 +1,6 @@
 typedef signed short s16;
 
-typedef struct Fn80144A7CState {
+typedef struct ShipTimedEffectsStepState {
     unsigned char pad_00[0x1C];
     s16 value_1C;
     s16 delta_1E;
@@ -41,11 +41,11 @@ typedef struct Fn80144A7CState {
     s16 delta_100;
     s16 value_102;
     s16 delta_104;
-} Fn80144A7CState;
+} ShipTimedEffectsStepState;
 
 extern s16 *ship_battle_table;
 
-void ship_timed_effects_step(Fn80144A7CState *state, int mode)
+void ship_timed_effects_step(ShipTimedEffectsStepState *state, int mode)
 {
     s16 *flags;
 

@@ -5,26 +5,26 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
 
-typedef struct Fn801AB580TableEntry {
+typedef struct ShopBuildBuyListTableEntry {
     char pad_00[0x4];
     void *field_04;
     s16 key_08;
     char pad_0a[0x5e];
-} Fn801AB580TableEntry;
+} ShopBuildBuyListTableEntry;
 
-typedef struct Fn801AB580 {
+typedef struct ShopBuildBuyListRecord {
     char pad_00[0x2c];
     s8 *output;
-} Fn801AB580;
+} ShopBuildBuyListRecord;
 
-extern Fn801AB580TableEntry shop_records[];
+extern ShopBuildBuyListTableEntry shop_records[];
 extern u8 game_progress[];
 extern u16 lbl_803473BC;
 extern s32 item_category(s16 value);
 extern s32 item_base_price(s32 value);
 extern s32 inventory_owned_count(s32 value);
 
-void shop_build_buy_list(Fn801AB580 *self) {
+void shop_build_buy_list(ShopBuildBuyListRecord *self) {
     s16 *table;
     s16 key;
     s32 offset;

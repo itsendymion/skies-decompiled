@@ -1,29 +1,29 @@
 typedef unsigned int u32;
 
-typedef struct Fn801D80A0Level3 {
+typedef struct SpriteSelectLoadedTextureListLevel3 {
     unsigned char pad_00[0x20];
     u32 field_20;
-} Fn801D80A0Level3;
+} SpriteSelectLoadedTextureListLevel3;
 
-typedef struct Fn801D80A0Level2 {
+typedef struct SpriteSelectLoadedTextureListLevel2 {
     unsigned char pad_00[0xC];
-    Fn801D80A0Level3 *field_0C;
-} Fn801D80A0Level2;
+    SpriteSelectLoadedTextureListLevel3 *field_0C;
+} SpriteSelectLoadedTextureListLevel2;
 
-typedef struct Fn801D80A0Level1 {
+typedef struct SpriteSelectLoadedTextureListLevel1 {
     unsigned char pad_00[8];
-    Fn801D80A0Level2 *field_08;
-} Fn801D80A0Level1;
+    SpriteSelectLoadedTextureListLevel2 *field_08;
+} SpriteSelectLoadedTextureListLevel1;
 
-typedef struct Fn801D80A0Object {
-    Fn801D80A0Level1 *field_00;
-} Fn801D80A0Object;
+typedef struct SpriteSelectLoadedTextureListObject {
+    SpriteSelectLoadedTextureListLevel1 *field_00;
+} SpriteSelectLoadedTextureListObject;
 
-extern void render_texture_select_list(Fn801D80A0Object *object);
+extern void render_texture_select_list(SpriteSelectLoadedTextureListObject *object);
 extern void sprite_rect_begin(int value);
 extern void sprite_rect_bind_texture_and_colour(int value, int index);
 
-int sprite_select_loaded_texture_list(Fn801D80A0Object *object)
+int sprite_select_loaded_texture_list(SpriteSelectLoadedTextureListObject *object)
 {
     int result = 0;
 

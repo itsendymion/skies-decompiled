@@ -3,48 +3,48 @@ typedef unsigned char u8;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn8019D330Vec3 {
+typedef struct FieldRippleTaskVec3 {
     f32 x;
     f32 y;
     f32 z;
-} Fn8019D330Vec3;
+} FieldRippleTaskVec3;
 
-typedef struct Fn8019D330Spec {
+typedef struct FieldRippleTaskSpec {
     u32 option_count_00;
     f32 chance_04;
     f32 distance_08;
-} Fn8019D330Spec;
+} FieldRippleTaskSpec;
 
-typedef struct Fn8019D330Controller {
+typedef struct FieldRippleTaskController {
     u8 pad_00[0x10];
-    Fn8019D330Spec *spec_10;
+    FieldRippleTaskSpec *spec_10;
     u8 pad_14[0x0C];
     void *resource_20;
-} Fn8019D330Controller;
+} FieldRippleTaskController;
 
-typedef struct Fn8019D330Route {
+typedef struct FieldRippleTaskRoute {
     u8 pad_00[0x1C8];
-    Fn8019D330Controller *controller_1C8;
+    FieldRippleTaskController *controller_1C8;
     u8 pad_1CC[0x40];
     s32 sound_20C;
     s32 spawned_210;
     u8 pad_214[0x28];
     s32 handle_23C;
-} Fn8019D330Route;
+} FieldRippleTaskRoute;
 
-typedef struct Fn8019D330Entity {
+typedef struct FieldRippleTaskEntity {
     u8 pad_00[0x38];
-    Fn8019D330Vec3 position_38;
+    FieldRippleTaskVec3 position_38;
     u8 pad_44[0xC0];
-    Fn8019D330Vec3 target_104;
+    FieldRippleTaskVec3 target_104;
     u8 pad_110[0xA8];
     void *collision_1B8;
-} Fn8019D330Entity;
+} FieldRippleTaskEntity;
 
-typedef struct Fn8019D330Effect {
+typedef struct FieldRippleTaskEffect {
     void *resource_00;
     u8 pad_04[0x60];
-    Fn8019D330Vec3 position_64;
+    FieldRippleTaskVec3 position_64;
     u8 pad_70[4];
     u32 flags_74;
     u8 pad_78[4];
@@ -52,18 +52,18 @@ typedef struct Fn8019D330Effect {
     f32 scale_80;
     f32 scale_84;
     s32 life_88;
-} Fn8019D330Effect;
+} FieldRippleTaskEffect;
 
-typedef struct Fn8019D330Task {
+typedef struct FieldRippleTaskTask {
     u8 pad_00[0x19];
     u8 state_19;
     u8 pad_1A[0x0A];
     void *record_24;
     u8 pad_28[0x18];
-    Fn8019D330Effect effect_40;
-} Fn8019D330Task;
+    FieldRippleTaskEffect effect_40;
+} FieldRippleTaskTask;
 
-extern Fn8019D330Entity *player_actor;
+extern FieldRippleTaskEntity *player_actor;
 extern const f32 lbl_8034B5E4;
 extern const f32 lbl_8034B5F8;
 extern const char lbl_802B4904[];
@@ -72,24 +72,24 @@ extern void texture_cache_register_list(void *resource);
 extern void debug_print_compiled_out(const char *format, ...);
 extern f32 math_signed_sqrt(double value);
 extern void *memcpy(void *destination, const void *source, u32 size);
-extern s32 ground_floor_position(Fn8019D330Vec3 *position, void *collision);
+extern s32 ground_floor_position(FieldRippleTaskVec3 *position, void *collision);
 extern s32 game_rand(void);
-extern Fn8019D330Task *task_create_payload_after_parent(Fn8019D330Task *parent, void *callback, s32 payload_size);
+extern FieldRippleTaskTask *task_create_payload_after_parent(FieldRippleTaskTask *parent, void *callback, s32 payload_size);
 extern void field_ripple_child(void);
-extern void effect_quad_init(Fn8019D330Effect *effect);
+extern void effect_quad_init(FieldRippleTaskEffect *effect);
 extern void texture_cache_release_list(void *resource, s32 mode);
 extern void sound_request_stop_by_id(s32 handle);
-extern void route_task_release(Fn8019D330Task *task);
+extern void route_task_release(FieldRippleTaskTask *task);
 extern s32 sound_effect_play(s32 first, s32 second, s32 third);
 
-void field_ripple_task(Fn8019D330Task *task)
+void field_ripple_task(FieldRippleTaskTask *task)
 {
-    Fn8019D330Route *route;
-    Fn8019D330Effect *effect;
-    Fn8019D330Spec *spec;
-    Fn8019D330Controller *controller;
-    Fn8019D330Task *child;
-    Fn8019D330Vec3 position;
+    FieldRippleTaskRoute *route;
+    FieldRippleTaskEffect *effect;
+    FieldRippleTaskSpec *spec;
+    FieldRippleTaskController *controller;
+    FieldRippleTaskTask *child;
+    FieldRippleTaskVec3 position;
     f32 distance;
     f32 dx;
     f32 dy;

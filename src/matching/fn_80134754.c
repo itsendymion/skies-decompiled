@@ -2,35 +2,35 @@ typedef signed short s16;
 typedef signed int s32;
 typedef unsigned char u8;
 
-typedef struct Fn80134754Cell {
+typedef struct ShipSummaryRestoreListsCell {
     s16 value_00;
     u8 flag_02;
     u8 pad_03;
-} Fn80134754Cell;
+} ShipSummaryRestoreListsCell;
 
-typedef struct Fn80134754Source {
+typedef struct ShipSummaryRestoreListsSource {
     u8 pad_00[0x0E];
-    Fn80134754Cell grid_0E[10][8];
-    Fn80134754Cell extra_14E[5][6];
-} Fn80134754Source;
+    ShipSummaryRestoreListsCell grid_0E[10][8];
+    ShipSummaryRestoreListsCell extra_14E[5][6];
+} ShipSummaryRestoreListsSource;
 
-typedef struct Fn80134754State {
+typedef struct ShipSummaryRestoreListsState {
     u8 pad_00[0x3EC];
-    Fn80134754Cell grid_3EC[10][8];
+    ShipSummaryRestoreListsCell grid_3EC[10][8];
     u8 pad_52C[0x66C - 0x52C];
-    Fn80134754Cell extra_66C[5][6];
-} Fn80134754State;
+    ShipSummaryRestoreListsCell extra_66C[5][6];
+} ShipSummaryRestoreListsState;
 
-typedef struct Fn80134754Game {
+typedef struct ShipSummaryRestoreListsGame {
     u8 pad_00[0x328];
-    Fn80134754State state_328;
-} Fn80134754Game;
+    ShipSummaryRestoreListsState state_328;
+} ShipSummaryRestoreListsGame;
 
-extern Fn80134754Game game_progress;
+extern ShipSummaryRestoreListsGame game_progress;
 
-void ship_summary_restore_lists(Fn80134754Source *source)
+void ship_summary_restore_lists(ShipSummaryRestoreListsSource *source)
 {
-    Fn80134754State *state;
+    ShipSummaryRestoreListsState *state;
     s32 i;
     s32 j;
 

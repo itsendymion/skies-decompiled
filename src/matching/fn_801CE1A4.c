@@ -4,11 +4,11 @@ typedef unsigned char u8;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn801CE1A4Entry {
+typedef struct EffectDrawColouredStripEntry {
     u8 pad_00[8];
     f32 value_08;
     u8 pad_0C[4];
-} Fn801CE1A4Entry;
+} EffectDrawColouredStripEntry;
 
 extern f32 lbl_8034BD18;
 extern f32 lbl_8034BD1C;
@@ -36,7 +36,7 @@ extern void display_list_open_recording(void *destination, u32 length, s32 mode)
 extern void display_list_open_first_recording(void *destination, u32 length, s32 mode);
 extern void display_list_note_drawn(s32 value);
 
-void effect_draw_coloured_strip(Fn801CE1A4Entry *entries, s32 count, s32 mode, s32 flags) {
+void effect_draw_coloured_strip(EffectDrawColouredStripEntry *entries, s32 count, s32 mode, s32 flags) {
     f32 average;
     s32 i;
 

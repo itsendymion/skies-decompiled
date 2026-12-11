@@ -4,20 +4,20 @@ typedef signed int s32;
 typedef unsigned short u16;
 typedef unsigned int u32;
 
-typedef struct Fn8020FF44Object {
+typedef struct ScriptObjectQueueTag03Object {
     u32 state;
     u8 unknown_04[0x14];
     u16 identifier;
     u16 field_1A;
     u32 field_1C;
     u8 unknown_20[0x24];
-} Fn8020FF44Object;
+} ScriptObjectQueueTag03Object;
 
-typedef struct Fn8020FF44Record {
+typedef struct ScriptObjectQueueTag03Record {
     s32 active;
     u32 field_04;
     void *handle;
-    Fn8020FF44Object *object_0C;
+    ScriptObjectQueueTag03Object *object_0C;
     u16 field_10;
     u16 field_12;
     u32 field_14;
@@ -26,53 +26,53 @@ typedef struct Fn8020FF44Record {
     u32 type;
     u32 identifier;
     u32 taggedId;
-    Fn8020FF44Object *object_2C;
-    Fn8020FF44Object *object_30;
-} Fn8020FF44Record;
+    ScriptObjectQueueTag03Object *object_2C;
+    ScriptObjectQueueTag03Object *object_30;
+} ScriptObjectQueueTag03Record;
 
-typedef struct Fn8020FF44EntityState {
+typedef struct ScriptObjectQueueTag03EntityState {
     u32 field_00;
     u32 field_04;
     void *activeObject;
-} Fn8020FF44EntityState;
+} ScriptObjectQueueTag03EntityState;
 
-typedef struct Fn8020FF44Entity {
+typedef struct ScriptObjectQueueTag03Entity {
     u8 unknown_000[0x1D8];
-    Fn8020FF44EntityState *state;
-} Fn8020FF44Entity;
+    ScriptObjectQueueTag03EntityState *state;
+} ScriptObjectQueueTag03Entity;
 
-typedef struct Fn8020FF44Lookup {
+typedef struct ScriptObjectQueueTag03Lookup {
     u8 unknown_00[0x24];
-    Fn8020FF44Entity *entity;
-} Fn8020FF44Lookup;
+    ScriptObjectQueueTag03Entity *entity;
+} ScriptObjectQueueTag03Lookup;
 
-typedef struct Fn8020FF44Global {
+typedef struct ScriptObjectQueueTag03Global {
     u8 unknown_00[8];
     s16 nextId;
-} Fn8020FF44Global;
+} ScriptObjectQueueTag03Global;
 
-extern Fn8020FF44Global field_script_state;
-extern Fn8020FF44Entity *player_actor;
+extern ScriptObjectQueueTag03Global field_script_state;
+extern ScriptObjectQueueTag03Entity *player_actor;
 
-extern Fn8020FF44Lookup *field_index_spawned_object(u32 identifier);
-extern void *script_slot_object_post(Fn8020FF44Record *record, u16 identifier);
-extern Fn8020FF44Object *arena_allocate_counted_list0(u32 count, u32 size);
-extern void script_command_post_object(Fn8020FF44Record *record, u32 type,
+extern ScriptObjectQueueTag03Lookup *field_index_spawned_object(u32 identifier);
+extern void *script_slot_object_post(ScriptObjectQueueTag03Record *record, u16 identifier);
+extern ScriptObjectQueueTag03Object *arena_allocate_counted_list0(u32 count, u32 size);
+extern void script_command_post_object(ScriptObjectQueueTag03Record *record, u32 type,
                         u32 identifier, u32 tag, u32 instance,
-                        Fn8020FF44Object *object);
-extern void script_task_record_insert(Fn8020FF44Record *record);
+                        ScriptObjectQueueTag03Object *object);
+extern void script_task_record_insert(ScriptObjectQueueTag03Record *record);
 
 s32 script_object_queue_tag03(u32 identifier, u32 field_1C)
 {
-    Fn8020FF44Record record;
-    Fn8020FF44Record prerequisite;
-    Fn8020FF44Object *object;
-    Fn8020FF44Entity *entity;
+    ScriptObjectQueueTag03Record record;
+    ScriptObjectQueueTag03Record prerequisite;
+    ScriptObjectQueueTag03Object *object;
+    ScriptObjectQueueTag03Entity *entity;
 
     if ((u16)identifier == 0xFFFF) {
         entity = player_actor;
     } else {
-        Fn8020FF44Lookup *lookup = field_index_spawned_object(identifier);
+        ScriptObjectQueueTag03Lookup *lookup = field_index_spawned_object(identifier);
 
         if (lookup == 0) {
             goto create_object;
@@ -91,7 +91,7 @@ s32 script_object_queue_tag03(u32 identifier, u32 field_1C)
     }
 
 create_object:
-    object = arena_allocate_counted_list0(1, sizeof(Fn8020FF44Object));
+    object = arena_allocate_counted_list0(1, sizeof(ScriptObjectQueueTag03Object));
     if (object == 0) {
         return 0;
     }

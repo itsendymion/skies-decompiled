@@ -3,70 +3,70 @@ typedef unsigned int u32;
 typedef unsigned short u16;
 typedef unsigned char u8;
 
-typedef struct Fn800A3680Ship Fn800A3680Ship;
+typedef struct SwitchObjectsKillRestartShip SwitchObjectsKillRestartShip;
 
-typedef struct Fn800A3680Callback {
-    void (*call)(Fn800A3680Ship *ship);
-} Fn800A3680Callback;
+typedef struct SwitchObjectsKillRestartCallback {
+    void (*call)(SwitchObjectsKillRestartShip *ship);
+} SwitchObjectsKillRestartCallback;
 
-typedef struct Fn800A3680State {
+typedef struct SwitchObjectsKillRestartState {
     u32 field_00;
-    Fn800A3680Callback *callback_04;
-} Fn800A3680State;
+    SwitchObjectsKillRestartCallback *callback_04;
+} SwitchObjectsKillRestartState;
 
-typedef struct Fn800A3680Resource {
+typedef struct SwitchObjectsKillRestartResource {
     u8 pad_00[0x1D8];
-    Fn800A3680State *state_1D8;
+    SwitchObjectsKillRestartState *state_1D8;
     u8 pad_1DC[0x1F];
     u8 handled_1FB;
     u8 pad_1FC[0x70];
     u8 ready_26C;
-} Fn800A3680Resource;
+} SwitchObjectsKillRestartResource;
 
-struct Fn800A3680Ship {
+struct SwitchObjectsKillRestartShip {
     u8 pad_00[0x19];
     u8 state_19;
     u8 pad_1A[0xA];
-    Fn800A3680Resource *resource_24;
+    SwitchObjectsKillRestartResource *resource_24;
 };
 
-typedef struct Fn800A3680Entry {
+typedef struct SwitchObjectsKillRestartEntry {
     u32 resource_id;
     u32 route_id;
-} Fn800A3680Entry;
+} SwitchObjectsKillRestartEntry;
 
-typedef struct Fn800A3680List {
+typedef struct SwitchObjectsKillRestartList {
     s32 count;
     u32 state;
-    Fn800A3680Entry entries[1];
-} Fn800A3680List;
+    SwitchObjectsKillRestartEntry entries[1];
+} SwitchObjectsKillRestartList;
 
-typedef struct Fn800A3680Group {
+typedef struct SwitchObjectsKillRestartGroup {
     u8 pad_00[0x10];
-    Fn800A3680List *list_10;
-} Fn800A3680Group;
+    SwitchObjectsKillRestartList *list_10;
+} SwitchObjectsKillRestartGroup;
 
-typedef struct Fn800A3680Owner {
+typedef struct SwitchObjectsKillRestartOwner {
     u8 pad_000[0x1C8];
-    Fn800A3680Group *group_1C8;
+    SwitchObjectsKillRestartGroup *group_1C8;
     u8 pad_1CC[0x10];
     u32 route_base_1DC;
     u8 pad_1E0[0x1C];
     u16 current_1FC;
-} Fn800A3680Owner;
+} SwitchObjectsKillRestartOwner;
 
-extern int attached_child_state_code(Fn800A3680Resource *resource);
-extern Fn800A3680Ship *field_index_spawned_object(u32 id);
+extern int attached_child_state_code(SwitchObjectsKillRestartResource *resource);
+extern SwitchObjectsKillRestartShip *field_index_spawned_object(u32 id);
 
-void switch_objects_kill_restart(Fn800A3680Owner *owner) {
-    Fn800A3680List *list;
-    Fn800A3680Ship *ship;
+void switch_objects_kill_restart(SwitchObjectsKillRestartOwner *owner) {
+    SwitchObjectsKillRestartList *list;
+    SwitchObjectsKillRestartShip *ship;
     s32 limit;
-    Fn800A3680Entry *entry;
+    SwitchObjectsKillRestartEntry *entry;
     s32 i;
     u8 *route_base;
-    Fn800A3680Resource *resource;
-    Fn800A3680State *state;
+    SwitchObjectsKillRestartResource *resource;
+    SwitchObjectsKillRestartState *state;
 
     list = owner->group_1C8->list_10;
     if (list != 0) {

@@ -2,23 +2,23 @@ typedef signed char s8;
 typedef signed short s16;
 typedef unsigned char u8;
 
-typedef struct Fn80010340State {
+typedef struct BattleSlotRandomProgressTestState {
     u8 state_0;
     u8 pad_1;
     s8 value_2;
     s8 value_3;
-} Fn80010340State;
+} BattleSlotRandomProgressTestState;
 
-typedef struct Fn80010340Record {
+typedef struct BattleSlotRandomProgressTestRecord {
     u8 pad_0[0x88];
     s16 value_88;
-} Fn80010340Record;
+} BattleSlotRandomProgressTestRecord;
 
-extern Fn80010340Record *battle_members[];
+extern BattleSlotRandomProgressTestRecord *battle_members[];
 extern u8 vyse_titles[];
 extern u8 game_progress[];
 extern int battle_initiative;
-extern Fn80010340State *party_spirit;
+extern BattleSlotRandomProgressTestState *party_spirit;
 
 extern s8 party_work_out_vyse_title(void);
 extern int game_rand(void);

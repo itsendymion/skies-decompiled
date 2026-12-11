@@ -6,21 +6,21 @@ typedef unsigned short u16;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn80181318Slot {
+typedef struct ItemUseScreenRunSlot {
     s8 flag_00;
     u8 pad_01[3];
     s16 kind_04;
     s16 item_06;
     u8 pad_08[8];
     void *handle_10;
-} Fn80181318Slot;
+} ItemUseScreenRunSlot;
 
-typedef struct Fn80181318Query {
+typedef struct ItemUseScreenRunQuery {
     u8 pad_00[0x10];
-    Fn80181318Slot slots_10[6];
-} Fn80181318Query;
+    ItemUseScreenRunSlot slots_10[6];
+} ItemUseScreenRunQuery;
 
-typedef struct Fn80181318Row {
+typedef struct ItemUseScreenRunRow {
     u8 pad_00[4];
     s32 value_04;
     u8 pad_08[0xC];
@@ -28,58 +28,58 @@ typedef struct Fn80181318Row {
     u8 pad_18[0x2C];
     s32 value_44;
     u8 pad_48[0x30];
-} Fn80181318Row;
+} ItemUseScreenRunRow;
 
-typedef struct Fn80181318Category {
+typedef struct ItemUseScreenRunCategory {
     u8 pad_00[0x12];
     s8 kind_12;
     u8 pad_13[0x11];
-} Fn80181318Category;
+} ItemUseScreenRunCategory;
 
-typedef struct Fn80181318Record {
+typedef struct ItemUseScreenRunRecord {
     u8 pad_00[4];
     s32 status_04;
     u8 pad_08[0xC];
     s32 field_14;
     u8 pad_18[0x2C];
     s32 field_44;
-} Fn80181318Record;
+} ItemUseScreenRunRecord;
 
-typedef struct Fn80181318Holder {
+typedef struct ItemUseScreenRunHolder {
     u8 pad_00[0x24];
     u8 *payload_24;
-} Fn80181318Holder;
+} ItemUseScreenRunHolder;
 
-typedef struct Fn80181318Global {
+typedef struct ItemUseScreenRunGlobal {
     u8 pad_00[0xC];
     s8 count_0C;
     u8 pad_0D[3];
-    Fn80181318Holder *entries_10[0x4];
-    Fn80181318Holder *task_20;
+    ItemUseScreenRunHolder *entries_10[0x4];
+    ItemUseScreenRunHolder *task_20;
     u8 pad_24[0x240];
-    Fn80181318Holder *left_264;
-    Fn80181318Holder *right_268;
+    ItemUseScreenRunHolder *left_264;
+    ItemUseScreenRunHolder *right_268;
     u8 pad_26C[0x88];
     u32 flags_2F4[6];
     s32 state_30C;
-} Fn80181318Global;
+} ItemUseScreenRunGlobal;
 
-typedef struct Fn80181318Owner {
+typedef struct ItemUseScreenRunOwner {
     u8 pad_00[0x24];
-    Fn80181318Record **slot_24;
-} Fn80181318Owner;
+    ItemUseScreenRunRecord **slot_24;
+} ItemUseScreenRunOwner;
 
-extern Fn80181318Row menu_page_records[];
-extern Fn80181318Global menu_screen_table;
-extern Fn80181318Owner *field_menu_root;
+extern ItemUseScreenRunRow menu_page_records[];
+extern ItemUseScreenRunGlobal menu_screen_table;
+extern ItemUseScreenRunOwner *field_menu_root;
 extern void *lbl_80347154;
 extern s32 lbl_80347110;
 extern s8 game_progress[];
-extern Fn80181318Category item_records[];
+extern ItemUseScreenRunCategory item_records[];
 extern void *lbl_802F7208[];
 extern const f32 lbl_8034B1B8;
 
-extern void inventory_query_run(Fn80181318Query *query, s32 selector, s32 value, s32 flags, s32 mode);
+extern void inventory_query_run(ItemUseScreenRunQuery *query, s32 selector, s32 value, s32 flags, s32 mode);
 extern void field_menu_set_help_text(void *value);
 extern void item_use_screen_setup_target_selection(void);
 extern s32 field_menu_ship_target_available(void);
@@ -95,8 +95,8 @@ extern void panel_record_start_two_axis(void *record, s32 duration, s32 field_48
 extern void panel_record_set_animation_state(void *record, u16 field_42, u16 field_48);
 
 static inline s32 fn_80181318_select(void) {
-    Fn80181318Query scan;
-    Fn80181318Row *config;
+    ItemUseScreenRunQuery scan;
+    ItemUseScreenRunRow *config;
     s32 result;
     s32 flag;
     s8 kind;
@@ -157,11 +157,11 @@ static inline void fn_80181318_slide(void) {
 }
 
 s32 item_use_screen_run(void) {
-    Fn80181318Query query;
-    Fn80181318Row *config;
+    ItemUseScreenRunQuery query;
+    ItemUseScreenRunRow *config;
     s32 count;
-    Fn80181318Row *row;
-    Fn80181318Record *record;
+    ItemUseScreenRunRow *row;
+    ItemUseScreenRunRecord *record;
     s32 mode;
     s32 result;
 

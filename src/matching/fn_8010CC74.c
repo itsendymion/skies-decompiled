@@ -5,12 +5,12 @@ typedef signed int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn8010CC74Runtime {
+typedef struct MessageWindowDrawRuntime {
     char pad_00[0x84];
     u32 flags_84;
-} Fn8010CC74Runtime;
+} MessageWindowDrawRuntime;
 
-typedef struct Fn8010CC74Object {
+typedef struct MessageWindowDrawObject {
     u16 flags_00;
     char pad_02[0x02];
     f32 value_04;
@@ -33,28 +33,28 @@ typedef struct Fn8010CC74Object {
     char pad_44[0x10];
     s16 count_54;
     u8 text_56[1];
-} Fn8010CC74Object;
+} MessageWindowDrawObject;
 
-typedef struct Fn8010CC74Context {
+typedef struct MessageWindowDrawContext {
     u32 words[10];
-} Fn8010CC74Context;
+} MessageWindowDrawContext;
 
-typedef struct Fn8010CC74Node {
+typedef struct MessageWindowDrawNode {
     u32 color_00;
     char pad_04[0x08];
     f32 alpha_0C;
-} Fn8010CC74Node;
+} MessageWindowDrawNode;
 
-extern Fn8010CC74Runtime event_flag_bits;
-extern Fn8010CC74Object *message_window_to_draw;
-extern void draw_context_copy_current(Fn8010CC74Context *context);
-extern void draw_context_push(Fn8010CC74Context *context);
+extern MessageWindowDrawRuntime event_flag_bits;
+extern MessageWindowDrawObject *message_window_to_draw;
+extern void draw_context_copy_current(MessageWindowDrawContext *context);
+extern void draw_context_push(MessageWindowDrawContext *context);
 extern void draw_context_pop(s32 arg0);
-extern void message_window_draw_continue_marker(Fn8010CC74Object *object, f32 value);
-extern void message_window_draw_backdrop(Fn8010CC74Object *object, f32 value);
+extern void message_window_draw_continue_marker(MessageWindowDrawObject *object, f32 value);
+extern void message_window_draw_backdrop(MessageWindowDrawObject *object, f32 value);
 extern void message_window_draw_text(f32 value, s16 x, s16 y, void *data, s16 index);
-extern Fn8010CC74Node *text_queue_at_position(s16 x, s16 y, const u8 *text);
-extern void message_window_draw_selection_bar(Fn8010CC74Object *object, f32 value);
+extern MessageWindowDrawNode *text_queue_at_position(s16 x, s16 y, const u8 *text);
+extern void message_window_draw_selection_bar(MessageWindowDrawObject *object, f32 value);
 
 extern const f32 lbl_80349C88;
 extern const f32 lbl_80349C8C;
@@ -65,9 +65,9 @@ extern const f32 lbl_80349CFC;
 extern const f32 lbl_80349CB8;
 
 s32 message_window_draw(void) {
-    Fn8010CC74Object *object;
-    Fn8010CC74Context context;
-    Fn8010CC74Node *node;
+    MessageWindowDrawObject *object;
+    MessageWindowDrawContext context;
+    MessageWindowDrawNode *node;
     f32 value;
     f32 factor;
 

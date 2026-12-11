@@ -4,13 +4,13 @@ typedef unsigned int u32;
 typedef signed int s32;
 typedef float f32;
 
-typedef struct Fn802AC160Extent {
+typedef struct ScreenFilterSetBuffersExtent {
     u8 pad_00[0x28];
     f32 width;
     f32 height;
-} Fn802AC160Extent;
+} ScreenFilterSetBuffersExtent;
 
-extern Fn802AC160Extent projection_state;
+extern ScreenFilterSetBuffersExtent projection_state;
 extern u32 screen_filter_second_texture[];
 extern u32 screen_filter_first_texture[];
 extern void *screen_filter_first_buffer;

@@ -4,7 +4,7 @@ typedef signed int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn8006B8A8Control {
+typedef struct BattleEffectChannelsApplyControl {
     s8 field_00;
     char pad_01[3];
     s32 field_04;
@@ -22,7 +22,7 @@ typedef struct Fn8006B8A8Control {
     f32 field_44;
     f32 field_48;
     f32 field_4C;
-} Fn8006B8A8Control;
+} BattleEffectChannelsApplyControl;
 
 extern const f32 lbl_803489B8;
 extern const f32 lbl_803489BC;
@@ -70,7 +70,7 @@ void light_bank2_switch(s32 index, s32 enabled);
         } \
     } while (0)
 
-void battle_effect_channels_apply(Fn8006B8A8Control *control) {
+void battle_effect_channels_apply(BattleEffectChannelsApplyControl *control) {
     f32 x;
     f32 y;
     f32 z;

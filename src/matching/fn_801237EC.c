@@ -11,7 +11,7 @@ typedef struct Vec3f {
     f32 z;
 } Vec3f;
 
-typedef struct Fn801237ECTrail {
+typedef struct ShipRopeTrailInitTrail {
     Vec3f points_000[50];
     Vec3f copies_258[50];
     Vec3f colors_4B0[50];
@@ -22,26 +22,26 @@ typedef struct Fn801237ECTrail {
     f32 length_738;
     void *object_73C;
     void *object_740;
-} Fn801237ECTrail;
+} ShipRopeTrailInitTrail;
 
-typedef struct Fn801237ECController {
+typedef struct ShipRopeTrailInitController {
     u8 pad_00[0x20];
     u32 value_20;
-} Fn801237ECController;
+} ShipRopeTrailInitController;
 
-typedef struct Fn801237ECOwner {
+typedef struct ShipRopeTrailInitOwner {
     u8 pad_000[0x54];
     f32 length_54;
     u8 pad_058[0xA8];
     u32 value_100;
     u8 pad_104[0xC4];
-    Fn801237ECController *controller_1C8;
+    ShipRopeTrailInitController *controller_1C8;
     u8 pad_1CC[0x40];
     s32 id_20C;
     s32 id_210;
     u8 pad_214[0x48];
-    Fn801237ECTrail *trail_25C;
-} Fn801237ECOwner;
+    ShipRopeTrailInitTrail *trail_25C;
+} ShipRopeTrailInitOwner;
 
 
 extern double __fabs(double value);
@@ -112,12 +112,12 @@ static inline f32 vec_length(const Vec3f *v)
     return sqrtf((f32)squared);
 }
 
-void ship_rope_trail_init(Fn801237ECOwner *owner)
+void ship_rope_trail_init(ShipRopeTrailInitOwner *owner)
 {
     Vec3f *point;
     Vec3f *copy;
     Vec3f *color;
-    Fn801237ECTrail *trail = owner->trail_25C;
+    ShipRopeTrailInitTrail *trail = owner->trail_25C;
     f32 angle = 0.0f;
     s32 i;
     Vec3f delta;

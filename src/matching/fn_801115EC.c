@@ -4,13 +4,13 @@ typedef unsigned short u16;
 typedef unsigned char u8;
 typedef float f32;
 
-typedef struct Fn801115ECGate {
+typedef struct PlayerGroundStandStepGate {
     s32 first;
     s32 second;
     s32 third;
-} Fn801115ECGate;
+} PlayerGroundStandStepGate;
 
-typedef struct Fn801115ECState {
+typedef struct PlayerGroundStandStepState {
     u8 pad_000[0xC8];
     s32 field_C8;
     u8 pad_CC[0x164 - 0xCC];
@@ -25,7 +25,7 @@ typedef struct Fn801115ECState {
     f32 field_190;
     u8 pad_194[0x1E0 - 0x194];
     f32 field_1E0;
-} Fn801115ECState;
+} PlayerGroundStandStepState;
 
 extern s32 idle_dimmer_frames;
 extern s32 player_input_diverted;
@@ -40,16 +40,16 @@ extern const f32 lbl_80349D58;
 extern const f32 lbl_80349D7C;
 extern const f32 lbl_80349D88;
 
-extern void player_pose_carry_and_snapshot(Fn801115ECState *state);
+extern void player_pose_carry_and_snapshot(PlayerGroundStandStepState *state);
 extern s32 player_variant_index(void);
-extern void actor_note_selected_change(s32 event, Fn801115ECState *state);
-extern void player_object_draw_with_follower(Fn801115ECState *state);
-extern void field_player_volume_push(Fn801115ECState *state);
+extern void actor_note_selected_change(s32 event, PlayerGroundStandStepState *state);
+extern void player_object_draw_with_follower(PlayerGroundStandStepState *state);
+extern void field_player_volume_push(PlayerGroundStandStepState *state);
 extern f32 controller_stick_magnitude(s32 arg0, s32 arg1);
 
-void player_ground_stand_step(Fn801115ECState *state) {
+void player_ground_stand_step(PlayerGroundStandStepState *state) {
     f32 value;
-    Fn801115ECGate gate;
+    PlayerGroundStandStepGate gate;
 
     player_pose_carry_and_snapshot(state);
     state->field_164 = lbl_80349D44;

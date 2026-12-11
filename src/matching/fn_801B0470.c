@@ -3,15 +3,15 @@ typedef unsigned short u16;
 typedef signed int s32;
 typedef float f32;
 
-typedef struct Fn801B0470Payload24 {
+typedef struct ShopSelectionPanelCreatePayload24 {
     u8 field_00;
     u8 pad_01[0x05];
     u16 field_06;
     u8 pad_08[0x40];
     void (*field_48)(void);
-} Fn801B0470Payload24;
+} ShopSelectionPanelCreatePayload24;
 
-typedef struct Fn801B0470Payload28 {
+typedef struct ShopSelectionPanelCreatePayload28 {
     f32 field_00;
     f32 field_04;
     f32 field_08;
@@ -27,37 +27,37 @@ typedef struct Fn801B0470Payload28 {
     u8 pad_50[0x02];
     u16 field_52;
     u16 field_54;
-} Fn801B0470Payload28;
+} ShopSelectionPanelCreatePayload28;
 
-typedef struct Fn801B0470Task {
+typedef struct ShopSelectionPanelCreateTask {
     u8 pad_00[0x24];
-    Fn801B0470Payload24 *payload24;
-    Fn801B0470Payload28 *payload28;
+    ShopSelectionPanelCreatePayload24 *payload24;
+    ShopSelectionPanelCreatePayload28 *payload28;
     s32 field_2c;
-} Fn801B0470Task;
+} ShopSelectionPanelCreateTask;
 
-typedef struct Fn801B0470Table {
+typedef struct ShopSelectionPanelCreateTable {
     u8 pad_00[0x18];
     void *field_18;
-} Fn801B0470Table;
+} ShopSelectionPanelCreateTable;
 
 extern const f32 lbl_8034B8C4;
 extern const f32 lbl_8034B878;
 extern const f32 lbl_8034B930;
 extern const f32 lbl_8034B934;
-extern Fn801B0470Table lbl_802EBF60;
+extern ShopSelectionPanelCreateTable lbl_802EBF60;
 
-extern Fn801B0470Task *task_create_after_parent(
+extern ShopSelectionPanelCreateTask *task_create_after_parent(
     void *owner,
-    void (*callback)(Fn801B0470Task *)
+    void (*callback)(ShopSelectionPanelCreateTask *)
 );
 extern void *arena_allocate_counted_flagged_list0(s32 count, s32 size);
-extern void shop_draw_selection_panel(Fn801B0470Task *task);
+extern void shop_draw_selection_panel(ShopSelectionPanelCreateTask *task);
 extern void shop_draw_panel_caption(void);
-extern void panel_record_reset_to_lower(Fn801B0470Payload28 *payload);
+extern void panel_record_reset_to_lower(ShopSelectionPanelCreatePayload28 *payload);
 
-Fn801B0470Task *shop_selection_panel_create(void *owner) {
-    Fn801B0470Task *task;
+ShopSelectionPanelCreateTask *shop_selection_panel_create(void *owner) {
+    ShopSelectionPanelCreateTask *task;
 
     task = task_create_after_parent(owner, shop_draw_selection_panel);
     task->payload24 = arena_allocate_counted_flagged_list0(1, 0x58);

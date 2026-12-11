@@ -4,14 +4,14 @@ typedef unsigned short u16;
 typedef signed int s32;
 typedef float f32;
 
-typedef struct Fn801847F0State {
+typedef struct PartyStatusPlaceRowsCursorState {
     u8 pad_00[0x04];
     s32 cursor_04;
     u8 pad_08[0x0C];
     s32 selected_14;
     u8 pad_18[0x2C];
     s32 base_44;
-} Fn801847F0State;
+} PartyStatusPlaceRowsCursorState;
 
 extern u8 menu_screen_table[];
 extern u8 *field_menu_root;
@@ -31,12 +31,12 @@ extern void panel_record_set_animation_state(void *record, u16 field_42, u16 fie
  */
 void party_status_place_rows_cursor(void)
 {
-    Fn801847F0State *state;
+    PartyStatusPlaceRowsCursorState *state;
     u8 *global;
     int i;
     u8 *record;
 
-    state = *(Fn801847F0State **)(*(u8 **)(field_menu_root + 0x24));
+    state = *(PartyStatusPlaceRowsCursorState **)(*(u8 **)(field_menu_root + 0x24));
     global = menu_screen_table;
 
     for (i = 0; i < (s8)global[0x0C]; i++) {

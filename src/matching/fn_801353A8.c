@@ -10,14 +10,14 @@ extern void ship_party_ship_init_from_config(void *state);
 extern void ship_stats_active_selectors(void *local);
 extern s32 ship_stats_reserved_zero(void *config, void *local);
 
-typedef struct Fn801353A8Selection {
+typedef struct ShipSummaryRefreshRecordsSelection {
     s32 value;
     void *config;
-} Fn801353A8Selection;
+} ShipSummaryRefreshRecordsSelection;
 
 void ship_summary_refresh_records(void)
 {
-    Fn801353A8Selection selection;
+    ShipSummaryRefreshRecordsSelection selection;
     s32 index;
     u8 *records;
     u8 *state;

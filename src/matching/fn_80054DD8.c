@@ -3,65 +3,65 @@ typedef signed int s32;
 typedef unsigned char u8;
 typedef unsigned int u32;
 
-typedef struct Fn80054DD8Config {
+typedef struct BattleCommandSetPauseTaskConfig {
     u8 pad_00[0x14];
     s16 action_14[10];
     s16 frame_28[10];
-} Fn80054DD8Config;
+} BattleCommandSetPauseTaskConfig;
 
-typedef struct Fn80054DD8Inner {
+typedef struct BattleCommandSetPauseTaskInner {
     u8 pad_00[6];
     s16 kind_06;
     u8 pad_08[0xE4];
     u32 flags_EC;
     u32 flags_F0;
-} Fn80054DD8Inner;
+} BattleCommandSetPauseTaskInner;
 
-typedef struct Fn80054DD8Record {
+typedef struct BattleCommandSetPauseTaskRecord {
     u8 pad_00[0x30];
     void *field_30;
-} Fn80054DD8Record;
+} BattleCommandSetPauseTaskRecord;
 
-typedef struct Fn80054DD8Outer {
+typedef struct BattleCommandSetPauseTaskOuter {
     u8 pad_00[0x10];
-    Fn80054DD8Record *record_10;
+    BattleCommandSetPauseTaskRecord *record_10;
     u8 pad_14[0x38];
-    Fn80054DD8Inner *inner_4C;
-} Fn80054DD8Outer;
+    BattleCommandSetPauseTaskInner *inner_4C;
+} BattleCommandSetPauseTaskOuter;
 
-typedef struct Fn80054DD8Object {
+typedef struct BattleCommandSetPauseTaskObject {
     u8 pad_00[0x24];
-    Fn80054DD8Outer *outer_24;
-} Fn80054DD8Object;
+    BattleCommandSetPauseTaskOuter *outer_24;
+} BattleCommandSetPauseTaskObject;
 
-typedef struct Fn80054DD8Data {
+typedef struct BattleCommandSetPauseTaskData {
     s16 timer_00;
     s16 end_02;
-    Fn80054DD8Object *source_04;
-    Fn80054DD8Object *actor_08;
-    Fn80054DD8Inner *inner_0C;
-    Fn80054DD8Config *config_10;
-} Fn80054DD8Data;
+    BattleCommandSetPauseTaskObject *source_04;
+    BattleCommandSetPauseTaskObject *actor_08;
+    BattleCommandSetPauseTaskInner *inner_0C;
+    BattleCommandSetPauseTaskConfig *config_10;
+} BattleCommandSetPauseTaskData;
 
-typedef struct Fn80054DD8Task {
+typedef struct BattleCommandSetPauseTaskTask {
     u8 pad_00[0x18];
     u8 flags_18;
     u8 state_19;
     u8 pad_1A[0x0A];
-    Fn80054DD8Data *data_24;
-} Fn80054DD8Task;
+    BattleCommandSetPauseTaskData *data_24;
+} BattleCommandSetPauseTaskTask;
 
 extern u8 battle_state[];
 
-extern Fn80054DD8Object *battle_character_resolve_partner(Fn80054DD8Object *object);
-extern s32 battle_character_start_action_motion(Fn80054DD8Object *object, s16 action, s16 slot);
-extern void battle_match_dispatch_entries_temporary(Fn80054DD8Object *object, s16 action, s16 slot, s32 kind, s32 mode, void *arg);
-extern void battle_command_task_abort_check(Fn80054DD8Config *config, u8 *state);
+extern BattleCommandSetPauseTaskObject *battle_character_resolve_partner(BattleCommandSetPauseTaskObject *object);
+extern s32 battle_character_start_action_motion(BattleCommandSetPauseTaskObject *object, s16 action, s16 slot);
+extern void battle_match_dispatch_entries_temporary(BattleCommandSetPauseTaskObject *object, s16 action, s16 slot, s32 kind, s32 mode, void *arg);
+extern void battle_command_task_abort_check(BattleCommandSetPauseTaskConfig *config, u8 *state);
 
-void battle_command_set_pause_task(Fn80054DD8Task *task) {
-    Fn80054DD8Data *d = task->data_24;
-    Fn80054DD8Inner *inner;
-    Fn80054DD8Object *actor;
+void battle_command_set_pause_task(BattleCommandSetPauseTaskTask *task) {
+    BattleCommandSetPauseTaskData *d = task->data_24;
+    BattleCommandSetPauseTaskInner *inner;
+    BattleCommandSetPauseTaskObject *actor;
     s16 action;
     s16 frame;
     s16 i;

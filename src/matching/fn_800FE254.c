@@ -1,23 +1,23 @@
 typedef signed int s32;
 typedef unsigned int u32;
 
-typedef struct TableOwner800FE254 {
+typedef struct RouteCounterAdvanceInGroupTableOwner {
     unsigned char pad_00[0x10];
     u32 *values_10;
-} TableOwner800FE254;
+} RouteCounterAdvanceInGroupTableOwner;
 
-typedef struct State800FE254 {
+typedef struct RouteCounterAdvanceInGroupState {
     unsigned char pad_000[0x1C8];
-    TableOwner800FE254 *owner_1C8;
+    RouteCounterAdvanceInGroupTableOwner *owner_1C8;
     unsigned char pad_1CC[0x44];
     s32 current_210;
     s32 direction_214;
     s32 table_index_218;
-} State800FE254;
+} RouteCounterAdvanceInGroupState;
 
-s32 route_counter_advance_in_group(State800FE254 *state)
+s32 route_counter_advance_in_group(RouteCounterAdvanceInGroupState *state)
 {
-    TableOwner800FE254 *owner;
+    RouteCounterAdvanceInGroupTableOwner *owner;
     u32 *values;
     s32 i;
     s32 base;

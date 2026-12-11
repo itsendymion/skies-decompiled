@@ -1,14 +1,14 @@
 typedef unsigned char u8;
 typedef unsigned short u16;
 
-typedef struct fn_80076478_Node {
-    struct fn_80076478_Node *next;
+typedef struct BattleMotionMatrixPushNode {
+    struct BattleMotionMatrixPushNode *next;
     void *payload;
     void *mapped;
     u8 state;
-} fn_80076478_Node;
+} BattleMotionMatrixPushNode;
 
-extern fn_80076478_Node motion_matrix_list;
+extern BattleMotionMatrixPushNode motion_matrix_list;
 extern char battle_motion_matrix_add_error[];
 
 extern void *ninja_tree_nth_node_preorder(void *arg0, u16 arg1);
@@ -19,9 +19,9 @@ extern void *arena_allocate_counted_flagged_list0(int count, int size);
    0x10-byte node {next, payload, mapped, state} and pushes it at the head
    of the motion_matrix_list list. Always returns 1. */
 int battle_motion_matrix_push(void *payload, void *arg1, u16 arg2, u8 state) {
-    fn_80076478_Node *node;
-    fn_80076478_Node *mapped = ninja_tree_nth_node_preorder(arg1, arg2);
-    fn_80076478_Node *head = &motion_matrix_list;
+    BattleMotionMatrixPushNode *node;
+    BattleMotionMatrixPushNode *mapped = ninja_tree_nth_node_preorder(arg1, arg2);
+    BattleMotionMatrixPushNode *head = &motion_matrix_list;
 
     /* The diagnostics are no-ops (debug_print_compiled_out is empty); execution continues. */
     if (payload == 0 || mapped == 0) {

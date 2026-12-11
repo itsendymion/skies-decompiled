@@ -5,36 +5,36 @@ typedef unsigned short u16;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn800BF800Vec3 {
+typedef struct RingEmitterEntriesInitVec3 {
     f32 x;
     f32 y;
     f32 z;
-} Fn800BF800Vec3;
+} RingEmitterEntriesInitVec3;
 
-typedef struct Fn800BF800Entry {
-    Fn800BF800Vec3 position_00;
+typedef struct RingEmitterEntriesInitEntry {
+    RingEmitterEntriesInitVec3 position_00;
     s32 angle_0C;
     s32 phase_10;
     f32 span_14;
-} Fn800BF800Entry;
+} RingEmitterEntriesInitEntry;
 
-typedef struct Fn800BF800Frame {
+typedef struct RingEmitterEntriesInitFrame {
     u8 pad_00[0x68];
     f32 scale_68;
     u8 pad_6C[0x14];
     s32 mode_80;
     u8 pad_84[0x54];
     u32 depth_D8;
-} Fn800BF800Frame;
+} RingEmitterEntriesInitFrame;
 
-typedef struct Fn800BF800Link {
+typedef struct RingEmitterEntriesInitLink {
     u8 pad_00[0x10];
-    Fn800BF800Frame *frame_10;
-} Fn800BF800Link;
+    RingEmitterEntriesInitFrame *frame_10;
+} RingEmitterEntriesInitLink;
 
-typedef struct Fn800BF800Object {
+typedef struct RingEmitterEntriesInitObject {
     u8 pad_000[0x1C8];
-    Fn800BF800Link *link_1C8;
+    RingEmitterEntriesInitLink *link_1C8;
     u8 pad_1CC[0x30];
     s16 depth_1FC;
     u8 pad_1FE[4];
@@ -42,23 +42,23 @@ typedef struct Fn800BF800Object {
     u8 pad_204[0x28];
     u16 count_22C;
     u8 pad_22E[0x2E];
-    Fn800BF800Entry *entries_25C;
-} Fn800BF800Object;
+    RingEmitterEntriesInitEntry *entries_25C;
+} RingEmitterEntriesInitObject;
 
-extern const Fn800BF800Vec3 lbl_802B11C8;
+extern const RingEmitterEntriesInitVec3 lbl_802B11C8;
 extern const f32 lbl_80348F78;
 extern const f32 lbl_80348F88;
 
 extern s32 game_rand(void);
-extern void point_on_horizontal_circle(Fn800BF800Vec3 *out, const Fn800BF800Vec3 *base, f32 scale, s32 angle);
+extern void point_on_horizontal_circle(RingEmitterEntriesInitVec3 *out, const RingEmitterEntriesInitVec3 *base, f32 scale, s32 angle);
 
-void ring_emitter_entries_init(Fn800BF800Object *object)
+void ring_emitter_entries_init(RingEmitterEntriesInitObject *object)
 {
     s32 mode;
-    Fn800BF800Entry *entry;
+    RingEmitterEntriesInitEntry *entry;
     s32 i;
-    Fn800BF800Frame *frame;
-    Fn800BF800Entry *entries;
+    RingEmitterEntriesInitFrame *frame;
+    RingEmitterEntriesInitEntry *entries;
     s32 angle;
     s16 spread;
     u32 depth;

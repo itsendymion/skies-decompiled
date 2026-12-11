@@ -4,37 +4,37 @@ typedef signed int s32;
 typedef unsigned char u8;
 typedef float f32;
 
-typedef struct Vec3f80016234 {
+typedef struct BattleGridScanForTileAtSideVec3f {
     f32 x;
     f32 y;
     f32 z;
-} Vec3f80016234;
+} BattleGridScanForTileAtSideVec3f;
 
-typedef struct Fn80016234State {
+typedef struct BattleGridScanForTileAtSideState {
     s8 tile_00;
     u8 pad_01[3];
     s8 tile_04;
-} Fn80016234State;
+} BattleGridScanForTileAtSideState;
 
-typedef struct Fn80016234Middle {
+typedef struct BattleGridScanForTileAtSideMiddle {
     u8 pad_00[0x4C];
-    Fn80016234State *state_4C;
-} Fn80016234Middle;
+    BattleGridScanForTileAtSideState *state_4C;
+} BattleGridScanForTileAtSideMiddle;
 
-typedef struct Fn80016234Object {
+typedef struct BattleGridScanForTileAtSideObject {
     u8 pad_00[0x24];
-    Fn80016234Middle *middle_24;
-} Fn80016234Object;
+    BattleGridScanForTileAtSideMiddle *middle_24;
+} BattleGridScanForTileAtSideObject;
 
 extern const f32 lbl_8034826C;
 
-extern void battle_character_copy_position(Vec3f80016234 *destination, s8 tile);
-extern s8 battle_grid_character_at(Vec3f80016234 *position, s8 mode);
+extern void battle_character_copy_position(BattleGridScanForTileAtSideVec3f *destination, s8 tile);
+extern s8 battle_grid_character_at(BattleGridScanForTileAtSideVec3f *position, s8 mode);
 
-s32 battle_grid_scan_for_tile_at_side(Fn80016234Object *object, s8 side, s16 wanted, s16 width, s16 height)
+s32 battle_grid_scan_for_tile_at_side(BattleGridScanForTileAtSideObject *object, s8 side, s16 wanted, s16 width, s16 height)
 {
-    Vec3f80016234 position;
-    Fn80016234State *state;
+    BattleGridScanForTileAtSideVec3f position;
+    BattleGridScanForTileAtSideState *state;
     s32 tile;
     f32 start_x;
     s8 column;

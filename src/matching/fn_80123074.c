@@ -2,35 +2,35 @@ typedef signed int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Vec3f80123074 {
+typedef struct ShipDrawRibbonVec3f {
     f32 x;
     f32 y;
     f32 z;
-} Vec3f80123074;
+} ShipDrawRibbonVec3f;
 
-typedef struct Vertex80123074 {
+typedef struct ShipDrawRibbonVertex {
     f32 x;
     f32 y;
     f32 z;
     f32 u;
     f32 v;
     u32 color;
-} Vertex80123074;
+} ShipDrawRibbonVertex;
 
-extern Vec3f80123074 ship_ribbon_direction;
+extern ShipDrawRibbonVec3f ship_ribbon_direction;
 
-extern void render_matrix_transform_direction(s32 matrix, Vec3f80123074 *source, Vec3f80123074 *destination);
-extern void vector_cross_product(Vec3f80123074 *first, Vec3f80123074 *second, Vec3f80123074 *out);
-extern f32 vector_normalise(Vec3f80123074 *vector);
-extern void primitive_textured_strip_3d(Vertex80123074 *vertices, s32 count, s32 mode);
+extern void render_matrix_transform_direction(s32 matrix, ShipDrawRibbonVec3f *source, ShipDrawRibbonVec3f *destination);
+extern void vector_cross_product(ShipDrawRibbonVec3f *first, ShipDrawRibbonVec3f *second, ShipDrawRibbonVec3f *out);
+extern f32 vector_normalise(ShipDrawRibbonVec3f *vector);
+extern void primitive_textured_strip_3d(ShipDrawRibbonVertex *vertices, s32 count, s32 mode);
 
-void ship_draw_ribbon(Vec3f80123074 *points, s32 count, f32 u0, f32 v0, f32 u1, f32 v1)
+void ship_draw_ribbon(ShipDrawRibbonVec3f *points, s32 count, f32 u0, f32 v0, f32 u1, f32 v1)
 {
-    Vertex80123074 vertices[4];
-    Vec3f80123074 axis;
-    Vec3f80123074 start;
-    Vec3f80123074 end;
-    Vec3f80123074 delta;
+    ShipDrawRibbonVertex vertices[4];
+    ShipDrawRibbonVec3f axis;
+    ShipDrawRibbonVec3f start;
+    ShipDrawRibbonVec3f end;
+    ShipDrawRibbonVec3f delta;
     f32 dx;
     f32 dy;
     f32 sz;
@@ -40,9 +40,9 @@ void ship_draw_ribbon(Vec3f80123074 *points, s32 count, f32 u0, f32 v0, f32 u1, 
     f32 ex;
     f32 ey;
     f32 dz;
-    Vec3f80123074 side;
-    Vec3f80123074 *a;
-    Vec3f80123074 *b;
+    ShipDrawRibbonVec3f side;
+    ShipDrawRibbonVec3f *a;
+    ShipDrawRibbonVec3f *b;
 
     vertices[0].color = vertices[1].color = vertices[2].color = vertices[3].color = 0xFFFFFFFF;
     vertices[0].u = u0;

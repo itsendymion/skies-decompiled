@@ -2,48 +2,48 @@ typedef signed int s32;
 typedef unsigned int u32;
 typedef unsigned short u16;
 
-typedef struct Unk8000775CEntry {
+typedef struct TextureListLoadDescriptorUnkEntry {
     void* field_0;
     u32 field_4;
     void* field_8;
-} Unk8000775CEntry;
+} TextureListLoadDescriptorUnkEntry;
 
-typedef struct Unk8000775C {
-    Unk8000775CEntry* entries;
+typedef struct TextureListLoadDescriptorUnk {
+    TextureListLoadDescriptorUnkEntry* entries;
     u32 count;
-} Unk8000775C;
+} TextureListLoadDescriptorUnk;
 
-typedef struct Unk8000775CResource {
+typedef struct TextureListLoadDescriptorUnkResource {
     u32 field_0;
     u32 field_4;
     u32 field_8;
     u32 field_C;
     u32 field_10;
     u32 field_14;
-} Unk8000775CResource;
+} TextureListLoadDescriptorUnkResource;
 
-typedef struct Unk8000775CInfo {
+typedef struct TextureListLoadDescriptorUnkInfo {
     u32 field_0;
     u16 field_4;
     u16 field_6;
-} Unk8000775CInfo;
+} TextureListLoadDescriptorUnkInfo;
 
 extern s32 texture_cache_error[];
 
-extern void render_texture_clear_error(Unk8000775C* arg0);
-extern s32 render_texture_resolve_shared_entry(Unk8000775C* arg0, u32 arg1, void** arg2, u32* arg3);
-extern s32 render_texture_bind_record_to_entry(Unk8000775C* arg0, u32 arg1, void* arg2, u32 arg3, Unk8000775CInfo* arg4, void** arg5);
+extern void render_texture_clear_error(TextureListLoadDescriptorUnk* arg0);
+extern s32 render_texture_resolve_shared_entry(TextureListLoadDescriptorUnk* arg0, u32 arg1, void** arg2, u32* arg3);
+extern s32 render_texture_bind_record_to_entry(TextureListLoadDescriptorUnk* arg0, u32 arg1, void* arg2, u32 arg3, TextureListLoadDescriptorUnkInfo* arg4, void** arg5);
 
 /* Resource type-2 handler (via texture_list_handlers): creates the entry's cache
    record from its resource descriptor. Returns 1, or -1 after clearing
    the entry's loaded state. */
-s32 texture_list_load_descriptor(Unk8000775C* arg0, u32 arg1) {
+s32 texture_list_load_descriptor(TextureListLoadDescriptorUnk* arg0, u32 arg1) {
     void* local10;
     u32 localC;
-    Unk8000775CInfo local14;
+    TextureListLoadDescriptorUnkInfo local14;
     void* local8;
-    Unk8000775CEntry* entries;
-    Unk8000775CResource* resource;
+    TextureListLoadDescriptorUnkEntry* entries;
+    TextureListLoadDescriptorUnkResource* resource;
     void* value;
     s32 result;
 

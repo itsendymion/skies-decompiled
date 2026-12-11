@@ -2,14 +2,14 @@ typedef unsigned char u8;
 typedef signed int s32;
 typedef unsigned int u32;
 
-typedef struct Fn80210338Global {
+typedef struct ScriptFadeOverlayDrawGlobal {
     u8 pad_0000[0xC5C];
     s32 enabled;
     u32 flags;
     float value;
-} Fn80210338Global;
+} ScriptFadeOverlayDrawGlobal;
 
-extern Fn80210338Global field_script_state;
+extern ScriptFadeOverlayDrawGlobal field_script_state;
 extern const float lbl_8034C2C8;
 extern const float lbl_8034C2CC;
 extern const float lbl_8034C2D0;

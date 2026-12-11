@@ -2,7 +2,7 @@ typedef signed int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn801CBC90Vertex { f32 x; f32 y; f32 z; u32 color; } Fn801CBC90Vertex;
+typedef struct FadeResetToBlackVertex { f32 x; f32 y; f32 z; u32 color; } FadeResetToBlackVertex;
 
 static const f32 lbl_8034BCE0 = 0.0f;
 static const f32 lbl_8034BCE4 = 30.0f;
@@ -10,7 +10,7 @@ static const f32 lbl_8034BCEC = 1.0f;
 static const f32 lbl_8034BCF4 = -1.0f;
 static const f32 lbl_8034BCFC = 480.0f;
 static const f32 lbl_8034BD00 = 640.0f;
-extern Fn801CBC90Vertex fade_quad_vertices[4];
+extern FadeResetToBlackVertex fade_quad_vertices[4];
 extern f32 fade_level, fade_steps;
 extern s32 screen_fading, fade_colour, fade_toward_black, fade_task_kill_requested, fade_quad_count;
 extern void *task_layer0;

@@ -5,42 +5,42 @@ typedef unsigned char u8;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn800583D4Vec3 {
+typedef struct BattleCommandParkMembersTaskVec3 {
     f32 x;
     f32 y;
     f32 z;
-} Fn800583D4Vec3;
+} BattleCommandParkMembersTaskVec3;
 
-typedef struct Fn800583D4State {
+typedef struct BattleCommandParkMembersTaskState {
     s8 index_00;
     u8 pad_01[0xEF];
     u32 flags_F0;
     u8 pad_F4[0x1A4];
     void *list_298;
-} Fn800583D4State;
+} BattleCommandParkMembersTaskState;
 
-typedef struct Fn800583D4Model {
+typedef struct BattleCommandParkMembersTaskModel {
     u8 pad_00[0x30];
     s32 value_30;
-} Fn800583D4Model;
+} BattleCommandParkMembersTaskModel;
 
-typedef struct Fn800583D4Middle {
+typedef struct BattleCommandParkMembersTaskMiddle {
     u8 pad_00[0x10];
-    Fn800583D4Model *model_10;
+    BattleCommandParkMembersTaskModel *model_10;
     u8 pad_14[0x08];
-    Fn800583D4Vec3 vector_1C;
+    BattleCommandParkMembersTaskVec3 vector_1C;
     u8 pad_28[0x04];
     s32 value_2C;
     u8 pad_30[0x1C];
-    Fn800583D4State *state_4C;
-} Fn800583D4Middle;
+    BattleCommandParkMembersTaskState *state_4C;
+} BattleCommandParkMembersTaskMiddle;
 
-typedef struct Fn800583D4Owner {
+typedef struct BattleCommandParkMembersTaskOwner {
     u8 pad_00[0x24];
-    Fn800583D4Middle *middle_24;
-} Fn800583D4Owner;
+    BattleCommandParkMembersTaskMiddle *middle_24;
+} BattleCommandParkMembersTaskOwner;
 
-typedef struct Fn800583D4Resource {
+typedef struct BattleCommandParkMembersTaskResource {
     u8 pad_00[0x54];
     s16 action_54;
     u8 pad_56[0x06];
@@ -48,50 +48,50 @@ typedef struct Fn800583D4Resource {
     u8 pad_5E[0x06];
     s16 threshold_64;
     s16 threshold_66;
-} Fn800583D4Resource;
+} BattleCommandParkMembersTaskResource;
 
-typedef struct Fn800583D4Payload {
+typedef struct BattleCommandParkMembersTaskPayload {
     s16 count_00;
     u8 pad_02[0x02];
-    Fn800583D4Owner *owner_04;
-    Fn800583D4Vec3 vectors_08[4];
+    BattleCommandParkMembersTaskOwner *owner_04;
+    BattleCommandParkMembersTaskVec3 vectors_08[4];
     f32 values_38[4];
     s8 ids_48[4];
-    Fn800583D4Resource *resource_4C;
-} Fn800583D4Payload;
+    BattleCommandParkMembersTaskResource *resource_4C;
+} BattleCommandParkMembersTaskPayload;
 
-typedef struct Fn800583D4Task {
+typedef struct BattleCommandParkMembersTaskTask {
     u8 pad_00[0x18];
     u8 flags_18;
     u8 state_19;
     u8 pad_1A[0x0A];
-    Fn800583D4Payload *payload_24;
-} Fn800583D4Task;
+    BattleCommandParkMembersTaskPayload *payload_24;
+} BattleCommandParkMembersTaskTask;
 
-typedef struct Fn800583D4Globals {
+typedef struct BattleCommandParkMembersTaskGlobals {
     u8 pad_00[0x1C4];
     s32 pending_1C4;
-} Fn800583D4Globals;
+} BattleCommandParkMembersTaskGlobals;
 
-extern Fn800583D4Owner *battle_character_tasks[];
-extern Fn800583D4Globals battle_state;
+extern BattleCommandParkMembersTaskOwner *battle_character_tasks[];
+extern BattleCommandParkMembersTaskGlobals battle_state;
 extern const f32 lbl_80348820;
 
-extern s32 battle_characters_on_opposite_sides(s8 index, Fn800583D4Owner *object);
-extern Fn800583D4Owner *battle_character_find_by_id_or_first(s8 index);
-extern void battle_vector_copy(Fn800583D4Vec3 *src, Fn800583D4Vec3 *dst);
-extern s32 battle_character_start_action_motion(Fn800583D4Owner *object, s16 action, s16 slot);
-extern s16 battle_match_dispatch_list_nodes(Fn800583D4Owner *object, s32 action, s32 slot, s32 value, void *list);
-extern s32 battle_character_restart_looping_motion(Fn800583D4Owner *object);
-extern s32 battle_command_task_abort_check(Fn800583D4Resource *resource, u8 *state);
+extern s32 battle_characters_on_opposite_sides(s8 index, BattleCommandParkMembersTaskOwner *object);
+extern BattleCommandParkMembersTaskOwner *battle_character_find_by_id_or_first(s8 index);
+extern void battle_vector_copy(BattleCommandParkMembersTaskVec3 *src, BattleCommandParkMembersTaskVec3 *dst);
+extern s32 battle_character_start_action_motion(BattleCommandParkMembersTaskOwner *object, s16 action, s16 slot);
+extern s16 battle_match_dispatch_list_nodes(BattleCommandParkMembersTaskOwner *object, s32 action, s32 slot, s32 value, void *list);
+extern s32 battle_character_restart_looping_motion(BattleCommandParkMembersTaskOwner *object);
+extern s32 battle_command_task_abort_check(BattleCommandParkMembersTaskResource *resource, u8 *state);
 
-void battle_command_park_members_task(Fn800583D4Task *task) {
-    Fn800583D4Payload *payload = task->payload_24;
-    Fn800583D4State *state = payload->owner_04->middle_24->state_4C;
+void battle_command_park_members_task(BattleCommandParkMembersTaskTask *task) {
+    BattleCommandParkMembersTaskPayload *payload = task->payload_24;
+    BattleCommandParkMembersTaskState *state = payload->owner_04->middle_24->state_4C;
     s16 i;
     s16 count;
-    Fn800583D4Owner *member;
-    Fn800583D4State *member_state;
+    BattleCommandParkMembersTaskOwner *member;
+    BattleCommandParkMembersTaskState *member_state;
     s16 saved;
 
     switch (task->state_19) {
@@ -124,7 +124,7 @@ void battle_command_park_members_task(Fn800583D4Task *task) {
         saved = 0;
         for (i = 0; i < 4; i++) {
             if (payload->ids_48[i] >= 0) {
-                Fn800583D4Owner *candidate = battle_character_find_by_id_or_first(payload->ids_48[i]);
+                BattleCommandParkMembersTaskOwner *candidate = battle_character_find_by_id_or_first(payload->ids_48[i]);
                 member_state = candidate->middle_24->state_4C;
                 battle_vector_copy(&candidate->middle_24->vector_1C, &payload->vectors_08[i]);
                 payload->values_38[saved] = (f32)candidate->middle_24->value_2C;

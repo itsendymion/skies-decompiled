@@ -1,6 +1,6 @@
 typedef unsigned int u32;
 
-typedef struct Fn801CAD3CRecord {
+typedef struct DrawContextFillDefaultsRecord {
     u32 flags_00;
     int identifier_04;
     u32 value_08;
@@ -8,11 +8,11 @@ typedef struct Fn801CAD3CRecord {
     u32 value_1C;
     u32 value_20;
     u32 value_24;
-} Fn801CAD3CRecord;
+} DrawContextFillDefaultsRecord;
 
 extern const float lbl_8034BCD8;
 
-void draw_context_fill_defaults(int mode, Fn801CAD3CRecord *record) {
+void draw_context_fill_defaults(int mode, DrawContextFillDefaultsRecord *record) {
     record->flags_00 = 0x328;
     if (mode == 0) {
         record->flags_00 |= 0x4;

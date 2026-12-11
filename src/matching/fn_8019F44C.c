@@ -4,49 +4,49 @@ typedef unsigned int u32;
 typedef signed int s32;
 typedef float f32;
 
-typedef struct Fn8019F44CInterpolator {
+typedef struct CardMenuWaitReadAndRestoreInterpolator {
     u8 pad_00[0x28];
     void *value_28;
-} Fn8019F44CInterpolator;
+} CardMenuWaitReadAndRestoreInterpolator;
 
-typedef struct Fn8019F44CResource {
+typedef struct CardMenuWaitReadAndRestoreResource {
     void *inner;
-} Fn8019F44CResource;
+} CardMenuWaitReadAndRestoreResource;
 
-typedef struct Fn8019F44CRecord {
+typedef struct CardMenuWaitReadAndRestoreRecord {
     u8 pad_00[0x20];
     s32 state_20;
     u8 pad_24[8];
-} Fn8019F44CRecord;
+} CardMenuWaitReadAndRestoreRecord;
 
-typedef struct Fn8019F44CHeader {
+typedef struct CardMenuWaitReadAndRestoreHeader {
     u8 pad_00[4];
     u8 mode_04;
     u8 pad_05[2];
     u8 index_07;
-} Fn8019F44CHeader;
+} CardMenuWaitReadAndRestoreHeader;
 
-typedef struct Fn8019F44CPayload {
+typedef struct CardMenuWaitReadAndRestorePayload {
     union {
-        Fn8019F44CHeader header;
-        Fn8019F44CRecord records[10];
+        CardMenuWaitReadAndRestoreHeader header;
+        CardMenuWaitReadAndRestoreRecord records[10];
     };
     u8 pad_1B8[0x58];
-    Fn8019F44CInterpolator *interpolator_210;
+    CardMenuWaitReadAndRestoreInterpolator *interpolator_210;
     u8 pad_210[0x0C];
-    Fn8019F44CInterpolator *interpolator_220;
-    Fn8019F44CInterpolator *interpolator_224;
+    CardMenuWaitReadAndRestoreInterpolator *interpolator_220;
+    CardMenuWaitReadAndRestoreInterpolator *interpolator_224;
     u8 pad_228[0x30];
-    Fn8019F44CResource *resource_258;
+    CardMenuWaitReadAndRestoreResource *resource_258;
     s32 slot_25C[16];
-} Fn8019F44CPayload;
+} CardMenuWaitReadAndRestorePayload;
 
-typedef struct Fn8019F44CObject {
+typedef struct CardMenuWaitReadAndRestoreObject {
     u8 pad_00[0x19];
     u8 state_19;
     u8 pad_1A[0x0A];
-    Fn8019F44CPayload *payload_24;
-} Fn8019F44CObject;
+    CardMenuWaitReadAndRestorePayload *payload_24;
+} CardMenuWaitReadAndRestoreObject;
 
 extern u8 lbl_803081CC[];
 extern const f32 lbl_8034B64C;
@@ -54,20 +54,20 @@ extern const f32 lbl_8034B650;
 extern s32 card_write_in_progress;
 extern s32 lbl_803475E0;
 
-extern s32 memory_card_private_state(u8 mode, Fn8019F44CObject *object);
-extern void save_object_set_progress(Fn8019F44CObject *object, u32 arg0, u32 arg1);
+extern s32 memory_card_private_state(u8 mode, CardMenuWaitReadAndRestoreObject *object);
+extern void save_object_set_progress(CardMenuWaitReadAndRestoreObject *object, u32 arg0, u32 arg1);
 extern s32 save_checksum_words(const void *data, u32 size);
 extern void save_restore_game_from_image(void *data);
 extern s32 memory_card_map_status(s32 value);
-extern void memory_card_free_descriptor_buffer(Fn8019F44CResource *resource);
-extern void save_display_fade_create(Fn8019F44CObject *object, u32 mode);
-extern void card_menu_set_help_text(Fn8019F44CObject *object, u8 index);
+extern void memory_card_free_descriptor_buffer(CardMenuWaitReadAndRestoreResource *resource);
+extern void save_display_fade_create(CardMenuWaitReadAndRestoreObject *object, u32 mode);
+extern void card_menu_set_help_text(CardMenuWaitReadAndRestoreObject *object, u8 index);
 extern void menu_sound_play(u32 index);
 extern void panel_record_set_animation_state(void *target, u16 value, u16 arg2);
 extern void panel_record_start_transition(void *target, u16 duration, u16 target_id,
                         f32 value);
 
-void card_menu_wait_read_and_restore(Fn8019F44CObject *object) {
+void card_menu_wait_read_and_restore(CardMenuWaitReadAndRestoreObject *object) {
     int finish = 0;
     int special = 0;
     int result;

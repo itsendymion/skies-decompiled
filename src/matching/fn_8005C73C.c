@@ -5,39 +5,39 @@ typedef unsigned char u8;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn8005C73CVec3 {
+typedef struct BattleCommandMagicHaichiTaskVec3 {
     f32 x;
     f32 y;
     f32 z;
-} Fn8005C73CVec3;
+} BattleCommandMagicHaichiTaskVec3;
 
-typedef struct Fn8005C73CContext {
+typedef struct BattleCommandMagicHaichiTaskContext {
     s32 value_00;
     s32 value_04;
     s32 value_08;
-} Fn8005C73CContext;
+} BattleCommandMagicHaichiTaskContext;
 
-typedef struct Fn8005C73CState {
+typedef struct BattleCommandMagicHaichiTaskState {
     s8 index_00;
     u8 pad_01[0xEF];
     u32 flags_F0;
-} Fn8005C73CState;
+} BattleCommandMagicHaichiTaskState;
 
-typedef struct Fn8005C73CMiddle {
+typedef struct BattleCommandMagicHaichiTaskMiddle {
     u8 pad_00[0x1C];
-    Fn8005C73CVec3 vector_1C;
+    BattleCommandMagicHaichiTaskVec3 vector_1C;
     u8 pad_28[0x04];
     s32 value_2C;
     u8 pad_30[0x1C];
-    Fn8005C73CState *state_4C;
-} Fn8005C73CMiddle;
+    BattleCommandMagicHaichiTaskState *state_4C;
+} BattleCommandMagicHaichiTaskMiddle;
 
-typedef struct Fn8005C73COwner {
+typedef struct BattleCommandMagicHaichiTaskOwner {
     u8 pad_00[0x24];
-    Fn8005C73CMiddle *middle_24;
-} Fn8005C73COwner;
+    BattleCommandMagicHaichiTaskMiddle *middle_24;
+} BattleCommandMagicHaichiTaskOwner;
 
-typedef struct Fn8005C73CResource {
+typedef struct BattleCommandMagicHaichiTaskResource {
     u8 pad_00[0x14];
     u32 flags_14;
     s16 threshold_18;
@@ -45,53 +45,53 @@ typedef struct Fn8005C73CResource {
     f32 value_1C;
     f32 value_20;
     s8 count_24;
-} Fn8005C73CResource;
+} BattleCommandMagicHaichiTaskResource;
 
-typedef struct Fn8005C73CPayload {
+typedef struct BattleCommandMagicHaichiTaskPayload {
     s16 count_00;
     u8 pad_02[0x02];
-    Fn8005C73COwner *owner_04;
+    BattleCommandMagicHaichiTaskOwner *owner_04;
     s8 ids_08[8];
-    Fn8005C73CVec3 vectors_10[8];
+    BattleCommandMagicHaichiTaskVec3 vectors_10[8];
     s32 values_70[8];
-    Fn8005C73CResource *resource_90;
-} Fn8005C73CPayload;
+    BattleCommandMagicHaichiTaskResource *resource_90;
+} BattleCommandMagicHaichiTaskPayload;
 
-typedef struct Fn8005C73CTask {
+typedef struct BattleCommandMagicHaichiTaskTask {
     u8 pad_00[0x18];
     u8 flags_18;
     u8 state_19;
     u8 pad_1A[0x0A];
-    Fn8005C73CPayload *payload_24;
-} Fn8005C73CTask;
+    BattleCommandMagicHaichiTaskPayload *payload_24;
+} BattleCommandMagicHaichiTaskTask;
 
-typedef struct Fn8005C73CGlobals {
+typedef struct BattleCommandMagicHaichiTaskGlobals {
     u8 pad_00[0x1C4];
     s32 pending_1C4;
-} Fn8005C73CGlobals;
+} BattleCommandMagicHaichiTaskGlobals;
 
-extern Fn8005C73COwner *battle_character_tasks[12];
-extern Fn8005C73CGlobals battle_state;
+extern BattleCommandMagicHaichiTaskOwner *battle_character_tasks[12];
+extern BattleCommandMagicHaichiTaskGlobals battle_state;
 extern const f32 lbl_80348830;
 extern const f32 lbl_80348820;
 
-extern s32 battle_characters_on_opposite_sides(s8 index, Fn8005C73COwner *owner);
-extern Fn8005C73COwner *battle_character_resolve_partner(Fn8005C73COwner *owner);
-extern Fn8005C73COwner *battle_character_find_by_id_or_first(s8 index);
-extern void vector_z_rotate_by_mode(Fn8005C73CVec3 *value, s8 mode, f32 x, f32 z, f32 y);
-extern void battle_object_local_to_world(Fn8005C73CVec3 *input, Fn8005C73CVec3 *output,
-                         Fn8005C73COwner *owner);
-extern void battle_vector_copy(Fn8005C73CVec3 *src, Fn8005C73CVec3 *dst);
-extern void direction_angles_from_b_to_a(void *arg0, Fn8005C73CVec3 *arg1,
-                        Fn8005C73CVec3 *arg2);
-extern void battle_command_task_abort_check(Fn8005C73CResource *resource, u8 *state);
+extern s32 battle_characters_on_opposite_sides(s8 index, BattleCommandMagicHaichiTaskOwner *owner);
+extern BattleCommandMagicHaichiTaskOwner *battle_character_resolve_partner(BattleCommandMagicHaichiTaskOwner *owner);
+extern BattleCommandMagicHaichiTaskOwner *battle_character_find_by_id_or_first(s8 index);
+extern void vector_z_rotate_by_mode(BattleCommandMagicHaichiTaskVec3 *value, s8 mode, f32 x, f32 z, f32 y);
+extern void battle_object_local_to_world(BattleCommandMagicHaichiTaskVec3 *input, BattleCommandMagicHaichiTaskVec3 *output,
+                         BattleCommandMagicHaichiTaskOwner *owner);
+extern void battle_vector_copy(BattleCommandMagicHaichiTaskVec3 *src, BattleCommandMagicHaichiTaskVec3 *dst);
+extern void direction_angles_from_b_to_a(void *arg0, BattleCommandMagicHaichiTaskVec3 *arg1,
+                        BattleCommandMagicHaichiTaskVec3 *arg2);
+extern void battle_command_task_abort_check(BattleCommandMagicHaichiTaskResource *resource, u8 *state);
 
-void battle_command_magic_haichi_task(Fn8005C73CTask *task) {
-    Fn8005C73CTask *self = task;
-    Fn8005C73CPayload *payload = task->payload_24;
-    Fn8005C73CMiddle *middle = payload->owner_04->middle_24;
-    Fn8005C73CState *state = middle->state_4C;
-    Fn8005C73CState *candidate_state;
+void battle_command_magic_haichi_task(BattleCommandMagicHaichiTaskTask *task) {
+    BattleCommandMagicHaichiTaskTask *self = task;
+    BattleCommandMagicHaichiTaskPayload *payload = task->payload_24;
+    BattleCommandMagicHaichiTaskMiddle *middle = payload->owner_04->middle_24;
+    BattleCommandMagicHaichiTaskState *state = middle->state_4C;
+    BattleCommandMagicHaichiTaskState *candidate_state;
     s16 i;
     s16 count = 0;
 
@@ -106,7 +106,7 @@ void battle_command_magic_haichi_task(Fn8005C73CTask *task) {
         payload->ids_08[6] = -1;
         payload->ids_08[7] = -1;
         for (i = 0; i < 12; i++) {
-            Fn8005C73COwner *candidate = battle_character_tasks[i];
+            BattleCommandMagicHaichiTaskOwner *candidate = battle_character_tasks[i];
             if (candidate != 0) {
                 candidate_state = candidate->middle_24->state_4C;
                 if (state->index_00 != candidate_state->index_00) {
@@ -133,12 +133,12 @@ void battle_command_magic_haichi_task(Fn8005C73CTask *task) {
         break;
 
     case 1: {
-        Fn8005C73CVec3 delta;
-        Fn8005C73CVec3 transformed;
-        Fn8005C73CContext context;
-        Fn8005C73CVec3 source;
+        BattleCommandMagicHaichiTaskVec3 delta;
+        BattleCommandMagicHaichiTaskVec3 transformed;
+        BattleCommandMagicHaichiTaskContext context;
+        BattleCommandMagicHaichiTaskVec3 source;
         s32 selected_value;
-        Fn8005C73COwner *selected;
+        BattleCommandMagicHaichiTaskOwner *selected;
         f32 step;
 
         if (payload->count_00 < payload->resource_90->threshold_18) {
@@ -154,7 +154,7 @@ void battle_command_magic_haichi_task(Fn8005C73CTask *task) {
         selected_value = selected->middle_24->value_2C;
         for (i = 0; i < 8; i++) {
             if (payload->ids_08[i] >= 0) {
-                Fn8005C73COwner *candidate = battle_character_find_by_id_or_first(payload->ids_08[i]);
+                BattleCommandMagicHaichiTaskOwner *candidate = battle_character_find_by_id_or_first(payload->ids_08[i]);
                 candidate_state = candidate->middle_24->state_4C;
                 battle_vector_copy(&candidate->middle_24->vector_1C,
                             &payload->vectors_10[i]);
@@ -185,7 +185,7 @@ void battle_command_magic_haichi_task(Fn8005C73CTask *task) {
         if (payload->count_00 == payload->resource_90->threshold_1A) {
             for (i = 0; i < 8; i++) {
                 if (payload->ids_08[i] >= 0) {
-                    Fn8005C73COwner *candidate = battle_character_find_by_id_or_first(payload->ids_08[i]);
+                    BattleCommandMagicHaichiTaskOwner *candidate = battle_character_find_by_id_or_first(payload->ids_08[i]);
                     candidate_state = candidate->middle_24->state_4C;
                     battle_vector_copy(&payload->vectors_10[i],
                                 &candidate->middle_24->vector_1C);

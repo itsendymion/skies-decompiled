@@ -2,7 +2,7 @@ typedef signed char s8;
 typedef signed short s16;
 typedef unsigned char u8;
 
-typedef struct Fn8005A694ResourceEntry {
+typedef struct BattleCommandNodeColourAnimationTaskResourceEntry {
     u8 id;
     u8 pad_01[0x05];
     s16 flags;
@@ -10,60 +10,60 @@ typedef struct Fn8005A694ResourceEntry {
     s16 index;
     s16 first;
     s16 second;
-} Fn8005A694ResourceEntry;
+} BattleCommandNodeColourAnimationTaskResourceEntry;
 
-typedef struct Fn8005A694ResourceState {
+typedef struct BattleCommandNodeColourAnimationTaskResourceState {
     u8 id;
     u8 pad_01[0x153];
     u8 *target_base;
-} Fn8005A694ResourceState;
+} BattleCommandNodeColourAnimationTaskResourceState;
 
-typedef struct Fn8005A694ResourceGroup {
+typedef struct BattleCommandNodeColourAnimationTaskResourceGroup {
     u8 pad_00[0x4C];
-    Fn8005A694ResourceState *state;
-} Fn8005A694ResourceGroup;
+    BattleCommandNodeColourAnimationTaskResourceState *state;
+} BattleCommandNodeColourAnimationTaskResourceGroup;
 
-typedef struct Fn8005A694Context {
+typedef struct BattleCommandNodeColourAnimationTaskContext {
     u8 pad_00[0x24];
-    Fn8005A694ResourceGroup *group;
-} Fn8005A694Context;
+    BattleCommandNodeColourAnimationTaskResourceGroup *group;
+} BattleCommandNodeColourAnimationTaskContext;
 
-typedef struct Fn8005A694Payload {
+typedef struct BattleCommandNodeColourAnimationTaskPayload {
     s8 id;
     u8 pad_01[0x03];
-    Fn8005A694Context *context;
+    BattleCommandNodeColourAnimationTaskContext *context;
     u8 *target;
-    Fn8005A694ResourceEntry *entry;
-} Fn8005A694Payload;
+    BattleCommandNodeColourAnimationTaskResourceEntry *entry;
+} BattleCommandNodeColourAnimationTaskPayload;
 
-typedef struct Fn8005A694Task {
+typedef struct BattleCommandNodeColourAnimationTaskTask {
     u8 pad_00[0x18];
     u8 flags;
     u8 state;
     u8 pad_1A[0x0A];
-    Fn8005A694Payload *payload;
-} Fn8005A694Task;
+    BattleCommandNodeColourAnimationTaskPayload *payload;
+} BattleCommandNodeColourAnimationTaskTask;
 
-typedef struct Fn8005A694Globals {
+typedef struct BattleCommandNodeColourAnimationTaskGlobals {
     u8 pad_00[0x1C4];
     int pending;
-} Fn8005A694Globals;
+} BattleCommandNodeColourAnimationTaskGlobals;
 
-extern Fn8005A694Globals battle_state;
+extern BattleCommandNodeColourAnimationTaskGlobals battle_state;
 
 extern int battle_character_exists(int value);
-extern void battle_command_task_abort_check(Fn8005A694ResourceEntry *entry, u8 *state);
+extern void battle_command_task_abort_check(BattleCommandNodeColourAnimationTaskResourceEntry *entry, u8 *state);
 extern void chunk_edit_set_texture_flags_list(void *target, int mode);
 extern void chunk_edit_first_drawable_chunk(void *target, void *payload, int mode);
 
-void battle_command_node_colour_animation_task(Fn8005A694Task *task) {
-    Fn8005A694Payload *payload = task->payload;
+void battle_command_node_colour_animation_task(BattleCommandNodeColourAnimationTaskTask *task) {
+    BattleCommandNodeColourAnimationTaskPayload *payload = task->payload;
 
     switch (task->state) {
     case 0: {
-        Fn8005A694Context *context = payload->context;
-        Fn8005A694ResourceEntry *entry = payload->entry;
-        Fn8005A694ResourceState *state = context->group->state;
+        BattleCommandNodeColourAnimationTaskContext *context = payload->context;
+        BattleCommandNodeColourAnimationTaskResourceEntry *entry = payload->entry;
+        BattleCommandNodeColourAnimationTaskResourceState *state = context->group->state;
 
         payload->target = state->target_base + entry->index * 0x34;
         chunk_edit_set_texture_flags_list(payload->target, 0);

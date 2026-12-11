@@ -2,31 +2,31 @@ typedef signed short s16;
 typedef signed int s32;
 typedef unsigned char u8;
 
-typedef struct Fn80147CC8Side {
+typedef struct ShipCardScoreClashSide {
     char pad_00[0x24];
     s16 strength_24;
-} Fn80147CC8Side;
+} ShipCardScoreClashSide;
 
-typedef struct Fn80147CC8Row {
+typedef struct ShipCardScoreClashRow {
     char pad_00[0x20];
-    Fn80147CC8Side *left_20;
-    Fn80147CC8Side *right_24;
+    ShipCardScoreClashSide *left_20;
+    ShipCardScoreClashSide *right_24;
     char pad_28[0x01];
     u8 flags_29;
-} Fn80147CC8Row;
+} ShipCardScoreClashRow;
 
-typedef struct Fn80147CC8Object {
+typedef struct ShipCardScoreClashObject {
     char pad_00[0x04];
     s16 kind_04;
-} Fn80147CC8Object;
+} ShipCardScoreClashObject;
 
-extern Fn80147CC8Row *ship_battle_table;
+extern ShipCardScoreClashRow *ship_battle_table;
 
 extern s32 game_rand(void);
 
-s16 ship_card_score_clash(Fn80147CC8Object *object)
+s16 ship_card_score_clash(ShipCardScoreClashObject *object)
 {
-    Fn80147CC8Row *row;
+    ShipCardScoreClashRow *row;
     s32 result;
     s32 left;
     s32 right;

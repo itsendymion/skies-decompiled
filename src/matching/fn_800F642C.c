@@ -11,24 +11,24 @@ typedef struct Vec3f {
     f32 z;
 } Vec3f;
 
-typedef struct Fn800F642CAnimList {
+typedef struct RoamingActorMachineAnimList {
     s32 count;
     void *entries[1];
-} Fn800F642CAnimList;
+} RoamingActorMachineAnimList;
 
-typedef struct Fn800F642CState {
+typedef struct RoamingActorMachineState {
     u8 pad_00[0x38];
     u32 busy_38;
-} Fn800F642CState;
+} RoamingActorMachineState;
 
-typedef struct Fn800F642CController {
+typedef struct RoamingActorMachineController {
     u8 pad_00[0x10];
-    Fn800F642CState *state_10;
+    RoamingActorMachineState *state_10;
     u8 pad_14[0x08];
-    Fn800F642CAnimList *anims_1C;
-} Fn800F642CController;
+    RoamingActorMachineAnimList *anims_1C;
+} RoamingActorMachineController;
 
-typedef struct Fn800F642CObject {
+typedef struct RoamingActorMachineObject {
     u8 pad_000[0x38];
     Vec3f position_38;
     s32 rotation_44[3];
@@ -54,7 +54,7 @@ typedef struct Fn800F642CObject {
     u8 pad_19C[0x1C];
     void *collision_1B8;
     u8 pad_1BC[0x0C];
-    Fn800F642CController *controller_1C8;
+    RoamingActorMachineController *controller_1C8;
     u8 pad_1CC[0x32];
     s16 timer_1FE;
     s16 timer_200;
@@ -64,7 +64,7 @@ typedef struct Fn800F642CObject {
     u8 return_state_21D;
     u8 pad_21E[0x36];
     f32 value_254;
-} Fn800F642CObject;
+} RoamingActorMachineObject;
 
 extern u32 roaming_actor_walk_angles[3];
 extern Vec3f lbl_802B221C;
@@ -72,25 +72,25 @@ extern f32 lbl_80349A28;
 extern f32 lbl_80349A2C;
 extern f32 lbl_80349A50;
 
-extern s32 controller_table_nonempty(Fn800F642CObject *object);
-extern s32 route_parameter_count_at_least(Fn800F642CObject *object, s32 value);
-extern void follower_place_beside_ship(Fn800F642CObject *object);
-extern void route_object_draw_by_state(Fn800F642CObject *object);
-extern void route_object_draw_with_textures(Fn800F642CObject *object);
-extern void route_object_draw_plain_wrapped(Fn800F642CObject *object);
-extern void actor_record_motion_restart(Fn800F642CObject *object, u32 index);
+extern s32 controller_table_nonempty(RoamingActorMachineObject *object);
+extern s32 route_parameter_count_at_least(RoamingActorMachineObject *object, s32 value);
+extern void follower_place_beside_ship(RoamingActorMachineObject *object);
+extern void route_object_draw_by_state(RoamingActorMachineObject *object);
+extern void route_object_draw_with_textures(RoamingActorMachineObject *object);
+extern void route_object_draw_plain_wrapped(RoamingActorMachineObject *object);
+extern void actor_record_motion_restart(RoamingActorMachineObject *object, u32 index);
 extern void menu_rotate_length_vector(u32 *arg0, Vec3f *velocity, f32 speed);
-extern void actor_publish_collision_transform(Fn800F642CObject *object);
-extern s32 route_actor_probe_move(Fn800F642CObject *object, s32 *rotation, Vec3f *direction);
-extern s16 route_actor_choose_move_retreat(Fn800F642CObject *object, s32 blocked);
-extern s16 route_actor_choose_move(Fn800F642CObject *object, s32 blocked);
-extern s16 roaming_actor_choose_move(Fn800F642CObject *object, s32 blocked);
+extern void actor_publish_collision_transform(RoamingActorMachineObject *object);
+extern s32 route_actor_probe_move(RoamingActorMachineObject *object, s32 *rotation, Vec3f *direction);
+extern s16 route_actor_choose_move_retreat(RoamingActorMachineObject *object, s32 blocked);
+extern s16 route_actor_choose_move(RoamingActorMachineObject *object, s32 blocked);
+extern s16 roaming_actor_choose_move(RoamingActorMachineObject *object, s32 blocked);
 extern int ground_floor_position(Vec3f *position, void *collision);
-extern void route_actor_begin_height_move(Fn800F642CObject *object, s32 target, s32 speed, f32 *previous);
+extern void route_actor_begin_height_move(RoamingActorMachineObject *object, s32 target, s32 speed, f32 *previous);
 extern int game_rand(void);
 extern int fn_8025A1A4(float value);
 
-static inline s32 is_ready(Fn800F642CObject *object)
+static inline s32 is_ready(RoamingActorMachineObject *object)
 {
     s32 ready = 0;
 
@@ -100,7 +100,7 @@ static inline s32 is_ready(Fn800F642CObject *object)
     return ready;
 }
 
-static inline void play_idle(Fn800F642CObject *object)
+static inline void play_idle(RoamingActorMachineObject *object)
 {
     if (object != 0) {
         follower_place_beside_ship(object);
@@ -108,7 +108,7 @@ static inline void play_idle(Fn800F642CObject *object)
     }
 }
 
-static inline void play_move(Fn800F642CObject *object)
+static inline void play_move(RoamingActorMachineObject *object)
 {
     if (object != 0) {
         follower_place_beside_ship(object);
@@ -116,7 +116,7 @@ static inline void play_move(Fn800F642CObject *object)
     }
 }
 
-static inline void animate(Fn800F642CObject *object)
+static inline void animate(RoamingActorMachineObject *object)
 {
     if (object != 0) {
         if (route_parameter_count_at_least(object, 14) != 0 && object->controller_1C8->state_10->busy_38 == 0) {
@@ -127,7 +127,7 @@ static inline void animate(Fn800F642CObject *object)
     }
 }
 
-static inline void set_anim(Fn800F642CObject *object, u8 anim)
+static inline void set_anim(RoamingActorMachineObject *object, u8 anim)
 {
     if (object != 0 && anim != object->anim_170 && object != 0) {
         object->anim_170 = anim;
@@ -135,7 +135,7 @@ static inline void set_anim(Fn800F642CObject *object, u8 anim)
     }
 }
 
-static inline void set_velocity(Fn800F642CObject *object, u32 *direction)
+static inline void set_velocity(RoamingActorMachineObject *object, u32 *direction)
 {
     if (object != 0 && direction != 0) {
         menu_rotate_length_vector(direction, &object->velocity_5C, object->speed_164);
@@ -143,7 +143,7 @@ static inline void set_velocity(Fn800F642CObject *object, u32 *direction)
     }
 }
 
-static inline void aim(Fn800F642CObject *object, u32 target)
+static inline void aim(RoamingActorMachineObject *object, u32 target)
 {
     if (object != 0) {
         roaming_actor_walk_angles[1] = target;
@@ -151,7 +151,7 @@ static inline void aim(Fn800F642CObject *object, u32 target)
     }
 }
 
-static inline u8 idle_anim(Fn800F642CObject *object)
+static inline u8 idle_anim(RoamingActorMachineObject *object)
 {
     u8 anim = 1;
 
@@ -161,7 +161,7 @@ static inline u8 idle_anim(Fn800F642CObject *object)
     return anim;
 }
 
-static inline void halt(Fn800F642CObject *object)
+static inline void halt(RoamingActorMachineObject *object)
 {
     if (object != 0) {
         set_anim(object, idle_anim(object));
@@ -176,7 +176,7 @@ static inline void halt(Fn800F642CObject *object)
     }
 }
 
-static inline void turn_to(Fn800F642CObject *object, u32 target)
+static inline void turn_to(RoamingActorMachineObject *object, u32 target)
 {
     if (object != 0) {
         route_actor_begin_height_move(object, target, 0x888, &object->value_254);
@@ -184,7 +184,7 @@ static inline void turn_to(Fn800F642CObject *object, u32 target)
     }
 }
 
-static inline void save_position(Fn800F642CObject *object)
+static inline void save_position(RoamingActorMachineObject *object)
 {
     object->saved_104.x = object->position_38.x;
     object->saved_104.y = object->position_38.y;
@@ -198,7 +198,7 @@ static inline void collide(Vec3f *position, void *collision)
     }
 }
 
-static inline void count_down(Fn800F642CObject *object)
+static inline void count_down(RoamingActorMachineObject *object)
 {
     if (object != 0) {
         s32 timer;
@@ -215,7 +215,7 @@ static inline void count_down(Fn800F642CObject *object)
     }
 }
 
-static inline void advance_rotation(Fn800F642CObject *object, s32 *done)
+static inline void advance_rotation(RoamingActorMachineObject *object, s32 *done)
 {
     if (object != 0) {
         s16 remaining;
@@ -233,7 +233,7 @@ static inline void advance_rotation(Fn800F642CObject *object, s32 *done)
     actor_publish_collision_transform(object);
 }
 
-static inline void slow_turn(Fn800F642CObject *object)
+static inline void slow_turn(RoamingActorMachineObject *object)
 {
     if (object != 0 && object->turn_6C != 0) {
         s32 turn = object->turn_6C;
@@ -255,9 +255,9 @@ static inline void slow_turn(Fn800F642CObject *object)
         (field) = value; \
     } while (0)
 
-void roaming_actor_machine(Fn800F642CObject *arg)
+void roaming_actor_machine(RoamingActorMachineObject *arg)
 {
-    Fn800F642CObject *object = arg;
+    RoamingActorMachineObject *object = arg;
     f32 previous;
     s32 moved;
 
@@ -488,7 +488,7 @@ void roaming_actor_machine(Fn800F642CObject *arg)
                 s32 available = limit > 5 ? 5 : limit;
                 if (available > 0) {
                     u8 *list;
-                    Fn800F642CController *controller;
+                    RoamingActorMachineController *controller;
                     s32 last;
                     u8 index;
 

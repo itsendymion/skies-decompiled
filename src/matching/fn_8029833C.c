@@ -2,7 +2,7 @@
 typedef signed int s32;
 typedef unsigned int u32;
 
-typedef struct Fn8029833CSlot {
+typedef struct RenderTextureInstallSlotTableSlot {
     u32 handle;
     u32 field04;
     u32 field08;
@@ -14,12 +14,12 @@ typedef struct Fn8029833CSlot {
     u32 field20;
     unsigned char pad24[0x20];
     u32 field44;
-} Fn8029833CSlot;
+} RenderTextureInstallSlotTableSlot;
 
 extern s32 texture_slot_count;
-extern Fn8029833CSlot *texture_slot_table;
+extern RenderTextureInstallSlotTableSlot *texture_slot_table;
 
-void render_texture_install_slot_table(Fn8029833CSlot *slots, s32 count)
+void render_texture_install_slot_table(RenderTextureInstallSlotTableSlot *slots, s32 count)
 {
     s32 i;
 

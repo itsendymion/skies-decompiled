@@ -1,27 +1,27 @@
 typedef signed int s32;
 typedef float f32;
 
-typedef struct RouteAnimState80105660 RouteAnimState80105660;
-typedef struct RouteControllerRecord80105660 RouteControllerRecord80105660;
-typedef struct RouteController80105660 RouteController80105660;
-typedef struct RouteObject80105660 RouteObject80105660;
+typedef struct RouteActorAnimatedPauseStepRouteAnimState RouteActorAnimatedPauseStepRouteAnimState;
+typedef struct RouteActorAnimatedPauseStepRouteControllerRecord RouteActorAnimatedPauseStepRouteControllerRecord;
+typedef struct RouteActorAnimatedPauseStepRouteController RouteActorAnimatedPauseStepRouteController;
+typedef struct RouteActorAnimatedPauseStepRouteObject RouteActorAnimatedPauseStepRouteObject;
 
-struct RouteAnimState80105660 {
+struct RouteActorAnimatedPauseStepRouteAnimState {
     char pad_00[0x8];
     s32 wrapped_08;
 };
 
-struct RouteControllerRecord80105660 {
+struct RouteActorAnimatedPauseStepRouteControllerRecord {
     char pad_00[0x50];
     s32 state_50;
 };
 
-struct RouteController80105660 {
+struct RouteActorAnimatedPauseStepRouteController {
     char pad_00[0x10];
-    RouteControllerRecord80105660* record_10;
+    RouteActorAnimatedPauseStepRouteControllerRecord* record_10;
 };
 
-struct RouteObject80105660 {
+struct RouteActorAnimatedPauseStepRouteObject {
     char pad_000[0xE8];
     void* resource_E8;
     char pad_0EC[0x94];
@@ -31,18 +31,18 @@ struct RouteObject80105660 {
     char pad_194[0x4];
     s32 wrapped_198;
     char pad_19C[0x14];
-    RouteAnimState80105660* anim_1B0;
+    RouteActorAnimatedPauseStepRouteAnimState* anim_1B0;
     char pad_1B4[0x14];
-    RouteController80105660* controller_1C8;
+    RouteActorAnimatedPauseStepRouteController* controller_1C8;
 };
 
-extern s32 script_actor_step(RouteObject80105660* route);
-extern s32 route_parameter_count_at_least(RouteObject80105660* route, s32 threshold);
-extern s32 route_parameter_count_above(RouteObject80105660* route, s32 threshold);
-extern s32 route_update_detailed_draw_and_advance(RouteObject80105660* route);
-extern s32 route_update_detailed_draw_and_animate(RouteObject80105660* route);
+extern s32 script_actor_step(RouteActorAnimatedPauseStepRouteObject* route);
+extern s32 route_parameter_count_at_least(RouteActorAnimatedPauseStepRouteObject* route, s32 threshold);
+extern s32 route_parameter_count_above(RouteActorAnimatedPauseStepRouteObject* route, s32 threshold);
+extern s32 route_update_detailed_draw_and_advance(RouteActorAnimatedPauseStepRouteObject* route);
+extern s32 route_update_detailed_draw_and_animate(RouteActorAnimatedPauseStepRouteObject* route);
 
-s32 route_actor_animated_pause_step(RouteObject80105660* route)
+s32 route_actor_animated_pause_step(RouteActorAnimatedPauseStepRouteObject* route)
 {
     s32 state;
     s32 condition;

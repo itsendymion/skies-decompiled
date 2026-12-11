@@ -1,18 +1,18 @@
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn801D52F4Resource {
+typedef struct SpriteGroupEmitPartyWindowResource {
     unsigned char pad_00[0x20];
     void *resource_20;
-} Fn801D52F4Resource;
+} SpriteGroupEmitPartyWindowResource;
 
-typedef struct Fn801D52F4Owner {
+typedef struct SpriteGroupEmitPartyWindowOwner {
     unsigned char pad_00[4];
-    Fn801D52F4Resource *resource_04;
-} Fn801D52F4Owner;
+    SpriteGroupEmitPartyWindowResource *resource_04;
+} SpriteGroupEmitPartyWindowOwner;
 
 extern const f32 lbl_8034BDC0;
-extern Fn801D52F4Owner *party_window_sprite_model;
+extern SpriteGroupEmitPartyWindowOwner *party_window_sprite_model;
 
 extern void sprite_group_emit_to_ring_logo(void *arg0, u32 arg1, u32 arg2,
                         f32 value0, f32 value1, f32 value2, f32 value3,

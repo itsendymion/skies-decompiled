@@ -5,42 +5,42 @@ typedef unsigned int u32;
 typedef unsigned char u8;
 typedef float f32;
 
-typedef struct Fn8021C0BCContext {
+typedef struct StatusWindowDrawNumberStripContext {
     u32 words[10];
-} Fn8021C0BCContext;
+} StatusWindowDrawNumberStripContext;
 
-typedef struct Fn8021C0BCResource {
+typedef struct StatusWindowDrawNumberStripResource {
     void *entries;
     u32 count;
-} Fn8021C0BCResource;
+} StatusWindowDrawNumberStripResource;
 
-typedef struct Fn8021C0BCVertex {
+typedef struct StatusWindowDrawNumberStripVertex {
     f32 x;
     f32 y;
     f32 z;
     f32 u;
     f32 v;
     u32 color;
-} Fn8021C0BCVertex;
+} StatusWindowDrawNumberStripVertex;
 
 extern const f32 lbl_8034C428;
 extern const f32 lbl_8034C42C;
 extern const f32 lbl_8034C430;
 
-extern void draw_context_init_default(Fn8021C0BCContext *context);
-extern int draw_context_push(const Fn8021C0BCContext *context);
+extern void draw_context_init_default(StatusWindowDrawNumberStripContext *context);
+extern int draw_context_push(const StatusWindowDrawNumberStripContext *context);
 extern void render_texture_select_list(void *resource);
 extern void render_texture_bind_current_list(int index);
 extern f32 screen_depth_map_range(f32 value);
-extern void primitive_textured_strip_2d(Fn8021C0BCVertex *vertices, int count, int mode);
+extern void primitive_textured_strip_2d(StatusWindowDrawNumberStripVertex *vertices, int count, int mode);
 extern void draw_context_pop(int mode);
 
-void status_window_draw_number_strip(s16 x, s16 y, Fn8021C0BCResource *resource, s16 index, int alternate, u8 alpha, f32 depth)
+void status_window_draw_number_strip(s16 x, s16 y, StatusWindowDrawNumberStripResource *resource, s16 index, int alternate, u8 alpha, f32 depth)
 {
-    Fn8021C0BCContext context;
-    Fn8021C0BCVertex vertices[4];
+    StatusWindowDrawNumberStripContext context;
+    StatusWindowDrawNumberStripVertex vertices[4];
     s32 i;
-    Fn8021C0BCVertex *vertex;
+    StatusWindowDrawNumberStripVertex *vertex;
     u32 color;
     f32 bottom;
 

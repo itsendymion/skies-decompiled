@@ -2,12 +2,12 @@ typedef signed char s8;
 typedef unsigned char u8;
 typedef unsigned int u32;
 
-typedef struct Fn80181D94Node {
+typedef struct ItemUseScreenResetSelectionNode {
     u8 pad_00[0x24];
     u8 *payload_24;
-} Fn80181D94Node;
+} ItemUseScreenResetSelectionNode;
 
-typedef struct Fn80181D94State {
+typedef struct ItemUseScreenResetSelectionState {
     u32 flags_00;
     u8 pad_04[0x10];
     u32 selected_14;
@@ -19,9 +19,9 @@ typedef struct Fn80181D94State {
     int query_result_4C;
     u8 pad_50[0x1C];
     u32 mode_6C;
-} Fn80181D94State;
+} ItemUseScreenResetSelectionState;
 
-typedef struct Fn80181D94Query {
+typedef struct ItemUseScreenResetSelectionQuery {
     int field_00;
     int result_04;
     u8 field_08;
@@ -29,33 +29,33 @@ typedef struct Fn80181D94Query {
     s8 result_0A;
     u8 field_0B;
     u8 mode0_output[0x80];
-} Fn80181D94Query;
+} ItemUseScreenResetSelectionQuery;
 
-typedef struct Fn80181D94Record {
+typedef struct ItemUseScreenResetSelectionRecord {
     u8 pad_00[0x74];
     float field_74;
-} Fn80181D94Record;
+} ItemUseScreenResetSelectionRecord;
 
-typedef struct Fn80181D94Config {
+typedef struct ItemUseScreenResetSelectionConfig {
     u8 pad_000[0x7C];
     u32 index_07C;
     u8 pad_080[0x2C8];
-    Fn80181D94State state_348;
-} Fn80181D94Config;
+    ItemUseScreenResetSelectionState state_348;
+} ItemUseScreenResetSelectionConfig;
 
-typedef struct Fn80181D94Global {
+typedef struct ItemUseScreenResetSelectionGlobal {
     u8 pad_00[0x10];
-    Fn80181D94Node *entries[0x3A];
-} Fn80181D94Global;
+    ItemUseScreenResetSelectionNode *entries[0x3A];
+} ItemUseScreenResetSelectionGlobal;
 
-extern Fn80181D94Global menu_screen_table;
+extern ItemUseScreenResetSelectionGlobal menu_screen_table;
 extern s8 game_progress[];
-extern Fn80181D94Config menu_page_records;
+extern ItemUseScreenResetSelectionConfig menu_page_records;
 
 extern const float lbl_8034B1C8;
 extern const float lbl_8034B1CC;
 
-extern void inventory_query_run(Fn80181D94Query *entry, s8 selector, int value,
+extern void inventory_query_run(ItemUseScreenResetSelectionQuery *entry, s8 selector, int value,
                         int flags, int mode);
 extern void menu_record_set_five_flags(u32 *flags, s8 arg1, s8 arg2, s8 arg3, s8 arg4,
                        s8 arg5);
@@ -63,11 +63,11 @@ extern void field_menu_set_help_text(void *value);
 
 void item_use_screen_reset_selection(void)
 {
-    Fn80181D94Node **entries;
+    ItemUseScreenResetSelectionNode **entries;
     int i;
     int selector;
-    Fn80181D94State *state;
-    Fn80181D94Query query;
+    ItemUseScreenResetSelectionState *state;
+    ItemUseScreenResetSelectionQuery query;
     int j;
     int index;
     u32 mask;
@@ -82,12 +82,12 @@ void item_use_screen_reset_selection(void)
     inventory_query_run(&query, selector, 0, 0, 0);
 
     entries = menu_screen_table.entries;
-    ((Fn80181D94Record *)entries[0x34]->payload_24)->field_74 = lbl_8034B1C8;
-    ((Fn80181D94Record *)entries[0x35]->payload_24)->field_74 = lbl_8034B1C8;
-    ((Fn80181D94Record *)entries[0x36]->payload_24)->field_74 = lbl_8034B1C8;
-    ((Fn80181D94Record *)entries[0x37]->payload_24)->field_74 = lbl_8034B1C8;
-    ((Fn80181D94Record *)entries[0x38]->payload_24)->field_74 = lbl_8034B1C8;
-    ((Fn80181D94Record *)entries[0x39]->payload_24)->field_74 = lbl_8034B1C8;
+    ((ItemUseScreenResetSelectionRecord *)entries[0x34]->payload_24)->field_74 = lbl_8034B1C8;
+    ((ItemUseScreenResetSelectionRecord *)entries[0x35]->payload_24)->field_74 = lbl_8034B1C8;
+    ((ItemUseScreenResetSelectionRecord *)entries[0x36]->payload_24)->field_74 = lbl_8034B1C8;
+    ((ItemUseScreenResetSelectionRecord *)entries[0x37]->payload_24)->field_74 = lbl_8034B1C8;
+    ((ItemUseScreenResetSelectionRecord *)entries[0x38]->payload_24)->field_74 = lbl_8034B1C8;
+    ((ItemUseScreenResetSelectionRecord *)entries[0x39]->payload_24)->field_74 = lbl_8034B1C8;
 
     for (i = 0; i < 6; i++) {
         inventory_query_run(&query, selector, i, 0, 0);
@@ -100,8 +100,8 @@ void item_use_screen_reset_selection(void)
 
     mask = 0;
     index = state->selected_14 + 0x34;
-    ((Fn80181D94Record *)entries[index]->payload_24)->field_74 += lbl_8034B1CC;
-    ((Fn80181D94Record *)entries[index]->payload_24)->field_74 += lbl_8034B1CC;
+    ((ItemUseScreenResetSelectionRecord *)entries[index]->payload_24)->field_74 += lbl_8034B1CC;
+    ((ItemUseScreenResetSelectionRecord *)entries[index]->payload_24)->field_74 += lbl_8034B1CC;
     state->query_result_4C = query.result_0A;
 
     for (j = 0; j < 6; j++) {

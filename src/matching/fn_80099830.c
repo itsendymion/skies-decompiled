@@ -1,16 +1,16 @@
 typedef unsigned char u8;
 typedef unsigned int u32;
 
-typedef struct Fn80099830Record {
+typedef struct EffectTransitionBuffersAllocateRecord {
     u8 bytes[0xB4];
-} Fn80099830Record;
+} EffectTransitionBuffersAllocateRecord;
 
 extern void *effect_transition_scatter_params;
-extern Fn80099830Record *effect_transition_root_instance;
+extern EffectTransitionBuffersAllocateRecord *effect_transition_root_instance;
 extern u32 effect_transition_instance_count;
-extern Fn80099830Record *effect_transition_next_instance;
-extern Fn80099830Record *effect_transition_instances;
-extern Fn80099830Record *effect_transition_instance_buffer;
+extern EffectTransitionBuffersAllocateRecord *effect_transition_next_instance;
+extern EffectTransitionBuffersAllocateRecord *effect_transition_instances;
+extern EffectTransitionBuffersAllocateRecord *effect_transition_instance_buffer;
 extern void *effect_transition_next_batch;
 extern void *effect_transition_batch_buffer;
 extern void *effect_transition_next_vertex_record;

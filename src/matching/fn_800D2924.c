@@ -2,30 +2,30 @@ typedef signed short s16;
 typedef unsigned short u16;
 typedef signed int s32;
 
-typedef struct Fn800D2924Global {
+typedef struct FadeLayerObjectShownGlobal {
     char pad_00[6];
     s16 state_06;
     char pad_08[0x22];
     u16 value_2A;
     char pad_2C[0x10];
     s32 value_3C;
-} Fn800D2924Global;
+} FadeLayerObjectShownGlobal;
 
-typedef struct Fn800D2924Linked {
+typedef struct FadeLayerObjectShownLinked {
     char pad_00[0x34];
     s32 value_34;
-} Fn800D2924Linked;
+} FadeLayerObjectShownLinked;
 
-typedef struct Fn800D2924Object {
+typedef struct FadeLayerObjectShownObject {
     char pad_00[0x184];
     s32 state_184;
     char pad_188[0x40];
-    Fn800D2924Linked *linked_1C8;
-} Fn800D2924Object;
+    FadeLayerObjectShownLinked *linked_1C8;
+} FadeLayerObjectShownObject;
 
-extern Fn800D2924Global fade_layer_current;
+extern FadeLayerObjectShownGlobal fade_layer_current;
 
-int fade_layer_object_shown(Fn800D2924Object *object)
+int fade_layer_object_shown(FadeLayerObjectShownObject *object)
 {
     int result;
 

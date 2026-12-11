@@ -3,7 +3,7 @@ typedef unsigned char u8;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn8015BB58Timeline {
+typedef struct ShipCutInTimelineStepTimeline {
     u8 pad_00[0x4];
     s32 length_04;
     s32 start_08;
@@ -11,27 +11,27 @@ typedef struct Fn8015BB58Timeline {
     s32 first_10;
     s32 middle_14;
     s32 second_18;
-} Fn8015BB58Timeline;
+} ShipCutInTimelineStepTimeline;
 
-typedef struct Fn8015BB58Slot {
+typedef struct ShipCutInTimelineStepSlot {
     s32 active_00;
     u8 pad_04[0x18];
-} Fn8015BB58Slot;
+} ShipCutInTimelineStepSlot;
 
-typedef struct Fn8015BB58Side {
+typedef struct ShipCutInTimelineStepSide {
     u8 pad_00[0x28];
-    Fn8015BB58Slot slots_28[4];
-} Fn8015BB58Side;
+    ShipCutInTimelineStepSlot slots_28[4];
+} ShipCutInTimelineStepSide;
 
-typedef struct Fn8015BB58Entry {
+typedef struct ShipCutInTimelineStepEntry {
     u8 pad_00[0xC];
     s32 busy_0C;
     u8 pad_10[0x80];
-} Fn8015BB58Entry;
+} ShipCutInTimelineStepEntry;
 
-extern Fn8015BB58Timeline *ship_route_entry;
-extern Fn8015BB58Side *ship_side_aux_blocks[2];
-extern Fn8015BB58Entry ship_side_entries[2];
+extern ShipCutInTimelineStepTimeline *ship_route_entry;
+extern ShipCutInTimelineStepSide *ship_side_aux_blocks[2];
+extern ShipCutInTimelineStepEntry ship_side_entries[2];
 extern s32 lbl_80347288;
 extern s32 ship_cut_in_started;
 extern s32 lbl_80347044;
@@ -48,12 +48,12 @@ extern const f32 lbl_8034AA10;
 extern void ship_battle_setup_sides(void);
 extern void ship_battle_start_hook_empty(void);
 extern s32 message_window_is_showing(void);
-extern void ship_list_refresh_name_rows(s32 enable, s32 side, Fn8015BB58Entry *entry, s32 hurry);
+extern void ship_list_refresh_name_rows(s32 enable, s32 side, ShipCutInTimelineStepEntry *entry, s32 hurry);
 extern void ship_crew_subtract_hit(s32 side);
 extern void ship_side_apply_amount_and_status(s32 side);
 extern void ship_display_slot_hide(s32 slot);
 
-static inline s32 any_slot_active(Fn8015BB58Side *side)
+static inline s32 any_slot_active(ShipCutInTimelineStepSide *side)
 {
     s32 active = 0;
 

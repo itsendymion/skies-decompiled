@@ -3,48 +3,48 @@ typedef unsigned int u32;
 typedef struct {
     char pad0[0xC];
     void *unkC;
-} fn_8003C1F0_arg0;
+} BattleCommandCharaBreakStartArg0;
 
 typedef struct {
     char pad0[0x4C];
     void *unk4C;
-} fn_8003C1F0_inner;
+} BattleCommandCharaBreakStartInner;
 
 typedef struct {
     char pad0[0x24];
-    fn_8003C1F0_inner *unk24;
-} fn_8003C1F0_arg1;
+    BattleCommandCharaBreakStartInner *unk24;
+} BattleCommandCharaBreakStartArg1;
 
 typedef struct {
     char pad0[0x1C4];
     int unk1C4;
-} fn_8003C1F0_globals;
+} BattleCommandCharaBreakStartGlobals;
 
 typedef struct {
     char pad0[0x4];
-    fn_8003C1F0_arg1 *unk4;
+    BattleCommandCharaBreakStartArg1 *unk4;
     char pad8[0xC];
     void *unk14;
-} fn_8003C1F0_child_payload;
+} BattleCommandCharaBreakStartChild_payload;
 
 typedef struct {
     char pad0[0x4C];
-    fn_8003C1F0_child_payload *unk4C;
-} fn_8003C1F0_payload;
+    BattleCommandCharaBreakStartChild_payload *unk4C;
+} BattleCommandCharaBreakStartPayload;
 
 typedef struct {
     char pad0[0x24];
-    fn_8003C1F0_payload *unk24;
-} fn_8003C1F0_node;
+    BattleCommandCharaBreakStartPayload *unk24;
+} BattleCommandCharaBreakStartNode;
 
 extern void *task_layer4;
-extern fn_8003C1F0_globals battle_state;
+extern BattleCommandCharaBreakStartGlobals battle_state;
 extern char battle_task_null_message[];
 extern char battle_task_misaligned_message[];
 
 extern int battle_command_params_apply_to_actor(void *arg0, void *arg1);
 extern void battle_command_chara_break_task(void);
-extern fn_8003C1F0_node *task_set_task(void *arg0, void (*arg1)(void));
+extern BattleCommandCharaBreakStartNode *task_set_task(void *arg0, void (*arg1)(void));
 extern void debug_print_compiled_out(char *fmt, ...);
 extern void arena_allocate_filled(void *arg0, int arg1, int arg2);
 
@@ -53,13 +53,13 @@ extern void arena_allocate_filled(void *arg0, int arg1, int arg2);
  * battle_match_dispatch_group3_handler): when the params (entry +0xC) apply to the context actor,
  * starts a battle_command_chara_break_task task with a 0x58-byte payload and returns 1; else 0.
  */
-int battle_command_chara_break_start(fn_8003C1F0_arg0 *arg0, fn_8003C1F0_arg1 *arg1) {
+int battle_command_chara_break_start(BattleCommandCharaBreakStartArg0 *arg0, BattleCommandCharaBreakStartArg1 *arg1) {
     void *unkC = arg0->unkC;
     void *unk4C = arg1->unk24->unk4C;
 
     /* Target applicability of params vs actor (context +0x24 -> +0x4C). */
     if (battle_command_params_apply_to_actor(unkC, unk4C) != 0) {
-        fn_8003C1F0_node *node = task_set_task(task_layer4, battle_command_chara_break_task);
+        BattleCommandCharaBreakStartNode *node = task_set_task(task_layer4, battle_command_chara_break_task);
         /* debug_print_compiled_out is an empty diagnostic stub: failures fall through. */
         if (node == 0) {
             debug_print_compiled_out(battle_task_null_message);
@@ -73,10 +73,10 @@ int battle_command_chara_break_start(fn_8003C1F0_arg0 *arg0, fn_8003C1F0_arg1 *a
         battle_state.unk1C4++;
         arena_allocate_filled(&node->unk24, 0x58, 0);
         {
-            fn_8003C1F0_payload *payload = node->unk24;
+            BattleCommandCharaBreakStartPayload *payload = node->unk24;
             arena_allocate_filled(&payload->unk4C, 0x18, 0);
             {
-                fn_8003C1F0_child_payload *child = payload->unk4C;
+                BattleCommandCharaBreakStartChild_payload *child = payload->unk4C;
                 child->unk14 = unkC;
                 child->unk4 = arg1;
             }

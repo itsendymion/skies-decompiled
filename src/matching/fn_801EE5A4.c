@@ -4,7 +4,7 @@ typedef signed short s16;
 typedef signed int s32;
 typedef unsigned int u32;
 
-typedef struct Fn801EE5A4Member {
+typedef struct PartyMemberDeriveNumbersMember {
     u8 pad_00[0x0B];
     s8 level_0B;
     u8 pad_0C[0x04];
@@ -21,9 +21,9 @@ typedef struct Fn801EE5A4Member {
     s8 skill_level_34[6];
     s16 stats_3A[5];
     s32 skill_exp_44[6];
-} Fn801EE5A4Member;
+} PartyMemberDeriveNumbersMember;
 
-typedef struct Fn801EE5A4Derived {
+typedef struct PartyMemberDeriveNumbersDerived {
     s16 value_00;
     u8 pad_02[0x02];
     s16 max_hp_04;
@@ -40,42 +40,42 @@ typedef struct Fn801EE5A4Derived {
     s16 stats_48[5];
     u8 pad_52[0x0E];
     s32 next_skill_exp_60[6];
-} Fn801EE5A4Derived;
+} PartyMemberDeriveNumbersDerived;
 
-typedef struct Fn801EE5A4Growth {
+typedef struct PartyMemberDeriveNumbersGrowth {
     u8 pad_00[0x24];
     s16 value_24;
     u8 pad_26[0x0E];
     s16 values_34[6];
     s16 values_40[16];
     u8 pad_60[0x38];
-} Fn801EE5A4Growth;
+} PartyMemberDeriveNumbersGrowth;
 
-typedef struct Fn801EE5A4Tables {
+typedef struct PartyMemberDeriveNumbersTables {
     s32 exp[6][99];
     s16 skill_exp[6][6][6];
-} Fn801EE5A4Tables;
+} PartyMemberDeriveNumbersTables;
 
-typedef struct Fn801EE5A4Entry {
+typedef struct PartyMemberDeriveNumbersEntry {
     s8 key;
     u8 pad_01;
     s16 value;
-} Fn801EE5A4Entry;
+} PartyMemberDeriveNumbersEntry;
 
-typedef struct Fn801EE5A4Item {
+typedef struct PartyMemberDeriveNumbersItem {
     u8 pad_00[0x18];
-    Fn801EE5A4Entry entries[4];
-} Fn801EE5A4Item;
+    PartyMemberDeriveNumbersEntry entries[4];
+} PartyMemberDeriveNumbersItem;
 
-extern Fn801EE5A4Member game_progress[];
+extern PartyMemberDeriveNumbersMember game_progress[];
 extern u8 party_derived_stats[];
-extern Fn801EE5A4Growth character_records[];
-extern Fn801EE5A4Item armor_records[];
-extern Fn801EE5A4Item accessory_records[];
-extern Fn801EE5A4Tables *growth_tables;
+extern PartyMemberDeriveNumbersGrowth character_records[];
+extern PartyMemberDeriveNumbersItem armor_records[];
+extern PartyMemberDeriveNumbersItem accessory_records[];
+extern PartyMemberDeriveNumbersTables *growth_tables;
 
 extern s32 inventory_item_value_by_kind(s32 item, s32 kind);
-extern void party_member_fill_stats(Fn801EE5A4Derived *stats, s32 index);
+extern void party_member_fill_stats(PartyMemberDeriveNumbersDerived *stats, s32 index);
 
 static inline s16 SumEquipBonus(s32 index, s32 kind)
 {
@@ -93,11 +93,11 @@ static inline s16 SumEquipBonus(s32 index, s32 kind)
     return total;
 }
 
-static inline s8 FindItemValue(Fn801EE5A4Entry *entries, s32 key)
+static inline s8 FindItemValue(PartyMemberDeriveNumbersEntry *entries, s32 key)
 {
     s8 value = -1;
     s32 i;
-    Fn801EE5A4Entry *entry;
+    PartyMemberDeriveNumbersEntry *entry;
 
     entry = entries;
     i = 0;
@@ -114,7 +114,7 @@ static inline s8 FindItemValue(Fn801EE5A4Entry *entries, s32 key)
 
 static inline void ApplyAccessoryBytes(u8 *state, s32 accessory)
 {
-    Fn801EE5A4Entry *entries;
+    PartyMemberDeriveNumbersEntry *entries;
     s8 value;
 
     entries = accessory_records[accessory - 0xA0].entries;
@@ -140,7 +140,7 @@ static inline void ApplyAccessoryBytes(u8 *state, s32 accessory)
     }
 }
 
-static inline s32 HasItemKey44(Fn801EE5A4Member *member)
+static inline s32 HasItemKey44(PartyMemberDeriveNumbersMember *member)
 {
     s32 i;
 
@@ -163,10 +163,10 @@ static inline s32 HasItemKey44(Fn801EE5A4Member *member)
 
 void party_member_derive_numbers(s32 index)
 {
-    Fn801EE5A4Member *member = &game_progress[index];
+    PartyMemberDeriveNumbersMember *member = &game_progress[index];
     u8 *state = party_derived_stats;
-    Fn801EE5A4Derived *stats = (Fn801EE5A4Derived *)(state + index * 0x78);
-    Fn801EE5A4Growth *growth = &character_records[index];
+    PartyMemberDeriveNumbersDerived *stats = (PartyMemberDeriveNumbersDerived *)(state + index * 0x78);
+    PartyMemberDeriveNumbersGrowth *growth = &character_records[index];
     s32 *flags;
     s32 i;
     s16 (*skill)[6];

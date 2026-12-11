@@ -5,18 +5,18 @@ typedef unsigned short u16;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn80170704Node {
+typedef struct CharacterScreenSlideInPageNode {
     u8 pad_00[0x24];
     u8 *payload_24;
-} Fn80170704Node;
+} CharacterScreenSlideInPageNode;
 
 /* menu_screen_table: screen globals; node table at 0x10. */
-typedef struct Fn80170704Global {
+typedef struct CharacterScreenSlideInPageGlobal {
     u8 pad_00[0x10];
-    Fn80170704Node *entries[0x100];
-} Fn80170704Global;
+    CharacterScreenSlideInPageNode *entries[0x100];
+} CharacterScreenSlideInPageGlobal;
 
-typedef struct Fn80170704State {
+typedef struct CharacterScreenSlideInPageState {
     u32 unused_00;
     int selected_04;
     int previous_08;
@@ -27,15 +27,15 @@ typedef struct Fn80170704State {
     u32 character_mask_2C;
     u8 pad_30[0x14];
     int category_44;
-} Fn80170704State;
+} CharacterScreenSlideInPageState;
 
-typedef struct Fn80170704Owner {
+typedef struct CharacterScreenSlideInPageOwner {
     u8 pad_00[0x24];
-    Fn80170704State **holder_24;
-} Fn80170704Owner;
+    CharacterScreenSlideInPageState **holder_24;
+} CharacterScreenSlideInPageOwner;
 
-extern Fn80170704Global menu_screen_table;
-extern Fn80170704Owner *field_menu_root;
+extern CharacterScreenSlideInPageGlobal menu_screen_table;
+extern CharacterScreenSlideInPageOwner *field_menu_root;
 extern s8 game_progress[];
 extern const f32 lbl_8034ADA4;
 extern const f32 lbl_8034ADB0;
@@ -60,7 +60,7 @@ void character_screen_slide_in_page(int unused, s8 mode)
 {
     int selected;
     s16 transition;
-    Fn80170704State *state;
+    CharacterScreenSlideInPageState *state;
     int current;
     int i;
     int other;

@@ -4,13 +4,13 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
 
-typedef struct Fn80122A00Entry {
+typedef struct ShipPadVibrationPatternStartEntry {
     u8 unk0;
     u8 unk1;
     u16 duration;
-} Fn80122A00Entry;
+} ShipPadVibrationPatternStartEntry;
 
-typedef struct Fn80122A00State {
+typedef struct ShipPadVibrationPatternStartState {
     void *handle;
     u32 counter;
     u16 entry_index;
@@ -23,26 +23,26 @@ typedef struct Fn80122A00State {
     u8 active1;
     u8 unk18;
     u8 pad19[3];
-    Fn80122A00Entry entries[31];
-} Fn80122A00State;
+    ShipPadVibrationPatternStartEntry entries[31];
+} ShipPadVibrationPatternStartState;
 
-typedef struct Fn80122A00SourceEntry {
+typedef struct ShipPadVibrationPatternStartSourceEntry {
     u32 unk0;
     u32 unk1;
     u32 duration;
-} Fn80122A00SourceEntry;
+} ShipPadVibrationPatternStartSourceEntry;
 
-typedef struct Fn80122A00Init {
+typedef struct ShipPadVibrationPatternStartInit {
     void *handle;
-    Fn80122A00SourceEntry *entries;
-    Fn80122A00State *state;
-} Fn80122A00Init;
+    ShipPadVibrationPatternStartSourceEntry *entries;
+    ShipPadVibrationPatternStartState *state;
+} ShipPadVibrationPatternStartInit;
 
-typedef struct Fn80122A00Obj {
+typedef struct ShipPadVibrationPatternStartObj {
     u8 pad0[0x24];
-    Fn80122A00Init *init;
-    Fn80122A00State *state;
-} Fn80122A00Obj;
+    ShipPadVibrationPatternStartInit *init;
+    ShipPadVibrationPatternStartState *state;
+} ShipPadVibrationPatternStartObj;
 
 extern void *task_layer6;
 
@@ -54,12 +54,12 @@ void ship_pad_vibration_task_step(void);
    creates a task stepped by ship_pad_vibration_task_step and copies up to 31 script entries
    into the caller-provided 0x98-byte state. Returns 0 if the channel has no
    rumble or allocation fails. */
-Fn80122A00Obj *ship_pad_vibration_pattern_start(void *unused, Fn80122A00Init *init) {
-    Fn80122A00Obj *obj;
+ShipPadVibrationPatternStartObj *ship_pad_vibration_pattern_start(void *unused, ShipPadVibrationPatternStartInit *init) {
+    ShipPadVibrationPatternStartObj *obj;
     s32 i;
-    Fn80122A00SourceEntry *src;
-    Fn80122A00State *state;
-    Fn80122A00Entry *dst;
+    ShipPadVibrationPatternStartSourceEntry *src;
+    ShipPadVibrationPatternStartState *state;
+    ShipPadVibrationPatternStartEntry *dst;
 
     if (rumble_channel_available(init->handle) == 0) { /* rumble not available */
         return 0;

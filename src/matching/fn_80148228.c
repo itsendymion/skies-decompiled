@@ -1,34 +1,34 @@
-typedef struct Fn80148228Path {
+typedef struct ShipSceneBindCameraPathShipsPath {
     char pad_000[0x24];
     char name[1];
-} Fn80148228Path;
+} ShipSceneBindCameraPathShipsPath;
 
-typedef struct Fn80148228ShipData {
+typedef struct ShipSceneBindCameraPathShipsShipData {
     char pad_000[0xE8];
     void *motion;
     char pad_0EC[0xDC];
-    Fn80148228Path *path;
-} Fn80148228ShipData;
+    ShipSceneBindCameraPathShipsPath *path;
+} ShipSceneBindCameraPathShipsShipData;
 
-typedef struct Fn80148228Ship {
+typedef struct ShipSceneBindCameraPathShipsShip {
     char pad_000[0x24];
-    Fn80148228ShipData *data;
-} Fn80148228Ship;
+    ShipSceneBindCameraPathShipsShipData *data;
+} ShipSceneBindCameraPathShipsShip;
 
-typedef struct Fn80148228StateInner {
-    Fn80148228Ship *ship_a;
-    Fn80148228Ship *ship_b;
-} Fn80148228StateInner;
+typedef struct ShipSceneBindCameraPathShipsStateInner {
+    ShipSceneBindCameraPathShipsShip *ship_a;
+    ShipSceneBindCameraPathShipsShip *ship_b;
+} ShipSceneBindCameraPathShipsStateInner;
 
-typedef struct Fn80148228State {
+typedef struct ShipSceneBindCameraPathShipsState {
     char pad_000[0x24];
-    Fn80148228StateInner *inner;
-} Fn80148228State;
+    ShipSceneBindCameraPathShipsStateInner *inner;
+} ShipSceneBindCameraPathShipsState;
 
-extern Fn80148228State *ship_scene_camera;
+extern ShipSceneBindCameraPathShipsState *ship_scene_camera;
 extern char ship_route_strings[];
 
-extern Fn80148228Ship *field_record_spawned_object(unsigned int id);
+extern ShipSceneBindCameraPathShipsShip *field_record_spawned_object(unsigned int id);
 extern void debug_print_compiled_out(char *format, ...);
 extern int fn_8025EF88(char *lhs, char *rhs);
 
@@ -39,7 +39,7 @@ extern int fn_8025EF88(char *lhs, char *rhs);
  */
 void ship_scene_bind_camera_path_ships(unsigned int ship_id_a, unsigned int ship_id_b) {
     char *base = ship_route_strings;
-    Fn80148228Ship *ship;
+    ShipSceneBindCameraPathShipsShip *ship;
 
     if (ship_id_b != 0x7FFFFFFFU) {
         ship = field_record_spawned_object(ship_id_b);

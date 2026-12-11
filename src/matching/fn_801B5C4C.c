@@ -4,11 +4,11 @@ typedef unsigned int u32;
 typedef signed int s32;
 typedef float f32;
 
-typedef struct Fn801B5C4CPayload24 {
+typedef struct ShopCreateSelectionPanelPayload24 {
     u8 mode;
-} Fn801B5C4CPayload24;
+} ShopCreateSelectionPanelPayload24;
 
-typedef struct Fn801B5C4CPayload28 {
+typedef struct ShopCreateSelectionPanelPayload28 {
     f32 field_00;
     f32 field_04;
     f32 field_08;
@@ -47,9 +47,9 @@ typedef struct Fn801B5C4CPayload28 {
     u8 field_53;
     u16 field_54;
     u16 field_56;
-} Fn801B5C4CPayload28;
+} ShopCreateSelectionPanelPayload28;
 
-typedef struct Fn801B5C4CPayload30 {
+typedef struct ShopCreateSelectionPanelPayload30 {
     u32 field_00;
     u32 field_04;
     u32 field_08;
@@ -61,9 +61,9 @@ typedef struct Fn801B5C4CPayload30 {
     u16 field_1c;
     u8 field_1e;
     u8 field_1f;
-} Fn801B5C4CPayload30;
+} ShopCreateSelectionPanelPayload30;
 
-typedef struct Fn801B5C4CPayload38 {
+typedef struct ShopCreateSelectionPanelPayload38 {
     f32 field_00;
     f32 field_04;
     u16 field_08;
@@ -74,12 +74,12 @@ typedef struct Fn801B5C4CPayload38 {
     u16 field_12;
     u16 field_14;
     u16 field_16;
-} Fn801B5C4CPayload38;
+} ShopCreateSelectionPanelPayload38;
 
-typedef struct Fn801B5C4CTask {
+typedef struct ShopCreateSelectionPanelTask {
     void *callback_00;
-    struct Fn801B5C4CTask *next_04;
-    struct Fn801B5C4CTask *parent_08;
+    struct ShopCreateSelectionPanelTask *next_04;
+    struct ShopCreateSelectionPanelTask *parent_08;
     void *field_0c;
     s32 size_10;
     s32 index_14;
@@ -89,13 +89,13 @@ typedef struct Fn801B5C4CTask {
     u8 child_count_1b;
     u32 field_1c;
     f32 value_20;
-    Fn801B5C4CPayload24 *payload24;
-    Fn801B5C4CPayload28 *payload28;
+    ShopCreateSelectionPanelPayload24 *payload24;
+    ShopCreateSelectionPanelPayload28 *payload28;
     void *field_2c;
-    Fn801B5C4CPayload30 *payload30;
+    ShopCreateSelectionPanelPayload30 *payload30;
     void *field_34;
-    Fn801B5C4CPayload38 *payload38;
-} Fn801B5C4CTask;
+    ShopCreateSelectionPanelPayload38 *payload38;
+} ShopCreateSelectionPanelTask;
 
 extern const f32 lbl_8034B878;
 extern const f32 lbl_8034B8A4;
@@ -103,16 +103,16 @@ extern const f32 lbl_8034B8E4;
 extern const f32 lbl_8034B8E8;
 extern const f32 lbl_8034B8EC;
 
-extern Fn801B5C4CTask *task_create_after_parent(
-    Fn801B5C4CTask *parent,
-    void (*callback)(Fn801B5C4CTask *)
+extern ShopCreateSelectionPanelTask *task_create_after_parent(
+    ShopCreateSelectionPanelTask *parent,
+    void (*callback)(ShopCreateSelectionPanelTask *)
 );
 extern void *arena_allocate_counted_flagged_list0(s32 count, s32 size);
-extern void shop_paged_item_list_task(Fn801B5C4CTask *task);
-extern void panel_record_reset_to_lower(Fn801B5C4CPayload28 *payload);
+extern void shop_paged_item_list_task(ShopCreateSelectionPanelTask *task);
+extern void panel_record_reset_to_lower(ShopCreateSelectionPanelPayload28 *payload);
 
-Fn801B5C4CTask *shop_create_selection_panel(Fn801B5C4CTask *parent) {
-    Fn801B5C4CTask *task;
+ShopCreateSelectionPanelTask *shop_create_selection_panel(ShopCreateSelectionPanelTask *parent) {
+    ShopCreateSelectionPanelTask *task;
 
     task = task_create_after_parent(parent, shop_paged_item_list_task);
     task->payload24 = arena_allocate_counted_flagged_list0(1, 0x58);

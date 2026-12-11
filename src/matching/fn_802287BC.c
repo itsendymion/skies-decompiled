@@ -1,7 +1,7 @@
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn802287BCRecord {
+typedef struct InterpTrackSetupRecord {
     u32 active;
     u32 value4;
     f32 value8;
@@ -12,17 +12,17 @@ typedef struct Fn802287BCRecord {
     f32 value1C;
     f32 value20;
     unsigned char pad24[0x38];
-} Fn802287BCRecord;
+} InterpTrackSetupRecord;
 
-typedef struct Fn802287BCObject {
+typedef struct InterpTrackSetupObject {
     unsigned char pad0[0x18];
-    Fn802287BCRecord *records;
-} Fn802287BCObject;
+    InterpTrackSetupRecord *records;
+} InterpTrackSetupObject;
 
-void interp_track_setup(Fn802287BCObject *object, int index, u32 value4, f32 value8,
+void interp_track_setup(InterpTrackSetupObject *object, int index, u32 value4, f32 value8,
                  u32 valueC, u32 value10, f32 value14, f32 value18,
                  f32 value1C, f32 value20) {
-    Fn802287BCRecord *record = &object->records[index];
+    InterpTrackSetupRecord *record = &object->records[index];
 
     record->active = 1;
     record->value4 = value4;

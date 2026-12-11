@@ -5,33 +5,33 @@ typedef signed int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn801EC854Record {
+typedef struct FieldPuzzleProximitySoundsRecord {
     u8 pad_00[0x24];
     u32 near_24;
     u32 far_28;
-} Fn801EC854Record;
+} FieldPuzzleProximitySoundsRecord;
 
-typedef struct Fn801EC854Config {
+typedef struct FieldPuzzleProximitySoundsConfig {
     u8 pad_00[0x10];
-    Fn801EC854Record *record_10;
-} Fn801EC854Config;
+    FieldPuzzleProximitySoundsRecord *record_10;
+} FieldPuzzleProximitySoundsConfig;
 
-typedef struct Fn801EC854State {
+typedef struct FieldPuzzleProximitySoundsState {
     u8 pad_000[0x1C8];
-    Fn801EC854Config *config_1C8;
+    FieldPuzzleProximitySoundsConfig *config_1C8;
     u8 pad_1CC[0x52];
     u8 sound_a_21E;
     u8 sound_b_21F;
     u8 pad_220[0x1C];
     void *sound_a_23C;
     void *sound_b_240;
-} Fn801EC854State;
+} FieldPuzzleProximitySoundsState;
 
 extern void sound_request_stop_by_id(void *handle);
 extern void *sound_effect_play(s32 channel, s32 enabled, s32 cue);
 extern void sound_handle_set_volume(void *handle, s32 volume);
 
-void field_puzzle_proximity_sounds(Fn801EC854State *state, s32 distance)
+void field_puzzle_proximity_sounds(FieldPuzzleProximitySoundsState *state, s32 distance)
 {
     if ((f32)distance < (f32)state->config_1C8->record_10->near_24) {
         if (state->sound_a_21E != 0) {

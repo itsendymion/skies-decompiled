@@ -1,7 +1,7 @@
 typedef float f32;
 typedef unsigned int u32;
 
-typedef struct Unk8016AB98Arg {
+typedef struct SpriteGroupDrawSlot0UnkArg {
     void* list;
     f32 field04;
     f32 field08;
@@ -9,19 +9,19 @@ typedef struct Unk8016AB98Arg {
     u32 mode;
     f32 field14;
     f32 field18;
-} Unk8016AB98Arg;
+} SpriteGroupDrawSlot0UnkArg;
 
-typedef struct Unk8016AB98Holder {
+typedef struct SpriteGroupDrawSlot0UnkHolder {
     void* field00;
     void* field04;
-} Unk8016AB98Holder;
+} SpriteGroupDrawSlot0UnkHolder;
 
-typedef struct Unk8016AB98Draw {
+typedef struct SpriteGroupDrawSlot0UnkDraw {
     unsigned char pad00[0x20];
     void* field20;
-} Unk8016AB98Draw;
+} SpriteGroupDrawSlot0UnkDraw;
 
-extern Unk8016AB98Holder* resource_slot0;
+extern SpriteGroupDrawSlot0UnkHolder* resource_slot0;
 extern const f32 lbl_8034ABAC;
 
 extern void sprite_group_emit_to_ring_logo(void*, f32, f32, f32, f32, u32, u32, f32, f32, void*);
@@ -30,10 +30,10 @@ extern void sprite_group_emit_to_ring_logo(void*, f32, f32, f32, f32, u32, u32, 
  * Sky HUD item draw callback (record visible_00 == 0): as sprite_group_draw_slot1
  * but with the model of resource slot 0 (resource_slot0).
  */
-void sprite_group_draw_slot0(Unk8016AB98Arg* arg) {
+void sprite_group_draw_slot0(SpriteGroupDrawSlot0UnkArg* arg) {
     /* lbl_8034ABAC is 1.0f despite the local's name. */
     f32 zero = lbl_8034ABAC;
-    Unk8016AB98Draw* draw = resource_slot0->field04;
+    SpriteGroupDrawSlot0UnkDraw* draw = resource_slot0->field04;
 
     sprite_group_emit_to_ring_logo(
         arg->list,

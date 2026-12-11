@@ -8,13 +8,13 @@ typedef unsigned long long u64;
 typedef float f32;
 typedef double f64;
 
-typedef struct Fn80168BD4Task Fn80168BD4Task;
-typedef struct Fn80168BD4Payload Fn80168BD4Payload;
+typedef struct SfxListenerVolumePanTask SfxListenerVolumePanTask;
+typedef struct SfxListenerVolumePanPayload SfxListenerVolumePanPayload;
 
-struct Fn80168BD4Task {
+struct SfxListenerVolumePanTask {
     void *callback_00;
-    Fn80168BD4Task *next_04;
-    Fn80168BD4Task *parent_08;
+    SfxListenerVolumePanTask *next_04;
+    SfxListenerVolumePanTask *parent_08;
     void *context_0C;
     s32 size_10;
     s32 index_14;
@@ -24,10 +24,10 @@ struct Fn80168BD4Task {
     u8 child_count_1B;
     u32 value_1C;
     f32 value_20;
-    Fn80168BD4Payload *payload_24;
+    SfxListenerVolumePanPayload *payload_24;
 };
 
-struct Fn80168BD4Payload {
+struct SfxListenerVolumePanPayload {
     u32 field_00;
     u32 field_04;
     s32 field_08;
@@ -43,9 +43,9 @@ struct Fn80168BD4Payload {
     f32 second_20;
     f32 third_24;
     f32 fourth_28;
-    Fn80168BD4Task *task_2C;
-    Fn80168BD4Task *previous_30;
-    Fn80168BD4Task *next_34;
+    SfxListenerVolumePanTask *task_2C;
+    SfxListenerVolumePanTask *previous_30;
+    SfxListenerVolumePanTask *next_34;
 };
 
 extern const f32 lbl_8034AB08;
@@ -67,9 +67,9 @@ extern f64 fn_802629B0(f32 y, f32 x);
 extern f32 angle_sine_16bit(s32 angle);
 extern f32 math_signed_sqrt(f64 value);
 
-s32 sfx_listener_volume_pan(Fn80168BD4Payload *state)
+s32 sfx_listener_volume_pan(SfxListenerVolumePanPayload *state)
 {
-    Fn80168BD4Task *task;
+    SfxListenerVolumePanTask *task;
     void *object;
     void *view;
     f32 output[3];

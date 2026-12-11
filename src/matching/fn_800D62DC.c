@@ -2,41 +2,41 @@ typedef signed short s16;
 typedef unsigned short u16;
 typedef unsigned int u32;
 
-typedef struct Fn800D62DCEntry {
+typedef struct OverlayAttachTextureTableEntry {
     s16 field_00;
     s16 resource_index_02;
     u32 field_04;
-} Fn800D62DCEntry;
+} OverlayAttachTextureTableEntry;
 
-typedef struct Fn800D62DCRecord {
+typedef struct OverlayAttachTextureTableRecord {
     u16 flags_00;
     s16 count_02;
-    Fn800D62DCEntry entries_04[1];
-} Fn800D62DCRecord;
+    OverlayAttachTextureTableEntry entries_04[1];
+} OverlayAttachTextureTableRecord;
 
-typedef struct Fn800D62DCResourceValue {
+typedef struct OverlayAttachTextureTableResourceValue {
     u32 value_00;
-} Fn800D62DCResourceValue;
+} OverlayAttachTextureTableResourceValue;
 
-typedef struct Fn800D62DCResource {
+typedef struct OverlayAttachTextureTableResource {
     char pad_00[0xC];
-    Fn800D62DCResourceValue* value_0C;
-} Fn800D62DCResource;
+    OverlayAttachTextureTableResourceValue* value_0C;
+} OverlayAttachTextureTableResource;
 
-typedef struct Fn800D62DCResourceEntry {
+typedef struct OverlayAttachTextureTableResourceEntry {
     char pad_00[0x8];
-    Fn800D62DCResource* resource_08;
-} Fn800D62DCResourceEntry;
+    OverlayAttachTextureTableResource* resource_08;
+} OverlayAttachTextureTableResourceEntry;
 
-typedef struct Fn800D62DCResourceTable {
-    Fn800D62DCResourceEntry* entries_00;
-} Fn800D62DCResourceTable;
+typedef struct OverlayAttachTextureTableResourceTable {
+    OverlayAttachTextureTableResourceEntry* entries_00;
+} OverlayAttachTextureTableResourceTable;
 
-typedef struct Fn800D62DCState {
+typedef struct OverlayAttachTextureTableState {
     char pad_000[0x34];
     int mode_034;
     char pad_038[0xC8];
-    Fn800D62DCResourceTable* resources_100;
+    OverlayAttachTextureTableResourceTable* resources_100;
     char pad_104[0x84];
     u32 flags_188;
     char pad_18C[0x74];
@@ -45,16 +45,16 @@ typedef struct Fn800D62DCState {
     char pad_204[0x38];
     u32 resource_value_23C;
     char pad_240[0x20];
-    Fn800D62DCRecord* record_260;
-} Fn800D62DCState;
+    OverlayAttachTextureTableRecord* record_260;
+} OverlayAttachTextureTableState;
 
-int overlay_attach_texture_table(void* context, Fn800D62DCState* state,
-                 Fn800D62DCRecord* record, int index) {
+int overlay_attach_texture_table(void* context, OverlayAttachTextureTableState* state,
+                 OverlayAttachTextureTableRecord* record, int index) {
     s16 requested = index;
     int result = 0;
-    Fn800D62DCEntry* entries;
-    Fn800D62DCResourceEntry* resource_entries;
-    Fn800D62DCResource* resource;
+    OverlayAttachTextureTableEntry* entries;
+    OverlayAttachTextureTableResourceEntry* resource_entries;
+    OverlayAttachTextureTableResource* resource;
     s16 resource_index;
 
     index = ((record->count_02 - 1) * 8 + 0xC) / 4;
@@ -73,7 +73,7 @@ int overlay_attach_texture_table(void* context, Fn800D62DCState* state,
         resource_index = entries->resource_index_02;
         if (resource_index >= 0) {
             resource_entries = state->resources_100->entries_00;
-            resource = *(Fn800D62DCResource**)(
+            resource = *(OverlayAttachTextureTableResource**)(
                 (char*)resource_entries + resource_index * 0xC + 8);
             state->resource_value_23C = resource->value_0C->value_00;
         } else {

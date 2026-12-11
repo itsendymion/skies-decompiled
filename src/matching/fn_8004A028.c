@@ -2,7 +2,7 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
 
-typedef struct Fn8004A028Payload {
+typedef struct BattleCommandTaskFourTimedActionsPayload {
     u16 count_00;
     u8 pad_02[0x12];
     u16 threshold_14;
@@ -14,24 +14,24 @@ typedef struct Fn8004A028Payload {
     u16 threshold_20;
     u16 action_22;
     u16 flags_24;
-} Fn8004A028Payload;
+} BattleCommandTaskFourTimedActionsPayload;
 
-typedef struct Fn8004A028Task {
+typedef struct BattleCommandTaskFourTimedActionsTask {
     u8 pad_00[0x18];
     u8 flags_18;
     u8 state_19;
     u8 pad_1A[0x0A];
-    Fn8004A028Payload *payload_24;
-} Fn8004A028Task;
+    BattleCommandTaskFourTimedActionsPayload *payload_24;
+} BattleCommandTaskFourTimedActionsTask;
 
-typedef struct Fn8004A028Globals {
+typedef struct BattleCommandTaskFourTimedActionsGlobals {
     u8 pad_00[0x6C];
     u32 flags_6C;
     u8 pad_70[0x154];
     int pending_1C4;
-} Fn8004A028Globals;
+} BattleCommandTaskFourTimedActionsGlobals;
 
-extern Fn8004A028Globals battle_state;
+extern BattleCommandTaskFourTimedActionsGlobals battle_state;
 extern void battle_stage_start_fade_bit29(u32 value);
 extern void battle_stage_start_fade_bit31(u32 value);
 extern void battle_stage_start_fade_bit28(u32 value);
@@ -41,7 +41,7 @@ extern void battle_stage_set_flag_4000000(int enable);
 extern void battle_stage_fades_reset(void);
 extern void battle_command_task_abort_check(void *resource, u8 *state);
 
-void battle_command_task_four_timed_actions(Fn8004A028Task *task) {
+void battle_command_task_four_timed_actions(BattleCommandTaskFourTimedActionsTask *task) {
     u32 flags;
     signed char update = 0;
 

@@ -1,16 +1,16 @@
 typedef unsigned char u8;
 typedef unsigned int u32;
 
-typedef struct fn_802150BCState {
+typedef struct ScriptOpShipPartyMenuEnterState {
     u8 pad_00[0x1C];
     u8* cursor_1C;
-} fn_802150BCState;
+} ScriptOpShipPartyMenuEnterState;
 
 extern void ship_party_menu_enter_once(u8* cursor);
 
 /* Script opcode 0xA7 (script_opcode_table handler): consume the opcode word and run
  * ship_party_menu_enter_once once; the old cursor it receives is ignored. */
-int script_op_ship_party_menu_enter(u32 message, fn_802150BCState* state) {
+int script_op_ship_party_menu_enter(u32 message, ScriptOpShipPartyMenuEnterState* state) {
     u8* cursor;
 
     /* Bit 0 of the message word is the parse message; returning 0 inserts no record. */

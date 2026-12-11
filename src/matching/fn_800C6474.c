@@ -2,39 +2,39 @@ typedef unsigned char u8;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn800C6474Global {
+typedef struct FloorFlagTriggerTaskGlobal {
     u8 pad_00[0x38];
     f32 value_38;
     f32 value_3C;
     f32 value_40;
-} Fn800C6474Global;
+} FloorFlagTriggerTaskGlobal;
 
-typedef struct Fn800C6474Route {
+typedef struct FloorFlagTriggerTaskRoute {
     u8 pad_00[0x1B8];
     void *resource_1B8;
     u8 pad_1BC[0x80];
     u32 flags_23C;
-} Fn800C6474Route;
+} FloorFlagTriggerTaskRoute;
 
-typedef struct Fn800C6474Object {
+typedef struct FloorFlagTriggerTaskObject {
     u8 pad_00[0x19];
     u8 status_19;
     u8 pad_1A[0xA];
-    Fn800C6474Route *route_24;
-} Fn800C6474Object;
+    FloorFlagTriggerTaskRoute *route_24;
+} FloorFlagTriggerTaskObject;
 
-extern Fn800C6474Global *player_actor;
+extern FloorFlagTriggerTaskGlobal *player_actor;
 extern int player_ship_placed;
 extern u32 event_flag_bits[];
-extern u32 actor_poll_sync_record(Fn800C6474Route *route);
-extern int floor_flag_trigger_setup(Fn800C6474Route *route);
+extern u32 actor_poll_sync_record(FloorFlagTriggerTaskRoute *route);
+extern int floor_flag_trigger_setup(FloorFlagTriggerTaskRoute *route);
 extern int ground_floor_position(const f32 *vector, void *resource);
 extern void arena_free_list0_clone(void *resource);
-extern void route_task_release(Fn800C6474Object *object);
+extern void route_task_release(FloorFlagTriggerTaskObject *object);
 
-void floor_flag_trigger_task(Fn800C6474Object *object)
+void floor_flag_trigger_task(FloorFlagTriggerTaskObject *object)
 {
-    Fn800C6474Route *route = object->route_24;
+    FloorFlagTriggerTaskRoute *route = object->route_24;
     u32 route_state = actor_poll_sync_record(route);
 
     switch (object->status_19) {

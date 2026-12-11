@@ -5,22 +5,22 @@ typedef signed int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn8009877CSourceRecord {
+typedef struct EffectVertexRecordsBuildSourceRecord {
     f32 values[6];
-} Fn8009877CSourceRecord;
+} EffectVertexRecordsBuildSourceRecord;
 
-typedef struct Fn8009877CSourceHeader {
+typedef struct EffectVertexRecordsBuildSourceHeader {
     u8 *data;
     s16 count;
     u16 pad_06;
-    Fn8009877CSourceRecord records[];
-} Fn8009877CSourceHeader;
+    EffectVertexRecordsBuildSourceRecord records[];
+} EffectVertexRecordsBuildSourceHeader;
 
-typedef struct Fn8009877CSourceContainer {
-    Fn8009877CSourceHeader *header;
-} Fn8009877CSourceContainer;
+typedef struct EffectVertexRecordsBuildSourceContainer {
+    EffectVertexRecordsBuildSourceHeader *header;
+} EffectVertexRecordsBuildSourceContainer;
 
-typedef struct Fn8009877CRecord {
+typedef struct EffectVertexRecordsBuildRecord {
     u16 state_00;
     u8 pad_02[0x06];
     u8 *source_08;
@@ -32,26 +32,26 @@ typedef struct Fn8009877CRecord {
     f32 value_9C;
     f32 value_A0;
     u8 pad_A4[0x10];
-} Fn8009877CRecord;
+} EffectVertexRecordsBuildRecord;
 
-typedef struct Fn8009877CContext {
+typedef struct EffectVertexRecordsBuildContext {
     u8 pad_00[0x08];
-    Fn8009877CSourceContainer *source_08;
+    EffectVertexRecordsBuildSourceContainer *source_08;
     u8 pad_0C[0xBB10 - 0x0C];
     void *argument_BB10;
     s32 count_BB14;
-    Fn8009877CRecord *records_BB18;
-} Fn8009877CContext;
+    EffectVertexRecordsBuildRecord *records_BB18;
+} EffectVertexRecordsBuildContext;
 
-extern Fn8009877CRecord *effect_transition_next_vertex_record;
+extern EffectVertexRecordsBuildRecord *effect_transition_next_vertex_record;
 extern void *memset(void *destination, int value, u32 size);
 extern void fn_80232E94(void *address, u32 size);
 
-s32 effect_vertex_records_build(Fn8009877CContext *context, void *argument) {
-    Fn8009877CRecord *record = effect_transition_next_vertex_record;
-    Fn8009877CSourceHeader *source;
+s32 effect_vertex_records_build(EffectVertexRecordsBuildContext *context, void *argument) {
+    EffectVertexRecordsBuildRecord *record = effect_transition_next_vertex_record;
+    EffectVertexRecordsBuildSourceHeader *source;
     s32 count;
-    Fn8009877CSourceRecord *source_record;
+    EffectVertexRecordsBuildSourceRecord *source_record;
     s32 index = 0;
 
     context->argument_BB10 = argument;

@@ -4,14 +4,14 @@ typedef unsigned short u16;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn80161FDCOwner {
+typedef struct ScriptCmdPoseLinkStartOwner {
     u8 pad_00[0x16C];
     u16 flag_16C;
-} Fn80161FDCOwner;
+} ScriptCmdPoseLinkStartOwner;
 
-typedef struct Fn80161FDCChild {
+typedef struct ScriptCmdPoseLinkStartChild {
     u8 pad_00[8];
-    Fn80161FDCOwner *owner_08;
+    ScriptCmdPoseLinkStartOwner *owner_08;
     u8 pad_0C[0x16C];
     s32 state_178;
     u32 value_17C;
@@ -22,14 +22,14 @@ typedef struct Fn80161FDCChild {
     long angle_190;
     long angle_194;
     long angle_198;
-} Fn80161FDCChild;
+} ScriptCmdPoseLinkStartChild;
 
-typedef struct Fn80161FDCRoot {
+typedef struct ScriptCmdPoseLinkStartRoot {
     u8 pad_00[0x1D8];
-    Fn80161FDCChild *child_1D8;
-} Fn80161FDCRoot;
+    ScriptCmdPoseLinkStartChild *child_1D8;
+} ScriptCmdPoseLinkStartRoot;
 
-typedef struct Fn80161FDCEvent {
+typedef struct ScriptCmdPoseLinkStartEvent {
     u8 pad_00[0x18];
     u16 id_18;
     u16 pad_1A;
@@ -40,24 +40,24 @@ typedef struct Fn80161FDCEvent {
     f32 angle_2C;
     f32 angle_30;
     f32 angle_34;
-} Fn80161FDCEvent;
+} ScriptCmdPoseLinkStartEvent;
 
 __declspec(section ".sdata2") extern const f32 lbl_8034AA80;
 __declspec(section ".sdata2") extern const f32 lbl_8034AA98;
 __declspec(section ".sdata2") extern const f32 lbl_8034AAA8;
 extern void *field_index_spawned_object(u32 id);
-extern void attached_actor_pose(Fn80161FDCRoot *root);
+extern void attached_actor_pose(ScriptCmdPoseLinkStartRoot *root);
 
 static inline f32 fn_80161FDCConvert(f32 value) {
     s32 intermediate = (s32)value;
     return (f32)intermediate;
 }
 
-s32 script_cmd_pose_link_start(Fn80161FDCRoot *root, Fn80161FDCEvent *event) {
-    Fn80161FDCRoot *root_reg = root;
-    Fn80161FDCEvent *event_reg = event;
-    Fn80161FDCChild *child = root_reg->child_1D8;
-    Fn80161FDCOwner *owner = child->owner_08;
+s32 script_cmd_pose_link_start(ScriptCmdPoseLinkStartRoot *root, ScriptCmdPoseLinkStartEvent *event) {
+    ScriptCmdPoseLinkStartRoot *root_reg = root;
+    ScriptCmdPoseLinkStartEvent *event_reg = event;
+    ScriptCmdPoseLinkStartChild *child = root_reg->child_1D8;
+    ScriptCmdPoseLinkStartOwner *owner = child->owner_08;
 
     if (event_reg->id_18 != 0xFFFF && field_index_spawned_object(event_reg->id_18) == 0) {
         return 0;

@@ -6,32 +6,32 @@ typedef unsigned short u16;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn800D701CList {
+typedef struct DoorActorAttachList {
     s32 count_00;
     s32 first_04;
     char pad_08[0x04];
     void *extra_0C;
-} Fn800D701CList;
+} DoorActorAttachList;
 
-typedef struct Fn800D701CItem {
+typedef struct DoorActorAttachItem {
     char pad_00[0x04];
     u32 id_04;
     char pad_08[0x08];
-    Fn800D701CList *entries_10;
+    DoorActorAttachList *entries_10;
     char pad_14[0x08];
-    Fn800D701CList *options_1C;
-} Fn800D701CItem;
+    DoorActorAttachList *options_1C;
+} DoorActorAttachItem;
 
-typedef struct Fn800D701CHandle {
+typedef struct DoorActorAttachHandle {
     char pad_00[0x1C];
     void *position_1C;
     char pad_20[0x04];
     void *rotation_24;
     void *extra_position_28;
     void *extra_rotation_2C;
-} Fn800D701CHandle;
+} DoorActorAttachHandle;
 
-typedef struct Fn800D701CObject {
+typedef struct DoorActorAttachObject {
     char pad_00[0x38];
     u8 position_38[0x0C];
     u8 rotation_44[0x70];
@@ -39,9 +39,9 @@ typedef struct Fn800D701CObject {
     u8 extra_rotation_C0[0xAC];
     s16 mode_16C;
     char pad_16E[0x46];
-    Fn800D701CHandle *handle_1B4;
+    DoorActorAttachHandle *handle_1B4;
     char pad_1B8[0x10];
-    Fn800D701CItem *item_1C8;
+    DoorActorAttachItem *item_1C8;
     char pad_1CC[0x20];
     u8 flag_1EC;
     u8 flag_1ED;
@@ -51,20 +51,20 @@ typedef struct Fn800D701CObject {
     f32 timer_250;
     char pad_254[0x08];
     void *secondary_25C;
-} Fn800D701CObject;
+} DoorActorAttachObject;
 
 extern s8 field_stage_path[0x100];
 extern const f32 lbl_80349500;
 
-extern Fn800D701CHandle *collision_resource_find(s32 owner, u16 id);
-extern s32 route_object_mode_setup(Fn800D701CObject *object);
-extern void pool_resource_set_matrices(Fn800D701CHandle *handle);
+extern DoorActorAttachHandle *collision_resource_find(s32 owner, u16 id);
+extern s32 route_object_mode_setup(DoorActorAttachObject *object);
+extern void pool_resource_set_matrices(DoorActorAttachHandle *handle);
 
-s32 door_actor_attach(Fn800D701CObject *object)
+s32 door_actor_attach(DoorActorAttachObject *object)
 {
-    Fn800D701CItem *item = object->item_1C8;
-    Fn800D701CHandle *handle;
-    Fn800D701CList *options;
+    DoorActorAttachItem *item = object->item_1C8;
+    DoorActorAttachHandle *handle;
+    DoorActorAttachList *options;
     u32 extra;
     s32 value;
     s32 id;

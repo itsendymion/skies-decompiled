@@ -1,23 +1,23 @@
 typedef float f32;
 typedef unsigned int u32;
 
-typedef struct Fn80090404Vertex {
+typedef struct TexturedRectDraw2dVertex {
     f32 x;
     f32 y;
     f32 z;
     f32 u;
     f32 v;
     u32 color;
-} Fn80090404Vertex;
+} TexturedRectDraw2dVertex;
 
 extern f32 screen_depth_map_range(f32 value);
 extern void render_texture_bind_by_key(void *resource);
-extern void primitive_textured_strip_2d(Fn80090404Vertex *vertices, int count, int mode);
+extern void primitive_textured_strip_2d(TexturedRectDraw2dVertex *vertices, int count, int mode);
 
 void textured_rect_draw_2d(void *resource, u32 color, f32 x, f32 y, f32 depth,
                  f32 width, f32 height, f32 u, f32 v, f32 du, f32 dv)
 {
-    Fn80090404Vertex vertices[4];
+    TexturedRectDraw2dVertex vertices[4];
 
     vertices[0].x = x;
     vertices[0].y = y;

@@ -5,7 +5,7 @@ typedef unsigned short u16;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn8020549CObject {
+typedef struct ScriptCmdCameraAnglesEasedObject {
     s32 count;
     s32 delta_x;
     s32 delta_y;
@@ -13,35 +13,35 @@ typedef struct Fn8020549CObject {
     s32 target_x;
     s32 target_y;
     s32 target_z;
-} Fn8020549CObject;
+} ScriptCmdCameraAnglesEasedObject;
 
-typedef struct Fn8020549CState {
+typedef struct ScriptCmdCameraAnglesEasedState {
     u8 pad_00[0x10];
     s16 frame;
     u8 pad_12[0xA];
     u8 *cursor;
     u8 pad_20[0x10];
-    Fn8020549CObject *object;
-} Fn8020549CState;
+    ScriptCmdCameraAnglesEasedObject *object;
+} ScriptCmdCameraAnglesEasedState;
 
-typedef struct Fn8020549CGlobal {
+typedef struct ScriptCmdCameraAnglesEasedGlobal {
     u8 pad_0000[0x15CC];
     s32 active;
     u8 pad_15D0[0x338];
     s32 angle_x;
     s32 angle_y;
     s32 angle_z;
-} Fn8020549CGlobal;
+} ScriptCmdCameraAnglesEasedGlobal;
 
 extern f32 lbl_8034C1E0;
 extern f32 lbl_8034C1F0;
-extern Fn8020549CGlobal field_script_state;
+extern ScriptCmdCameraAnglesEasedGlobal field_script_state;
 
 extern f32 script_eval_expression(u8 **cursor);
 extern void script_camera_path_free(void);
-extern Fn8020549CObject *arena_allocate_counted_list0(s32 heap, u32 size);
+extern ScriptCmdCameraAnglesEasedObject *arena_allocate_counted_list0(s32 heap, u32 size);
 
-s16 script_cmd_camera_angles_eased(u32 flags, Fn8020549CState *state)
+s16 script_cmd_camera_angles_eased(u32 flags, ScriptCmdCameraAnglesEasedState *state)
 {
     s32 value;
     u16 masked_flags;
@@ -53,7 +53,7 @@ s16 script_cmd_camera_angles_eased(u32 flags, Fn8020549CState *state)
     masked_flags = flags;
 
     if ((flags & 1) != 0) {
-        Fn8020549CObject *object;
+        ScriptCmdCameraAnglesEasedObject *object;
 
         cursor = state->cursor;
         script_camera_path_free();
@@ -88,7 +88,7 @@ s16 script_cmd_camera_angles_eased(u32 flags, Fn8020549CState *state)
     }
 
     if ((masked_flags & 2) != 0) {
-        Fn8020549CObject *object = state->object;
+        ScriptCmdCameraAnglesEasedObject *object = state->object;
         s16 frame;
 
         field_script_state.angle_x += object->delta_x;

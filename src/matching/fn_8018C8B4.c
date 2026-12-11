@@ -5,21 +5,21 @@ typedef unsigned char u8;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn8018C8B4Slot {
+typedef struct StatusPanelSevenSlotValuesSlot {
     char *text_00;
     s32 state_04;
-} Fn8018C8B4Slot;
+} StatusPanelSevenSlotValuesSlot;
 
-typedef struct Fn8018C8B4Record {
+typedef struct StatusPanelSevenSlotValuesRecord {
     u8 kind_00;
     s8 level_01;
     s8 mode_02;
     u8 flag_03;
     u8 pad_04[4];
-    Fn8018C8B4Slot slots_08[7];
-} Fn8018C8B4Record;
+    StatusPanelSevenSlotValuesSlot slots_08[7];
+} StatusPanelSevenSlotValuesRecord;
 
-typedef struct Fn8018C8B4Panel {
+typedef struct StatusPanelSevenSlotValuesPanel {
     u8 pad_00[0x2C];
     f32 x_2C;
     f32 y_30;
@@ -29,28 +29,28 @@ typedef struct Fn8018C8B4Panel {
     u32 flags_7C;
     u32 flags_80;
     u8 pad_84[0x38];
-    Fn8018C8B4Record *record_BC;
-} Fn8018C8B4Panel;
+    StatusPanelSevenSlotValuesRecord *record_BC;
+} StatusPanelSevenSlotValuesPanel;
 
-typedef struct Fn8018C8B4Sprite {
+typedef struct StatusPanelSevenSlotValuesSprite {
     u8 pad_00[0x14];
     f32 x_14;
     f32 y_18;
-} Fn8018C8B4Sprite;
+} StatusPanelSevenSlotValuesSprite;
 
 extern s32 lbl_80347128;
 extern void *field_menu_sprites3;
 extern char lbl_8034B3F4[2]; /* "-" */
 
-extern void status_panel_fill_member_record(Fn8018C8B4Record *record, u8 flag, s8 level, s8 mode, u8 kind);
-extern void status_panel_preview_equipment(Fn8018C8B4Record *record);
+extern void status_panel_fill_member_record(StatusPanelSevenSlotValuesRecord *record, u8 flag, s8 level, s8 mode, u8 kind);
+extern void status_panel_preview_equipment(StatusPanelSevenSlotValuesRecord *record);
 extern f32 text_style_get_depth(void);
 extern void text_style_set_depth(f32 value);
 extern void text_colour_stack_push(void);
 extern void text_style_set_colour(u32 color);
 extern void text_colour_stack_pop(s32 value);
-extern Fn8018C8B4Sprite *sprite_file_find_group(void *table, s32 index);
-extern void sprite_group_emit_menu_fourth(Fn8018C8B4Sprite *sprite, f32 depth, f32 left, u32 flags_a, u32 flags_b, f32 scale,
+extern StatusPanelSevenSlotValuesSprite *sprite_file_find_group(void *table, s32 index);
+extern void sprite_group_emit_menu_fourth(StatusPanelSevenSlotValuesSprite *sprite, f32 depth, f32 left, u32 flags_a, u32 flags_b, f32 scale,
                         f32 amount);
 extern void text_queue_at_position(s16 x, s16 y, char *text);
 extern void menu_draw_eight_digit_number(f32 x, f32 y, f32 depth, char *text, u32 color, s32 flag);
@@ -58,14 +58,14 @@ extern void menu_draw_eight_digit_number(f32 x, f32 y, f32 depth, char *text, u3
 /* Draws the seven value slots of a record panel (status_panel_text_page record format): each slot is sprite 0x10 + i
  * with its text beside it, a dash for state 1, otherwise the text coloured by state (the colour carries over
  * for unknown states). Kind 2/3 records refresh their text first; kind 2 also clears pending (1) states. */
-void status_panel_seven_slot_values(Fn8018C8B4Panel *panel)
+void status_panel_seven_slot_values(StatusPanelSevenSlotValuesPanel *panel)
 {
     s16 x;
     s16 y;
     f32 depth;
     u32 color;
-    Fn8018C8B4Record *record;
-    Fn8018C8B4Sprite *sprite;
+    StatusPanelSevenSlotValuesRecord *record;
+    StatusPanelSevenSlotValuesSprite *sprite;
 
     record = panel->record_BC;
     status_panel_fill_member_record(record, record->flag_03, 0, 0, record->kind_00);

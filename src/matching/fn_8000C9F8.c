@@ -1,38 +1,38 @@
 typedef unsigned short u16;
 typedef unsigned int u32;
 
-typedef struct Fn8000C9F8State {
+typedef struct BattleSharedBuffersLoadState {
     char pad_00[0x404];
     void *resource_404;
     void *resource_408;
-} Fn8000C9F8State;
+} BattleSharedBuffersLoadState;
 
-typedef struct Fn8000C9F8Loader {
+typedef struct BattleSharedBuffersLoadLoader {
     char pad_00[0x54];
     u32 size_54;
-} Fn8000C9F8Loader;
+} BattleSharedBuffersLoadLoader;
 
-typedef struct Fn8000C9F8Sequence {
+typedef struct BattleSharedBuffersLoadSequence {
     u16 sequence_00;
     unsigned char state_02[0x22];
     void *payload_end_24;
-} Fn8000C9F8Sequence;
+} BattleSharedBuffersLoadSequence;
 
-extern Fn8000C9F8State battle_stage_files;
-extern Fn8000C9F8Sequence battle_stage_state;
+extern BattleSharedBuffersLoadState battle_stage_files;
+extern BattleSharedBuffersLoadSequence battle_stage_state;
 extern const char battle_stage_buffer0_format[];
 extern const char battle_stage_buffer1_format[];
 
 extern int fn_8025CB24(char *destination, const char *format, ...);
-extern Fn8000C9F8Loader *file_open_forward(const char *path);
+extern BattleSharedBuffersLoadLoader *file_open_forward(const char *path);
 extern void *arena_allocate_tracked(u32 size);
-extern int file_load_into_buffer_waiting(Fn8000C9F8Loader *loader, void *buffer, u32 size);
-extern void stepped_loader_release_forward(Fn8000C9F8Loader *loader);
+extern int file_load_into_buffer_waiting(BattleSharedBuffersLoadLoader *loader, void *buffer, u32 size);
+extern void stepped_loader_release_forward(BattleSharedBuffersLoadLoader *loader);
 extern void arena_move_to_list(int mode, void *resource);
 
 void battle_shared_buffers_load(void **output_0, void **output_1) {
     char path[0x20];
-    Fn8000C9F8Loader *loader_0;
+    BattleSharedBuffersLoadLoader *loader_0;
     u32 size_0;
 
     if (battle_stage_files.resource_404 == 0) {
@@ -49,7 +49,7 @@ void battle_shared_buffers_load(void **output_0, void **output_1) {
     }
 
     if (battle_stage_files.resource_408 == 0) {
-        Fn8000C9F8Loader *loader_1;
+        BattleSharedBuffersLoadLoader *loader_1;
         u32 size_1;
 
         fn_8025CB24(path, battle_stage_buffer1_format, battle_stage_state.sequence_00);

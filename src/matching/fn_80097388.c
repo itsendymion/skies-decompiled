@@ -6,7 +6,7 @@ typedef signed int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn80097388State {
+typedef struct CameraBasisRebuildState {
     s16 kind;
     s16 flags;
     u8 pad4[0x8];
@@ -68,7 +68,7 @@ typedef struct Fn80097388State {
     u16 saved_d8;
     u16 saved_100;
     f32 saved_d0;
-} Fn80097388State;
+} CameraBasisRebuildState;
 
 extern char lbl_802B0D8C[];
 
@@ -79,7 +79,7 @@ extern void rotation_turn_fixed_pair(void *arg0, void *arg1, void *arg2);
 /* Restores the camera mode snapshot taken by camera_basis_to_rotation (+0x16C..+0x1C8).
  * camera_apply_view_request calls it for requested kinds >= 15 ("return to previous mode").
  * Kinds 0 and 7 are not restorable and become kind 0. */
-void camera_basis_rebuild(Fn80097388State *state) {
+void camera_basis_rebuild(CameraBasisRebuildState *state) {
     s16 kind;
     u16 copy_100;
 

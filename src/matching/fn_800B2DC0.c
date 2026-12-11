@@ -1,6 +1,6 @@
 typedef unsigned short u16;
 
-typedef struct Fn800B2DC0Node {
+typedef struct RadialMeshNodeStartChangeNode {
     unsigned char pad_00[0x48];
     float field_48;
     float field_4c;
@@ -8,27 +8,27 @@ typedef struct Fn800B2DC0Node {
     u16 field_54;
     u16 field_56;
     unsigned char pad_58[0x7c - 0x58];
-    struct Fn800B2DC0Node* next_7c;
-} Fn800B2DC0Node;
+    struct RadialMeshNodeStartChangeNode* next_7c;
+} RadialMeshNodeStartChangeNode;
 
-typedef struct Fn800B2DC0Child {
+typedef struct RadialMeshNodeStartChangeChild {
     unsigned char pad_000[0x108];
-    Fn800B2DC0Node* node_108;
-} Fn800B2DC0Child;
+    RadialMeshNodeStartChangeNode* node_108;
+} RadialMeshNodeStartChangeChild;
 
-typedef struct Fn800B2DC0Root {
+typedef struct RadialMeshNodeStartChangeRoot {
     unsigned char pad_000[0x268];
-    Fn800B2DC0Child* child_268;
-} Fn800B2DC0Root;
+    RadialMeshNodeStartChangeChild* child_268;
+} RadialMeshNodeStartChangeRoot;
 
 /* Finds node `index` of the child's list and arms it. A nonzero amount starts
  * a timed state: the remaining float is one minus the current one, kept at or
  * above 0.001; an expired current value resets both floats. A zero amount
  * resets the node to the idle state. Returns 1 when the node exists. */
-int radial_mesh_node_start_change(Fn800B2DC0Root* root, int index, int amount, u16 value, float field_4c) {
-    Fn800B2DC0Child* child = root->child_268;
+int radial_mesh_node_start_change(RadialMeshNodeStartChangeRoot* root, int index, int amount, u16 value, float field_4c) {
+    RadialMeshNodeStartChangeChild* child = root->child_268;
     int current_index = 0;
-    Fn800B2DC0Node* node;
+    RadialMeshNodeStartChangeNode* node;
 
     if ((node = child->node_108) == 0) {
         return 0;

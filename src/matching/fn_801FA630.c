@@ -5,9 +5,9 @@ typedef unsigned int u32;
 typedef unsigned char u8;
 typedef float f32;
 
-typedef struct Fn801FA630Payload Fn801FA630Payload;
+typedef struct ScriptCmdJumpToActorPayload ScriptCmdJumpToActorPayload;
 
-typedef struct Fn801FA630Object {
+typedef struct ScriptCmdJumpToActorObject {
     u32 state;
     u8 pad_04[0x14];
     u16 identifier;
@@ -15,11 +15,11 @@ typedef struct Fn801FA630Object {
     u32 field_1C;
     u8 pad_20[0x14];
     void *resource_34;
-    Fn801FA630Payload *payload_38;
+    ScriptCmdJumpToActorPayload *payload_38;
     u8 pad_3C[8];
-} Fn801FA630Object;
+} ScriptCmdJumpToActorObject;
 
-struct Fn801FA630Payload {
+struct ScriptCmdJumpToActorPayload {
     f32 field_00;
     f32 field_04;
     f32 field_08;
@@ -52,7 +52,7 @@ struct Fn801FA630Payload {
     s32 field_8C;
 };
 
-typedef struct Fn801FA630State {
+typedef struct ScriptCmdJumpToActorState {
     u8 pad_00[8];
     s32 handle;
     u8 pad_0C[4];
@@ -63,17 +63,17 @@ typedef struct Fn801FA630State {
     void *handle_arg1;
     void *handle_arg2;
     void *handle_arg3;
-    Fn801FA630Object *object;
-} Fn801FA630State;
+    ScriptCmdJumpToActorObject *object;
+} ScriptCmdJumpToActorState;
 
-typedef struct Fn801FA630Global {
+typedef struct ScriptCmdJumpToActorGlobal {
     u8 pad_00[8];
     s16 next_id;
-} Fn801FA630Global;
+} ScriptCmdJumpToActorGlobal;
 
 extern char lbl_802D4838[];
 extern const f32 lbl_8034C1A0;
-extern Fn801FA630Global field_script_state;
+extern ScriptCmdJumpToActorGlobal field_script_state;
 
 extern f32 script_eval_expression(u8 **cursor);
 extern void debug_print_compiled_out(char *format, ...);
@@ -81,14 +81,14 @@ extern void *arena_allocate_counted_list0(s32 heap, u32 size);
 extern void arena_free_list0(void *resource);
 extern void *field_record_find_first(u32 kind, u32 identifier);
 extern s32 field_message_post(void *arg0, void *arg1, void *arg2, void *arg3);
-extern void script_command_post_object(Fn801FA630State *state, s32 type, s32 identifier,
-                        s32 tag, s32 instance, Fn801FA630Object *object);
+extern void script_command_post_object(ScriptCmdJumpToActorState *state, s32 type, s32 identifier,
+                        s32 tag, s32 instance, ScriptCmdJumpToActorObject *object);
 
-s32 script_cmd_jump_to_actor(u32 flags, Fn801FA630State *state) {
+s32 script_cmd_jump_to_actor(u32 flags, ScriptCmdJumpToActorState *state) {
     u16 flag_bits;
-    Fn801FA630Object *object;
+    ScriptCmdJumpToActorObject *object;
     void *resource;
-    Fn801FA630Payload *payload;
+    ScriptCmdJumpToActorPayload *payload;
     u8 *cursor;
     s32 value;
     char *message_base;
@@ -232,7 +232,7 @@ s32 script_cmd_jump_to_actor(u32 flags, Fn801FA630State *state) {
     }
 
     if (flag_bits & 2) {
-        Fn801FA630Object *current = state->object;
+        ScriptCmdJumpToActorObject *current = state->object;
 
         if (state->handle == 0) {
             state->handle = field_message_post(state->handle_arg0, state->handle_arg1,

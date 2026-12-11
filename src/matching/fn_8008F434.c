@@ -1,9 +1,9 @@
-typedef struct Fn8008F434Node {
+typedef struct BattleKeyedListTailNode {
     void *field_00;
-    struct Fn8008F434Node *next_04;
-} Fn8008F434Node;
+    struct BattleKeyedListTailNode *next_04;
+} BattleKeyedListTailNode;
 
-Fn8008F434Node *battle_keyed_list_tail(Fn8008F434Node *node) {
+BattleKeyedListTailNode *battle_keyed_list_tail(BattleKeyedListTailNode *node) {
     if (node->next_04 == 0) {
         return node;
     }

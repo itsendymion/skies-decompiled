@@ -6,13 +6,13 @@ typedef unsigned char u8;
 typedef struct {
     u32 count;
     u8* entries;
-} Fn801005F8Table;
+} FieldRecordFindKeyTable;
 
 #pragma scheduling off
 
 /* Linear search of the 0x68-byte map entries for the id word at +0x04 equal
    to (u16)key; returns the entry or null. */
-void* field_record_find_key(Fn801005F8Table* table, u32 key) {
+void* field_record_find_key(FieldRecordFindKeyTable* table, u32 key) {
     s32 count = table->count;
     u32 target = (u16)key;
     u8* entry = table->entries;

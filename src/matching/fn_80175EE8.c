@@ -5,7 +5,7 @@ typedef unsigned int u32;
 
 /* Shared selection-screen record and query layouts. */
 
-typedef struct Fn80175EE8Record {
+typedef struct SelectionScreenNavigateRecord {
     u32 field_00;
     int field_04;
     int field_08;
@@ -34,9 +34,9 @@ typedef struct Fn80175EE8Record {
     u32 field_64;
     u32 field_68;
     int field_6C;
-} Fn80175EE8Record;
+} SelectionScreenNavigateRecord;
 
-typedef struct Fn80175EE8Owner {
+typedef struct SelectionScreenNavigateOwner {
     u32 field_00;
     u32 field_04;
     u32 field_08;
@@ -46,17 +46,17 @@ typedef struct Fn80175EE8Owner {
     u32 field_18;
     u32 field_1C;
     u32 field_20;
-    Fn80175EE8Record **slot_24;
-} Fn80175EE8Owner;
+    SelectionScreenNavigateRecord **slot_24;
+} SelectionScreenNavigateOwner;
 
-typedef struct Fn80175EE8Config {
+typedef struct SelectionScreenNavigateConfig {
     u32 fields_00_78[31];
     int field_7C;
     u32 fields_80_3C0[209];
     int field_3C4;
-} Fn80175EE8Config;
+} SelectionScreenNavigateConfig;
 
-typedef struct Fn80175EE8UiNode {
+typedef struct SelectionScreenNavigateUiNode {
     u32 field_00;
     u32 field_04;
     u32 field_08;
@@ -67,14 +67,14 @@ typedef struct Fn80175EE8UiNode {
     u32 field_1C;
     u32 field_20;
     int *payload_24;
-} Fn80175EE8UiNode;
+} SelectionScreenNavigateUiNode;
 
-typedef struct Fn80175EE8UiGlobal {
+typedef struct SelectionScreenNavigateUiGlobal {
     u32 fields_000_198[103];
-    Fn80175EE8UiNode *node_19C;
-} Fn80175EE8UiGlobal;
+    SelectionScreenNavigateUiNode *node_19C;
+} SelectionScreenNavigateUiGlobal;
 
-typedef struct Fn80175EE8QueryRow {
+typedef struct SelectionScreenNavigateQueryRow {
     u8 field_00;
     u8 field_01;
     u8 field_02;
@@ -88,9 +88,9 @@ typedef struct Fn80175EE8QueryRow {
     u8 field_0B;
     u32 field_0C;
     void *value_10;
-} Fn80175EE8QueryRow;
+} SelectionScreenNavigateQueryRow;
 
-typedef struct Fn80175EE8Query {
+typedef struct SelectionScreenNavigateQuery {
     int field_00;
     int field_04;
     u8 field_08;
@@ -98,19 +98,19 @@ typedef struct Fn80175EE8Query {
     u8 field_0A;
     u8 field_0B;
     u32 field_0C;
-    Fn80175EE8QueryRow rows[6];
-} Fn80175EE8Query;
+    SelectionScreenNavigateQueryRow rows[6];
+} SelectionScreenNavigateQuery;
 
-extern Fn80175EE8Config menu_page_records;
+extern SelectionScreenNavigateConfig menu_page_records;
 extern s8 game_progress[];
-extern Fn80175EE8UiGlobal menu_screen_table;
-extern Fn80175EE8Owner *field_menu_root;
+extern SelectionScreenNavigateUiGlobal menu_screen_table;
+extern SelectionScreenNavigateOwner *field_menu_root;
 extern void *lbl_80347154;
 extern int lbl_80347128;
 
 extern int inventory_query_row_count(s8 arg0, s8 arg1, int mode, s8 arg3);
 extern int inventory_query_page_count(s8 arg0, s8 arg1, int mode, s8 arg3);
-extern void inventory_query_run(Fn80175EE8Query *entry, s8 selector, int value,
+extern void inventory_query_run(SelectionScreenNavigateQuery *entry, s8 selector, int value,
                         int flags, int mode);
 extern void menu_record_set_five_flags(void *record, int arg1, int arg2, int arg3, int arg4,
                         int arg5);
@@ -127,12 +127,12 @@ extern void selection_screen_commit_row(void);
 int selection_screen_navigate(void)
 {
     const s8 *selectors;
-    Fn80175EE8Config *config;
+    SelectionScreenNavigateConfig *config;
     int selector;
-    Fn80175EE8Record *record;
+    SelectionScreenNavigateRecord *record;
     int count;
     int value_count;
-    Fn80175EE8Query entry;
+    SelectionScreenNavigateQuery entry;
 
     config = &menu_page_records;
     record = field_menu_root->slot_24[0];

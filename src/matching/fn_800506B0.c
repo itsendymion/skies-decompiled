@@ -11,7 +11,7 @@ typedef struct Vec3f {
     f32 z;
 } Vec3f;
 
-typedef struct Fn800506B0State {
+typedef struct BattleCommandRanbuHaichiTaskState {
     s8 index_00;
     char pad_01[3];
     s8 index_04;
@@ -20,23 +20,23 @@ typedef struct Fn800506B0State {
     char pad_08[0xE4];
     u32 flags_EC;
     u32 flags_F0;
-} Fn800506B0State;
+} BattleCommandRanbuHaichiTaskState;
 
-typedef struct Fn800506B0Inner {
+typedef struct BattleCommandRanbuHaichiTaskInner {
     char pad_00[0x1C];
     Vec3f position_1C;
     char pad_28[4];
     u32 value_2C;
     char pad_30[0x1C];
-    Fn800506B0State *state_4C;
-} Fn800506B0Inner;
+    BattleCommandRanbuHaichiTaskState *state_4C;
+} BattleCommandRanbuHaichiTaskInner;
 
-typedef struct Fn800506B0Object {
+typedef struct BattleCommandRanbuHaichiTaskObject {
     char pad_00[0x24];
-    Fn800506B0Inner *inner_24;
-} Fn800506B0Object;
+    BattleCommandRanbuHaichiTaskInner *inner_24;
+} BattleCommandRanbuHaichiTaskObject;
 
-typedef struct Fn800506B0Target {
+typedef struct BattleCommandRanbuHaichiTaskTarget {
     char pad_00[6];
     s16 flags_06;
     char pad_08[8];
@@ -46,50 +46,50 @@ typedef struct Fn800506B0Target {
     f32 scale_20;
     Vec3f position_24;
     f32 scale_30;
-} Fn800506B0Target;
+} BattleCommandRanbuHaichiTaskTarget;
 
-typedef struct Fn800506B0Payload {
+typedef struct BattleCommandRanbuHaichiTaskPayload {
     u16 count_00;
     char pad_02[2];
-    Fn800506B0Object *object_04;
-    Fn800506B0Object *object_08;
+    BattleCommandRanbuHaichiTaskObject *object_04;
+    BattleCommandRanbuHaichiTaskObject *object_08;
     Vec3f saved_0C;
     Vec3f saved_18;
     int value_24;
     int value_28;
-    Fn800506B0Target *target_2C;
+    BattleCommandRanbuHaichiTaskTarget *target_2C;
     s8 mode_30;
-} Fn800506B0Payload;
+} BattleCommandRanbuHaichiTaskPayload;
 
-typedef struct Fn800506B0Node {
+typedef struct BattleCommandRanbuHaichiTaskNode {
     char pad_00[0x18];
     u8 flags_18;
     u8 state_19;
     char pad_1A[0xA];
-    Fn800506B0Payload *payload_24;
-} Fn800506B0Node;
+    BattleCommandRanbuHaichiTaskPayload *payload_24;
+} BattleCommandRanbuHaichiTaskNode;
 
-typedef struct Fn800506B0Globals {
+typedef struct BattleCommandRanbuHaichiTaskGlobals {
     char pad_00[0x1C4];
     int active_1C4;
-} Fn800506B0Globals;
+} BattleCommandRanbuHaichiTaskGlobals;
 
-extern Fn800506B0Globals battle_state;
+extern BattleCommandRanbuHaichiTaskGlobals battle_state;
 extern const f32 lbl_80348700;
 extern const f32 lbl_80348708;
 extern const f32 lbl_8034873C;
 
-extern Fn800506B0Object *battle_character_resolve_partner(Fn800506B0Object *object);
+extern BattleCommandRanbuHaichiTaskObject *battle_character_resolve_partner(BattleCommandRanbuHaichiTaskObject *object);
 extern void battle_vector_copy(Vec3f *source, Vec3f *destination);
 extern void direction_angles_from_a_to_b(void *context, Vec3f *previous, Vec3f *current);
 extern void battle_vector_from_angle(f32 *out, f32 scale, int angle);
-extern int battle_command_task_abort_check(Fn800506B0Target *target, u8 *state);
+extern int battle_command_task_abort_check(BattleCommandRanbuHaichiTaskTarget *target, u8 *state);
 
 void battle_command_ranbu_haichi_task(void *arg0) {
-    Fn800506B0Node *node = arg0;
-    Fn800506B0Payload *payload = node->payload_24;
-    Fn800506B0State *state;
-    Fn800506B0State *stateB;
+    BattleCommandRanbuHaichiTaskNode *node = arg0;
+    BattleCommandRanbuHaichiTaskPayload *payload = node->payload_24;
+    BattleCommandRanbuHaichiTaskState *state;
+    BattleCommandRanbuHaichiTaskState *stateB;
     int angles[3];
     Vec3f delta;
 

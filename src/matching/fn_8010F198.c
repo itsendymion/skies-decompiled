@@ -4,24 +4,24 @@ typedef unsigned int u32;
 typedef signed int s32;
 typedef float f32;
 
-typedef struct Fn8010F198Limit {
+typedef struct PlayerCarriedFastStepLimit {
     u8 pad_00[0x04];
     u32 value_04;
-} Fn8010F198Limit;
+} PlayerCarriedFastStepLimit;
 
-typedef struct Fn8010F198Gate {
+typedef struct PlayerCarriedFastStepGate {
     s32 first;
     s32 second;
     s32 third;
-} Fn8010F198Gate;
+} PlayerCarriedFastStepGate;
 
-typedef struct Fn8010F198State {
+typedef struct PlayerCarriedFastStepState {
     u8 pad_000[0x38];
     f32 field_038;
     f32 field_03C;
     f32 field_040;
     u8 pad_044[0xA4];
-    Fn8010F198Limit *limit_E8;
+    PlayerCarriedFastStepLimit *limit_E8;
     u8 pad_0EC[0x18];
     f32 field_104;
     f32 field_108;
@@ -38,14 +38,14 @@ typedef struct Fn8010F198State {
     f32 field_1A0;
     u8 pad_1A4[0x04];
     f32 field_1A8;
-} Fn8010F198State;
+} PlayerCarriedFastStepState;
 
-typedef struct Fn8010F198Flags {
+typedef struct PlayerCarriedFastStepFlags {
     u8 pad_00[0x84];
     u32 flags_84;
-} Fn8010F198Flags;
+} PlayerCarriedFastStepFlags;
 
-extern Fn8010F198Flags event_flag_bits;
+extern PlayerCarriedFastStepFlags event_flag_bits;
 extern s32 player_still_frames;
 extern s32 encounter_gate;
 extern s32 player_input_diverted;
@@ -55,14 +55,14 @@ extern const f32 lbl_80349D44;
 extern const f32 lbl_80349D94;
 extern const f32 lbl_80349DA0;
 
-extern void player_pose_carry_and_snapshot(Fn8010F198State *state);
-extern f32 player_carried_move_by_stick(Fn8010F198State *state);
-extern void player_object_draw_with_follower(Fn8010F198State *state);
+extern void player_pose_carry_and_snapshot(PlayerCarriedFastStepState *state);
+extern f32 player_carried_move_by_stick(PlayerCarriedFastStepState *state);
+extern void player_object_draw_with_follower(PlayerCarriedFastStepState *state);
 extern s32 words_blocks_equal(const void *first, const void *second, u32 size);
-extern void actor_note_selected_change(s32 event, Fn8010F198State *state);
+extern void actor_note_selected_change(s32 event, PlayerCarriedFastStepState *state);
 
-void player_carried_fast_step(Fn8010F198State *state) {
-    Fn8010F198Gate gate;
+void player_carried_fast_step(PlayerCarriedFastStepState *state) {
+    PlayerCarriedFastStepGate gate;
     f32 wrapped_position;
 
     player_pose_carry_and_snapshot(state);

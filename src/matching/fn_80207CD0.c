@@ -5,7 +5,7 @@ typedef unsigned short u16;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn80207CD0Object {
+typedef struct ScriptCmdPostObjectTag1bObject {
     u32 state;
     u8 pad_04[0x14];
     u16 first_identifier;
@@ -13,9 +13,9 @@ typedef struct Fn80207CD0Object {
     f32 first_value;
     f32 second_value;
     f32 third_value;
-} Fn80207CD0Object;
+} ScriptCmdPostObjectTag1bObject;
 
-typedef struct Fn80207CD0State {
+typedef struct ScriptCmdPostObjectTag1bState {
     u8 pad_00[8];
     s32 handle;
     u8 pad_0C[4];
@@ -26,32 +26,32 @@ typedef struct Fn80207CD0State {
     void *handle_arg1;
     void *handle_arg2;
     void *handle_arg3;
-    Fn80207CD0Object *object;
-} Fn80207CD0State;
+    ScriptCmdPostObjectTag1bObject *object;
+} ScriptCmdPostObjectTag1bState;
 
-typedef struct Fn80207CD0Global {
+typedef struct ScriptCmdPostObjectTag1bGlobal {
     u8 pad_00[8];
     s16 next_id;
-} Fn80207CD0Global;
+} ScriptCmdPostObjectTag1bGlobal;
 
 __declspec(section ".sdata2") extern const f32 lbl_8034C1E0;
 extern char lbl_802D5124[];
 extern char lbl_802D5138[];
-extern Fn80207CD0Global field_script_state;
+extern ScriptCmdPostObjectTag1bGlobal field_script_state;
 
 extern f32 script_eval_expression(u8 **cursor);
 extern void debug_print_compiled_out(char *format, ...);
-extern Fn80207CD0Object *arena_allocate_counted_list0(u32 count, u32 size);
+extern ScriptCmdPostObjectTag1bObject *arena_allocate_counted_list0(u32 count, u32 size);
 extern s32 field_message_post(void *arg0, void *arg1, void *arg2, void *arg3);
-extern void script_command_post_object(Fn80207CD0State *state, u32 type,
+extern void script_command_post_object(ScriptCmdPostObjectTag1bState *state, u32 type,
                         u32 identifier, u32 tag, u32 instance,
-                        Fn80207CD0Object *object);
+                        ScriptCmdPostObjectTag1bObject *object);
 
-s32 script_cmd_post_object_tag1b(u32 flags, Fn80207CD0State *state)
+s32 script_cmd_post_object_tag1b(u32 flags, ScriptCmdPostObjectTag1bState *state)
 {
     u16 flag_bits;
     u8 *cursor;
-    Fn80207CD0Object *object;
+    ScriptCmdPostObjectTag1bObject *object;
     s32 value;
     s32 first_identifier;
     s32 second_identifier;

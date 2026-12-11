@@ -4,18 +4,18 @@ typedef unsigned int u32;
 typedef struct {
     char pad_00[0x4];
     u32 field_04;
-} Controller800E0B08;
+} RouteThresholdCompareOwnController;
 
 typedef struct {
     char pad_00[0x1c8];
-    Controller800E0B08 *field_1c8;
-} Record800E0B08;
+    RouteThresholdCompareOwnController *field_1c8;
+} RouteThresholdCompareOwnRecord;
 
-extern s32 route_has_controller(Record800E0B08 *arg0);
+extern s32 route_has_controller(RouteThresholdCompareOwnRecord *arg0);
 
 /* Applies the route_threshold_compare threshold compare to the route's own id
    (controller +0x04): tens digit against threshold, strict above id 23000. */
-int route_threshold_compare_own(Record800E0B08 *arg0, int threshold) {
+int route_threshold_compare_own(RouteThresholdCompareOwnRecord *arg0, int threshold) {
     int digit;
     int direction;
     int inRange;

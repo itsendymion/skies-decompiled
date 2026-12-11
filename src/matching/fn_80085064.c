@@ -4,7 +4,7 @@ typedef signed int s32;
 typedef unsigned char u8;
 typedef unsigned int u32;
 
-typedef struct Fn80085064Status {
+typedef struct BattleCommandMagicAndSmoveStatus {
     s32 state_00;
     s8 value_04;
     char pad_05[1];
@@ -12,61 +12,61 @@ typedef struct Fn80085064Status {
     char pad_08[5];
     u8 byte_0D;
     char pad_0E[0x12];
-} Fn80085064Status;
+} BattleCommandMagicAndSmoveStatus;
 
-typedef struct Fn80085064Record {
+typedef struct BattleCommandMagicAndSmoveRecord {
     char pad_00[0x10];
     u32 flags_10;
     char pad_14[8];
     u32 flags_1C;
     char pad_20[0xDE];
     u8 byte_FE;
-} Fn80085064Record;
+} BattleCommandMagicAndSmoveRecord;
 
-typedef struct Fn80085064Data {
+typedef struct BattleCommandMagicAndSmoveData {
     s16 index_00;
     char pad_02[2];
     u32 flags_04;
     char pad_08[0x34];
     s32 value_3C;
-} Fn80085064Data;
+} BattleCommandMagicAndSmoveData;
 
-typedef struct Fn80085064Object {
+typedef struct BattleCommandMagicAndSmoveObject {
     void (*callback)(void);
     char pad_04[0x15];
     u8 state_19;
     char pad_1A[0x0A];
-    Fn80085064Data* data_24;
-} Fn80085064Object;
+    BattleCommandMagicAndSmoveData* data_24;
+} BattleCommandMagicAndSmoveObject;
 
-typedef struct Fn80085064Callback {
+typedef struct BattleCommandMagicAndSmoveCallback {
     void (*callback)(void);
     char pad_04[0x15];
     u8 state_19;
-} Fn80085064Callback;
+} BattleCommandMagicAndSmoveCallback;
 
-typedef struct Fn80085064Runtime {
+typedef struct BattleCommandMagicAndSmoveRuntime {
     char pad_00[4];
     s8 value_04;
     char pad_05;
     s16 timer_06;
     char pad_08[8];
-} Fn80085064Runtime;
+} BattleCommandMagicAndSmoveRuntime;
 
-typedef struct Fn80085064Table {
+typedef struct BattleCommandMagicAndSmoveTable {
     char pad_00[0x15];
     s8 value_15;
     u8 value_16;
     char pad_17;
     s8 flag_18;
     char pad_19[0x17];
-} Fn80085064Table;
+} BattleCommandMagicAndSmoveTable;
 
-extern Fn80085064Status battle_command_records[];
-extern Fn80085064Record* battle_members[];
-extern Fn80085064Callback* battle_piece_tasks[];
-extern Fn80085064Runtime battle_slots[];
-extern const Fn80085064Table magic_records[];
+extern BattleCommandMagicAndSmoveStatus battle_command_records[];
+extern BattleCommandMagicAndSmoveRecord* battle_members[];
+extern BattleCommandMagicAndSmoveCallback* battle_piece_tasks[];
+extern BattleCommandMagicAndSmoveRuntime battle_slots[];
+extern const BattleCommandMagicAndSmoveTable magic_records[];
 
 extern int battle_slot_readiness_filter(int index, int mode);
 extern void battle_slot_pick_idle_state(s16 index, s32 mode);
@@ -78,10 +78,10 @@ extern void battle_slot_update_low_value_flag(s16 index);
 extern void battle_party_slot_pick_item(s16 slot);
 extern void battle_piece_task_idle_forward(void);
 
-void battle_command_magic_and_smove(Fn80085064Object* object) {
+void battle_command_magic_and_smove(BattleCommandMagicAndSmoveObject* object) {
     s16 index;
     int value;
-    Fn80085064Data* data;
+    BattleCommandMagicAndSmoveData* data;
 
     data = object->data_24;
     index = data->index_00;
@@ -102,7 +102,7 @@ void battle_command_magic_and_smove(Fn80085064Object* object) {
     case 1:
         if (battle_slot_readiness_filter(index, 0) != 0 &&
             battle_slot_resolve_command_against_target(index, value) != 0) {
-            const Fn80085064Table* table;
+            const BattleCommandMagicAndSmoveTable* table;
             s16 previous;
 
             table = &magic_records[(u8)battle_command_records[index].timer_06];
@@ -164,7 +164,7 @@ void battle_command_magic_and_smove(Fn80085064Object* object) {
 
     case 0xC:
         if (battle_slot_readiness_filter(index, 0) != 0) {
-            const Fn80085064Table* table = &magic_records[(u8)battle_command_records[index].timer_06];
+            const BattleCommandMagicAndSmoveTable* table = &magic_records[(u8)battle_command_records[index].timer_06];
             if ((index == value || table->value_16 == 2) &&
                 battle_resources_ready() != 1) {
                 break;

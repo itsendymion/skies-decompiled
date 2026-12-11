@@ -9,18 +9,18 @@ typedef struct {
     float z;
 } Vec3;
 
-typedef struct Fn80044B24State Fn80044B24State;
+typedef struct BattleAttachedEffectModelTaskState BattleAttachedEffectModelTaskState;
 
 typedef struct {
     u32 pad_00;
     u32 count_04;
-} Fn80044B24Auxiliary;
+} BattleAttachedEffectModelTaskAuxiliary;
 
 typedef struct {
     void *object_00;
     void *context_04;
     void *value_08;
-    Fn80044B24Auxiliary *auxiliary_0C;
+    BattleAttachedEffectModelTaskAuxiliary *auxiliary_0C;
     void *nested_10;
     u8 pad_14[2];
     s16 value_16;
@@ -31,20 +31,20 @@ typedef struct {
     u8 pad_40[4];
     u8 output_44;
     u8 pad_45[7];
-    Fn80044B24State *state_4C;
+    BattleAttachedEffectModelTaskState *state_4C;
     void *resource_50;
     int marker_54;
-} Fn80044B24Payload;
+} BattleAttachedEffectModelTaskPayload;
 
 typedef struct {
     u8 pad_00[0x18];
     u8 flags_18;
     u8 state_19;
     u8 pad_1A[0x0A];
-    Fn80044B24Payload *payload_24;
-} Fn80044B24Task;
+    BattleAttachedEffectModelTaskPayload *payload_24;
+} BattleAttachedEffectModelTaskTask;
 
-struct Fn80044B24State {
+struct BattleAttachedEffectModelTaskState {
     s16 frame_00;
     s16 count_02;
     void *context_04;
@@ -97,13 +97,13 @@ struct Fn80044B24State {
 typedef struct {
     u8 pad_00[0x1C4];
     int pending_1C4;
-} Fn80044B24Globals;
+} BattleAttachedEffectModelTaskGlobals;
 
 typedef struct {
     u32 words[10];
 } RenderContext;
 
-extern Fn80044B24Globals battle_state;
+extern BattleAttachedEffectModelTaskGlobals battle_state;
 extern float lbl_80348638;
 extern float lbl_80348648;
 extern double lbl_80348650;
@@ -125,29 +125,29 @@ extern void battle_character_aim_at_last_node(void *source, void *destination, v
 extern void battle_object_local_to_world(void *source, void *destination, void *context);
 extern void chunk_edit_first_drawable_chunk(void *handle, s16 *values, int mode);
 extern s16 battle_effect_keyframe_value(s16 count, void *transform, s16 start, s16 end);
-extern void battle_effect_set_draw_mask(int enabled, Fn80044B24Task *task);
-extern void battle_effect_draw_quad(int special, Fn80044B24Payload *payload, s16 computed,
+extern void battle_effect_set_draw_mask(int enabled, BattleAttachedEffectModelTaskTask *task);
+extern void battle_effect_draw_quad(int special, BattleAttachedEffectModelTaskPayload *payload, s16 computed,
                         float progress, void *value, s16 render_value, int mode);
 extern void draw_context_init_default(RenderContext *context);
 extern void battle_effect_render_context_init(RenderContext *context, float progress, u32 flags,
                         u8 *output);
 extern int draw_context_push(RenderContext *context);
 extern void render_texture_select_list(void *value);
-extern void battle_shatter_spawn_task(Fn80044B24Payload *payload, void *value, float amount,
+extern void battle_shatter_spawn_task(BattleAttachedEffectModelTaskPayload *payload, void *value, float amount,
                         s16 frame, void *parameters, s16 value_a, s16 value_b,
                         int special, void *callback, float progress);
-extern void battle_model_reference_draw_blended(Fn80044B24Payload *, int, void *, void *, void *, float);
-extern void battle_model_reference_draw_with_motion(Fn80044B24Payload *, int, void *, void *, void *, float);
+extern void battle_model_reference_draw_blended(BattleAttachedEffectModelTaskPayload *, int, void *, void *, void *, float);
+extern void battle_model_reference_draw_with_motion(BattleAttachedEffectModelTaskPayload *, int, void *, void *, void *, float);
 extern void draw_context_pop(int value);
-extern void battle_trail_task_spawn_from_record_fields(Fn80044B24Task *task);
+extern void battle_trail_task_spawn_from_record_fields(BattleAttachedEffectModelTaskTask *task);
 extern void battle_motion_matrix_remove_by_node(void *object, void *resource, u16 value);
 extern void arena_free_list0_clone(void *value);
 extern void battle_command_task_abort_check(void *callback, u8 *state);
 
-void battle_attached_effect_model_task(Fn80044B24Task *task)
+void battle_attached_effect_model_task(BattleAttachedEffectModelTaskTask *task)
 {
-    Fn80044B24Payload *payload;
-    Fn80044B24State *state;
+    BattleAttachedEffectModelTaskPayload *payload;
+    BattleAttachedEffectModelTaskState *state;
     int event;
     int special;
 

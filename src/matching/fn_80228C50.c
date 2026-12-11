@@ -4,36 +4,36 @@ typedef unsigned char u8;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn80228C50Slot {
+typedef struct TitleMovieStateAdvanceOrLeaveSlot {
     u32 flags_00;
     u8 pad_04[0x30];
     f32 value_34;
     u8 pad_38[0x18];
-} Fn80228C50Slot;
+} TitleMovieStateAdvanceOrLeaveSlot;
 
-typedef struct Fn80228C50Holder {
+typedef struct TitleMovieStateAdvanceOrLeaveHolder {
     u8 pad_00[0x20];
     void *resource_20;
-} Fn80228C50Holder;
+} TitleMovieStateAdvanceOrLeaveHolder;
 
-typedef struct Fn80228C50Owner {
+typedef struct TitleMovieStateAdvanceOrLeaveOwner {
     u8 pad_00[4];
-    Fn80228C50Holder *holder_04;
-} Fn80228C50Owner;
+    TitleMovieStateAdvanceOrLeaveHolder *holder_04;
+} TitleMovieStateAdvanceOrLeaveOwner;
 
-typedef struct Fn80228C50MainState {
+typedef struct TitleMovieStateAdvanceOrLeaveMainState {
     u8 pad_000[0x18];
     s8 kind_18;
     u8 pad_019[0x10F];
-    Fn80228C50Slot slots_128[5];
+    TitleMovieStateAdvanceOrLeaveSlot slots_128[5];
     u8 pad_2B8[0xA4];
-    Fn80228C50Owner *owner_35C;
-} Fn80228C50MainState;
+    TitleMovieStateAdvanceOrLeaveOwner *owner_35C;
+} TitleMovieStateAdvanceOrLeaveMainState;
 
-typedef struct Fn80228C50Global {
+typedef struct TitleMovieStateAdvanceOrLeaveGlobal {
     u8 pad_00[0x0C];
     s32 mode_0C;
-} Fn80228C50Global;
+} TitleMovieStateAdvanceOrLeaveGlobal;
 
 extern u8 title_sprite_data[];
 extern const f32 lbl_8034C640;
@@ -41,14 +41,14 @@ extern const f32 lbl_8034C644;
 extern const f32 lbl_8034C648;
 extern const f32 lbl_8034C64C;
 extern const f32 lbl_8034C650;
-extern Fn80228C50MainState *lbl_8034784C;
-extern Fn80228C50Global main_mode_states;
+extern TitleMovieStateAdvanceOrLeaveMainState *lbl_8034784C;
+extern TitleMovieStateAdvanceOrLeaveGlobal main_mode_states;
 extern s32 lbl_80347820;
 extern u32 lbl_80347824;
 extern void *title_stream_handle;
 
 extern void title_draw_cycle_scene(void);
-extern void stepped_values_advance_four(Fn80228C50Slot *slot);
+extern void stepped_values_advance_four(TitleMovieStateAdvanceOrLeaveSlot *slot);
 extern void sprite_group_emit_to_ring_logo(void *text, f32 value0, f32 value1, f32 value2, f32 value3, s32 arg1,
                         u32 arg2, f32 value4, f32 value5, void *resource);
 extern s32 title_front_fade_screen(s32 *state, u32 *counter, u32 limit);
@@ -68,7 +68,7 @@ static inline void update_items(void)
 static inline void draw_panels(void)
 {
     u8 *table = title_sprite_data;
-    Fn80228C50Slot *slots;
+    TitleMovieStateAdvanceOrLeaveSlot *slots;
 
     title_draw_cycle_scene();
     slots = lbl_8034784C->slots_128;

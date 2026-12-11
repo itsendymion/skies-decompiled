@@ -2,7 +2,7 @@ typedef unsigned char u8;
 typedef signed char s8;
 typedef float f32;
 
-typedef struct Fn8012C7E8Inner {
+typedef struct ShipCommandWheelResourceStepInner {
     s8 field_00;
     s8 field_01;
     u8 field_02;
@@ -16,15 +16,15 @@ typedef struct Fn8012C7E8Inner {
     f32 field_58;
     u8 field_5c;
     u8 field_5d;
-} Fn8012C7E8Inner;
+} ShipCommandWheelResourceStepInner;
 
-typedef struct Fn8012C7E8Root {
+typedef struct ShipCommandWheelResourceStepRoot {
     u8 pad_00[0x24];
-    Fn8012C7E8Inner *inner;
+    ShipCommandWheelResourceStepInner *inner;
     void **resources;
-} Fn8012C7E8Root;
+} ShipCommandWheelResourceStepRoot;
 
-extern Fn8012C7E8Root *ship_command_wheel;
+extern ShipCommandWheelResourceStepRoot *ship_command_wheel;
 #define ROOT ship_command_wheel
 extern const f32 lbl_8034A430;
 extern const f32 lbl_8034A434;
@@ -39,7 +39,7 @@ extern void ship_command_wheel_draw(void);
 
 int ship_command_wheel_resource_step(void *unused) {
     s8 state = ROOT->inner->field_01;
-    Fn8012C7E8Inner *inner = ROOT->inner;
+    ShipCommandWheelResourceStepInner *inner = ROOT->inner;
 
     (void)unused;
     switch (state) {

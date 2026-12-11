@@ -2,33 +2,33 @@ typedef signed short s16;
 typedef unsigned int u32;
 typedef unsigned char u8;
 
-typedef struct Fn80033050Vec3 { float x; float y; float z; } Fn80033050Vec3;
-typedef struct Fn80033050Color { u8 red; u8 green; u8 blue; u8 alpha; } Fn80033050Color;
-typedef struct Fn80033050Input {
+typedef struct BattleDrawQuadRecordVec3 { float x; float y; float z; } BattleDrawQuadRecordVec3;
+typedef struct BattleDrawQuadRecordColor { u8 red; u8 green; u8 blue; u8 alpha; } BattleDrawQuadRecordColor;
+typedef struct BattleDrawQuadRecordInput {
     u8 pad_00[4];
-    Fn80033050Vec3 positions[4];
+    BattleDrawQuadRecordVec3 positions[4];
     s16 index_34;
     u8 pad_36[6];
-    Fn80033050Color colors[4];
+    BattleDrawQuadRecordColor colors[4];
     s16 texcoords[8];
     void *resource;
-} Fn80033050Input;
-typedef struct Fn80033050Record {
+} BattleDrawQuadRecordInput;
+typedef struct BattleDrawQuadRecordRecord {
     float x; float y; float z; float u; float v; u32 color;
-} Fn80033050Record;
+} BattleDrawQuadRecordRecord;
 extern int battle_quad_strip_order[4];
 extern int render_submit_flags;
 extern const float lbl_80348578;
-extern void effect_draw_textured_strip(void *resource, s16 index, Fn80033050Record *records,
+extern void effect_draw_textured_strip(void *resource, s16 index, BattleDrawQuadRecordRecord *records,
                         int count, int flag, int flags);
 
 /* Converts a quad draw record into four position/uv/colour vertices in strip
    order (battle_quad_strip_order = {0, 3, 1, 2}) and submits them with effect_draw_textured_strip. */
-void battle_draw_quad_record(Fn80033050Input *input) {
-    Fn80033050Record records[4];
+void battle_draw_quad_record(BattleDrawQuadRecordInput *input) {
+    BattleDrawQuadRecordRecord records[4];
     int indices[4];
     int i;
-    Fn80033050Record *record = records;
+    BattleDrawQuadRecordRecord *record = records;
     int *table;
 
     table = battle_quad_strip_order;

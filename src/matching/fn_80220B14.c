@@ -9,48 +9,48 @@ typedef struct Vec3 {
     f32 z;
 } Vec3;
 
-typedef struct Fn80220B14Box {
+typedef struct VolumePushSphereFromBoxBox {
     Vec3 corner[8];
-} Fn80220B14Box;
+} VolumePushSphereFromBoxBox;
 
-typedef struct Fn80220B14Plane {
+typedef struct VolumePushSphereFromBoxPlane {
     Vec3 point;
     Vec3 normal;
-} Fn80220B14Plane;
+} VolumePushSphereFromBoxPlane;
 
-typedef struct Fn80220B14Edge {
+typedef struct VolumePushSphereFromBoxEdge {
     Vec3 origin;
     Vec3 direction;
-} Fn80220B14Edge;
+} VolumePushSphereFromBoxEdge;
 
-typedef struct Fn80220B14Sphere {
+typedef struct VolumePushSphereFromBoxSphere {
     Vec3 position;
     f32 radius;
-} Fn80220B14Sphere;
+} VolumePushSphereFromBoxSphere;
 
-typedef struct Fn80220B14Face {
+typedef struct VolumePushSphereFromBoxFace {
     u8 pad_00[8];
-} Fn80220B14Face;
+} VolumePushSphereFromBoxFace;
 
-extern Fn80220B14Face box_faces_for_sphere[];
+extern VolumePushSphereFromBoxFace box_faces_for_sphere[];
 extern const f32 lbl_8034C590;
 extern const f32 lbl_8034C594;
 
 extern void box_corners_sort(Vec3 *corners);
 extern void geometry_three_point_normal(Vec3 *a, Vec3 *b, Vec3 *c, Vec3 *normal);
-extern f32 geometry_point_plane_distance(Vec3 *point, Fn80220B14Plane *plane, Vec3 *projected);
-extern s32 face_point_in_triangle(f32 u, f32 v, Fn80220B14Face *face, Vec3 *corners);
-extern s32 point_in_quad_xy(f32 u, f32 v, Fn80220B14Face *face, Vec3 *corners);
-extern f32 geometry_point_line_distance(Vec3 *point, Fn80220B14Edge *edge, Vec3 *projected);
+extern f32 geometry_point_plane_distance(Vec3 *point, VolumePushSphereFromBoxPlane *plane, Vec3 *projected);
+extern s32 face_point_in_triangle(f32 u, f32 v, VolumePushSphereFromBoxFace *face, Vec3 *corners);
+extern s32 point_in_quad_xy(f32 u, f32 v, VolumePushSphereFromBoxFace *face, Vec3 *corners);
+extern f32 geometry_point_line_distance(Vec3 *point, VolumePushSphereFromBoxEdge *edge, Vec3 *projected);
 extern f32 vector_normalise(Vec3 *vector);
 
 #pragma fp_contract on
-void volume_push_sphere_from_box(Vec3 *result, Fn80220B14Sphere *sphere, Fn80220B14Box *box)
+void volume_push_sphere_from_box(Vec3 *result, VolumePushSphereFromBoxSphere *sphere, VolumePushSphereFromBoxBox *box)
 {
-    Fn80220B14Box corners;
-    Fn80220B14Plane planes[4];
+    VolumePushSphereFromBoxBox corners;
+    VolumePushSphereFromBoxPlane planes[4];
     Vec3 projected[4];
-    Fn80220B14Edge edge;
+    VolumePushSphereFromBoxEdge edge;
     Vec3 delta;
     f32 distances[4];
     s32 best;

@@ -5,7 +5,7 @@ typedef unsigned int u32;
 typedef unsigned char u8;
 typedef float f32;
 
-typedef struct Fn801F8158Object {
+typedef struct ScriptCmdMv3RouteObject {
     u32 state;
     u8 pad_04[0x14];
     u16 identifier;
@@ -13,26 +13,26 @@ typedef struct Fn801F8158Object {
     u32 count;
     u8 *entries;
     void *path_24;
-} Fn801F8158Object;
+} ScriptCmdMv3RouteObject;
 
-typedef struct Fn801F8158Target {
+typedef struct ScriptCmdMv3RouteTarget {
     u8 pad_00[0x38];
     f32 x_38;
     f32 y_3C;
     f32 z_40;
-} Fn801F8158Target;
+} ScriptCmdMv3RouteTarget;
 
-typedef struct Fn801F8158Actor {
+typedef struct ScriptCmdMv3RouteActor {
     u8 pad_00[0x1D8];
-    Fn801F8158Target **node_1D8;
-} Fn801F8158Actor;
+    ScriptCmdMv3RouteTarget **node_1D8;
+} ScriptCmdMv3RouteActor;
 
-typedef struct Fn801F8158Record {
+typedef struct ScriptCmdMv3RouteRecord {
     u8 pad_00[0x24];
-    Fn801F8158Actor *actor_24;
-} Fn801F8158Record;
+    ScriptCmdMv3RouteActor *actor_24;
+} ScriptCmdMv3RouteRecord;
 
-typedef struct Fn801F8158State {
+typedef struct ScriptCmdMv3RouteState {
     u8 pad_00[8];
     s32 handle;
     u8 pad_0C[4];
@@ -43,17 +43,17 @@ typedef struct Fn801F8158State {
     void *handle_arg1;
     void *handle_arg2;
     void *handle_arg3;
-    Fn801F8158Object *object;
-} Fn801F8158State;
+    ScriptCmdMv3RouteObject *object;
+} ScriptCmdMv3RouteState;
 
-typedef struct Fn801F8158Global {
+typedef struct ScriptCmdMv3RouteGlobal {
     u8 pad_00[8];
     s16 next_id;
-} Fn801F8158Global;
+} ScriptCmdMv3RouteGlobal;
 
 extern const f32 lbl_8034C1A0;
-extern Fn801F8158Global field_script_state;
-extern Fn801F8158Actor *player_actor;
+extern ScriptCmdMv3RouteGlobal field_script_state;
+extern ScriptCmdMv3RouteActor *player_actor;
 
 extern f32 script_eval_expression(u8 **cursor);
 extern void debug_print_compiled_out(char *format, ...);
@@ -61,28 +61,28 @@ extern void *arena_allocate_counted_list0(s32 heap, u32 size);
 extern void arena_free_list0(void *resource);
 extern void *field_record_find_first(u32 kind, u32 identifier);
 extern s32 field_message_post(void *arg0, void *arg1, void *arg2, void *arg3);
-extern Fn801F8158Record *field_index_spawned_object(u32 key);
-extern void script_path_snap_ground(s32 count, void *records, Fn801F8158Target *target);
+extern ScriptCmdMv3RouteRecord *field_index_spawned_object(u32 key);
+extern void script_path_snap_ground(s32 count, void *records, ScriptCmdMv3RouteTarget *target);
 extern void *spline_path_build(s32 count, void *records, f32 *initial);
 extern void spline_path_free(void *path);
-extern void script_command_post_object(Fn801F8158State *state, s32 type, s32 identifier,
-                        s32 tag, s32 instance, Fn801F8158Object *object);
+extern void script_command_post_object(ScriptCmdMv3RouteState *state, s32 type, s32 identifier,
+                        s32 tag, s32 instance, ScriptCmdMv3RouteObject *object);
 
-s32 script_cmd_mv3_route(u32 flags, Fn801F8158State *state) {
+s32 script_cmd_mv3_route(u32 flags, ScriptCmdMv3RouteState *state) {
     u32 offset;
     u16 flag_bits;
-    Fn801F8158Object *object;
+    ScriptCmdMv3RouteObject *object;
     u8 *entries;
     u32 i;
     u8 *cursor;
     s32 value;
-    Fn801F8158Record *lookup;
-    Fn801F8158Target **node;
+    ScriptCmdMv3RouteRecord *lookup;
+    ScriptCmdMv3RouteTarget **node;
     void *path;
-    Fn801F8158Actor *actor;
+    ScriptCmdMv3RouteActor *actor;
     s32 k;
     f32 *heights;
-    Fn801F8158Target *target;
+    ScriptCmdMv3RouteTarget *target;
     f32 saved_x;
     f32 saved_y;
     f32 saved_z;
@@ -158,7 +158,7 @@ s32 script_cmd_mv3_route(u32 flags, Fn801F8158State *state) {
         if (node != 0) {
             target = node[2];
             if (target == 0) {
-                target = (Fn801F8158Target *)actor;
+                target = (ScriptCmdMv3RouteTarget *)actor;
             }
             saved_x = target->x_38;
             saved_y = target->y_3C;
@@ -197,7 +197,7 @@ s32 script_cmd_mv3_route(u32 flags, Fn801F8158State *state) {
     }
 
     if (flag_bits & 2) {
-        Fn801F8158Object *current = state->object;
+        ScriptCmdMv3RouteObject *current = state->object;
 
         if (state->handle == 0) {
             state->handle = field_message_post(state->handle_arg0, state->handle_arg1,
@@ -217,7 +217,7 @@ s32 script_cmd_mv3_route(u32 flags, Fn801F8158State *state) {
     }
 
     if (flag_bits & 8) {
-        Fn801F8158Object *current = state->object;
+        ScriptCmdMv3RouteObject *current = state->object;
 
         if (current->path_24 != 0) {
             spline_path_free(current->path_24);

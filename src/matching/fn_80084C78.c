@@ -4,55 +4,55 @@ typedef signed char s8;
 typedef unsigned char u8;
 typedef unsigned int u32;
 
-typedef struct Fn80084C78Status {
+typedef struct BattleCommandVyseSpecialFirstStatus {
     s32 state_00;
     s8 value_04;
     char pad_05[8];
     u8 byte_0D;
     char pad_0E[0x12];
-} Fn80084C78Status;
+} BattleCommandVyseSpecialFirstStatus;
 
-typedef struct Fn80084C78Data {
+typedef struct BattleCommandVyseSpecialFirstData {
     s16 index_00;
     char pad_02[2];
     u32 flags_04;
     char pad_08[0x34];
     s32 value_3C;
-} Fn80084C78Data;
+} BattleCommandVyseSpecialFirstData;
 
-typedef struct Fn80084C78Object Fn80084C78Object;
+typedef struct BattleCommandVyseSpecialFirstObject BattleCommandVyseSpecialFirstObject;
 
-struct Fn80084C78Object {
+struct BattleCommandVyseSpecialFirstObject {
     void (*callback)(void);
     char pad_04[0x15];
     u8 state_19;
     char pad_1A[0x0A];
-    Fn80084C78Data* data_24;
+    BattleCommandVyseSpecialFirstData* data_24;
 };
 
-typedef struct Fn80084C78Callback {
+typedef struct BattleCommandVyseSpecialFirstCallback {
     void (*callback_00)(void);
     char pad_04[0x15];
     u8 state_19;
-} Fn80084C78Callback;
+} BattleCommandVyseSpecialFirstCallback;
 
-typedef struct Fn80084C78Runtime {
+typedef struct BattleCommandVyseSpecialFirstRuntime {
     char pad_00[4];
     s8 value_04;
     char pad_05;
     s16 timer_06;
     char pad_08[8];
-} Fn80084C78Runtime;
+} BattleCommandVyseSpecialFirstRuntime;
 
-typedef struct Fn80084C78Global {
+typedef struct BattleCommandVyseSpecialFirstGlobal {
     char pad_00[8];
     s16 value_08;
-} Fn80084C78Global;
+} BattleCommandVyseSpecialFirstGlobal;
 
-extern Fn80084C78Status battle_command_records[];
-extern Fn80084C78Runtime battle_slots[];
-extern Fn80084C78Callback* battle_piece_tasks[];
-extern Fn80084C78Global* party_spirit;
+extern BattleCommandVyseSpecialFirstStatus battle_command_records[];
+extern BattleCommandVyseSpecialFirstRuntime battle_slots[];
+extern BattleCommandVyseSpecialFirstCallback* battle_piece_tasks[];
+extern BattleCommandVyseSpecialFirstGlobal* party_spirit;
 extern int battle_slot_readiness_filter(s16 index, int mode);
 extern void battle_slot_pick_idle_state(s16 index, int mode);
 extern void battle_slot_state_change(s16 index, int mode);
@@ -61,10 +61,10 @@ extern void battle_effect_apply_to_slot(s16 index, int mode, int value);
 extern int battle_resources_ready(void);
 extern void battle_piece_task_idle_forward(void);
 
-void battle_command_vyse_special_first(Fn80084C78Object* object) {
+void battle_command_vyse_special_first(BattleCommandVyseSpecialFirstObject* object) {
     s16 index;
     int value;
-    Fn80084C78Data* data;
+    BattleCommandVyseSpecialFirstData* data;
     u8 state;
 
     data = object->data_24;

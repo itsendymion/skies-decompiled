@@ -1,19 +1,19 @@
 typedef signed short s16;
 typedef unsigned int u32;
 
-typedef struct Fn80158650State {
+typedef struct ShipDisplaySlotSetModeState {
     u32 flags;
     char pad_04[0x0e];
     s16 field_12;
-} Fn80158650State;
+} ShipDisplaySlotSetModeState;
 
-extern Fn80158650State* ship_display_slots[];
+extern ShipDisplaySlotSetModeState* ship_display_slots[];
 
 /*
  * Sets a display slot's mode (+0x12); mode 9 also sets flag 0x02000000.
  */
 void ship_display_slot_set_mode(int slot, int value) {
-    Fn80158650State* state = ship_display_slots[(s16)slot];
+    ShipDisplaySlotSetModeState* state = ship_display_slots[(s16)slot];
 
     if (state == 0) {
         return;

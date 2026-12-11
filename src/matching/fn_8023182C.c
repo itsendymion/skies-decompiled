@@ -3,17 +3,17 @@ typedef signed int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn8023182CColor {
+typedef struct ChunkDrawLightsBehindCameraColor {
     u8 r;
     u8 g;
     u8 b;
     u8 a;
-} Fn8023182CColor;
+} ChunkDrawLightsBehindCameraColor;
 
 extern u32 chunk_draw_back_lights[];
 extern f32 back_light_params[8];
 
-extern void fn_8024F82C(u32 *light, Fn8023182CColor color);
+extern void fn_8024F82C(u32 *light, ChunkDrawLightsBehindCameraColor color);
 extern void fn_8024F74C(u32 *light, f32 x, f32 y, f32 z);
 extern void fn_8024F4EC(u32 *light, f32 cutoff, u32 spot_func);
 extern void fn_8024F67C(u32 *light, f32 ref_dist, f32 ref_brightness, s32 dist_func);
@@ -23,7 +23,7 @@ extern void fn_8024F838(u32 *light, u32 id);
 
 void chunk_draw_lights_behind_camera(void)
 {
-    Fn8023182CColor color = {0xFF, 0xFF, 0xFF, 0xFF};
+    ChunkDrawLightsBehindCameraColor color = {0xFF, 0xFF, 0xFF, 0xFF};
     f32 x;
     f32 y;
     f32 z;

@@ -4,23 +4,23 @@ typedef unsigned int u32;
 typedef unsigned char u8;
 typedef float f32;
 
-typedef struct Fn8021D8D8Context {
+typedef struct StatusWindowDrawNumberContext {
     u32 words[10];
-} Fn8021D8D8Context;
+} StatusWindowDrawNumberContext;
 
-typedef struct Fn8021D8D8Resource {
+typedef struct StatusWindowDrawNumberResource {
     void *entries;
     u32 count;
-} Fn8021D8D8Resource;
+} StatusWindowDrawNumberResource;
 
-typedef struct Fn8021D8D8Vertex {
+typedef struct StatusWindowDrawNumberVertex {
     f32 x;
     f32 y;
     f32 z;
     f32 u;
     f32 v;
     u32 color;
-} Fn8021D8D8Vertex;
+} StatusWindowDrawNumberVertex;
 
 extern const u32 lbl_802D95A0[4];
 extern const f32 lbl_8034C428;
@@ -29,21 +29,21 @@ extern const f32 lbl_8034C494;
 extern const f32 lbl_8034C498;
 extern void *texture_name_prefixes[];
 
-extern void draw_context_init_default(Fn8021D8D8Context *context);
-extern int draw_context_push(const Fn8021D8D8Context *context);
+extern void draw_context_init_default(StatusWindowDrawNumberContext *context);
+extern int draw_context_push(const StatusWindowDrawNumberContext *context);
 extern void render_texture_select_list(void *resource);
 extern int status_window_find_texture_by_prefix(void *table, const signed char *name);
 extern void render_texture_bind_current_list(int index);
 extern f32 screen_depth_map_range(f32 value);
-extern void primitive_textured_strip_2d(Fn8021D8D8Vertex *vertices, int count, int mode);
+extern void primitive_textured_strip_2d(StatusWindowDrawNumberVertex *vertices, int count, int mode);
 extern void draw_context_pop(int mode);
 
 #pragma fp_contract on
-void status_window_draw_number(Fn8021D8D8Resource *resource, f32 depth, s16 x,
+void status_window_draw_number(StatusWindowDrawNumberResource *resource, f32 depth, s16 x,
                  s16 y, int value, s16 digits, s16 palette, u8 alpha)
 {
-    Fn8021D8D8Context context;
-    Fn8021D8D8Vertex vertices[4];
+    StatusWindowDrawNumberContext context;
+    StatusWindowDrawNumberVertex vertices[4];
     u32 colors[4];
     int i;
     s16 exponent;

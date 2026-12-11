@@ -1,11 +1,11 @@
 typedef unsigned char u8;
 
-typedef struct Fn80184A78Global {
+typedef struct PartyStatusResetRowsGlobal {
     u8 pad_00[0x10];
     u8 *entries[0x100];
-} Fn80184A78Global;
+} PartyStatusResetRowsGlobal;
 
-extern Fn80184A78Global menu_screen_table;
+extern PartyStatusResetRowsGlobal menu_screen_table;
 
 extern int field_menu_ship_target_available(void);
 extern int party_status_always_true(void);

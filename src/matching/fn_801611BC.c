@@ -6,17 +6,17 @@ typedef unsigned char u8;
 typedef float f32;
 typedef double f64;
 
-typedef struct Fn801611BCRoute {
+typedef struct ScriptCmdAnimateEasedRoute {
     u32 pad_00;
     u32 value_04;
-} Fn801611BCRoute;
+} ScriptCmdAnimateEasedRoute;
 
-typedef struct Fn801611BCOwner {
+typedef struct ScriptCmdAnimateEasedOwner {
     u8 pad_000[0xE8];
-    Fn801611BCRoute *transition_current_E8;
-    Fn801611BCRoute *resource_current_EC;
-    Fn801611BCRoute *transition_previous_F0;
-    Fn801611BCRoute *resource_previous_F4;
+    ScriptCmdAnimateEasedRoute *transition_current_E8;
+    ScriptCmdAnimateEasedRoute *resource_current_EC;
+    ScriptCmdAnimateEasedRoute *transition_previous_F0;
+    ScriptCmdAnimateEasedRoute *resource_previous_F4;
     u8 pad_0F8[0x168 - 0xF8];
     s16 state_168;
     u8 pad_16A[6];
@@ -33,28 +33,28 @@ typedef struct Fn801611BCOwner {
     f32 value_1A8;
     u8 pad_1AC[0x258 - 0x1AC];
     f32 value_258;
-} Fn801611BCOwner;
+} ScriptCmdAnimateEasedOwner;
 
-typedef struct Fn801611BCChild {
+typedef struct ScriptCmdAnimateEasedChild {
     u8 pad_00[8];
-    Fn801611BCOwner *owner_08;
+    ScriptCmdAnimateEasedOwner *owner_08;
     u8 pad_0C[0x84];
-    Fn801611BCRoute *route_90;
-} Fn801611BCChild;
+    ScriptCmdAnimateEasedRoute *route_90;
+} ScriptCmdAnimateEasedChild;
 
-typedef struct Fn801611BCRoot {
+typedef struct ScriptCmdAnimateEasedRoot {
     u8 pad_000[0x1D8];
-    Fn801611BCChild *child_1D8;
-} Fn801611BCRoot;
+    ScriptCmdAnimateEasedChild *child_1D8;
+} ScriptCmdAnimateEasedRoot;
 
-typedef struct Fn801611BCEvent {
+typedef struct ScriptCmdAnimateEasedEvent {
     u8 pad_00[0x1C];
     u32 id_1C;
     u32 resource_20;
     f32 value_24;
     f32 duration_28;
     u32 flags_2C;
-} Fn801611BCEvent;
+} ScriptCmdAnimateEasedEvent;
 
 __declspec(section ".sdata2") extern const f32 lbl_8034AA80;
 __declspec(section ".sdata2") extern const f32 lbl_8034AA88;
@@ -62,14 +62,14 @@ __declspec(section ".sdata2") extern const f32 lbl_8034AA98;
 __declspec(section ".sdata2") extern const f32 lbl_8034AAAC;
 extern double __fabs(double value);
 
-extern Fn801611BCRoute *route_chain_list_word(Fn801611BCOwner *owner, s32 id);
-extern s32 actor_route_animation_rate(s32 id, Fn801611BCOwner *owner,
+extern ScriptCmdAnimateEasedRoute *route_chain_list_word(ScriptCmdAnimateEasedOwner *owner, s32 id);
+extern s32 actor_route_animation_rate(s32 id, ScriptCmdAnimateEasedOwner *owner,
                        f32 value, f32 divisor);
 extern f32 easing_ratio(f32 value, f32 duration, s32 mode);
 
-s32 script_cmd_animate_eased(Fn801611BCRoot *root, Fn801611BCEvent *event) {
-    Fn801611BCChild *child = root->child_1D8;
-    Fn801611BCOwner *owner = child->owner_08;
+s32 script_cmd_animate_eased(ScriptCmdAnimateEasedRoot *root, ScriptCmdAnimateEasedEvent *event) {
+    ScriptCmdAnimateEasedChild *child = root->child_1D8;
+    ScriptCmdAnimateEasedOwner *owner = child->owner_08;
 
     switch (owner->state_168) {
     case 0: {
@@ -105,7 +105,7 @@ s32 script_cmd_animate_eased(Fn801611BCRoot *root, Fn801611BCEvent *event) {
             owner->resource_previous_F4 = owner->resource_current_EC;
             owner->resource_current_EC = 0;
         } else {
-            Fn801611BCRoute *route = route_chain_list_word(owner, event->resource_20);
+            ScriptCmdAnimateEasedRoute *route = route_chain_list_word(owner, event->resource_20);
             if (route != owner->resource_current_EC) {
                 owner->resource_previous_F4 = owner->resource_current_EC;
                 owner->resource_current_EC = route;

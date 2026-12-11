@@ -6,17 +6,17 @@ typedef struct {
     char pad0[0x3c];
     int field_3c;
     int field_40;
-} Obj8002DD8CInner;
+} BattleEffectApplyToSlotObjInner;
 
 typedef struct {
     char pad0[0x24];
-    Obj8002DD8CInner* inner;
-} Obj8002DD8COuter;
+    BattleEffectApplyToSlotObjInner* inner;
+} BattleEffectApplyToSlotObjOuter;
 
 typedef struct {
     char pad0[0x14];
     int field_14;
-} Obj8002DD8CState;
+} BattleEffectApplyToSlotObjState;
 
 typedef struct {
     s16 field_0;
@@ -25,24 +25,24 @@ typedef struct {
     s16 field_6;
     int field_8;
     int field_c;
-} Obj8002DD8CCmd;
+} BattleEffectApplyToSlotObjCmd;
 
-extern Obj8002DD8COuter* battle_piece_tasks[];
-extern Obj8002DD8CState* battle_members[];
+extern BattleEffectApplyToSlotObjOuter* battle_piece_tasks[];
+extern BattleEffectApplyToSlotObjState* battle_members[];
 extern u8 acting_battle_slot;
 
-extern void battle_effect_apply(Obj8002DD8CCmd* cmd);
-extern void arena_free_list0_clone(Obj8002DD8CCmd* cmd);
-extern Obj8002DD8CCmd* arena_allocate_tracked(int size);
+extern void battle_effect_apply(BattleEffectApplyToSlotObjCmd* cmd);
+extern void arena_free_list0_clone(BattleEffectApplyToSlotObjCmd* cmd);
+extern BattleEffectApplyToSlotObjCmd* arena_allocate_tracked(int size);
 
 /* Builds a 0x10-byte effect record for actor `index` (kind = arg2, amount and
    other from the actor's +0x24->+0x3C/+0x40), applies it with battle_effect_apply and
    frees it. Kind 0x2C, and kinds 0x3D/0x3E on the current actor, then apply a
    second record to the current actor (acting_battle_slot). */
 void battle_effect_apply_to_slot(s16 index, s16 arg1, s16 arg2) {
-    Obj8002DD8CInner* inner;
-    Obj8002DD8CCmd* cmd;
-    Obj8002DD8CCmd* cmd2;
+    BattleEffectApplyToSlotObjInner* inner;
+    BattleEffectApplyToSlotObjCmd* cmd;
+    BattleEffectApplyToSlotObjCmd* cmd2;
 
     inner = battle_piece_tasks[index]->inner;
     /* Zero-filled; field_6 is the effect kind read by battle_effect_apply. */

@@ -3,25 +3,25 @@ typedef int s32;
 typedef unsigned int u32;
 typedef unsigned short u16;
 
-typedef struct Vec3f801E3874 {
+typedef struct ActorModelDrawVec3f {
     f32 x;
     f32 y;
     f32 z;
-} Vec3f801E3874;
+} ActorModelDrawVec3f;
 
-typedef struct Fn801E3874Descriptor {
+typedef struct ActorModelDrawDescriptor {
     u32 display_list;
     char pad_04[6];
     u16 flags_0A;
-} Fn801E3874Descriptor;
+} ActorModelDrawDescriptor;
 
-typedef struct Fn801E3874State {
+typedef struct ActorModelDrawState {
     char pad_000[0xE4];
     char *display_root_E4;
-    Fn801E3874Descriptor *descriptor_E8;
+    ActorModelDrawDescriptor *descriptor_E8;
     char pad_0EC[0xA0];
     f32 scale_18C;
-} Fn801E3874State;
+} ActorModelDrawState;
 
 extern s32 model_walk_node_index;
 extern s32 anim_interpolator_index;
@@ -31,9 +31,9 @@ extern u32 anim_kind3_node_cursor;
 extern u32 anim_kind2_node_cursor;
 extern u32 anim_kind1_node_cursor;
 
-extern void model_anim_begin_descriptor(Fn801E3874Descriptor *descriptor, f32 scale);
-extern void model_walk_node_tree(void *display_root, Fn801E3874Descriptor *descriptor,
-                       f32 scale, Vec3f801E3874 *out);
+extern void model_anim_begin_descriptor(ActorModelDrawDescriptor *descriptor, f32 scale);
+extern void model_walk_node_tree(void *display_root, ActorModelDrawDescriptor *descriptor,
+                       f32 scale, ActorModelDrawVec3f *out);
 extern void render_matrix_push(void);
 extern void light_bank1_to_view_space(void);
 extern void light_bank2_to_view_space(void);
@@ -41,9 +41,9 @@ extern void render_matrix_set_identity(s32 matrix);
 extern void render_matrix_rotate_y(s32 matrix, void *display_list);
 extern void render_matrix_pop(void);
 
-void actor_model_draw(Fn801E3874State *state, Vec3f801E3874 *out, s32 flag) {
+void actor_model_draw(ActorModelDrawState *state, ActorModelDrawVec3f *out, s32 flag) {
     void *display_root;
-    Vec3f801E3874 position;
+    ActorModelDrawVec3f position;
 
     display_root = state->display_root_E4 + 8;
     if (state->descriptor_E8 != 0) {

@@ -2,24 +2,24 @@ typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn801E3BB4State {
+typedef struct ModelAnimSampleScaleState {
     u32 base;
     u32 *table_a;
     u32 *table_b;
     f32 value;
-} Fn801E3BB4State;
+} ModelAnimSampleScaleState;
 
-typedef struct Fn801E3BB4Entry {
+typedef struct ModelAnimSampleScaleEntry {
     u32 value;
     char pad_04[0xC];
-} Fn801E3BB4Entry;
+} ModelAnimSampleScaleEntry;
 
-typedef void (*Fn801E3BB4Callback)(Fn801E3BB4Entry *table, u32 index, u32 count,
+typedef void (*Fn801E3BB4Callback)(ModelAnimSampleScaleEntry *table, u32 index, u32 count,
                                    void *out);
 
 extern u32 anim_track_selector;
 extern s32 anim_track_mode;
-extern Fn801E3BB4State anim_track_state;
+extern ModelAnimSampleScaleState anim_track_state;
 extern Fn801E3BB4Callback model_position_interpolators;
 
 extern u32 fn_8025A1A4(f32 value);
@@ -32,13 +32,13 @@ extern u32 fn_8025A1A4(f32 value);
 s32 model_anim_sample_scale(void *out, s32 callback_index) {
     u32 flags;
     u32 selector;
-    Fn801E3BB4Entry *table;
+    ModelAnimSampleScaleEntry *table;
     u32 count;
     u32 low;
     u32 high;
     u32 value;
     u32 midpoint;
-    Fn801E3BB4Entry *entry;
+    ModelAnimSampleScaleEntry *entry;
 
     /* Slot = number of preceding optional tracks (flag bits 1 and 2). */
     selector = 0;
@@ -52,28 +52,28 @@ s32 model_anim_sample_scale(void *out, s32 callback_index) {
 
     switch (anim_track_mode) {
     case 1: {
-        Fn801E3BB4State *state = &anim_track_state;
+        ModelAnimSampleScaleState *state = &anim_track_state;
         u32 base = state->base;
         state->table_a = (u32 *)base;
         state->table_b = (u32 *)(base + 4);
         break;
     }
     case 2: {
-        Fn801E3BB4State *state = &anim_track_state;
+        ModelAnimSampleScaleState *state = &anim_track_state;
         u32 base = state->base;
         state->table_a = (u32 *)base;
         state->table_b = (u32 *)(base + 8);
         break;
     }
     case 3: {
-        Fn801E3BB4State *state = &anim_track_state;
+        ModelAnimSampleScaleState *state = &anim_track_state;
         u32 base = state->base;
         state->table_a = (u32 *)base;
         state->table_b = (u32 *)(base + 0xC);
         break;
     }
     case 4: {
-        Fn801E3BB4State *state = &anim_track_state;
+        ModelAnimSampleScaleState *state = &anim_track_state;
         u32 base = state->base;
         state->table_a = (u32 *)base;
         state->table_b = (u32 *)(base + 0x10);
@@ -82,7 +82,7 @@ s32 model_anim_sample_scale(void *out, s32 callback_index) {
     }
 
     low = 0;
-    table = (Fn801E3BB4Entry *)anim_track_state.table_a[selector];
+    table = (ModelAnimSampleScaleEntry *)anim_track_state.table_a[selector];
     count = anim_track_state.table_b[selector];
     high = count;
     /* __cvt_fp2unsigned of the current frame. */

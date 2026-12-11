@@ -4,40 +4,40 @@ typedef unsigned int u32;
 typedef float f32;
 typedef double f64;
 
-typedef struct Fn800C879CManager Fn800C879CManager;
-typedef struct Fn800C879CMode Fn800C879CMode;
-typedef struct Fn800C879CTask Fn800C879CTask;
-typedef struct Fn800C879CRoute Fn800C879CRoute;
-typedef struct Fn800C879CCount Fn800C879CCount;
+typedef struct MapCellSpawnBatchManager MapCellSpawnBatchManager;
+typedef struct MapCellSpawnBatchMode MapCellSpawnBatchMode;
+typedef struct MapCellSpawnBatchTask MapCellSpawnBatchTask;
+typedef struct MapCellSpawnBatchRoute MapCellSpawnBatchRoute;
+typedef struct MapCellSpawnBatchCount MapCellSpawnBatchCount;
 
-struct Fn800C879CCount {
+struct MapCellSpawnBatchCount {
     u32 count_00;
 };
 
-struct Fn800C879CManager {
+struct MapCellSpawnBatchManager {
     u8 pad_00[0x24];
-    Fn800C879CMode *mode_24;
+    MapCellSpawnBatchMode *mode_24;
 };
 
-struct Fn800C879CMode {
+struct MapCellSpawnBatchMode {
     u8 pad_00[0x4];
     s32 value_04;
     u8 pad_08[0x4];
     s32 value_0C;
-    Fn800C879CCount *count_10;
+    MapCellSpawnBatchCount *count_10;
     u8 pad_14[0x4];
-    Fn800C879CTask *tasks_18;
+    MapCellSpawnBatchTask *tasks_18;
     u8 pad_1C[0x4];
     s32 next_20;
 };
 
-struct Fn800C879CTask {
+struct MapCellSpawnBatchTask {
     u8 pad_00[0x24];
-    Fn800C879CRoute *route_24;
+    MapCellSpawnBatchRoute *route_24;
     u8 pad_28[0x2c0 - 0x28];
 };
 
-struct Fn800C879CRoute {
+struct MapCellSpawnBatchRoute {
     u8 pad_000[0x104];
     f32 value_104;
     u8 pad_108[0x4];
@@ -55,13 +55,13 @@ extern void (*field_route_handler)(void *object);
 extern s32 world_cell_object_count;
 extern void map_cell_follower_delayed(void *object);
 extern void field_route_default_handler(void *object);
-extern void route_script_spawn_into(Fn800C879CTask *task, u32 selector, void *table);
-extern void route_motion_record_init(Fn800C879CRoute *route);
+extern void route_script_spawn_into(MapCellSpawnBatchTask *task, u32 selector, void *table);
+extern void route_motion_record_init(MapCellSpawnBatchRoute *route);
 
-s32 map_cell_spawn_batch(Fn800C879CManager *manager, u32 selector) {
+s32 map_cell_spawn_batch(MapCellSpawnBatchManager *manager, u32 selector) {
     u32 index;
-    Fn800C879CMode *mode;
-    Fn800C879CTask *task;
+    MapCellSpawnBatchMode *mode;
+    MapCellSpawnBatchTask *task;
     void *table;
     s32 value_04;
     s32 value_0C;
@@ -76,7 +76,7 @@ s32 map_cell_spawn_batch(Fn800C879CManager *manager, u32 selector) {
     task = mode->tasks_18 + index;
     mode->next_20 = index + selector;
     while (index < mode->count_10->count_00 && index < mode->next_20) {
-        task->route_24 = (Fn800C879CRoute *)((u8 *)task + 0x40);
+        task->route_24 = (MapCellSpawnBatchRoute *)((u8 *)task + 0x40);
         route_motion_record_init(task->route_24);
         table = mode->count_10;
         value_0C = mode->value_0C;

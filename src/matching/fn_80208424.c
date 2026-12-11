@@ -5,15 +5,15 @@ typedef unsigned short u16;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn80208424Object {
+typedef struct ScriptCmdPostObjectTag2dObject {
     u32 state;
     u8 pad_04[0x14];
     u16 identifier;
     u8 pad_1A[2];
     u32 value;
-} Fn80208424Object;
+} ScriptCmdPostObjectTag2dObject;
 
-typedef struct Fn80208424State {
+typedef struct ScriptCmdPostObjectTag2dState {
     u8 pad_00[8];
     s32 handle;
     u8 pad_0C[4];
@@ -24,31 +24,31 @@ typedef struct Fn80208424State {
     void *handle_arg1;
     void *handle_arg2;
     void *handle_arg3;
-    Fn80208424Object *object;
-} Fn80208424State;
+    ScriptCmdPostObjectTag2dObject *object;
+} ScriptCmdPostObjectTag2dState;
 
-typedef struct Fn80208424Global {
+typedef struct ScriptCmdPostObjectTag2dGlobal {
     u8 pad_00[8];
     s16 next_id;
-} Fn80208424Global;
+} ScriptCmdPostObjectTag2dGlobal;
 
 __declspec(section ".sdata2") extern const f32 lbl_8034C1E0;
 extern char lbl_802D5200[];
 extern char lbl_802D5220[];
-extern Fn80208424Global field_script_state;
+extern ScriptCmdPostObjectTag2dGlobal field_script_state;
 
 extern f32 script_eval_expression(u8 **cursor);
 extern void debug_print_compiled_out(char *format, ...);
-extern Fn80208424Object *arena_allocate_counted_list0(u32 count, u32 size);
+extern ScriptCmdPostObjectTag2dObject *arena_allocate_counted_list0(u32 count, u32 size);
 extern s32 field_message_post(void *arg0, void *arg1, void *arg2, void *arg3);
-extern void script_command_post_object(Fn80208424State *state, u32 type,
+extern void script_command_post_object(ScriptCmdPostObjectTag2dState *state, u32 type,
                         u32 identifier, u32 tag, u32 instance,
-                        Fn80208424Object *object);
+                        ScriptCmdPostObjectTag2dObject *object);
 
-s32 script_cmd_post_object_tag2d(u32 flags, Fn80208424State *state)
+s32 script_cmd_post_object_tag2d(u32 flags, ScriptCmdPostObjectTag2dState *state)
 {
     u16 flag_bits;
-    Fn80208424Object *object;
+    ScriptCmdPostObjectTag2dObject *object;
     u8 *cursor;
     s32 value;
 

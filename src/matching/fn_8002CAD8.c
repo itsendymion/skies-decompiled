@@ -19,13 +19,13 @@ typedef struct {
     s16 field_f0;
     s16 field_f2;
     s16 field_f4;
-} Obj8002CAD8;
+} BattleEffectClearStatusesKeepBoostsObj;
 
-extern Obj8002CAD8 *battle_members[];
-extern void battle_record_zero_modifiers(Obj8002CAD8 *obj);
+extern BattleEffectClearStatusesKeepBoostsObj *battle_members[];
+extern void battle_record_zero_modifiers(BattleEffectClearStatusesKeepBoostsObj *obj);
 
 void battle_effect_clear_statuses_keep_boosts(void *unused, s16 index) {
-    Obj8002CAD8 *obj;
+    BattleEffectClearStatusesKeepBoostsObj *obj;
     s16 flags;
 
     (void)unused;

@@ -3,7 +3,7 @@ typedef unsigned int u32;
 typedef signed int s32;
 typedef float f32;
 
-typedef struct Fn8009DCA8Payload {
+typedef struct EffectAttachRecordApplyPayload {
     char pad_000[0x178];
     s32 state_178;
     u32 value_17c;
@@ -14,18 +14,18 @@ typedef struct Fn8009DCA8Payload {
     s32 value_190;
     s32 value_194;
     s32 value_198;
-} Fn8009DCA8Payload;
+} EffectAttachRecordApplyPayload;
 
-typedef struct Fn8009DCA8Owner {
+typedef struct EffectAttachRecordApplyOwner {
     char pad_000[0x16c];
     u16 flag_16c;
     char pad_16e[0x178 - 0x16e];
     char pad_178[0x1d8 - 0x178];
-    Fn8009DCA8Payload *payload_1d8;
+    EffectAttachRecordApplyPayload *payload_1d8;
     s32 add_1dc;
-} Fn8009DCA8Owner;
+} EffectAttachRecordApplyOwner;
 
-typedef struct Fn8009DCA8Record {
+typedef struct EffectAttachRecordApplyRecord {
     u32 value_00;
     u32 value_04;
     f32 value_08;
@@ -34,13 +34,13 @@ typedef struct Fn8009DCA8Record {
     s32 value_14;
     s32 value_18;
     s32 value_1c;
-} Fn8009DCA8Record;
+} EffectAttachRecordApplyRecord;
 
 extern const f32 lbl_80348D70;
 
-void effect_attach_record_apply(Fn8009DCA8Owner *owner, Fn8009DCA8Record *record) {
+void effect_attach_record_apply(EffectAttachRecordApplyOwner *owner, EffectAttachRecordApplyRecord *record) {
     u16 previous;
-    Fn8009DCA8Payload *payload;
+    EffectAttachRecordApplyPayload *payload;
 
     payload = owner->payload_1d8;
     if (payload == 0) {

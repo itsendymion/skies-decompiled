@@ -5,7 +5,7 @@ typedef unsigned short u16;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn801FFA60Block {
+typedef struct ScriptCmdQueueType9Tag2Block {
     u32 state;
     u32 field_04;
     u32 field_08;
@@ -15,13 +15,13 @@ typedef struct Fn801FFA60Block {
     u16 identifier;
     u16 field_1A;
     u32 identifier_copy;
-} Fn801FFA60Block;
+} ScriptCmdQueueType9Tag2Block;
 
-typedef struct Fn801FFA60State {
+typedef struct ScriptCmdQueueType9Tag2State {
     u32 active;
     u32 index;
     s32 handle;
-    Fn801FFA60Block *object_0C;
+    ScriptCmdQueueType9Tag2Block *object_0C;
     s16 retry_count;
     u16 field_12;
     u32 field_14;
@@ -31,31 +31,31 @@ typedef struct Fn801FFA60State {
     void *handle_arg1;
     void *handle_arg2;
     void *handle_arg3;
-    Fn801FFA60Block *block;
-} Fn801FFA60State;
+    ScriptCmdQueueType9Tag2Block *block;
+} ScriptCmdQueueType9Tag2State;
 
-typedef struct Fn801FFA60Global {
+typedef struct ScriptCmdQueueType9Tag2Global {
     u32 field_00;
     u32 field_04;
     s16 next_id;
-} Fn801FFA60Global;
+} ScriptCmdQueueType9Tag2Global;
 
 extern const f32 lbl_8034C1E0;
 extern char lbl_802D4E34[];
 extern char lbl_802D4E50[];
-extern Fn801FFA60Global field_script_state;
+extern ScriptCmdQueueType9Tag2Global field_script_state;
 
 extern f32 script_eval_expression(u8 **cursor);
 extern void debug_print_compiled_out(char *format, ...);
 extern void *arena_allocate_counted_list0(s32 heap, u32 size);
 extern s32 field_message_post(void *arg0, void *arg1, void *arg2, void *arg3);
-extern void script_command_post_object(Fn801FFA60State *state, s32 type, s32 identifier,
-                        s32 tag, s32 instance, Fn801FFA60Block *block);
-extern void script_task_record_insert(Fn801FFA60State *state);
+extern void script_command_post_object(ScriptCmdQueueType9Tag2State *state, s32 type, s32 identifier,
+                        s32 tag, s32 instance, ScriptCmdQueueType9Tag2Block *block);
+extern void script_task_record_insert(ScriptCmdQueueType9Tag2State *state);
 
-s32 script_cmd_queue_type9_tag2(u32 flags, Fn801FFA60State *state) {
+s32 script_cmd_queue_type9_tag2(u32 flags, ScriptCmdQueueType9Tag2State *state) {
     u16 flag_bits;
-    Fn801FFA60Block *block;
+    ScriptCmdQueueType9Tag2Block *block;
     u8 *cursor;
     u8 *values;
     s32 index;

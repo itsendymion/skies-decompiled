@@ -1,18 +1,18 @@
 typedef unsigned char u8;
 
-typedef struct Fn8006E898Node {
+typedef struct BattleResourceNodeNameExistsNode {
     u8 pad_00[8];
     void* payload;
     char name[0x2C];
-    struct Fn8006E898Node* next;
-} Fn8006E898Node;
+    struct BattleResourceNodeNameExistsNode* next;
+} BattleResourceNodeNameExistsNode;
 
-extern Fn8006E898Node* battle_loaded_resources;
+extern BattleResourceNodeNameExistsNode* battle_loaded_resources;
 
 extern int fn_8025EF88(const char* left, const char* right);
 
 int battle_resource_node_name_exists(const char* name) {
-    Fn8006E898Node* node = battle_loaded_resources;
+    BattleResourceNodeNameExistsNode* node = battle_loaded_resources;
 
     if (node->payload == 0) {
         return 0;

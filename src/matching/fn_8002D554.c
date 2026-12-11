@@ -1,12 +1,12 @@
 typedef struct {
     char pad0[0x46];
     short field_46;
-} Obj8002D554Inner;
+} BattleEffectHandlerKind8ObjInner;
 
 typedef struct {
     char pad0[0x24];
-    Obj8002D554Inner* inner;
-} Obj8002D554Outer;
+    BattleEffectHandlerKind8ObjInner* inner;
+} BattleEffectHandlerKind8ObjOuter;
 
 typedef struct {
     short field_0;
@@ -16,11 +16,11 @@ typedef struct {
     short field_e;
     char pad10[0xc];
     unsigned int flags;
-} Obj8002D554;
+} BattleEffectHandlerKind8Obj;
 
-extern Obj8002D554Outer* battle_piece_tasks[];
-extern Obj8002D554* battle_members[];
-extern void battle_record_zero_modifiers(Obj8002D554* obj);
+extern BattleEffectHandlerKind8ObjOuter* battle_piece_tasks[];
+extern BattleEffectHandlerKind8Obj* battle_members[];
+extern void battle_record_zero_modifiers(BattleEffectHandlerKind8Obj* obj);
 extern void battle_effect_damage_member(void* arg0, short index);
 
 /*
@@ -29,8 +29,8 @@ extern void battle_effect_damage_member(void* arg0, short index);
  * (the kind-7 body), then always applies the kind-0 effect.
  */
 void battle_effect_handler_kind_8(void* arg0, short index) {
-    Obj8002D554Inner* inner;
-    Obj8002D554* obj;
+    BattleEffectHandlerKind8ObjInner* inner;
+    BattleEffectHandlerKind8Obj* obj;
 
     inner = battle_piece_tasks[index]->inner;
     /* Gate: halfword +0x46 of the slot's sub-object is not -1. */

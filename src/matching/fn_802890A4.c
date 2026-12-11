@@ -1,12 +1,12 @@
 typedef float f32;
 typedef signed int s32;
 
-typedef struct Unk802890A4 {
+typedef struct ChunkCpuDrawModelPlainUnk {
     void* stream;
     void* entries;
     char pad8[0xc];
     f32 value;
-} Unk802890A4;
+} ChunkCpuDrawModelPlainUnk;
 
 extern s32 draw_pass;
 extern s32 chunk_draw_layer;
@@ -15,12 +15,12 @@ extern s32 chunk_draw_flags;
 extern void* transformed_vertices;
 extern f32 lbl_8034CF3C;
 
-extern s32 cull_test_bounding_sphere(Unk802890A4* arg0);
+extern s32 cull_test_bounding_sphere(ChunkCpuDrawModelPlainUnk* arg0);
 extern s32 chunk_cpu_transform_vertices_plain(void* stream, void* base);
 extern void chunk_cpu_walk_strips_plain(void* entries, s32 value, void* base);
 extern void view_load_projection_lit_no_model(void);
 
-s32 chunk_cpu_draw_model_plain(Unk802890A4* arg0) {
+s32 chunk_cpu_draw_model_plain(ChunkCpuDrawModelPlainUnk* arg0) {
     void* entries;
     void* base;
 

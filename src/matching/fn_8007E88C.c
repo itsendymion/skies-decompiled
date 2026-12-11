@@ -2,7 +2,7 @@ typedef unsigned char u8;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn80018B80Arg {
+typedef struct BattleCharacterPushDrawContextArg {
     f32 field_00;
     f32 field_04;
     f32 field_08;
@@ -13,33 +13,33 @@ typedef struct Fn80018B80Arg {
     u8 pad_20[8];
     int flag_28;
     u32 word_2C;
-} Fn80018B80Arg;
+} BattleCharacterPushDrawContextArg;
 
-typedef struct Fn8007E690Work {
+typedef struct BattleStageBackdropMotionWork {
     u8 pad_00[0x0C];
     f32 field_0C;
-    Fn80018B80Arg motion;
+    BattleCharacterPushDrawContextArg motion;
     u32 field_40;
     u32 field_44;
     f32 field_48;
-} Fn8007E690Work;
+} BattleStageBackdropMotionWork;
 
-typedef struct Fn8007E690Inner {
+typedef struct BattleStageBackdropMotionInner {
     void *object;
     u8 pad_04[4];
     void *resource;
     u8 pad_0C[0x40];
-    Fn8007E690Work *work;
-} Fn8007E690Inner;
+    BattleStageBackdropMotionWork *work;
+} BattleStageBackdropMotionInner;
 
-typedef struct Fn8007E690State {
+typedef struct BattleStageBackdropMotionState {
     u8 pad_00[0x19];
     u8 initialized;
     u8 pad_1A[0xA];
-    Fn8007E690Inner *inner;
-} Fn8007E690State;
+    BattleStageBackdropMotionInner *inner;
+} BattleStageBackdropMotionState;
 
-typedef struct Fn8007E690Global {
+typedef struct BattleStageBackdropMotionGlobal {
     u8 pad_00[8];
     u32 flags;
     u8 pad_0C[4];
@@ -47,10 +47,10 @@ typedef struct Fn8007E690Global {
     f32 value_14;
     u32 value_18;
     f32 value_1C;
-} Fn8007E690Global;
+} BattleStageBackdropMotionGlobal;
 
-extern Fn8007E690Global battle_stage_state;
-typedef struct Fn8007E88CContext {
+extern BattleStageBackdropMotionGlobal battle_stage_state;
+typedef struct BattleStageForegroundMotionContext {
     u32 flags;
     int identifier;
     u32 value;
@@ -58,19 +58,19 @@ typedef struct Fn8007E88CContext {
     u32 value_1C;
     u32 value_20;
     u32 value_24;
-} Fn8007E88CContext;
+} BattleStageForegroundMotionContext;
 
-extern void draw_context_init_default(Fn8007E88CContext *context);
+extern void draw_context_init_default(BattleStageForegroundMotionContext *context);
 
-extern int battle_character_push_draw_context(Fn80018B80Arg *arg0);
+extern int battle_character_push_draw_context(BattleCharacterPushDrawContextArg *arg0);
 extern void render_texture_select_list(void *resource);
-extern void battle_model_reference_draw(Fn8007E690Inner *inner);
+extern void battle_model_reference_draw(BattleStageBackdropMotionInner *inner);
 extern void battle_character_pop_draw_context(void);
 
-void battle_stage_foreground_motion(Fn8007E690State *state) {
-    Fn8007E690Inner *inner = state->inner;
-    Fn8007E690Work *work = inner->work;
-    Fn8007E88CContext context;
+void battle_stage_foreground_motion(BattleStageBackdropMotionState *state) {
+    BattleStageBackdropMotionInner *inner = state->inner;
+    BattleStageBackdropMotionWork *work = inner->work;
+    BattleStageForegroundMotionContext context;
 
     switch (state->initialized) {
     case 0:

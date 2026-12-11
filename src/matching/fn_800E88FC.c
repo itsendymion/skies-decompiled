@@ -5,18 +5,18 @@ typedef unsigned char u8;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn800E88FCFade {
+typedef struct BattleResultsDrawItemRowFade {
     u8 pad_00[0x18];
-} Fn800E88FCFade;
+} BattleResultsDrawItemRowFade;
 
-typedef struct Fn800E88FCCursor {
+typedef struct BattleResultsDrawItemRowCursor {
     u8 pad_00[0x04];
     f32 x_04;
     f32 y_08;
     u8 pad_0C[0x60];
-} Fn800E88FCCursor;
+} BattleResultsDrawItemRowCursor;
 
-typedef struct Fn800E88FCResource {
+typedef struct BattleResultsDrawItemRowResource {
     s32 flags_00;
     s32 value_04;
     u32 width_08;
@@ -25,27 +25,27 @@ typedef struct Fn800E88FCResource {
     s16 value_12;
     f32 x_14;
     f32 y_18;
-} Fn800E88FCResource;
+} BattleResultsDrawItemRowResource;
 
-typedef struct Fn800E88FCScreen {
+typedef struct BattleResultsDrawItemRowScreen {
     u8 pad_000[0x370];
-    Fn800E88FCFade fades_370[4];
+    BattleResultsDrawItemRowFade fades_370[4];
     u8 pad_3D0[0x580 - 0x3D0];
-    Fn800E88FCCursor cursors_580[4];
+    BattleResultsDrawItemRowCursor cursors_580[4];
     u8 pad_730[0x15F8 - 0x730];
     u8 table_15F8[1];
-} Fn800E88FCScreen;
+} BattleResultsDrawItemRowScreen;
 
-typedef struct Fn800E88FCItem {
+typedef struct BattleResultsDrawItemRowItem {
     char name_00[0x11];
     s8 icon_11;
     u8 pad_12[0x1E];
-} Fn800E88FCItem;
+} BattleResultsDrawItemRowItem;
 
-extern Fn800E88FCScreen *battle_results_state;
+extern BattleResultsDrawItemRowScreen *battle_results_state;
 extern const u32 lbl_802B1A70[6];
 extern const char lbl_802B1B34[];
-extern const Fn800E88FCItem magic_records[];
+extern const BattleResultsDrawItemRowItem magic_records[];
 extern const f32 lbl_803497B0;
 
 extern f32 text_style_get_depth(void);
@@ -53,10 +53,10 @@ extern void text_style_set_depth(f32 value);
 extern void text_style_set_colour(s32 value);
 extern void text_colour_stack_pop(s32 value);
 extern void text_colour_stack_push(void);
-extern void colour_fade_record_step(Fn800E88FCFade *fade);
-extern void panel_record_step(Fn800E88FCCursor *cursor);
-extern Fn800E88FCResource *sprite_file_find_group(void *table, s32 index);
-extern void sprite_group_draw_quads_state2_default(Fn800E88FCResource *resource, s32 arg1, s32 arg2, s32 arg3, f32 value0, f32 value1, f32 value2, f32 value3);
+extern void colour_fade_record_step(BattleResultsDrawItemRowFade *fade);
+extern void panel_record_step(BattleResultsDrawItemRowCursor *cursor);
+extern BattleResultsDrawItemRowResource *sprite_file_find_group(void *table, s32 index);
+extern void sprite_group_draw_quads_state2_default(BattleResultsDrawItemRowResource *resource, s32 arg1, s32 arg2, s32 arg3, f32 value0, f32 value1, f32 value2, f32 value3);
 extern char *fn_8025F120(char *dst, const char *src);
 extern char *fn_8025F0B0(char *dst, const char *src);
 extern void text_queue_at_position(s16 x, s16 y, const char *text);
@@ -65,7 +65,7 @@ extern void text_queue_at_position(s16 x, s16 y, const char *text);
  * depth `value` and return the depth advanced by 0.05 per unit of its width. */
 static inline f32 fn_800E88FC_draw(s32 id, s32 x, s32 y, f32 value)
 {
-    Fn800E88FCResource *resource;
+    BattleResultsDrawItemRowResource *resource;
 
     resource = sprite_file_find_group(battle_results_state->table_15F8, id);
     resource->x_14 = (f32)x;
@@ -78,7 +78,7 @@ void battle_results_draw_item_row(s16 row, s32 first_item, s32 second_item, s32 
 {
     char text[0x18];
     u32 icons[6];
-    Fn800E88FCCursor *cursor;
+    BattleResultsDrawItemRowCursor *cursor;
     f32 saved;
     s16 x;
     s16 y;

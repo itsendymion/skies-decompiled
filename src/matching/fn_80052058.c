@@ -9,15 +9,15 @@ typedef struct Vec3f {
     f32 z;
 } Vec3f;
 
-typedef struct Fn80052058State {
+typedef struct BattleCameraActionSwingAroundPointState {
     char pad_00[0x10];
     u32 flags_10;
     f32 value_14;
     s16 start_18;
     s16 end_1C;
-} Fn80052058State;
+} BattleCameraActionSwingAroundPointState;
 
-typedef struct Fn80052058Object {
+typedef struct BattleCameraActionSwingAroundPointObject {
     char pad_00[0x20];
     Vec3f field_20;
     Vec3f field_2C;
@@ -35,15 +35,15 @@ typedef struct Fn80052058Object {
     char pad_DC[0x32];
     s16 state_10E;
     char pad_110[0x68];
-    Fn80052058State *state_178;
-} Fn80052058Object;
+    BattleCameraActionSwingAroundPointState *state_178;
+} BattleCameraActionSwingAroundPointObject;
 
-typedef struct Fn80052058Globals {
+typedef struct BattleCameraActionSwingAroundPointGlobals {
     char pad_00[0x88];
-    Fn80052058Object data_88;
-} Fn80052058Globals;
+    BattleCameraActionSwingAroundPointObject data_88;
+} BattleCameraActionSwingAroundPointGlobals;
 
-extern Fn80052058Globals battle_camera_globals;
+extern BattleCameraActionSwingAroundPointGlobals battle_camera_globals;
 extern const f32 lbl_80348748;
 extern const f32 lbl_8034875C;
 extern void battle_character_resolve_partner(void *object);
@@ -54,7 +54,7 @@ extern void battle_random_camera_angle(f32 *value);
 extern void battle_camera_vector_step_and_forward(Vec3f *current, Vec3f *delta, void *context,
                         f32 y, f32 z);
 
-void battle_camera_action_swing_around_point(Fn80052058Object *object) {
+void battle_camera_action_swing_around_point(BattleCameraActionSwingAroundPointObject *object) {
     battle_character_resolve_partner(object->field_74);
 
     switch (object->state_10E) {

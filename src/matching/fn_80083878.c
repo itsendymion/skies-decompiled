@@ -3,34 +3,34 @@ typedef signed char s8;
 typedef signed short s16;
 typedef signed int s32;
 
-typedef struct Fn80083878Cell {
+typedef struct BattlePieceDistanceAndCostCell {
     u8 pad_00[0x0C];
     s8 x_0C;
     s8 y_0D;
-} Fn80083878Cell;
+} BattlePieceDistanceAndCostCell;
 
-typedef struct Fn80083878Object {
+typedef struct BattlePieceDistanceAndCostObject {
     u8 pad_00[0x24];
-    Fn80083878Cell *payload_24;
-} Fn80083878Object;
+    BattlePieceDistanceAndCostCell *payload_24;
+} BattlePieceDistanceAndCostObject;
 
-typedef struct Fn80083878Actor {
+typedef struct BattlePieceDistanceAndCostActor {
     u8 pad_00[0xAC];
     s8 width_AC;
     s8 height_AD;
-} Fn80083878Actor;
+} BattlePieceDistanceAndCostActor;
 
-typedef struct Fn80083878Result {
+typedef struct BattlePieceDistanceAndCostResult {
     u8 pad_00[0x04];
     s32 distance_04;
     s32 cost_08;
-} Fn80083878Result;
+} BattlePieceDistanceAndCostResult;
 
-extern Fn80083878Object *battle_piece_tasks[];
+extern BattlePieceDistanceAndCostObject *battle_piece_tasks[];
 
 extern s32 __abs(s32 value);
 
-void battle_piece_distance_and_cost(s32 unused, Fn80083878Result *result, s32 index, Fn80083878Actor *actor, s8 x, s8 y)
+void battle_piece_distance_and_cost(s32 unused, BattlePieceDistanceAndCostResult *result, s32 index, BattlePieceDistanceAndCostActor *actor, s8 x, s8 y)
 {
     s8 distance;
     s8 dx;

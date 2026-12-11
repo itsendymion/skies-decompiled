@@ -1,13 +1,13 @@
 typedef signed int s32;
 
-typedef struct Fn80148024Entry {
+typedef struct ShipCardKindResultCodeEntry {
     char pad_00[0x20];
     s32 field_20;
-} Fn80148024Entry;
+} ShipCardKindResultCodeEntry;
 
 extern s32 lbl_80347290;
 extern s32 ship_card_kind_results[];
-extern Fn80148024Entry *ship_route_entry;
+extern ShipCardKindResultCodeEntry *ship_route_entry;
 extern s32 ship_route_entry_index;
 
 extern s32 ship_match_row_byte_3f_or_57(s32 arg0, s32 arg1);
@@ -26,7 +26,7 @@ s32 ship_card_kind_result_code(s32 arg0, s32 arg1) {
     }
 
     if (arg0 != 0) {
-        Fn80148024Entry *entry = ship_route_entry;
+        ShipCardKindResultCodeEntry *entry = ship_route_entry;
         if (entry == 0) {
             return 0;
         }

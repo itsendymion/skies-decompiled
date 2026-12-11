@@ -2,46 +2,46 @@ typedef signed int s32;
 typedef unsigned short u16;
 typedef unsigned int u32;
 
-typedef struct Fn801E26E0Glyph {
+typedef struct TextFindGlyphGlyph {
     u16 packed_00;
     u16 pad_02;
     void *bitmap_04;
-} Fn801E26E0Glyph;
+} TextFindGlyphGlyph;
 
-typedef struct Fn801E26E0Range {
+typedef struct TextFindGlyphRange {
     u16 low_00;
     u16 high_02;
     u16 table_04;
     u16 base_06;
-} Fn801E26E0Range;
+} TextFindGlyphRange;
 
-typedef struct Fn801E26E0Special {
+typedef struct TextFindGlyphSpecial {
     u16 code_00;
     u16 index_02;
-} Fn801E26E0Special;
+} TextFindGlyphSpecial;
 
-typedef struct Fn801E26E0Table {
-    Fn801E26E0Glyph *glyphs_00;
+typedef struct TextFindGlyphTable {
+    TextFindGlyphGlyph *glyphs_00;
     u32 field_04;
-} Fn801E26E0Table;
+} TextFindGlyphTable;
 
-typedef struct Fn801E26E0Font {
+typedef struct TextFindGlyphFont {
     char pad_00[0x08];
-    Fn801E26E0Table *tables_08;
-} Fn801E26E0Font;
+    TextFindGlyphTable *tables_08;
+} TextFindGlyphFont;
 
-extern Fn801E26E0Font *font_file;
-extern Fn801E26E0Range font_glyph_ranges[4];
-extern Fn801E26E0Special font_special_glyphs[15];
+extern TextFindGlyphFont *font_file;
+extern TextFindGlyphRange font_glyph_ranges[4];
+extern TextFindGlyphSpecial font_special_glyphs[15];
 
 void *text_find_glyph(u16 code, s32 *packed)
 {
-    Fn801E26E0Table *tables;
-    Fn801E26E0Glyph *glyph;
+    TextFindGlyphTable *tables;
+    TextFindGlyphGlyph *glyph;
     u32 i;
-    Fn801E26E0Range *range;
+    TextFindGlyphRange *range;
     s32 found;
-    Fn801E26E0Special *special;
+    TextFindGlyphSpecial *special;
 
     tables = font_file->tables_08;
 

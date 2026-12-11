@@ -4,8 +4,8 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
 
-typedef struct Fn8010B68CNode {
-    struct Fn8010B68CNode *next_00;
+typedef struct MessageWindowDropShownNodesNode {
+    struct MessageWindowDropShownNodesNode *next_00;
     void *resource_04;
     u32 field_08;
     float field_0C;
@@ -13,30 +13,30 @@ typedef struct Fn8010B68CNode {
     u16 active_14;
     s16 field_16;
     s16 span_18;
-} Fn8010B68CNode;
+} MessageWindowDropShownNodesNode;
 
-typedef struct Fn8010B68CStateTail {
+typedef struct MessageWindowDropShownNodesStateTail {
     s16 field_36;
     s16 field_38;
     s16 field_3A;
     s16 field_3C;
     s16 count_3E;
-} Fn8010B68CStateTail;
+} MessageWindowDropShownNodesStateTail;
 
-#define STATE_TAIL(state) ((Fn8010B68CStateTail *)((u8 *)(state) + 0x36))
+#define STATE_TAIL(state) ((MessageWindowDropShownNodesStateTail *)((u8 *)(state) + 0x36))
 
-typedef struct Fn8010B68CStateList {
-    Fn8010B68CNode *head_40;
-    Fn8010B68CNode *tail_44;
-} Fn8010B68CStateList;
+typedef struct MessageWindowDropShownNodesStateList {
+    MessageWindowDropShownNodesNode *head_40;
+    MessageWindowDropShownNodesNode *tail_44;
+} MessageWindowDropShownNodesStateList;
 
-#define STATE_LIST(state) ((Fn8010B68CStateList *)((u8 *)(state) + 0x40))
+#define STATE_LIST(state) ((MessageWindowDropShownNodesStateList *)((u8 *)(state) + 0x40))
 
 extern void arena_free_list0_clone(void *resource);
 
 s16 message_window_drop_shown_nodes(void *state, s32 amount) {
-    Fn8010B68CNode *node;
-    Fn8010B68CNode *current;
+    MessageWindowDropShownNodesNode *node;
+    MessageWindowDropShownNodesNode *current;
     s32 remaining;
 
     remaining = amount;

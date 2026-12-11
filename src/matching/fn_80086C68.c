@@ -3,38 +3,38 @@ typedef unsigned char u8;
 typedef signed short s16;
 typedef unsigned int u32;
 
-typedef struct Fn80086C68Record {
+typedef struct BattlePartyCommandDispatchRecord {
     char pad_00[0x1C];
     u32 flags;
-} Fn80086C68Record;
+} BattlePartyCommandDispatchRecord;
 
-typedef struct Fn80086C68Data {
+typedef struct BattlePartyCommandDispatchData {
     s16 index;
     char pad_02[2];
     u32 flags;
-    Fn80086C68Record* record;
-} Fn80086C68Data;
+    BattlePartyCommandDispatchRecord* record;
+} BattlePartyCommandDispatchData;
 
-typedef struct Fn80086C68Object Fn80086C68Object;
+typedef struct BattlePartyCommandDispatchObject BattlePartyCommandDispatchObject;
 
-struct Fn80086C68Object {
-    void (*callback)(Fn80086C68Object*);
+struct BattlePartyCommandDispatchObject {
+    void (*callback)(BattlePartyCommandDispatchObject*);
     char pad_04[0x15];
     u8 state;
     char pad_1A[0xA];
-    Fn80086C68Data* data;
+    BattlePartyCommandDispatchData* data;
 };
 
-typedef struct Fn80086C68State {
+typedef struct BattlePartyCommandDispatchState {
     int state;
     s8 value;
     char pad_05;
     s16 timer;
     char pad_08[0x18];
-} Fn80086C68State;
+} BattlePartyCommandDispatchState;
 
-extern Fn80086C68State battle_command_records[];
-extern Fn80086C68Object* battle_piece_tasks[];
+extern BattlePartyCommandDispatchState battle_command_records[];
+extern BattlePartyCommandDispatchObject* battle_piece_tasks[];
 
 extern int battle_slot_readiness_filter(s16 index, int mode);
 extern void battle_slot_pick_idle_state(s16 index, int mode);
@@ -42,23 +42,23 @@ extern int battle_piece_touches(s16 index, int value);
 extern void battle_party_slot_choose_target(s16 index);
 extern int battle_party_slot_target_for_command(s16 index);
 
-extern void battle_command_items(Fn80086C68Object* object);
-extern void battle_command_vyse_special_first(Fn80086C68Object* object);
-extern void battle_command_vyse_special_second(Fn80086C68Object* object);
-extern void battle_command_magic_and_smove(Fn80086C68Object* object);
-extern void battle_command_run(Fn80086C68Object* object);
-extern void battle_command_focus(Fn80086C68Object* object);
-extern void battle_command_guard(Fn80086C68Object* object);
-extern void battle_slot_task_targeted_interaction(Fn80086C68Object* object);
-extern void battle_command_weapon_attack(Fn80086C68Object* object);
+extern void battle_command_items(BattlePartyCommandDispatchObject* object);
+extern void battle_command_vyse_special_first(BattlePartyCommandDispatchObject* object);
+extern void battle_command_vyse_special_second(BattlePartyCommandDispatchObject* object);
+extern void battle_command_magic_and_smove(BattlePartyCommandDispatchObject* object);
+extern void battle_command_run(BattlePartyCommandDispatchObject* object);
+extern void battle_command_focus(BattlePartyCommandDispatchObject* object);
+extern void battle_command_guard(BattlePartyCommandDispatchObject* object);
+extern void battle_slot_task_targeted_interaction(BattlePartyCommandDispatchObject* object);
+extern void battle_command_weapon_attack(BattlePartyCommandDispatchObject* object);
 
 /* Party turn start callback (installed by battle_phase_start_acting_slot for slots < 4).
    It resolves the slot's command, then hands battle_piece_tasks[index] to the
    phase handler for the command kind and resets its state byte (+0x19). */
-void battle_party_command_dispatch(Fn80086C68Object* object) {
+void battle_party_command_dispatch(BattlePartyCommandDispatchObject* object) {
     s16 index;
-    Fn80086C68Data* data;
-    Fn80086C68Record* record;
+    BattlePartyCommandDispatchData* data;
+    BattlePartyCommandDispatchRecord* record;
     int state;
 
     data = object->data;

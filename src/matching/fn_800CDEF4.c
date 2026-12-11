@@ -4,37 +4,37 @@ typedef unsigned char u8;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn800CDEF4Task Fn800CDEF4Task;
-typedef struct Fn800CDEF4Route Fn800CDEF4Route;
-typedef struct Fn800CDEF4State Fn800CDEF4State;
-typedef struct Fn800CDEF4Controller Fn800CDEF4Controller;
-typedef struct Fn800CDEF4Record Fn800CDEF4Record;
+typedef struct LobbedBurstPartTaskTask LobbedBurstPartTaskTask;
+typedef struct LobbedBurstPartTaskRoute LobbedBurstPartTaskRoute;
+typedef struct LobbedBurstPartTaskState LobbedBurstPartTaskState;
+typedef struct LobbedBurstPartTaskController LobbedBurstPartTaskController;
+typedef struct LobbedBurstPartTaskRecord LobbedBurstPartTaskRecord;
 
-struct Fn800CDEF4Task {
+struct LobbedBurstPartTaskTask {
     u8 pad_00[0x19];
     u8 state_19;
     u8 pad_1A[0x0A];
-    Fn800CDEF4Route *route_24;
+    LobbedBurstPartTaskRoute *route_24;
 };
 
-struct Fn800CDEF4State {
+struct LobbedBurstPartTaskState {
     u8 pad_00[0x18];
     u8 flags_18;
     u8 pad_19[0x0B];
-    Fn800CDEF4Route *route_24;
+    LobbedBurstPartTaskRoute *route_24;
 };
 
-struct Fn800CDEF4Record {
+struct LobbedBurstPartTaskRecord {
     u8 pad_00[0x24];
     s32 field_24;
 };
 
-struct Fn800CDEF4Controller {
+struct LobbedBurstPartTaskController {
     u8 pad_00[0x10];
-    Fn800CDEF4Record *record_10;
+    LobbedBurstPartTaskRecord *record_10;
 };
 
-struct Fn800CDEF4Route {
+struct LobbedBurstPartTaskRoute {
     u8 pad_00[0xE8];
     u32 field_E8;
     u32 field_EC;
@@ -45,7 +45,7 @@ struct Fn800CDEF4Route {
     u8 pad_194[0x04];
     s32 field_198;
     u8 pad_19C[0x2C];
-    Fn800CDEF4Controller *controller_1C8;
+    LobbedBurstPartTaskController *controller_1C8;
     u8 pad_1CC[0x30];
     s16 field_1FC;
     u8 pad_1FE[0x02];
@@ -53,16 +53,16 @@ struct Fn800CDEF4Route {
 };
 
 extern f32 lbl_803492A8;
-extern void field_object_select_model(Fn800CDEF4Route *route, int index);
-extern u32 actor_record_motion_entry(Fn800CDEF4Route *route, u32 index);
-extern void object_textures_register(Fn800CDEF4Route *route);
-extern void route_object_draw_with_textures(Fn800CDEF4Route *route);
-extern void route_task_release_models(Fn800CDEF4Task *task);
+extern void field_object_select_model(LobbedBurstPartTaskRoute *route, int index);
+extern u32 actor_record_motion_entry(LobbedBurstPartTaskRoute *route, u32 index);
+extern void object_textures_register(LobbedBurstPartTaskRoute *route);
+extern void route_object_draw_with_textures(LobbedBurstPartTaskRoute *route);
+extern void route_task_release_models(LobbedBurstPartTaskTask *task);
 
-void lobbed_burst_part_task(Fn800CDEF4Task *task) {
-    Fn800CDEF4State *state = *(Fn800CDEF4State **)((u8 *)task + 0x08);
-    Fn800CDEF4Route *route = task->route_24;
-    Fn800CDEF4Route *source;
+void lobbed_burst_part_task(LobbedBurstPartTaskTask *task) {
+    LobbedBurstPartTaskState *state = *(LobbedBurstPartTaskState **)((u8 *)task + 0x08);
+    LobbedBurstPartTaskRoute *route = task->route_24;
+    LobbedBurstPartTaskRoute *source;
 
     if ((state->flags_18 & 0x40) == 0) {
         source = state->route_24;

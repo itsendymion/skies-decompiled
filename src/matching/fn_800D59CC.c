@@ -5,24 +5,24 @@ typedef signed short s16;
 typedef signed int s32;
 typedef float f32;
 
-typedef struct Fn800D59CCAllocation {
+typedef struct OverlayActorDrawQuadAllocation {
     f32 *positions;
     u32 *colors;
     s16 *texcoords;
     s32 count;
-} Fn800D59CCAllocation;
+} OverlayActorDrawQuadAllocation;
 
-typedef struct Fn800D59CCEntry {
+typedef struct OverlayActorDrawQuadEntry {
     u32 resource;
     f32 depth;
-} Fn800D59CCEntry;
+} OverlayActorDrawQuadEntry;
 
-typedef struct Fn800D59CCTable {
+typedef struct OverlayActorDrawQuadTable {
     u16 flags;
     u16 pad_02;
-} Fn800D59CCTable;
+} OverlayActorDrawQuadTable;
 
-typedef struct Fn800D59CCState {
+typedef struct OverlayActorDrawQuadState {
     u8 pad_00[0x1c];
     f32 channels[4];
     u8 pad_2c[0x15c];
@@ -32,33 +32,33 @@ typedef struct Fn800D59CCState {
     u8 pad_202[0x3a];
     u32 resource_23c;
     u8 pad_240[0x20];
-    Fn800D59CCTable *table_260;
+    OverlayActorDrawQuadTable *table_260;
     u8 pad_264[4];
-    Fn800D59CCAllocation *allocation_268;
-} Fn800D59CCState;
+    OverlayActorDrawQuadAllocation *allocation_268;
+} OverlayActorDrawQuadState;
 
-typedef struct Fn800D59CCTexturedVertex {
+typedef struct OverlayActorDrawQuadTexturedVertex {
     f32 x;
     f32 y;
     f32 z;
     f32 u;
     f32 v;
     u32 color;
-} Fn800D59CCTexturedVertex;
+} OverlayActorDrawQuadTexturedVertex;
 
-typedef struct Fn800D59CCFlatVertex {
+typedef struct OverlayActorDrawQuadFlatVertex {
     f32 x;
     f32 y;
     f32 z;
     u32 color;
-} Fn800D59CCFlatVertex;
+} OverlayActorDrawQuadFlatVertex;
 
 extern const f32 lbl_803494CC;
 extern const f32 lbl_803494D0;
 extern const f32 lbl_803494C8;
 extern s32 lbl_802B1590[4];
-extern Fn800D59CCFlatVertex coloured_strip_vertices[4];
-extern Fn800D59CCTexturedVertex sprite_vertices[4];
+extern OverlayActorDrawQuadFlatVertex coloured_strip_vertices[4];
+extern OverlayActorDrawQuadTexturedVertex sprite_vertices[4];
 
 extern void render_texture_bind_by_key(void *resource);
 extern f32 screen_depth_map_range(f32 depth);
@@ -69,8 +69,8 @@ extern void primitive_textured_strip_2d(void *vertices, s32 count, s32 mode);
 extern void primitive_coloured_strip_2d(void *vertices, s32 count, s32 mode);
 extern int draw_context_pop(void *destination);
 
-void overlay_actor_draw_quad(Fn800D59CCState *state) {
-    Fn800D59CCAllocation *allocation;
+void overlay_actor_draw_quad(OverlayActorDrawQuadState *state) {
+    OverlayActorDrawQuadAllocation *allocation;
     u8 indices[4];
     s32 index_words[4];
     u32 color;
@@ -91,9 +91,9 @@ void overlay_actor_draw_quad(Fn800D59CCState *state) {
     allocation = state->allocation_268;
 
     if ((state->flags_188 & 1) != 0) {
-        Fn800D59CCEntry *entry;
+        OverlayActorDrawQuadEntry *entry;
         if (state->resource_23c == 0xFFFFFFFF) return;
-        entry = (Fn800D59CCEntry *)(state->table_260 + 1);
+        entry = (OverlayActorDrawQuadEntry *)(state->table_260 + 1);
         entry += state->index_200;
         render_texture_bind_by_key((void *)state->resource_23c);
         depth = screen_depth_map_range(entry->depth);
@@ -129,7 +129,7 @@ void overlay_actor_draw_quad(Fn800D59CCState *state) {
 
     if (textured != 0) render_set_texture_filter(0x2000);
     if (textured != 0) {
-        Fn800D59CCTexturedVertex *vertex = sprite_vertices;
+        OverlayActorDrawQuadTexturedVertex *vertex = sprite_vertices;
         for (i = 0; i < 4; i++) {
             s32 index_value = index_words[i];
             vertex->x = allocation->positions[index_value * 2];
@@ -144,7 +144,7 @@ void overlay_actor_draw_quad(Fn800D59CCState *state) {
         }
         primitive_textured_strip_2d(sprite_vertices, 4, mode);
     } else {
-        Fn800D59CCFlatVertex *vertex = coloured_strip_vertices;
+        OverlayActorDrawQuadFlatVertex *vertex = coloured_strip_vertices;
         for (i = 0; i < 4; i++) {
             s32 index_value = index_words[i];
             vertex[i].x = allocation->positions[index_value * 2];

@@ -5,16 +5,16 @@ typedef unsigned int u32;
 typedef unsigned char u8;
 typedef float f32;
 
-typedef struct Fn801FC68CObject {
+typedef struct ScriptCmdParseRouteObjectObject {
     u32 state;
     u8 pad_04[0x14];
     u16 identifier;
     u8 pad_1A[2];
     u32 count;
     u8 *entries;
-} Fn801FC68CObject;
+} ScriptCmdParseRouteObjectObject;
 
-typedef struct Fn801FC68CState {
+typedef struct ScriptCmdParseRouteObjectState {
     u8 pad_00[8];
     s32 handle;
     u8 pad_0C[4];
@@ -25,19 +25,19 @@ typedef struct Fn801FC68CState {
     void *handle_arg1;
     void *handle_arg2;
     void *handle_arg3;
-    Fn801FC68CObject *object;
-} Fn801FC68CState;
+    ScriptCmdParseRouteObjectObject *object;
+} ScriptCmdParseRouteObjectState;
 
-typedef struct Fn801FC68CGlobal {
+typedef struct ScriptCmdParseRouteObjectGlobal {
     u8 pad_00[8];
     s16 next_id;
-} Fn801FC68CGlobal;
+} ScriptCmdParseRouteObjectGlobal;
 
 extern char lbl_802D4838[];
 extern const f32 lbl_8034C1A0;
 extern const f32 lbl_8034C1B0;
 extern const f32 lbl_8034C1DC;
-extern Fn801FC68CGlobal field_script_state;
+extern ScriptCmdParseRouteObjectGlobal field_script_state;
 
 extern f32 script_eval_expression(u8 **cursor);
 extern void debug_print_compiled_out(char *format, ...);
@@ -45,13 +45,13 @@ extern void *arena_allocate_counted_list0(s32 heap, u32 size);
 extern void arena_free_list0(void *resource);
 extern void *field_record_find_first(u32 kind, u32 identifier);
 extern s32 field_message_post(void *arg0, void *arg1, void *arg2, void *arg3);
-extern void script_command_post_object(Fn801FC68CState *state, s32 type, s32 identifier,
-                        s32 tag, s32 instance, Fn801FC68CObject *object);
+extern void script_command_post_object(ScriptCmdParseRouteObjectState *state, s32 type, s32 identifier,
+                        s32 tag, s32 instance, ScriptCmdParseRouteObjectObject *object);
 
-s32 script_cmd_parse_route_object(u32 flags, Fn801FC68CState *state) {
+s32 script_cmd_parse_route_object(u32 flags, ScriptCmdParseRouteObjectState *state) {
     u32 offset;
     u16 flag_bits;
-    Fn801FC68CObject *object;
+    ScriptCmdParseRouteObjectObject *object;
     u8 *entries;
     u32 i;
     char *messages;
@@ -157,7 +157,7 @@ s32 script_cmd_parse_route_object(u32 flags, Fn801FC68CState *state) {
     }
 
     if (flag_bits & 2) {
-        Fn801FC68CObject *current = state->object;
+        ScriptCmdParseRouteObjectObject *current = state->object;
 
         if (state->handle == 0) {
             state->handle = field_message_post(state->handle_arg0, state->handle_arg1,
@@ -176,7 +176,7 @@ s32 script_cmd_parse_route_object(u32 flags, Fn801FC68CState *state) {
     }
 
     if (flag_bits & 8) {
-        Fn801FC68CObject *current = state->object;
+        ScriptCmdParseRouteObjectObject *current = state->object;
 
         if (current->entries != 0) {
             arena_free_list0(current->entries);

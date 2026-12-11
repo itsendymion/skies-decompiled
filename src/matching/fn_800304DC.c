@@ -4,9 +4,9 @@ typedef unsigned char u8;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn800304DCTask Fn800304DCTask;
+typedef struct BattleIntroTaskTask BattleIntroTaskTask;
 
-struct Fn800304DCTask {
+struct BattleIntroTaskTask {
     u8 pad_00[0x18];
     u8 flags_18;
     u8 state_19;
@@ -14,30 +14,30 @@ struct Fn800304DCTask {
     s32 *payload_24;
 };
 
-typedef struct Fn800304DCGlobals {
+typedef struct BattleIntroTaskGlobals {
     u8 pad_00[0x68];
     void *task_68;
     u32 flags_6C;
-} Fn800304DCGlobals;
+} BattleIntroTaskGlobals;
 
-typedef struct Fn800304DCRecord {
+typedef struct BattleIntroTaskRecord {
     u32 flags_00;
     u8 pad_04[0x20];
-} Fn800304DCRecord;
+} BattleIntroTaskRecord;
 
-extern Fn800304DCGlobals battle_state;
+extern BattleIntroTaskGlobals battle_state;
 extern s32 battle_intro_event9_frames;
 extern s32 battle_mode_state;
 extern s32 active_pad_index;
 extern s16 battle_setup[];
 extern s32 battle_two_pass_state[];
-extern Fn800304DCRecord lbl_8030A6D4[];
+extern BattleIntroTaskRecord lbl_8030A6D4[];
 extern const f32 lbl_80348568;
 extern void *jumptable_802DBF90[];
 
 extern void battle_resource_load_common_tables(void);
-extern void battle_queue_character_models(s32 arg0, Fn800304DCTask *task);
-extern void battle_register_character_models(s32 arg0, s32 arg1, Fn800304DCTask *task);
+extern void battle_queue_character_models(s32 arg0, BattleIntroTaskTask *task);
+extern void battle_register_character_models(s32 arg0, s32 arg1, BattleIntroTaskTask *task);
 extern s16 battle_resources_count_pending(s32 *table, s32 arg1);
 extern void battle_queue_model_archives(s32 arg0, s32 arg1);
 extern void battle_queue_crew_archive(void);
@@ -46,9 +46,9 @@ extern void fade_start_from_black(f32 value);
 extern void capture_release_texture(void);
 extern void capture_find_or_setup_texture(s32 value);
 
-void battle_intro_task(Fn800304DCTask *task) {
+void battle_intro_task(BattleIntroTaskTask *task) {
     s32 *payload;
-    Fn800304DCTask *self = task;
+    BattleIntroTaskTask *self = task;
 
     payload = self->payload_24;
 

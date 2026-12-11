@@ -3,20 +3,20 @@ typedef signed char s8;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn8012BAA8Payload {
+typedef struct ShipStatusGaugeDrawValuePayload {
     unsigned char pad_00[0x14];
     void *field_14;
-} Fn8012BAA8Payload;
+} ShipStatusGaugeDrawValuePayload;
 
-typedef struct Fn8012BAA8Resource {
+typedef struct ShipStatusGaugeDrawValueResource {
     unsigned char pad_00[4];
-    Fn8012BAA8Payload *field_04;
+    ShipStatusGaugeDrawValuePayload *field_04;
     unsigned char pad_08[0x0c];
     f32 field_14;
     f32 field_18;
-} Fn8012BAA8Resource;
+} ShipStatusGaugeDrawValueResource;
 
-typedef struct Fn8012BAA8Arg {
+typedef struct ShipStatusGaugeDrawValueArg {
     s16 field_00;
     s16 field_02;
     s8 field_04;
@@ -24,27 +24,27 @@ typedef struct Fn8012BAA8Arg {
     f32 field_08;
     f32 field_0c;
     void *field_10;
-} Fn8012BAA8Arg;
+} ShipStatusGaugeDrawValueArg;
 
-typedef struct Fn8012BAA8DrawArg {
-    Fn8012BAA8Resource *list;
+typedef struct ShipStatusGaugeDrawValueDrawArg {
+    ShipStatusGaugeDrawValueResource *list;
     f32 field_04;
     f32 field_08;
     u32 flags;
     u32 mode;
     f32 field_14;
     f32 field_18;
-} Fn8012BAA8DrawArg;
+} ShipStatusGaugeDrawValueDrawArg;
 
 extern const f32 lbl_8034A3B8;
 extern const f32 lbl_8034A3BC;
 
-extern Fn8012BAA8Resource *ship_gauge_digit_resource(s8 arg0);
-extern void ship_draw_sprite_group_context_f0(Fn8012BAA8DrawArg *arg);
+extern ShipStatusGaugeDrawValueResource *ship_gauge_digit_resource(s8 arg0);
+extern void ship_draw_sprite_group_context_f0(ShipStatusGaugeDrawValueDrawArg *arg);
 
-void ship_status_gauge_draw_value(Fn8012BAA8Arg *arg) {
-    Fn8012BAA8Resource *resource;
-    Fn8012BAA8DrawArg draw;
+void ship_status_gauge_draw_value(ShipStatusGaugeDrawValueArg *arg) {
+    ShipStatusGaugeDrawValueResource *resource;
+    ShipStatusGaugeDrawValueDrawArg draw;
     s8 digit;
 
     digit = arg->field_04 / 10;

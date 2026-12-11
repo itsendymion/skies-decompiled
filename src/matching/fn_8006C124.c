@@ -4,28 +4,28 @@ typedef signed int s32;
 typedef unsigned char u8;
 typedef unsigned int u32;
 
-typedef struct Fn8006C124Entry {
+typedef struct BattleCharacterLoaderTaskEntry {
     s32 count_00;
     void *data_04;
     char name_08[0x14];
-} Fn8006C124Entry;
+} BattleCharacterLoaderTaskEntry;
 
-typedef struct Fn8006C124Item {
+typedef struct BattleCharacterLoaderTaskItem {
     u8 pad_00[4];
     u8 *pointer_04;
     u8 pad_08[8];
-} Fn8006C124Item;
+} BattleCharacterLoaderTaskItem;
 
-typedef struct Fn8006C124Block {
+typedef struct BattleCharacterLoaderTaskBlock {
     u8 pad_00[4];
     s16 count_04;
     u8 pad_06[2];
-    Fn8006C124Item items_08[1];
-} Fn8006C124Block;
+    BattleCharacterLoaderTaskItem items_08[1];
+} BattleCharacterLoaderTaskBlock;
 
-typedef struct Fn8006C124Loader {
+typedef struct BattleCharacterLoaderTaskLoader {
     u8 pad_00[4];
-    Fn8006C124Entry *entries_04;
+    BattleCharacterLoaderTaskEntry *entries_04;
     void *handle_08;
     char name_0C[0x80];
     s16 index_8C;
@@ -34,23 +34,23 @@ typedef struct Fn8006C124Loader {
     u8 pad_A2[2];
     u8 progress_A4[4];
     s8 mode_A8;
-} Fn8006C124Loader;
+} BattleCharacterLoaderTaskLoader;
 
-typedef struct Fn8006C124Task {
+typedef struct BattleCharacterLoaderTaskTask {
     u8 pad_00[0x18];
     u8 flags_18;
     u8 state_19;
     u8 pad_1A[0xA];
-    Fn8006C124Loader *loader_24;
-} Fn8006C124Task;
+    BattleCharacterLoaderTaskLoader *loader_24;
+} BattleCharacterLoaderTaskTask;
 
-typedef struct Fn8006C124Globals {
+typedef struct BattleCharacterLoaderTaskGlobals {
     u8 pad_00[0x68];
-    Fn8006C124Task *current_68;
+    BattleCharacterLoaderTaskTask *current_68;
     u32 flags_6C;
-} Fn8006C124Globals;
+} BattleCharacterLoaderTaskGlobals;
 
-extern Fn8006C124Globals battle_state;
+extern BattleCharacterLoaderTaskGlobals battle_state;
 extern char battle_character_loader_prefix[];
 extern char lbl_803489E8[7];
 extern char lbl_803489F0[5];
@@ -67,33 +67,33 @@ extern void *file_request_take_result(void *handle);
 extern s32 battle_resource_block_keys_unique(void *data);
 extern s32 battle_archive_load_next_run(void *data, s16 *cursor, s32 count, void **out);
 extern s32 battle_archive_load_next_few(void *data, u8 *progress, s16 *cursor, s32 count);
-extern void battle_archive_load_entry_model(Fn8006C124Item *item, s32 mode);
+extern void battle_archive_load_entry_model(BattleCharacterLoaderTaskItem *item, s32 mode);
 extern void arena_allocate_or_resize_list0(void *data, s32 size);
 extern void arena_free_list0_clone(void *data);
 
-static inline void relocate_block(Fn8006C124Block *block)
+static inline void relocate_block(BattleCharacterLoaderTaskBlock *block)
 {
-    Fn8006C124Item *items;
+    BattleCharacterLoaderTaskItem *items;
     u32 base;
     s16 i;
 
-    items = (Fn8006C124Item *)((u32)block + 8);
+    items = (BattleCharacterLoaderTaskItem *)((u32)block + 8);
     base = (u32)block;
     for (i = block->count_04 - 1; i >= 0; i--) {
         items[i].pointer_04 = (u8 *)(base + (u32)items[i].pointer_04);
         battle_archive_load_entry_model(&items[i], 0);
         /* Retail refreshes both pointers from callee-saved copies after the
            call (mr r4,r30; mr r6,r31): the source re-derives them here. */
-        items = (Fn8006C124Item *)((u32)block + 8);
+        items = (BattleCharacterLoaderTaskItem *)((u32)block + 8);
         base = (u32)block;
     }
     arena_allocate_or_resize_list0(block, (s32)((u32)items[0].pointer_04 - (u32)block));
 }
 
-void battle_character_loader_task(Fn8006C124Task *task)
+void battle_character_loader_task(BattleCharacterLoaderTaskTask *task)
 {
-    Fn8006C124Loader *loader;
-    Fn8006C124Entry *entry;
+    BattleCharacterLoaderTaskLoader *loader;
+    BattleCharacterLoaderTaskEntry *entry;
     char path[0x48];
     char prefix[0x20];
     void *next;

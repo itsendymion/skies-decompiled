@@ -2,11 +2,11 @@ typedef unsigned char u8;
 typedef signed int s32;
 typedef unsigned int u32;
 
-typedef struct Fn800C9144Task {
+typedef struct RouteManagerTaskTask {
     char pad_00[0x18];
     u8 flags_18;
     u8 state_19;
-} Fn800C9144Task;
+} RouteManagerTaskTask;
 
 extern unsigned char *route_manager;
 
@@ -48,7 +48,7 @@ static inline void fn_800C9144_release_all(void)
     }
 }
 
-void route_manager_task(Fn800C9144Task *task)
+void route_manager_task(RouteManagerTaskTask *task)
 {
     s32 result;
 

@@ -5,13 +5,13 @@ typedef unsigned short u16;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn801687E0Task Fn801687E0Task;
-typedef struct Fn801687E0Payload Fn801687E0Payload;
+typedef struct BoundSfxStartTask BoundSfxStartTask;
+typedef struct BoundSfxStartPayload BoundSfxStartPayload;
 
-struct Fn801687E0Task {
+struct BoundSfxStartTask {
     void *callback_00;
-    Fn801687E0Task *next_04;
-    Fn801687E0Task *parent_08;
+    BoundSfxStartTask *next_04;
+    BoundSfxStartTask *parent_08;
     void *field_0c;
     s32 size_10;
     s32 index_14;
@@ -24,10 +24,10 @@ struct Fn801687E0Task {
     u8 field_1e;
     u8 field_1f;
     f32 value_20;
-    Fn801687E0Payload *payload_24;
+    BoundSfxStartPayload *payload_24;
 };
 
-struct Fn801687E0Payload {
+struct BoundSfxStartPayload {
     u32 field_00;
     u32 field_04;
     s32 value_08;
@@ -48,18 +48,18 @@ struct Fn801687E0Payload {
     void *next_34;
 };
 
-extern Fn801687E0Task *task_layer1;
-extern Fn801687E0Task *sound_emitter_list;
-extern void bound_sfx_task_run(Fn801687E0Task *task);
-extern Fn801687E0Task *task_create_after_parent(Fn801687E0Task *parent,
-                                   void (*callback)(Fn801687E0Task *));
-extern Fn801687E0Payload *arena_allocate_counted_flagged_list0(s32 count, s32 size);
+extern BoundSfxStartTask *task_layer1;
+extern BoundSfxStartTask *sound_emitter_list;
+extern void bound_sfx_task_run(BoundSfxStartTask *task);
+extern BoundSfxStartTask *task_create_after_parent(BoundSfxStartTask *parent,
+                                   void (*callback)(BoundSfxStartTask *));
+extern BoundSfxStartPayload *arena_allocate_counted_flagged_list0(s32 count, s32 size);
 
 void bound_sfx_start(s32 value_08, u8 value_0c, u8 value_0d, s8 value_18,
                  void *field_2c, f32 value_1c, f32 value_20,
                  f32 value_24, f32 value_28)
 {
-    Fn801687E0Task *task = task_create_after_parent(task_layer1, bound_sfx_task_run);
+    BoundSfxStartTask *task = task_create_after_parent(task_layer1, bound_sfx_task_run);
 
     task->payload_24 = arena_allocate_counted_flagged_list0(1, 0x4c);
     task->payload_24->field_00 = 0;

@@ -1,40 +1,40 @@
 typedef unsigned char u8;
 typedef unsigned int u32;
 
-typedef struct Fn8019E294Data {
+typedef struct CardMenuStateCloseData {
     u8 field_00;
     u8 field_01;
     u8 pad_02[8];
     u8 field_0A;
-} Fn8019E294Data;
+} CardMenuStateCloseData;
 
-typedef struct Fn8019E294Object {
+typedef struct CardMenuStateCloseObject {
     u8 pad_00[0x18];
     u8 flags_18;
     u8 pad_19[0x0B];
-    Fn8019E294Data *data_24;
-} Fn8019E294Object;
+    CardMenuStateCloseData *data_24;
+} CardMenuStateCloseObject;
 
-typedef struct Fn8019E294Global {
+typedef struct CardMenuStateCloseGlobal {
     u8 pad_00[0x84];
     u32 flags_84;
-} Fn8019E294Global;
+} CardMenuStateCloseGlobal;
 
 extern u32 card_menu_result;
-extern Fn8019E294Global event_flag_bits;
+extern CardMenuStateCloseGlobal event_flag_bits;
 /* These two declarations are the reverse of the definitions
    (`void save_menu_teardown(void)`, `void save_menu_release_shared_resources(void *object)`); harmless,
    since save_menu_release_shared_resources only forwards its argument to menu_resource_root_release, which does
    not use it. */
-extern void save_menu_teardown(Fn8019E294Object *object);
+extern void save_menu_teardown(CardMenuStateCloseObject *object);
 extern void save_menu_release_shared_resources(void);
-extern void capture_release_texture(Fn8019E294Data *data);
-extern void card_menu_free_location_file(Fn8019E294Object *object);
+extern void capture_release_texture(CardMenuStateCloseData *data);
+extern void card_menu_free_location_file(CardMenuStateCloseObject *object);
 extern void menu_restore_field_view(void);
 
-void card_menu_state_close(Fn8019E294Object *object)
+void card_menu_state_close(CardMenuStateCloseObject *object)
 {
-    Fn8019E294Data *data;
+    CardMenuStateCloseData *data;
 
     save_menu_teardown(object);
     save_menu_release_shared_resources();

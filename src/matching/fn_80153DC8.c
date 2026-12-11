@@ -4,7 +4,7 @@ typedef unsigned int u32;
 typedef signed int s32;
 typedef float f32;
 
-typedef struct Fn80153DC8Stream {
+typedef struct ShipFollowSideTransformStream {
     s32 count;
     char pad_004[0x38];
     u32 field_03c;
@@ -13,80 +13,80 @@ typedef struct Fn80153DC8Stream {
     u32 field_048;
     u32 field_04c;
     u32 field_050;
-} Fn80153DC8Stream;
+} ShipFollowSideTransformStream;
 
-typedef struct Fn80153DC8StreamOwner {
+typedef struct ShipFollowSideTransformStreamOwner {
     char pad_000[0x10];
-    Fn80153DC8Stream *stream;
-} Fn80153DC8StreamOwner;
+    ShipFollowSideTransformStream *stream;
+} ShipFollowSideTransformStreamOwner;
 
-typedef struct Fn80153DC8ResourceData {
+typedef struct ShipFollowSideTransformResourceData {
     char pad_000[0x17a];
     u16 id;
-} Fn80153DC8ResourceData;
+} ShipFollowSideTransformResourceData;
 
-typedef struct Fn80153DC8Resource {
+typedef struct ShipFollowSideTransformResource {
     char pad_000[0x24];
-    Fn80153DC8ResourceData *data;
-} Fn80153DC8Resource;
+    ShipFollowSideTransformResourceData *data;
+} ShipFollowSideTransformResource;
 
-typedef struct Fn80153DC8Work {
+typedef struct ShipFollowSideTransformWork {
     s32 active;
     u32 field_004;
     u32 field_008;
     f32 field_00c;
     f32 field_010;
     u32 table_index;
-    Fn80153DC8ResourceData *data;
+    ShipFollowSideTransformResourceData *data;
     void *field_01c;
     void *field_020;
     s32 field_024;
-} Fn80153DC8Work;
+} ShipFollowSideTransformWork;
 
-typedef struct Fn80153DC8TableEntry {
+typedef struct ShipFollowSideTransformTableEntry {
     char pad_000[4];
     void *field_004;
     char pad_008[0xc];
     void *field_014;
     void *field_018;
-} Fn80153DC8TableEntry;
+} ShipFollowSideTransformTableEntry;
 
-typedef struct Fn80153DC8Context {
+typedef struct ShipFollowSideTransformContext {
     char pad_000[0x17a];
     u16 id;
     char pad_17c[0x4c];
-    Fn80153DC8StreamOwner *stream_owner;
+    ShipFollowSideTransformStreamOwner *stream_owner;
     char pad_1cc[0x1c];
-    Fn80153DC8Resource *resource;
+    ShipFollowSideTransformResource *resource;
     char pad_1ec[0x50];
-    Fn80153DC8Work *work;
-} Fn80153DC8Context;
+    ShipFollowSideTransformWork *work;
+} ShipFollowSideTransformContext;
 
-typedef struct Fn80153DC8Self {
+typedef struct ShipFollowSideTransformSelf {
     char pad_000[0x19];
     u8 state;
     char pad_01a[0xa];
-    Fn80153DC8Context *context;
-} Fn80153DC8Self;
+    ShipFollowSideTransformContext *context;
+} ShipFollowSideTransformSelf;
 
-extern Fn80153DC8TableEntry *route_owners[2];
+extern ShipFollowSideTransformTableEntry *route_owners[2];
 extern char ship_follow_side_error[];
 extern char ship_follow_side_leader_error[];
-extern Fn80153DC8Resource *field_index_spawned_object(u32 id);
+extern ShipFollowSideTransformResource *field_index_spawned_object(u32 id);
 extern void debug_print_compiled_out(char *format, ...);
-extern Fn80153DC8Work *arena_allocate_counted_flagged_list0(u32 count, u32 size);
+extern ShipFollowSideTransformWork *arena_allocate_counted_flagged_list0(u32 count, u32 size);
 extern void *memset(void *dest, int value, unsigned long size);
 extern u32 ship_entry_index_by_id(u16 id);
-extern void ship_route_owner_register_motion(u32, u32, u32, Fn80153DC8Context *, f32, f32);
-extern void ship_context_build_matrix(void *, Fn80153DC8Context *, u32, u32, void *);
+extern void ship_route_owner_register_motion(u32, u32, u32, ShipFollowSideTransformContext *, f32, f32);
+extern void ship_context_build_matrix(void *, ShipFollowSideTransformContext *, u32, u32, void *);
 extern void arena_free_list0_clone(void *ptr);
-extern void route_task_release(Fn80153DC8Self *self);
+extern void route_task_release(ShipFollowSideTransformSelf *self);
 
-void ship_follow_side_transform(Fn80153DC8Self *self) {
-    Fn80153DC8Context *context = self->context;
-    Fn80153DC8Stream *stream;
-    Fn80153DC8Work *work;
-    Fn80153DC8Resource *resource;
+void ship_follow_side_transform(ShipFollowSideTransformSelf *self) {
+    ShipFollowSideTransformContext *context = self->context;
+    ShipFollowSideTransformStream *stream;
+    ShipFollowSideTransformWork *work;
+    ShipFollowSideTransformResource *resource;
     char *table;
     void *selected;
     u32 table_index;
@@ -114,14 +114,14 @@ void ship_follow_side_transform(Fn80153DC8Self *self) {
 
         table_index = ship_entry_index_by_id(context->resource->data->id);
         table = (char *)route_owners;
-        if ((*(Fn80153DC8TableEntry **)(table + (table_index << 2)))->field_004 == 0) {
+        if ((*(ShipFollowSideTransformTableEntry **)(table + (table_index << 2)))->field_004 == 0) {
             debug_print_compiled_out(ship_follow_side_leader_error, context->id, context->resource->data->id);
         }
 
         work->table_index = table_index;
         work->data = context->resource->data;
-        work->field_020 = (*(Fn80153DC8TableEntry **)(table + (table_index << 2)))->field_018;
-        work->field_01c = (*(Fn80153DC8TableEntry **)(table + (table_index << 2)))->field_014;
+        work->field_020 = (*(ShipFollowSideTransformTableEntry **)(table + (table_index << 2)))->field_018;
+        work->field_01c = (*(ShipFollowSideTransformTableEntry **)(table + (table_index << 2)))->field_014;
 
         if (context->stream_owner->stream->count >= 19) {
             work->active = 1;

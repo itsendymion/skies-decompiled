@@ -2,39 +2,39 @@ typedef signed int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn801607A0Vector {
+typedef struct SplinePathBuildVector {
     f32 x;
     f32 y;
     f32 z;
-} Fn801607A0Vector;
+} SplinePathBuildVector;
 
-typedef struct Fn801607A0Record {
+typedef struct SplinePathBuildRecord {
     f32 x;
     f32 y;
     f32 z;
     u32 pad_0C[3];
     f32 value_18;
     u32 pad_1C[5];
-} Fn801607A0Record;
+} SplinePathBuildRecord;
 
-typedef struct Fn801607A0State {
+typedef struct SplinePathBuildState {
     u32 count;
     u32 pad_04;
     s32 *values;
-    Fn801607A0Vector **points;
-    Fn801607A0Vector **outputs;
-} Fn801607A0State;
+    SplinePathBuildVector **points;
+    SplinePathBuildVector **outputs;
+} SplinePathBuildState;
 
 extern void *arena_allocate_counted_list0(s32 heap, u32 size);
 extern void bezier_handles_from_points(s32 count,
-                        Fn801607A0Vector **points,
-                        Fn801607A0Vector **outputs);
+                        SplinePathBuildVector **points,
+                        SplinePathBuildVector **outputs);
 
-Fn801607A0State *spline_path_build(s32 count,
-                             Fn801607A0Record *records,
-                             Fn801607A0Vector *initial)
+SplinePathBuildState *spline_path_build(s32 count,
+                             SplinePathBuildRecord *records,
+                             SplinePathBuildVector *initial)
 {
-    Fn801607A0State *state;
+    SplinePathBuildState *state;
     u32 i;
 
     if (count <= 0) {

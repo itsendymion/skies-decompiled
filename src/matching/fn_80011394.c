@@ -6,7 +6,7 @@ extern float lbl_803481B8;
 
 /* Stops every actor in battle_character_tasks (speed 0, flag 0x20000000 at +0x1EC).
    Actors flagged 0x80000000 at +0xF0 are skipped unless arg0 is set. */
-void battle_actors_stop_all(s8 arg0) {
+void battle_characters_unfade_all(s8 arg0) {
     float value = lbl_803481B8;
     s8 i;
 

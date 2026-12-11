@@ -3,25 +3,25 @@ typedef signed int s32;
 typedef unsigned char u8;
 typedef unsigned int u32;
 
-typedef struct Fn800CD924Route Fn800CD924Route;
+typedef struct LobbedProjectileTrailTaskRoute LobbedProjectileTrailTaskRoute;
 
-typedef struct Fn800CD924State {
+typedef struct LobbedProjectileTrailTaskState {
     u8 pad_00[0x18];
     u8 flags_18;
     u8 pad_19[0x0B];
-    Fn800CD924Route *route_24;
-} Fn800CD924State;
+    LobbedProjectileTrailTaskRoute *route_24;
+} LobbedProjectileTrailTaskState;
 
-typedef struct Fn800CD924Object {
+typedef struct LobbedProjectileTrailTaskObject {
     u8 pad_00[0x08];
-    Fn800CD924State *state_08;
+    LobbedProjectileTrailTaskState *state_08;
     u8 pad_0C[0x0D];
     u8 status_19;
     u8 pad_1A[0x0A];
-    Fn800CD924Route *route_24;
-} Fn800CD924Object;
+    LobbedProjectileTrailTaskRoute *route_24;
+} LobbedProjectileTrailTaskObject;
 
-struct Fn800CD924Route {
+struct LobbedProjectileTrailTaskRoute {
     u8 pad_00[0x38];
     float field_38;
     float field_3C;
@@ -36,17 +36,17 @@ struct Fn800CD924Route {
     s32 field_184;
 };
 
-extern void route_task_release_models(Fn800CD924Object *object);
-extern void object_textures_register(Fn800CD924Route *route);
-extern void field_object_select_model(Fn800CD924Route *route, int index);
-extern void route_object_draw_plain_wrapped(Fn800CD924Route *route);
+extern void route_task_release_models(LobbedProjectileTrailTaskObject *object);
+extern void object_textures_register(LobbedProjectileTrailTaskRoute *route);
+extern void field_object_select_model(LobbedProjectileTrailTaskRoute *route, int index);
+extern void route_object_draw_plain_wrapped(LobbedProjectileTrailTaskRoute *route);
 extern void texcoord_clear_tree_flags(void *object);
 extern void texcoord_translate_tree(void *object, int first, int second, int mode);
 
-void lobbed_projectile_trail_task(Fn800CD924Object *object) {
-    Fn800CD924State *state = object->state_08;
-    Fn800CD924Route *route = object->route_24;
-    Fn800CD924Route *source;
+void lobbed_projectile_trail_task(LobbedProjectileTrailTaskObject *object) {
+    LobbedProjectileTrailTaskState *state = object->state_08;
+    LobbedProjectileTrailTaskRoute *route = object->route_24;
+    LobbedProjectileTrailTaskRoute *source;
 
     if ((state->flags_18 & 0x40) == 0) {
         source = state->route_24;

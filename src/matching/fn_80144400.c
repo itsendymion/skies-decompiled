@@ -4,7 +4,7 @@ typedef signed int s32;
 typedef unsigned char u8;
 typedef unsigned int u32;
 
-typedef struct Fn80144400Card {
+typedef struct ShipDealNextCardCard {
     s8 kind_00;
     u8 byte_01;
     s8 slot_02;
@@ -18,120 +18,120 @@ typedef struct Fn80144400Card {
     s16 id_0C;
     u8 pad_0E[6];
     s16 cost_14;
-} Fn80144400Card;
+} ShipDealNextCardCard;
 
-typedef struct Fn80144400Seed {
+typedef struct ShipDealNextCardSeed {
     s8 kind_00;
     s8 slot_01;
     s8 index_02;
     s8 id_03;
     s8 last_04;
-} Fn80144400Seed;
+} ShipDealNextCardSeed;
 
-typedef struct Fn80144400SeedTable {
+typedef struct ShipDealNextCardSeedTable {
     u8 pad_00[0x14];
-    Fn80144400Seed seeds_14[4];
-} Fn80144400SeedTable;
+    ShipDealNextCardSeed seeds_14[4];
+} ShipDealNextCardSeedTable;
 
-typedef struct Fn80144400SlotTable {
+typedef struct ShipDealNextCardSlotTable {
     u8 pad_000[0x328];
     u8 values_328[0x16A0 - 0x328];
-} Fn80144400SlotTable;
+} ShipDealNextCardSlotTable;
 
-typedef struct Fn80144400Unit {
+typedef struct ShipDealNextCardUnit {
     u8 type_00;
     u8 kind_01;
     u8 pad_02[0x20];
-} Fn80144400Unit;
+} ShipDealNextCardUnit;
 
-typedef struct Fn80144400Gauge {
+typedef struct ShipDealNextCardGauge {
     u8 pad_00[0x74];
-    Fn80144400Unit units_74[5];
-} Fn80144400Gauge;
+    ShipDealNextCardUnit units_74[5];
+} ShipDealNextCardGauge;
 
-typedef struct Fn80144400Block {
+typedef struct ShipDealNextCardBlock {
     u32 words_00[4];
-} Fn80144400Block;
+} ShipDealNextCardBlock;
 
-typedef struct Fn80144400Record {
+typedef struct ShipDealNextCardRecord {
     u8 pad_00[8];
     u32 value_08;
     u32 value_0C;
-    Fn80144400Block blocks_10[8];
-} Fn80144400Record;
+    ShipDealNextCardBlock blocks_10[8];
+} ShipDealNextCardRecord;
 
-typedef struct Fn80144400Game {
+typedef struct ShipDealNextCardGame {
     u8 pad_00[0x20];
-    Fn80144400Gauge *player_20;
+    ShipDealNextCardGauge *player_20;
     u8 pad_24[4];
     s8 count_28;
     u8 pad_29[0x124 - 0x29];
-    Fn80144400Record records_124[8];
-} Fn80144400Game;
+    ShipDealNextCardRecord records_124[8];
+} ShipDealNextCardGame;
 
-typedef struct Fn80144400Slot {
+typedef struct ShipDealNextCardSlot {
     s16 id_00;
     s8 count_02;
     u8 pad_03;
-} Fn80144400Slot;
+} ShipDealNextCardSlot;
 
-typedef struct Fn80144400Party {
+typedef struct ShipDealNextCardParty {
     u8 pad_000[0x0E];
-    Fn80144400Slot items_00E[0x50];
-    Fn80144400Slot spells_14E[0x1E];
-} Fn80144400Party;
+    ShipDealNextCardSlot items_00E[0x50];
+    ShipDealNextCardSlot spells_14E[0x1E];
+} ShipDealNextCardParty;
 
-typedef struct Fn80144400Weapon {
+typedef struct ShipDealNextCardWeapon {
     u8 pad_00[0x11];
     u8 kind_11;
     u8 pad_12[0x14];
     s16 cost_26;
     u8 pad_28[8];
-} Fn80144400Weapon;
+} ShipDealNextCardWeapon;
 
-typedef struct Fn80144400Item {
+typedef struct ShipDealNextCardItem {
     u8 pad_00[0x12];
     s8 cost_12;
     u8 pad_13[0x0B];
     u8 kind_1E;
     u8 pad_1F[5];
-} Fn80144400Item;
+} ShipDealNextCardItem;
 
-typedef struct Fn80144400Spell {
+typedef struct ShipDealNextCardSpell {
     u8 pad_00[0x12];
     u8 cost_12;
     u8 pad_13[0x0B];
     u8 kind_1E;
     u8 pad_1F[5];
-} Fn80144400Spell;
+} ShipDealNextCardSpell;
 
-typedef struct Fn80144400Special {
+typedef struct ShipDealNextCardSpecial {
     u8 pad_00[0x16];
     s8 cost_16;
     u8 pad_17[7];
     u8 kind_1E;
     u8 pad_1F[5];
-} Fn80144400Special;
+} ShipDealNextCardSpecial;
 
-extern Fn80144400Game *ship_battle_table;
-extern Fn80144400SeedTable ship_command_window;
-extern Fn80144400SlotTable game_progress;
-extern const Fn80144400Weapon magic_records[];
-extern const Fn80144400Spell ship_item_records[];
-extern const Fn80144400Item item_records[];
-extern const Fn80144400Special crew_records[];
+extern ShipDealNextCardGame *ship_battle_table;
+extern ShipDealNextCardSeedTable ship_command_window;
+extern ShipDealNextCardSlotTable game_progress;
+extern const ShipDealNextCardWeapon magic_records[];
+extern const ShipDealNextCardSpell ship_item_records[];
+extern const ShipDealNextCardItem item_records[];
+extern const ShipDealNextCardSpecial crew_records[];
 
-extern Fn80144400Party *ship_party_record(void);
+extern ShipDealNextCardParty *ship_party_record(void);
 extern void words_clear_block(void *block, s32 size);
 
-void ship_deal_next_card(Fn80144400Card *card, s32 slot)
+void ship_deal_next_card(ShipDealNextCardCard *card, s32 slot)
 {
-    Fn80144400Party *party;
+    ShipDealNextCardParty *party;
     s32 i;
-    Fn80144400Record *record;
+    ShipDealNextCardRecord *record;
     s32 count;
-    const Fn80144400Spell *spell;
-    const Fn80144400Item *item;
+    const ShipDealNextCardSpell *spell;
+    const ShipDealNextCardItem *item;
 
     party = ship_party_record();
     card->kind_00 = ship_command_window.seeds_14[slot].kind_00;
@@ -148,7 +148,7 @@ void ship_deal_next_card(Fn80144400Card *card, s32 slot)
     count = ship_battle_table->count_28;
     for (i = 0; i < count; i++) {
         record->blocks_10[i] = record->blocks_10[i + count];
-        words_clear_block(&record->blocks_10[i + count], sizeof(Fn80144400Block));
+        words_clear_block(&record->blocks_10[i + count], sizeof(ShipDealNextCardBlock));
     }
     record->value_08 = 0;
     record->value_0C = 0;

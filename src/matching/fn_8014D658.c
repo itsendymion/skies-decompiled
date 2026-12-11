@@ -5,34 +5,34 @@ typedef signed short s16;
 typedef signed int s32;
 typedef float f32;
 
-typedef struct Fn8014D658Stream {
+typedef struct ShipActorFollowLeaderSwingTaskStream {
     s32 kind;
     u8 pad_004[0x38];
     u32 value_03c;
     u32 params_040[5];
-} Fn8014D658Stream;
+} ShipActorFollowLeaderSwingTaskStream;
 
-typedef struct Fn8014D658StreamOwner {
+typedef struct ShipActorFollowLeaderSwingTaskStreamOwner {
     u8 pad_000[0x10];
-    Fn8014D658Stream *stream;
+    ShipActorFollowLeaderSwingTaskStream *stream;
     u8 pad_014[0x3c];
     f32 field_050;
     f32 field_054;
-} Fn8014D658StreamOwner;
+} ShipActorFollowLeaderSwingTaskStreamOwner;
 
-typedef struct Fn8014D658ResourceData {
+typedef struct ShipActorFollowLeaderSwingTaskResourceData {
     u8 pad_000[0x17a];
     u16 id;
     u8 pad_17c[0xc0];
     void *object_23c;
-} Fn8014D658ResourceData;
+} ShipActorFollowLeaderSwingTaskResourceData;
 
-typedef struct Fn8014D658Resource {
+typedef struct ShipActorFollowLeaderSwingTaskResource {
     u8 pad_000[0x24];
-    Fn8014D658ResourceData *data;
-} Fn8014D658Resource;
+    ShipActorFollowLeaderSwingTaskResourceData *data;
+} ShipActorFollowLeaderSwingTaskResource;
 
-typedef struct Fn8014D658Work {
+typedef struct ShipActorFollowLeaderSwingTaskWork {
     s32 active;
     void *object_004;
     u8 name_008[0x0c];
@@ -44,9 +44,9 @@ typedef struct Fn8014D658Work {
     s32 value_028;
     s32 value_02c;
     s32 value_030;
-} Fn8014D658Work;
+} ShipActorFollowLeaderSwingTaskWork;
 
-typedef struct Fn8014D658Context {
+typedef struct ShipActorFollowLeaderSwingTaskContext {
     u8 pad_000[0xe4];
     void *object_e4;
     u8 pad_0e8[0x18];
@@ -54,26 +54,26 @@ typedef struct Fn8014D658Context {
     u8 pad_104[0x76];
     u16 id_17a;
     u8 pad_17c[0x4c];
-    Fn8014D658StreamOwner *stream_owner_1c8;
+    ShipActorFollowLeaderSwingTaskStreamOwner *stream_owner_1c8;
     u8 pad_1cc[0x1c];
-    Fn8014D658Resource *resource_1e8;
+    ShipActorFollowLeaderSwingTaskResource *resource_1e8;
     u8 pad_1ec[0x50];
-    Fn8014D658Work *work_23c;
-} Fn8014D658Context;
+    ShipActorFollowLeaderSwingTaskWork *work_23c;
+} ShipActorFollowLeaderSwingTaskContext;
 
-typedef struct Fn8014D658Self {
+typedef struct ShipActorFollowLeaderSwingTaskSelf {
     u8 pad_000[0x19];
     u8 state_19;
     u8 pad_01a[0xa];
-    Fn8014D658Context *context_24;
-} Fn8014D658Self;
+    ShipActorFollowLeaderSwingTaskContext *context_24;
+} ShipActorFollowLeaderSwingTaskSelf;
 
-typedef struct Fn8014D658Object {
+typedef struct ShipActorFollowLeaderSwingTaskObject {
     u8 pad_000[0x6c];
     f32 field_06c;
     s32 field_070;
     s32 field_074;
-} Fn8014D658Object;
+} ShipActorFollowLeaderSwingTaskObject;
 
 extern char ship_missing_resource_message[];
 extern char ship_leader_mismatch_message[];
@@ -83,7 +83,7 @@ extern const f32 lbl_8034A778;
 extern const f32 lbl_8034A77C;
 
 extern void texture_cache_register_list(void *resource);
-extern void actor_script_state_create(Fn8014D658Self *self);
+extern void actor_script_state_create(ShipActorFollowLeaderSwingTaskSelf *self);
 extern void *field_index_spawned_object(u32 id);
 extern void debug_print_compiled_out(char *format, ...);
 extern void *arena_allocate_counted_flagged_list0(u32 count, u32 size);
@@ -92,20 +92,20 @@ extern int fn_8025EF88(const char *left, const char *right);
 extern f32 angle_sine_16bit(s32 value);
 extern void texcoord_clear_tree_flags(void *object);
 extern void texcoord_translate_tree(void *object, s32 first, s32 second, s32 mode);
-extern void ship_context_build_matrix(void *destination, Fn8014D658Context *context,
+extern void ship_context_build_matrix(void *destination, ShipActorFollowLeaderSwingTaskContext *context,
                         void *position_offset, void *rotation_offset,
                         void *callback);
-extern s32 script_actor_step(Fn8014D658Context *context);
-extern void ship_actor_draw_static(Fn8014D658Context *context, void *nested);
+extern s32 script_actor_step(ShipActorFollowLeaderSwingTaskContext *context);
+extern void ship_actor_draw_static(ShipActorFollowLeaderSwingTaskContext *context, void *nested);
 extern void arena_free_list0_clone(void *resource);
-extern void actor_script_state_free(Fn8014D658Context *context);
+extern void actor_script_state_free(ShipActorFollowLeaderSwingTaskContext *context);
 extern void texture_cache_release_list(void *resource, s32 mode);
-extern void route_task_release(Fn8014D658Self *self);
+extern void route_task_release(ShipActorFollowLeaderSwingTaskSelf *self);
 
-void ship_actor_follow_leader_swing_task(Fn8014D658Self *self) {
-    Fn8014D658Context *context;
-    Fn8014D658Resource *resource;
-    Fn8014D658Work *work;
+void ship_actor_follow_leader_swing_task(ShipActorFollowLeaderSwingTaskSelf *self) {
+    ShipActorFollowLeaderSwingTaskContext *context;
+    ShipActorFollowLeaderSwingTaskResource *resource;
+    ShipActorFollowLeaderSwingTaskWork *work;
     u8 callback[0x40];
     s32 i;
     s32 count;
@@ -159,8 +159,8 @@ void ship_actor_follow_leader_swing_task(Fn8014D658Self *self) {
                 *name++ = *pair;
             }
 
-            work->value_024 = ((Fn8014D658Object *)work->object_004)->field_070;
-            work->value_028 = ((Fn8014D658Object *)work->object_004)->field_074;
+            work->value_024 = ((ShipActorFollowLeaderSwingTaskObject *)work->object_004)->field_070;
+            work->value_028 = ((ShipActorFollowLeaderSwingTaskObject *)work->object_004)->field_074;
             work->value_014 = 0;
             work->value_018 = 0;
             work->value_01c = 0;
@@ -173,12 +173,12 @@ void ship_actor_follow_leader_swing_task(Fn8014D658Self *self) {
     case 2:
         work = context->work_23c;
         if (work->active != 0) {
-            work->value_014 = (s32)(((Fn8014D658Object *)work->object_004)->field_06c *
+            work->value_014 = (s32)(((ShipActorFollowLeaderSwingTaskObject *)work->object_004)->field_06c *
                 (lbl_8034A77C * angle_sine_16bit(work->value_030)) + work->value_014);
             delta_y = (work->value_014 >> 9) - (work->value_01c >> 9);
-            delta_z = (((Fn8014D658Object *)work->object_004)->field_070 >> 4) -
+            delta_z = (((ShipActorFollowLeaderSwingTaskObject *)work->object_004)->field_070 >> 4) -
                        (work->value_024 >> 4);
-            delta_x = (((Fn8014D658Object *)work->object_004)->field_074 >> 4) -
+            delta_x = (((ShipActorFollowLeaderSwingTaskObject *)work->object_004)->field_074 >> 4) -
                        (work->value_028 >> 4);
             if (delta_y != 0) {
                 work->value_01c += delta_y * 512;

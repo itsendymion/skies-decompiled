@@ -2,14 +2,14 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef signed short s16;
 
-typedef struct Fn800D5E78Table {
+typedef struct OverlayStepAlphaTableTable {
     u16 mode;
     u8 pad_02;
     u8 count;
     u8 entries[1];
-} Fn800D5E78Table;
+} OverlayStepAlphaTableTable;
 
-typedef struct Fn800D5E78State {
+typedef struct OverlayStepAlphaTableState {
     u8 pad_00[0x1C];
     float current_1C;
     u8 pad_20[0x1DC];
@@ -18,10 +18,10 @@ typedef struct Fn800D5E78State {
     u8 pad_200[0x4C];
     float target_24C;
     u8 pad_250[0x0C];
-    Fn800D5E78Table* table_25C;
-} Fn800D5E78State;
+    OverlayStepAlphaTableTable* table_25C;
+} OverlayStepAlphaTableState;
 
-u8 overlay_step_alpha_table(Fn800D5E78State* state) {
+u8 overlay_step_alpha_table(OverlayStepAlphaTableState* state) {
     u8* entry;
     u8 result = 0;
 

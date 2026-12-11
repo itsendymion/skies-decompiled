@@ -1,6 +1,6 @@
 typedef signed int s32;
 
-typedef struct Fn800D249CState {
+typedef struct FadeLayerRangeTweenStartState {
     char pad_00[0x30];
     float second_30;
     float first_34;
@@ -8,9 +8,9 @@ typedef struct Fn800D249CState {
     float fourth_40;
     float third_44;
     s32 mode_48;
-} Fn800D249CState;
+} FadeLayerRangeTweenStartState;
 
-extern Fn800D249CState fade_layer_tweens;
+extern FadeLayerRangeTweenStartState fade_layer_tweens;
 
 void fade_layer_range_tween_start(s32 mode, void *unused, float first, float second,
                  float third, float fourth) {

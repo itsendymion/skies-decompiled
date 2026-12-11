@@ -1,41 +1,41 @@
 typedef unsigned short u16;
 
-typedef struct Fn80166B2CValues {
+typedef struct ActorAngleTurnArmValues {
     unsigned char pad_00[20];
     int current[3];
-} Fn80166B2CValues;
+} ActorAngleTurnArmValues;
 
-typedef struct Fn80166B2CValueOwner {
+typedef struct ActorAngleTurnArmValueOwner {
     unsigned char pad_00[44];
-    Fn80166B2CValues* values;
-} Fn80166B2CValueOwner;
+    ActorAngleTurnArmValues* values;
+} ActorAngleTurnArmValueOwner;
 
-typedef struct Fn80166B2CChannelState {
+typedef struct ActorAngleTurnArmChannelState {
     unsigned char pad_00[104];
     int step[3];
     unsigned char pad_74[156];
     int position[3];
-} Fn80166B2CChannelState;
+} ActorAngleTurnArmChannelState;
 
-typedef struct Fn80166B2CRuntime {
+typedef struct ActorAngleTurnArmRuntime {
     unsigned char pad_00[8];
-    Fn80166B2CChannelState* channels;
+    ActorAngleTurnArmChannelState* channels;
     unsigned char pad_0C[72];
     int active[3];
     unsigned char pad_60[36];
-    Fn80166B2CValueOwner* value_owner;
-} Fn80166B2CRuntime;
+    ActorAngleTurnArmValueOwner* value_owner;
+} ActorAngleTurnArmRuntime;
 
-typedef struct Fn80166B2CSelf {
+typedef struct ActorAngleTurnArmSelf {
     unsigned char pad_00[472];
-    Fn80166B2CRuntime* runtime;
-} Fn80166B2CSelf;
+    ActorAngleTurnArmRuntime* runtime;
+} ActorAngleTurnArmSelf;
 
-void actor_angle_turn_arm(Fn80166B2CSelf* self, int value, int channel)
+void actor_angle_turn_arm(ActorAngleTurnArmSelf* self, int value, int channel)
 {
-    Fn80166B2CRuntime* runtime = self->runtime;
-    Fn80166B2CValueOwner* value_owner = runtime->value_owner;
-    Fn80166B2CChannelState* channels = runtime->channels;
+    ActorAngleTurnArmRuntime* runtime = self->runtime;
+    ActorAngleTurnArmValueOwner* value_owner = runtime->value_owner;
+    ActorAngleTurnArmChannelState* channels = runtime->channels;
     int difference;
     if (value_owner->values == 0) {
         return;

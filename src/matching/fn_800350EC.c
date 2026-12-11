@@ -1,17 +1,17 @@
 typedef unsigned short u16;
 typedef unsigned int u32;
 
-typedef struct Fn800350ECEntry {
+typedef struct BattleTextureListCopyEntryEntry {
     u32 words[3];
-} Fn800350ECEntry;
+} BattleTextureListCopyEntryEntry;
 
-typedef struct Fn800350ECTable {
-    Fn800350ECEntry *entries;
+typedef struct BattleTextureListCopyEntryTable {
+    BattleTextureListCopyEntryEntry *entries;
     u32 count;
-} Fn800350ECTable;
+} BattleTextureListCopyEntryTable;
 
-void battle_texture_list_copy_entry(Fn800350ECTable *dst, u16 dst_index,
-                 Fn800350ECTable *src, u16 src_index) {
+void battle_texture_list_copy_entry(BattleTextureListCopyEntryTable *dst, u16 dst_index,
+                 BattleTextureListCopyEntryTable *src, u16 src_index) {
     if (dst_index >= dst->count) {
         return;
     }

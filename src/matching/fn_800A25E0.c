@@ -5,12 +5,12 @@ typedef signed short s16;
 typedef signed int s32;
 typedef float f32;
 
-typedef struct Fn800A25E0Resource {
+typedef struct EffectQuadDrawInputResource {
     u8 pad_00[4];
     u32 count_04;
-} Fn800A25E0Resource;
+} EffectQuadDrawInputResource;
 
-typedef struct Fn800A25E0Input {
+typedef struct EffectQuadDrawInputInput {
     f32 width_00;
     f32 height_04;
     s16 index_08;
@@ -19,22 +19,22 @@ typedef struct Fn800A25E0Input {
     s32 color_type_10;
     u8 color_14[4];
     u8 pad_18[4];
-    Fn800A25E0Resource *resource_1c;
-} Fn800A25E0Input;
+    EffectQuadDrawInputResource *resource_1c;
+} EffectQuadDrawInputInput;
 
-typedef union Fn800A25E0Color {
+typedef union EffectQuadDrawInputColor {
     u8 bytes[4];
     u32 word;
-} Fn800A25E0Color;
+} EffectQuadDrawInputColor;
 
-typedef struct Fn800A25E0Record {
+typedef struct EffectQuadDrawInputRecord {
     f32 x;
     f32 y;
     f32 z;
     f32 s;
     f32 t;
     u32 color;
-} Fn800A25E0Record;
+} EffectQuadDrawInputRecord;
 
 extern const f32 lbl_80348DCC;
 extern const f32 lbl_80348D80;
@@ -51,16 +51,16 @@ extern void render_matrix_current_rotate_euler(void *arg0, s32 arg1);
 extern s32 render_texture_select_list(void *resource);
 extern void render_texture_bind_current_list(s32 index);
 extern void effect_draw_textured_strip(void *resource, s32 index,
-                        Fn800A25E0Record *records, s32 count,
+                        EffectQuadDrawInputRecord *records, s32 count,
                         s32 flag, void *arg5);
 extern void render_matrix_pop(void);
 
-void effect_quad_draw_input(Fn800A25E0Input *input, void *arg1, void *arg2, void *arg3) {
+void effect_quad_draw_input(EffectQuadDrawInputInput *input, void *arg1, void *arg2, void *arg3) {
     f32 x;
     f32 y;
     u8 first_color;
-    Fn800A25E0Color color;
-    Fn800A25E0Record records[4];
+    EffectQuadDrawInputColor color;
+    EffectQuadDrawInputRecord records[4];
 
     x = lbl_80348DCC * input->width_00;
     y = lbl_80348DCC * input->height_04;

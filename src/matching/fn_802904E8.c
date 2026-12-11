@@ -1,20 +1,20 @@
 typedef float f32;
 
-typedef struct Fn802904E8Vec3 {
+typedef struct GeometryBoundsOfCapsuleVec3 {
     f32 x;
     f32 y;
     f32 z;
-} Fn802904E8Vec3;
+} GeometryBoundsOfCapsuleVec3;
 
-typedef struct Fn802904E8Capsule {
-    Fn802904E8Vec3 start;
-    Fn802904E8Vec3 end;
+typedef struct GeometryBoundsOfCapsuleCapsule {
+    GeometryBoundsOfCapsuleVec3 start;
+    GeometryBoundsOfCapsuleVec3 end;
     f32 radius;
-} Fn802904E8Capsule;
+} GeometryBoundsOfCapsuleCapsule;
 
 /* Axis-aligned bounds of a capsule: both end points are expanded by the
    radius and the per-axis minimum and maximum are written out. */
-void geometry_bounds_of_capsule(const Fn802904E8Capsule *capsule, Fn802904E8Vec3 *lower, Fn802904E8Vec3 *upper)
+void geometry_bounds_of_capsule(const GeometryBoundsOfCapsuleCapsule *capsule, GeometryBoundsOfCapsuleVec3 *lower, GeometryBoundsOfCapsuleVec3 *upper)
 {
     f32 start_low_x = capsule->start.x - capsule->radius;
     f32 start_low_y = capsule->start.y - capsule->radius;

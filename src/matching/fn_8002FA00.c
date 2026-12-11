@@ -3,16 +3,16 @@ typedef signed short s16;
 typedef signed int s32;
 typedef unsigned int u32;
 
-typedef struct Fn8002FA00State {
+typedef struct BattleRegisterCharacterModelsState {
     s16 value_00;
     s16 value_02;
     s32 resources[0x80];
-} Fn8002FA00State;
+} BattleRegisterCharacterModelsState;
 
-typedef struct Fn8002FA00Object {
+typedef struct BattleRegisterCharacterModelsObject {
     unsigned char pad_00[0x24];
-    Fn8002FA00State *state_24;
-} Fn8002FA00Object;
+    BattleRegisterCharacterModelsState *state_24;
+} BattleRegisterCharacterModelsObject;
 
 /* Matching-only emission-order aid (as in battle_queue_character_models): the translation-unit
  * pool `lbl_802AD0F8` opens with battle_state_flags_all_set_for_row's 0x78-byte mask table, so this
@@ -28,7 +28,7 @@ static const char model_g[] = "MG%03d.MLD";
 static const char default_model[] = "E1800000.MLD";
 
 extern void *battle_resource_registry;
-extern Fn8002FA00Object *battle_piece_tasks[];
+extern BattleRegisterCharacterModelsObject *battle_piece_tasks[];
 
 __declspec(section ".sdata2") extern const char lbl_80348550[];
 __declspec(section ".sdata2") extern const char lbl_80348558[];
@@ -43,7 +43,7 @@ extern void battle_string_strip_extension(char *string);
 extern void battle_registry_register_name(void *entries, char *name, s32 owner);
 extern s8 battle_e99_resources_register(void *entries, char *name, s16 value_02,
                       s16 value_00, s32 resource);
-extern s16 battle_cupil_models_register(Fn8002FA00Object *object, s32 count);
+extern s16 battle_cupil_models_register(BattleRegisterCharacterModelsObject *object, s32 count);
 extern int battle_start_character_file_loader(void);
 extern void fn_8025CB24(char *destination, const char *format, ...);
 
@@ -92,7 +92,7 @@ static inline s32 register_default_model(void)
     return battle_resource_register_id(entries, resolved, -1) != 0;
 }
 
-int battle_register_character_models(s8 group, int register_default, Fn8002FA00Object *object)
+int battle_register_character_models(s8 group, int register_default, BattleRegisterCharacterModelsObject *object)
 {
     s32 resource;
     char name[0x20];
@@ -104,7 +104,7 @@ int battle_register_character_models(s8 group, int register_default, Fn8002FA00O
     s32 processed;
     s16 index;
     s16 resources_added;
-    Fn8002FA00State *state;
+    BattleRegisterCharacterModelsState *state;
 
     processed = 0;
     resources_added = 0;
@@ -133,7 +133,7 @@ int battle_register_character_models(s8 group, int register_default, Fn8002FA00O
     }
 
     for (index = first; index < last; index++) {
-        Fn8002FA00Object *current = battle_piece_tasks[index];
+        BattleRegisterCharacterModelsObject *current = battle_piece_tasks[index];
 
         if (current == 0) {
             continue;

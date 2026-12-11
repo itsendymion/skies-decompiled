@@ -2,37 +2,37 @@ typedef signed char s8;
 typedef signed short s16;
 typedef signed int s32;
 
-typedef struct Fn800ADED0Record {
+typedef struct EffectAttachUpdateRecord {
     char pad_00[0x24];
     char field_24[0x20];
     s32 field_44;
-} Fn800ADED0Record;
+} EffectAttachUpdateRecord;
 
-typedef struct Fn800ADED0Container {
+typedef struct EffectAttachUpdateContainer {
     char pad_00[0x10];
-    Fn800ADED0Record *record_10;
-} Fn800ADED0Container;
+    EffectAttachUpdateRecord *record_10;
+} EffectAttachUpdateContainer;
 
-typedef struct Fn800ADED0Root {
+typedef struct EffectAttachUpdateRoot {
     char pad_000[0x16c];
     s16 field_16c;
     char pad_16e[0x5a];
-    Fn800ADED0Container *container_1c8;
+    EffectAttachUpdateContainer *container_1c8;
     char pad_1cc[0x2e];
     s8 flag_1fa;
-} Fn800ADED0Root;
+} EffectAttachUpdateRoot;
 
-typedef struct Fn800ADED0Child {
+typedef struct EffectAttachUpdateChild {
     char pad_000[0x178];
     s32 state_178;
-} Fn800ADED0Child;
+} EffectAttachUpdateChild;
 
 extern double __fabs(double value);
-extern void effect_attach_record_apply(Fn800ADED0Root *root, void *record);
-extern void attached_actor_pose(Fn800ADED0Root *root);
+extern void effect_attach_record_apply(EffectAttachUpdateRoot *root, void *record);
+extern void attached_actor_pose(EffectAttachUpdateRoot *root);
 
-void effect_attach_update(Fn800ADED0Root *root, Fn800ADED0Child *child) {
-    Fn800ADED0Record *record = root->container_1c8->record_10;
+void effect_attach_update(EffectAttachUpdateRoot *root, EffectAttachUpdateChild *child) {
+    EffectAttachUpdateRecord *record = root->container_1c8->record_10;
     float absolute = __fabs((float)record->field_44);
     s32 value = (s32)absolute;
 

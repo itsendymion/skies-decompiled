@@ -1,15 +1,15 @@
 typedef unsigned char u8;
 
-typedef struct Fn80199B60Descriptor {
+typedef struct FieldMenuFillPartyDescriptorDescriptor {
     void *field_00;
     void *field_04;
     void *field_08;
     u8 field_0c;
-} Fn80199B60Descriptor;
+} FieldMenuFillPartyDescriptorDescriptor;
 
 extern u8 party_derived_stats[];
 extern u8 game_progress[];
-extern Fn80199B60Descriptor menu_screen_table;
+extern FieldMenuFillPartyDescriptorDescriptor menu_screen_table;
 
 void field_menu_fill_party_descriptor(void) {
     menu_screen_table.field_0c = party_derived_stats[0x2d4];

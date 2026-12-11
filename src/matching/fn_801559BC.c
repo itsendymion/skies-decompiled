@@ -5,18 +5,18 @@ typedef float f32;
 
 typedef void (*Fn801559BCHandler)(s32 count, u32 *values);
 
-typedef struct Fn801559BCRecord {
+typedef struct ShipScriptFloatCommandDispatchRecord {
     u32 words[128];
-} Fn801559BCRecord;
+} ShipScriptFloatCommandDispatchRecord;
 
-extern const Fn801559BCRecord ship_float_command_records;
+extern const ShipScriptFloatCommandDispatchRecord ship_float_command_records;
 extern Fn801559BCHandler ship_script_float_handlers[4];
 extern f32 script_eval_expression(u8 **cursor);
 
 void ship_script_float_command_dispatch(u8 *cursor)
 {
     u8 *startCursor;
-    Fn801559BCRecord record;
+    ShipScriptFloatCommandDispatchRecord record;
     s32 i;
     s32 count;
 

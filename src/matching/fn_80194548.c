@@ -2,37 +2,37 @@ typedef signed char s8;
 typedef signed int s32;
 typedef unsigned char u8;
 
-typedef struct Fn80194548Record {
+typedef struct FieldMenuFormatListSelectionRecord {
     s32 field_00;
     s32 field_04;
     u8 pad_08[0x3c];
     s32 field_44;
-} Fn80194548Record;
+} FieldMenuFormatListSelectionRecord;
 
-typedef struct Fn80194548Owner {
+typedef struct FieldMenuFormatListSelectionOwner {
     u8 pad_00[0x24];
-    Fn80194548Record **slot_24;
-} Fn80194548Owner;
+    FieldMenuFormatListSelectionRecord **slot_24;
+} FieldMenuFormatListSelectionOwner;
 
-typedef struct Fn80194548GridEntry {
+typedef struct FieldMenuFormatListSelectionGridEntry {
     s32 field_00[9];
     s32 key_24;
-} Fn80194548GridEntry;
+} FieldMenuFormatListSelectionGridEntry;
 
-typedef struct Fn80194548GridIterator {
+typedef struct FieldMenuFormatListSelectionGridIterator {
     s32 index;
-    Fn80194548GridEntry *entry;
-} Fn80194548GridIterator;
+    FieldMenuFormatListSelectionGridEntry *entry;
+} FieldMenuFormatListSelectionGridIterator;
 
 extern u8 menu_page_records[];
-extern Fn80194548Owner *field_menu_root;
+extern FieldMenuFormatListSelectionOwner *field_menu_root;
 extern char lbl_802B4870[];
 extern char lbl_802B4880[];
-extern Fn80194548GridEntry discovery_entries[];
+extern FieldMenuFormatListSelectionGridEntry discovery_entries[];
 extern s32 fn_8025CB24(void *dst, char *format, ...);
 
 s32 field_menu_format_list_selection(void *dst, s32 arg1, s32 fallback) {
-    Fn80194548Record *child = field_menu_root->slot_24[0];
+    FieldMenuFormatListSelectionRecord *child = field_menu_root->slot_24[0];
     s32 state = *(s32 *)(menu_page_records + 0x70c);
     s32 selected_result = fallback;
 
@@ -53,7 +53,7 @@ s32 field_menu_format_list_selection(void *dst, s32 arg1, s32 fallback) {
 
 state_1:
     {
-        Fn80194548GridIterator iterator;
+        FieldMenuFormatListSelectionGridIterator iterator;
         s32 value = child->field_04 + child->field_44 * 8;
 
         iterator.index = 0;

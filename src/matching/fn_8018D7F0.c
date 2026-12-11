@@ -3,15 +3,15 @@ typedef unsigned char u8;
 typedef signed short s16;
 typedef signed int s32;
 
-typedef struct Fn8018D7F0Equipment {
+typedef struct StatusPanelPreviewEquipmentEquipment {
     u8 pad_00[0x10];
     s16 weapon_10;
     s16 armor_12;
     s16 accessory_14;
     u8 pad_16[0x5C - 0x16];
-} Fn8018D7F0Equipment;
+} StatusPanelPreviewEquipmentEquipment;
 
-typedef struct Fn8018D7F0Stats {
+typedef struct StatusPanelPreviewEquipmentStats {
     u8 pad_00[0x4A];
     s16 stat_4A;
     u8 pad_4C[4];
@@ -22,31 +22,31 @@ typedef struct Fn8018D7F0Stats {
     s16 stat_58;
     s16 stat_5A;
     u8 pad_5C[0x78 - 0x5C];
-} Fn8018D7F0Stats;
+} StatusPanelPreviewEquipmentStats;
 
-typedef struct Fn8018D7F0Compare {
+typedef struct StatusPanelPreviewEquipmentCompare {
     s32 current;
     s32 change;
-} Fn8018D7F0Compare;
+} StatusPanelPreviewEquipmentCompare;
 
-typedef struct Fn8018D7F0State {
+typedef struct StatusPanelPreviewEquipmentState {
     u8 pad_00[3];
     s8 member_03;
     u8 pad_04[4];
-    Fn8018D7F0Compare stats_08[7];
+    StatusPanelPreviewEquipmentCompare stats_08[7];
     s32 weapon_40;
     s32 armor_44;
     s32 accessory_48;
-} Fn8018D7F0State;
+} StatusPanelPreviewEquipmentState;
 
-extern Fn8018D7F0Equipment game_progress[];
-extern Fn8018D7F0Stats party_derived_stats[];
+extern StatusPanelPreviewEquipmentEquipment game_progress[];
+extern StatusPanelPreviewEquipmentStats party_derived_stats[];
 extern u8 lbl_803072E8[];
 
 extern s32 item_category(s16 id);
 extern void party_member_derive_numbers(s32 member);
 
-static inline void compare_stat(Fn8018D7F0Compare *entry, s32 value)
+static inline void compare_stat(StatusPanelPreviewEquipmentCompare *entry, s32 value)
 {
     if (value == entry->current) {
         entry->change = 1;
@@ -58,7 +58,7 @@ static inline void compare_stat(Fn8018D7F0Compare *entry, s32 value)
     entry->current = value;
 }
 
-static inline void compare_stat_block(Fn8018D7F0State *state, Fn8018D7F0Stats *stats)
+static inline void compare_stat_block(StatusPanelPreviewEquipmentState *state, StatusPanelPreviewEquipmentStats *stats)
 {
     s32 value_50;
     s32 value_5A;
@@ -84,12 +84,12 @@ static inline void compare_stat_block(Fn8018D7F0State *state, Fn8018D7F0Stats *s
     compare_stat(&state->stats_08[6], value_50);
 }
 
-void status_panel_preview_equipment(Fn8018D7F0State *state) {
+void status_panel_preview_equipment(StatusPanelPreviewEquipmentState *state) {
     s16 previous;
-    Fn8018D7F0Equipment *equipment = &game_progress[state->member_03];
+    StatusPanelPreviewEquipmentEquipment *equipment = &game_progress[state->member_03];
     s32 item;
     s32 category;
-    Fn8018D7F0Stats *stats = &party_derived_stats[state->member_03];
+    StatusPanelPreviewEquipmentStats *stats = &party_derived_stats[state->member_03];
 
     state->weapon_40 = equipment->weapon_10;
     state->armor_44 = equipment->armor_12;

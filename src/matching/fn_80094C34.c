@@ -1,7 +1,7 @@
 typedef signed short s16;
 typedef unsigned short u16;
 
-typedef struct Fn80094C34Object {
+typedef struct CameraProbeHeightValidObject {
     float field_00;
     float field_04;
     float field_08;
@@ -11,11 +11,11 @@ typedef struct Fn80094C34Object {
     s16 field_16;
     u16 field_18;
     u16 flags_1A;
-} Fn80094C34Object;
+} CameraProbeHeightValidObject;
 
 extern const float lbl_80348B98;
 
-int camera_probe_height_valid(Fn80094C34Object *object) {
+int camera_probe_height_valid(CameraProbeHeightValidObject *object) {
     int result = 0;
     float delta;
     float field_04;

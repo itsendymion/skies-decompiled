@@ -6,7 +6,7 @@ typedef unsigned short u16;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn800E6E58Member {
+typedef struct BattleResultsUpdateMemberPanelsMember {
     u8 active_00;
     u8 pad_01;
     u8 flags_02;
@@ -16,49 +16,49 @@ typedef struct Fn800E6E58Member {
     u8 toggle_19;
     s8 pairs_1A[4];
     s8 queue_1E[0x24];
-} Fn800E6E58Member;
+} BattleResultsUpdateMemberPanelsMember;
 
-typedef struct Fn800E6E58Entry {
+typedef struct BattleResultsUpdateMemberPanelsEntry {
     s16 side_00;
     s8 shown_02[2];
     s16 kind_04[2];
     s16 index_08[2];
     f32 value_0C[2];
-} Fn800E6E58Entry;
+} BattleResultsUpdateMemberPanelsEntry;
 
-typedef struct Fn800E6E58Object {
+typedef struct BattleResultsUpdateMemberPanelsObject {
     u8 pad_00[4];
     f32 x_04;
     f32 y_08;
     u8 pad_0C[0x60];
-} Fn800E6E58Object;
+} BattleResultsUpdateMemberPanelsObject;
 
-typedef struct Fn800E6E58Event {
+typedef struct BattleResultsUpdateMemberPanelsEvent {
     u8 pad_00[4];
     s16 kind_04;
     s16 value_06;
     s16 flags_08;
     s16 field_0A;
-} Fn800E6E58Event;
+} BattleResultsUpdateMemberPanelsEvent;
 
-typedef struct Fn800E6E58State {
+typedef struct BattleResultsUpdateMemberPanelsState {
     u8 pad_00[0x0C];
     s32 count_0C;
     u8 pad_10[0x1B0];
-    Fn800E6E58Member members_1C0[4];
-    Fn800E6E58Entry entries_2C8[4];
+    BattleResultsUpdateMemberPanelsMember members_1C0[4];
+    BattleResultsUpdateMemberPanelsEntry entries_2C8[4];
     u8 pad_318[0x10];
     f32 first_328[4];
     f32 second_338[4];
     u8 pad_348[0x238];
-    Fn800E6E58Object objects_580[0x16];
+    BattleResultsUpdateMemberPanelsObject objects_580[0x16];
     u8 pad_EC8[0x628];
     s16 head_14F0;
     u8 pad_14F2[0x46];
-    Fn800E6E58Event events_1538[15];
-} Fn800E6E58State;
+    BattleResultsUpdateMemberPanelsEvent events_1538[15];
+} BattleResultsUpdateMemberPanelsState;
 
-extern Fn800E6E58State *battle_results_state;
+extern BattleResultsUpdateMemberPanelsState *battle_results_state;
 extern const f32 lbl_80349778;
 extern const f32 lbl_80349788;
 
@@ -68,7 +68,7 @@ extern void panel_record_set_animation_state(void *record, u16 duration, u16 sel
 static inline void move_object(s32 index, f32 x, f32 y, f32 target_x, f32 target_y, u16 length,
                                u16 which)
 {
-    Fn800E6E58Object *object;
+    BattleResultsUpdateMemberPanelsObject *object;
 
     object = &battle_results_state->objects_580[index];
     object->x_04 = x;
@@ -88,14 +88,14 @@ s32 battle_results_update_member_panels(s32 kind, s32 duration, s32 selector)
     s16 add;
     s16 show;
     s32 mode;
-    Fn800E6E58Entry *entry;
-    Fn800E6E58State *state;
-    Fn800E6E58Member *member;
-    Fn800E6E58Event *event;
+    BattleResultsUpdateMemberPanelsEntry *entry;
+    BattleResultsUpdateMemberPanelsState *state;
+    BattleResultsUpdateMemberPanelsMember *member;
+    BattleResultsUpdateMemberPanelsEvent *event;
     s16 side;
     s16 head;
     s32 index;
-    Fn800E6E58Entry *current;
+    BattleResultsUpdateMemberPanelsEntry *current;
     u8 flags;
     u8 toggle;
 

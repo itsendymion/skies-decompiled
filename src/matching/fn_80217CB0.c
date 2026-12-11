@@ -2,14 +2,14 @@ typedef signed int s32;
 typedef unsigned char u8;
 typedef unsigned int u32;
 
-typedef struct Fn80217CB0Stream Fn80217CB0Stream;
+typedef struct AudioManagerStreamShutdownStream AudioManagerStreamShutdownStream;
 
-struct Fn80217CB0Stream {
+struct AudioManagerStreamShutdownStream {
     u8 used_00;
     u8 pad_01[3];
     u32 id_04;
-    Fn80217CB0Stream *partner_08;
-    Fn80217CB0Stream *partner_0C;
+    AudioManagerStreamShutdownStream *partner_08;
+    AudioManagerStreamShutdownStream *partner_0C;
     void *owner_10;
     u8 first_14;
     u8 second_15;
@@ -22,32 +22,32 @@ struct Fn80217CB0Stream {
     s32 release_7C;
 };
 
-typedef struct Fn80217CB0Pool {
-    Fn80217CB0Stream slots_00[4];
+typedef struct AudioManagerStreamShutdownPool {
+    AudioManagerStreamShutdownStream slots_00[4];
     u32 next_200;
     u32 saved_interrupts_204;
     u32 lock_depth_208;
-} Fn80217CB0Pool;
+} AudioManagerStreamShutdownPool;
 
-typedef struct Fn80217CB0Record {
+typedef struct AudioManagerStreamShutdownRecord {
     u32 request_00;
     u8 pad_04[0x5C];
-} Fn80217CB0Record;
+} AudioManagerStreamShutdownRecord;
 
-typedef struct Fn80217CB0Slot {
+typedef struct AudioManagerStreamShutdownSlot {
     u32 handle_00;
     s32 index_04;
     s32 age_08;
     s32 state_0C;
     u8 volume_10;
     u8 pad_11[3];
-} Fn80217CB0Slot;
+} AudioManagerStreamShutdownSlot;
 
-typedef struct Fn80217CB0Counter {
+typedef struct AudioManagerStreamShutdownCounter {
     u8 pad_00[4];
     u32 count_04;
     u8 pad_08[0x20];
-} Fn80217CB0Counter;
+} AudioManagerStreamShutdownCounter;
 
 /* The stream module's private state, held together in one section base by
  * retail (translation-unit-local objects). This function touches the records,
@@ -57,16 +57,16 @@ typedef struct Fn80217CB0Counter {
  * section base to the existing audio_stream_right_names allocation. */
 static char audio_stream_right_names[2][0x20];
 static char lbl_80314900[2][0x20];
-static Fn80217CB0Record audio_stream_requests[2];
+static AudioManagerStreamShutdownRecord audio_stream_requests[2];
 static u8 lbl_80314A00[2][0xC0];
-static Fn80217CB0Pool audio_stream_pool;
+static AudioManagerStreamShutdownPool audio_stream_pool;
 static u8 lbl_80314D8C[0x2A4];
-static Fn80217CB0Slot sound_effect_slots[6];
+static AudioManagerStreamShutdownSlot sound_effect_slots[6];
 static u8 lbl_803150A8[0x78];
 static u8 sound_tracks[0x314];
 static u8 music_request_set_aside[0x28];
-static Fn80217CB0Counter music_request_pending;
-static Fn80217CB0Counter music_request_current;
+static AudioManagerStreamShutdownCounter music_request_pending;
+static AudioManagerStreamShutdownCounter music_request_current;
 
 extern s32 sound_initialised;
 extern u32 audio_stream_channel_handles[2];
@@ -108,7 +108,7 @@ static inline u32 fn_80217CB0_find(u32 handle)
     return 0xFFFFFFFF;
 }
 
-static inline void fn_80217CB0_stop(Fn80217CB0Stream *stream)
+static inline void fn_80217CB0_stop(AudioManagerStreamShutdownStream *stream)
 {
     if (stream->used_00 != 0 && stream->stopped_74 == 0) {
         fn_8026FED4(stream->handle_54, 0, stream->second_15, 0, 0, 0);
@@ -164,8 +164,8 @@ typedef struct StreamLookup {
 void audio_manager_stream_shutdown(void)
 {
     s32 i;
-    Fn80217CB0Slot *slot;
-    Fn80217CB0Stream *stream;
+    AudioManagerStreamShutdownSlot *slot;
+    AudioManagerStreamShutdownStream *stream;
     s32 j;
 
     StreamLookup query;

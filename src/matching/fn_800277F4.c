@@ -8,24 +8,24 @@ typedef struct Vec3f {
 } Vec3f;
 typedef f32 Mtx44[4][4];
 
-typedef struct Fn800277F4Entry {
+typedef struct TitleTextRadialLayoutEntry {
     u8 pad_00[0x14];
     f32 x_14;
     f32 y_18;
-} Fn800277F4Entry;
+} TitleTextRadialLayoutEntry;
 
-typedef struct Fn800277F4Reference {
+typedef struct TitleTextRadialLayoutReference {
     u8 pad_00[0x14];
     f32 x_14;
     f32 y_18;
-} Fn800277F4Reference;
+} TitleTextRadialLayoutReference;
 
 extern void *lbl_80347628;
 
 extern void render_matrix_set_identity(Mtx44 matrix);
 extern void render_matrix_rotate_about_axis(Mtx44 matrix, Vec3f *axis, s32 angle);
 extern void render_matrix_transform_point(Mtx44 matrix, Vec3f *input, Vec3f *output);
-extern Fn800277F4Reference *sprite_file_find_group(void *resource, s32 id);
+extern TitleTextRadialLayoutReference *sprite_file_find_group(void *resource, s32 id);
 
 #define ANGLE(degrees) (182.04445f * (degrees))
 
@@ -38,7 +38,7 @@ static inline s32 fn_800277F4_units(f64 angle)
     angle = ANGLE(degrees); \
     angles[index] = (f32)(s32)angle
 
-void title_text_radial_layout(Fn800277F4Entry **entries, s32 count, f32 *angles)
+void title_text_radial_layout(TitleTextRadialLayoutEntry **entries, s32 count, f32 *angles)
 {
     Mtx44 matrix;
     Vec3f source;

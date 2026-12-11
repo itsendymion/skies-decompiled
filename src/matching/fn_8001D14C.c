@@ -2,7 +2,7 @@ typedef signed char s8;
 typedef signed short s16;
 typedef unsigned int u32;
 
-typedef struct Entry8001D14C {
+typedef struct BattleCharacterFinishHistoryEntryEntry {
     s8 index;
     unsigned char pad_001[0x1F];
     s16 value;
@@ -12,18 +12,18 @@ typedef struct Entry8001D14C {
     u32 state;
     unsigned char pad_138[0xA4];
     void *handle;
-} Entry8001D14C;
+} BattleCharacterFinishHistoryEntryEntry;
 
-typedef struct GlobalEntry8001D14C {
+typedef struct BattleCharacterFinishHistoryEntryGlobalEntry {
     unsigned char pad_00[9];
     unsigned char active;
     unsigned char pad_0A[6];
-} GlobalEntry8001D14C;
+} BattleCharacterFinishHistoryEntryGlobalEntry;
 
-extern GlobalEntry8001D14C battle_slots[];
-extern void battle_character_history_push(Entry8001D14C *entry, s8 value);
+extern BattleCharacterFinishHistoryEntryGlobalEntry battle_slots[];
+extern void battle_character_history_push(BattleCharacterFinishHistoryEntryEntry *entry, s8 value);
 
-void battle_character_finish_history_entry(Entry8001D14C *entry)
+void battle_character_finish_history_entry(BattleCharacterFinishHistoryEntryEntry *entry)
 {
     if ((entry->flags & 0x10) != 0) {
         if (entry->handle != 0) {

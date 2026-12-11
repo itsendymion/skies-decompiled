@@ -3,42 +3,42 @@ typedef signed int s32;
 typedef unsigned char u8;
 typedef unsigned int u32;
 
-typedef struct Fn8001D944Resource {
+typedef struct BattleCharactersOnOppositeSidesResource {
     u8 pad_00[0xC];
     char name_0C[1];
-} Fn8001D944Resource;
+} BattleCharactersOnOppositeSidesResource;
 
-typedef struct Fn8001D944Actor {
+typedef struct BattleCharactersOnOppositeSidesActor {
     s8 id_00;
     u8 pad_01[0x1DB];
     u32 field_1DC;
-} Fn8001D944Actor;
+} BattleCharactersOnOppositeSidesActor;
 
-typedef struct Fn8001D944Body {
+typedef struct BattleCharactersOnOppositeSidesBody {
     u8 pad_00[0x10];
-    Fn8001D944Resource *resource_10;
+    BattleCharactersOnOppositeSidesResource *resource_10;
     u8 pad_14[0x28];
     u32 flags_3C;
     u8 pad_40[0xC];
-    Fn8001D944Actor *actor_4C;
-} Fn8001D944Body;
+    BattleCharactersOnOppositeSidesActor *actor_4C;
+} BattleCharactersOnOppositeSidesBody;
 
-typedef struct Fn8001D944Object {
+typedef struct BattleCharactersOnOppositeSidesObject {
     u8 pad_00[0x24];
-    Fn8001D944Body *body_24;
-} Fn8001D944Object;
+    BattleCharactersOnOppositeSidesBody *body_24;
+} BattleCharactersOnOppositeSidesObject;
 
-extern Fn8001D944Object *battle_character_tasks[];
-extern Fn8001D944Object *lbl_80347394;
+extern BattleCharactersOnOppositeSidesObject *battle_character_tasks[];
+extern BattleCharactersOnOppositeSidesObject *lbl_80347394;
 extern s8 battle_name_classify_six_pairs(char *name);
 extern s32 battle_slot_status_bits(u8 id, u32 mask);
 
-static inline Fn8001D944Object *find_object(s8 id)
+static inline BattleCharactersOnOppositeSidesObject *find_object(s8 id)
 {
     s8 index;
 
     for (index = 0; index < 14; index++) {
-        Fn8001D944Object *object;
+        BattleCharactersOnOppositeSidesObject *object;
 
         object = battle_character_tasks[index];
         if (object != 0 && object->body_24->actor_4C->id_00 == id) {
@@ -48,11 +48,11 @@ static inline Fn8001D944Object *find_object(s8 id)
     return 0;
 }
 
-s32 battle_characters_on_opposite_sides(s8 id, Fn8001D944Object *object)
+s32 battle_characters_on_opposite_sides(s8 id, BattleCharactersOnOppositeSidesObject *object)
 {
     s32 result;
     s8 kind;
-    Fn8001D944Actor *actor;
+    BattleCharactersOnOppositeSidesActor *actor;
 
     result = 0;
     actor = object->body_24->actor_4C;
@@ -61,7 +61,7 @@ s32 battle_characters_on_opposite_sides(s8 id, Fn8001D944Object *object)
         return 0;
     }
     if (actor->field_1DC == 0) {
-        Fn8001D944Object *other;
+        BattleCharactersOnOppositeSidesObject *other;
         s8 first;
         s8 second;
 

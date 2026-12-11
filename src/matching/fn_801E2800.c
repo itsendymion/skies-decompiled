@@ -5,15 +5,15 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
 
-typedef struct Fn801E2800Buffer {
+typedef struct TextAllocateRecordBuffer {
     char pad_00[0x30];
     u16 count_30;
     u16 codes_32[1];
-} Fn801E2800Buffer;
+} TextAllocateRecordBuffer;
 
 extern void *text_heap;
 
-extern Fn801E2800Buffer *heap_allocate_zeroed(void *heap, s32 size);
+extern TextAllocateRecordBuffer *heap_allocate_zeroed(void *heap, s32 size);
 
 static inline u32 fn_801E2800_next(u8 **cursor)
 {
@@ -36,12 +36,12 @@ static inline u32 fn_801E2800_next(u8 **cursor)
     return result;
 }
 
-Fn801E2800Buffer *text_allocate_record(u8 *text, s16 limit)
+TextAllocateRecordBuffer *text_allocate_record(u8 *text, s16 limit)
 {
     s32 count = 0;
     u8 *cursor = text;
     u32 code;
-    Fn801E2800Buffer *buffer;
+    TextAllocateRecordBuffer *buffer;
     u16 *output;
     s32 i;
 

@@ -3,7 +3,7 @@ typedef signed int s32;
 typedef unsigned char u8;
 typedef unsigned int u32;
 
-typedef struct Fn801355A4State {
+typedef struct ShipResourceTransferTaskState {
     u8 pad0[0x19];
     u8 state;
     u8 pad1[2];
@@ -11,12 +11,12 @@ typedef struct Fn801355A4State {
     u8 pad2[7];
     void *slot_a;
     void *slot_b;
-} Fn801355A4State;
+} ShipResourceTransferTaskState;
 
-typedef struct Fn801355A4CallState {
+typedef struct ShipResourceTransferTaskCallState {
     void *slot;
     s32 doubled_count;
-} Fn801355A4CallState;
+} ShipResourceTransferTaskCallState;
 
 extern s32 ship_rank_panel_in_modes_13_16(void);
 extern void ship_rank_panel_cache_words(u32 *arg0);
@@ -26,7 +26,7 @@ extern void ship_rank_panel_set_mode(u8 value);
 extern u8 *ship_party_record(void);
 extern void ship_command_records_decode(void *arg0, s32 arg1, u32 *arg2, u32 *arg3);
 
-void ship_resource_transfer_task(Fn801355A4State *arg0)
+void ship_resource_transfer_task(ShipResourceTransferTaskState *arg0)
 {
     u32 high_b[8];
     u32 high_a[8];
@@ -36,7 +36,7 @@ void ship_resource_transfer_task(Fn801355A4State *arg0)
     s32 count;
     u32 timer;
     u8 *base;
-    Fn801355A4CallState call_state;
+    ShipResourceTransferTaskCallState call_state;
 
     if (arg0 == 0) {
         return;

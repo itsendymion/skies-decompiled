@@ -2,11 +2,11 @@ typedef float f32;
 typedef signed int s32;
 typedef unsigned int u32;
 
-typedef struct Fn800481F4Node Fn800481F4Node;
+typedef struct BattleFragmentsFillFromTreeNode BattleFragmentsFillFromTreeNode;
 
-struct Fn800481F4Node {
+struct BattleFragmentsFillFromTreeNode {
     void *unk00;
-    Fn800481F4Node *child_04;
+    BattleFragmentsFillFromTreeNode *child_04;
     f32 x;
     f32 y;
     f32 z;
@@ -16,8 +16,8 @@ struct Fn800481F4Node {
     f32 x2;
     f32 y2;
     f32 z2;
-    Fn800481F4Node *child_2C;
-    Fn800481F4Node *child_30;
+    BattleFragmentsFillFromTreeNode *child_2C;
+    BattleFragmentsFillFromTreeNode *child_30;
 };
 
 extern void render_matrix_push(void);
@@ -27,9 +27,9 @@ extern void render_matrix_translate(s32 matrix, f32 x, f32 y, f32 z);
 extern void render_matrix_rotate_zyx(s32 matrix, u32 x, u32 y, u32 z);
 extern void render_matrix_scale(s32 matrix, f32 x, f32 y, f32 z);
 extern void render_matrix_pop(void);
-extern void battle_fragments_fill_from_strips(void *arg0, Fn800481F4Node *arg1, void *arg2);
+extern void battle_fragments_fill_from_strips(void *arg0, BattleFragmentsFillFromTreeNode *arg1, void *arg2);
 
-void battle_fragments_fill_from_tree(void *arg0, Fn800481F4Node *node, void *arg2)
+void battle_fragments_fill_from_tree(void *arg0, BattleFragmentsFillFromTreeNode *node, void *arg2)
 {
     render_matrix_push();
     light_bank1_to_view_space();

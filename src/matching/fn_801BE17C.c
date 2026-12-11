@@ -5,7 +5,7 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
 
-typedef struct Fn801BE17CEntry {
+typedef struct DiscoveryChooseDescriptionEntry {
     void *base_00;
     void *unlocked_04;
     void *ranked_08;
@@ -13,10 +13,10 @@ typedef struct Fn801BE17CEntry {
     u8 threshold_0E;
     u8 threshold_0F;
     u8 pad_10[0x18];
-} Fn801BE17CEntry;
+} DiscoveryChooseDescriptionEntry;
 
 extern u32 event_flag_bits[];
-extern Fn801BE17CEntry discovery_entries[];
+extern DiscoveryChooseDescriptionEntry discovery_entries[];
 extern u8 lbl_803473BE;
 
 static inline s32 fn_801BE17C_flag(u32 bit)

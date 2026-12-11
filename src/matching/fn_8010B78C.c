@@ -4,12 +4,12 @@ typedef unsigned short u16;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn8010B78CNode {
-    struct Fn8010B78CNode *next_00;
+typedef struct MessageWindowFreeNodesNode {
+    struct MessageWindowFreeNodesNode *next_00;
     u32 *resource_04;
-} Fn8010B78CNode;
+} MessageWindowFreeNodesNode;
 
-typedef struct Fn8010B78CState {
+typedef struct MessageWindowFreeNodesState {
     s16 field_00;
     s16 field_02;
     f32 field_04;
@@ -28,22 +28,22 @@ typedef struct Fn8010B78CState {
     s16 field_3A;
     s16 field_3C;
     s16 field_3E;
-    Fn8010B78CNode *head_40;
-    Fn8010B78CNode *tail_44;
+    MessageWindowFreeNodesNode *head_40;
+    MessageWindowFreeNodesNode *tail_44;
     u32 color_48;
     f32 field_4C;
     f32 field_50;
     u16 field_54;
     u8 field_56;
-} Fn8010B78CState;
+} MessageWindowFreeNodesState;
 
 extern const f32 lbl_80349C88;
 extern const f32 lbl_80349C8C;
 extern void arena_free_list0_clone(void *resource);
 
-void message_window_free_nodes(Fn8010B78CState *state) {
-    Fn8010B78CNode *node;
-    Fn8010B78CNode *current;
+void message_window_free_nodes(MessageWindowFreeNodesState *state) {
+    MessageWindowFreeNodesNode *node;
+    MessageWindowFreeNodesNode *current;
 
     if (state->field_3E != 0) {
         node = state->head_40;

@@ -3,34 +3,34 @@ typedef signed short s16;
 typedef signed int s32;
 typedef unsigned char u8;
 
-typedef struct Fn80077E60Item {
+typedef struct BattleMemberCanEquipItem {
     u8 pad_00[0x11];
     s8 level_11;
     u8 pad_12[0x0E];
-} Fn80077E60Item;
+} BattleMemberCanEquipItem;
 
-typedef struct Fn80077E60Gear {
+typedef struct BattleMemberCanEquipGear {
     u8 pad_00[0x11];
     s8 mask_11;
     u8 pad_12[0x16];
-} Fn80077E60Gear;
+} BattleMemberCanEquipGear;
 
-typedef struct Fn80077E60Member {
+typedef struct BattleMemberCanEquipMember {
     u8 pad_000[0x102];
     s16 weapon_102;
     s16 armor_104;
-} Fn80077E60Member;
+} BattleMemberCanEquipMember;
 
-typedef struct Fn80077E60Party {
+typedef struct BattleMemberCanEquipParty {
     u8 pad_000[0x328];
     s8 class_328[4];
-} Fn80077E60Party;
+} BattleMemberCanEquipParty;
 
-extern Fn80077E60Item weapon_records[];
-extern Fn80077E60Gear armor_records[];
-extern Fn80077E60Gear accessory_records[];
-extern Fn80077E60Member *battle_members[4];
-extern Fn80077E60Party game_progress;
+extern BattleMemberCanEquipItem weapon_records[];
+extern BattleMemberCanEquipGear armor_records[];
+extern BattleMemberCanEquipGear accessory_records[];
+extern BattleMemberCanEquipMember *battle_members[4];
+extern BattleMemberCanEquipParty game_progress;
 
 extern s32 item_category(s16 item);
 extern s8 inventory_owned_count(s16 item);

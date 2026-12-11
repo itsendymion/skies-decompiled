@@ -1,11 +1,11 @@
-typedef struct Fn80153498State {
+typedef struct ShipModelLoaderReleasePathState {
     int current;
     int active;
     int needsCleanup;
     char path[0x44];
-} Fn80153498State;
+} ShipModelLoaderReleasePathState;
 
-extern Fn80153498State ship_file_loader;
+extern ShipModelLoaderReleasePathState ship_file_loader;
 extern void field_data_release_path(char *path);
 
 /* Releases the model loader's current path lookup when cleanup is pending,

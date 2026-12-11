@@ -6,28 +6,28 @@ typedef signed int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Vec3f801EBC5C {
+typedef struct FieldPuzzleLeadMotionMachineVec3f {
     f32 x;
     f32 y;
     f32 z;
-} Vec3f801EBC5C;
+} FieldPuzzleLeadMotionMachineVec3f;
 
-typedef struct Vec3u801EBC5C {
+typedef struct FieldPuzzleLeadMotionMachineVec3u {
     u32 x;
     u32 y;
     u32 z;
-} Vec3u801EBC5C;
+} FieldPuzzleLeadMotionMachineVec3u;
 
-typedef struct Route801EBC5C {
+typedef struct FieldPuzzleLeadMotionMachineRoute {
     u8 pad_000[0x38];
-    Vec3f801EBC5C position;
-    Vec3u801EBC5C rotation;
+    FieldPuzzleLeadMotionMachineVec3f position;
+    FieldPuzzleLeadMotionMachineVec3u rotation;
     u8 pad_050[0x0C];
-    Vec3f801EBC5C velocity;
-    Vec3u801EBC5C angular_velocity;
+    FieldPuzzleLeadMotionMachineVec3f velocity;
+    FieldPuzzleLeadMotionMachineVec3u angular_velocity;
     u8 pad_074[0x90];
-    Vec3f801EBC5C saved_position;
-    Vec3u801EBC5C saved_rotation;
+    FieldPuzzleLeadMotionMachineVec3f saved_position;
+    FieldPuzzleLeadMotionMachineVec3u saved_rotation;
     u8 pad_11C[0x48];
     f32 motion_scale;
     s16 state;
@@ -57,28 +57,28 @@ typedef struct Route801EBC5C {
     u8 pad_21E[0x12];
     u16 bob_angle;
     u16 history_index;
-} Route801EBC5C;
+} FieldPuzzleLeadMotionMachineRoute;
 
 extern s32 field_puzzle_mode;
 extern s32 field_puzzle_alert_state;
-extern Vec3u801EBC5C lead_motion_rotation;
-extern Vec3u801EBC5C field_puzzle_descriptors[30];
-extern Vec3f801EBC5C field_puzzle_slots[30];
+extern FieldPuzzleLeadMotionMachineVec3u lead_motion_rotation;
+extern FieldPuzzleLeadMotionMachineVec3u field_puzzle_descriptors[30];
+extern FieldPuzzleLeadMotionMachineVec3f field_puzzle_slots[30];
 
-extern s32 controller_table_nonempty(Route801EBC5C *route);
-extern s32 route_parameter_count_at_least(Route801EBC5C *route, s32 threshold);
-extern void actor_record_motion_restart(Route801EBC5C *route, u16 animation);
-extern void menu_rotate_length_vector(Vec3u801EBC5C *target,
-                        Vec3f801EBC5C *velocity, f32 scale);
-extern void actor_publish_collision_transform(Route801EBC5C *route);
-extern void route_object_draw_with_textures(Route801EBC5C *route);
-extern s32 field_puzzle_lead_plan_wander(Route801EBC5C *route, s32 finishing);
-extern s32 field_puzzle_lead_plan_chase(Route801EBC5C *route, s32 finishing);
-extern s32 field_puzzle_lead_plan_approach(Route801EBC5C *route, s32 finishing);
-extern s32 field_puzzle_lead_plan_wander_fixed(Route801EBC5C *route, s32 finishing);
+extern s32 controller_table_nonempty(FieldPuzzleLeadMotionMachineRoute *route);
+extern s32 route_parameter_count_at_least(FieldPuzzleLeadMotionMachineRoute *route, s32 threshold);
+extern void actor_record_motion_restart(FieldPuzzleLeadMotionMachineRoute *route, u16 animation);
+extern void menu_rotate_length_vector(FieldPuzzleLeadMotionMachineVec3u *target,
+                        FieldPuzzleLeadMotionMachineVec3f *velocity, f32 scale);
+extern void actor_publish_collision_transform(FieldPuzzleLeadMotionMachineRoute *route);
+extern void route_object_draw_with_textures(FieldPuzzleLeadMotionMachineRoute *route);
+extern s32 field_puzzle_lead_plan_wander(FieldPuzzleLeadMotionMachineRoute *route, s32 finishing);
+extern s32 field_puzzle_lead_plan_chase(FieldPuzzleLeadMotionMachineRoute *route, s32 finishing);
+extern s32 field_puzzle_lead_plan_approach(FieldPuzzleLeadMotionMachineRoute *route, s32 finishing);
+extern s32 field_puzzle_lead_plan_wander_fixed(FieldPuzzleLeadMotionMachineRoute *route, s32 finishing);
 extern f32 fn_80262840(f32 angle);
 
-static inline void set_animation(Route801EBC5C *route, u16 animation)
+static inline void set_animation(FieldPuzzleLeadMotionMachineRoute *route, u16 animation)
 {
     if (route != 0 && animation != route->animation) {
         if (route != 0) {
@@ -88,7 +88,7 @@ static inline void set_animation(Route801EBC5C *route, u16 animation)
     }
 }
 
-static inline void sync_animation(Route801EBC5C *route)
+static inline void sync_animation(FieldPuzzleLeadMotionMachineRoute *route)
 {
     u16 animation;
 
@@ -101,21 +101,21 @@ static inline void sync_animation(Route801EBC5C *route)
     }
 }
 
-static inline void service_route_inner(Route801EBC5C *route)
+static inline void service_route_inner(FieldPuzzleLeadMotionMachineRoute *route)
 {
     if (route != 0) {
         route_object_draw_with_textures(route);
     }
 }
 
-static inline void service_route(Route801EBC5C *route)
+static inline void service_route(FieldPuzzleLeadMotionMachineRoute *route)
 {
     if (route != 0) {
         service_route_inner(route);
     }
 }
 
-static inline void decrement_timers(Route801EBC5C *route)
+static inline void decrement_timers(FieldPuzzleLeadMotionMachineRoute *route)
 {
     s16 value;
 
@@ -132,7 +132,7 @@ static inline void decrement_timers(Route801EBC5C *route)
     route->long_timer = value;
 }
 
-static inline void decrement_short_timer(Route801EBC5C *route)
+static inline void decrement_short_timer(FieldPuzzleLeadMotionMachineRoute *route)
 {
     s16 value;
 
@@ -143,7 +143,7 @@ static inline void decrement_short_timer(Route801EBC5C *route)
     route->short_timer = value;
 }
 
-static inline s32 integrate_position(Route801EBC5C *route)
+static inline s32 integrate_position(FieldPuzzleLeadMotionMachineRoute *route)
 {
     s32 result;
 
@@ -158,9 +158,9 @@ static inline s32 integrate_position(Route801EBC5C *route)
     return result;
 }
 
-static inline void setup_target_velocity(Route801EBC5C *route)
+static inline void setup_target_velocity(FieldPuzzleLeadMotionMachineRoute *route)
 {
-    Vec3u801EBC5C *target;
+    FieldPuzzleLeadMotionMachineVec3u *target;
     u32 target_rotation;
 
     target_rotation = route->target_rotation;
@@ -175,7 +175,7 @@ static inline void setup_target_velocity(Route801EBC5C *route)
     sync_animation(route);
 }
 
-static inline void begin_turn(Route801EBC5C *route, u32 target_rotation)
+static inline void begin_turn(FieldPuzzleLeadMotionMachineRoute *route, u32 target_rotation)
 {
     s32 turn;
 
@@ -205,7 +205,7 @@ static inline void begin_turn(Route801EBC5C *route, u32 target_rotation)
     }
 }
 
-static inline void turn_toward(Route801EBC5C *route, u32 target_rotation)
+static inline void turn_toward(FieldPuzzleLeadMotionMachineRoute *route, u32 target_rotation)
 {
     if (route != 0) {
         begin_turn(route, target_rotation);
@@ -213,7 +213,7 @@ static inline void turn_toward(Route801EBC5C *route, u32 target_rotation)
     }
 }
 
-static inline void damp_turn(Route801EBC5C *route)
+static inline void damp_turn(FieldPuzzleLeadMotionMachineRoute *route)
 {
     s32 speed;
     s32 reduced;
@@ -230,7 +230,7 @@ static inline void damp_turn(Route801EBC5C *route)
     }
 }
 
-static inline void stop_for_counter(Route801EBC5C *route, s16 next_state)
+static inline void stop_for_counter(FieldPuzzleLeadMotionMachineRoute *route, s16 next_state)
 {
     f32 zero;
 
@@ -247,7 +247,7 @@ static inline void stop_for_counter(Route801EBC5C *route, s16 next_state)
     route->state = next_state;
 }
 
-static inline void service_counter_short(Route801EBC5C *route)
+static inline void service_counter_short(FieldPuzzleLeadMotionMachineRoute *route)
 {
     s32 counter;
 
@@ -266,8 +266,8 @@ static inline void service_counter_short(Route801EBC5C *route)
     }
 }
 
-static inline void service_wait_both(Route801EBC5C *route,
-                              s32 (*update)(Route801EBC5C *, s32),
+static inline void service_wait_both(FieldPuzzleLeadMotionMachineRoute *route,
+                              s32 (*update)(FieldPuzzleLeadMotionMachineRoute *, s32),
                               s16 stop_state)
 {
     s32 timer;
@@ -290,8 +290,8 @@ static inline void service_wait_both(Route801EBC5C *route,
     }
 }
 
-static inline void service_wait_short(Route801EBC5C *route,
-                               s32 (*update)(Route801EBC5C *, s32),
+static inline void service_wait_short(FieldPuzzleLeadMotionMachineRoute *route,
+                               s32 (*update)(FieldPuzzleLeadMotionMachineRoute *, s32),
                                s16 stop_state)
 {
     decrement_short_timer(route);
@@ -304,7 +304,7 @@ static inline void service_wait_short(Route801EBC5C *route,
     }
 }
 
-void field_puzzle_lead_motion_machine(Route801EBC5C *route)
+void field_puzzle_lead_motion_machine(FieldPuzzleLeadMotionMachineRoute *route)
 {
     s16 state;
     s32 ready;

@@ -4,16 +4,16 @@ typedef unsigned short u16;
 typedef unsigned char u8;
 typedef float f32;
 
-typedef struct Fn80207C2CState {
+typedef struct ScriptCmdPlayerChangeState {
     u8 pad_00[0x1C];
     u32 cursor_1C;
-} Fn80207C2CState;
+} ScriptCmdPlayerChangeState;
 
 extern f32 lbl_8034C1E0;
 extern f32 script_eval_expression(u8 **cursor);
 extern void player_change_post(s32 value);
 
-s32 script_cmd_player_change(u32 flags, Fn80207C2CState *state)
+s32 script_cmd_player_change(u32 flags, ScriptCmdPlayerChangeState *state)
 {
     u16 options;
     u8 *cursor;

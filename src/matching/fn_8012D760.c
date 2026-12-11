@@ -4,34 +4,34 @@ typedef unsigned char u8;
 typedef signed char s8;
 typedef float f32;
 
-typedef struct Fn8012D760Vector {
+typedef struct ShipCommandWheelRotateVector {
     f32 x;
     f32 y;
     f32 z;
-} Fn8012D760Vector;
+} ShipCommandWheelRotateVector;
 
 typedef f32 Fn8012D760Matrix[4][4];
 
-typedef struct Fn8012D760Record {
+typedef struct ShipCommandWheelRotateRecord {
     u8 pad_00[0x14];
     f32 x;
     f32 y;
-} Fn8012D760Record;
+} ShipCommandWheelRotateRecord;
 
-typedef struct Fn8012D760Inner {
+typedef struct ShipCommandWheelRotateInner {
     u8 pad_00[0x08];
     f32 base;
     f32 angle;
     f32 quantized[8];
-} Fn8012D760Inner;
+} ShipCommandWheelRotateInner;
 
-typedef struct Fn8012D760Root {
+typedef struct ShipCommandWheelRotateRoot {
     u8 pad_00[0x24];
-    Fn8012D760Inner *inner;
-    Fn8012D760Record **records;
-} Fn8012D760Root;
+    ShipCommandWheelRotateInner *inner;
+    ShipCommandWheelRotateRecord **records;
+} ShipCommandWheelRotateRoot;
 
-extern Fn8012D760Root *ship_command_wheel;
+extern ShipCommandWheelRotateRoot *ship_command_wheel;
 extern const f32 lbl_8034A430;
 extern const f32 lbl_8034A434;
 extern const f32 lbl_8034A450;
@@ -54,20 +54,20 @@ extern const f32 lbl_8034A494;
 
 extern void render_matrix_set_identity(Fn8012D760Matrix matrix);
 extern void render_matrix_rotate_about_axis(Fn8012D760Matrix matrix,
-                        Fn8012D760Vector *axis, int angle);
+                        ShipCommandWheelRotateVector *axis, int angle);
 extern void render_matrix_transform_point(Fn8012D760Matrix matrix,
-                        Fn8012D760Vector *input,
-                        Fn8012D760Vector *output);
+                        ShipCommandWheelRotateVector *input,
+                        ShipCommandWheelRotateVector *output);
 
 void ship_command_wheel_rotate(s8 arg0) {
-    Fn8012D760Vector input;
-    Fn8012D760Vector output;
-    Fn8012D760Vector axis;
+    ShipCommandWheelRotateVector input;
+    ShipCommandWheelRotateVector output;
+    ShipCommandWheelRotateVector axis;
     Fn8012D760Matrix matrix;
     unsigned int angle;
     int i;
     f32 delta;
-    Fn8012D760Inner *inner;
+    ShipCommandWheelRotateInner *inner;
     f32 zero;
     f32 one;
     f32 pivot_y;
@@ -88,7 +88,7 @@ void ship_command_wheel_rotate(s8 arg0) {
     axis.z = one;
 
     for (i = 0; i < 8; i++) {
-        Fn8012D760Record *record = ship_command_wheel->records[i];
+        ShipCommandWheelRotateRecord *record = ship_command_wheel->records[i];
 
         input.x = pivot_x + record->x - offset_x;
         input.y = pivot_x + record->y - pivot_y;

@@ -2,51 +2,51 @@ typedef signed int s32;
 typedef unsigned int u32;
 typedef unsigned char u8;
 
-typedef struct Fn802168CCOwner {
+typedef struct AudioStreamOpenPairedOwner {
     char *path_00;
     u8 pad_04[4];
     u32 offset_08;
-} Fn802168CCOwner;
+} AudioStreamOpenPairedOwner;
 
-typedef struct Fn802168CCSlot {
+typedef struct AudioStreamOpenPairedSlot {
     u8 used_00;
     u8 pad_01[3];
     u32 id_04;
-    struct Fn802168CCSlot *partner_08;
-    struct Fn802168CCSlot *partner_0C;
-    Fn802168CCOwner *owner_10;
+    struct AudioStreamOpenPairedSlot *partner_08;
+    struct AudioStreamOpenPairedSlot *partner_0C;
+    AudioStreamOpenPairedOwner *owner_10;
     u8 pad_14[4];
     u8 file_info_18[0x48];
     void *buffer_60;
     u8 pad_64[0x1C];
-} Fn802168CCSlot;
+} AudioStreamOpenPairedSlot;
 
-typedef struct Fn802168CCPool {
-    Fn802168CCSlot slots_00[4];
+typedef struct AudioStreamOpenPairedPool {
+    AudioStreamOpenPairedSlot slots_00[4];
     u32 next_200;
     u32 saved_interrupts_204;
     u32 lock_depth_208;
-} Fn802168CCPool;
+} AudioStreamOpenPairedPool;
 
-extern Fn802168CCPool audio_stream_pool;
+extern AudioStreamOpenPairedPool audio_stream_pool;
 
 extern int DVDGetDriveStatus(void);
 extern u32 OSDisableInterrupts(void);
 extern void OSRestoreInterrupts(u32 enabled);
-extern u32 audio_stream_claim_slot(Fn802168CCSlot **out);
-extern u32 audio_stream_configure_slot(Fn802168CCSlot *entry, void *owner, u8 first, u8 second);
+extern u32 audio_stream_claim_slot(AudioStreamOpenPairedSlot **out);
+extern u32 audio_stream_configure_slot(AudioStreamOpenPairedSlot *entry, void *owner, u8 first, u8 second);
 extern s32 fn_8023A818(char *path, void *file_info);
 extern void fn_8023AB88(void *file_info, void *address, u32 length, u32 offset,
                         void (*callback)(void), int priority);
 extern void audio_stream_dvd_callback(void);
 
-static inline void lock_pool(Fn802168CCPool *pool) {
+static inline void lock_pool(AudioStreamOpenPairedPool *pool) {
     if (pool->lock_depth_208++ == 0) {
         audio_stream_pool.saved_interrupts_204 = OSDisableInterrupts();
     }
 }
 
-static inline void unlock_pool(Fn802168CCPool *pool) {
+static inline void unlock_pool(AudioStreamOpenPairedPool *pool) {
     if (pool->lock_depth_208 != 0) {
         if (--pool->lock_depth_208 == 0) {
             OSRestoreInterrupts(audio_stream_pool.saved_interrupts_204);
@@ -54,7 +54,7 @@ static inline void unlock_pool(Fn802168CCPool *pool) {
     }
 }
 
-static inline void start_stream_pair(Fn802168CCSlot **first_slot, Fn802168CCSlot **second_slot,
+static inline void start_stream_pair(AudioStreamOpenPairedSlot **first_slot, AudioStreamOpenPairedSlot **second_slot,
                                      void *owner_a, void *owner_b, u8 kind) {
     u32 length_a;
     u32 length_b;
@@ -73,8 +73,8 @@ static inline void start_stream_pair(Fn802168CCSlot **first_slot, Fn802168CCSlot
 }
 
 u32 audio_stream_open_paired(void *owner_a, void *owner_b, u8 kind) {
-    Fn802168CCSlot *second;
-    Fn802168CCSlot *first;
+    AudioStreamOpenPairedSlot *second;
+    AudioStreamOpenPairedSlot *first;
     u32 id;
     int status;
 

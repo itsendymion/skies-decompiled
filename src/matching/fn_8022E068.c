@@ -1,20 +1,20 @@
 typedef signed int s32;
 typedef float f32;
 
-typedef struct Fn8022E068Curve {
+typedef struct OscillationStepCurve {
     f32 a;
     f32 b;
     f32 c;
     f32 d;
     f32 e;
-} Fn8022E068Curve;
+} OscillationStepCurve;
 
 extern const f32 lbl_8034C738;
 extern const f32 lbl_8034C73C;
 extern const f32 lbl_8034C740;
 extern const double lbl_8034C748;
 
-s32 oscillation_step(const Fn8022E068Curve *curve, s32 index, f32 *first,
+s32 oscillation_step(const OscillationStepCurve *curve, s32 index, f32 *first,
                 f32 *second, f32 *third, f32 *fourth) {
     f32 difference;
     f32 oldFourth;

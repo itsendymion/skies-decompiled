@@ -4,50 +4,50 @@ typedef unsigned char u8;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn8022DBC8Vector {
+typedef struct CameraCaptureTargetVector {
     f32 x;
     f32 y;
     f32 z;
-} Fn8022DBC8Vector;
+} CameraCaptureTargetVector;
 
-typedef struct Fn8022DBC8Input {
+typedef struct CameraCaptureTargetInput {
     s16 id;
     s16 type;
     u8 pad_04[0x24];
     s32 field_28;
     f32 value_2C;
     u8 pad_30[0x10];
-} Fn8022DBC8Input;
+} CameraCaptureTargetInput;
 
-typedef struct Fn8022DBC8Current {
+typedef struct CameraCaptureTargetCurrent {
     s32 id;
     s32 type;
-    Fn8022DBC8Vector *position;
+    CameraCaptureTargetVector *position;
     s32 *context;
     f32 value;
-} Fn8022DBC8Current;
+} CameraCaptureTargetCurrent;
 
-typedef struct Fn8022DBC8Source {
+typedef struct CameraCaptureTargetSource {
     u8 pad_00[0x10];
-    Fn8022DBC8Vector position;
+    CameraCaptureTargetVector position;
     s32 context[3];
     u8 pad_28[0x0C];
     s32 field_34;
-} Fn8022DBC8Source;
+} CameraCaptureTargetSource;
 
-typedef struct Fn8022DBC8Output {
+typedef struct CameraCaptureTargetOutput {
     u8 pad_00[0x20];
-} Fn8022DBC8Output;
+} CameraCaptureTargetOutput;
 
 /* The camera module's private saved state (translation-unit-local objects
  * addressed through one .bss section base, as in camera_reset_module's unit). */
-static Fn8022DBC8Output camera_saved_view;
-static Fn8022DBC8Vector camera_request_position;
+static CameraCaptureTargetOutput camera_saved_view;
+static CameraCaptureTargetVector camera_request_position;
 static s32 lbl_8031683C[3];
-static Fn8022DBC8Vector lbl_80316848;
-static Fn8022DBC8Input lbl_80316854;
+static CameraCaptureTargetVector lbl_80316848;
+static CameraCaptureTargetInput lbl_80316854;
 static s32 lbl_80316894[3];
-static Fn8022DBC8Vector lbl_803168A0;
+static CameraCaptureTargetVector lbl_803168A0;
 
 /* Matching-only emission-order aid: earlier functions of the retail unit
  * touch these objects first; the selector drops this helper's text. */
@@ -74,10 +74,10 @@ void *fn_8022DBC8_state(u32 which)
     return &lbl_803168A0;
 }
 
-extern Fn8022DBC8Input camera_capture_template;
-extern Fn8022DBC8Input camera_active_request;
-extern Fn8022DBC8Current camera_current_request;
-extern Fn8022DBC8Source live_camera;
+extern CameraCaptureTargetInput camera_capture_template;
+extern CameraCaptureTargetInput camera_active_request;
+extern CameraCaptureTargetCurrent camera_current_request;
+extern CameraCaptureTargetSource live_camera;
 extern f32 camera_field_of_view;
 
 extern void *memcpy(void *destination, const void *source, unsigned int size);

@@ -1,12 +1,12 @@
-typedef struct Fn8012AEF8State {
+typedef struct ShipStatusGaugeCreateTaskState {
     unsigned char pad[0x24];
     unsigned char *field_24;
-} Fn8012AEF8State;
+} ShipStatusGaugeCreateTaskState;
 
 extern void *task_layer4;
-extern Fn8012AEF8State *ship_status_gauge;
+extern ShipStatusGaugeCreateTaskState *ship_status_gauge;
 
-Fn8012AEF8State *task_set_task(void *arg0, void (*arg1)(void *));
+ShipStatusGaugeCreateTaskState *task_set_task(void *arg0, void (*arg1)(void *));
 void *arena_allocate_tracked(int size);
 void ship_status_gauge_init_payload(void);
 void ship_status_gauge_task(void *arg0);

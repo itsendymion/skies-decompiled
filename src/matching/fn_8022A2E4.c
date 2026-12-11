@@ -1,22 +1,22 @@
 typedef unsigned int u32;
 
-typedef struct Inner8022A2E4 {
+typedef struct TitleReleaseBootModelsInner {
     char pad_00[0x20];
     void *value_20;
-} Inner8022A2E4;
+} TitleReleaseBootModelsInner;
 
-typedef struct Object8022A2E4 {
+typedef struct TitleReleaseBootModelsObject {
     char pad_00[4];
-    Inner8022A2E4 *inner_04;
-} Object8022A2E4;
+    TitleReleaseBootModelsInner *inner_04;
+} TitleReleaseBootModelsObject;
 
-extern Object8022A2E4 *lbl_80347854;
-extern Object8022A2E4 *lbl_80347850;
+extern TitleReleaseBootModelsObject *lbl_80347854;
+extern TitleReleaseBootModelsObject *lbl_80347850;
 extern u32 lbl_8034781C;
 extern u32 main_mode_states[];
 
 extern void texture_cache_release_list(void *value, int mode);
-extern void arena_free_list0_clone(Object8022A2E4 *object);
+extern void arena_free_list0_clone(TitleReleaseBootModelsObject *object);
 extern void memory_card_unmount_both(void);
 
 void title_release_boot_models(void) {

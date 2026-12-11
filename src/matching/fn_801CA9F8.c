@@ -2,12 +2,12 @@ typedef int s32;
 
 typedef struct {
     char pad[0x28];
-} Unk801CA9F8Entry;
+} DrawContextReapplyUnkEntry;
 
-extern Unk801CA9F8Entry draw_context_stack[];
+extern DrawContextReapplyUnkEntry draw_context_stack[];
 extern s32 draw_context_depth;
 
-extern void draw_context_apply(Unk801CA9F8Entry *entry);
+extern void draw_context_apply(DrawContextReapplyUnkEntry *entry);
 
 /*
  * Re-applies the current (top) render-state stack record through

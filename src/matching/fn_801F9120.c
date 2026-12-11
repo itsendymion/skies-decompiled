@@ -5,7 +5,7 @@ typedef unsigned int u32;
 typedef unsigned char u8;
 typedef float f32;
 
-typedef struct Fn801F9120Object {
+typedef struct ScriptCmdPostType6Tag19Object {
     u32 state;
     u8 pad_04[0x14];
     u16 field_18;
@@ -17,9 +17,9 @@ typedef struct Fn801F9120Object {
     f32 field_2C;
     f32 field_30;
     f32 field_34;
-} Fn801F9120Object;
+} ScriptCmdPostType6Tag19Object;
 
-typedef struct Fn801F9120State {
+typedef struct ScriptCmdPostType6Tag19State {
     u8 pad_00[8];
     s32 handle;
     u8 pad_0C[4];
@@ -30,32 +30,32 @@ typedef struct Fn801F9120State {
     void *handle_arg1;
     void *handle_arg2;
     void *handle_arg3;
-    Fn801F9120Object *object;
-} Fn801F9120State;
+    ScriptCmdPostType6Tag19Object *object;
+} ScriptCmdPostType6Tag19State;
 
-typedef struct Fn801F9120Global {
+typedef struct ScriptCmdPostType6Tag19Global {
     u8 pad_00[8];
     s16 next_id;
-} Fn801F9120Global;
+} ScriptCmdPostType6Tag19Global;
 
 __declspec(section ".sdata2") extern const f32 lbl_8034C1A0;
 extern char lbl_802D49A0[];
 extern char lbl_802D49BC[];
-extern Fn801F9120Global field_script_state;
+extern ScriptCmdPostType6Tag19Global field_script_state;
 
 extern f32 script_eval_expression(u8 **cursor);
 extern void debug_print_compiled_out(char *format, ...);
-extern Fn801F9120Object *arena_allocate_counted_list0(u32 count, u32 size);
+extern ScriptCmdPostType6Tag19Object *arena_allocate_counted_list0(u32 count, u32 size);
 extern s32 field_message_post(void *arg0, void *arg1, void *arg2, void *arg3);
-extern void script_command_post_object(Fn801F9120State *state, u32 type,
+extern void script_command_post_object(ScriptCmdPostType6Tag19State *state, u32 type,
                         u32 identifier, u32 tag, u32 instance,
-                        Fn801F9120Object *object);
+                        ScriptCmdPostType6Tag19Object *object);
 
-s32 script_cmd_post_type6_tag19(u32 flags, Fn801F9120State *state)
+s32 script_cmd_post_type6_tag19(u32 flags, ScriptCmdPostType6Tag19State *state)
 {
     u16 flag_bits;
     u8 *cursor;
-    Fn801F9120Object *object;
+    ScriptCmdPostType6Tag19Object *object;
     s32 value;
 
     flag_bits = (u16)flags;

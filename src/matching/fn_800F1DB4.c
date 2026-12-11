@@ -2,7 +2,7 @@ typedef signed short s16;
 typedef signed int s32;
 typedef float f32;
 
-typedef struct Fn800F1DB4Object {
+typedef struct RouteActorBeginHeightMoveObject {
     char pad_00[0x44];
     s32 x_44;
     s32 y_48;
@@ -20,12 +20,12 @@ typedef struct Fn800F1DB4Object {
     s32 target_z_118;
     char pad_11C[0x74];
     f32 speed_190;
-} Fn800F1DB4Object;
+} RouteActorBeginHeightMoveObject;
 
 extern const f32 lbl_80349A28;
 extern const f32 lbl_80349A38;
 
-void route_actor_begin_height_move(Fn800F1DB4Object *object, s16 target, s32 speed, f32 *previous)
+void route_actor_begin_height_move(RouteActorBeginHeightMoveObject *object, s16 target, s32 speed, f32 *previous)
 {
     s32 step;
     s16 delta;

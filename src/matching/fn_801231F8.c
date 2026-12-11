@@ -11,7 +11,7 @@ typedef struct Vec3f {
     f32 z;
 } Vec3f;
 
-typedef struct Fn801231F8Trail {
+typedef struct ShipRopeTrailStepTrail {
     Vec3f points_000[50];
     Vec3f copies_258[50];
     Vec3f velocities_4B0[50];
@@ -22,9 +22,9 @@ typedef struct Fn801231F8Trail {
     f32 spacing_738;
     void *start_object_73C;
     void *end_object_740;
-} Fn801231F8Trail;
+} ShipRopeTrailStepTrail;
 
-typedef struct Fn801231F8Spec {
+typedef struct ShipRopeTrailStepSpec {
     u8 pad_00[0x24];
     u32 start_key_24;
     s32 start_mode_28;
@@ -37,38 +37,38 @@ typedef struct Fn801231F8Spec {
     f32 color_54;
     f32 color_58;
     u8 pad_5C[0x0C];
-} Fn801231F8Spec;
+} ShipRopeTrailStepSpec;
 
-typedef struct Fn801231F8Subsystem {
+typedef struct ShipRopeTrailStepSubsystem {
     u8 pad_00[0x10];
-    Fn801231F8Spec *spec_10;
-} Fn801231F8Subsystem;
+    ShipRopeTrailStepSpec *spec_10;
+} ShipRopeTrailStepSubsystem;
 
-typedef struct Fn801231F8Root {
+typedef struct ShipRopeTrailStepRoot {
     u8 pad_00[0x24];
     void *root_24;
-} Fn801231F8Root;
+} ShipRopeTrailStepRoot;
 
-typedef struct Fn801231F8Data {
+typedef struct ShipRopeTrailStepData {
     u8 pad_000[0x54];
     f32 spacing_54;
     u8 pad_058[0xA8];
     void *resource_100;
     u8 pad_104[0xC4];
-    Fn801231F8Subsystem *subsystem_1C8;
+    ShipRopeTrailStepSubsystem *subsystem_1C8;
     u8 pad_1CC[0x90];
-    Fn801231F8Trail *trail_25C;
-} Fn801231F8Data;
+    ShipRopeTrailStepTrail *trail_25C;
+} ShipRopeTrailStepData;
 
 extern double __fabs(double value);
 
-extern Fn801231F8Root *field_record_spawned_object(u32 key);
+extern ShipRopeTrailStepRoot *field_record_spawned_object(u32 key);
 extern void *actor_script_target(void *root);
 extern void *actor_node_pose_sample_at(void *object, s32 mode, f32 *first, s32 first_mode, f32 *second,
                          s32 *second_mode, u32 final_mode);
 extern s32 render_texture_select_list(void *resource);
 extern void render_texture_bind_current_list(s32 index);
-extern void ship_draw_ribbon(Fn801231F8Trail *trail, s32 count, f32 red, f32 green, f32 blue, f32 alpha);
+extern void ship_draw_ribbon(ShipRopeTrailStepTrail *trail, s32 count, f32 red, f32 green, f32 blue, f32 alpha);
 
 static inline void copy_point(Vec3f *destination, const Vec3f *source)
 {
@@ -136,10 +136,10 @@ static inline f32 vec_length(const Vec3f *v)
     return sqrtf((f32)squared);
 }
 
-void ship_rope_trail_step(Fn801231F8Data *data)
+void ship_rope_trail_step(ShipRopeTrailStepData *data)
 {
-    Fn801231F8Spec *spec;
-    Fn801231F8Trail *trail;
+    ShipRopeTrailStepSpec *spec;
+    ShipRopeTrailStepTrail *trail;
     Vec3f *copies;
     Vec3f *velocities;
     Vec3f *start;

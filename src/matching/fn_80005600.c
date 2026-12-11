@@ -1,19 +1,19 @@
 typedef signed int s32;
 typedef unsigned int u32;
 
-typedef struct Fn80005600Cell {
-    struct Fn80005600Cell* prev;
-    struct Fn80005600Cell* next;
+typedef struct HeapCheckCell {
+    struct HeapCheckCell* prev;
+    struct HeapCheckCell* next;
     u32 size;
-} Fn80005600Cell;
+} HeapCheckCell;
 
-typedef struct Fn80005600Heap {
+typedef struct HeapCheckHeap {
     s32 size;
-    Fn80005600Cell* free;
-    Fn80005600Cell* allocated;
-} Fn80005600Heap;
+    HeapCheckCell* free;
+    HeapCheckCell* allocated;
+} HeapCheckHeap;
 
-extern Fn80005600Heap* heap_descriptors;
+extern HeapCheckHeap* heap_descriptors;
 extern s32 heap_descriptor_count;
 extern u32 heap_arena_start_retail;
 extern u32 heap_arena_end_retail;
@@ -21,8 +21,8 @@ extern char lbl_802AC820[];
 extern void OSReport(const char*, ...);
 
 s32 heap_check(s32 heap) {
-    Fn80005600Heap* handle;
-    Fn80005600Cell* cell;
+    HeapCheckHeap* handle;
+    HeapCheckCell* cell;
     char* error = lbl_802AC820;
     s32 total = 0;
     s32 payload = 0;

@@ -3,11 +3,11 @@ typedef signed int s32;
 typedef unsigned char u8;
 typedef unsigned int u32;
 
-typedef struct Fn801CD73CVertex {
+typedef struct EffectDrawDepthColouredStripVertex {
     char pad_00[8];
     float field_08;
     char pad_0C[4];
-} Fn801CD73CVertex;
+} EffectDrawDepthColouredStripVertex;
 
 extern float lbl_8034BD18;
 extern float lbl_8034BD1C;
@@ -61,7 +61,7 @@ extern void display_list_note_drawn(s32 arg0);
         }                                                                      \
     } while (0)
 
-void effect_draw_depth_coloured_strip(Fn801CD73CVertex *vertices, s32 count, s32 resource, u32 flags) {
+void effect_draw_depth_coloured_strip(EffectDrawDepthColouredStripVertex *vertices, s32 count, s32 resource, u32 flags) {
     s32 i;
     float average;
 

@@ -2,12 +2,12 @@ typedef signed char s8;
 typedef signed int s32;
 typedef signed short s16;
 
-typedef struct Fn8009763CState {
+typedef struct CameraKindCurrentState {
     s16 value;
     unsigned char pad2[0x32e];
-} Fn8009763CState;
+} CameraKindCurrentState;
 
-extern Fn8009763CState field_camera_state;
+extern CameraKindCurrentState field_camera_state;
 extern s16 field_camera_init_state;
 
 /* Returns the camera kind (field_camera_state +0) while the camera selector
@@ -17,7 +17,7 @@ s32 camera_kind_current(void) {
     s32 result = -1;
 
     if (state == 2) {
-        Fn8009763CState *record = &field_camera_state;
+        CameraKindCurrentState *record = &field_camera_state;
         result = record->value;
     }
     return (s8)result;

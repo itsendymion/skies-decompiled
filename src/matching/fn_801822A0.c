@@ -2,31 +2,31 @@ typedef signed char s8;
 typedef signed short s16;
 typedef unsigned char u8;
 
-typedef struct Fn801822A0Query {
+typedef struct ItemUseScreenSlideTargetsOutQuery {
     u8 bytes[0x88];
-} Fn801822A0Query;
+} ItemUseScreenSlideTargetsOutQuery;
 
-typedef struct Fn801822A0Item {
+typedef struct ItemUseScreenSlideTargetsOutItem {
     s16 value;
     u8 pad[0x12];
-} Fn801822A0Item;
+} ItemUseScreenSlideTargetsOutItem;
 
-typedef struct Fn801822A0Category {
+typedef struct ItemUseScreenSlideTargetsOutCategory {
     u8 pad[0x12];
     s8 value;
     u8 tail[0x11];
-} Fn801822A0Category;
+} ItemUseScreenSlideTargetsOutCategory;
 
 extern u8 menu_screen_table[];
 extern u8 menu_page_records[];
 extern u8 game_progress[];
-extern Fn801822A0Category item_records[];
+extern ItemUseScreenSlideTargetsOutCategory item_records[];
 extern const float lbl_8034B1B8;
 extern const float lbl_8034B1D0;
 extern const float lbl_8034B1D4;
 extern const float lbl_8034B1D8;
 
-extern void inventory_query_run(Fn801822A0Query *entry, s8 selector, int value,
+extern void inventory_query_run(ItemUseScreenSlideTargetsOutQuery *entry, s8 selector, int value,
                         int flags, int mode);
 extern int field_menu_ship_target_available(void);
 extern void panel_record_start_two_axis(void *record, int duration, int mode,
@@ -36,7 +36,7 @@ extern void field_menu_resolve_resource_slot(int value);
 
 void item_use_screen_slide_targets_out(void)
 {
-    Fn801822A0Query entry;
+    ItemUseScreenSlideTargetsOutQuery entry;
     int mode;
     s8 value;
     int category_index;
@@ -59,7 +59,7 @@ void item_use_screen_slide_targets_out(void)
                 *(int *)(menu_page_records + 0x35C),
                 *(int *)(menu_page_records + 0x38C), 0);
             item_value =
-                ((Fn801822A0Item *)((u8 *)&entry + 0x16))
+                ((ItemUseScreenSlideTargetsOutItem *)((u8 *)&entry + 0x16))
                     [*(int *)(menu_page_records + 0x34C)]
                         .value;
             category_index = item_value - 0xF0;

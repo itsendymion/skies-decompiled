@@ -4,68 +4,68 @@ typedef signed short s16;
 typedef signed int s32;
 typedef unsigned int u32;
 
-typedef struct Fn800696A8Result {
+typedef struct BattleActionStatusRollResult {
     u8 pad_00[0x3C];
     s32 damage_3C;
     u8 pad_40[0x04];
     s16 value_44;
-} Fn800696A8Result;
+} BattleActionStatusRollResult;
 
-typedef struct Fn800696A8Object {
+typedef struct BattleActionStatusRollObject {
     u8 pad_00[0x24];
-    Fn800696A8Result *result_24;
-} Fn800696A8Object;
+    BattleActionStatusRollResult *result_24;
+} BattleActionStatusRollObject;
 
-typedef struct Fn800696A8Slot {
+typedef struct BattleActionStatusRollSlot {
     u8 pad_00[0x06];
     s16 resource_06;
     u8 pad_08[0x18];
-} Fn800696A8Slot;
+} BattleActionStatusRollSlot;
 
-typedef struct Fn800696A8Weapon {
+typedef struct BattleActionStatusRollWeapon {
     u8 pad_00[0x18];
     s8 magical_18;
     u8 pad_19[0x06];
     s8 resistance_1F;
     s8 threshold_20;
     u8 pad_21[0x0F];
-} Fn800696A8Weapon;
+} BattleActionStatusRollWeapon;
 
-typedef struct Fn800696A8Attack {
+typedef struct BattleActionStatusRollAttack {
     u8 pad_00[0x1E];
     s8 source_stat_1E;
     s8 target_stat_1F;
     s8 resistance_20;
     s8 threshold_21;
     u8 pad_22[0x02];
-} Fn800696A8Attack;
+} BattleActionStatusRollAttack;
 
-typedef struct Fn800696A8Item {
+typedef struct BattleActionStatusRollItem {
     u8 pad_00[0x20];
     s16 resistance_20;
     s16 threshold_22;
-} Fn800696A8Item;
+} BattleActionStatusRollItem;
 
-typedef struct Fn800696A8Actor {
+typedef struct BattleActionStatusRollActor {
     u8 pad_00[0x1C];
     u32 flags_1C;
     u8 pad_20[0x20];
     s16 resistances_40[32];
     s16 stats_80[32];
-} Fn800696A8Actor;
+} BattleActionStatusRollActor;
 
-extern Fn800696A8Actor *battle_members[];
-extern Fn800696A8Object *battle_piece_tasks[];
-extern Fn800696A8Slot battle_command_records[];
-extern Fn800696A8Weapon magic_records[];
-extern Fn800696A8Attack enemy_moves[];
-extern Fn800696A8Item item_records[];
+extern BattleActionStatusRollActor *battle_members[];
+extern BattleActionStatusRollObject *battle_piece_tasks[];
+extern BattleActionStatusRollSlot battle_command_records[];
+extern BattleActionStatusRollWeapon magic_records[];
+extern BattleActionStatusRollAttack enemy_moves[];
+extern BattleActionStatusRollItem item_records[];
 extern s8 game_progress[];
 
 extern s32 battle_randomised_threshold_check(s16 strength, s16 defense, s16 resistance, s16 threshold);
 
 /* Stat indices 16 and above live six slots lower (the enemy/special stat block). */
-static inline s16 actor_stat(Fn800696A8Actor *actor, s32 index)
+static inline s16 actor_stat(BattleActionStatusRollActor *actor, s32 index)
 {
     if (index < 16) {
         return actor->stats_80[index];
@@ -82,12 +82,12 @@ static inline s16 actor_stat(Fn800696A8Actor *actor, s32 index)
  */
 void battle_action_status_roll(s16 source, s16 target, s32 kind, s8 value)
 {
-    Fn800696A8Actor *defender;
-    Fn800696A8Actor *attacker;
+    BattleActionStatusRollActor *defender;
+    BattleActionStatusRollActor *attacker;
     s32 guaranteed;
-    Fn800696A8Attack *attack;
-    Fn800696A8Weapon *weapon;
-    Fn800696A8Item *item;
+    BattleActionStatusRollAttack *attack;
+    BattleActionStatusRollWeapon *weapon;
+    BattleActionStatusRollItem *item;
     s16 strength, defense, resistance, threshold;
 
     if (battle_members[target]->flags_1C & 0x40) {

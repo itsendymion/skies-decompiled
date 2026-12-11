@@ -2,15 +2,15 @@ typedef signed short s16;
 typedef signed int s32;
 typedef unsigned char u8;
 
-typedef struct Fn801E6DD4Rotation {
+typedef struct MatrixRotateByObjectModeRotation {
     s32 x;
     s32 y;
     s32 z;
-} Fn801E6DD4Rotation;
+} MatrixRotateByObjectModeRotation;
 
-typedef struct Fn801E6DD4Selector {
+typedef struct MatrixRotateByObjectModeSelector {
     s16 value;
-} Fn801E6DD4Selector;
+} MatrixRotateByObjectModeSelector;
 
 extern void render_matrix_rotate_yxz(s32 matrix, s32 x, s32 y, s32 z);
 extern void camera_face_matrix_all(s32 matrix, s32 x, s32 y, s32 z);
@@ -20,13 +20,13 @@ extern void camera_face_matrix_z(s32 matrix, s32 x, s32 y, s32 z);
 extern void camera_rotate_matrix_with_angles(s32 matrix, s32 x, s32 y, s32 z);
 
 void matrix_rotate_by_object_mode(s32 matrix, void *state) {
-    Fn801E6DD4Rotation *rotation_044;
-    Fn801E6DD4Rotation *rotation_0C0;
-    Fn801E6DD4Selector *selector;
+    MatrixRotateByObjectModeRotation *rotation_044;
+    MatrixRotateByObjectModeRotation *rotation_0C0;
+    MatrixRotateByObjectModeSelector *selector;
 
-    rotation_044 = (Fn801E6DD4Rotation *)((u8 *)state + 0x44);
-    rotation_0C0 = (Fn801E6DD4Rotation *)((u8 *)state + 0xC0);
-    selector = (Fn801E6DD4Selector *)((u8 *)state + 0x16E);
+    rotation_044 = (MatrixRotateByObjectModeRotation *)((u8 *)state + 0x44);
+    rotation_0C0 = (MatrixRotateByObjectModeRotation *)((u8 *)state + 0xC0);
+    selector = (MatrixRotateByObjectModeSelector *)((u8 *)state + 0x16E);
 
     switch (selector->value) {
     case 0:

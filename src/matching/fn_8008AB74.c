@@ -1,9 +1,9 @@
-typedef struct Fn8008AB74Record {
+typedef struct BattleAiAnyPartyStatus200000Record {
     char pad_0x0[0x1c];
     unsigned int flags_0x1c;
-} Fn8008AB74Record;
+} BattleAiAnyPartyStatus200000Record;
 
-extern Fn8008AB74Record *battle_members[];
+extern BattleAiAnyPartyStatus200000Record *battle_members[];
 
 int battle_slot_is_able(signed char index);
 

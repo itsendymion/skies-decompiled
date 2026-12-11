@@ -4,11 +4,11 @@ typedef signed int s32;
 typedef unsigned char u8;
 typedef unsigned int u32;
 
-typedef struct Fn80134E7CPart {
+typedef struct ShipPartyShipInitFromConfigPart {
     u8 raw_00[0x22];
-} Fn80134E7CPart;
+} ShipPartyShipInitFromConfigPart;
 
-typedef struct Fn80134E7CCard {
+typedef struct ShipPartyShipInitFromConfigCard {
     u8 raw_00[0x11];
     s8 id_11;
     u8 pad_12[2];
@@ -29,15 +29,15 @@ typedef struct Fn80134E7CCard {
     s16 extra_48[8];
     u32 flags_58;
     s32 next_5C;
-    Fn80134E7CPart parts_60[5];
-} Fn80134E7CCard;
+    ShipPartyShipInitFromConfigPart parts_60[5];
+} ShipPartyShipInitFromConfigCard;
 
-typedef struct Fn80134E7CGame {
+typedef struct ShipPartyShipInitFromConfigGame {
     u8 pad_00[0x1568];
     s8 state_1568[0x138];
-} Fn80134E7CGame;
+} ShipPartyShipInitFromConfigGame;
 
-extern Fn80134E7CGame game_progress;
+extern ShipPartyShipInitFromConfigGame game_progress;
 
 extern void ship_stats_active_selectors(s8 *selectors);
 extern void words_copy_block(void *destination, const void *source, s32 size);
@@ -48,10 +48,10 @@ extern s32 ship_stats_value_bonus_kind4(s8 *state, s8 *selectors);
 extern s32 ship_stats_channel_value(s8 *state, s8 *selectors, s32 index);
 extern s32 ship_stats_value_bonus_kind6(s8 *state, s8 *selectors);
 extern s32 ship_stats_reserved_zero(s8 *state, s8 *selectors);
-extern void ship_weapon_info_fill(Fn80134E7CPart *part, s8 *state, s8 *selectors, s32 index);
+extern void ship_weapon_info_fill(ShipPartyShipInitFromConfigPart *part, s8 *state, s8 *selectors, s32 index);
 extern s32 ship_stats_selector_id_valid(s32 value);
 
-static inline void initialize_base_stats(Fn80134E7CCard *card, s8 *state, s8 *selectors)
+static inline void initialize_base_stats(ShipPartyShipInitFromConfigCard *card, s8 *state, s8 *selectors)
 {
     words_copy_block(card, state + 2, 0x11);
     card->id_11 = state[0];
@@ -65,10 +65,10 @@ static inline void initialize_base_stats(Fn80134E7CCard *card, s8 *state, s8 *se
     card->defenseBonus_26 = 0;
 }
 
-static inline void initialize_remaining_fields(Fn80134E7CCard *card, s8 *state, s8 *selectors)
+static inline void initialize_remaining_fields(ShipPartyShipInitFromConfigCard *card, s8 *state, s8 *selectors)
 {
     s8 *sel;
-    Fn80134E7CPart *part;
+    ShipPartyShipInitFromConfigPart *part;
     s32 n;
     u32 bit;
     s32 value;
@@ -100,7 +100,7 @@ static inline void initialize_remaining_fields(Fn80134E7CCard *card, s8 *state, 
     card->next_5C = 0;
 }
 
-void ship_party_ship_init_from_config(Fn80134E7CCard *card)
+void ship_party_ship_init_from_config(ShipPartyShipInitFromConfigCard *card)
 {
     s32 i;
     u8 *cursor;

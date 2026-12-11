@@ -4,38 +4,38 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
 
-typedef struct State80224884 {
+typedef struct GroundProbePoolStateState {
     u8 pad_00[0x2A];
     u16 selector_2A;
     u8 pad_2C[2];
     s16 resource_index_2E;
     u16 flags_30;
-} State80224884;
+} GroundProbePoolStateState;
 
-typedef struct Resource80224884 {
+typedef struct GroundProbePoolStateResource {
     u8 pad_00[0x6C];
     s16 child_indices_6C[16];
     s16 child_count_8C;
     u16 selector_8E;
-} Resource80224884;
+} GroundProbePoolStateResource;
 
-typedef struct PoolEntry80224884 {
-    Resource80224884 *allocation_00;
+typedef struct GroundProbePoolStatePoolEntry {
+    GroundProbePoolStateResource *allocation_00;
     u8 pad_04[4];
     u16 selector_08;
     s16 resource_count_0A;
     u32 field_0C;
-} PoolEntry80224884;
+} GroundProbePoolStatePoolEntry;
 
-extern s32 ground_probe_pool_segment(void *arg0, State80224884 *state, void *arg2,
-                       PoolEntry80224884 *entry);
-extern s32 ground_probe_node_tree(void *arg0, State80224884 *state, void *arg2,
-                       Resource80224884 *resource);
+extern s32 ground_probe_pool_segment(void *arg0, GroundProbePoolStateState *state, void *arg2,
+                       GroundProbePoolStatePoolEntry *entry);
+extern s32 ground_probe_node_tree(void *arg0, GroundProbePoolStateState *state, void *arg2,
+                       GroundProbePoolStateResource *resource);
 
-s32 ground_probe_pool_state(void *arg0, State80224884 *state, void *arg2,
-                PoolEntry80224884 *entry)
+s32 ground_probe_pool_state(void *arg0, GroundProbePoolStateState *state, void *arg2,
+                GroundProbePoolStatePoolEntry *entry)
 {
-    Resource80224884 *resource;
+    GroundProbePoolStateResource *resource;
     s32 result;
     s32 index;
     s16 selected_index;
@@ -47,7 +47,7 @@ s32 ground_probe_pool_state(void *arg0, State80224884 *state, void *arg2,
         result = ground_probe_pool_segment(arg0, state, arg2, entry);
     } else {
         if (state->resource_index_2E < 0) {
-            Resource80224884 *cursor;
+            GroundProbePoolStateResource *cursor;
 
             index = 0;
             cursor = entry->allocation_00;

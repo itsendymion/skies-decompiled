@@ -3,13 +3,13 @@ typedef unsigned short u16;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn801A4F30Object Fn801A4F30Object;
+typedef struct SaveDisplayCreateTaskObject SaveDisplayCreateTaskObject;
 
-typedef struct Fn801A4F30Value24 {
+typedef struct SaveDisplayCreateTaskValue24 {
     u8 field_00;
-} Fn801A4F30Value24;
+} SaveDisplayCreateTaskValue24;
 
-typedef struct Fn801A4F30Value28 {
+typedef struct SaveDisplayCreateTaskValue28 {
     f32 value_00;
     f32 value_04;
     f32 value_08;
@@ -24,18 +24,18 @@ typedef struct Fn801A4F30Value28 {
     u8 field_40;
     u8 pad_41[0x13];
     u16 field_54;
-} Fn801A4F30Value28;
+} SaveDisplayCreateTaskValue28;
 
-typedef struct Fn801A4F30Object {
+typedef struct SaveDisplayCreateTaskObject {
     u8 pad_00[0x24];
-    Fn801A4F30Value24 *value_24;
-    Fn801A4F30Value28 *value_28;
-} Fn801A4F30Object;
+    SaveDisplayCreateTaskValue24 *value_24;
+    SaveDisplayCreateTaskValue28 *value_28;
+} SaveDisplayCreateTaskObject;
 
-extern void save_display_frame_task(Fn801A4F30Object *object);
-extern Fn801A4F30Object *task_create_after_parent(
+extern void save_display_frame_task(SaveDisplayCreateTaskObject *object);
+extern SaveDisplayCreateTaskObject *task_create_after_parent(
     void *owner,
-    void (*callback)(Fn801A4F30Object *)
+    void (*callback)(SaveDisplayCreateTaskObject *)
 );
 extern void *arena_allocate_counted_flagged_list0(u32 count, u32 size);
 
@@ -45,8 +45,8 @@ extern const f32 lbl_8034B6E4;
 extern const f32 lbl_8034B6E8;
 extern const f32 lbl_8034B6EC;
 
-Fn801A4F30Object *save_display_create_task(void *owner) {
-    Fn801A4F30Object *object = task_create_after_parent(owner, save_display_frame_task);
+SaveDisplayCreateTaskObject *save_display_create_task(void *owner) {
+    SaveDisplayCreateTaskObject *object = task_create_after_parent(owner, save_display_frame_task);
 
     object->value_24 = arena_allocate_counted_flagged_list0(1, 0x58);
     object->value_28 = arena_allocate_counted_flagged_list0(1, 0x6C);

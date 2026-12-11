@@ -6,7 +6,7 @@ typedef struct InputRecord {
     u32 word4;
 } InputRecord;
 
-typedef struct Fn80296130Node {
+typedef struct VertexStreamDrawTreeNode {
     u32 flags;
     void *field_4;
     u32 field_8;
@@ -18,28 +18,28 @@ typedef struct Fn80296130Node {
     u32 field_20;
     u32 field_24;
     u32 field_28;
-    struct Fn80296130Node *child;
-    struct Fn80296130Node *next;
+    struct VertexStreamDrawTreeNode *child;
+    struct VertexStreamDrawTreeNode *next;
     f32 value;
-} Fn80296130Node;
+} VertexStreamDrawTreeNode;
 
-typedef struct Fn80296130CallbackTable {
+typedef struct VertexStreamDrawTreeCallbackTable {
     u32 field_0;
     u32 field_4;
     u32 field_8;
     u32 field_C;
-} Fn80296130CallbackTable;
+} VertexStreamDrawTreeCallbackTable;
 
 extern void *motion_tree_motion;
-extern Fn80296130CallbackTable *node_render_dispatch;
+extern VertexStreamDrawTreeCallbackTable *node_render_dispatch;
 
 extern void motion_setup_first_record(void *arg0, f32 scale);
-extern void motion_walk_tree(Fn80296130Node *node);
+extern void motion_walk_tree(VertexStreamDrawTreeNode *node);
 extern void vertex_stream_select_state(u32 arg0);
 extern void vertex_stream_start(InputRecord *input, f32 value);
-extern void vertex_stream_draw_tree(Fn80296130Node *node);
+extern void vertex_stream_draw_tree(VertexStreamDrawTreeNode *node);
 
-void motion_draw_tree_optionally_streamed(Fn80296130Node *node, void *arg1, InputRecord *input, f32 scale, f32 value, u32 field_C) {
+void motion_draw_tree_optionally_streamed(VertexStreamDrawTreeNode *node, void *arg1, InputRecord *input, f32 scale, f32 value, u32 field_C) {
     motion_tree_motion = arg1;
 
     if (arg1 != 0) {

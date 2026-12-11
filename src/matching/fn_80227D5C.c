@@ -4,42 +4,42 @@ typedef unsigned short u16;
 typedef unsigned char u8;
 typedef signed char s8;
 
-typedef struct Fn80227D5CDescriptor {
+typedef struct TextureCacheRegisterGvrDescriptor {
     void *field_00;
     s32 field_04;
     char pad_08[8];
     s32 field_10;
     s32 field_14;
     char pad_18[0x28];
-} Fn80227D5CDescriptor;
+} TextureCacheRegisterGvrDescriptor;
 
-typedef struct Fn80227D5CResource {
+typedef struct TextureCacheRegisterGvrResource {
     char pad_00[8];
     s32 field_08;
     u16 field_0c;
     u16 field_0e;
     void *field_10;
-} Fn80227D5CResource;
+} TextureCacheRegisterGvrResource;
 
-typedef struct Fn80227D5CRegistration {
+typedef struct TextureCacheRegisterGvrRegistration {
     void *field_00;
     s32 field_04;
     s32 field_08;
-} Fn80227D5CRegistration;
+} TextureCacheRegisterGvrRegistration;
 
-typedef struct Fn80227D5CCallbackArg {
+typedef struct TextureCacheRegisterGvrCallbackArg {
     void *field_00;
     s32 field_04;
-} Fn80227D5CCallbackArg;
+} TextureCacheRegisterGvrCallbackArg;
 
-extern void render_texture_fill_descriptor(Fn80227D5CDescriptor *, s32, s32, s32, s32);
-extern void render_texture_fill_name(Fn80227D5CRegistration *, s32, s32, s32);
-extern s32 texture_list_load_all(Fn80227D5CCallbackArg *);
+extern void render_texture_fill_descriptor(TextureCacheRegisterGvrDescriptor *, s32, s32, s32, s32);
+extern void render_texture_fill_name(TextureCacheRegisterGvrRegistration *, s32, s32, s32);
+extern s32 texture_list_load_all(TextureCacheRegisterGvrCallbackArg *);
 extern s32 render_texture_release_by_key(void *);
 
-s32 texture_cache_register_gvr(Fn80227D5CRegistration *arg0, s32 arg1,
-                Fn80227D5CResource *arg2) {
-    Fn80227D5CCallbackArg registration;
+s32 texture_cache_register_gvr(TextureCacheRegisterGvrRegistration *arg0, s32 arg1,
+                TextureCacheRegisterGvrResource *arg2) {
+    TextureCacheRegisterGvrCallbackArg registration;
     u8 descriptor[0x44];
     void **list;
     s8 *base;
@@ -47,7 +47,7 @@ s32 texture_cache_register_gvr(Fn80227D5CRegistration *arg0, s32 arg1,
     u32 offset;
     s32 found;
     s32 result;
-    render_texture_fill_descriptor((Fn80227D5CDescriptor *)descriptor, (s32)&arg2->field_10,
+    render_texture_fill_descriptor((TextureCacheRegisterGvrDescriptor *)descriptor, (s32)&arg2->field_10,
                 arg2->field_08, arg2->field_0c, arg2->field_0e);
     render_texture_fill_name(arg0, (s32)descriptor, arg1, 0x40800000);
     list = (void **)arg0->field_00;

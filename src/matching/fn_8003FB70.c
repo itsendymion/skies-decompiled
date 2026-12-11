@@ -1,35 +1,35 @@
 typedef signed char s8;
 typedef signed short s16;
 
-typedef struct Fn8003FB70Inner {
+typedef struct BattleRouteEventCreateForStateInner {
     s8 selector00;
     char pad01[5];
     s16 state06;
-} Fn8003FB70Inner;
+} BattleRouteEventCreateForStateInner;
 
-typedef struct Fn8003FB70Middle {
+typedef struct BattleRouteEventCreateForStateMiddle {
     char pad00[0x4C];
-    Fn8003FB70Inner *inner4C;
-} Fn8003FB70Middle;
+    BattleRouteEventCreateForStateInner *inner4C;
+} BattleRouteEventCreateForStateMiddle;
 
-typedef struct Fn8003FB70Object {
+typedef struct BattleRouteEventCreateForStateObject {
     char pad00[0x24];
-    Fn8003FB70Middle *middle24;
-} Fn8003FB70Object;
+    BattleRouteEventCreateForStateMiddle *middle24;
+} BattleRouteEventCreateForStateObject;
 
-typedef struct Fn8003FB70Global {
+typedef struct BattleRouteEventCreateForStateGlobal {
     char pad00[0x70];
     s16 selector70;
-} Fn8003FB70Global;
+} BattleRouteEventCreateForStateGlobal;
 
-extern Fn8003FB70Global battle_state;
+extern BattleRouteEventCreateForStateGlobal battle_state;
 
 extern int battle_sound_id_for_member_action(int selector, int mode);
 extern void *sound_effect_play(int kind, int selector, int value);
 extern void sound_handle_set_volume(void *object, int value);
 
-void battle_route_event_create_for_state(Fn8003FB70Object *object, int selector) {
-    Fn8003FB70Inner *inner = object->middle24->inner4C;
+void battle_route_event_create_for_state(BattleRouteEventCreateForStateObject *object, int selector) {
+    BattleRouteEventCreateForStateInner *inner = object->middle24->inner4C;
     int mode = 0;
     int value;
     void *result;

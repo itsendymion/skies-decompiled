@@ -5,35 +5,35 @@ typedef signed int s32;
 typedef unsigned char u8;
 typedef unsigned int u32;
 
-typedef struct Fn8008DEECRecord {
+typedef struct BattleSlotCallbackRoutingRecord {
     char pad_00[0x1C];
     u32 flags_1C;
     char pad_20[0x8E];
     s16 flags_AE;
-} Fn8008DEECRecord;
+} BattleSlotCallbackRoutingRecord;
 
-typedef struct Fn8008DEECData {
+typedef struct BattleSlotCallbackRoutingData {
     s16 index;
     char pad_02[6];
-    Fn8008DEECRecord *record;
-} Fn8008DEECData;
+    BattleSlotCallbackRoutingRecord *record;
+} BattleSlotCallbackRoutingData;
 
-typedef struct Fn8008DEECObject {
+typedef struct BattleSlotCallbackRoutingObject {
     void (*callback)(void);
     char pad_04[0x15];
     u8 state_19;
     char pad_1A[0x0A];
-    Fn8008DEECData *data_24;
-} Fn8008DEECObject;
+    BattleSlotCallbackRoutingData *data_24;
+} BattleSlotCallbackRoutingObject;
 
-typedef struct Fn8008DEECCallback {
+typedef struct BattleSlotCallbackRoutingCallback {
     void (*callback)(void);
     char pad_04[0x15];
     u8 state_19;
-} Fn8008DEECCallback;
+} BattleSlotCallbackRoutingCallback;
 
-extern Fn8008DEECCallback *battle_piece_tasks[];
-extern Fn8008DEECRecord *battle_members[];
+extern BattleSlotCallbackRoutingCallback *battle_piece_tasks[];
+extern BattleSlotCallbackRoutingRecord *battle_members[];
 extern s32 battle_initiative;
 
 extern int battle_slot_readiness_filter(s16 index, int mode);
@@ -48,10 +48,10 @@ extern void battle_slot_task_two_state_step(void);
 extern void battle_piece_task_two_stage(void);
 extern void battle_piece_task_pick_move_cell(void);
 
-void battle_slot_callback_routing(Fn8008DEECObject *object) {
+void battle_slot_callback_routing(BattleSlotCallbackRoutingObject *object) {
     s16 index;
-    Fn8008DEECData *data;
-    Fn8008DEECRecord *record;
+    BattleSlotCallbackRoutingData *data;
+    BattleSlotCallbackRoutingRecord *record;
     int selector;
     s16 flags;
 

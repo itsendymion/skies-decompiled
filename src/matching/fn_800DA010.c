@@ -3,43 +3,43 @@ typedef unsigned int u32;
 typedef signed int s32;
 typedef float f32;
 
-typedef struct Fn800DA010Ship {
+typedef struct WorldDomeRippleSpawnShip {
     u8 pad_00[0x38];
     f32 position_38[3];
-} Fn800DA010Ship;
+} WorldDomeRippleSpawnShip;
 
-typedef struct Fn800DA010Globals {
+typedef struct WorldDomeRippleSpawnGlobals {
     u8 pad_00[0xC8];
     u32 flags_C8;
     u8 pad_CC[0x70];
     u32 flags_13C;
-} Fn800DA010Globals;
+} WorldDomeRippleSpawnGlobals;
 
-typedef struct Fn800DA010Payload {
+typedef struct WorldDomeRippleSpawnPayload {
     void *owner_00;
     s32 first_04;
     s32 countdown_08;
     s32 list_0C[0x25];
     s32 count_A0;
-} Fn800DA010Payload;
+} WorldDomeRippleSpawnPayload;
 
-typedef struct Fn800DA010Task {
+typedef struct WorldDomeRippleSpawnTask {
     u8 pad_00[0x24];
-    Fn800DA010Payload *payload_24;
+    WorldDomeRippleSpawnPayload *payload_24;
     u8 pad_28[0x18];
-    Fn800DA010Payload payload_40;
-} Fn800DA010Task;
+    WorldDomeRippleSpawnPayload payload_40;
+} WorldDomeRippleSpawnTask;
 
 extern void *world_ambience_task;
-extern Fn800DA010Ship *player_actor;
-extern Fn800DA010Globals event_flag_bits;
+extern WorldDomeRippleSpawnShip *player_actor;
+extern WorldDomeRippleSpawnGlobals event_flag_bits;
 
 extern void sound_effect_play(s32 first, s32 second, s32 third);
 extern double fn_802629B0(double y, double x);
 extern f32 math_signed_sqrt(double value);
 extern f32 angle_cosine_16bit(s32 angle);
-extern Fn800DA010Task *task_create_payload_after_parent(void *parent, void *callback, s32 payload_size);
-extern void world_dome_ripple_task(Fn800DA010Task *task);
+extern WorldDomeRippleSpawnTask *task_create_payload_after_parent(void *parent, void *callback, s32 payload_size);
+extern void world_dome_ripple_task(WorldDomeRippleSpawnTask *task);
 
 static inline s32 fn_800DA010_ring_first(s32 ring)
 {
@@ -73,7 +73,7 @@ static inline s32 fn_800DA010_ring_last(s32 ring)
 
 void world_dome_ripple_spawn(void *owner)
 {
-    Fn800DA010Task *task;
+    WorldDomeRippleSpawnTask *task;
     f32 dx;
     f32 scale;
     f32 dy;

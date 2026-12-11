@@ -2,32 +2,32 @@ typedef signed short s16;
 typedef signed int s32;
 typedef unsigned int u32;
 
-typedef struct Fn80015728Inner {
+typedef struct BattlePendingFlagTaskAllowedInner {
     char pad_0[0x6];
     s16 type;
     char pad_8[0x48];
     u32 flags;
     char pad_54[0xE0];
     s32 state;
-} Fn80015728Inner;
+} BattlePendingFlagTaskAllowedInner;
 
-typedef struct Fn80015728Middle {
+typedef struct BattlePendingFlagTaskAllowedMiddle {
     char pad_0[0x4C];
-    Fn80015728Inner *inner;
-} Fn80015728Middle;
+    BattlePendingFlagTaskAllowedInner *inner;
+} BattlePendingFlagTaskAllowedMiddle;
 
-typedef struct Fn80015728Entry {
+typedef struct BattlePendingFlagTaskAllowedEntry {
     char pad_0[0x24];
-    Fn80015728Middle *middle;
-} Fn80015728Entry;
+    BattlePendingFlagTaskAllowedMiddle *middle;
+} BattlePendingFlagTaskAllowedEntry;
 
-typedef struct Fn80015728Globals {
+typedef struct BattlePendingFlagTaskAllowedGlobals {
     char pad_0[0x6C];
     u32 flags;
-} Fn80015728Globals;
+} BattlePendingFlagTaskAllowedGlobals;
 
-extern Fn80015728Entry *battle_character_tasks[];
-extern Fn80015728Globals battle_state;
+extern BattlePendingFlagTaskAllowedEntry *battle_character_tasks[];
+extern BattlePendingFlagTaskAllowedGlobals battle_state;
 extern s32 current_battle_phase;
 extern s16 battle_slot_wait_bits;
 
@@ -36,7 +36,7 @@ s32 battle_selector_next_usable(void);
 
 s32 battle_pending_flag_task_allowed(void) {
     s32 type;
-    Fn80015728Inner *inner;
+    BattlePendingFlagTaskAllowedInner *inner;
     signed char i;
 
     if (battle_resources_ready() == 0) {
@@ -56,7 +56,7 @@ s32 battle_pending_flag_task_allowed(void) {
     }
 
     for (i = 0; i < 12; i++) {
-        Fn80015728Entry *entry = battle_character_tasks[i];
+        BattlePendingFlagTaskAllowedEntry *entry = battle_character_tasks[i];
 
         if (entry != 0) {
             inner = entry->middle->inner;

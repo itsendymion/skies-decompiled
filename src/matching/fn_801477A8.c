@@ -3,7 +3,7 @@ typedef signed short s16;
 typedef signed int s32;
 typedef unsigned char u8;
 
-typedef struct Fn801477A8Values {
+typedef struct ShipCardApplyWeakeningValues {
     u8 pad_00[0x1C];
     s16 value_1C;
     s16 delta_1E;
@@ -41,17 +41,17 @@ typedef struct Fn801477A8Values {
     s16 delta_100;
     s16 value_102;
     s16 delta_104;
-} Fn801477A8Values;
+} ShipCardApplyWeakeningValues;
 
-typedef struct Fn801477A8Global {
+typedef struct ShipCardApplyWeakeningGlobal {
     s16 flags_00;
     s16 flags_02;
     u8 pad_04[0x1C];
-    Fn801477A8Values *values_20;
-    Fn801477A8Values *values_24;
-} Fn801477A8Global;
+    ShipCardApplyWeakeningValues *values_20;
+    ShipCardApplyWeakeningValues *values_24;
+} ShipCardApplyWeakeningGlobal;
 
-extern Fn801477A8Global *ship_battle_table;
+extern ShipCardApplyWeakeningGlobal *ship_battle_table;
 extern s8 magic_records[];
 extern const s8 ship_item_records[];
 
@@ -63,7 +63,7 @@ extern const s8 ship_item_records[];
 
 void ship_card_apply_weakening(s8 *record)
 {
-    Fn801477A8Values *values;
+    ShipCardApplyWeakeningValues *values;
     s16 *flags;
     s32 limit;
     const s8 *entry;

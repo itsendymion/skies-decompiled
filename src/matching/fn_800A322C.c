@@ -5,14 +5,14 @@ typedef unsigned short u16;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn800A322CInput {
+typedef struct EffectSpriteDrawFacingInput {
     f32 *positions;
     u8 *colors;
     s16 *rotations;
     s32 count;
-} Fn800A322CInput;
+} EffectSpriteDrawFacingInput;
 
-typedef struct Fn800A322CState {
+typedef struct EffectSpriteDrawFacingState {
     f32 width_00;
     f32 height_04;
     s16 index_08;
@@ -23,15 +23,15 @@ typedef struct Fn800A322CState {
     s16 offset_x_18;
     s16 offset_y_1A;
     void *texture_1C;
-} Fn800A322CState;
+} EffectSpriteDrawFacingState;
 
-typedef struct Fn800A322CGlobals {
+typedef struct EffectSpriteDrawFacingGlobals {
     u8 pad_00[0x1c];
     u32 field_1c;
     u32 field_20;
-} Fn800A322CGlobals;
+} EffectSpriteDrawFacingGlobals;
 
-extern Fn800A322CGlobals live_camera;
+extern EffectSpriteDrawFacingGlobals live_camera;
 extern const f32 lbl_80348DCC;
 extern const f32 lbl_80348D70;
 extern const f32 lbl_80348D88;
@@ -44,12 +44,12 @@ extern void light_bank1_to_view_space(void);
 extern void light_bank2_to_view_space(void);
 extern void render_matrix_translate(s32 matrix, f32 x, f32 y, f32 z);
 extern void render_matrix_rotate_yxz(s32 matrix, u32 x, u32 y, void *z);
-extern void battle_effect_quad_build(void *texture, s32 index, Fn800A322CInput *input,
+extern void battle_effect_quad_build(void *texture, s32 index, EffectSpriteDrawFacingInput *input,
                         s32 with_rotation, void *arg4);
 extern void render_matrix_pop(void);
 
-void effect_sprite_draw_facing(Fn800A322CState *self, f32 *position, void *arg2, void *arg3, u32 arg4, s32 arg5) {
-    Fn800A322CInput input;
+void effect_sprite_draw_facing(EffectSpriteDrawFacingState *self, f32 *position, void *arg2, void *arg3, u32 arg4, s32 arg5) {
+    EffectSpriteDrawFacingInput input;
     f32 vertices[12];
     u8 colors[16];
     s16 rotations[8];
@@ -57,7 +57,7 @@ void effect_sprite_draw_facing(Fn800A322CState *self, f32 *position, void *arg2,
     s32 i;
     u32 angle_a;
     u32 angle_b;
-    Fn800A322CInput *descriptor;
+    EffectSpriteDrawFacingInput *descriptor;
     s16 texture_index;
     f32 depth;
     f32 neg_width;

@@ -4,12 +4,12 @@ typedef unsigned short u16;
 typedef signed int s32;
 typedef float f32;
 
-typedef struct Fn80184330State {
+typedef struct PartyStatusPlaceRowsState {
     u8 pad_00[0x14];
     s32 selected_14;
     u8 pad_18[0x2C];
     s32 base_44;
-} Fn80184330State;
+} PartyStatusPlaceRowsState;
 
 extern u8 menu_screen_table[];
 extern u8 *field_menu_root;
@@ -26,12 +26,12 @@ extern void panel_record_set_animation_state(void *record, u16 field_42, u16 fie
 /* Places the menu row, selection and column markers. */
 void party_status_place_rows(void)
 {
-    Fn80184330State *state;
+    PartyStatusPlaceRowsState *state;
     u8 *global;
     int i;
     u8 *record;
 
-    state = *(Fn80184330State **)(*(u8 **)(field_menu_root + 0x24));
+    state = *(PartyStatusPlaceRowsState **)(*(u8 **)(field_menu_root + 0x24));
     global = menu_screen_table;
 
     for (i = 0; i < (s8)global[0x0C]; i++) {

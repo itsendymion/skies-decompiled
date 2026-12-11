@@ -2,25 +2,25 @@ typedef signed char s8;
 typedef signed short s16;
 typedef unsigned int u32;
 
-typedef struct Fn8006A388Inner {
+typedef struct BattleActionEffectUnless2100Inner {
     char pad_00[0x3C];
     int word_3C;
     char pad_40[4];
     s16 value_44;
-} Fn8006A388Inner;
+} BattleActionEffectUnless2100Inner;
 
-typedef struct Fn8006A388Outer {
+typedef struct BattleActionEffectUnless2100Outer {
     char pad_00[0x24];
-    Fn8006A388Inner *inner_24;
-} Fn8006A388Outer;
+    BattleActionEffectUnless2100Inner *inner_24;
+} BattleActionEffectUnless2100Outer;
 
-typedef struct Fn8006A388Record {
+typedef struct BattleActionEffectUnless2100Record {
     char pad_00[0x1C];
     u32 flags_1C;
-} Fn8006A388Record;
+} BattleActionEffectUnless2100Record;
 
-extern Fn8006A388Outer *battle_piece_tasks[];
-extern Fn8006A388Record *battle_members[];
+extern BattleActionEffectUnless2100Outer *battle_piece_tasks[];
+extern BattleActionEffectUnless2100Record *battle_members[];
 
 void battle_action_effect_unless_2100(int arg0, short index, int arg2, s8 value) {
     int slot = index;

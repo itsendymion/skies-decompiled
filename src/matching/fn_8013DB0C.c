@@ -1,7 +1,7 @@
 typedef signed int s32;
 typedef unsigned int u32;
 
-typedef struct Fn8013DB0CInput {
+typedef struct ShipItemListModeStepInput {
     u32 currentButtons;
     u32 previousButtons;
     u32 pressedButtons;
@@ -11,9 +11,9 @@ typedef struct Fn8013DB0CInput {
     u32 analogY;
     u32 triggerLeft;
     u32 triggerRight;
-} Fn8013DB0CInput;
+} ShipItemListModeStepInput;
 
-extern Fn8013DB0CInput lbl_8030A6D4[];
+extern ShipItemListModeStepInput lbl_8030A6D4[];
 extern s32 active_pad_index;
 extern void ship_item_list_mode_find_usable(s32 first, s32 second);
 
@@ -21,7 +21,7 @@ extern void ship_item_list_mode_find_usable(s32 first, s32 second);
    ship_item_list_mode_find_usable. Retail callers read ship_item_list_mode_find_usable's result from r3 as the
    return value, although this is declared void. */
 void ship_item_list_mode_step(s32 value) {
-    Fn8013DB0CInput *inputs;
+    ShipItemListModeStepInput *inputs;
     s32 direction;
     u32 flags;
 

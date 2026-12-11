@@ -2,16 +2,16 @@ typedef unsigned char u8;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn800B2EECState {
+typedef struct RadialRingBlendColourState {
     u32 flags;
     u8 pad_04[0x74];
     u8 color[4];
-} Fn800B2EECState;
+} RadialRingBlendColourState;
 
 extern const f32 lbl_80348E70;
 extern const f32 lbl_80348E9C;
 
-u32 radial_ring_blend_colour(Fn800B2EECState *state, f32 amount, u32 color, int preserve_alpha) {
+u32 radial_ring_blend_colour(RadialRingBlendColourState *state, f32 amount, u32 color, int preserve_alpha) {
     u8 *input = (u8 *)&color;
     u8 output[4];
     f32 base_a;

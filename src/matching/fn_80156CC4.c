@@ -15,13 +15,13 @@ typedef struct Vec3i {
     s32 z;
 } Vec3i;
 
-typedef struct Fn80156CC4Defaults {
+typedef struct ShipActorSampleAnimationIntoDefaults {
     Vec3f extra;
     Vec3f position;
     Vec3i rotation;
-} Fn80156CC4Defaults;
+} ShipActorSampleAnimationIntoDefaults;
 
-extern Fn80156CC4Defaults ship_animation_sample_defaults;
+extern ShipActorSampleAnimationIntoDefaults ship_animation_sample_defaults;
 
 extern u32 motion_sample_first_node(void *animation, f32 frame, Vec3f *position,
                        Vec3i *rotation, Vec3f *extra);

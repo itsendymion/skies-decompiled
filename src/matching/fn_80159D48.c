@@ -5,13 +5,13 @@ typedef unsigned char u8;
 typedef unsigned int u32;
 typedef unsigned short u16;
 
-typedef struct Fn80159D48Tables {
+typedef struct ShipCommandCardDisplayRecordTables {
     u8 pad_00[0x74];
     void *kind8_74[9];
     void *kind6_98[3];
     u8 pad_A4[0x30];
     void *fixed_D4[9];
-} Fn80159D48Tables;
+} ShipCommandCardDisplayRecordTables;
 
 extern void *ship_command_pool_head[];
 extern const u8 magic_records[];

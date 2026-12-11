@@ -4,57 +4,57 @@ typedef unsigned short u16;
 typedef unsigned char u8;
 typedef float f32;
 
-typedef struct Fn8016679CVector {
+typedef struct ActorPathAimAtEntryVector {
     f32 x;
     f32 y;
     f32 z;
-} Fn8016679CVector;
+} ActorPathAimAtEntryVector;
 
-typedef struct Fn8016679CEntry {
-    Fn8016679CVector position;
+typedef struct ActorPathAimAtEntryEntry {
+    ActorPathAimAtEntryVector position;
     u8 pad_0C[0x0C];
     f32 duration_18;
     u8 pad_1C[0x0C];
     u32 resource_28;
     u8 pad_2C[4];
-} Fn8016679CEntry;
+} ActorPathAimAtEntryEntry;
 
-typedef struct Fn8016679CCandidate {
+typedef struct ActorPathAimAtEntryCandidate {
     u8 pad_00[0x1C];
     u32 count_1C;
-    Fn8016679CEntry *entries_20;
-} Fn8016679CCandidate;
+    ActorPathAimAtEntryEntry *entries_20;
+} ActorPathAimAtEntryCandidate;
 
-typedef struct Fn8016679CState {
+typedef struct ActorPathAimAtEntryState {
     u8 pad_000[0x38];
-    Fn8016679CVector position_038;
+    ActorPathAimAtEntryVector position_038;
     u8 pad_044[0x18];
-    Fn8016679CVector output_05C;
+    ActorPathAimAtEntryVector output_05C;
     u8 pad_068[0x9C];
-    Fn8016679CVector target_104;
+    ActorPathAimAtEntryVector target_104;
     u8 pad_110[0x54];
     f32 field_164;
     u8 pad_168[0x50];
     void *resource_1B8;
-} Fn8016679CState;
+} ActorPathAimAtEntryState;
 
-typedef struct Fn8016679COwner {
+typedef struct ActorPathAimAtEntryOwner {
     u8 pad_00[8];
-    Fn8016679CState *state_08;
+    ActorPathAimAtEntryState *state_08;
     u8 pad_0C[0x0E];
     signed short index_1A;
-} Fn8016679COwner;
+} ActorPathAimAtEntryOwner;
 
-typedef struct Fn8016679CSelf {
+typedef struct ActorPathAimAtEntrySelf {
     u8 pad_000[0x1D8];
-    Fn8016679COwner *owner_1D8;
-} Fn8016679CSelf;
+    ActorPathAimAtEntryOwner *owner_1D8;
+} ActorPathAimAtEntrySelf;
 
-extern void *ground_floor_named_mesh(Fn8016679CVector *position,
+extern void *ground_floor_named_mesh(ActorPathAimAtEntryVector *position,
                          void *resource,
                          s32 limit,
                          u16 value);
-extern void direction_to_rotation(Fn8016679CVector *vector, s32 rotation[3]);
+extern void direction_to_rotation(ActorPathAimAtEntryVector *vector, s32 rotation[3]);
 extern void vector_rotate_by_angles(const void *input,
                         void *output,
                         s32 x,
@@ -64,8 +64,8 @@ extern const f32 lbl_8034AAF4;
 extern const f32 lbl_8034AAF8;
 extern f32 actor_path_aim_step[3];
 
-static inline s32 fn_8016679CHasCandidate(Fn8016679COwner *owner,
-                                          Fn8016679CCandidate *candidate) {
+static inline s32 fn_8016679CHasCandidate(ActorPathAimAtEntryOwner *owner,
+                                          ActorPathAimAtEntryCandidate *candidate) {
     if (owner != 0 && candidate != 0 && candidate->entries_20 != 0 &&
         candidate->count_1C != 0 && candidate->count_1C > owner->index_1A) {
         return 1;
@@ -73,9 +73,9 @@ static inline s32 fn_8016679CHasCandidate(Fn8016679COwner *owner,
     return 0;
 }
 
-void actor_path_aim_at_entry(Fn8016679CSelf *self, Fn8016679CCandidate *candidate) {
-    Fn8016679CState *state = self->owner_1D8->state_08;
-    Fn8016679CEntry *entry;
+void actor_path_aim_at_entry(ActorPathAimAtEntrySelf *self, ActorPathAimAtEntryCandidate *candidate) {
+    ActorPathAimAtEntryState *state = self->owner_1D8->state_08;
+    ActorPathAimAtEntryEntry *entry;
     s32 valid = fn_8016679CHasCandidate(self->owner_1D8, candidate);
 
     if (valid != 0) {
@@ -117,8 +117,8 @@ valid_candidate:
 
     {
         s32 rotation[3];
-        Fn8016679CVector transformed;
-        Fn8016679CVector delta;
+        ActorPathAimAtEntryVector transformed;
+        ActorPathAimAtEntryVector delta;
 
         if (&state->position_038 != 0 && &state->target_104 != 0) {
             delta.x = state->target_104.x - state->position_038.x;

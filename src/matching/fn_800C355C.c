@@ -1,33 +1,33 @@
 typedef signed int s32;
 typedef unsigned int u32;
 
-typedef struct Fn800C355CEntry {
+typedef struct FieldRecordModelTexturesEntry {
     void *result_00;
     u32 field_04;
-} Fn800C355CEntry;
+} FieldRecordModelTexturesEntry;
 
-typedef struct Fn800C355CList {
+typedef struct FieldRecordModelTexturesList {
     s32 count_00;
-    Fn800C355CEntry *entries_04[1];
-} Fn800C355CList;
+    FieldRecordModelTexturesEntry *entries_04[1];
+} FieldRecordModelTexturesList;
 
-typedef struct Fn800C355CBackref {
+typedef struct FieldRecordModelTexturesBackref {
     char pad_00[0x14];
-    Fn800C355CList *list_14;
-} Fn800C355CBackref;
+    FieldRecordModelTexturesList *list_14;
+} FieldRecordModelTexturesBackref;
 
 /* Returns the resource of entry `index` in backref->list_14 (or null) and
  * reports the entry's texture table (entry + 8) through `out` when its
  * count word is non-zero. */
-void *field_record_model_textures(void **out, Fn800C355CBackref *backref, s32 index) {
+void *field_record_model_textures(void **out, FieldRecordModelTexturesBackref *backref, s32 index) {
     void *result = 0;
     void *entry_out = 0;
 
     if (index >= 0) {
-        Fn800C355CList *list = backref->list_14;
+        FieldRecordModelTexturesList *list = backref->list_14;
 
         if (index <= list->count_00 - 1) {
-            Fn800C355CEntry *entry = list->entries_04[index];
+            FieldRecordModelTexturesEntry *entry = list->entries_04[index];
 
             if (entry != 0) {
                 result = entry->result_00;

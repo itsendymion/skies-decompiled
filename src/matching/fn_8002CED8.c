@@ -15,10 +15,10 @@ typedef struct {
     short delta_rx;
     short delta_ry;
     short delta_rz;
-} Obj8002CED8;
+} BattleEffectHandlerKind22Obj;
 
-extern Obj8002CED8* battle_members[];
-extern void battle_record_recompute_derived_stats(Obj8002CED8* obj);
+extern BattleEffectHandlerKind22Obj* battle_members[];
+extern void battle_record_recompute_derived_stats(BattleEffectHandlerKind22Obj* obj);
 
 /*
  * Effect handler for kind 22 of battle_effect_handlers, called by
@@ -26,8 +26,8 @@ extern void battle_record_recompute_derived_stats(Obj8002CED8* obj);
  * and recomputes the derived stats.
  */
 void battle_effect_handler_kind_22(void* unused, short index) {
-    Obj8002CED8** table;
-    Obj8002CED8* obj;
+    BattleEffectHandlerKind22Obj** table;
+    BattleEffectHandlerKind22Obj* obj;
 
     (void)unused;
 

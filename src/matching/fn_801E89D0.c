@@ -2,25 +2,25 @@ typedef signed short s16;
 typedef signed int s32;
 typedef unsigned int u32;
 
-typedef struct Fn801E89D0Sequence {
+typedef struct TexcoordTranslateNinjaTreeSequence {
     u32 value_00;
     s16 *data_04;
-} Fn801E89D0Sequence;
+} TexcoordTranslateNinjaTreeSequence;
 
-typedef struct Fn801E89D0Object Fn801E89D0Object;
+typedef struct TexcoordTranslateNinjaTreeObject TexcoordTranslateNinjaTreeObject;
 
-struct Fn801E89D0Object {
+struct TexcoordTranslateNinjaTreeObject {
     u32 flags_00;
-    Fn801E89D0Sequence *sequence_04;
+    TexcoordTranslateNinjaTreeSequence *sequence_04;
     char pad_08[0x24];
-    Fn801E89D0Object *child_2c;
-    Fn801E89D0Object *child_30;
+    TexcoordTranslateNinjaTreeObject *child_2c;
+    TexcoordTranslateNinjaTreeObject *child_30;
 };
 
 extern s32 ninja_chunk_length_words(s32 code);
 extern void fn_80232EF0(void *address, u32 length);
 
-void texcoord_translate_ninja_tree(Fn801E89D0Object *object, s32 x, s32 y) {
+void texcoord_translate_ninja_tree(TexcoordTranslateNinjaTreeObject *object, s32 x, s32 y) {
     s32 opcode;
     s16 *cursor;
     s16 overflowX, overflowY;

@@ -7,7 +7,7 @@ typedef struct {
     u32 flags_04;
     u32 flags_08;
     f32 value_0C;
-} Fn80040044State;
+} BattleEffectRenderContextInitState;
 
 extern f32 lbl_80348638;
 
@@ -16,7 +16,7 @@ extern f32 lbl_80348638;
  * effect header flags; *out receives 2 for the 0x00800000 and
  * 0x01000000 header bits.
  */
-void battle_effect_render_context_init(Fn80040044State *state, f32 value, u32 flags, u8 *out) {
+void battle_effect_render_context_init(BattleEffectRenderContextInitState *state, f32 value, u32 flags, u8 *out) {
     u32 flags_00 = state->flags_00;
     f32 zero = lbl_80348638;
 

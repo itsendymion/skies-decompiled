@@ -4,10 +4,10 @@ typedef unsigned int u32;
 typedef signed int s32;
 typedef float f32;
 
-typedef struct Fn801A21F8Payload Fn801A21F8Payload;
-typedef struct Fn801A21F8Task Fn801A21F8Task;
+typedef struct CardMenuOpenToSavePayload CardMenuOpenToSavePayload;
+typedef struct CardMenuOpenToSaveTask CardMenuOpenToSaveTask;
 
-struct Fn801A21F8Payload {
+struct CardMenuOpenToSavePayload {
     u8 field_00;
     u8 field_01;
     u8 unknown_02[0x0E];
@@ -18,26 +18,26 @@ struct Fn801A21F8Payload {
     void *slot_20C[16];
 };
 
-struct Fn801A21F8Task {
+struct CardMenuOpenToSaveTask {
     u8 unknown_00[0x19];
     u8 state_19;
     u8 unknown_1A[6];
     f32 value_20;
-    Fn801A21F8Payload *payload_24;
+    CardMenuOpenToSavePayload *payload_24;
 };
 
 extern u32 card_menu_result;
 extern const f32 lbl_8034B658;
 
-extern void card_menu_task(Fn801A21F8Task *task);
-extern Fn801A21F8Task *task_create_after_parent(
-    Fn801A21F8Task *parent,
-    void (*callback)(Fn801A21F8Task *task)
+extern void card_menu_task(CardMenuOpenToSaveTask *task);
+extern CardMenuOpenToSaveTask *task_create_after_parent(
+    CardMenuOpenToSaveTask *parent,
+    void (*callback)(CardMenuOpenToSaveTask *task)
 );
-extern Fn801A21F8Payload *arena_allocate_counted_flagged_list0(s32 count, s32 size);
+extern CardMenuOpenToSavePayload *arena_allocate_counted_flagged_list0(s32 count, s32 size);
 
-Fn801A21F8Task *card_menu_open_to_save(Fn801A21F8Task *parent, u16 value_10) {
-    Fn801A21F8Task *task;
+CardMenuOpenToSaveTask *card_menu_open_to_save(CardMenuOpenToSaveTask *parent, u16 value_10) {
+    CardMenuOpenToSaveTask *task;
 
     card_menu_result = 0;
     task = task_create_after_parent(parent, card_menu_task);

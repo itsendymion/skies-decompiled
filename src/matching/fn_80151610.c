@@ -2,12 +2,12 @@ typedef signed int s32;
 typedef unsigned char u8;
 typedef float f32;
 
-typedef struct Fn80151610Params {
+typedef struct ShipCameraClampParameterBanksParams {
     s32 phase_00;
     u8 pad_04[0x30];
     f32 values_34[2][12];
     f32 limits_94[2][2][12];
-} Fn80151610Params;
+} ShipCameraClampParameterBanksParams;
 
 static inline void clamp_parameters(f32 *value, f32 *lower, f32 *upper)
 {
@@ -25,7 +25,7 @@ static inline void clamp_parameters(f32 *value, f32 *lower, f32 *upper)
 
 /* Clamps the first parameter bank (and, when requested, the second) into its lower/upper limits and keeps
  * the phase word in 0..1. */
-static inline void clamp_parameter_banks(Fn80151610Params *params, int update_second)
+static inline void clamp_parameter_banks(ShipCameraClampParameterBanksParams *params, int update_second)
 {
     {
         f32 *value = params->values_34[0];
@@ -52,7 +52,7 @@ static inline void clamp_parameter_banks(Fn80151610Params *params, int update_se
     }
 }
 
-void ship_camera_clamp_parameter_banks(Fn80151610Params *params, int update_second)
+void ship_camera_clamp_parameter_banks(ShipCameraClampParameterBanksParams *params, int update_second)
 {
     clamp_parameter_banks(params, update_second);
 }

@@ -1,20 +1,20 @@
 typedef unsigned int u32;
 
-typedef struct Fn802982F0LinkedObject {
+typedef struct RenderTextureFindRecordByKeyLinkedObject {
     void *owner;
-} Fn802982F0LinkedObject;
+} RenderTextureFindRecordByKeyLinkedObject;
 
-typedef struct Fn802982F0Record {
+typedef struct RenderTextureFindRecordByKeyRecord {
     u32 field00;
     u32 field04;
     u32 key;
-    Fn802982F0LinkedObject *object;
+    RenderTextureFindRecordByKeyLinkedObject *object;
     u32 field10;
     u32 field14;
-} Fn802982F0Record;
+} RenderTextureFindRecordByKeyRecord;
 
 extern int texture_record_count;
-extern Fn802982F0Record *texture_record_table;
+extern RenderTextureFindRecordByKeyRecord *texture_record_table;
 
 int render_texture_find_record_by_key(void *owner) {
     int i;

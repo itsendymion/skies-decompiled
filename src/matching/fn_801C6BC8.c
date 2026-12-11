@@ -1,10 +1,10 @@
 typedef int s32;
 
-typedef struct Fn801C6BC8Entry {
+typedef struct LoaderStartSteppedEntry {
     s32 state;
     char pad_04[0x80];
-    struct Fn801C6BC8Entry *next_84;
-} Fn801C6BC8Entry;
+    struct LoaderStartSteppedEntry *next_84;
+} LoaderStartSteppedEntry;
 
 typedef struct EntryStateSnapshot {
     s32 initial;
@@ -12,12 +12,12 @@ typedef struct EntryStateSnapshot {
 
 __declspec(section ".sdata2") extern const char lbl_8034BC14[];
 extern const char lbl_802C3B70[];
-extern Fn801C6BC8Entry *loader_list;
+extern LoaderStartSteppedEntry *loader_list;
 extern void boot_report_fatal_error(const char *file, s32 line, const char *message, ...);
 
 #pragma optimize_for_size on
-s32 loader_start_stepped(Fn801C6BC8Entry *entry) {
-    Fn801C6BC8Entry *current;
+s32 loader_start_stepped(LoaderStartSteppedEntry *entry) {
+    LoaderStartSteppedEntry *current;
     EntryStateSnapshot state;
 
     state.initial = entry->state;

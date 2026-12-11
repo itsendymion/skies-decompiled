@@ -4,7 +4,7 @@ typedef signed short s16;
 typedef unsigned int u32;
 typedef signed int s32;
 
-typedef struct Fn8006A3E4Actor {
+typedef struct BattleActionRollThreeStatusEffectsActor {
     u8 pad_00[0x1C];
     u32 flags_1C;
     u8 pad_20[0x20];
@@ -18,57 +18,57 @@ typedef struct Fn8006A3E4Actor {
     s16 attack_82;
     u8 pad_84[0x14];
     s16 defense_98;
-} Fn8006A3E4Actor;
+} BattleActionRollThreeStatusEffectsActor;
 
-typedef struct Fn8006A3E4Result {
+typedef struct BattleActionRollThreeStatusEffectsResult {
     u8 pad_00[0x44];
     s16 value_44;
     s16 first_46;
     s16 second_48;
     s16 third_4A;
-} Fn8006A3E4Result;
+} BattleActionRollThreeStatusEffectsResult;
 
-typedef struct Fn8006A3E4Object {
+typedef struct BattleActionRollThreeStatusEffectsObject {
     u8 pad_00[0x24];
-    Fn8006A3E4Result *result_24;
-} Fn8006A3E4Object;
+    BattleActionRollThreeStatusEffectsResult *result_24;
+} BattleActionRollThreeStatusEffectsObject;
 
-typedef struct Fn8006A3E4Slot {
+typedef struct BattleActionRollThreeStatusEffectsSlot {
     u8 pad_00[0x06];
     s16 resource_06;
     u8 pad_08[0x18];
-} Fn8006A3E4Slot;
+} BattleActionRollThreeStatusEffectsSlot;
 
-typedef struct Fn8006A3E4Weapon {
+typedef struct BattleActionRollThreeStatusEffectsWeapon {
     u8 pad_00[0x20];
     u8 element_20;
     u8 pad_21[0x0F];
-} Fn8006A3E4Weapon;
+} BattleActionRollThreeStatusEffectsWeapon;
 
-typedef struct Fn8006A3E4Item {
+typedef struct BattleActionRollThreeStatusEffectsItem {
     u8 pad_00[0x22];
     s16 element_22;
-} Fn8006A3E4Item;
+} BattleActionRollThreeStatusEffectsItem;
 
-typedef struct Fn8006A3E4Resource {
+typedef struct BattleActionRollThreeStatusEffectsResource {
     u8 pad_00[0x1E];
     s8 attack_index_1E;
     s8 defense_index_1F;
     u8 pad_20[0x01];
     u8 element_21;
     u8 pad_22[0x02];
-} Fn8006A3E4Resource;
+} BattleActionRollThreeStatusEffectsResource;
 
-extern Fn8006A3E4Actor *battle_members[];
-extern Fn8006A3E4Object *battle_piece_tasks[];
-extern Fn8006A3E4Slot battle_command_records[];
-extern Fn8006A3E4Weapon magic_records[];
-extern Fn8006A3E4Item item_records[];
-extern Fn8006A3E4Resource enemy_moves[];
+extern BattleActionRollThreeStatusEffectsActor *battle_members[];
+extern BattleActionRollThreeStatusEffectsObject *battle_piece_tasks[];
+extern BattleActionRollThreeStatusEffectsSlot battle_command_records[];
+extern BattleActionRollThreeStatusEffectsWeapon magic_records[];
+extern BattleActionRollThreeStatusEffectsItem item_records[];
+extern BattleActionRollThreeStatusEffectsResource enemy_moves[];
 
 extern s32 battle_roll_success_scaled(s16 attack, s16 defense, s8 skill, s8 element);
 
-static inline void fn_8006A3E4_stat(s16 *stat, Fn8006A3E4Actor *actor, s32 index)
+static inline void fn_8006A3E4_stat(s16 *stat, BattleActionRollThreeStatusEffectsActor *actor, s32 index)
 {
     if (index < 0x10) {
         *stat = actor->stats_80[index];
@@ -79,12 +79,12 @@ static inline void fn_8006A3E4_stat(s16 *stat, Fn8006A3E4Actor *actor, s32 index
 
 void battle_action_roll_three_status_effects(s16 source, s16 target, s32 kind, s8 flag)
 {
-    Fn8006A3E4Actor *attacker;
-    Fn8006A3E4Actor *defender;
+    BattleActionRollThreeStatusEffectsActor *attacker;
+    BattleActionRollThreeStatusEffectsActor *defender;
     s16 attack;
     s16 defense;
     s8 element;
-    Fn8006A3E4Result *result;
+    BattleActionRollThreeStatusEffectsResult *result;
 
     attacker = battle_members[source];
     defender = battle_members[target];
@@ -92,14 +92,14 @@ void battle_action_roll_three_status_effects(s16 source, s16 target, s32 kind, s
     case 1:
         if (source < 4) {
             s32 index = battle_command_records[source].resource_06;
-            Fn8006A3E4Weapon *weapon = magic_records + index;
+            BattleActionRollThreeStatusEffectsWeapon *weapon = magic_records + index;
 
             attack = attacker->attack_82;
             defense = defender->defense_98;
             element = (s8)weapon->element_20;
         } else {
             s32 index = battle_command_records[source].resource_06;
-            Fn8006A3E4Resource *resource = enemy_moves + index;
+            BattleActionRollThreeStatusEffectsResource *resource = enemy_moves + index;
 
             fn_8006A3E4_stat(&attack, attacker, resource->attack_index_1E);
             fn_8006A3E4_stat(&defense, defender, resource->defense_index_1F);
@@ -108,7 +108,7 @@ void battle_action_roll_three_status_effects(s16 source, s16 target, s32 kind, s
         break;
     case 4: {
         s32 index = battle_command_records[source].resource_06 - 0xF0;
-        Fn8006A3E4Item *item = item_records + index;
+        BattleActionRollThreeStatusEffectsItem *item = item_records + index;
 
         attack = 1;
         defense = 1;
@@ -117,7 +117,7 @@ void battle_action_roll_three_status_effects(s16 source, s16 target, s32 kind, s
     }
     case 5: {
         s16 index = battle_command_records[source].resource_06 + 0x24;
-        Fn8006A3E4Resource *resource = enemy_moves + index;
+        BattleActionRollThreeStatusEffectsResource *resource = enemy_moves + index;
 
         fn_8006A3E4_stat(&attack, attacker, resource->attack_index_1E);
         fn_8006A3E4_stat(&defense, defender, resource->defense_index_1F);

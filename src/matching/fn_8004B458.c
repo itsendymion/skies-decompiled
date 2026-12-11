@@ -9,7 +9,7 @@ typedef struct Vec3f {
     f32 z;
 } Vec3f;
 
-typedef struct Fn8004B458State {
+typedef struct BattleTrailCopyTaskState {
     s16 count_00;
     s16 limit_02;
     s16 duration_04;
@@ -27,9 +27,9 @@ typedef struct Fn8004B458State {
     f32 value_40;
     s16 index_44;
     u8 pad_46[2];
-} Fn8004B458State;
+} BattleTrailCopyTaskState;
 
-typedef struct Fn8004B458Payload {
+typedef struct BattleTrailCopyTaskPayload {
     void *resource_00;
     u8 pad_04[4];
     void *resource_08;
@@ -42,22 +42,22 @@ typedef struct Fn8004B458Payload {
     u8 pad_28[0x1C];
     u8 active_44;
     u8 pad_45[7];
-    Fn8004B458State *state_4C;
+    BattleTrailCopyTaskState *state_4C;
     u32 resource_50;
     u32 resource_54;
-} Fn8004B458Payload;
+} BattleTrailCopyTaskPayload;
 
-typedef struct Fn8004B458Node {
+typedef struct BattleTrailCopyTaskNode {
     u8 pad_00[0x18];
     u8 flags_18;
     u8 state_19;
     u8 pad_1A[0xA];
-    Fn8004B458Payload *payload_24;
-} Fn8004B458Node;
+    BattleTrailCopyTaskPayload *payload_24;
+} BattleTrailCopyTaskNode;
 
-typedef struct Fn8004B458Context {
+typedef struct BattleTrailCopyTaskContext {
     u32 words[10];
-} Fn8004B458Context;
+} BattleTrailCopyTaskContext;
 
 extern f32 lbl_80348698;
 extern f32 lbl_8034869C;
@@ -69,11 +69,11 @@ extern void arena_free_list0_clone(void *resource);
 extern void battle_character_aim_at_last_node(Vec3f *out, Vec3f *in, void *flags);
 extern void battle_object_local_to_world(Vec3f *out, Vec3f *in, void *flags);
 extern int battle_effect_flags_to_render_mode(u32 flags);
-extern void battle_effect_draw_quad(int enabled, Fn8004B458Payload *payload, s16 index, f32 amount,
+extern void battle_effect_draw_quad(int enabled, BattleTrailCopyTaskPayload *payload, s16 index, f32 amount,
                         void *resource, s16 value, int mode);
-extern void battle_model_reference_draw_blended(Fn8004B458Payload *payload, s16 index, void *resource, void *object,
+extern void battle_model_reference_draw_blended(BattleTrailCopyTaskPayload *payload, s16 index, void *resource, void *object,
                         void *handle, f32 amount);
-extern void battle_model_reference_draw_with_motion(Fn8004B458Payload *payload, s16 index, void *resource, void *object,
+extern void battle_model_reference_draw_with_motion(BattleTrailCopyTaskPayload *payload, s16 index, void *resource, void *object,
                         f32 amount);
 extern void draw_context_init_default(void *matrix);
 extern int draw_context_push(void *matrix);
@@ -84,16 +84,16 @@ extern void battle_vector_copy(Vec3f *source, Vec3f *destination);
 extern void battle_effect_render_context_init(void *state, f32 value, u32 flags, u8 *out);
 extern int battle_command_task_abort_check(void *object, u8 *state);
 
-typedef struct Fn8004B458Globals {
+typedef struct BattleTrailCopyTaskGlobals {
     u8 pad_00[0x1C4];
     u32 active_count_1C4;
-} Fn8004B458Globals;
+} BattleTrailCopyTaskGlobals;
 
-extern Fn8004B458Globals battle_state;
+extern BattleTrailCopyTaskGlobals battle_state;
 
-void battle_trail_copy_task(Fn8004B458Node *node) {
-    Fn8004B458Payload *payload = node->payload_24;
-    Fn8004B458State *state = payload->state_4C;
+void battle_trail_copy_task(BattleTrailCopyTaskNode *node) {
+    BattleTrailCopyTaskPayload *payload = node->payload_24;
+    BattleTrailCopyTaskState *state = payload->state_4C;
 
     switch (node->state_19) {
     case 0:
@@ -152,7 +152,7 @@ void battle_trail_copy_task(Fn8004B458Node *node) {
             battle_effect_draw_quad(enabled, payload, state->index_3C, amount, state->resource_10,
                         state->index_44, mode);
         } else {
-            Fn8004B458Context context;
+            BattleTrailCopyTaskContext context;
             u8 old_active;
             f32 amount;
             draw_context_init_default(&context);

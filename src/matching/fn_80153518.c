@@ -1,15 +1,15 @@
 typedef signed int s32;
 typedef unsigned char u8;
 
-typedef struct Fn80153518Loader {
+typedef struct ShipModelLoaderStartLoader {
     s32 id_00;
     s32 active_04;
     s32 handle_08;
     char name_0C[0x40];
     void *result_4C;
-} Fn80153518Loader;
+} ShipModelLoaderStartLoader;
 
-extern Fn80153518Loader ship_file_loader;
+extern ShipModelLoaderStartLoader ship_file_loader;
 extern char ship_model_path_prefix[];
 
 extern void *field_index_spawned_object(s32 id);

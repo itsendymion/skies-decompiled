@@ -2,10 +2,10 @@ typedef int s32;
 typedef unsigned int u32;
 typedef unsigned short u16;
 
-typedef struct Fn801FED58State {
+typedef struct ScriptCmdRouteTransitionWaitState {
     char pad_0[0x1c];
     u32 cursor;
-} Fn801FED58State;
+} ScriptCmdRouteTransitionWaitState;
 
 extern s32 save_requested;
 extern void route_transition_request(u32 value);
@@ -16,7 +16,7 @@ extern void route_transition_request(u32 value);
  * Requests the route transition (route_transition_request -> save_requested = 1) and blocks
  * until save_requested returns to 0.
  */
-s32 script_cmd_route_transition_wait(u32 flags, Fn801FED58State *state) {
+s32 script_cmd_route_transition_wait(u32 flags, ScriptCmdRouteTransitionWaitState *state) {
     u16 masked_flags;
     u32 value;
 

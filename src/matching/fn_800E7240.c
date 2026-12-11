@@ -6,15 +6,15 @@ typedef unsigned short u16;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn800E7240Stats {
+typedef struct BattleResultsAdvanceLevelUpQueueStats {
     s8 job_00;
     u8 bonus_01;
     u8 pad_02[2];
     s32 exp_04;
     s32 next_08;
-} Fn800E7240Stats;
+} BattleResultsAdvanceLevelUpQueueStats;
 
-typedef struct Fn800E7240Record {
+typedef struct BattleResultsAdvanceLevelUpQueueRecord {
     s16 flags_00;
     u8 pad_02[2];
     u32 value_04;
@@ -24,32 +24,32 @@ typedef struct Fn800E7240Record {
     s16 field_12;
     s16 field_14;
     s16 field_16;
-} Fn800E7240Record;
+} BattleResultsAdvanceLevelUpQueueRecord;
 
-typedef struct Fn800E7240Object {
+typedef struct BattleResultsAdvanceLevelUpQueueObject {
     u8 pad_00[4];
     f32 x_04;
     f32 y_08;
     u8 pad_0C[0x60];
-} Fn800E7240Object;
+} BattleResultsAdvanceLevelUpQueueObject;
 
-typedef struct Fn800E7240Queue {
+typedef struct BattleResultsAdvanceLevelUpQueueQueue {
     s16 busy_00[2];
     u8 pad_04[4];
     s8 shift_08;
     s8 slots_09[99];
     s8 current_6C[2];
-} Fn800E7240Queue;
+} BattleResultsAdvanceLevelUpQueueQueue;
 
-typedef struct Fn800E7240Entry {
+typedef struct BattleResultsAdvanceLevelUpQueueEntry {
     s16 side_00;
     s8 shown_02[2];
     s16 kind_04[2];
     s16 index_08[2];
     f32 value_0C[2];
-} Fn800E7240Entry;
+} BattleResultsAdvanceLevelUpQueueEntry;
 
-typedef struct Fn800E7240State {
+typedef struct BattleResultsAdvanceLevelUpQueueState {
     u8 pad_00[4];
     u32 phase_04;
     u8 pad_08[4];
@@ -58,19 +58,19 @@ typedef struct Fn800E7240State {
     s8 levels_34[4];
     s8 pending_38[4];
     u8 pad_3C[0x14];
-    Fn800E7240Stats stats_50[4];
+    BattleResultsAdvanceLevelUpQueueStats stats_50[4];
     u8 pad_80[0x2C8];
     f32 first_348[4];
     f32 second_358[4];
     u8 pad_368[8];
-    Fn800E7240Record records_370[21];
+    BattleResultsAdvanceLevelUpQueueRecord records_370[21];
     u8 pad_568[0x18];
-    Fn800E7240Object objects_580[0x16];
-    Fn800E7240Queue queues_EC8[4];
-    Fn800E7240Entry entries_1080[4];
-} Fn800E7240State;
+    BattleResultsAdvanceLevelUpQueueObject objects_580[0x16];
+    BattleResultsAdvanceLevelUpQueueQueue queues_EC8[4];
+    BattleResultsAdvanceLevelUpQueueEntry entries_1080[4];
+} BattleResultsAdvanceLevelUpQueueState;
 
-extern Fn800E7240State *battle_results_state;
+extern BattleResultsAdvanceLevelUpQueueState *battle_results_state;
 extern const f32 lbl_80349778;
 extern const f32 lbl_80349780;
 extern const f32 lbl_803497A0;
@@ -82,7 +82,7 @@ extern void panel_record_set_animation_state(void *record, u16 duration, u16 sel
 static inline void move_object(s32 index, f32 x, f32 y, f32 target_x, f32 target_y, u16 length,
                                u16 which)
 {
-    Fn800E7240Object *object;
+    BattleResultsAdvanceLevelUpQueueObject *object;
 
     object = &battle_results_state->objects_580[index];
     object->x_04 = x;
@@ -91,7 +91,7 @@ static inline void move_object(s32 index, f32 x, f32 y, f32 target_x, f32 target
     panel_record_set_animation_state(object, 0xF, which);
 }
 
-static inline void reset_record(Fn800E7240Record *record, u32 value, u32 last)
+static inline void reset_record(BattleResultsAdvanceLevelUpQueueRecord *record, u32 value, u32 last)
 {
     record->field_10 = 1;
     record->field_16 = 0;
@@ -107,7 +107,7 @@ static inline void reset_record(Fn800E7240Record *record, u32 value, u32 last)
 static inline void push_level(s32 i, s16 slot, s32 member)
 {
     s32 k;
-    Fn800E7240Entry *entry;
+    BattleResultsAdvanceLevelUpQueueEntry *entry;
 
     entry = &battle_results_state->entries_1080[i];
     entry->value_0C[entry->side_00] = battle_results_state->second_358[i];

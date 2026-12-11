@@ -3,16 +3,16 @@ typedef unsigned int u32;
 typedef unsigned short u16;
 typedef float f32;
 
-typedef struct fn_800D1028_Data {
+typedef struct FieldShipMotionInitData {
     u16 field_00;
     char pad_02[0x6];
     f32 field_08;
     f32 field_0C;
     f32 field_10;
     f32 field_14;
-} fn_800D1028_Data;
+} FieldShipMotionInitData;
 
-typedef struct fn_800D1028_Obj {
+typedef struct FieldShipMotionInitObj {
     char pad_000[0x38];
     f32 field_038;
     f32 field_03C;
@@ -36,8 +36,8 @@ typedef struct fn_800D1028_Obj {
     char pad_168[0x4];
     u16 field_16C;
     char pad_16E[0xEE];
-    fn_800D1028_Data *field_25C;
-} fn_800D1028_Obj;
+    FieldShipMotionInitData *field_25C;
+} FieldShipMotionInitObj;
 
 static const f32 lbl_803492F8 = 0.3f;
 static const f32 lbl_803492FC = 1.0f;
@@ -45,14 +45,14 @@ static const f32 lbl_80349310 = 0.0f;
 static const f32 lbl_80349350 = 4.0f;
 
 extern u32 angle_ease_toward(s32 arg0, f32 arg1, u32 arg2);
-extern void actor_entry_table_update(fn_800D1028_Obj *obj);
-extern void actor_entry_table_draw(fn_800D1028_Obj *obj);
+extern void actor_entry_table_update(FieldShipMotionInitObj *obj);
+extern void actor_entry_table_draw(FieldShipMotionInitObj *obj);
 extern f32 angle_sine_16bit(s32 angle);
 
-int field_ship_motion_init(fn_800D1028_Obj *obj) {
+int field_ship_motion_init(FieldShipMotionInitObj *obj) {
     u32 saved_048;
     u32 angle;
-    fn_800D1028_Data *data;
+    FieldShipMotionInitData *data;
     f32 zero;
     f32 value;
 

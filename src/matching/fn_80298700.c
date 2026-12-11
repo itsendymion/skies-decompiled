@@ -3,11 +3,11 @@ typedef unsigned char u8;
 typedef struct {
     u8 pad_0[0xC];
     u8 *field_C;
-} Unk80298700;
+} RenderTextureFreeSlotImageUnk;
 
 int render_texture_free_image(void *arg0);
 
-int render_texture_free_slot_image(Unk80298700 *arg0) {
+int render_texture_free_slot_image(RenderTextureFreeSlotImageUnk *arg0) {
     int ret;
     int result;
 

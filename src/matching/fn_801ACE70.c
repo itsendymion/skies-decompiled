@@ -3,13 +3,13 @@ typedef unsigned short u16;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn801ACE70Payload24 {
+typedef struct ShopEquipmentComparisonTaskPayload24 {
     u8 mode;
     u8 pad_01[0x0f];
     u32 field_10;
-} Fn801ACE70Payload24;
+} ShopEquipmentComparisonTaskPayload24;
 
-typedef struct Fn801ACE70Payload28 {
+typedef struct ShopEquipmentComparisonTaskPayload28 {
     f32 field_00;
     u8 pad_04[0x20];
     f32 field_24;
@@ -17,30 +17,30 @@ typedef struct Fn801ACE70Payload28 {
     f32 field_34;
     u8 pad_38[0x1c];
     u16 field_54;
-} Fn801ACE70Payload28;
+} ShopEquipmentComparisonTaskPayload28;
 
-typedef struct Fn801ACE70Object {
+typedef struct ShopEquipmentComparisonTaskObject {
     u8 pad_00[0x18];
     u8 flags_18;
     u8 state_19;
     u8 pad_1a[0x0a];
-    Fn801ACE70Payload24 *payload_24;
-    Fn801ACE70Payload28 *payload_28;
-    Fn801ACE70Payload28 *payload_2c;
-} Fn801ACE70Object;
+    ShopEquipmentComparisonTaskPayload24 *payload_24;
+    ShopEquipmentComparisonTaskPayload28 *payload_28;
+    ShopEquipmentComparisonTaskPayload28 *payload_2c;
+} ShopEquipmentComparisonTaskObject;
 
-typedef struct Fn801ACE70TableEntry {
+typedef struct ShopEquipmentComparisonTaskTableEntry {
     void *field_00;
     void *field_04;
-} Fn801ACE70TableEntry;
+} ShopEquipmentComparisonTaskTableEntry;
 
 extern char lbl_803082D0[];
-extern Fn801ACE70TableEntry lbl_802B7B64[];
-extern Fn801ACE70TableEntry lbl_802B7B94[];
+extern ShopEquipmentComparisonTaskTableEntry lbl_802B7B64[];
+extern ShopEquipmentComparisonTaskTableEntry lbl_802B7B94[];
 extern const f32 lbl_8034B878;
 
-extern void panel_record_step(Fn801ACE70Payload28 *payload);
-extern void panel_record_update_corners(Fn801ACE70Payload28 *payload);
+extern void panel_record_step(ShopEquipmentComparisonTaskPayload28 *payload);
+extern void panel_record_update_corners(ShopEquipmentComparisonTaskPayload28 *payload);
 extern void menu_sprites_draw_run(
     void *arg0,
     void *arg1,
@@ -53,13 +53,13 @@ extern f32 text_style_get_depth(void);
 extern void text_style_set_depth(f32 value);
 extern void text_colour_stack_pop(int amount);
 extern void text_colour_stack_push(void);
-extern void shop_draw_equipment_comparison(Fn801ACE70Object *self);
+extern void shop_draw_equipment_comparison(ShopEquipmentComparisonTaskObject *self);
 extern int menu_input_fires(void *manager, int slot);
 extern void menu_sound_play(int index);
 extern void panel_record_empty_stub(void);
 
-void shop_equipment_comparison_task(Fn801ACE70Object *self) {
-    Fn801ACE70Payload28 *payload;
+void shop_equipment_comparison_task(ShopEquipmentComparisonTaskObject *self) {
+    ShopEquipmentComparisonTaskPayload28 *payload;
     f32 saved;
 
     switch (self->state_19) {

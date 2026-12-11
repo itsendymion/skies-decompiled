@@ -4,7 +4,7 @@ typedef unsigned int u32;
 typedef unsigned char u8;
 typedef float f32;
 
-typedef struct Fn8018EECCPanel {
+typedef struct CrewStatPanelDrawPanel {
     u8 pad_00[0x2C];
     f32 x_2C;
     f32 y_30;
@@ -19,26 +19,26 @@ typedef struct Fn8018EECCPanel {
     f32 offset_8C;
     f32 amount_90;
     u8 pad_94[0x28];
-    struct Fn8018EECCOwner *owner_BC;
-} Fn8018EECCPanel;
+    struct CrewStatPanelDrawOwner *owner_BC;
+} CrewStatPanelDrawPanel;
 
-typedef struct Fn8018EECCOwner {
+typedef struct CrewStatPanelDrawOwner {
     u8 pad_00[0x8];
     void *table_08;
-} Fn8018EECCOwner;
+} CrewStatPanelDrawOwner;
 
-typedef struct Fn8018EECCResource {
+typedef struct CrewStatPanelDrawResource {
     u8 pad_00[0x14];
     f32 x_14;
     f32 y_18;
-} Fn8018EECCResource;
+} CrewStatPanelDrawResource;
 
 extern void *field_menu_sprites3;
 extern const f32 lbl_8034B440;
 extern const f32 lbl_8034B444;
 
-extern Fn8018EECCResource *sprite_file_find_group(void *pool, s32 index);
-extern void sprite_group_emit_menu_fourth(Fn8018EECCResource *resource, f32 depth, f32 scale, void *arg0, void *arg1,
+extern CrewStatPanelDrawResource *sprite_file_find_group(void *pool, s32 index);
+extern void sprite_group_emit_menu_fourth(CrewStatPanelDrawResource *resource, f32 depth, f32 scale, void *arg0, void *arg1,
                         f32 factor, f32 amount);
 extern void menu_draw_eight_digit_number(f32 x, f32 y, f32 depth, s32 value, u32 color, s32 flag);
 extern s32 field_menu_crew_member_value(void *table, s32 index);
@@ -48,9 +48,9 @@ extern void text_colour_stack_push(void);
 extern void text_style_set_colour(u32 color);
 extern void text_colour_stack_pop(int amount);
 
-void crew_stat_panel_draw(Fn8018EECCPanel *panel) {
+void crew_stat_panel_draw(CrewStatPanelDrawPanel *panel) {
     void *table;
-    Fn8018EECCResource *resource;
+    CrewStatPanelDrawResource *resource;
     s16 x;
     s16 y;
     f32 depth;

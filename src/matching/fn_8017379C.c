@@ -3,40 +3,40 @@ typedef signed char s8;
 typedef unsigned char u8;
 typedef unsigned int u32;
 
-typedef struct Fn8017379CPair {
+typedef struct ConfirmScreenSetupSkillTablePair {
     s32 first;
     s32 second;
-} Fn8017379CPair;
+} ConfirmScreenSetupSkillTablePair;
 
-typedef struct Fn8017379CSelection {
+typedef struct ConfirmScreenSetupSkillTableSelection {
     u8 pad_00[0x4];
     s32 index_04;
     u8 pad_08[0x4];
     u32 mask_0C;
     u8 pad_10[0x3C];
     s32 field_4C;
-} Fn8017379CSelection;
+} ConfirmScreenSetupSkillTableSelection;
 
 extern u8 menu_screen_table[];
 extern u8 *field_menu_root;
 
 extern int flag_40f_test(s8 selector);
 extern int flag_425_test(s8 selector);
-extern void field_menu_store_table_cell(Fn8017379CPair *base, s32 row, s32 column, s32 value);
-extern void skill_table_copy_pairs(void *state, Fn8017379CPair *source);
+extern void field_menu_store_table_cell(ConfirmScreenSetupSkillTablePair *base, s32 row, s32 column, s32 value);
+extern void skill_table_copy_pairs(void *state, ConfirmScreenSetupSkillTablePair *source);
 extern void menu_record_set_five_flags(void *selection, s8 a, s8 b, s8 c, s8 d, s8 e);
 
 void confirm_screen_setup_skill_table(void)
 {
-    Fn8017379CPair table[11];
-    Fn8017379CSelection *selection;
+    ConfirmScreenSetupSkillTablePair table[11];
+    ConfirmScreenSetupSkillTableSelection *selection;
     void *state;
     s32 row;
     s32 column;
     s32 selector;
     s32 bit;
 
-    selection = **(Fn8017379CSelection ***)(field_menu_root + 0x24);
+    selection = **(ConfirmScreenSetupSkillTableSelection ***)(field_menu_root + 0x24);
     state = *(void **)(*(u8 **)(menu_screen_table + 0x218) + 0x24);
     state = *(void **)((u8 *)state + 0xBC);
 

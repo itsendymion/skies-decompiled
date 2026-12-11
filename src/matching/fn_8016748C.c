@@ -1,32 +1,32 @@
 typedef unsigned char u8;
 typedef unsigned int u32;
 
-typedef struct Fn8016748CEntry {
+typedef struct ActorChainFindTextureNameEntry {
     const char *name;
     u32 value_04;
     u32 value_08;
-} Fn8016748CEntry;
+} ActorChainFindTextureNameEntry;
 
-typedef struct Fn8016748CTable {
-    Fn8016748CEntry *entries;
+typedef struct ActorChainFindTextureNameTable {
+    ActorChainFindTextureNameEntry *entries;
     u32 count;
-} Fn8016748CTable;
+} ActorChainFindTextureNameTable;
 
-typedef struct Fn8016748CNode {
+typedef struct ActorChainFindTextureNameNode {
     u8 pad_000[0x100];
-    Fn8016748CTable *table_100;
+    ActorChainFindTextureNameTable *table_100;
     u8 pad_104[0xCC];
-    struct Fn8016748CNode *next_1D0;
-} Fn8016748CNode;
+    struct ActorChainFindTextureNameNode *next_1D0;
+} ActorChainFindTextureNameNode;
 
 extern unsigned int strlen(const char *string);
 extern int fn_8025EF48(const char *left, const char *right, u32 count);
 
-Fn8016748CEntry *actor_chain_find_texture_name(Fn8016748CNode *root, const char **key)
+ActorChainFindTextureNameEntry *actor_chain_find_texture_name(ActorChainFindTextureNameNode *root, const char **key)
 {
     u32 index;
-    Fn8016748CNode *node;
-    Fn8016748CEntry *entry;
+    ActorChainFindTextureNameNode *node;
+    ActorChainFindTextureNameEntry *entry;
 
     for (index = 0; index < root->table_100->count; index++) {
         entry = &root->table_100->entries[index];

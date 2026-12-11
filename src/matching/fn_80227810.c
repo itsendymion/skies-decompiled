@@ -3,45 +3,45 @@ typedef signed int s32;
 typedef unsigned char u8;
 typedef unsigned int u32;
 
-typedef struct Fn80227810Resource {
+typedef struct TextureCacheRegisterListResource {
     u8 pad_00[0x0C];
-    struct Fn80227810Owner *owner_0C;
+    struct TextureCacheRegisterListOwner *owner_0C;
     s32 count_10;
-} Fn80227810Resource;
+} TextureCacheRegisterListResource;
 
-typedef struct Fn80227810Owner {
+typedef struct TextureCacheRegisterListOwner {
     u8 pad_00[0x44];
     s32 count_44;
     u8 pad_48[0x0C];
     u32 size_54;
-} Fn80227810Owner;
+} TextureCacheRegisterListOwner;
 
-typedef struct Fn80227810Entry {
+typedef struct TextureCacheRegisterListEntry {
     char *name_00;
     void *field_04;
-    Fn80227810Resource *resource_08;
-} Fn80227810Entry;
+    TextureCacheRegisterListResource *resource_08;
+} TextureCacheRegisterListEntry;
 
-typedef struct Fn80227810Table {
-    Fn80227810Entry *entries_00;
+typedef struct TextureCacheRegisterListTable {
+    TextureCacheRegisterListEntry *entries_00;
     u32 count_04;
-} Fn80227810Table;
+} TextureCacheRegisterListTable;
 
-typedef struct Fn80227810Image {
+typedef struct TextureCacheRegisterListImage {
     s8 name_00[0x20];
-    Fn80227810Entry entry_20;
-} Fn80227810Image;
+    TextureCacheRegisterListEntry entry_20;
+} TextureCacheRegisterListImage;
 
-typedef struct Fn80227810Node {
+typedef struct TextureCacheRegisterListNode {
     s8 name_00[0x20];
     char *source_20;
     void *field_24;
-    Fn80227810Resource *resource_28;
+    TextureCacheRegisterListResource *resource_28;
     u8 pad_2C[4];
-    struct Fn80227810Node *next_30;
-} Fn80227810Node;
+    struct TextureCacheRegisterListNode *next_30;
+} TextureCacheRegisterListNode;
 
-extern Fn80227810Node *loaded_texture_list;
+extern TextureCacheRegisterListNode *loaded_texture_list;
 extern s32 loaded_texture_count;
 extern s32 texture_serial;
 extern int text_heap;
@@ -56,19 +56,19 @@ extern void file_path_join_or_split(char *path, char *parent, s8 *basename);
 extern void string_to_lower(s8 *str);
 extern s8 *fn_8025ED74(s8 *str, const char *substr);
 extern s8 *fn_8025F120(s8 *dst, const char *src);
-extern Fn80227810Owner *file_open_forward(const s8 *path);
+extern TextureCacheRegisterListOwner *file_open_forward(const s8 *path);
 extern void *arena_allocate_tracked(u32 size);
-extern s32 file_load_into_buffer_waiting(Fn80227810Owner *owner, void *buffer, u32 size);
+extern s32 file_load_into_buffer_waiting(TextureCacheRegisterListOwner *owner, void *buffer, u32 size);
 extern s32 fn_8025EF48(const char *left, const char *right, u32 count);
-extern s32 texture_cache_register_gvr(Fn80227810Entry *entry, s32 id, void *data);
+extern s32 texture_cache_register_gvr(TextureCacheRegisterListEntry *entry, s32 id, void *data);
 extern void arena_free_list0_clone(void *buffer);
 extern void *words_copy_block(void *dst, const void *src, u32 count);
 extern void *heap_allocate_zeroed(int heap_index, u32 size);
-extern void stepped_loader_release_forward(Fn80227810Owner *owner);
+extern void stepped_loader_release_forward(TextureCacheRegisterListOwner *owner);
 
-static inline Fn80227810Node *fn_80227810_find_by_name(char *name)
+static inline TextureCacheRegisterListNode *fn_80227810_find_by_name(char *name)
 {
-    Fn80227810Node *node;
+    TextureCacheRegisterListNode *node;
 
     node = loaded_texture_list;
     if (node == 0) {
@@ -83,9 +83,9 @@ static inline Fn80227810Node *fn_80227810_find_by_name(char *name)
     return 0;
 }
 
-static inline Fn80227810Node *fn_80227810_find_by_fields(Fn80227810Entry *entry)
+static inline TextureCacheRegisterListNode *fn_80227810_find_by_fields(TextureCacheRegisterListEntry *entry)
 {
-    Fn80227810Node *node;
+    TextureCacheRegisterListNode *node;
 
     node = loaded_texture_list;
     if (node == 0) {
@@ -101,7 +101,7 @@ static inline Fn80227810Node *fn_80227810_find_by_fields(Fn80227810Entry *entry)
     return 0;
 }
 
-static inline s32 fn_80227810_load_entry(Fn80227810Entry *entry, Fn80227810Owner *owner, s32 id)
+static inline s32 fn_80227810_load_entry(TextureCacheRegisterListEntry *entry, TextureCacheRegisterListOwner *owner, s32 id)
 {
     u8 *buffer;
     u32 size;
@@ -124,20 +124,20 @@ static inline s32 fn_80227810_load_entry(Fn80227810Entry *entry, Fn80227810Owner
     return id;
 }
 
-s32 texture_cache_register_list(Fn80227810Table *table)
+s32 texture_cache_register_list(TextureCacheRegisterListTable *table)
 {
-    Fn80227810Image image;
-    Fn80227810Entry *entry;
-    Fn80227810Entry *saved;
+    TextureCacheRegisterListImage image;
+    TextureCacheRegisterListEntry *entry;
+    TextureCacheRegisterListEntry *saved;
     u32 i;
     s32 result;
-    Fn80227810Node *node;
+    TextureCacheRegisterListNode *node;
     char *source;
     s32 id;
-    Fn80227810Owner *owner;
+    TextureCacheRegisterListOwner *owner;
     s8 *tail;
     s32 status;
-    Fn80227810Resource *resource;
+    TextureCacheRegisterListResource *resource;
 
     if (table == 0 || table->count_04 == 0) {
         return -1;

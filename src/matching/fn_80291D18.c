@@ -1,17 +1,17 @@
 typedef signed int s32;
 typedef float f32;
 
-typedef struct Fn80291D18Matrix {
+typedef struct RenderMatrixInvertMatrix {
     f32 values[12];
-} Fn80291D18Matrix;
+} RenderMatrixInvertMatrix;
 
-extern Fn80291D18Matrix *matrix_stack_top;
+extern RenderMatrixInvertMatrix *matrix_stack_top;
 extern s32 loaded_position_matrix;
 extern f32 lbl_8034D178;
-extern void *fn_80238C7C(Fn80291D18Matrix *destination, Fn80291D18Matrix *source);
+extern void *fn_80238C7C(RenderMatrixInvertMatrix *destination, RenderMatrixInvertMatrix *source);
 
-s32 render_matrix_invert(Fn80291D18Matrix *matrix) {
-    Fn80291D18Matrix *selected;
+s32 render_matrix_invert(RenderMatrixInvertMatrix *matrix) {
+    RenderMatrixInvertMatrix *selected;
 
     if (matrix != 0) {
         selected = matrix;

@@ -2,20 +2,20 @@ typedef signed int s32;
 typedef unsigned char u8;
 typedef float f32;
 
-typedef struct Fn800D8214State {
+typedef struct WorldmapShipMenuTaskState {
     char pad_00[0x04];
     s32 field_04;
     f32 field_08;
-} Fn800D8214State;
+} WorldmapShipMenuTaskState;
 
-typedef struct Fn800D8214Obj {
+typedef struct WorldmapShipMenuTaskObj {
     char pad_00[0x14];
     s32 field_14;
     u8 flags_18;
     u8 state_19;
     char pad_1A[0x0A];
-    Fn800D8214State *field_24;
-} Fn800D8214Obj;
+    WorldmapShipMenuTaskState *field_24;
+} WorldmapShipMenuTaskObj;
 
 extern s32 reset_in_progress;
 extern s32 ship_menu_open_to_map;
@@ -33,10 +33,10 @@ extern f32 lbl_80349564;
 extern f32 lbl_80349568;
 
 extern void task_set_index_limit(s32 arg0);
-extern void ship_menu_reset_for_mode(Fn800D8214State *arg0);
+extern void ship_menu_reset_for_mode(WorldmapShipMenuTaskState *arg0);
 extern void sound_sequences_scale_master(s32 arg0);
-extern void ship_menu_entries_animate(Fn800D8214State *arg0);
-extern s32 ship_menu_navigate(Fn800D8214State *arg0);
+extern void ship_menu_entries_animate(WorldmapShipMenuTaskState *arg0);
+extern s32 ship_menu_navigate(WorldmapShipMenuTaskState *arg0);
 extern void fade_start_to_black(f32 arg0);
 extern void worldmap_screen_state_create(void);
 extern void field_ship_bridge_script_start(void);
@@ -44,11 +44,11 @@ extern void ship_route_transition_request_fixed(void);
 extern void fade_start_from_black(f32 arg0);
 extern void sound_sequences_apply_levels(void);
 extern void capture_draw_overlay(f32 arg0, f32 arg1);
-extern void worldmap_ship_menu_draw(Fn800D8214State *arg0);
+extern void worldmap_ship_menu_draw(WorldmapShipMenuTaskState *arg0);
 extern void camera_capture_target(void);
 
-void worldmap_ship_menu_task(Fn800D8214Obj *arg0) {
-    Fn800D8214State *state;
+void worldmap_ship_menu_task(WorldmapShipMenuTaskObj *arg0) {
+    WorldmapShipMenuTaskState *state;
     s32 do_camera;
     s32 do_draw;
     s32 result;

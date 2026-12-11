@@ -4,33 +4,33 @@ typedef signed int s32;
 typedef unsigned char u8;
 typedef unsigned int u32;
 
-typedef struct Fn80085414Payload {
+typedef struct BattlePartySlotPickItemPayload {
     u8 pad_00[0x02];
     s16 kind_02;
-} Fn80085414Payload;
+} BattlePartySlotPickItemPayload;
 
-typedef struct Fn80085414Object {
+typedef struct BattlePartySlotPickItemObject {
     u8 pad_00[0x24];
-    Fn80085414Payload *payload_24;
-} Fn80085414Object;
+    BattlePartySlotPickItemPayload *payload_24;
+} BattlePartySlotPickItemObject;
 
-typedef struct Fn80085414Action {
+typedef struct BattlePartySlotPickItemAction {
     s32 type_00;
     s8 target_04;
     u8 pad_05;
     s16 item_06;
     u8 pad_08[0x18];
-} Fn80085414Action;
+} BattlePartySlotPickItemAction;
 
-typedef struct Fn80085414Item {
+typedef struct BattlePartySlotPickItemItem {
     u8 pad_00[0x16];
     u8 kind_16;
     u8 pad_17[0x19];
-} Fn80085414Item;
+} BattlePartySlotPickItemItem;
 
-extern Fn80085414Object *battle_piece_tasks[];
-extern Fn80085414Action battle_command_records[];
-extern Fn80085414Item magic_records[];
+extern BattlePartySlotPickItemObject *battle_piece_tasks[];
+extern BattlePartySlotPickItemAction battle_command_records[];
+extern BattlePartySlotPickItemItem magic_records[];
 extern u8 game_progress[];
 
 extern s32 party_member_has_learned(u8 *record, s8 selector);
@@ -45,7 +45,7 @@ void battle_party_slot_pick_item(s16 slot)
     u8 *record;
     s32 pick;
     s32 result;
-    Fn80085414Item *entry;
+    BattlePartySlotPickItemItem *entry;
 
     record = game_progress + battle_piece_tasks[slot]->payload_24->kind_02 * 0x5C;
     list[0] = -1;

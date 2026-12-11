@@ -2,7 +2,7 @@ typedef signed int s32;
 typedef unsigned char u8;
 typedef unsigned int u32;
 
-typedef struct Fn802193BCTrack {
+typedef struct SoundTrackLoadStreamTrack {
     void *table_00;
     void *samples_04;
     u8 pad_08[8];
@@ -10,28 +10,28 @@ typedef struct Fn802193BCTrack {
     char name_14[0x20];
     u32 flags_34;
     u8 pad_38[4];
-} Fn802193BCTrack;
+} SoundTrackLoadStreamTrack;
 
-typedef struct Fn802193BCFile {
+typedef struct SoundTrackLoadStreamFile {
     u8 pad_00[0x34];
     u32 length_34;
     u8 pad_38[4];
-} Fn802193BCFile;
+} SoundTrackLoadStreamFile;
 
-typedef struct Fn802193BCSlot {
+typedef struct SoundTrackLoadStreamSlot {
     u32 handle_00;
     s32 index_04;
     s32 age_08;
     s32 state_0C;
     u8 volume_10;
     u8 pad_11[3];
-} Fn802193BCSlot;
+} SoundTrackLoadStreamSlot;
 
-typedef struct Fn802193BCCounter {
+typedef struct SoundTrackLoadStreamCounter {
     u8 pad_00[4];
     s32 count_04;
     u8 pad_08[0x24];
-} Fn802193BCCounter;
+} SoundTrackLoadStreamCounter;
 
 /* The stream module's private state, held together in one section base by
  * retail (translation-unit-local objects). This function touches the six
@@ -44,19 +44,19 @@ static u8 lbl_80314A00[2][0xC0];
 static u8 audio_stream_pool[0x20C];
 static u8 lbl_80314D8C[0xC4];
 static u8 lbl_80314E50[0x1E0];
-static Fn802193BCSlot sound_effect_slots[6];
-static Fn802193BCFile lbl_803150A8;
-static Fn802193BCFile lbl_803150E4;
-static Fn802193BCTrack sound_tracks[11];
+static SoundTrackLoadStreamSlot sound_effect_slots[6];
+static SoundTrackLoadStreamFile lbl_803150A8;
+static SoundTrackLoadStreamFile lbl_803150E4;
+static SoundTrackLoadStreamTrack sound_tracks[11];
 static u8 lbl_803153B4[0x80];
 static u8 music_request_set_aside[0x28];
 static u8 music_request_pending[0x28];
-static Fn802193BCCounter music_request_current;
+static SoundTrackLoadStreamCounter music_request_current;
 
 extern int sound_heap;
 extern u32 music_sequence_handle;
 extern s32 sound_effect_bank_swap;
-extern Fn802193BCTrack *sound_track_loading;
+extern SoundTrackLoadStreamTrack *sound_track_loading;
 __declspec(section ".sdata2") extern const char lbl_8034C3B0[];
 __declspec(section ".sdata2") extern const char lbl_8034C3B8[];
 __declspec(section ".sdata2") extern const char lbl_8034C3C0[];
@@ -164,11 +164,11 @@ static inline s32 compare_names(const char *name, const char *other)
 
 void sound_track_load_stream(const char *name, void *buffer)
 {
-    Fn802193BCTrack *track;
-    Fn802193BCTrack *current;
+    SoundTrackLoadStreamTrack *track;
+    SoundTrackLoadStreamTrack *current;
     void *table;
-    Fn802193BCFile *info;
-    Fn802193BCFile *file;
+    SoundTrackLoadStreamFile *info;
+    SoundTrackLoadStreamFile *file;
     void *samples;
     u32 size;
     u32 size2;

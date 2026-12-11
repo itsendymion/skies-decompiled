@@ -1,19 +1,19 @@
 typedef unsigned int u32;
 
-typedef struct ArenaNode801E13B0 {
+typedef struct ArenaResizeAnyListArenaNode {
     void *value_00;
     u32 size_04;
     char pad_08[0x10];
-    struct ArenaNode801E13B0 *next_18;
-} ArenaNode801E13B0;
+    struct ArenaResizeAnyListArenaNode *next_18;
+} ArenaResizeAnyListArenaNode;
 
-extern ArenaNode801E13B0 *arena_list_heads[];
+extern ArenaResizeAnyListArenaNode *arena_list_heads[];
 extern char lbl_802C46C0[];
 extern void debug_print_compiled_out(const char *format, ...);
-extern void *arena_resize_tracked(ArenaNode801E13B0 **arena, void *value, u32 size,
+extern void *arena_resize_tracked(ArenaResizeAnyListArenaNode **arena, void *value, u32 size,
                          int mode);
 
-static inline ArenaNode801E13B0 *find_node(ArenaNode801E13B0 *node,
+static inline ArenaResizeAnyListArenaNode *find_node(ArenaResizeAnyListArenaNode *node,
                                             void *value) {
     while (node != 0) {
         if (node->value_00 == value) {
@@ -25,7 +25,7 @@ static inline ArenaNode801E13B0 *find_node(ArenaNode801E13B0 *node,
 }
 
 void *arena_resize_any_list(void *value, u32 size) {
-    ArenaNode801E13B0 *node;
+    ArenaResizeAnyListArenaNode *node;
     u32 node_size;
     int arena_index;
 

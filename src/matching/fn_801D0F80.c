@@ -1,13 +1,13 @@
-typedef struct Fn801D0F80Node {
+typedef struct DeferredReplaySortedNode {
     void *field_00;
-    struct Fn801D0F80Node *next_04;
+    struct DeferredReplaySortedNode *next_04;
     void *resource_08;
-} Fn801D0F80Node;
+} DeferredReplaySortedNode;
 
 extern int deferred_arena_exists;
 extern int main_mode;
 extern int reset_in_progress;
-extern Fn801D0F80Node *deferred_list_heads[10];
+extern DeferredReplaySortedNode *deferred_list_heads[10];
 
 extern void fog_turn_off_twin(void);
 extern void fade_layer_apply_fog(void);
@@ -37,7 +37,7 @@ extern void display_list_play_block(void *arg0);
  * 4, 5, 2, 6, 7, 8, then 9 with a screen-quad setup before each list.
  */
 void deferred_replay_sorted(void) {
-    Fn801D0F80Node *node;
+    DeferredReplaySortedNode *node;
 
     /* arena allocated and not aborting */
     if (deferred_arena_exists != 0 && reset_in_progress == 0) {

@@ -3,11 +3,11 @@ typedef unsigned char u8;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn80159610Context {
+typedef struct ShipGaugeWindowDrawPortraitsContext {
     u32 words[10];
-} Fn80159610Context;
+} ShipGaugeWindowDrawPortraitsContext;
 
-typedef struct Fn80159610Payload {
+typedef struct ShipGaugeWindowDrawPortraitsPayload {
     char pad_00[0x10];
     s16 field_10;
     char pad_12[0x60];
@@ -15,9 +15,9 @@ typedef struct Fn80159610Payload {
     void *resource_74;
     char pad_78[0x178];
     u8 alpha_1f0;
-} Fn80159610Payload;
+} ShipGaugeWindowDrawPortraitsPayload;
 
-typedef struct Fn80159610Packet {
+typedef struct ShipGaugeWindowDrawPortraitsPacket {
     f32 field_00;
     f32 field_04;
     f32 field_08;
@@ -42,7 +42,7 @@ typedef struct Fn80159610Packet {
     f32 field_54;
     f32 field_58;
     u32 color_5C;
-} Fn80159610Packet;
+} ShipGaugeWindowDrawPortraitsPacket;
 
 extern void *lbl_80347034;
 extern void *ship_gauge_texture_names[];
@@ -59,20 +59,20 @@ extern const f32 lbl_8034A978;
 extern const f32 lbl_8034A97C;
 extern const f32 lbl_8034A980;
 
-extern void draw_context_init_default(Fn80159610Context *context);
-extern int draw_context_push(const Fn80159610Context *context);
+extern void draw_context_init_default(ShipGaugeWindowDrawPortraitsContext *context);
+extern int draw_context_push(const ShipGaugeWindowDrawPortraitsContext *context);
 extern void render_texture_select_list(void *resource);
 extern void status_window_select_texture(void *table, s16 index);
 extern int status_window_find_texture_by_prefix(void *table, const signed char *name);
 extern f32 screen_depth_map_range(f32 value);
-extern void primitive_textured_strip_2d(Fn80159610Packet *packet, int mode, int flags);
+extern void primitive_textured_strip_2d(ShipGaugeWindowDrawPortraitsPacket *packet, int mode, int flags);
 extern int draw_context_pop(int mode);
 
 #pragma fp_contract on
-void ship_gauge_window_draw_portraits(Fn80159610Payload *payload)
+void ship_gauge_window_draw_portraits(ShipGaugeWindowDrawPortraitsPayload *payload)
 {
-    Fn80159610Context context;
-    Fn80159610Packet packet;
+    ShipGaugeWindowDrawPortraitsContext context;
+    ShipGaugeWindowDrawPortraitsPacket packet;
     f32 first_plus;
     f32 second_plus;
     f32 first;

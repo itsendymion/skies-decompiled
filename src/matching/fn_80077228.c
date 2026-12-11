@@ -5,7 +5,7 @@ typedef unsigned int u32;
 typedef signed int s32;
 typedef float f32;
 
-typedef struct Fn80077228Record {
+typedef struct BattleMemberInitPartyRecord {
     s16 state_00;
     u8 visible_02;
     u8 pad_03[0x07];
@@ -20,9 +20,9 @@ typedef struct Fn80077228Record {
     s16 stats_48[5];
     s16 extras_52[6];
     u8 pad_5E[0x1A];
-} Fn80077228Record;
+} BattleMemberInitPartyRecord;
 
-typedef struct Fn80077228Class {
+typedef struct BattleMemberInitPartyClass {
     u8 pad_00[0x0C];
     u8 field_0C;
     u8 field_0D;
@@ -37,9 +37,9 @@ typedef struct Fn80077228Class {
     u8 pad_1C[0x04];
     s16 field_20;
     s16 field_22;
-} Fn80077228Class;
+} BattleMemberInitPartyClass;
 
-typedef struct Fn80077228Base {
+typedef struct BattleMemberInitPartyBase {
     u8 pad_00[0x0D];
     u8 kind_0D;
     u8 element_0E;
@@ -48,9 +48,9 @@ typedef struct Fn80077228Base {
     u8 pad_1A[0x16];
     f32 scale_30;
     u8 pad_34[0x64];
-} Fn80077228Base;
+} BattleMemberInitPartyBase;
 
-typedef struct Fn80077228Member {
+typedef struct BattleMemberInitPartyMember {
     s16 state_00;
     s16 timer_02;
     u8 flag_04;
@@ -100,18 +100,18 @@ typedef struct Fn80077228Member {
     s16 field_10A;
     s16 field_10C;
     u8 pad_10E[0x02];
-    Fn80077228Base *base_110;
-} Fn80077228Member;
+    BattleMemberInitPartyBase *base_110;
+} BattleMemberInitPartyMember;
 
-extern Fn80077228Record party_derived_stats[];
+extern BattleMemberInitPartyRecord party_derived_stats[];
 extern u8 game_progress[];
-extern Fn80077228Base character_records[];
+extern BattleMemberInitPartyBase character_records[];
 
-void battle_member_init_party(s8 kind, Fn80077228Member *member)
+void battle_member_init_party(s8 kind, BattleMemberInitPartyMember *member)
 {
-    Fn80077228Record *record;
-    Fn80077228Class *class_info;
-    Fn80077228Base *base;
+    BattleMemberInitPartyRecord *record;
+    BattleMemberInitPartyClass *class_info;
+    BattleMemberInitPartyBase *base;
     s32 i;
     s8 kind_value;
     u8 element;
@@ -119,7 +119,7 @@ void battle_member_init_party(s8 kind, Fn80077228Member *member)
     f32 scale;
 
     record = party_derived_stats + kind;
-    class_info = (Fn80077228Class *)&game_progress[kind * 0x5C];
+    class_info = (BattleMemberInitPartyClass *)&game_progress[kind * 0x5C];
     base = &character_records[kind];
     member->flag_B8 = record->state_00;
     member->state_00 = (s8)record->state_00;

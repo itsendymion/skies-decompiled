@@ -4,26 +4,26 @@ typedef signed int s32;
 typedef unsigned char u8;
 typedef unsigned int u32;
 
-typedef struct Fn80185C00Header {
+typedef struct MuralScreenRunHeader {
     u8 pad_00[0x20];
     void *model_20;
-} Fn80185C00Header;
+} MuralScreenRunHeader;
 
-typedef struct Fn80185C00Resource {
+typedef struct MuralScreenRunResource {
     u8 pad_00[4];
-    Fn80185C00Header *header_04;
-} Fn80185C00Resource;
+    MuralScreenRunHeader *header_04;
+} MuralScreenRunResource;
 
-typedef struct Fn80185C00Controller {
+typedef struct MuralScreenRunController {
     u8 pad_00[8];
     u32 flags_08;
-} Fn80185C00Controller;
+} MuralScreenRunController;
 
 extern u8 event_flag_bits[];
 extern u8 menu_screen_table[];
 extern u8 script_byte_variables[];
-extern Fn80185C00Controller *pad_record_table[];
-extern Fn80185C00Resource *lbl_803470D0;
+extern MuralScreenRunController *pad_record_table[];
+extern MuralScreenRunResource *lbl_803470D0;
 extern s16 lbl_803470D4;
 extern s16 lbl_803470D6;
 extern u32 lbl_80347110;
@@ -35,7 +35,7 @@ __declspec(section ".sdata2") extern char lbl_8034B250[];
 extern void mural_screen_load_archive(void);
 extern s32 fn_8025CB24(char *destination, const char *format, ...);
 extern char *fn_8025F0B0(char *destination, const char *source);
-extern Fn80185C00Resource *model_load_with_textures(char *path);
+extern MuralScreenRunResource *model_load_with_textures(char *path);
 extern void texture_cache_register_list(void *model);
 extern void sound_effect_play(s32 first, s32 second, s32 third);
 extern void mural_screen_draw_header(s32 x, s32 index, s32 count);

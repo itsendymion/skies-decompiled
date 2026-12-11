@@ -1,27 +1,27 @@
 typedef unsigned short u16;
 typedef unsigned int u32;
 
-typedef struct Fn800C63A4Record {
+typedef struct FloorFlagTriggerSetupRecord {
     u32 kind_00;
     char pad_04[0x20];
     u32 value_24;
-} Fn800C63A4Record;
+} FloorFlagTriggerSetupRecord;
 
-typedef struct Fn800C63A4Item {
+typedef struct FloorFlagTriggerSetupItem {
     char pad_00[0x04];
     u32 id_04;
     char pad_08[0x08];
-    Fn800C63A4Record *record_10;
-} Fn800C63A4Item;
+    FloorFlagTriggerSetupRecord *record_10;
+} FloorFlagTriggerSetupItem;
 
-typedef struct Fn800C63A4Object {
+typedef struct FloorFlagTriggerSetupObject {
     char pad_00[0x1B8];
     void *handle_1B8;
     char pad_1BC[0x0C];
-    Fn800C63A4Item *item_1C8;
+    FloorFlagTriggerSetupItem *item_1C8;
     char pad_1CC[0x70];
     u32 value_23C;
-} Fn800C63A4Object;
+} FloorFlagTriggerSetupObject;
 
 extern char lbl_802B13E0[];
 extern char lbl_802B13F8[];
@@ -29,11 +29,11 @@ extern char lbl_802B13F8[];
 extern void *ground_probe_state_new(int arg0, int arg1, int arg2);
 extern void debug_print_compiled_out(const char *format, ...);
 
-int floor_flag_trigger_setup(Fn800C63A4Object *object)
+int floor_flag_trigger_setup(FloorFlagTriggerSetupObject *object)
 {
     int result = 0;
-    Fn800C63A4Item *item = object->item_1C8;
-    Fn800C63A4Record *record;
+    FloorFlagTriggerSetupItem *item = object->item_1C8;
+    FloorFlagTriggerSetupRecord *record;
     u32 value;
 
     if (item != 0) {

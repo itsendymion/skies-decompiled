@@ -5,19 +5,19 @@ typedef unsigned char u8;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn8001EE24Vec {
+typedef struct BattleActorFindTargetPositionVec {
     f32 x;
     f32 y;
     f32 z;
-} Fn8001EE24Vec;
+} BattleActorFindTargetPositionVec;
 
-typedef struct Fn8001EE24Route {
+typedef struct BattleActorFindTargetPositionRoute {
     u8 pad_00[0x8];
     u32 flags_08;
     u8 pad_0C[0xC];
-} Fn8001EE24Route;
+} BattleActorFindTargetPositionRoute;
 
-typedef struct Fn8001EE24State {
+typedef struct BattleActorFindTargetPositionState {
     s8 id_00;
     u8 pad_01[0x3];
     s8 target_04;
@@ -28,60 +28,60 @@ typedef struct Fn8001EE24State {
     u8 pad_22[0x26];
     s8 leader_48;
     u8 pad_49[0x93];
-    Fn8001EE24Route *routes_DC;
+    BattleActorFindTargetPositionRoute *routes_DC;
     u8 pad_E0[0x4];
     s16 route_E4;
     u8 pad_E6[0xF6];
     u32 field_1DC;
-} Fn8001EE24State;
+} BattleActorFindTargetPositionState;
 
-typedef struct Fn8001EE24Inner {
+typedef struct BattleActorFindTargetPositionInner {
     u8 pad_00[0x1C];
-    Fn8001EE24Vec position_1C;
+    BattleActorFindTargetPositionVec position_1C;
     u8 pad_28[0x24];
-    Fn8001EE24State *state_4C;
-} Fn8001EE24Inner;
+    BattleActorFindTargetPositionState *state_4C;
+} BattleActorFindTargetPositionInner;
 
-typedef struct Fn8001EE24Object {
+typedef struct BattleActorFindTargetPositionObject {
     u8 pad_00[0x24];
-    Fn8001EE24Inner *inner_24;
-} Fn8001EE24Object;
+    BattleActorFindTargetPositionInner *inner_24;
+} BattleActorFindTargetPositionObject;
 
-typedef struct Fn8001EE24Slot {
+typedef struct BattleActorFindTargetPositionSlot {
     u8 pad_00[0xD];
     s8 target_0D;
     u8 pad_0E[0x2];
-} Fn8001EE24Slot;
+} BattleActorFindTargetPositionSlot;
 
-typedef struct Fn8001EE24Spot {
+typedef struct BattleActorFindTargetPositionSpot {
     f32 x;
     f32 z;
     u8 pad_08[0x8];
-} Fn8001EE24Spot;
+} BattleActorFindTargetPositionSpot;
 
-typedef struct Fn8001EE24Stage {
+typedef struct BattleActorFindTargetPositionStage {
     u8 pad_00[0x1C];
-    Fn8001EE24Spot spots_1C[12];
-} Fn8001EE24Stage;
+    BattleActorFindTargetPositionSpot spots_1C[12];
+} BattleActorFindTargetPositionStage;
 
-extern Fn8001EE24Object *battle_character_tasks[];
-extern Fn8001EE24Slot battle_slots[];
-extern Fn8001EE24Stage battle_setup;
+extern BattleActorFindTargetPositionObject *battle_character_tasks[];
+extern BattleActorFindTargetPositionSlot battle_slots[];
+extern BattleActorFindTargetPositionStage battle_setup;
 extern s32 current_battle_phase;
 extern const f32 lbl_803482D0;
 extern const f32 lbl_803482FC;
 
-extern s32 battle_actor_find_or_free_entry(Fn8001EE24Object *object, Fn8001EE24Vec *out);
-extern void battle_vector_copy(Fn8001EE24Vec *source, Fn8001EE24Vec *destination);
-extern void direction_angles_from_a_to_b(Fn8001EE24Vec *output, Fn8001EE24Vec *from, Fn8001EE24Vec *to);
-extern void position_offset_along_angles(f32 scale, Fn8001EE24Vec *output, Fn8001EE24Vec *position, Fn8001EE24Vec *delta);
+extern s32 battle_actor_find_or_free_entry(BattleActorFindTargetPositionObject *object, BattleActorFindTargetPositionVec *out);
+extern void battle_vector_copy(BattleActorFindTargetPositionVec *source, BattleActorFindTargetPositionVec *destination);
+extern void direction_angles_from_a_to_b(BattleActorFindTargetPositionVec *output, BattleActorFindTargetPositionVec *from, BattleActorFindTargetPositionVec *to);
+extern void position_offset_along_angles(f32 scale, BattleActorFindTargetPositionVec *output, BattleActorFindTargetPositionVec *position, BattleActorFindTargetPositionVec *delta);
 extern u8 battle_move_targeting_code(s32 id);
 
 /* Finds the actor with this id in the actor table, else the first free entry. */
-static inline Fn8001EE24Object *fn_8001EE24_find(Fn8001EE24Object **slot, s8 id)
+static inline BattleActorFindTargetPositionObject *fn_8001EE24_find(BattleActorFindTargetPositionObject **slot, s8 id)
 {
-    Fn8001EE24Object **cursor = slot;
-    Fn8001EE24Object *found;
+    BattleActorFindTargetPositionObject **cursor = slot;
+    BattleActorFindTargetPositionObject *found;
     s8 i;
 
     for (i = 0; i < 14; cursor++, i++) {
@@ -103,17 +103,17 @@ done:
     return 0;
 }
 
-s32 battle_actor_find_target_position(Fn8001EE24Object *object, Fn8001EE24Vec *out)
+s32 battle_actor_find_target_position(BattleActorFindTargetPositionObject *object, BattleActorFindTargetPositionVec *out)
 {
-    Fn8001EE24Inner *inner = object->inner_24;
-    Fn8001EE24State *state = object->inner_24->state_4C;
-    Fn8001EE24Object *found;
-    Fn8001EE24Vec *position;
-    Fn8001EE24Vec result;
-    Fn8001EE24Vec delta;
-    Fn8001EE24Vec target;
-    Fn8001EE24Vec saved;
-    Fn8001EE24Vec from;
+    BattleActorFindTargetPositionInner *inner = object->inner_24;
+    BattleActorFindTargetPositionState *state = object->inner_24->state_4C;
+    BattleActorFindTargetPositionObject *found;
+    BattleActorFindTargetPositionVec *position;
+    BattleActorFindTargetPositionVec result;
+    BattleActorFindTargetPositionVec delta;
+    BattleActorFindTargetPositionVec target;
+    BattleActorFindTargetPositionVec saved;
+    BattleActorFindTargetPositionVec from;
     s32 ok;
     s32 kind;
 

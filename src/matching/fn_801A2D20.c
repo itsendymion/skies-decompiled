@@ -4,16 +4,16 @@ typedef float f32;
 typedef struct {
     unsigned char pad00[0x1C];
     f32 ratio;
-} Fn801A2D20Payload;
+} SaveObjectSetProgressPayload;
 
 typedef struct {
     unsigned char pad00[0x24];
-    Fn801A2D20Payload* payload;
-} Fn801A2D20Object;
+    SaveObjectSetProgressPayload* payload;
+} SaveObjectSetProgressObject;
 
 /* Stores numerator / denominator (the card transfer progress fraction) in
  * the save object's payload at +0x1C.
  */
-void save_object_set_progress(Fn801A2D20Object* object, u32 numerator, u32 denominator) {
+void save_object_set_progress(SaveObjectSetProgressObject* object, u32 numerator, u32 denominator) {
     object->payload->ratio = (f32)numerator / (f32)denominator;
 }

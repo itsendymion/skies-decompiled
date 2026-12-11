@@ -2,33 +2,33 @@ typedef float f32;
 typedef signed short s16;
 typedef signed int s32;
 
-typedef struct Vec3f802233EC {
+typedef struct PoolResourceSetMatricesVec3f {
     f32 x;
     f32 y;
     f32 z;
-} Vec3f802233EC;
+} PoolResourceSetMatricesVec3f;
 
-typedef struct Vec3i802233EC {
+typedef struct PoolResourceSetMatricesVec3i {
     s32 x;
     s32 y;
     s32 z;
-} Vec3i802233EC;
+} PoolResourceSetMatricesVec3i;
 
-typedef struct Link802233EC {
+typedef struct PoolResourceSetMatricesLink {
     void *value_00;
     s16 kind_04;
-} Link802233EC;
+} PoolResourceSetMatricesLink;
 
-typedef struct Object802233EC {
+typedef struct PoolResourceSetMatricesObject {
     unsigned char pad_00[8];
-    Link802233EC *link_08;
+    PoolResourceSetMatricesLink *link_08;
     unsigned char pad_0C[0x10];
-    Vec3f802233EC *position_1C;
-    Vec3f802233EC *scale_20;
-    Vec3i802233EC *rotation_24;
-    Vec3f802233EC *position2_28;
-    Vec3i802233EC *rotation2_2C;
-} Object802233EC;
+    PoolResourceSetMatricesVec3f *position_1C;
+    PoolResourceSetMatricesVec3f *scale_20;
+    PoolResourceSetMatricesVec3i *rotation_24;
+    PoolResourceSetMatricesVec3f *position2_28;
+    PoolResourceSetMatricesVec3i *rotation2_2C;
+} PoolResourceSetMatricesObject;
 
 extern void render_matrix_push(void);
 extern void light_bank1_to_view_space(void);
@@ -39,11 +39,11 @@ extern void render_matrix_rotate_yxz(void *matrix, s32 x, s32 y, s32 z);
 extern void render_matrix_scale(void *matrix, f32 x, f32 y, f32 z);
 extern void model_probe_store_matrices(void *value);
 extern void render_matrix_pop(void);
-extern void resource_cache_transforms(Object802233EC *object);
+extern void resource_cache_transforms(PoolResourceSetMatricesObject *object);
 
-void pool_resource_set_matrices(Object802233EC *object)
+void pool_resource_set_matrices(PoolResourceSetMatricesObject *object)
 {
-    Link802233EC *link = object->link_08;
+    PoolResourceSetMatricesLink *link = object->link_08;
 
     if (link != 0 && link->kind_04 == 2) {
         render_matrix_push();

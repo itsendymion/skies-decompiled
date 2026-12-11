@@ -2,20 +2,20 @@ typedef unsigned int u32;
 
 typedef struct Fn800DE440Record Fn800DE440Record;
 
-typedef struct Fn800DE440Controller {
+typedef struct GateRecordForObjectController {
     char pad_00[0x04];
     u32 value_04;
-} Fn800DE440Controller;
+} GateRecordForObjectController;
 
-typedef struct Fn800DE440Object {
+typedef struct GateRecordForObjectObject {
     char pad_00[0x1C8];
-    Fn800DE440Controller *controller_1C8;
-} Fn800DE440Object;
+    GateRecordForObjectController *controller_1C8;
+} GateRecordForObjectObject;
 
-extern int route_has_controller(Fn800DE440Object *object);
+extern int route_has_controller(GateRecordForObjectObject *object);
 extern Fn800DE440Record *field_record_find_lowest(int kind, int id);
 
-Fn800DE440Record *gate_record_for_object(Fn800DE440Object *object) {
+Fn800DE440Record *gate_record_for_object(GateRecordForObjectObject *object) {
     int id;
     Fn800DE440Record *result;
     int in_range;

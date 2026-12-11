@@ -3,54 +3,54 @@ typedef unsigned int u32;
 typedef struct {
     char pad0[0x8];
     void *unk8;
-} fn_80039174_owner;
+} BattleCommandTexcopymodelStartOwner;
 
 typedef struct {
     char pad0[0xC];
-    fn_80039174_owner *unkC;
-} fn_80039174_arg0;
+    BattleCommandTexcopymodelStartOwner *unkC;
+} BattleCommandTexcopymodelStartArg0;
 
 typedef struct {
     char pad0[0x4C];
     void *unk4C;
-} fn_80039174_inner;
+} BattleCommandTexcopymodelStartInner;
 
 typedef struct {
     char pad0[0x24];
-    fn_80039174_inner *unk24;
-} fn_80039174_arg1;
+    BattleCommandTexcopymodelStartInner *unk24;
+} BattleCommandTexcopymodelStartArg1;
 
 typedef struct {
     char pad0[0x1C4];
     int unk1C4;
-} fn_80039174_globals;
+} BattleCommandTexcopymodelStartGlobals;
 
 typedef struct {
     char pad0[0x4C];
-} fn_80039174_copy;
+} BattleCommandTexcopymodelStartCopy;
 
 typedef struct {
     char pad0[0x4];
-    fn_80039174_arg1 *unk4;
+    BattleCommandTexcopymodelStartArg1 *unk4;
     char pad8[0xC];
-    fn_80039174_copy copy;
+    BattleCommandTexcopymodelStartCopy copy;
     void *unk60;
-} fn_80039174_payload;
+} BattleCommandTexcopymodelStartPayload;
 
 typedef struct {
     char pad0[0x24];
-    fn_80039174_payload *unk24;
-} fn_80039174_node;
+    BattleCommandTexcopymodelStartPayload *unk24;
+} BattleCommandTexcopymodelStartNode;
 
 extern void *task_layer4;
-extern fn_80039174_globals battle_state;
+extern BattleCommandTexcopymodelStartGlobals battle_state;
 extern char battle_task_null_message[];
 extern char battle_task_misaligned_message[];
 
 extern int battle_command_params_apply_to_actor(void *arg0, void *arg1);
-extern int battle_model_reference_load_by_id(void *arg0, fn_80039174_copy *arg1);
+extern int battle_model_reference_load_by_id(void *arg0, BattleCommandTexcopymodelStartCopy *arg1);
 extern void battle_command_copy_texture_task(void);
-extern fn_80039174_node *task_set_task(void *arg0, void (*arg1)(void));
+extern BattleCommandTexcopymodelStartNode *task_set_task(void *arg0, void (*arg1)(void));
 extern void debug_print_compiled_out(char *fmt, ...);
 extern void arena_allocate_filled(void *arg0, int arg1, int arg2);
 
@@ -59,14 +59,14 @@ extern void arena_allocate_filled(void *arg0, int arg1, int arg2);
  * battle_match_dispatch_group3_handler): when the params (entry +0xC) apply to the context actor,
  * starts a battle_command_copy_texture_task task with a 0x64-byte payload and returns 1; else 0.
  */
-int battle_command_texcopymodel_start(fn_80039174_arg0 *arg0, fn_80039174_arg1 *arg1) {
+int battle_command_texcopymodel_start(BattleCommandTexcopymodelStartArg0 *arg0, BattleCommandTexcopymodelStartArg1 *arg1) {
     void *unk4C = arg1->unk24->unk4C;
-    fn_80039174_owner *unkC = arg0->unkC;
+    BattleCommandTexcopymodelStartOwner *unkC = arg0->unkC;
 
     /* Target applicability of params vs actor (context +0x24 -> +0x4C). */
     if (battle_command_params_apply_to_actor(unkC, unk4C) != 0) {
-        fn_80039174_copy copy;
-        fn_80039174_node *node;
+        BattleCommandTexcopymodelStartCopy copy;
+        BattleCommandTexcopymodelStartNode *node;
 
         /* 0x4C-byte record for the id at params +0x8. */
         battle_model_reference_load_by_id(unkC->unk8, &copy);
@@ -84,7 +84,7 @@ int battle_command_texcopymodel_start(fn_80039174_arg0 *arg0, fn_80039174_arg1 *
         battle_state.unk1C4++;
         arena_allocate_filled(&node->unk24, 0x64, 0);
         {
-            fn_80039174_payload *payload = node->unk24;
+            BattleCommandTexcopymodelStartPayload *payload = node->unk24;
             payload->copy = copy;
             payload->unk60 = unkC;
             payload->unk4 = arg1;

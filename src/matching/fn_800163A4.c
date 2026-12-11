@@ -4,36 +4,36 @@ typedef signed int s32;
 typedef unsigned char u8;
 typedef float f32;
 
-typedef struct Fn800163A4Vec {
+typedef struct BattleGridScanForTileWithFallbackVec {
     f32 x;
     f32 y;
     f32 z;
-} Fn800163A4Vec;
+} BattleGridScanForTileWithFallbackVec;
 
-typedef struct Fn800163A4Cell {
+typedef struct BattleGridScanForTileWithFallbackCell {
     s8 kind_00;
     u8 pad_01[3];
     s8 alternate_04;
-} Fn800163A4Cell;
+} BattleGridScanForTileWithFallbackCell;
 
-typedef struct Fn800163A4Inner {
+typedef struct BattleGridScanForTileWithFallbackInner {
     u8 pad_00[0x4C];
-    Fn800163A4Cell *cell_4C;
-} Fn800163A4Inner;
+    BattleGridScanForTileWithFallbackCell *cell_4C;
+} BattleGridScanForTileWithFallbackInner;
 
-typedef struct Fn800163A4Object {
+typedef struct BattleGridScanForTileWithFallbackObject {
     u8 pad_00[0x24];
-    Fn800163A4Inner *inner_24;
-} Fn800163A4Object;
+    BattleGridScanForTileWithFallbackInner *inner_24;
+} BattleGridScanForTileWithFallbackObject;
 
-extern void battle_character_copy_position(Fn800163A4Vec *out, s8 kind);
-extern s8 battle_grid_character_at(Fn800163A4Vec *position, s8 mode);
-extern s32 battle_characters_on_opposite_sides(s8 kind, Fn800163A4Object *object);
+extern void battle_character_copy_position(BattleGridScanForTileWithFallbackVec *out, s8 kind);
+extern s8 battle_grid_character_at(BattleGridScanForTileWithFallbackVec *position, s8 mode);
+extern s32 battle_characters_on_opposite_sides(s8 kind, BattleGridScanForTileWithFallbackObject *object);
 
-s32 battle_grid_scan_for_tile_with_fallback(Fn800163A4Object *object, s8 alternate, s8 mode, s16 target, s16 width, s16 height)
+s32 battle_grid_scan_for_tile_with_fallback(BattleGridScanForTileWithFallbackObject *object, s8 alternate, s8 mode, s16 target, s16 width, s16 height)
 {
-    Fn800163A4Vec position;
-    Fn800163A4Cell *cell;
+    BattleGridScanForTileWithFallbackVec position;
+    BattleGridScanForTileWithFallbackCell *cell;
     s32 kind;
     s8 id;
     s8 column;

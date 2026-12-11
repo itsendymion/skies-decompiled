@@ -8,31 +8,31 @@ typedef struct Vec3f {
     float z;
 } Vec3f;
 
-typedef struct Fn80015880Value {
+typedef struct BattleCharacterPlacementPointsValue {
     char pad_00[0x0C];
     char value_0C;
-} Fn80015880Value;
+} BattleCharacterPlacementPointsValue;
 
-typedef struct Fn80015880Inner {
+typedef struct BattleCharacterPlacementPointsInner {
     char pad_00[0x10];
-    Fn80015880Value *value_10;
-} Fn80015880Inner;
+    BattleCharacterPlacementPointsValue *value_10;
+} BattleCharacterPlacementPointsInner;
 
-typedef struct Fn80015880Object {
+typedef struct BattleCharacterPlacementPointsObject {
     char pad_00[0x24];
-    Fn80015880Inner *inner_24;
-} Fn80015880Object;
+    BattleCharacterPlacementPointsInner *inner_24;
+} BattleCharacterPlacementPointsObject;
 
-extern Fn80015880Object *battle_character_find_by_id_or_first(s8 index);
+extern BattleCharacterPlacementPointsObject *battle_character_find_by_id_or_first(s8 index);
 extern s8 battle_name_classify_six_pairs(const char *value);
 extern void keyframe_ring_sample_by_angle(Vec3f *values, s16 count, Vec3f *output, float angle);
-extern void battle_object_local_to_world(Vec3f *input, Vec3f *output, Fn80015880Object *object);
+extern void battle_object_local_to_world(Vec3f *input, Vec3f *output, BattleCharacterPlacementPointsObject *object);
 extern unsigned char battle_placement_points[];
 
 int battle_character_placement_points(s8 index, Vec3f *first_output, Vec3f *second_output, float angle)
 {
     unsigned char *table = battle_placement_points;
-    Fn80015880Object *object = battle_character_find_by_id_or_first(index);
+    BattleCharacterPlacementPointsObject *object = battle_character_find_by_id_or_first(index);
     Vec3f first;
     Vec3f second;
     s8 category;

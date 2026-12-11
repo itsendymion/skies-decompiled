@@ -3,36 +3,36 @@ typedef unsigned int u32;
 typedef signed int s32;
 typedef float f32;
 
-typedef struct Fn800D5348Input Fn800D5348Input;
-typedef struct Fn800D5348State Fn800D5348State;
-typedef struct Fn800D5348Object Fn800D5348Object;
-typedef struct Fn800D5348Global Fn800D5348Global;
+typedef struct FldFogchTaskInput FldFogchTaskInput;
+typedef struct FldFogchTaskState FldFogchTaskState;
+typedef struct FldFogchTaskObject FldFogchTaskObject;
+typedef struct FldFogchTaskGlobal FldFogchTaskGlobal;
 
-struct Fn800D5348Input {
+struct FldFogchTaskInput {
     u8 pad_00[0x10];
     f32 *records_10;
 };
 
-struct Fn800D5348State {
+struct FldFogchTaskState {
     u8 pad_000[0x1C8];
-    Fn800D5348Input *input_1C8;
+    FldFogchTaskInput *input_1C8;
 };
 
-struct Fn800D5348Object {
+struct FldFogchTaskObject {
     u8 pad_00[0x19];
     u8 state_19;
     u8 pad_1A[0xA];
-    Fn800D5348State *state_24;
+    FldFogchTaskState *state_24;
 };
 
-struct Fn800D5348Global {
+struct FldFogchTaskGlobal {
     u8 pad_00[0x38];
     f32 x_38;
     f32 threshold_3C;
     f32 y_40;
 };
 
-extern Fn800D5348Global *player_actor;
+extern FldFogchTaskGlobal *player_actor;
 extern s32 player_ship_placed;
 extern f32 lbl_803494C0;
 extern f32 lbl_803494C4;
@@ -41,11 +41,11 @@ extern f32 world_wrapped_distance_falloff(s32, s32, f32, f32);
 extern s32 fn_8025A1A4(f32);
 extern void route_object_fade_set_colour(u32);
 extern void route_object_fade_set_floats(f32, f32);
-extern void route_task_release(Fn800D5348Object *);
+extern void route_task_release(FldFogchTaskObject *);
 
-void fld_fogch_task(Fn800D5348Object *object) {
-    Fn800D5348Global *global;
-    Fn800D5348State *state;
+void fld_fogch_task(FldFogchTaskObject *object) {
+    FldFogchTaskGlobal *global;
+    FldFogchTaskState *state;
     f32 *record;
     f32 sumWeight;
     f32 sumFirst;

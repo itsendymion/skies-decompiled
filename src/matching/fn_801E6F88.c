@@ -1,17 +1,17 @@
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn801E6F88Values {
+typedef struct ModelDrawBlendedMotionsValues {
     u32 field_00;
     u32 field_04;
     f32 field_08;
     f32 field_0C;
-} Fn801E6F88Values;
+} ModelDrawBlendedMotionsValues;
 
-typedef struct Fn801E6F88Pair {
+typedef struct ModelDrawBlendedMotionsPair {
     u32 field_00;
     u32 field_04;
-} Fn801E6F88Pair;
+} ModelDrawBlendedMotionsPair;
 
 extern u32 model_draw_current_handle;
 
@@ -31,8 +31,8 @@ extern void render_command_run_04000000(u32 arg0, u32 arg1, f32 arg2, u32 arg3, 
  * Blended render path: selects a staged renderer command from kind and
  * the optional value/pair inputs; with neither it delegates to model_draw_with_staged_command.
  */
-void model_draw_blended_motions(u32 kind, u32 handle, f32 value, Fn801E6F88Values *values,
-                 Fn801E6F88Pair *pair) {
+void model_draw_blended_motions(u32 kind, u32 handle, f32 value, ModelDrawBlendedMotionsValues *values,
+                 ModelDrawBlendedMotionsPair *pair) {
     if (values == 0 && pair == 0) {
         model_draw_with_staged_command(kind, handle);
         return;

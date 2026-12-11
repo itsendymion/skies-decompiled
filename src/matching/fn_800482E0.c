@@ -2,18 +2,18 @@ typedef float f32;
 typedef signed int s32;
 typedef unsigned int u32;
 
-typedef struct Fn800482E0Vec3f {
+typedef struct BattleFragmentsBuildFromModelVec3f {
     f32 x;
     f32 y;
     f32 z;
-} Fn800482E0Vec3f;
+} BattleFragmentsBuildFromModelVec3f;
 
-typedef struct Fn800482E0Node {
+typedef struct BattleFragmentsBuildFromModelNode {
     u32 count;
     void *records;
-} Fn800482E0Node;
+} BattleFragmentsBuildFromModelNode;
 
-extern void battle_fragments_count_in_tree(void *source, Fn800482E0Node *node);
+extern void battle_fragments_count_in_tree(void *source, BattleFragmentsBuildFromModelNode *node);
 extern void *arena_allocate_counted_flagged_list0(s32 count, s32 size);
 extern void render_matrix_push(void);
 extern void light_bank1_to_view_space(void);
@@ -23,12 +23,12 @@ extern void render_matrix_multiply(s32 matrix, void *callback);
 extern void render_matrix_translate(s32 matrix, f32 x, f32 y, f32 z);
 extern void render_matrix_rotate_zyx(s32 matrix, u32 x, u32 y, u32 z);
 extern void render_matrix_scale(s32 matrix, f32 x, f32 y, f32 z);
-extern void battle_fragments_fill_from_tree(Fn800482E0Node *node, void *source, s32 *done);
+extern void battle_fragments_fill_from_tree(BattleFragmentsBuildFromModelNode *node, void *source, s32 *done);
 extern void render_matrix_pop(void);
 
-s32 battle_fragments_build_from_model(Fn800482E0Node *node, void *source,
-                Fn800482E0Vec3f *position, u32 *rotation,
-                Fn800482E0Vec3f *scale, void *callback)
+s32 battle_fragments_build_from_model(BattleFragmentsBuildFromModelNode *node, void *source,
+                BattleFragmentsBuildFromModelVec3f *position, u32 *rotation,
+                BattleFragmentsBuildFromModelVec3f *scale, void *callback)
 {
     s32 done;
 

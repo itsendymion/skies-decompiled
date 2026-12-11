@@ -6,11 +6,11 @@ typedef struct {
     int field_8;
     void *field_C;
     char field_10[0x80];
-} State80155F80;
+} ShipSoundBankAllocateStateState;
 
-extern State80155F80 *ship_multi_se_state;
+extern ShipSoundBankAllocateStateState *ship_multi_se_state;
 
-extern State80155F80 *arena_allocate_counted_flagged_list0(int heap, int size);
+extern ShipSoundBankAllocateStateState *arena_allocate_counted_flagged_list0(int heap, int size);
 extern void *memset(void *dest, int value, size_t count);
 
 /*
@@ -18,7 +18,7 @@ extern void *memset(void *dest, int value, size_t count);
  * group/number (-1) so the first ship_sound_bank_select call always loads.
  */
 void ship_sound_bank_allocate_state(void) {
-    State80155F80 *state;
+    ShipSoundBankAllocateStateState *state;
 
     ship_multi_se_state = arena_allocate_counted_flagged_list0(1, 0x90);
     memset(ship_multi_se_state, 0, 0x90);

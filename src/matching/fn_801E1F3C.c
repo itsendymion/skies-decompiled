@@ -1,14 +1,14 @@
 typedef float f32;
 typedef int s32;
 
-typedef struct Fn801E1F3CNode {
+typedef struct TextDrawQueuedRecordsNode {
     char pad[0x2C];
-    struct Fn801E1F3CNode* next;
-} Fn801E1F3CNode;
+    struct TextDrawQueuedRecordsNode* next;
+} TextDrawQueuedRecordsNode;
 
 extern void* text_heap;
 extern s32 text_queue_count;
-extern Fn801E1F3CNode* text_queue_head;
+extern TextDrawQueuedRecordsNode* text_queue_head;
 extern f32 text_pen_x;
 extern f32 text_pen_y;
 extern f32 text_pen_line_start_x;
@@ -17,7 +17,7 @@ extern f32 lbl_8034BF88;
 extern f32 text_style[];
 
 extern void heap_free(void* heap, void* ptr);
-extern void text_draw_queued_record(Fn801E1F3CNode* node);
+extern void text_draw_queued_record(TextDrawQueuedRecordsNode* node);
 extern void fn_8024CD94(s32 arg0, s32 arg1);
 extern void fn_8024D25C(void);
 extern void fn_8024D294(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
@@ -31,8 +31,8 @@ extern void view_load_screen_projection(void);
  */
 void text_draw_queued_records(void) {
     s32 count;
-    Fn801E1F3CNode* current;
-    Fn801E1F3CNode* node;
+    TextDrawQueuedRecordsNode* current;
+    TextDrawQueuedRecordsNode* node;
 
     if (text_queue_count != 0) {
         f32 zero = lbl_8034BF84;

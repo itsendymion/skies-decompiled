@@ -1,24 +1,24 @@
 typedef unsigned char u8;
 
-typedef struct Fn80131734AssetPair {
+typedef struct ShipGridPanelTaskAssetPair {
     void *field_0;
     void *field_4;
-} Fn80131734AssetPair;
+} ShipGridPanelTaskAssetPair;
 
-typedef struct Fn80131734State {
+typedef struct ShipGridPanelTaskState {
     unsigned char pad[0x24];
     signed char *field_24;
-    Fn80131734AssetPair *field_28;
-} Fn80131734State;
+    ShipGridPanelTaskAssetPair *field_28;
+} ShipGridPanelTaskState;
 
-typedef struct Fn80131734Object {
+typedef struct ShipGridPanelTaskObject {
     unsigned char pad[0x18];
     u8 flags;
     u8 state;
-} Fn80131734Object;
+} ShipGridPanelTaskObject;
 
 extern void *ship_hud_sprites2;
-extern Fn80131734State *ship_choice_grid;
+extern ShipGridPanelTaskState *ship_choice_grid;
 
 void *arena_allocate_tracked(int size);
 void *sprite_file_find_group(void *arg0, int arg1);
@@ -30,7 +30,7 @@ void ship_grid_panel_draw_choice_icons(void);
 /* Grid-panel task callback: states 0/0xFE load the resource pair and reset
    the grid (ship_grid_panel_reset_slots); state 1 draws while payload byte 0 is 0;
    state 2 -> 0xFF; 0xFF sets the task end flag. */
-void ship_grid_panel_task(Fn80131734Object *arg0) {
+void ship_grid_panel_task(ShipGridPanelTaskObject *arg0) {
     switch (arg0->state) {
         case 0:
         case 0xFE:

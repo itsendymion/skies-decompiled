@@ -4,31 +4,31 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
 
-typedef struct Fn800811E4Inner {
+typedef struct BattleSlotPickIdleStateInner {
     u8 pad_00[0x4];
     u32 flags_04;
-} Fn800811E4Inner;
+} BattleSlotPickIdleStateInner;
 
-typedef struct Fn800811E4Object {
+typedef struct BattleSlotPickIdleStateObject {
     u8 pad_00[0x24];
-    Fn800811E4Inner *inner_24;
-} Fn800811E4Object;
+    BattleSlotPickIdleStateInner *inner_24;
+} BattleSlotPickIdleStateObject;
 
-typedef struct Fn800811E4Data {
+typedef struct BattleSlotPickIdleStateData {
     u8 pad_00[0x1C];
     u32 flags_1C;
-} Fn800811E4Data;
+} BattleSlotPickIdleStateData;
 
-typedef struct Fn800811E4Slot {
+typedef struct BattleSlotPickIdleStateSlot {
     s32 state_00;
     u8 pad_04[0x5];
     u8 byte_09;
     u8 pad_0A[0x6];
-} Fn800811E4Slot;
+} BattleSlotPickIdleStateSlot;
 
-extern Fn800811E4Object *battle_piece_tasks[12];
-extern Fn800811E4Slot battle_slots[12];
-extern Fn800811E4Data *battle_members[12];
+extern BattleSlotPickIdleStateObject *battle_piece_tasks[12];
+extern BattleSlotPickIdleStateSlot battle_slots[12];
+extern BattleSlotPickIdleStateData *battle_members[12];
 extern u16 battle_slot_wait_counters[12];
 
 /* A pending flag (inner +4 bit 0x20) forces the slot into state 0x12 once. */

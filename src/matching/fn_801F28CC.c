@@ -3,14 +3,14 @@ typedef unsigned char u8;
 typedef signed short s16;
 typedef signed int s32;
 
-typedef struct Fn801F28CCMember {
+typedef struct CupilChangeFormMember {
     u8 pad_00[0x10];
     s16 weapon_10;
     u8 pad_12[0x4A];
-} Fn801F28CCMember;
+} CupilChangeFormMember;
 
-typedef struct Fn801F28CCGame {
-    Fn801F28CCMember members_000[8];
+typedef struct CupilChangeFormGame {
+    CupilChangeFormMember members_000[8];
     u8 pad_2E0[0x4E];
     u8 cursor_32E;
     s8 count_32F;
@@ -18,9 +18,9 @@ typedef struct Fn801F28CCGame {
     u8 pad_331[0x81E];
     s8 mode_B4F;
     s8 flags_B50;
-} Fn801F28CCGame;
+} CupilChangeFormGame;
 
-extern Fn801F28CCGame game_progress;
+extern CupilChangeFormGame game_progress;
 extern void inventory_take_category0(s16 value);
 extern void inventory_add_category0(s16 value);
 

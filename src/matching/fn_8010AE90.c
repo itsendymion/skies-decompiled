@@ -8,23 +8,23 @@ typedef struct Vec3f {
     float z;
 } Vec3f;
 
-typedef struct ModelInner8010AE90 {
+typedef struct AttachedModelRouteTaskModelInner {
     u8 pad_00[0x08];
     void *value_08;
-} ModelInner8010AE90;
+} AttachedModelRouteTaskModelInner;
 
-typedef struct Model8010AE90 {
-    ModelInner8010AE90 *inner_00;
+typedef struct AttachedModelRouteTaskModel {
+    AttachedModelRouteTaskModelInner *inner_00;
     void *value_04;
-} Model8010AE90;
+} AttachedModelRouteTaskModel;
 
-typedef struct Pair8010AE90 {
+typedef struct AttachedModelRouteTaskPair {
     u8 pad_00[0x24];
     Vec3f *position_24;
     Vec3f *rotation_28;
-} Pair8010AE90;
+} AttachedModelRouteTaskPair;
 
-typedef struct Record8010AE90 {
+typedef struct AttachedModelRouteTaskRecord {
     u8 pad_00[0x38];
     Vec3f position_38;
     Vec3f rotation_44;
@@ -32,7 +32,7 @@ typedef struct Record8010AE90 {
     Vec3f vector_b4;
     Vec3f vector_c0;
     u8 pad_cc[0x34];
-    Model8010AE90 *model_100;
+    AttachedModelRouteTaskModel *model_100;
     u8 pad_104[0x6C];
     u16 half_170;
     u16 half_172;
@@ -40,37 +40,37 @@ typedef struct Record8010AE90 {
     float value_18C;
     float value_190;
     u8 pad_194[0x28];
-    Pair8010AE90 *pair_1BC;
+    AttachedModelRouteTaskPair *pair_1BC;
     u8 pad_1C0[0x4C];
     Vec3f vector_20C;
     u8 pad_218[0x34];
     Vec3f vector_24C;
-} Record8010AE90;
+} AttachedModelRouteTaskRecord;
 
-typedef struct Task8010AE90 {
+typedef struct AttachedModelRouteTaskTask {
     u8 pad_00[0x19];
     u8 state_19;
     u8 pad_1A[0x0A];
-    Record8010AE90 *record_24;
-} Task8010AE90;
+    AttachedModelRouteTaskRecord *record_24;
+} AttachedModelRouteTaskTask;
 
-extern s32 attached_model_copy_route_state(Record8010AE90 *object, Record8010AE90 *source);
-extern void attached_model_place(Record8010AE90 *record);
-extern void route_task_release(Task8010AE90 *task);
-extern void actor_script_state_create(Task8010AE90 *task);
-extern void script_handler_install(Record8010AE90 *record, s32 id, void *callback);
-extern s32 script_actor_step(Record8010AE90 *record);
-extern void actor_script_state_free(Record8010AE90 *record);
-extern s32 fade_layer_object_shown(Record8010AE90 *record);
-extern void route_object_draw_animated_model(Record8010AE90 *record, s32 value, void *resource);
-extern void texture_cache_release_list(Model8010AE90 *model, s32 value);
+extern s32 attached_model_copy_route_state(AttachedModelRouteTaskRecord *object, AttachedModelRouteTaskRecord *source);
+extern void attached_model_place(AttachedModelRouteTaskRecord *record);
+extern void route_task_release(AttachedModelRouteTaskTask *task);
+extern void actor_script_state_create(AttachedModelRouteTaskTask *task);
+extern void script_handler_install(AttachedModelRouteTaskRecord *record, s32 id, void *callback);
+extern s32 script_actor_step(AttachedModelRouteTaskRecord *record);
+extern void actor_script_state_free(AttachedModelRouteTaskRecord *record);
+extern s32 fade_layer_object_shown(AttachedModelRouteTaskRecord *record);
+extern void route_object_draw_animated_model(AttachedModelRouteTaskRecord *record, s32 value, void *resource);
+extern void texture_cache_release_list(AttachedModelRouteTaskModel *model, s32 value);
 extern void texture_cache_register_list(void *model);
 extern float lbl_80349C78;
 
-void attached_model_route_task(Task8010AE90 *task) {
-    Record8010AE90 *initRecord;
-    Record8010AE90 *record;
-    Model8010AE90 *model;
+void attached_model_route_task(AttachedModelRouteTaskTask *task) {
+    AttachedModelRouteTaskRecord *initRecord;
+    AttachedModelRouteTaskRecord *record;
+    AttachedModelRouteTaskModel *model;
     float zero;
     float x;
     float y;

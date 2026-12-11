@@ -18,37 +18,37 @@ typedef struct Vec3s32 {
     s32 z;
 } Vec3s32;
 
-typedef struct Fn800A9708Model {
+typedef struct ParticleBurstChildTaskModel {
     u32 pad_00;
     u32 value_04;
     u32 flag_08;
-} Fn800A9708Model;
+} ParticleBurstChildTaskModel;
 
-typedef struct Fn800A9708ModelRef {
-    Fn800A9708Model *model_00;
+typedef struct ParticleBurstChildTaskModelRef {
+    ParticleBurstChildTaskModel *model_00;
     void *resource_04;
-} Fn800A9708ModelRef;
+} ParticleBurstChildTaskModelRef;
 
-typedef struct Fn800A9708Payload {
+typedef struct ParticleBurstChildTaskPayload {
     u8 pad_000[0x1A0];
     s32 active_1A0;
-} Fn800A9708Payload;
+} ParticleBurstChildTaskPayload;
 
-typedef struct Fn800A9708Parent {
+typedef struct ParticleBurstChildTaskParent {
     u8 pad_000[0x50];
     Vec3 color_050;
     u8 pad_05C[0x1D8 - 0x5C];
-    Fn800A9708Payload *payload_1D8;
-} Fn800A9708Parent;
+    ParticleBurstChildTaskPayload *payload_1D8;
+} ParticleBurstChildTaskParent;
 
-typedef struct Fn800A9708Owner {
+typedef struct ParticleBurstChildTaskOwner {
     u8 pad_00[0x18];
     u8 flags_18;
     u8 pad_19[0x24 - 0x19];
-    Fn800A9708Parent *parent_24;
-} Fn800A9708Owner;
+    ParticleBurstChildTaskParent *parent_24;
+} ParticleBurstChildTaskOwner;
 
-typedef struct Fn800A9708Work {
+typedef struct ParticleBurstChildTaskWork {
     u16 *reference_00;
     Vec3 *origin_04;
     Vec3s32 *rotation_08;
@@ -67,15 +67,15 @@ typedef struct Fn800A9708Work {
     s32 fade_out_50;
     f32 scale_factor_54;
     s32 loop_58;
-    Fn800A9708ModelRef *cached_5C;
+    ParticleBurstChildTaskModelRef *cached_5C;
     s32 frame_count_60;
     void *frames_64;
     s32 frame_68;
     s32 delay_6C;
     s32 frame_index_70;
-} Fn800A9708Work;
+} ParticleBurstChildTaskWork;
 
-typedef struct Fn800A9708Object {
+typedef struct ParticleBurstChildTaskObject {
     u8 pad_000[0x1C];
     f32 scale_01C;
     u8 pad_020[0x38 - 0x20];
@@ -83,26 +83,26 @@ typedef struct Fn800A9708Object {
     Vec3 previous_044;
     Vec3 color_050;
     u8 pad_05C[0x100 - 0x5C];
-    Fn800A9708ModelRef *model_100;
+    ParticleBurstChildTaskModelRef *model_100;
     u8 pad_104[0x176 - 0x104];
     u16 flags_176;
     u8 pad_178[0x25C - 0x178];
     s32 field_25C;
-    Fn800A9708Work *work_260;
+    ParticleBurstChildTaskWork *work_260;
     s32 field_264;
-} Fn800A9708Object;
+} ParticleBurstChildTaskObject;
 
-typedef struct Fn800A9708Task {
+typedef struct ParticleBurstChildTaskTask {
     u8 pad_00[8];
-    Fn800A9708Owner *owner_08;
+    ParticleBurstChildTaskOwner *owner_08;
     u8 pad_0C[0x18 - 0x0C];
     u8 flags_18;
     u8 state_19;
     u8 pad_1A;
     u8 kind_1B;
     u8 pad_1C[8];
-    Fn800A9708Object *object_24;
-} Fn800A9708Task;
+    ParticleBurstChildTaskObject *object_24;
+} ParticleBurstChildTaskTask;
 
 extern Vec3 lbl_802B1018;
 extern const f32 lbl_80348DE0;
@@ -110,30 +110,30 @@ extern const f32 lbl_80348DF0;
 extern const f32 lbl_80348E18;
 extern const f32 lbl_80348E34;
 
-extern void effect_task_clear_callback(Fn800A9708Task *task);
+extern void effect_task_clear_callback(ParticleBurstChildTaskTask *task);
 extern u32 pair_table_second_word(void *frames, s32 index, s32 count);
 extern void *pair_table_first_word(void *frames, s32 index, s32 count);
 extern void point_push_from_origin(Vec3 *point, Vec3 *origin, f32 distance);
 extern void camera_angles_copy_masked(Vec3 *position, Vec3 *previous, s32 flags);
-extern Fn800A9708ModelRef *object_texture_list(Fn800A9708Object *object);
-extern void arena_free_list0(Fn800A9708Work *work);
-extern void route_object_draw_animated_model(Fn800A9708Object *object, void *frame, void *resource);
-extern void texture_cache_release_list(Fn800A9708ModelRef *model, s32 value);
-extern void texture_cache_register_list(Fn800A9708ModelRef *model);
+extern ParticleBurstChildTaskModelRef *object_texture_list(ParticleBurstChildTaskObject *object);
+extern void arena_free_list0(ParticleBurstChildTaskWork *work);
+extern void route_object_draw_animated_model(ParticleBurstChildTaskObject *object, void *frame, void *resource);
+extern void texture_cache_release_list(ParticleBurstChildTaskModelRef *model, s32 value);
+extern void texture_cache_register_list(ParticleBurstChildTaskModelRef *model);
 extern f32 angle_cosine_16bit(s32 angle);
 extern f32 angle_sine_16bit(s32 angle);
 extern void render_matrix_transform_point(void *matrix, Vec3 *in, Vec3 *out);
 extern void render_matrix_rotate_zyx(void *matrix, s32 x, s32 y, s32 z);
 extern void render_matrix_set_identity(void *matrix);
 extern void render_texture_bind_current_list(void *frame);
-extern void render_texture_select_list(Fn800A9708ModelRef *model);
+extern void render_texture_select_list(ParticleBurstChildTaskModelRef *model);
 
-void particle_burst_child_task(Fn800A9708Task *task)
+void particle_burst_child_task(ParticleBurstChildTaskTask *task)
 {
-    Fn800A9708Object *object = task->object_24;
-    Fn800A9708Parent *parent;
-    Fn800A9708Work *work = object->work_260;
-    Fn800A9708Owner *owner = task->owner_08;
+    ParticleBurstChildTaskObject *object = task->object_24;
+    ParticleBurstChildTaskParent *parent;
+    ParticleBurstChildTaskWork *work = object->work_260;
+    ParticleBurstChildTaskOwner *owner = task->owner_08;
     f32 matrix[0x10];
     Vec3 origin;
     s32 active;

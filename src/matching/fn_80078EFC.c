@@ -4,22 +4,22 @@ typedef signed short s16;
 typedef signed int s32;
 typedef unsigned int u32;
 
-typedef struct Fn80078EFCTask {
+typedef struct BattleItemMenuTaskTask {
     u8 pad_00[0x18];
     u8 flags_18;
     u8 state_19;
     u8 pad_1A[0x0A];
-    struct Fn80078EFCMenu *menu_24;
-} Fn80078EFCTask;
+    struct BattleItemMenuTaskMenu *menu_24;
+} BattleItemMenuTaskTask;
 
-typedef struct Fn80078EFCMenu {
+typedef struct BattleItemMenuTaskMenu {
     s8 count_00;
     u8 pad_01[2];
     s8 cursor_03;
     u8 pad_04[0x84];
-} Fn80078EFCMenu;
+} BattleItemMenuTaskMenu;
 
-typedef struct Fn80078EFCSlot {
+typedef struct BattleItemMenuTaskSlot {
     s32 kind_00;
     s8 target_04;
     u8 pad_05;
@@ -27,52 +27,52 @@ typedef struct Fn80078EFCSlot {
     u8 pad_08[5];
     s8 pending_0D;
     u8 pad_0E[0x12];
-} Fn80078EFCSlot;
+} BattleItemMenuTaskSlot;
 
-typedef struct Fn80078EFCInput {
+typedef struct BattleItemMenuTaskInput {
     u8 pad_00[8];
     u32 flags_08;
     u32 buttons_0C;
     u8 pad_10[0x14];
-} Fn80078EFCInput;
+} BattleItemMenuTaskInput;
 
-typedef struct Fn80078EFCItem {
+typedef struct BattleItemMenuTaskItem {
     u8 pad_00[0x14];
     s8 usable_14;
     u8 pad_15[0x0F];
-} Fn80078EFCItem;
+} BattleItemMenuTaskItem;
 
-typedef struct Fn80078EFCRecord {
+typedef struct BattleItemMenuTaskRecord {
     u8 pad_00[0xFE];
     u8 uses_FE;
-} Fn80078EFCRecord;
+} BattleItemMenuTaskRecord;
 
-typedef struct Fn80078EFCStats {
+typedef struct BattleItemMenuTaskStats {
     u8 pad_00[0x0A];
     s16 value_0A;
-} Fn80078EFCStats;
+} BattleItemMenuTaskStats;
 
-typedef struct Fn80078EFCOwner {
+typedef struct BattleItemMenuTaskOwner {
     u8 pad_00[0x19];
     u8 state_19;
-} Fn80078EFCOwner;
+} BattleItemMenuTaskOwner;
 
-extern Fn80078EFCSlot battle_command_records[];
-extern Fn80078EFCRecord *battle_members[];
-extern Fn80078EFCInput lbl_8030A6D4[];
+extern BattleItemMenuTaskSlot battle_command_records[];
+extern BattleItemMenuTaskRecord *battle_members[];
+extern BattleItemMenuTaskInput lbl_8030A6D4[];
 extern u8 game_progress[];
-extern Fn80078EFCItem item_records[];
+extern BattleItemMenuTaskItem item_records[];
 extern s8 battle_item_targets[4];
 extern s8 battle_item_target_flags[4];
-extern Fn80078EFCOwner *battle_skill_menu;
-extern Fn80078EFCOwner *battle_category_menu;
+extern BattleItemMenuTaskOwner *battle_skill_menu;
+extern BattleItemMenuTaskOwner *battle_category_menu;
 extern s32 lbl_8034730C;
-extern Fn80078EFCOwner *lbl_80347314;
+extern BattleItemMenuTaskOwner *lbl_80347314;
 extern s32 battle_party_left_to_act;
 extern s32 battle_previous_selected_slot;
 extern s32 battle_turn_slot;
 extern s32 current_battle_phase_step;
-extern Fn80078EFCStats *party_spirit;
+extern BattleItemMenuTaskStats *party_spirit;
 extern s32 active_pad_index;
 
 extern void battle_id_table_add(s16 item);
@@ -106,7 +106,7 @@ static inline void refund(s32 index)
 {
     s8 pending;
     s16 item;
-    Fn80078EFCItem *entry;
+    BattleItemMenuTaskItem *entry;
 
     pending = battle_command_records[index].pending_0D;
     if (pending <= 0) {
@@ -133,7 +133,7 @@ static inline void refund(s32 index)
     battle_command_records[index].pending_0D = 0;
 }
 
-static inline void finish(Fn80078EFCTask *task)
+static inline void finish(BattleItemMenuTaskTask *task)
 {
     s32 i;
     s32 ok;
@@ -154,9 +154,9 @@ static inline void finish(Fn80078EFCTask *task)
     lbl_8034730C = 0;
 }
 
-void battle_item_menu_task(Fn80078EFCTask *task)
+void battle_item_menu_task(BattleItemMenuTaskTask *task)
 {
-    Fn80078EFCMenu *menu;
+    BattleItemMenuTaskMenu *menu;
     s32 index;
     s32 kind;
     u32 flags;

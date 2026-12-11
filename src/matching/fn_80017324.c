@@ -3,28 +3,28 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
 
-typedef struct Fn80017324State {
+typedef struct BattleCharacterPickRandomByClassState {
     u8 index_00;
     char pad_01[0xEB];
     u32 flags_EC;
-} Fn80017324State;
+} BattleCharacterPickRandomByClassState;
 
-typedef struct Fn80017324Inner {
+typedef struct BattleCharacterPickRandomByClassInner {
     char pad_00[0x10];
     char *path_10;
     char pad_14[0x38];
-    Fn80017324State *state_4C;
-} Fn80017324Inner;
+    BattleCharacterPickRandomByClassState *state_4C;
+} BattleCharacterPickRandomByClassInner;
 
-typedef struct Fn80017324Object {
+typedef struct BattleCharacterPickRandomByClassObject {
     char pad_00[0x24];
-    Fn80017324Inner *inner_24;
-} Fn80017324Object;
+    BattleCharacterPickRandomByClassInner *inner_24;
+} BattleCharacterPickRandomByClassObject;
 
-extern Fn80017324Object *battle_character_tasks[12];
+extern BattleCharacterPickRandomByClassObject *battle_character_tasks[12];
 extern s8 battle_name_classify_six_pairs(const char *value);
 extern int game_rand(void);
-extern Fn80017324Object *battle_character_find_by_id_or_first(int index);
+extern BattleCharacterPickRandomByClassObject *battle_character_find_by_id_or_first(int index);
 
 int battle_character_pick_random_by_class(int mode_arg)
 {
@@ -35,12 +35,12 @@ int battle_character_pick_random_by_class(int mode_arg)
 
     while ((s8)result < 0) {
         int object_index = category;
-        Fn80017324Inner *inner;
+        BattleCharacterPickRandomByClassInner *inner;
         s8 index;
-        Fn80017324Object **entries = battle_character_tasks;
+        BattleCharacterPickRandomByClassObject **entries = battle_character_tasks;
 
         for (index = 0; index < 12; index++) {
-            Fn80017324Object *object = *entries;
+            BattleCharacterPickRandomByClassObject *object = *entries;
 
             if (object != 0) {
                 inner = object->inner_24;
@@ -61,7 +61,7 @@ int battle_character_pick_random_by_class(int mode_arg)
             if (mode != 1) {
                 result = object_index;
             } else {
-                Fn80017324Object *object = battle_character_find_by_id_or_first(object_index);
+                BattleCharacterPickRandomByClassObject *object = battle_character_find_by_id_or_first(object_index);
 
                 if ((object->inner_24->state_4C->flags_EC & 0x100) == 0) {
                     result = object_index;

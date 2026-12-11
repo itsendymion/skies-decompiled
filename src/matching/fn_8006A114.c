@@ -3,46 +3,46 @@ typedef signed short s16;
 typedef signed int s32;
 typedef unsigned int u32;
 
-typedef struct State8006A114 {
+typedef struct BattleActionReviveRollHalfHpState {
     unsigned char pad_00[0x3C];
     s32 position;
     unsigned char pad_40[4];
     s16 value;
-} State8006A114;
+} BattleActionReviveRollHalfHpState;
 
-typedef struct Object8006A114 {
+typedef struct BattleActionReviveRollHalfHpObject {
     unsigned char pad_00[0x24];
-    State8006A114 *state;
-} Object8006A114;
+    BattleActionReviveRollHalfHpState *state;
+} BattleActionReviveRollHalfHpObject;
 
-typedef struct Source8006A114 {
+typedef struct BattleActionReviveRollHalfHpSource {
     unsigned char pad_00[0x18];
     s32 position;
     u32 flags;
-} Source8006A114;
+} BattleActionReviveRollHalfHpSource;
 
-typedef struct Flag20_8006A114 {
+typedef struct BattleActionReviveRollHalfHpFlag20 {
     unsigned char pad_00[8];
     s8 active;
     unsigned char pad_09[0x17];
-} Flag20_8006A114;
+} BattleActionReviveRollHalfHpFlag20;
 
-typedef struct Flag10_8006A114 {
+typedef struct BattleActionReviveRollHalfHpFlag10 {
     unsigned char pad_00[8];
     s8 active;
     unsigned char pad_09[7];
-} Flag10_8006A114;
+} BattleActionReviveRollHalfHpFlag10;
 
-extern Object8006A114 *battle_piece_tasks[];
-extern Source8006A114 *battle_members[];
-extern Flag20_8006A114 battle_command_records[];
-extern Flag10_8006A114 battle_slots[];
+extern BattleActionReviveRollHalfHpObject *battle_piece_tasks[];
+extern BattleActionReviveRollHalfHpSource *battle_members[];
+extern BattleActionReviveRollHalfHpFlag20 battle_command_records[];
+extern BattleActionReviveRollHalfHpFlag10 battle_slots[];
 
 extern void battle_action_status_roll(int arg0, s16 index, int arg2, s8 value);
 
 void battle_action_revive_roll_half_hp(int arg0, s16 index, int arg2, s8 value)
 {
-    State8006A114 *state;
+    BattleActionReviveRollHalfHpState *state;
 
     battle_piece_tasks[index]->state->position = -1;
 

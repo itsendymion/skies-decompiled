@@ -4,35 +4,35 @@ typedef signed short s16;
 typedef signed int s32;
 typedef unsigned int u32;
 
-typedef struct CollisionResource80225958 {
+typedef struct CollisionReferenceResolveCollisionResource {
     u8 pad_00[0x8E];
     u16 selector_8E;
-} CollisionResource80225958;
+} CollisionReferenceResolveCollisionResource;
 
-typedef struct CollisionPoolEntry80225958 {
-    CollisionResource80225958 *resources_00;
+typedef struct CollisionReferenceResolveCollisionPoolEntry {
+    CollisionReferenceResolveCollisionResource *resources_00;
     u8 pad_04[4];
     u16 selector_08;
     s16 count_0A;
     u8 pad_0C[4];
-} CollisionPoolEntry80225958;
+} CollisionReferenceResolveCollisionPoolEntry;
 
-typedef struct CollisionRef80225958 {
+typedef struct CollisionReferenceResolveCollisionRef {
     u8 pad_00[0x28];
     u16 pool_selector_28;
     u16 resource_selector_2A;
     s16 pool_index_2C;
     s16 slot_2E;
-} CollisionRef80225958;
+} CollisionReferenceResolveCollisionRef;
 
 extern s16 collision_pool_count;
-extern CollisionPoolEntry80225958 *collision_pool_table;
+extern CollisionReferenceResolveCollisionPoolEntry *collision_pool_table;
 
-extern s16 collision_pool_find(CollisionPoolEntry80225958 *entries, s32 count, u32 selector);
+extern s16 collision_pool_find(CollisionReferenceResolveCollisionPoolEntry *entries, s32 count, u32 selector);
 
-static inline s16 fn_80225958_find(CollisionPoolEntry80225958 *entry, u16 selector)
+static inline s16 fn_80225958_find(CollisionReferenceResolveCollisionPoolEntry *entry, u16 selector)
 {
-    CollisionResource80225958 *resource;
+    CollisionReferenceResolveCollisionResource *resource;
     s32 slot;
 
     resource = entry->resources_00;
@@ -44,11 +44,11 @@ static inline s16 fn_80225958_find(CollisionPoolEntry80225958 *entry, u16 select
     return -1;
 }
 
-CollisionResource80225958 *collision_reference_resolve(CollisionRef80225958 *ref)
+CollisionReferenceResolveCollisionResource *collision_reference_resolve(CollisionReferenceResolveCollisionRef *ref)
 {
-    CollisionPoolEntry80225958 *table = collision_pool_table;
-    CollisionPoolEntry80225958 *entry = table;
-    CollisionResource80225958 *resource = 0;
+    CollisionReferenceResolveCollisionPoolEntry *table = collision_pool_table;
+    CollisionReferenceResolveCollisionPoolEntry *entry = table;
+    CollisionReferenceResolveCollisionResource *resource = 0;
     u16 selector;
     s16 index;
     s32 pool;

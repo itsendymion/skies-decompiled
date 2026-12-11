@@ -9,15 +9,15 @@ typedef double f64;
 typedef struct Vec3f { f32 x; f32 y; f32 z; } Vec3f;
 typedef struct Vec3i { s32 x; s32 y; s32 z; } Vec3i;
 
-typedef struct Task800DC828 {
+typedef struct FldAsterWallTaskTask {
     u8 pad_00[0x19];
     u8 state_19;
     u8 pad_1A[0x06];
     f32 field_20;
     void *route_24;
-} Task800DC828;
+} FldAsterWallTaskTask;
 
-typedef struct Route800DC828 {
+typedef struct FldAsterWallTaskRoute {
     f32 field_00;
     f32 field_04;
     s32 field_08;
@@ -52,30 +52,30 @@ typedef struct Route800DC828 {
     s8 state_1EC;
     u8 pad_1ED[0x73];
     void *field_260;
-} Route800DC828;
+} FldAsterWallTaskRoute;
 
-typedef struct Gate800DC828 { s32 value; } Gate800DC828;
-typedef struct Global800DC828 {
+typedef struct FldAsterWallTaskGate { s32 value; } FldAsterWallTaskGate;
+typedef struct FldAsterWallTaskGlobal {
     u8 pad_00[0x38];
     Vec3f position;
     u8 pad_44[0x174];
     void *field_1B8;
-} Global800DC828;
-typedef struct Resource800DC828 {
+} FldAsterWallTaskGlobal;
+typedef struct FldAsterWallTaskResource {
     u8 pad_00[0x24];
     u16 flags;
-} Resource800DC828;
-typedef struct Motion800DC828 {
+} FldAsterWallTaskResource;
+typedef struct FldAsterWallTaskMotion {
     u8 pad_00[0x1C];
-    struct Inner800DC828 *inner;
-} Motion800DC828;
-typedef struct Inner800DC828 {
+    struct FldAsterWallTaskInner *inner;
+} FldAsterWallTaskMotion;
+typedef struct FldAsterWallTaskInner {
     s32 state;
     s32 value_04;
     s32 value_08;
-} Inner800DC828;
+} FldAsterWallTaskInner;
 
-extern Global800DC828 *player_actor;
+extern FldAsterWallTaskGlobal *player_actor;
 extern f32 view_near;
 extern f32 fog_near;
 extern f32 fog_far;
@@ -94,14 +94,14 @@ extern const f32 lbl_80349648;
 extern void grid_cell_centre(const Vec3f *, Vec3f *);
 extern void world_cell_centre_position(const Vec3i *, Vec3f *);
 extern void grid_cell_steps(const Vec3f *, Vec3i *);
-extern void route_task_release(Task800DC828 *);
+extern void route_task_release(FldAsterWallTaskTask *);
 extern void clip_planes_pop(void);
 extern void clip_planes_push(void);
 extern void scene_light_restore_set(void);
 extern void scene_light_save_set(void);
 extern void scene_light_set_first_ambient(f32, f32, f32);
-extern void route_object_draw_with_textures(Route800DC828 *);
-extern void route_object_draw_plain_wrapped(Route800DC828 *);
+extern void route_object_draw_with_textures(FldAsterWallTaskRoute *);
+extern void route_object_draw_plain_wrapped(FldAsterWallTaskRoute *);
 extern void texture_cache_release_list(void *, s32);
 extern void texture_cache_register_list(void *);
 extern void view_set_near_far(f32, f32);
@@ -111,8 +111,8 @@ extern void material_set_draw_parameters(s32, s32, s32, s32, s32, s32);
  * offset inside the player's 2400-unit grid cell, fades field_1C toward
  * -1 near special areas (types 5/7, |y| < 180) and draws it with far
  * plane -1200. */
-void fld_aster_wall_task(Task800DC828 *task) {
-    Route800DC828 *route = (Route800DC828 *)task->route_24;
+void fld_aster_wall_task(FldAsterWallTaskTask *task) {
+    FldAsterWallTaskRoute *route = (FldAsterWallTaskRoute *)task->route_24;
     Vec3i coords;
     Vec3f point;
     u16 flags;
@@ -128,11 +128,11 @@ void fld_aster_wall_task(Task800DC828 *task) {
     } else {
         return;
     }
-    if (((Gate800DC828 *)route->field_260)->value != 0) {
+    if (((FldAsterWallTaskGate *)route->field_260)->value != 0) {
         task->state_19 = 0xFF;
     } else {
-        Global800DC828 *global = player_actor;
-        Resource800DC828 *resource = (Resource800DC828 *)global->field_1B8;
+        FldAsterWallTaskGlobal *global = player_actor;
+        FldAsterWallTaskResource *resource = (FldAsterWallTaskResource *)global->field_1B8;
         flags = resource->flags;
         /* area type from the player record +0x1B8 flags */
         special_type = ((u32)flags & 0x7F00) >> 8;
@@ -186,8 +186,8 @@ void fld_aster_wall_task(Task800DC828 *task) {
         scene_light_save_set();
         scene_light_set_first_ambient(lbl_80349604, lbl_80349604, lbl_80349604);
         material_set_draw_parameters(6, 128, 0, 6, 128, 1);
-        if (((Motion800DC828 *)route->field_1C8)->inner->state > 0) {
-            value = ((Motion800DC828 *)route->field_1C8)->inner->value_04;
+        if (((FldAsterWallTaskMotion *)route->field_1C8)->inner->state > 0) {
+            value = ((FldAsterWallTaskMotion *)route->field_1C8)->inner->value_04;
         } else {
             value = 0;
         }
@@ -195,8 +195,8 @@ void fld_aster_wall_task(Task800DC828 *task) {
         if (route->field_E8 == 0) {
             route_object_draw_plain_wrapped(route);
         } else {
-            if (((Motion800DC828 *)route->field_1C8)->inner->state > 1) {
-                value = ((Motion800DC828 *)route->field_1C8)->inner->value_08;
+            if (((FldAsterWallTaskMotion *)route->field_1C8)->inner->state > 1) {
+                value = ((FldAsterWallTaskMotion *)route->field_1C8)->inner->value_08;
             } else {
                 value = 0;
             }

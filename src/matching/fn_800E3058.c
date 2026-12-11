@@ -3,7 +3,7 @@ typedef unsigned char u8;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn800E3058TypeData {
+typedef struct MapMarkerDrawOrientedTypeData {
     s32 type;
     u8 pad_04[0x28];
     u32 value_2C;
@@ -11,36 +11,36 @@ typedef struct Fn800E3058TypeData {
     u8 pad_34[4];
     u32 value_38;
     u32 value_3C;
-} Fn800E3058TypeData;
+} MapMarkerDrawOrientedTypeData;
 
-typedef struct Fn800E3058Container {
+typedef struct MapMarkerDrawOrientedContainer {
     u8 pad_00[0x10];
-    Fn800E3058TypeData *type_data;
+    MapMarkerDrawOrientedTypeData *type_data;
     u8 pad_14[0x0C];
     void *resource;
-} Fn800E3058Container;
+} MapMarkerDrawOrientedContainer;
 
-typedef struct Fn800E3058State {
+typedef struct MapMarkerDrawOrientedState {
     u8 pad_00[0x1C8];
-    Fn800E3058Container *container;
-} Fn800E3058State;
+    MapMarkerDrawOrientedContainer *container;
+} MapMarkerDrawOrientedState;
 
-typedef struct Fn800E3058Global {
+typedef struct MapMarkerDrawOrientedGlobal {
     u8 pad_00[0x38];
     f32 x;
     f32 y;
     f32 z;
     u8 pad_44[4];
     u32 rotation;
-} Fn800E3058Global;
+} MapMarkerDrawOrientedGlobal;
 
-typedef struct Fn800E3058Vector {
+typedef struct MapMarkerDrawOrientedVector {
     f32 x;
     f32 y;
     f32 z;
-} Fn800E3058Vector;
+} MapMarkerDrawOrientedVector;
 
-typedef struct Fn800E3058RenderCommand {
+typedef struct MapMarkerDrawOrientedRenderCommand {
     f32 x;
     f32 y;
     u8 pad_08[4];
@@ -49,9 +49,9 @@ typedef struct Fn800E3058RenderCommand {
     s32 angle;
     void *resource;
     void *callback;
-} Fn800E3058RenderCommand;
+} MapMarkerDrawOrientedRenderCommand;
 
-extern Fn800E3058Global *player_actor;
+extern MapMarkerDrawOrientedGlobal *player_actor;
 extern const f32 lbl_80349700;
 extern const f32 lbl_80349704;
 extern const f32 lbl_80349708;
@@ -59,7 +59,7 @@ extern const f32 lbl_8034970C;
 extern const f32 lbl_80349720;
 extern u8 minimap_marker_frame[];
 
-extern void minimap_point_from_world(s32 mode, Fn800E3058State *state, f32 *out_x, f32 *out_y, f32 x,
+extern void minimap_point_from_world(s32 mode, MapMarkerDrawOrientedState *state, f32 *out_x, f32 *out_y, f32 x,
                         f32 y, f32 z);
 extern void render_matrix_set_identity(void *matrix);
 extern void render_matrix_rotate_zyx(void *matrix, s32 x, s32 y, s32 z);
@@ -67,11 +67,11 @@ extern void render_matrix_transform_direction(void *matrix, const void *source, 
 extern f32 screen_depth_map_range(f32 value);
 extern void sprite_draw_record(void *sprite, s32 frame, s32 mode, f32 depth);
 
-void map_marker_draw_oriented(Fn800E3058State *state, f32 depth)
+void map_marker_draw_oriented(MapMarkerDrawOrientedState *state, f32 depth)
 {
-    Fn800E3058Vector transformed;
-    Fn800E3058Vector position;
-    Fn800E3058RenderCommand command;
+    MapMarkerDrawOrientedVector transformed;
+    MapMarkerDrawOrientedVector position;
+    MapMarkerDrawOrientedRenderCommand command;
     f32 x_offset;
     f32 z_offset;
     f32 output_x;

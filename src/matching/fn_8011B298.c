@@ -4,7 +4,7 @@ typedef unsigned char u8;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn8011B298View {
+typedef struct FadeWipeBuildParamsView {
     f32 depth_00;
     u32 fog_04;
     u32 width_08;
@@ -12,29 +12,29 @@ typedef struct Fn8011B298View {
     u32 clip_10;
     s32 left_14;
     s32 top_18;
-} Fn8011B298View;
+} FadeWipeBuildParamsView;
 
-typedef struct Fn8011B298Frame {
+typedef struct FadeWipeBuildParamsFrame {
     u8 pad_00[0x24];
     u32 enabled_24;
     u32 mode_28;
     u32 blend_2C;
     s32 first_30;
     s32 second_34;
-    Fn8011B298View view_38;
-} Fn8011B298Frame;
+    FadeWipeBuildParamsView view_38;
+} FadeWipeBuildParamsFrame;
 
-typedef struct Fn8011B298Link {
+typedef struct FadeWipeBuildParamsLink {
     u8 pad_00[0x10];
-    Fn8011B298Frame *frame_10;
-} Fn8011B298Link;
+    FadeWipeBuildParamsFrame *frame_10;
+} FadeWipeBuildParamsLink;
 
-typedef struct Fn8011B298Object {
+typedef struct FadeWipeBuildParamsObject {
     u8 pad_000[0x1C8];
-    Fn8011B298Link *link_1C8;
-} Fn8011B298Object;
+    FadeWipeBuildParamsLink *link_1C8;
+} FadeWipeBuildParamsObject;
 
-typedef struct Fn8011B298Params {
+typedef struct FadeWipeBuildParamsParams {
     u32 flags_00;
     s32 field_04;
     s32 first_08;
@@ -50,7 +50,7 @@ typedef struct Fn8011B298Params {
     f32 field_2C;
     f32 screen_width_30;
     f32 screen_height_34;
-} Fn8011B298Params;
+} FadeWipeBuildParamsParams;
 
 extern const f32 lbl_80349F38;
 extern const f32 lbl_80349F3C;
@@ -61,14 +61,14 @@ extern const f32 lbl_80349F44;
  * (0x8011B38C) stays live in r5 into `bl fade_wipe_reset_quad` with r4 = params, and the view
  * fields are read through it (`lwz 0x8..0x18(r5)`). The accepted callee reads only r3.
  * Standing allowance (caller-side extra arguments). */
-extern void fade_wipe_reset_quad(Fn8011B298Params *params, Fn8011B298Params *source, Fn8011B298View *view);
+extern void fade_wipe_reset_quad(FadeWipeBuildParamsParams *params, FadeWipeBuildParamsParams *source, FadeWipeBuildParamsView *view);
 
-s32 fade_wipe_build_params(Fn8011B298Object *object, Fn8011B298Params *params)
+s32 fade_wipe_build_params(FadeWipeBuildParamsObject *object, FadeWipeBuildParamsParams *params)
 {
-    Fn8011B298Frame *frame;
+    FadeWipeBuildParamsFrame *frame;
     u32 mode;
     u32 blend;
-    Fn8011B298View *view;
+    FadeWipeBuildParamsView *view;
 
     params->field_04 = 0;
     params->field_28 = lbl_80349F38;

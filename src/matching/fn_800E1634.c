@@ -5,33 +5,33 @@ typedef unsigned int u32;
 typedef float f32;
 typedef unsigned char u8;
 
-typedef struct Fn800E1634Panel {
+typedef struct MarkerNameLabelDrawPanel {
     char pad_00[0x14];
     f32 x_14;
     f32 y_18;
-} Fn800E1634Panel;
+} MarkerNameLabelDrawPanel;
 
-typedef struct Fn800E1634Label {
+typedef struct MarkerNameLabelDrawLabel {
     char pad_00[0x04];
     const char *text_04;
     s32 id_08;
     char pad_0C[0x08];
-} Fn800E1634Label;
+} MarkerNameLabelDrawLabel;
 
-typedef struct Fn800E1634State {
+typedef struct MarkerNameLabelDrawState {
     char pad_00[0x0C];
     f32 x_0C;
-} Fn800E1634State;
+} MarkerNameLabelDrawState;
 
-typedef struct Fn800E1634Object {
+typedef struct MarkerNameLabelDrawObject {
     char pad_00[0x17A];
     u16 id_17A;
     char pad_17C[0xDC];
     f32 alpha_258;
-} Fn800E1634Object;
+} MarkerNameLabelDrawObject;
 
-extern Fn800E1634Panel map_label_sprite_group;
-extern Fn800E1634Label route_label_entries[];
+extern MarkerNameLabelDrawPanel map_label_sprite_group;
+extern MarkerNameLabelDrawLabel route_label_entries[];
 extern const f32 lbl_803496CC;
 extern const f32 lbl_803496D0;
 extern const f32 lbl_803496D4;
@@ -40,7 +40,7 @@ extern const f32 lbl_803496DC;
 extern const f32 lbl_803496E0;
 extern const f32 lbl_803496E4;
 
-extern void sprite_group_draw_quads_state_default(Fn800E1634Panel *panel, s32 arg1, s32 arg2, s32 arg3, f32 a, f32 b, f32 c, f32 alpha);
+extern void sprite_group_draw_quads_state_default(MarkerNameLabelDrawPanel *panel, s32 arg1, s32 arg2, s32 arg3, f32 a, f32 b, f32 c, f32 alpha);
 extern f32 text_style_get_depth(void);
 extern void text_style_set_depth(f32 scale);
 extern void text_colour_stack_push(void);
@@ -60,7 +60,7 @@ static inline const char *find_label(u16 id)
     return 0;
 }
 
-void marker_name_label_draw(Fn800E1634State *state, Fn800E1634Object *object)
+void marker_name_label_draw(MarkerNameLabelDrawState *state, MarkerNameLabelDrawObject *object)
 {
     f32 saved;
     const char *text;

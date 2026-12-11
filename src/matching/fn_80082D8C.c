@@ -6,42 +6,42 @@ typedef signed int s32;
 extern void *memcpy(void *dst, const void *src, unsigned long n);
 extern s32 __abs(s32 value);
 
-typedef struct Fn80082D8CShape {
+typedef struct BattlePieceCanReachShape {
     u8 pad_00[0xAC];
     s8 width_AC;
     s8 height_AD;
-} Fn80082D8CShape;
+} BattlePieceCanReachShape;
 
-typedef struct Fn80082D8CCell {
+typedef struct BattlePieceCanReachCell {
     s8 x;
     s8 y;
-} Fn80082D8CCell;
+} BattlePieceCanReachCell;
 
-typedef struct Fn80082D8CPiece {
+typedef struct BattlePieceCanReachPiece {
     s16 index_00;
     u8 pad_02[0x06];
-    Fn80082D8CShape *shape_08;
-    Fn80082D8CCell pos_0C;
-    Fn80082D8CCell home_0E;
+    BattlePieceCanReachShape *shape_08;
+    BattlePieceCanReachCell pos_0C;
+    BattlePieceCanReachCell home_0E;
     u8 pad_10[0x04];
     u8 target_14;
     u8 pad_15[0x3E];
     u8 grid_53[121];
-} Fn80082D8CPiece;
+} BattlePieceCanReachPiece;
 
-typedef struct Fn80082D8CObject {
+typedef struct BattlePieceCanReachObject {
     u8 pad_00[0x24];
-    Fn80082D8CPiece *piece_24;
-} Fn80082D8CObject;
+    BattlePieceCanReachPiece *piece_24;
+} BattlePieceCanReachObject;
 
-typedef struct Fn80082D8CSlot {
+typedef struct BattlePieceCanReachSlot {
     s32 mode_00;
     u8 pad_04[0x0C];
-} Fn80082D8CSlot;
+} BattlePieceCanReachSlot;
 
-extern Fn80082D8CObject *battle_piece_tasks[];
-extern Fn80082D8CSlot battle_slots[];
-extern Fn80082D8CCell battle_board_cells[];
+extern BattlePieceCanReachObject *battle_piece_tasks[];
+extern BattlePieceCanReachSlot battle_slots[];
+extern BattlePieceCanReachCell battle_board_cells[];
 extern s16 battle_board_cell_read;
 extern s16 battle_board_cell_count;
 extern u8 *board_grid_empty;
@@ -53,7 +53,7 @@ extern s32 battle_board_formation_fits(s8 x, s8 y, u8 *grid, s32 index);
 extern void battle_board_spread_from_cell(s8 x, s8 y, u8 *grid, s32 index, s32 other);
 extern void battle_board_record_formation_cell(s8 x, s8 y, u8 *grid, s32 first, s32 second);
 
-static inline s32 fn_80082D8C_reachable(Fn80082D8CPiece *piece, s8 x, s8 y, u8 *grid, s32 index)
+static inline s32 fn_80082D8C_reachable(BattlePieceCanReachPiece *piece, s8 x, s8 y, u8 *grid, s32 index)
 {
     s8 dx;
     s8 dy;
@@ -77,10 +77,10 @@ static inline s32 fn_80082D8C_reachable(Fn80082D8CPiece *piece, s8 x, s8 y, u8 *
 
 s32 battle_piece_can_reach(s32 index, s32 otherIndex)
 {
-    Fn80082D8CPiece *piece;
-    Fn80082D8CPiece *other;
-    Fn80082D8CCell pos;
-    Fn80082D8CCell otherPos;
+    BattlePieceCanReachPiece *piece;
+    BattlePieceCanReachPiece *other;
+    BattlePieceCanReachCell pos;
+    BattlePieceCanReachCell otherPos;
     u8 size;
     u8 *grid;
     u8 *p;
@@ -90,7 +90,7 @@ s32 battle_piece_can_reach(s32 index, s32 otherIndex)
     u8 j;
     s8 column;
     s8 row;
-    Fn80082D8CCell *cell;
+    BattlePieceCanReachCell *cell;
 
     battle_board_cell_count = 0;
     battle_board_cell_read = 0;

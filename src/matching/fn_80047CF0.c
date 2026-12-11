@@ -1,42 +1,42 @@
 typedef float f32;
 typedef unsigned int u32;
 
-typedef struct Fn80047CF0Vector {
+typedef struct BattleFragmentsSetScatterDirectionsVector {
     f32 component[3];
-} Fn80047CF0Vector;
+} BattleFragmentsSetScatterDirectionsVector;
 
-typedef struct Fn80047CF0Entry {
+typedef struct BattleFragmentsSetScatterDirectionsEntry {
     u32 unknown_00[6];
     f32 target[3];
     f32 delta[3];
     u32 unknown_30[3];
-} Fn80047CF0Entry;
+} BattleFragmentsSetScatterDirectionsEntry;
 
-typedef struct Fn80047CF0Container {
+typedef struct BattleFragmentsSetScatterDirectionsContainer {
     u32 count;
-    Fn80047CF0Entry *entries;
-} Fn80047CF0Container;
+    BattleFragmentsSetScatterDirectionsEntry *entries;
+} BattleFragmentsSetScatterDirectionsContainer;
 
-extern void render_matrix_transform_point(void *matrix, Fn80047CF0Vector *input,
-                        Fn80047CF0Vector *output);
-extern void battle_vector_copy(Fn80047CF0Vector *source,
-                        Fn80047CF0Vector *destination);
-extern void battle_vector_normalise(Fn80047CF0Vector *vector);
+extern void render_matrix_transform_point(void *matrix, BattleFragmentsSetScatterDirectionsVector *input,
+                        BattleFragmentsSetScatterDirectionsVector *output);
+extern void battle_vector_copy(BattleFragmentsSetScatterDirectionsVector *source,
+                        BattleFragmentsSetScatterDirectionsVector *destination);
+extern void battle_vector_normalise(BattleFragmentsSetScatterDirectionsVector *vector);
 extern int game_rand(void);
 
 extern const f32 lbl_803486A0;
 extern const f32 lbl_803486CC;
 extern const f32 lbl_803486D0;
 
-void battle_fragments_set_scatter_directions(Fn80047CF0Container *container,
-                 Fn80047CF0Vector *source,
-                 Fn80047CF0Vector *direction,
+void battle_fragments_set_scatter_directions(BattleFragmentsSetScatterDirectionsContainer *container,
+                 BattleFragmentsSetScatterDirectionsVector *source,
+                 BattleFragmentsSetScatterDirectionsVector *direction,
                  void *matrix)
 {
-    Fn80047CF0Vector transformed;
-    Fn80047CF0Vector input_vector;
-    Fn80047CF0Vector output;
-    Fn80047CF0Entry *entry;
+    BattleFragmentsSetScatterDirectionsVector transformed;
+    BattleFragmentsSetScatterDirectionsVector input_vector;
+    BattleFragmentsSetScatterDirectionsVector output;
+    BattleFragmentsSetScatterDirectionsEntry *entry;
     f32 random_scale;
     u32 i;
     u32 j;
@@ -66,7 +66,7 @@ void battle_fragments_set_scatter_directions(Fn80047CF0Container *container,
             }
         }
 
-        battle_vector_normalise((Fn80047CF0Vector *)entry->delta);
+        battle_vector_normalise((BattleFragmentsSetScatterDirectionsVector *)entry->delta);
         random_scale = lbl_803486CC * (lbl_803486D0 * (f32)game_rand());
 
         for (j = 3; j-- != 0;) {

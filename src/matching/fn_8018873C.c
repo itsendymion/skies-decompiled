@@ -1,11 +1,11 @@
 typedef unsigned int u32;
 
-typedef struct Fn8018873CPair {
+typedef struct CommandListSetupOneLayerStatePair {
     float first_00;
     float second_04;
-} Fn8018873CPair;
+} CommandListSetupOneLayerStatePair;
 
-typedef struct Fn8018873CState {
+typedef struct CommandListSetupOneLayerStateState {
     float field_00;
     float field_04;
     u32 field_08;
@@ -16,10 +16,10 @@ typedef struct Fn8018873CState {
     float field_1C;
     char pad_20[0x18];
     u32* field_38;
-    Fn8018873CPair* field_3C;
+    CommandListSetupOneLayerStatePair* field_3C;
     char pad_40[4];
     u32 field_44;
-} Fn8018873CState;
+} CommandListSetupOneLayerStateState;
 
 extern const float lbl_8034B318;
 extern const float lbl_8034B31C;
@@ -29,10 +29,10 @@ extern const float lbl_8034B328;
 extern void* field_menu_sprites3;
 
 extern u32 sprite_file_find_group(void* owner, int size);
-extern void menu_draw_state_allocate_layers(Fn8018873CState* state, int first, int second,
+extern void menu_draw_state_allocate_layers(CommandListSetupOneLayerStateState* state, int first, int second,
                         int third);
 
-void command_list_setup_one_layer_state(Fn8018873CState* state) {
+void command_list_setup_one_layer_state(CommandListSetupOneLayerStateState* state) {
     u32 value;
 
     state->field_00 = lbl_8034B318;

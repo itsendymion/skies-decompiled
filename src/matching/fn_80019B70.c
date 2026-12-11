@@ -3,15 +3,15 @@ typedef signed short s16;
 typedef signed int s32;
 typedef unsigned int u32;
 
-typedef struct Fn80019B70Payload {
+typedef struct BattleCharacterMotionSequenceTaskPayload {
     s8 index_00;
     char pad_01[0x3];
-    struct Fn80019B70Object *object_04;
+    struct BattleCharacterMotionSequenceTaskObject *object_04;
     void *object_08;
     s16 values_0C[6];
-} Fn80019B70Payload;
+} BattleCharacterMotionSequenceTaskPayload;
 
-typedef struct Fn80019B70State {
+typedef struct BattleCharacterMotionSequenceTaskState {
     char pad_00[0x6];
     s16 field_06;
     char pad_08[0x10];
@@ -22,32 +22,32 @@ typedef struct Fn80019B70State {
     u32 flags_F0;
     char pad_F4[0x40];
     s32 field_134;
-} Fn80019B70State;
+} BattleCharacterMotionSequenceTaskState;
 
-typedef struct Fn80019B70Inner {
+typedef struct BattleCharacterMotionSequenceTaskInner {
     char pad_00[0x4C];
-    Fn80019B70State *state_4C;
-} Fn80019B70Inner;
+    BattleCharacterMotionSequenceTaskState *state_4C;
+} BattleCharacterMotionSequenceTaskInner;
 
-typedef struct Fn80019B70Object {
+typedef struct BattleCharacterMotionSequenceTaskObject {
     char pad_00[0x24];
-    Fn80019B70Inner *inner_24;
-} Fn80019B70Object;
+    BattleCharacterMotionSequenceTaskInner *inner_24;
+} BattleCharacterMotionSequenceTaskObject;
 
-typedef struct Fn80019B70Task {
+typedef struct BattleCharacterMotionSequenceTaskTask {
     char pad_00[0x18];
     char state_18;
     unsigned char state_19;
     char pad_1A[0xA];
-    Fn80019B70Payload *payload_24;
-} Fn80019B70Task;
+    BattleCharacterMotionSequenceTaskPayload *payload_24;
+} BattleCharacterMotionSequenceTaskTask;
 
 extern void *lbl_80347394;
 extern s32 current_battle_phase;
 
-void battle_character_motion_sequence_task(Fn80019B70Task *task) {
-    Fn80019B70Payload *payload = task->payload_24;
-    Fn80019B70State *state = payload->object_04->inner_24->state_4C;
+void battle_character_motion_sequence_task(BattleCharacterMotionSequenceTaskTask *task) {
+    BattleCharacterMotionSequenceTaskPayload *payload = task->payload_24;
+    BattleCharacterMotionSequenceTaskState *state = payload->object_04->inner_24->state_4C;
 
     if (payload->values_0C[0] == 0) {
         task->state_19 = 4;

@@ -4,16 +4,16 @@ typedef struct {
     short delta;
     char pad1[0x2];
     short flags;
-} Obj8002CA14;
+} BattleEffectHandlerKind36Obj;
 
-extern Obj8002CA14* battle_members[];
+extern BattleEffectHandlerKind36Obj* battle_members[];
 
 /*
  * Effect handler for kind 36 of battle_effect_handlers, called by
  * battle_effect_apply as handler(effect, target). Grows +0xA by 10 and adds it to +0x8.
  */
 void battle_effect_handler_kind_36(void* unused, short index) {
-    Obj8002CA14* obj;
+    BattleEffectHandlerKind36Obj* obj;
 
     (void)unused;
 

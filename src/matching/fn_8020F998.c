@@ -5,31 +5,31 @@ typedef unsigned short u16;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn8020F998Vector {
+typedef struct ScriptObjectQueueTag0aVector {
     f32 x;
     f32 y;
     f32 z;
-} Fn8020F998Vector;
+} ScriptObjectQueueTag0aVector;
 
-typedef struct Fn8020F998Object {
+typedef struct ScriptObjectQueueTag0aObject {
     u32 state;
     u8 unknown_04[0x10];
     u32 enabled;
     u16 identifier;
     u16 field_1A;
-    Fn8020F998Vector position;
+    ScriptObjectQueueTag0aVector position;
     u32 field_28;
     u32 field_2C;
     u32 field_30;
     f32 amount;
     u8 unknown_38[0x0C];
-} Fn8020F998Object;
+} ScriptObjectQueueTag0aObject;
 
-typedef struct Fn8020F998Record {
+typedef struct ScriptObjectQueueTag0aRecord {
     s32 active;
     u32 field_04;
     void *handle;
-    Fn8020F998Object *object_0C;
+    ScriptObjectQueueTag0aObject *object_0C;
     u16 field_10;
     u16 field_12;
     u32 field_14;
@@ -38,55 +38,55 @@ typedef struct Fn8020F998Record {
     u32 type;
     u32 identifier;
     u32 taggedId;
-    Fn8020F998Object *object_2C;
-    Fn8020F998Object *object_30;
-} Fn8020F998Record;
+    ScriptObjectQueueTag0aObject *object_2C;
+    ScriptObjectQueueTag0aObject *object_30;
+} ScriptObjectQueueTag0aRecord;
 
-typedef struct Fn8020F998EntityState {
+typedef struct ScriptObjectQueueTag0aEntityState {
     u32 field_00;
     u32 field_04;
     void *activeObject;
-} Fn8020F998EntityState;
+} ScriptObjectQueueTag0aEntityState;
 
-typedef struct Fn8020F998Entity {
+typedef struct ScriptObjectQueueTag0aEntity {
     u8 unknown_000[0x1D8];
-    Fn8020F998EntityState *state;
-} Fn8020F998Entity;
+    ScriptObjectQueueTag0aEntityState *state;
+} ScriptObjectQueueTag0aEntity;
 
-typedef struct Fn8020F998Lookup {
+typedef struct ScriptObjectQueueTag0aLookup {
     u8 unknown_00[0x24];
-    Fn8020F998Entity *entity;
-} Fn8020F998Lookup;
+    ScriptObjectQueueTag0aEntity *entity;
+} ScriptObjectQueueTag0aLookup;
 
-typedef struct Fn8020F998Global {
+typedef struct ScriptObjectQueueTag0aGlobal {
     u8 unknown_00[8];
     s16 nextId;
-} Fn8020F998Global;
+} ScriptObjectQueueTag0aGlobal;
 
-extern Fn8020F998Global field_script_state;
-extern Fn8020F998Entity *player_actor;
+extern ScriptObjectQueueTag0aGlobal field_script_state;
+extern ScriptObjectQueueTag0aEntity *player_actor;
 extern const f32 lbl_8034C2C4;
 
-extern Fn8020F998Lookup *field_index_spawned_object(u32 identifier);
-extern void *script_slot_object_post(Fn8020F998Record *record, u16 identifier);
-extern Fn8020F998Object *arena_allocate_counted_list0(u32 count, u32 size);
-extern void script_command_post_object(Fn8020F998Record *record, u32 type,
+extern ScriptObjectQueueTag0aLookup *field_index_spawned_object(u32 identifier);
+extern void *script_slot_object_post(ScriptObjectQueueTag0aRecord *record, u16 identifier);
+extern ScriptObjectQueueTag0aObject *arena_allocate_counted_list0(u32 count, u32 size);
+extern void script_command_post_object(ScriptObjectQueueTag0aRecord *record, u32 type,
                         u32 identifier, u32 tag, u32 instance,
-                        Fn8020F998Object *object);
-extern void script_task_record_insert(Fn8020F998Record *record);
+                        ScriptObjectQueueTag0aObject *object);
+extern void script_task_record_insert(ScriptObjectQueueTag0aRecord *record);
 
-s32 script_object_queue_tag0a(u32 identifier, const Fn8020F998Vector *position,
+s32 script_object_queue_tag0a(u32 identifier, const ScriptObjectQueueTag0aVector *position,
                 u32 field_28, u32 field_2C, u32 field_30, s32 amount)
 {
-    Fn8020F998Record record;
-    Fn8020F998Record prerequisite;
-    Fn8020F998Object *object;
-    Fn8020F998Entity *entity;
+    ScriptObjectQueueTag0aRecord record;
+    ScriptObjectQueueTag0aRecord prerequisite;
+    ScriptObjectQueueTag0aObject *object;
+    ScriptObjectQueueTag0aEntity *entity;
 
     if ((u16)identifier == 0xFFFF) {
         entity = player_actor;
     } else {
-        Fn8020F998Lookup *lookup = field_index_spawned_object(identifier);
+        ScriptObjectQueueTag0aLookup *lookup = field_index_spawned_object(identifier);
 
         if (lookup == 0) {
             goto create_object;
@@ -105,7 +105,7 @@ s32 script_object_queue_tag0a(u32 identifier, const Fn8020F998Vector *position,
     }
 
 create_object:
-    object = arena_allocate_counted_list0(1, sizeof(Fn8020F998Object));
+    object = arena_allocate_counted_list0(1, sizeof(ScriptObjectQueueTag0aObject));
     if (object == 0) {
         return 0;
     }

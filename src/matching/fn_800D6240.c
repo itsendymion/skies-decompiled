@@ -3,15 +3,15 @@ typedef unsigned char u8;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn800D6240Record {
+typedef struct OverlayAttachAlphaTableRecord {
     char pad_00[0x2];
     u8 height_02;
     u8 count_03;
     s16 value_04;
     s16 intensity_06;
-} Fn800D6240Record;
+} OverlayAttachAlphaTableRecord;
 
-typedef struct Fn800D6240State {
+typedef struct OverlayAttachAlphaTableState {
     char pad_000[0x1C];
     f32 height_01C;
     char pad_020[0x168];
@@ -22,11 +22,11 @@ typedef struct Fn800D6240State {
     char pad_200[0x4C];
     f32 intensity_24C;
     char pad_250[0xC];
-    Fn800D6240Record *record_25C;
-} Fn800D6240State;
+    OverlayAttachAlphaTableRecord *record_25C;
+} OverlayAttachAlphaTableState;
 
-int overlay_attach_alpha_table(void *context, Fn800D6240State *state,
-                Fn800D6240Record *record, int index)
+int overlay_attach_alpha_table(void *context, OverlayAttachAlphaTableState *state,
+                OverlayAttachAlphaTableRecord *record, int index)
 {
     s16 requested = index;
     int result = 0;

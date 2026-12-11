@@ -1,18 +1,18 @@
-typedef struct Fn8012AB84Inner {
+typedef struct ShipGaugeGroupLoadResourcesInner {
     unsigned char pad00[0x20];
     void *field20;
-} Fn8012AB84Inner;
+} ShipGaugeGroupLoadResourcesInner;
 
-typedef struct Fn8012AB84Owner {
+typedef struct ShipGaugeGroupLoadResourcesOwner {
     unsigned char pad00[4];
-    Fn8012AB84Inner *field04;
-} Fn8012AB84Owner;
+    ShipGaugeGroupLoadResourcesInner *field04;
+} ShipGaugeGroupLoadResourcesOwner;
 
 extern unsigned char ship_hud_archive_name[];
 extern void *ship_hud_archive;
-extern Fn8012AB84Owner *ship_hud_model4;
-extern Fn8012AB84Owner *ship_hud_model5;
-extern Fn8012AB84Owner *ship_hud_model6;
+extern ShipGaugeGroupLoadResourcesOwner *ship_hud_model4;
+extern ShipGaugeGroupLoadResourcesOwner *ship_hud_model5;
+extern ShipGaugeGroupLoadResourcesOwner *ship_hud_model6;
 extern void *ship_hud_sprites0;
 extern void *ship_hud_sprites1;
 extern void *ship_hud_sprites2;
@@ -25,7 +25,7 @@ extern int arena_allocate_tracked(int);
 extern void *archive_member_data(void *, int);
 extern void words_copy_block(void *, void *, int);
 extern void *arena_allocate_or_move_list0(void *, int);
-extern Fn8012AB84Owner *model_load_register_textures(void *);
+extern ShipGaugeGroupLoadResourcesOwner *model_load_register_textures(void *);
 extern void texture_cache_register_list(void *);
 extern void sprite_file_index(void *, int);
 

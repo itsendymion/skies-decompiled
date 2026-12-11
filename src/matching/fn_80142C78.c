@@ -1,25 +1,25 @@
 typedef unsigned char u8;
 typedef unsigned int u32;
 
-typedef struct Resource80142C78 {
+typedef struct ShipPartyMenuDropListTaskResource {
     u8 state_00[0x18];
     u8 flags_18;
     u8 state_19[0x0B];
     u32 value_24;
     u32 value_28;
-} Resource80142C78;
+} ShipPartyMenuDropListTaskResource;
 
-typedef struct SharedState80142C78 {
+typedef struct ShipPartyMenuDropListTaskSharedState {
     u8 state_00[0x0C];
-    Resource80142C78 *resource_0C;
-} SharedState80142C78;
+    ShipPartyMenuDropListTaskResource *resource_0C;
+} ShipPartyMenuDropListTaskSharedState;
 
-extern SharedState80142C78 ship_battle_menu;
+extern ShipPartyMenuDropListTaskSharedState ship_battle_menu;
 extern void ship_rank_panel_set_byte0(u8 value);
 
 void ship_party_menu_drop_list_task(void) {
-    SharedState80142C78 *state;
-    Resource80142C78 *resource;
+    ShipPartyMenuDropListTaskSharedState *state;
+    ShipPartyMenuDropListTaskResource *resource;
 
     ship_rank_panel_set_byte0(1);
     state = &ship_battle_menu;

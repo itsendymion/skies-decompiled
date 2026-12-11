@@ -12,38 +12,38 @@ typedef struct Vec3f {
     f32 z;
 } Vec3f;
 
-typedef struct Fn800534B0Resource {
+typedef struct BattleCameraActionTrackToPartnerResource {
     s8 kind_00;
     u8 pad_01[3];
     s8 kind_04;
     u8 pad_05[0x10B];
     Vec3f angles_110;
-} Fn800534B0Resource;
+} BattleCameraActionTrackToPartnerResource;
 
-typedef struct Fn800534B0Inner {
+typedef struct BattleCameraActionTrackToPartnerInner {
     u8 pad_00[0x1C];
     Vec3f position_1C;
     u8 pad_28[0x04];
     u32 angle_2C;
     u8 pad_30[0x1C];
-    Fn800534B0Resource *resource_4C;
-} Fn800534B0Inner;
+    BattleCameraActionTrackToPartnerResource *resource_4C;
+} BattleCameraActionTrackToPartnerInner;
 
-typedef struct Fn800534B0Root {
+typedef struct BattleCameraActionTrackToPartnerRoot {
     u8 pad_00[0x24];
-    Fn800534B0Inner *inner_24;
-} Fn800534B0Root;
+    BattleCameraActionTrackToPartnerInner *inner_24;
+} BattleCameraActionTrackToPartnerRoot;
 
-typedef struct Fn800534B0State {
+typedef struct BattleCameraActionTrackToPartnerState {
     u8 pad_00[0x18];
     s16 start_18;
     u8 pad_1A[0x04];
     s16 end_1E;
     s16 count_20;
     u8 pad_22[0x156];
-} Fn800534B0State;
+} BattleCameraActionTrackToPartnerState;
 
-typedef struct Fn800534B0Work {
+typedef struct BattleCameraActionTrackToPartnerWork {
     u8 pad_00[0x20];
     Vec3f position_20;
     Vec3f direction_2C;
@@ -53,7 +53,7 @@ typedef struct Fn800534B0Work {
     u32 flags_6C;
     s16 frame_70;
     u8 pad_72[0x02];
-    Fn800534B0Root *root_74;
+    BattleCameraActionTrackToPartnerRoot *root_74;
     u8 pad_78[0x38];
     f32 speed_B0;
     f32 speed_B4;
@@ -68,8 +68,8 @@ typedef struct Fn800534B0Work {
     s16 state_10C;
     s16 mode_10E;
     u8 pad_110[0x68];
-    Fn800534B0State *state_178;
-} Fn800534B0Work;
+    BattleCameraActionTrackToPartnerState *state_178;
+} BattleCameraActionTrackToPartnerWork;
 
 extern const f32 lbl_80348748;
 extern const f32 lbl_803487C8;
@@ -83,17 +83,17 @@ extern int vec3_step_toward_target(Vec3f *current, Vec3f *target, Vec3f *delta);
 extern f32 u16_scale_to_float_wrapped(u32 value);
 extern void battle_vector_copy(Vec3f *source, Vec3f *destination);
 extern void direction_angles_from_a_to_b(s32 *angles, Vec3f *previous, Vec3f *current);
-extern f32 battle_camera_height_offset(Fn800534B0Work *work);
+extern f32 battle_camera_height_offset(BattleCameraActionTrackToPartnerWork *work);
 extern s32 game_rand(void);
-extern void battle_actors_limit_speed_overwrite(u8 first, int second);
-extern void battle_actor_stop(int index, int mode);
+extern void battle_characters_set_fade_near_eye(u8 first, int second);
+extern void battle_character_unfade(int index, int mode);
 
-void battle_camera_action_track_to_partner(Fn800534B0Work *work)
+void battle_camera_action_track_to_partner(BattleCameraActionTrackToPartnerWork *work)
 {
-    Fn800534B0Inner *inner = work->root_74->inner_24;
-    Fn800534B0Root *root = work->root_74;
-    Fn800534B0Root *resolved;
-    Fn800534B0Resource *resource;
+    BattleCameraActionTrackToPartnerInner *inner = work->root_74->inner_24;
+    BattleCameraActionTrackToPartnerRoot *root = work->root_74;
+    BattleCameraActionTrackToPartnerRoot *resolved;
+    BattleCameraActionTrackToPartnerResource *resource;
     s32 angles[3];
     f32 value;
 
@@ -152,9 +152,9 @@ void battle_camera_action_track_to_partner(Fn800534B0Work *work)
         work->position_20.y += battle_camera_height_offset(work);
         direction_angles_from_a_to_b((s32 *)&work->direction_2C, &work->target_38,
                     &work->position_20);
-        battle_actors_limit_speed_overwrite((u8)resource->kind_00, (u8)resource->kind_04);
-        battle_actor_stop(resource->kind_00, 0);
-        battle_actor_stop(resource->kind_04, 0);
+        battle_characters_set_fade_near_eye((u8)resource->kind_00, (u8)resource->kind_04);
+        battle_character_unfade(resource->kind_00, 0);
+        battle_character_unfade(resource->kind_04, 0);
         break;
     case 15:
         battle_camera_install_body(1, work);
@@ -175,9 +175,9 @@ void battle_camera_action_track_to_partner(Fn800534B0Work *work)
         work->position_20.y += battle_camera_height_offset(work);
         direction_angles_from_a_to_b((s32 *)&work->direction_2C, &work->target_38,
                     &work->position_20);
-        battle_actors_limit_speed_overwrite((u8)resource->kind_00, (u8)resource->kind_04);
-        battle_actor_stop(resource->kind_00, 0);
-        battle_actor_stop(resource->kind_04, 0);
+        battle_characters_set_fade_near_eye((u8)resource->kind_00, (u8)resource->kind_04);
+        battle_character_unfade(resource->kind_00, 0);
+        battle_character_unfade(resource->kind_04, 0);
         break;
     case 10:
         battle_camera_install_body(1, work);
@@ -189,7 +189,7 @@ void battle_camera_action_track_to_partner(Fn800534B0Work *work)
         battle_character_last_node_position(root, &work->target_38);
         direction_angles_from_a_to_b((s32 *)&work->direction_2C, &work->target_38,
                     &work->position_20);
-        battle_actors_limit_speed_overwrite((u8)resource->kind_00, -1);
+        battle_characters_set_fade_near_eye((u8)resource->kind_00, -1);
         break;
     default:
         break;

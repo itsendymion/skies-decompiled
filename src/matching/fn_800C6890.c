@@ -4,19 +4,19 @@ typedef unsigned char u8;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn800C6890Task Fn800C6890Task;
-typedef struct Fn800C6890Route Fn800C6890Route;
-typedef struct Fn800C6890Group Fn800C6890Group;
-typedef struct Fn800C6890Entry Fn800C6890Entry;
+typedef struct FieldObjectFlashSequenceTask FieldObjectFlashSequenceTask;
+typedef struct FieldObjectFlashSequenceRoute FieldObjectFlashSequenceRoute;
+typedef struct FieldObjectFlashSequenceGroup FieldObjectFlashSequenceGroup;
+typedef struct FieldObjectFlashSequenceEntry FieldObjectFlashSequenceEntry;
 
-struct Fn800C6890Task {
+struct FieldObjectFlashSequenceTask {
     u8 pad_00[0x19];
     u8 state_19;
     u8 pad_1A[0xA];
-    Fn800C6890Route *route_24;
+    FieldObjectFlashSequenceRoute *route_24;
 };
 
-struct Fn800C6890Route {
+struct FieldObjectFlashSequenceRoute {
     u8 pad_00[0x1C];
     f32 value_1C;
     u8 pad_20[0xC4];
@@ -26,40 +26,40 @@ struct Fn800C6890Route {
     u8 pad_16A[0x16];
     s32 count_180;
     u8 pad_184[0x44];
-    Fn800C6890Group *group_1C8;
+    FieldObjectFlashSequenceGroup *group_1C8;
 };
 
-struct Fn800C6890Group {
+struct FieldObjectFlashSequenceGroup {
     u8 pad_00[0x14];
-    Fn800C6890Entry **list_14;
+    FieldObjectFlashSequenceEntry **list_14;
 };
 
-struct Fn800C6890Entry {
+struct FieldObjectFlashSequenceEntry {
     u32 value_00;
 };
 
-typedef struct Fn800C6890Table {
+typedef struct FieldObjectFlashSequenceTable {
     f32 values[13];
-} Fn800C6890Table;
+} FieldObjectFlashSequenceTable;
 
-extern Fn800C6890Table flash_sequence_fades[4];
+extern FieldObjectFlashSequenceTable flash_sequence_fades[4];
 extern const f32 lbl_80349154;
 extern const f32 lbl_80349158;
 extern const f32 lbl_8034915C;
-extern void route_object_draw_plain_wrapped(Fn800C6890Route *route);
-extern void route_task_release(Fn800C6890Task *task);
+extern void route_object_draw_plain_wrapped(FieldObjectFlashSequenceRoute *route);
+extern void route_task_release(FieldObjectFlashSequenceTask *task);
 
 void field_object_flash_sequence(void *arg0)
 {
-    Fn800C6890Task *task = (Fn800C6890Task *)arg0;
-    Fn800C6890Route *route;
+    FieldObjectFlashSequenceTask *task = (FieldObjectFlashSequenceTask *)arg0;
+    FieldObjectFlashSequenceRoute *route;
     s32 i;
 
     route = task->route_24;
     switch (task->state_19) {
     case 0:
     {
-        Fn800C6890Table *table = flash_sequence_fades;
+        FieldObjectFlashSequenceTable *table = flash_sequence_fades;
 
         for (i = 0; i < 4; i++) {
             if (lbl_80349154 != table[i].values[route->count_180 / 2]) {

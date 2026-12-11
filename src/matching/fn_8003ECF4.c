@@ -1,31 +1,31 @@
 typedef signed char s8;
 typedef signed short s16;
 
-typedef struct Fn8003ECF4Value {
+typedef struct BattleSoundFormatFileNameValue {
     char pad_00[0x0C];
     s8 mode_0C;
     char pad_0D[0x23];
     void *resource_30;
-} Fn8003ECF4Value;
+} BattleSoundFormatFileNameValue;
 
-typedef struct Fn8003ECF4Payload {
+typedef struct BattleSoundFormatFileNamePayload {
     char pad_00[2];
     s16 state_02;
     char pad_04[0x294];
     int field_298;
-} Fn8003ECF4Payload;
+} BattleSoundFormatFileNamePayload;
 
-typedef struct Fn8003ECF4Inner {
+typedef struct BattleSoundFormatFileNameInner {
     char pad_00[0x10];
-    Fn8003ECF4Value *value_10;
+    BattleSoundFormatFileNameValue *value_10;
     char pad_14[0x38];
-    Fn8003ECF4Payload *payload_4C;
-} Fn8003ECF4Inner;
+    BattleSoundFormatFileNamePayload *payload_4C;
+} BattleSoundFormatFileNameInner;
 
-typedef struct Fn8003ECF4Object {
+typedef struct BattleSoundFormatFileNameObject {
     char pad_00[0x24];
-    Fn8003ECF4Inner *inner_24;
-} Fn8003ECF4Object;
+    BattleSoundFormatFileNameInner *inner_24;
+} BattleSoundFormatFileNameObject;
 
 extern char battle_stv_strings[];
 __declspec(section ".sdata2") extern const char lbl_80348618[];
@@ -39,16 +39,16 @@ extern int battle_object_is_ma_model(void *value);
 extern int battle_name_classify_six_pairs(void *value);
 extern s16 battle_action_id_range_group(s16 value);
 extern s16 battle_selector_mode_code(s16 value);
-extern s16 battle_sound_series1_for_level(Fn8003ECF4Object *object);
-extern s16 battle_sound_series2_for_level(Fn8003ECF4Object *object);
-extern s16 battle_sound_series3_for_level(Fn8003ECF4Object *object);
-extern s16 battle_sound_series4_for_level(Fn8003ECF4Object *object);
-extern s16 battle_sound_id_for_actor_action(Fn8003ECF4Object *object);
+extern s16 battle_sound_series1_for_level(BattleSoundFormatFileNameObject *object);
+extern s16 battle_sound_series2_for_level(BattleSoundFormatFileNameObject *object);
+extern s16 battle_sound_series3_for_level(BattleSoundFormatFileNameObject *object);
+extern s16 battle_sound_series4_for_level(BattleSoundFormatFileNameObject *object);
+extern s16 battle_sound_id_for_actor_action(BattleSoundFormatFileNameObject *object);
 extern void fn_8025CB24(char *dst, const char *format, ...);
 extern void fn_8025F120(char *dst, const char *src);
 
 static inline s8 resource_mode(void) {
-    Fn8003ECF4Object **entry = (Fn8003ECF4Object **)battle_character_tasks;
+    BattleSoundFormatFileNameObject **entry = (BattleSoundFormatFileNameObject **)battle_character_tasks;
     s8 index;
     for (index = 0; index < 12; entry++, index++) {
         if (*entry != 0 && battle_object_is_ma_model(*entry) == 0) {
@@ -62,8 +62,8 @@ static inline s8 resource_mode(void) {
     return 0;
 }
 
-static inline s16 mapped_primary(Fn8003ECF4Object *object) {
-    Fn8003ECF4Payload *payload = object->inner_24->payload_4C;
+static inline s16 mapped_primary(BattleSoundFormatFileNameObject *object) {
+    BattleSoundFormatFileNamePayload *payload = object->inner_24->payload_4C;
     s16 state = battle_action_id_range_group(payload->state_02);
     s16 mapped;
 
@@ -93,8 +93,8 @@ static inline s16 mapped_primary(Fn8003ECF4Object *object) {
     return mapped;
 }
 
-static inline s16 mapped_secondary(Fn8003ECF4Object *object) {
-    Fn8003ECF4Payload *payload = object->inner_24->payload_4C;
+static inline s16 mapped_secondary(BattleSoundFormatFileNameObject *object) {
+    BattleSoundFormatFileNamePayload *payload = object->inner_24->payload_4C;
     s16 state = battle_action_id_range_group(payload->state_02);
     s16 mapped;
 
@@ -128,9 +128,9 @@ static inline s16 mapped_secondary(Fn8003ECF4Object *object) {
 }
 
 int battle_sound_format_file_name(char *dst, s16 first, s16 second,
-                Fn8003ECF4Object *object, s8 variant) {
+                BattleSoundFormatFileNameObject *object, s8 variant) {
     char *base = battle_stv_strings;
-    Fn8003ECF4Payload *payload = object->inner_24->payload_4C;
+    BattleSoundFormatFileNamePayload *payload = object->inner_24->payload_4C;
     char path[8];
 
     fn_8025F120(path, lbl_80348618);

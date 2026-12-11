@@ -4,7 +4,7 @@ typedef signed int s32;
 typedef float f32;
 typedef double f64;
 
-typedef struct Fn8016AEBCState {
+typedef struct SailingPanelSlideStepState {
     u8 pad_00;
     s8 done_01;
     s8 kind_02;
@@ -18,14 +18,14 @@ typedef struct Fn8016AEBCState {
     f32 acceleration_3C;
     f32 limit_40;
     f32 velocity_44;
-} Fn8016AEBCState;
+} SailingPanelSlideStepState;
 
-typedef struct Fn8016AEBCNode {
+typedef struct SailingPanelSlideStepNode {
     u8 pad_00[0x24];
-    Fn8016AEBCState *state_24;
-} Fn8016AEBCNode;
+    SailingPanelSlideStepState *state_24;
+} SailingPanelSlideStepNode;
 
-extern Fn8016AEBCNode *altitude_panel_node;
+extern SailingPanelSlideStepNode *altitude_panel_node;
 
 extern void interpolation_target_set_six(f32 x, f32 y, f32 *interpolation);
 extern s32 interpolation_step_two_axis(f32 *interpolation);
@@ -34,8 +34,8 @@ extern f64 __fabs(f64 value);
 
 s32 sailing_panel_slide_step(s32 result)
 {
-    Fn8016AEBCNode *node;
-    Fn8016AEBCState *state;
+    SailingPanelSlideStepNode *node;
+    SailingPanelSlideStepState *state;
     s8 direction;
 
     node = altitude_panel_node;

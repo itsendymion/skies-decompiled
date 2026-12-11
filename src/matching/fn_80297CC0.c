@@ -2,49 +2,49 @@ typedef signed int s32;
 typedef unsigned int u32;
 typedef unsigned char u8;
 
-typedef struct Fn80297CC0Cache {
+typedef struct RenderTextureUploadPartCache {
     u8 pad_00[0x44];
     void *resource;
-} Fn80297CC0Cache;
+} RenderTextureUploadPartCache;
 
-typedef struct Fn80297CC0Entry {
+typedef struct RenderTextureUploadPartEntry {
     u8 pad_00[0x08];
     void *container;
-} Fn80297CC0Entry;
+} RenderTextureUploadPartEntry;
 
-typedef struct Fn80297CC0Resource {
-    Fn80297CC0Entry *entries;
-} Fn80297CC0Resource;
+typedef struct RenderTextureUploadPartResource {
+    RenderTextureUploadPartEntry *entries;
+} RenderTextureUploadPartResource;
 
-typedef struct Fn80297CC0Container {
+typedef struct RenderTextureUploadPartContainer {
     u8 pad_00[0x0C];
     void *state;
-} Fn80297CC0Container;
+} RenderTextureUploadPartContainer;
 
-typedef struct Fn80297CC0State {
+typedef struct RenderTextureUploadPartState {
     u8 pad_00[0x1C];
     u32 flags;
-} Fn80297CC0State;
+} RenderTextureUploadPartState;
 
-typedef struct Fn80297CC0Error {
+typedef struct RenderTextureUploadPartError {
     s32 index;
     s32 field_04;
     s32 error;
-} Fn80297CC0Error;
+} RenderTextureUploadPartError;
 
-extern Fn80297CC0Cache render_state_current;
-extern Fn80297CC0Error texture_cache_error;
+extern RenderTextureUploadPartCache render_state_current;
+extern RenderTextureUploadPartError texture_cache_error;
 
 extern void render_texture_clear_error(void);
 extern s32 render_texture_copy_image_at_offset(void *state, void *source, u32 arg2, u32 arg3);
 
 s32 render_texture_upload_part(s32 index, void *source, u32 arg2, u32 arg3) {
-    Fn80297CC0State *state;
+    RenderTextureUploadPartState *state;
     s32 result;
 
     render_texture_clear_error();
-    state = ((Fn80297CC0Resource *)render_state_current.resource)->entries[index].container;
-    state = ((Fn80297CC0Container *)state)->state;
+    state = ((RenderTextureUploadPartResource *)render_state_current.resource)->entries[index].container;
+    state = ((RenderTextureUploadPartContainer *)state)->state;
     result = render_texture_copy_image_at_offset((u8 *)state + 4, source, arg2, arg3);
     if (result == 0) {
         goto return_one;

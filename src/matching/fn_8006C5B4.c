@@ -4,37 +4,37 @@ typedef unsigned char u8;
 typedef unsigned int u32;
 typedef signed int s32;
 
-typedef struct Fn8006C5B4Entry {
+typedef struct BattleQueueCrewArchiveEntry {
     int kind;
     void *payload;
     char name[0x10];
     void *owner;
-} Fn8006C5B4Entry;
+} BattleQueueCrewArchiveEntry;
 
-typedef struct Fn8006C5B4Node {
+typedef struct BattleQueueCrewArchiveNode {
     u8 pad_00[0x24];
     u8 *payload_24;
-} Fn8006C5B4Node;
+} BattleQueueCrewArchiveNode;
 
-typedef struct Fn8006C5B4Globals {
+typedef struct BattleQueueCrewArchiveGlobals {
     u8 pad_00[0x6C];
     u32 flags_6C;
-} Fn8006C5B4Globals;
+} BattleQueueCrewArchiveGlobals;
 
-extern Fn8006C5B4Entry *battle_resource_registry;
+extern BattleQueueCrewArchiveEntry *battle_resource_registry;
 extern void *task_layer4;
 extern char battle_crew_archive_format[];
-extern Fn8006C5B4Globals battle_state;
+extern BattleQueueCrewArchiveGlobals battle_state;
 
 extern int fn_8025EF88(char *left, char *right);
 extern char *fn_8025F120(char *destination, char *source);
 extern s8 battle_party_mask_code(void);
 extern void fn_8025CB24(char *buffer, char *format, ...);
-extern Fn8006C5B4Node *task_set_task(void *owner, void (*callback)(void));
+extern BattleQueueCrewArchiveNode *task_set_task(void *owner, void (*callback)(void));
 extern void arena_allocate_filled(void *slot, s32 size, s32 flags);
 extern void battle_character_loader_task(void);
 
-static inline void RegisterName(Fn8006C5B4Entry *entries, char *name, void *owner)
+static inline void RegisterName(BattleQueueCrewArchiveEntry *entries, char *name, void *owner)
 {
     s16 index;
 
@@ -70,7 +70,7 @@ static inline int AcquireFlag(void)
 void battle_queue_crew_archive(void)
 {
     char name[0x18];
-    Fn8006C5B4Node *node;
+    BattleQueueCrewArchiveNode *node;
     s8 id;
 
     battle_resource_registry->kind = -1;
@@ -80,7 +80,7 @@ void battle_queue_crew_archive(void)
     if (AcquireFlag()) {
         node = task_set_task(task_layer4, battle_character_loader_task);
         arena_allocate_filled(&node->payload_24, 0xAC, 0);
-        *(Fn8006C5B4Entry **)(node->payload_24 + 0x4) = battle_resource_registry;
+        *(BattleQueueCrewArchiveEntry **)(node->payload_24 + 0x4) = battle_resource_registry;
         node->payload_24[0xA8] = 0;
     }
 }

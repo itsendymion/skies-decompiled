@@ -1,15 +1,15 @@
-typedef struct Fn801D52A8Resource {
+typedef struct SpriteGroupEmitMenuFourthResource {
     unsigned char pad_00[0x20];
     void *resource_20;
-} Fn801D52A8Resource;
+} SpriteGroupEmitMenuFourthResource;
 
-typedef struct Fn801D52A8Owner {
+typedef struct SpriteGroupEmitMenuFourthOwner {
     unsigned char pad_00[4];
-    Fn801D52A8Resource *resource_04;
-} Fn801D52A8Owner;
+    SpriteGroupEmitMenuFourthResource *resource_04;
+} SpriteGroupEmitMenuFourthOwner;
 
 extern const float lbl_8034BDC0;
-extern Fn801D52A8Owner *menu_sprite_model;
+extern SpriteGroupEmitMenuFourthOwner *menu_sprite_model;
 
 extern void sprite_group_emit_to_ring_state2(void *arg0, void *arg1, void *arg2, void *arg3,
                         float value0, float value1, float value2, float value3,

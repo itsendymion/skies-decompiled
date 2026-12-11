@@ -2,15 +2,15 @@ typedef signed int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn801E6C3CNode {
+typedef struct NinjaTreeDrawStagedNode {
     char pad_00[4];
     u32 handle_04;
     f32 position_08[3];
     s32 rotation_14[3];
     f32 scale_20[3];
-    struct Fn801E6C3CNode *child_2C;
-    struct Fn801E6C3CNode *child_30;
-} Fn801E6C3CNode;
+    struct NinjaTreeDrawStagedNode *child_2C;
+    struct NinjaTreeDrawStagedNode *child_30;
+} NinjaTreeDrawStagedNode;
 
 extern void render_matrix_push(void);
 extern void light_bank1_to_view_space(void);
@@ -27,7 +27,7 @@ extern void render_matrix_pop(void);
 
 /* Traverses the render-node tree and dispatches each node's resource. */
 void ninja_tree_draw_staged(s32 x, s32 y, s32 z, s32 selector,
-                 Fn801E6C3CNode *node) {
+                 NinjaTreeDrawStagedNode *node) {
     render_matrix_push();
     light_bank1_to_view_space();
     light_bank2_to_view_space();

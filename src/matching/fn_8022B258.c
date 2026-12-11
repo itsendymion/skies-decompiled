@@ -1,12 +1,12 @@
 typedef signed int s32;
 typedef unsigned char u8;
 
-typedef struct Fn8022B258Descriptor {
+typedef struct StorageState4FormattingDescriptor {
     s32 state_00;
     u8 pad_04[0x08];
     s32 field_0C;
     s32 field_10;
-} Fn8022B258Descriptor;
+} StorageState4FormattingDescriptor;
 
 extern void* lbl_802F9238[];
 extern s32 card_write_in_progress;
@@ -17,7 +17,7 @@ extern void text_queue_at_position(s32 arg0, s32 arg1, void* arg2);
 
 /* Storage state 4: show "Now formatting..." and step the format state
  * machine; success goes to state 5, failure to state 6. */
-void storage_state4_formatting(Fn8022B258Descriptor* descriptor) {
+void storage_state4_formatting(StorageState4FormattingDescriptor* descriptor) {
     s32 status;
 
     text_queue_at_position(0x18, 0xF8, lbl_802F9238[0x14 + descriptor->field_10]);

@@ -5,28 +5,28 @@ typedef signed short s16;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn80055558Actor {
+typedef struct BattleCommandRangeFadeTaskActor {
     s8 id;
     u8 pad_01[0xEF];
     u32 flags_F0;
     u8 pad_F4[0x70];
     f32 value_164;
-} Fn80055558Actor;
+} BattleCommandRangeFadeTaskActor;
 
-typedef struct Fn80055558Payload {
+typedef struct BattleCommandRangeFadeTaskPayload {
     u8 pad_00[0x4C];
-    Fn80055558Actor *actor_4C;
-} Fn80055558Payload;
+    BattleCommandRangeFadeTaskActor *actor_4C;
+} BattleCommandRangeFadeTaskPayload;
 
-typedef struct Fn80055558Task {
+typedef struct BattleCommandRangeFadeTaskTask {
     u8 pad_00[0x18];
     u8 flags_18;
     u8 phase_19;
     u8 pad_1A[10];
     void *payload_24;
-} Fn80055558Task;
+} BattleCommandRangeFadeTaskTask;
 
-typedef struct Fn80055558Config {
+typedef struct BattleCommandRangeFadeTaskConfig {
     u8 pad_00[0x10];
     u32 flags_10;
     s16 start1_14;
@@ -37,52 +37,52 @@ typedef struct Fn80055558Config {
     s16 arg_1E;
     u32 pad_20;
     f32 radius_24;
-} Fn80055558Config;
+} BattleCommandRangeFadeTaskConfig;
 
-typedef struct Fn80055558State {
+typedef struct BattleCommandRangeFadeTaskState {
     u16 frame_00;
     u16 pad_02;
-    Fn80055558Task *owner_04;
+    BattleCommandRangeFadeTaskTask *owner_04;
     f32 step2_08;
     f32 step1_0C;
     s8 ids_10[13];
     s8 count_1D;
     u16 pad_1E;
-    Fn80055558Config *config_20;
-} Fn80055558State;
+    BattleCommandRangeFadeTaskConfig *config_20;
+} BattleCommandRangeFadeTaskState;
 
-typedef struct Fn80055558Globals {
+typedef struct BattleCommandRangeFadeTaskGlobals {
     u8 pad_00[0x1C4];
     int count_1C4;
-} Fn80055558Globals;
+} BattleCommandRangeFadeTaskGlobals;
 
-extern Fn80055558Task *battle_character_tasks[12];
-extern Fn80055558Globals battle_state;
+extern BattleCommandRangeFadeTaskTask *battle_character_tasks[12];
+extern BattleCommandRangeFadeTaskGlobals battle_state;
 extern const f32 lbl_803487D8;
 extern const f32 lbl_803487DC;
 extern const f32 lbl_803487E0;
 
-extern int battle_object_is_ma_model(Fn80055558Task *task);
-extern int battle_area_query_dispatch(Fn80055558Task *owner, int id, int arg, int a, int b, int mode, f32 radius);
-extern int battle_characters_on_opposite_sides(u8 id, Fn80055558Task *owner);
-extern void battle_command_task_abort_check(Fn80055558Config *config, u8 *phase);
+extern int battle_object_is_ma_model(BattleCommandRangeFadeTaskTask *task);
+extern int battle_area_query_dispatch(BattleCommandRangeFadeTaskTask *owner, int id, int arg, int a, int b, int mode, f32 radius);
+extern int battle_characters_on_opposite_sides(u8 id, BattleCommandRangeFadeTaskTask *owner);
+extern void battle_command_task_abort_check(BattleCommandRangeFadeTaskConfig *config, u8 *phase);
 
-void battle_command_range_fade_task(Fn80055558Task *task)
+void battle_command_range_fade_task(BattleCommandRangeFadeTaskTask *task)
 {
-    Fn80055558State *state = task->payload_24;
-    Fn80055558Actor *self = ((Fn80055558Payload *)state->owner_04->payload_24)->actor_4C;
+    BattleCommandRangeFadeTaskState *state = task->payload_24;
+    BattleCommandRangeFadeTaskActor *self = ((BattleCommandRangeFadeTaskPayload *)state->owner_04->payload_24)->actor_4C;
     f32 delta = lbl_803487D8;
     s16 i;
     s16 j;
     s16 count = 0;
     int selected = 0;
-    Fn80055558Actor *actor;
+    BattleCommandRangeFadeTaskActor *actor;
 
     switch (task->phase_19) {
     case 0:
         for (i = 0; i < 12; i++) {
             if (battle_character_tasks[i] && !battle_object_is_ma_model(battle_character_tasks[i])) {
-                actor = ((Fn80055558Payload *)battle_character_tasks[i]->payload_24)->actor_4C;
+                actor = ((BattleCommandRangeFadeTaskPayload *)battle_character_tasks[i]->payload_24)->actor_4C;
                 switch (state->config_20->mode_1C) {
                 case 0:
                     selected = battle_area_query_dispatch(state->owner_04, actor->id, state->config_20->arg_1E, 0, 0, 0, lbl_803487D8);
@@ -139,7 +139,7 @@ void battle_command_range_fade_task(Fn80055558Task *task)
             task->phase_19 = 250;
             for (i = 0; i < 12; i++) {
                 if (battle_character_tasks[i] && !battle_object_is_ma_model(battle_character_tasks[i])) {
-                    actor = ((Fn80055558Payload *)battle_character_tasks[i]->payload_24)->actor_4C;
+                    actor = ((BattleCommandRangeFadeTaskPayload *)battle_character_tasks[i]->payload_24)->actor_4C;
                     for (j = 0; j < state->count_1D; j++) {
                         if (state->ids_10[j] == actor->id) {
                             actor->flags_F0 &= ~0x80000000u;
@@ -151,7 +151,7 @@ void battle_command_range_fade_task(Fn80055558Task *task)
         if (delta != lbl_803487D8) {
             for (i = 0; i < 12; i++) {
                 if (battle_character_tasks[i] && !battle_object_is_ma_model(battle_character_tasks[i])) {
-                    actor = ((Fn80055558Payload *)battle_character_tasks[i]->payload_24)->actor_4C;
+                    actor = ((BattleCommandRangeFadeTaskPayload *)battle_character_tasks[i]->payload_24)->actor_4C;
                     if (actor->value_164 > 0.0f) {
                         actor->value_164 = 0.0f;
                     }

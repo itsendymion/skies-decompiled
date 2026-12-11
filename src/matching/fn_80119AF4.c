@@ -5,25 +5,25 @@ typedef unsigned int u32;
 typedef signed int s32;
 typedef float f32;
 
-typedef struct Fn80119AF4Route Fn80119AF4Route;
-typedef struct Fn80119AF4Task Fn80119AF4Task;
+typedef struct PlayerActUpdateRoute PlayerActUpdateRoute;
+typedef struct PlayerActUpdateTask PlayerActUpdateTask;
 
-typedef struct Fn80119AF4Gate {
+typedef struct PlayerActUpdateGate {
     s32 first;
     s32 second;
     s32 third;
-} Fn80119AF4Gate;
+} PlayerActUpdateGate;
 
-typedef struct Fn80119AF4Link {
+typedef struct PlayerActUpdateLink {
     u8 pad_00[0x18];
     void *field_18;
     void *field_1c;
     void *field_20;
     void *field_24;
     void *field_28;
-} Fn80119AF4Link;
+} PlayerActUpdateLink;
 
-struct Fn80119AF4Route {
+struct PlayerActUpdateRoute {
     u8 pad_00[0x38];
     f32 field_38;
     f32 field_3c;
@@ -40,13 +40,13 @@ struct Fn80119AF4Route {
     u8 pad_108[0x170 - 0x108];
     u16 state_170;
     u8 pad_172[0x1BC - 0x172];
-    Fn80119AF4Link *field_1bc;
-    Fn80119AF4Link *field_1c0;
+    PlayerActUpdateLink *field_1bc;
+    PlayerActUpdateLink *field_1c0;
 };
 
-struct Fn80119AF4Task {
+struct PlayerActUpdateTask {
     u8 pad_00[0x24];
-    Fn80119AF4Route *route_24;
+    PlayerActUpdateRoute *route_24;
 };
 
 extern u8 event_flag_bits[];
@@ -61,26 +61,26 @@ extern s32 player_input_diverted;
 extern s32 player_is_ship;
 extern s32 fade_overlay_shown;
 extern s32 screen_fading;
-extern void (*player_action_handlers[])(Fn80119AF4Route *);
+extern void (*player_action_handlers[])(PlayerActUpdateRoute *);
 extern const f32 lbl_80349E18;
 
-extern void player_apply_route_command(Fn80119AF4Route *route);
+extern void player_apply_route_command(PlayerActUpdateRoute *route);
 extern s32 player_action_class(void);
-extern s32 field_ship_spawn_wake(Fn80119AF4Route *route);
-extern void player_footstep_sounds(Fn80119AF4Route *route);
+extern s32 field_ship_spawn_wake(PlayerActUpdateRoute *route);
+extern void player_footstep_sounds(PlayerActUpdateRoute *route);
 extern f32 geometry_points_distance(f32 *a, f32 *b);
 extern s32 camera_kind_current(void);
 extern void collision_list_update_world(void *resource);
-extern u32 field_ship_nearest_target(s32 mode, Fn80119AF4Route *route, void *resource);
+extern u32 field_ship_nearest_target(s32 mode, PlayerActUpdateRoute *route, void *resource);
 extern s32 camera_look_mode_enter(void);
 extern void camera_look_mode_leave(void);
-extern void player_look_mode_fade(Fn80119AF4Route *route);
+extern void player_look_mode_fade(PlayerActUpdateRoute *route);
 
-void player_act_update(Fn80119AF4Task *arg0) {
-    Fn80119AF4Gate gate;
+void player_act_update(PlayerActUpdateTask *arg0) {
+    PlayerActUpdateGate gate;
     u32 result;
     s8 code;
-    Fn80119AF4Route *route;
+    PlayerActUpdateRoute *route;
 
     if (player_is_ship == 1) {
         return;
@@ -139,7 +139,7 @@ void player_act_update(Fn80119AF4Task *arg0) {
         if ((*(u32 *)(event_flag_bits + 0x84) & 0x80000000U) == 0) {
             code = (s8)camera_kind_current();
             if (code != 0x0C && screen_fading != 1) {
-                Fn80119AF4Link *link;
+                PlayerActUpdateLink *link;
 
                 link = route->field_1bc;
                 if (player_climbing_flag == 0) {
@@ -157,7 +157,7 @@ void player_act_update(Fn80119AF4Task *arg0) {
                 result = field_ship_nearest_target(0, route, link);
                 if ((*(u32 *)((u8 *)pad_record_table[0] + 8) & 0x00000100U) != 0) {
                     if (player_action_class() == 0) {
-                        Fn80119AF4Link *other;
+                        PlayerActUpdateLink *other;
 
                         other = route->field_1c0;
                         ((f32 *)other->field_18)[0] = route->field_38;

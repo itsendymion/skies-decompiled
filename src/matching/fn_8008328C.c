@@ -3,27 +3,27 @@ typedef signed char s8;
 typedef signed short s16;
 typedef signed int s32;
 
-typedef struct Fn8008328CShip {
+typedef struct BattleBoardShipFootprintFitsShip {
     u8 pad_00[0xAC];
     s8 width_AC;
     s8 height_AD;
     s16 flags_AE;
-} Fn8008328CShip;
+} BattleBoardShipFootprintFitsShip;
 
-typedef struct Fn8008328CContext {
+typedef struct BattleBoardShipFootprintFitsContext {
     s16 index_00;
     u8 pad_02[0x06];
-    Fn8008328CShip *shape_08;
-} Fn8008328CContext;
+    BattleBoardShipFootprintFitsShip *shape_08;
+} BattleBoardShipFootprintFitsContext;
 
-extern Fn8008328CShip *battle_members[];
+extern BattleBoardShipFootprintFitsShip *battle_members[];
 extern u8 *board_grid;
 
 /* Checks whether the context's ship footprint (width x height cells of the 11-wide board grid) can be placed
  * with its top-left corner at (column, row): every cell other than the ship's own marker (0x50 + index) must not
  * hold another ship marker (0x50..0x7F) and must suit the ship's terrain mask (4: below 0x7C; 8: nonzero and
  * below 0x7D; 0xC: below 0x7D). Returns 1 when the whole footprint fits, 0 otherwise. */
-s32 battle_board_ship_footprint_fits(Fn8008328CContext *context, void *other, s8 column, s8 row)
+s32 battle_board_ship_footprint_fits(BattleBoardShipFootprintFitsContext *context, void *other, s8 column, s8 row)
 {
     s16 y;
     s32 raw;

@@ -2,12 +2,12 @@ typedef signed int s32;
 typedef unsigned int u32;
 typedef unsigned char u8;
 
-typedef struct Fn8022B318Controller {
+typedef struct StorageState3FormatPromptController {
     u8 pad_00[0x08];
     u32 flags_08;
-} Fn8022B318Controller;
+} StorageState3FormatPromptController;
 
-typedef struct Fn8022B318Descriptor {
+typedef struct StorageState3FormatPromptDescriptor {
     s32 state_00;
     u8 pad_04[0x04];
     s32 field_08;
@@ -16,10 +16,10 @@ typedef struct Fn8022B318Descriptor {
     s32 field_14;
     u8 pad_18[0x04];
     s32 field_1C;
-} Fn8022B318Descriptor;
+} StorageState3FormatPromptDescriptor;
 
 extern void* lbl_802F9238[];
-extern Fn8022B318Controller* pad_record_table[];
+extern StorageState3FormatPromptController* pad_record_table[];
 extern s32 card_write_in_progress;
 
 extern void memory_card_reset_format_state(void);
@@ -30,7 +30,7 @@ extern void text_style_set_colour(s32 arg0);
 
 /* Storage state 3: format prompt with a Yes/No cursor (+0x14: 0 = Yes,
  * 1 = No). Yes starts formatting (state 4); No fades out with result 0. */
-void storage_state3_format_prompt(Fn8022B318Descriptor* descriptor) {
+void storage_state3_format_prompt(StorageState3FormatPromptDescriptor* descriptor) {
     s32 input;
     s32 color;
     u32 flags;

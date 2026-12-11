@@ -6,10 +6,10 @@ typedef unsigned short u16;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn800ABFD4Object Fn800ABFD4Object;
-typedef struct Fn800ABFD4Owner Fn800ABFD4Owner;
+typedef struct ModelParticleEmitterTaskObject ModelParticleEmitterTaskObject;
+typedef struct ModelParticleEmitterTaskOwner ModelParticleEmitterTaskOwner;
 
-typedef struct Fn800ABFD4Input {
+typedef struct ModelParticleEmitterTaskInput {
     u32 frame_00;
     u8 pad_04[0x0C];
     s32 flags_10;
@@ -22,15 +22,15 @@ typedef struct Fn800ABFD4Input {
     u32 value_5C;
     u8 pad_60[0x70];
     f32 sound_D0;
-} Fn800ABFD4Input;
+} ModelParticleEmitterTaskInput;
 
-typedef struct Fn800ABFD4Mid {
+typedef struct ModelParticleEmitterTaskMid {
     u8 pad_00[0x10];
-    Fn800ABFD4Input *input_10;
-} Fn800ABFD4Mid;
+    ModelParticleEmitterTaskInput *input_10;
+} ModelParticleEmitterTaskMid;
 
-typedef struct Fn800ABFD4Record {
-    Fn800ABFD4Object *self_00;
+typedef struct ModelParticleEmitterTaskRecord {
+    ModelParticleEmitterTaskObject *self_00;
     u32 value_04;
     void *resource_08;
     void *entry_0C;
@@ -40,16 +40,16 @@ typedef struct Fn800ABFD4Record {
     s32 field_1C;
     f32 x_20;
     f32 y_24;
-} Fn800ABFD4Record;
+} ModelParticleEmitterTaskRecord;
 
-typedef struct Fn800ABFD4RecordTask {
+typedef struct ModelParticleEmitterTaskRecordTask {
     u8 pad_000[0x178];
     s32 mode_178;
     u8 pad_17C[0x24];
     u32 field_1A0;
-} Fn800ABFD4RecordTask;
+} ModelParticleEmitterTaskRecordTask;
 
-struct Fn800ABFD4Owner {
+struct ModelParticleEmitterTaskOwner {
     u8 pad_000[0x50];
     f32 x_50;
     f32 y_54;
@@ -62,9 +62,9 @@ struct Fn800ABFD4Owner {
     u16 field_176;
     u16 value_178;
     u8 pad_17A[0x1C8 - 0x17A];
-    Fn800ABFD4Mid *mid_1C8;
+    ModelParticleEmitterTaskMid *mid_1C8;
     u8 pad_1CC[0x0C];
-    Fn800ABFD4RecordTask *record_task_1D8;
+    ModelParticleEmitterTaskRecordTask *record_task_1D8;
     u8 pad_1DC[0x1E];
     s8 pending_1FA;
     s8 active_1FB;
@@ -78,13 +78,13 @@ struct Fn800ABFD4Owner {
     u16 slot_238;
     u8 pad_23A[0x22];
     void *resource_25C;
-    Fn800ABFD4Record *record_260;
+    ModelParticleEmitterTaskRecord *record_260;
     void *field_264;
     u8 pad_268[4];
     u8 field_26C;
 };
 
-struct Fn800ABFD4Object {
+struct ModelParticleEmitterTaskObject {
     u8 pad_00[0x0C];
     void *field_0C;
     u8 pad_10[8];
@@ -94,35 +94,35 @@ struct Fn800ABFD4Object {
     u8 kind_1B;
     u8 pad_1C[4];
     f32 priority_20;
-    Fn800ABFD4Owner *owner_24;
+    ModelParticleEmitterTaskOwner *owner_24;
 };
 
-typedef struct Fn800ABFD4Global {
+typedef struct ModelParticleEmitterTaskGlobal {
     u8 pad_00[0x18];
     s32 state_18;
-} Fn800ABFD4Global;
+} ModelParticleEmitterTaskGlobal;
 
-extern Fn800ABFD4Global main_mode_states;
+extern ModelParticleEmitterTaskGlobal main_mode_states;
 
-extern void actor_script_state_create(Fn800ABFD4Object *self);
-extern void script_handler_install(Fn800ABFD4Owner *owner, s32 slot, void (*callback)(void));
+extern void actor_script_state_create(ModelParticleEmitterTaskObject *self);
+extern void script_handler_install(ModelParticleEmitterTaskOwner *owner, s32 slot, void (*callback)(void));
 extern void effect_callback0_empty(void);
 extern void particle_emitter_callback13(void);
-extern void effect_object_resolve_placement(Fn800ABFD4Owner *owner);
-extern s32 script_actor_step(Fn800ABFD4Owner *owner);
-extern void actor_script_state_free(Fn800ABFD4Owner *owner);
-extern void route_task_release(Fn800ABFD4Object *self);
-extern Fn800ABFD4Object *effect_child_spawn(Fn800ABFD4Object *self, void (*callback)(void), u16 value, Fn800ABFD4Mid *mid);
+extern void effect_object_resolve_placement(ModelParticleEmitterTaskOwner *owner);
+extern s32 script_actor_step(ModelParticleEmitterTaskOwner *owner);
+extern void actor_script_state_free(ModelParticleEmitterTaskOwner *owner);
+extern void route_task_release(ModelParticleEmitterTaskObject *self);
+extern ModelParticleEmitterTaskObject *effect_child_spawn(ModelParticleEmitterTaskObject *self, void (*callback)(void), u16 value, ModelParticleEmitterTaskMid *mid);
 extern void particle_effect_task(void);
 extern void *arena_allocate_counted_list0(s32 heap, s32 size);
-extern void *object_texture_list(Fn800ABFD4Owner *owner);
-extern void *effect_param_pairs_count(Fn800ABFD4Owner *owner, s32 type);
-extern void *effect_parameter_address(Fn800ABFD4Owner *owner, s32 type);
+extern void *object_texture_list(ModelParticleEmitterTaskOwner *owner);
+extern void *effect_param_pairs_count(ModelParticleEmitterTaskOwner *owner, s32 type);
+extern void *effect_parameter_address(ModelParticleEmitterTaskOwner *owner, s32 type);
 extern s32 pair_table_second_word(void *entry, s32 field, void *other);
 extern void effect_particles_run(void *field);
 
-static inline void setup_record(Fn800ABFD4Object *self, Fn800ABFD4Record *record) {
-    Fn800ABFD4Owner *owner;
+static inline void setup_record(ModelParticleEmitterTaskObject *self, ModelParticleEmitterTaskRecord *record) {
+    ModelParticleEmitterTaskOwner *owner;
 
     owner = self->owner_24;
 
@@ -142,20 +142,20 @@ static inline void setup_record(Fn800ABFD4Object *self, Fn800ABFD4Record *record
 
 extern double __fabs(double value);
 extern const f32 lbl_80348E58;
-extern void effect_owner_reset_spawn(Fn800ABFD4Owner *owner);
-extern void effect_attach_record_apply(Fn800ABFD4Owner *owner, void *transform);
-extern void attached_actor_pose(Fn800ABFD4Owner *owner);
+extern void effect_owner_reset_spawn(ModelParticleEmitterTaskOwner *owner);
+extern void effect_attach_record_apply(ModelParticleEmitterTaskOwner *owner, void *transform);
+extern void attached_actor_pose(ModelParticleEmitterTaskOwner *owner);
 extern void slot_list_free(void *slots, u16 count);
-extern s32 slot_list_insert(void *slots, Fn800ABFD4Object *child, u16 count);
-extern void *route_chain_list_word(Fn800ABFD4Owner *owner, s32 index);
-extern void actor_route_animation(s32 index, Fn800ABFD4Owner *owner, f32 value);
-extern void route_object_refresh_chain_word(s32 index, Fn800ABFD4Owner *owner);
+extern s32 slot_list_insert(void *slots, ModelParticleEmitterTaskObject *child, u16 count);
+extern void *route_chain_list_word(ModelParticleEmitterTaskOwner *owner, s32 index);
+extern void actor_route_animation(s32 index, ModelParticleEmitterTaskOwner *owner, f32 value);
+extern void route_object_refresh_chain_word(s32 index, ModelParticleEmitterTaskOwner *owner);
 extern void texcoord_table_free(void *resource);
 
-void model_particle_emitter_task(Fn800ABFD4Object *self)
+void model_particle_emitter_task(ModelParticleEmitterTaskObject *self)
 {
-    Fn800ABFD4Owner *owner = self->owner_24;
-    Fn800ABFD4Object *child;
+    ModelParticleEmitterTaskOwner *owner = self->owner_24;
+    ModelParticleEmitterTaskObject *child;
 
     owner->field_172 = 0;
     owner->field_170 = 0;
@@ -167,7 +167,7 @@ void model_particle_emitter_task(Fn800ABFD4Object *self)
     }
     switch (self->state_19) {
     case 0: {
-        Fn800ABFD4Input *input;
+        ModelParticleEmitterTaskInput *input;
         self->kind_1B = 0xFA;
         owner->field_26C = 1;
         effect_owner_reset_spawn(owner);
@@ -204,8 +204,8 @@ void model_particle_emitter_task(Fn800ABFD4Object *self)
         script_actor_step(owner);
         break;
     case 2: {
-        Fn800ABFD4Input *input = owner->mid_1C8->input_10;
-        Fn800ABFD4RecordTask *task = owner->record_task_1D8;
+        ModelParticleEmitterTaskInput *input = owner->mid_1C8->input_10;
+        ModelParticleEmitterTaskRecordTask *task = owner->record_task_1D8;
         s32 mode = (s32)(f32)__fabs((f32)input->mode_44);
         if (mode == 1) {
             effect_attach_record_apply(owner, input->transform_24);
@@ -220,7 +220,7 @@ void model_particle_emitter_task(Fn800ABFD4Object *self)
         script_actor_step(owner);
         effect_object_resolve_placement(owner);
         if (owner->pending_1FA == 1) {
-            Fn800ABFD4Record *record;
+            ModelParticleEmitterTaskRecord *record;
             s32 flags;
             effect_owner_reset_spawn(owner);
             child = effect_child_spawn(self, particle_effect_task, owner->value_178, owner->mid_1C8);

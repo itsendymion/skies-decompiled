@@ -10,9 +10,9 @@ typedef struct Vec3 {
     f32 z;
 } Vec3;
 
-typedef struct Fn800CD270Route Fn800CD270Route;
+typedef struct LobbedFragmentSetupRoute LobbedFragmentSetupRoute;
 
-struct Fn800CD270Route {
+struct LobbedFragmentSetupRoute {
     u8 pad_000[0x1C];
     f32 field_01C;
     u8 pad_020[0x18];
@@ -70,13 +70,13 @@ extern s32 game_rand(void);
 extern void angle_pitch_and_yaw_of_vector(s32 rotation[3], const Vec3 *vector);
 extern void rotation_scaled_fixed_vector(Vec3 *destination, const s32 rotation[2], s32 z,
                         f32 scale);
-extern void field_object_select_model(Fn800CD270Route *route, int index);
-extern int object_textures_register(Fn800CD270Route *route);
+extern void field_object_select_model(LobbedFragmentSetupRoute *route, int index);
+extern int object_textures_register(LobbedFragmentSetupRoute *route);
 extern void *texture_slot_acquire(void *manager, void *key, void *resource,
                          void *other, void *point);
 extern void *texture_slot_allocate_placeholder(void);
 
-void lobbed_fragment_setup(Fn800CD270Route *route) {
+void lobbed_fragment_setup(LobbedFragmentSetupRoute *route) {
     s32 rotation[3];
     s16 point[2];
     f32 random;

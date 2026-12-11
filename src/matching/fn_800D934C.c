@@ -6,19 +6,19 @@ typedef unsigned short u16;
 typedef float f32;
 typedef double f64;
 
-typedef struct Fn800D934CVec3f {
+typedef struct CuedScriptedActorTaskVec3f {
     f32 x;
     f32 y;
     f32 z;
-} Fn800D934CVec3f;
+} CuedScriptedActorTaskVec3f;
 
-typedef struct Fn800D934CVec3i {
+typedef struct CuedScriptedActorTaskVec3i {
     s32 x;
     s32 y;
     s32 z;
-} Fn800D934CVec3i;
+} CuedScriptedActorTaskVec3i;
 
-typedef struct Fn800D934CEntry {
+typedef struct CuedScriptedActorTaskEntry {
     u32 count;
     s32 id;
     s32 value_08;
@@ -38,26 +38,26 @@ typedef struct Fn800D934CEntry {
     s32 event;
     u8 pad_40[0x10];
     s32 value_50;
-} Fn800D934CEntry;
+} CuedScriptedActorTaskEntry;
 
-typedef struct Fn800D934CSub {
+typedef struct CuedScriptedActorTaskSub {
     s32 count;
     u8 pad_04[0x04];
     s32 value;
-} Fn800D934CSub;
+} CuedScriptedActorTaskSub;
 
-typedef struct Fn800D934CController {
+typedef struct CuedScriptedActorTaskController {
     u8 pad_00[0x10];
-    Fn800D934CEntry *entry;
+    CuedScriptedActorTaskEntry *entry;
     u8 pad_14[0x08];
-    Fn800D934CSub *sub;
-} Fn800D934CController;
+    CuedScriptedActorTaskSub *sub;
+} CuedScriptedActorTaskController;
 
-typedef struct Fn800D934CGate {
+typedef struct CuedScriptedActorTaskGate {
     s32 value;
-} Fn800D934CGate;
+} CuedScriptedActorTaskGate;
 
-typedef struct Fn800D934CRoute {
+typedef struct CuedScriptedActorTaskRoute {
     u8 pad_00[0x0C];
     f32 field_0C;
     f32 field_10;
@@ -86,30 +86,30 @@ typedef struct Fn800D934CRoute {
     u8 pad_17C[0x40];
     void *resource_1BC;
     u8 pad_1C0[0x08];
-    Fn800D934CController *controller_1C8;
+    CuedScriptedActorTaskController *controller_1C8;
     u8 pad_1CC[0x20];
     s8 active_1EC;
     u8 pad_1ED[0x0F];
     u8 pad_1FC[0x10];
     s32 state_20C;
     u8 pad_210[0x50];
-    Fn800D934CGate *gate_260;
-} Fn800D934CRoute;
+    CuedScriptedActorTaskGate *gate_260;
+} CuedScriptedActorTaskRoute;
 
-typedef struct Fn800D934CTask {
+typedef struct CuedScriptedActorTaskTask {
     u8 pad_00[0x19];
     u8 state;
     u8 pad_1A[0x06];
     f32 value;
-    Fn800D934CRoute *route;
-} Fn800D934CTask;
+    CuedScriptedActorTaskRoute *route;
+} CuedScriptedActorTaskTask;
 
-typedef struct Fn800D934CGlobal {
+typedef struct CuedScriptedActorTaskGlobal {
     u8 pad_00[0x38];
-    Fn800D934CVec3f position;
-} Fn800D934CGlobal;
+    CuedScriptedActorTaskVec3f position;
+} CuedScriptedActorTaskGlobal;
 
-extern Fn800D934CGlobal *player_actor;
+extern CuedScriptedActorTaskGlobal *player_actor;
 extern f32 view_near;
 extern f32 fog_near;
 extern f32 fog_far;
@@ -134,28 +134,28 @@ extern unsigned char live_camera[];
 extern const char lbl_802B1624[];
 
 extern void texcoord_scroll_tree(void *arg0, s32 arg1, s32 arg2);
-extern void grid_cell_centre(const Fn800D934CVec3f *input,
-                        Fn800D934CVec3f *output);
-extern void world_cell_centre_position(const Fn800D934CVec3i *input,
-                        Fn800D934CVec3f *output);
-extern void grid_cell_steps(const Fn800D934CVec3f *input,
-                        Fn800D934CVec3i *output);
+extern void grid_cell_centre(const CuedScriptedActorTaskVec3f *input,
+                        CuedScriptedActorTaskVec3f *output);
+extern void world_cell_centre_position(const CuedScriptedActorTaskVec3i *input,
+                        CuedScriptedActorTaskVec3f *output);
+extern void grid_cell_steps(const CuedScriptedActorTaskVec3f *input,
+                        CuedScriptedActorTaskVec3i *output);
 extern void sound_category_nearest_distance(s32 arg0, f32 arg1);
-extern void route_task_release(Fn800D934CTask *task);
-extern s32 script_actor_step(Fn800D934CRoute *route);
-extern void actor_script_state_free(Fn800D934CRoute *route);
-extern void actor_script_state_create(Fn800D934CTask *task);
-extern void actor_poll_sync_record(Fn800D934CRoute *route);
+extern void route_task_release(CuedScriptedActorTaskTask *task);
+extern s32 script_actor_step(CuedScriptedActorTaskRoute *route);
+extern void actor_script_state_free(CuedScriptedActorTaskRoute *route);
+extern void actor_script_state_create(CuedScriptedActorTaskTask *task);
+extern void actor_poll_sync_record(CuedScriptedActorTaskRoute *route);
 extern void clip_planes_pop(void);
 extern void clip_planes_push(void);
 extern void debug_print_compiled_out(const char *message, ...);
-extern void route_object_draw_with_textures(Fn800D934CRoute *route);
+extern void route_object_draw_with_textures(CuedScriptedActorTaskRoute *route);
 extern void collision_list_unlink(void *arg0);
 extern void collision_sorted_node_insert(void *arg0);
 extern void texture_cache_release_list(void *arg0, s32 arg1);
 extern void texture_cache_register_list(void *arg0);
-extern void render_matrix_transform_point(s32 arg0, const Fn800D934CVec3f *a,
-                        Fn800D934CVec3f *b);
+extern void render_matrix_transform_point(s32 arg0, const CuedScriptedActorTaskVec3f *a,
+                        CuedScriptedActorTaskVec3f *b);
 extern void view_set_near_far(f32 first, f32 second);
 
 static inline f32 absolute_float(f32 value) {
@@ -166,14 +166,14 @@ static inline f32 absolute_float(f32 value) {
 }
 
 #pragma fp_contract on
-void cued_scripted_actor_task(Fn800D934CTask *task) {
-    Fn800D934CEntry *entry;
-    Fn800D934CRoute *route = task->route;
-    Fn800D934CController *controller = route->controller_1C8;
-    Fn800D934CVec3i coords;
-    Fn800D934CVec3f point;
-    Fn800D934CVec3f output;
-    Fn800D934CVec3f *position;
+void cued_scripted_actor_task(CuedScriptedActorTaskTask *task) {
+    CuedScriptedActorTaskEntry *entry;
+    CuedScriptedActorTaskRoute *route = task->route;
+    CuedScriptedActorTaskController *controller = route->controller_1C8;
+    CuedScriptedActorTaskVec3i coords;
+    CuedScriptedActorTaskVec3f point;
+    CuedScriptedActorTaskVec3f output;
+    CuedScriptedActorTaskVec3f *position;
     f32 distance;
     f32 dx;
     f32 dy;
@@ -314,7 +314,7 @@ void cued_scripted_actor_task(Fn800D934CTask *task) {
             if (mode_value != 0) {
                 break;
             }
-            render_matrix_transform_point(0, (const Fn800D934CVec3f *)&route->x, &output);
+            render_matrix_transform_point(0, (const CuedScriptedActorTaskVec3f *)&route->x, &output);
             task->value = output.z * lbl_803495A4 + lbl_803495B4;
         }
         break;

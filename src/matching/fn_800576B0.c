@@ -4,23 +4,23 @@ typedef signed short s16;
 typedef signed int s32;
 typedef unsigned int u32;
 
-typedef struct Fn800576B0Resource {
+typedef struct BattleCommandIconControllTaskResource {
     s8 id_00;
     u8 pad_01[0xEF];
     u32 flags_F0;
-} Fn800576B0Resource;
+} BattleCommandIconControllTaskResource;
 
-typedef struct Fn800576B0Middle {
+typedef struct BattleCommandIconControllTaskMiddle {
     u8 pad_00[0x4C];
-    Fn800576B0Resource *resource_4C;
-} Fn800576B0Middle;
+    BattleCommandIconControllTaskResource *resource_4C;
+} BattleCommandIconControllTaskMiddle;
 
-typedef struct Fn800576B0Actor {
+typedef struct BattleCommandIconControllTaskActor {
     u8 pad_00[0x24];
-    Fn800576B0Middle *middle_24;
-} Fn800576B0Actor;
+    BattleCommandIconControllTaskMiddle *middle_24;
+} BattleCommandIconControllTaskActor;
 
-typedef struct Fn800576B0Config {
+typedef struct BattleCommandIconControllTaskConfig {
     u8 pad_00[0x10];
     u32 flags_10;
     s16 start_14;
@@ -28,75 +28,75 @@ typedef struct Fn800576B0Config {
     u8 pad_18[0x02];
     s16 duration_1A;
     s16 action_1C;
-} Fn800576B0Config;
+} BattleCommandIconControllTaskConfig;
 
-typedef struct Fn800576B0Payload {
+typedef struct BattleCommandIconControllTaskPayload {
     s16 frame_00;
     s16 countdown_02;
-    Fn800576B0Actor *owner_04;
-    Fn800576B0Config *config_08;
-} Fn800576B0Payload;
+    BattleCommandIconControllTaskActor *owner_04;
+    BattleCommandIconControllTaskConfig *config_08;
+} BattleCommandIconControllTaskPayload;
 
-typedef struct Fn800576B0Task {
+typedef struct BattleCommandIconControllTaskTask {
     u8 pad_00[0x18];
     u8 flags_18;
     u8 state_19;
     u8 pad_1A[0x0A];
-    Fn800576B0Payload *payload_24;
-} Fn800576B0Task;
+    BattleCommandIconControllTaskPayload *payload_24;
+} BattleCommandIconControllTaskTask;
 
-typedef struct Fn800576B0Globals {
+typedef struct BattleCommandIconControllTaskGlobals {
     u8 pad_00[0x1C4];
     s32 pending_1C4;
-} Fn800576B0Globals;
+} BattleCommandIconControllTaskGlobals;
 
-typedef struct Fn800576B0GlobalInner {
+typedef struct BattleCommandIconControllTaskGlobalInner {
     u8 pad_00[0x3C];
     u32 flags_3C;
-} Fn800576B0GlobalInner;
+} BattleCommandIconControllTaskGlobalInner;
 
-typedef struct Fn800576B0GlobalRoot {
+typedef struct BattleCommandIconControllTaskGlobalRoot {
     u8 pad_00[0x24];
-    Fn800576B0GlobalInner *inner_24;
-} Fn800576B0GlobalRoot;
+    BattleCommandIconControllTaskGlobalInner *inner_24;
+} BattleCommandIconControllTaskGlobalRoot;
 
-extern Fn800576B0Globals battle_state;
-extern Fn800576B0GlobalRoot *lbl_80347394;
+extern BattleCommandIconControllTaskGlobals battle_state;
+extern BattleCommandIconControllTaskGlobalRoot *lbl_80347394;
 extern s16 battle_slot_wait_bits;
-extern Fn800576B0Actor *battle_character_tasks[];
+extern BattleCommandIconControllTaskActor *battle_character_tasks[];
 
 extern void battle_status_window_dispatch_gated(u8 index, s16 duration);
 extern void battle_status_window_show_or_hide_gated(u8 index, s32 state);
 extern void battle_slot_set_activity_mode_guarded(s32 id, s8 mode, s32 action, s32 enabled);
 extern void battle_actor_mask_set_low(void);
-extern void battle_actor_resolve_queued_actions(Fn800576B0Actor *actor, s32 clear_flag, s32 duration);
+extern void battle_actor_resolve_queued_actions(BattleCommandIconControllTaskActor *actor, s32 clear_flag, s32 duration);
 extern s16 battle_slot_activity_mode(s16 id);
 extern void battle_actor_mask_clear_low(void);
 extern void battle_status_window_set_step_gated(u8 index, s32 state);
-extern int battle_command_task_abort_check(Fn800576B0Config *config, u8 *state);
+extern int battle_command_task_abort_check(BattleCommandIconControllTaskConfig *config, u8 *state);
 
-static inline void mark_actor(Fn800576B0Actor *actor) {
+static inline void mark_actor(BattleCommandIconControllTaskActor *actor) {
     if (actor != 0) {
-        Fn800576B0Resource *actor_resource = actor->middle_24->resource_4C;
+        BattleCommandIconControllTaskResource *actor_resource = actor->middle_24->resource_4C;
         actor_resource->flags_F0 |= 0x00800000U;
     }
 }
 
-static inline void begin_actor_transition(Fn800576B0Actor *actor,
-                                          Fn800576B0Payload *payload) {
+static inline void begin_actor_transition(BattleCommandIconControllTaskActor *actor,
+                                          BattleCommandIconControllTaskPayload *payload) {
     if (actor != 0) {
-        Fn800576B0Resource *actor_resource = actor->middle_24->resource_4C;
+        BattleCommandIconControllTaskResource *actor_resource = actor->middle_24->resource_4C;
         if ((actor_resource->flags_F0 & 0x08000000) != 0) {
             battle_actor_resolve_queued_actions(actor, 0, payload->config_08->duration_1A);
         }
     }
 }
 
-void battle_command_icon_controll_task(Fn800576B0Task *task) {
-    Fn800576B0Resource *actor_resource;
+void battle_command_icon_controll_task(BattleCommandIconControllTaskTask *task) {
+    BattleCommandIconControllTaskResource *actor_resource;
     s16 i;
-    Fn800576B0Resource *resource;
-    Fn800576B0Payload *payload = task->payload_24;
+    BattleCommandIconControllTaskResource *resource;
+    BattleCommandIconControllTaskPayload *payload = task->payload_24;
 
     resource = payload->owner_04->middle_24->resource_4C;
 
@@ -111,7 +111,7 @@ void battle_command_icon_controll_task(Fn800576B0Task *task) {
             (payload->config_08->flags_10 & 0x40000000) == 0) {
             s16 slot;
             for (slot = 0; slot < 12; slot++) {
-                Fn800576B0Actor *actor = battle_character_tasks[slot];
+                BattleCommandIconControllTaskActor *actor = battle_character_tasks[slot];
                 if (actor != 0) {
                     mark_actor(actor);
                 }
@@ -121,7 +121,7 @@ void battle_command_icon_controll_task(Fn800576B0Task *task) {
         /* fall through */
     case 2:
         if ((payload->config_08->flags_10 & 0x20000000) != 0) {
-            Fn800576B0Resource *owner_resource =
+            BattleCommandIconControllTaskResource *owner_resource =
                 payload->owner_04->middle_24->resource_4C;
 
             if ((payload->config_08->flags_10 & 0x80000000) != 0) {
@@ -157,7 +157,7 @@ void battle_command_icon_controll_task(Fn800576B0Task *task) {
         if (payload->frame_00 == payload->config_08->start_14) {
             s16 slot;
             for (slot = 0; slot < 12; slot++) {
-                Fn800576B0Actor *actor = battle_character_tasks[slot];
+                BattleCommandIconControllTaskActor *actor = battle_character_tasks[slot];
                 if (actor != 0) {
                     begin_actor_transition(actor, payload);
                 }
@@ -165,7 +165,7 @@ void battle_command_icon_controll_task(Fn800576B0Task *task) {
         } else if (payload->frame_00 == payload->config_08->end_16) {
             task->state_19 = 0xFA;
             for (i = 0; i < 12; i++) {
-                Fn800576B0Actor *actor = battle_character_tasks[i];
+                BattleCommandIconControllTaskActor *actor = battle_character_tasks[i];
                 if (actor != 0) {
                     if (actor != 0) {
                         actor_resource = actor->middle_24->resource_4C;

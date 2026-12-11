@@ -3,54 +3,54 @@ typedef unsigned int u32;
 typedef struct {
     char pad0[0x8];
     int unk8;
-} fn_80039280_owner;
+} BattleCommandScreenBullerStartOwner;
 
 typedef struct {
     char pad0[0xC];
-    fn_80039280_owner *unkC;
-} fn_80039280_arg0;
+    BattleCommandScreenBullerStartOwner *unkC;
+} BattleCommandScreenBullerStartArg0;
 
 typedef struct {
     char pad0[0x4C];
     void *unk4C;
-} fn_80039280_inner;
+} BattleCommandScreenBullerStartInner;
 
 typedef struct {
     char pad0[0x24];
-    fn_80039280_inner *unk24;
-} fn_80039280_arg1;
+    BattleCommandScreenBullerStartInner *unk24;
+} BattleCommandScreenBullerStartArg1;
 
 typedef struct {
     char pad0[0x1C4];
     int unk1C4;
-} fn_80039280_globals;
+} BattleCommandScreenBullerStartGlobals;
 
 typedef struct {
     char pad0[0x4C];
-} fn_80039280_copy;
+} BattleCommandScreenBullerStartCopy;
 
 typedef struct {
-    fn_80039280_copy copy;
+    BattleCommandScreenBullerStartCopy copy;
     char pad4C[0x8];
-    fn_80039280_arg1 *unk54;
+    BattleCommandScreenBullerStartArg1 *unk54;
     char pad58[0x5C];
-    fn_80039280_owner *unkB4;
-} fn_80039280_payload;
+    BattleCommandScreenBullerStartOwner *unkB4;
+} BattleCommandScreenBullerStartPayload;
 
 typedef struct {
     char pad0[0x24];
-    fn_80039280_payload *unk24;
-} fn_80039280_node;
+    BattleCommandScreenBullerStartPayload *unk24;
+} BattleCommandScreenBullerStartNode;
 
 extern void *task_layer4;
-extern fn_80039280_globals battle_state;
+extern BattleCommandScreenBullerStartGlobals battle_state;
 extern char battle_task_null_message[];
 extern char battle_task_misaligned_message[];
 
 extern int battle_command_params_apply_to_actor(void *arg0, void *arg1);
-extern int battle_model_reference_load_by_id(int arg0, fn_80039280_copy *arg1);
+extern int battle_model_reference_load_by_id(int arg0, BattleCommandScreenBullerStartCopy *arg1);
 extern void battle_command_screen_buller_task(void);
-extern fn_80039280_node *task_set_task(void *arg0, void (*arg1)(void));
+extern BattleCommandScreenBullerStartNode *task_set_task(void *arg0, void (*arg1)(void));
 extern void debug_print_compiled_out(char *fmt, ...);
 extern void arena_allocate_filled(void *arg0, int arg1, int arg2);
 
@@ -59,14 +59,14 @@ extern void arena_allocate_filled(void *arg0, int arg1, int arg2);
  * battle_match_dispatch_group3_handler): when the params (entry +0xC) apply to the context actor,
  * starts a battle_command_screen_buller_task task with a 0xB8-byte payload and returns 1; else 0.
  */
-int battle_command_screen_buller_start(fn_80039280_arg0 *arg0, fn_80039280_arg1 *arg1) {
+int battle_command_screen_buller_start(BattleCommandScreenBullerStartArg0 *arg0, BattleCommandScreenBullerStartArg1 *arg1) {
     void *unk4C = arg1->unk24->unk4C;
-    fn_80039280_owner *unkC = arg0->unkC;
+    BattleCommandScreenBullerStartOwner *unkC = arg0->unkC;
 
     /* Target applicability of params vs actor (context +0x24 -> +0x4C). */
     if (battle_command_params_apply_to_actor(unkC, unk4C) != 0) {
-        fn_80039280_copy copy;
-        fn_80039280_node *node;
+        BattleCommandScreenBullerStartCopy copy;
+        BattleCommandScreenBullerStartNode *node;
 
         if (unkC->unk8 != 0) {
             /* 0x4C-byte record for the id at params +0x8. */
@@ -87,7 +87,7 @@ int battle_command_screen_buller_start(fn_80039280_arg0 *arg0, fn_80039280_arg1 
         battle_state.unk1C4++;
         arena_allocate_filled(&node->unk24, 0xB8, 0);
         {
-            fn_80039280_payload *payload = node->unk24;
+            BattleCommandScreenBullerStartPayload *payload = node->unk24;
             if (unkC->unk8 != 0) {
                 payload->copy = copy;
             } else {

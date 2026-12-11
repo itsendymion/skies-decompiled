@@ -1,7 +1,7 @@
 typedef signed int s32;
 typedef unsigned int u32;
 
-typedef struct Fn80141314Input {
+typedef struct ShipListCursorStepInput {
     u32 currentButtons;
     u32 previousButtons;
     u32 pressedButtons;
@@ -11,9 +11,9 @@ typedef struct Fn80141314Input {
     u32 analogY;
     u32 triggerLeft;
     u32 triggerRight;
-} Fn80141314Input;
+} ShipListCursorStepInput;
 
-extern Fn80141314Input lbl_8030A6D4[];
+extern ShipListCursorStepInput lbl_8030A6D4[];
 extern s32 active_pad_index;
 extern s32 ship_command_list_clamp_cursor(s32 first, s32 second);
 
@@ -22,7 +22,7 @@ extern s32 ship_command_list_clamp_cursor(s32 first, s32 second);
  * down +1, falling back to left -1 / right +1; clamped by ship_command_list_clamp_cursor.
  */
 s32 ship_list_cursor_step(s32 value) {
-    Fn80141314Input *inputs;
+    ShipListCursorStepInput *inputs;
     s32 direction;
     u32 flags;
 

@@ -6,88 +6,88 @@ typedef signed int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn800AE000Input {
+typedef struct SoundFadeEffectTaskInput {
     u32 count_00;
-} Fn800AE000Input;
+} SoundFadeEffectTaskInput;
 
-typedef struct Fn800AE000RouteInput {
+typedef struct SoundFadeEffectTaskRouteInput {
     s32 count_00;
     u8 pad_04[0x20];
     f32 rate_24;
     u32 duration_28;
-} Fn800AE000RouteInput;
+} SoundFadeEffectTaskRouteInput;
 
-typedef struct Fn800AE000Entry {
+typedef struct SoundFadeEffectTaskEntry {
     u8 pad_00[4];
     u32 length_04;
-} Fn800AE000Entry;
+} SoundFadeEffectTaskEntry;
 
-typedef struct Fn800AE000List {
+typedef struct SoundFadeEffectTaskList {
     s32 count_00;
-    Fn800AE000Entry *first_04;
-    Fn800AE000Entry *second_08;
-} Fn800AE000List;
+    SoundFadeEffectTaskEntry *first_04;
+    SoundFadeEffectTaskEntry *second_08;
+} SoundFadeEffectTaskList;
 
-typedef struct Fn800AE000Mid {
+typedef struct SoundFadeEffectTaskMid {
     u8 pad_00[0x10];
-    Fn800AE000Input *input_10;
+    SoundFadeEffectTaskInput *input_10;
     u8 pad_14[8];
-    Fn800AE000List *list_1C;
-} Fn800AE000Mid;
+    SoundFadeEffectTaskList *list_1C;
+} SoundFadeEffectTaskMid;
 
-typedef struct Fn800AE000RouteMid {
+typedef struct SoundFadeEffectTaskRouteMid {
     u8 pad_00[0x10];
-    Fn800AE000RouteInput *input_10;
-} Fn800AE000RouteMid;
+    SoundFadeEffectTaskRouteInput *input_10;
+} SoundFadeEffectTaskRouteMid;
 
-typedef struct Fn800AE000Route {
+typedef struct SoundFadeEffectTaskRoute {
     u8 pad_000[0x1C8];
-    Fn800AE000RouteMid *mid_1C8;
-} Fn800AE000Route;
+    SoundFadeEffectTaskRouteMid *mid_1C8;
+} SoundFadeEffectTaskRoute;
 
-typedef struct Fn800AE000Owner {
+typedef struct SoundFadeEffectTaskOwner {
     u8 pad_000[0x170];
     u16 phase_170;
     u8 pad_172[8];
     u16 identifier_17A;
     u8 pad_17C[0x4C];
-    Fn800AE000Mid *mid_1C8;
+    SoundFadeEffectTaskMid *mid_1C8;
     u8 pad_1CC[0x2F];
     s8 active_1FB;
     u8 pad_1FC[0x50];
     f32 timer_24C;
     u8 pad_250[0x1C];
     u8 field_26C;
-} Fn800AE000Owner;
+} SoundFadeEffectTaskOwner;
 
-typedef struct Fn800AE000Object {
+typedef struct SoundFadeEffectTaskObject {
     u8 pad_00[0x19];
     u8 state_19;
     u8 pad_1A[0x0A];
-    Fn800AE000Owner *owner_24;
-} Fn800AE000Object;
+    SoundFadeEffectTaskOwner *owner_24;
+} SoundFadeEffectTaskObject;
 
 extern const f32 lbl_80348E60;
 extern const f32 lbl_80348E64;
 
-extern void actor_script_state_create(Fn800AE000Object *self);
-extern s32 script_actor_step(Fn800AE000Owner *owner);
+extern void actor_script_state_create(SoundFadeEffectTaskObject *self);
+extern s32 script_actor_step(SoundFadeEffectTaskOwner *owner);
 extern void camera_request_set_kind15(void);
-extern Fn800AE000Route *actor_script_target(Fn800AE000Owner *owner);
+extern SoundFadeEffectTaskRoute *actor_script_target(SoundFadeEffectTaskOwner *owner);
 extern void camera_view_request_start(u8 value);
 extern void camera_request_set_opt1000_values_scalar(u16 identifier, f32 rate, s8 value);
 extern void camera_request_set_opt2000_values_scalar(u16 identifier, f32 rate, s8 enabled);
-extern void actor_script_state_free(Fn800AE000Owner *owner);
-extern void route_task_release(Fn800AE000Object *self);
+extern void actor_script_state_free(SoundFadeEffectTaskOwner *owner);
+extern void route_task_release(SoundFadeEffectTaskObject *self);
 
-void sound_fade_effect_task(Fn800AE000Object *self)
+void sound_fade_effect_task(SoundFadeEffectTaskObject *self)
 {
-    Fn800AE000Owner *owner = self->owner_24;
-    Fn800AE000Route *route;
-    Fn800AE000List *list;
-    Fn800AE000Entry *first;
-    Fn800AE000Entry *second;
-    Fn800AE000RouteInput *input;
+    SoundFadeEffectTaskOwner *owner = self->owner_24;
+    SoundFadeEffectTaskRoute *route;
+    SoundFadeEffectTaskList *list;
+    SoundFadeEffectTaskEntry *first;
+    SoundFadeEffectTaskEntry *second;
+    SoundFadeEffectTaskRouteInput *input;
     u32 first_length;
     u32 second_length;
     u32 duration;

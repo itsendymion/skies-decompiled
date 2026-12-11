@@ -9,7 +9,7 @@ typedef struct Vec3f {
     f32 z;
 } Vec3f;
 
-typedef struct Fn8000D488 {
+typedef struct Vec3AdvanceWithEndpointModeRecord {
     u8 pad_00[0x08];
     s32 mode_08;
     Vec3f vector_0C;
@@ -17,13 +17,13 @@ typedef struct Fn8000D488 {
     Vec3f vector_1C;
     Vec3f vector_28;
     s16 transition_34;
-} Fn8000D488;
+} Vec3AdvanceWithEndpointModeRecord;
 
 __declspec(section ".sdata2") extern const f32 lbl_80348138;
 
 extern void battle_vector_copy(Vec3f *src, Vec3f *dst);
 
-void vec3_advance_with_endpoint_mode(Fn8000D488 *state, Vec3f *value)
+void vec3_advance_with_endpoint_mode(Vec3AdvanceWithEndpointModeRecord *state, Vec3f *value)
 {
     s16 index;
     index = 0;

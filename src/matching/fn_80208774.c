@@ -5,15 +5,15 @@ typedef unsigned short u16;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn80208774Object {
+typedef struct ScriptCmdPostObjectTag11Object {
     u32 state;
     u8 pad_04[0x14];
     u16 identifier;
     u8 pad_1A[2];
     u32 slot;
-} Fn80208774Object;
+} ScriptCmdPostObjectTag11Object;
 
-typedef struct Fn80208774State {
+typedef struct ScriptCmdPostObjectTag11State {
     u8 pad_00[8];
     s32 handle;
     u8 pad_0C[4];
@@ -24,31 +24,31 @@ typedef struct Fn80208774State {
     void *handle_arg1;
     void *handle_arg2;
     void *handle_arg3;
-    Fn80208774Object *object;
-} Fn80208774State;
+    ScriptCmdPostObjectTag11Object *object;
+} ScriptCmdPostObjectTag11State;
 
-typedef struct Fn80208774Global {
+typedef struct ScriptCmdPostObjectTag11Global {
     u8 pad_00[8];
     s16 next_id;
-} Fn80208774Global;
+} ScriptCmdPostObjectTag11Global;
 
 __declspec(section ".sdata2") extern const f32 lbl_8034C1E0;
 extern char lbl_802D5280[];
 extern char lbl_802D52A0[];
-extern Fn80208774Global field_script_state;
+extern ScriptCmdPostObjectTag11Global field_script_state;
 
 extern f32 script_eval_expression(u8 **cursor);
 extern void debug_print_compiled_out(char *format, ...);
-extern Fn80208774Object *arena_allocate_counted_list0(u32 count, u32 size);
+extern ScriptCmdPostObjectTag11Object *arena_allocate_counted_list0(u32 count, u32 size);
 extern s32 field_message_post(void *arg0, void *arg1, void *arg2, void *arg3);
-extern void script_command_post_object(Fn80208774State *state, u32 type,
+extern void script_command_post_object(ScriptCmdPostObjectTag11State *state, u32 type,
                         u32 identifier, u32 tag, u32 instance,
-                        Fn80208774Object *object);
+                        ScriptCmdPostObjectTag11Object *object);
 
-s32 script_cmd_post_object_tag11(u32 flags, Fn80208774State *state)
+s32 script_cmd_post_object_tag11(u32 flags, ScriptCmdPostObjectTag11State *state)
 {
     u16 flag_bits;
-    Fn80208774Object *object;
+    ScriptCmdPostObjectTag11Object *object;
     u8 *cursor;
     s32 value;
 

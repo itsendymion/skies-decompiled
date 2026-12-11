@@ -5,15 +5,15 @@ typedef unsigned short u16;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn802088D8Object {
+typedef struct ScriptCmdCreateSlotObjectObject {
     u32 state;
     u8 pad_04[0x14];
     u16 identifier;
     u8 pad_1A[2];
     u32 slot;
-} Fn802088D8Object;
+} ScriptCmdCreateSlotObjectObject;
 
-typedef struct Fn802088D8State {
+typedef struct ScriptCmdCreateSlotObjectState {
     u8 pad_00[8];
     s32 handle;
     u8 pad_0C[4];
@@ -24,31 +24,31 @@ typedef struct Fn802088D8State {
     void *handle_arg1;
     void *handle_arg2;
     void *handle_arg3;
-    Fn802088D8Object *object;
-} Fn802088D8State;
+    ScriptCmdCreateSlotObjectObject *object;
+} ScriptCmdCreateSlotObjectState;
 
-typedef struct Fn802088D8Global {
+typedef struct ScriptCmdCreateSlotObjectGlobal {
     u32 fields_00[6];
     struct {
         u32 state;
         u32 field_04;
     } entries[0x100];
-} Fn802088D8Global;
+} ScriptCmdCreateSlotObjectGlobal;
 
 __declspec(section ".sdata2") extern const f32 lbl_8034C1E0;
 extern char lbl_802D52C4[];
-extern Fn802088D8Global field_script_state;
+extern ScriptCmdCreateSlotObjectGlobal field_script_state;
 
 extern f32 script_eval_expression(u8 **cursor);
 extern void debug_print_compiled_out(char *format, ...);
 extern s32 field_message_post(void *arg0, void *arg1, void *arg2, void *arg3);
-extern Fn802088D8Object *script_slot_object_post(Fn802088D8State *state, u32 identifier);
+extern ScriptCmdCreateSlotObjectObject *script_slot_object_post(ScriptCmdCreateSlotObjectState *state, u32 identifier);
 extern int __cntlzw(u32 value);
 
-s32 script_cmd_create_slot_object(u32 flags, Fn802088D8State *state)
+s32 script_cmd_create_slot_object(u32 flags, ScriptCmdCreateSlotObjectState *state)
 {
     u16 flag_bits;
-    Fn802088D8Object *object;
+    ScriptCmdCreateSlotObjectObject *object;
     u8 *cursor;
     s32 value;
 

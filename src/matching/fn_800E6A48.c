@@ -3,33 +3,33 @@ typedef signed short s16;
 typedef signed int s32;
 typedef unsigned char u8;
 
-typedef struct Fn800E6A48Stats {
+typedef struct BattleResultsAwardExperienceStats {
     s8 job_00;
     u8 bonus_01;
     u8 pad_02[2];
     s32 exp_04;
     s32 next_08;
-} Fn800E6A48Stats;
+} BattleResultsAwardExperienceStats;
 
-typedef struct Fn800E6A48Member {
+typedef struct BattleResultsAwardExperienceMember {
     u8 active_00;
     u8 pad_01[0x41];
-} Fn800E6A48Member;
+} BattleResultsAwardExperienceMember;
 
-typedef struct Fn800E6A48Status {
+typedef struct BattleResultsAwardExperienceStatus {
     u8 flag_00;
     u8 pad_01[0x6D];
-} Fn800E6A48Status;
+} BattleResultsAwardExperienceStatus;
 
-typedef struct Fn800E6A48Event {
+typedef struct BattleResultsAwardExperienceEvent {
     u8 pad_00[4];
     s16 kind_04;
     s16 value_06;
     s16 flags_08;
     s16 field_0A;
-} Fn800E6A48Event;
+} BattleResultsAwardExperienceEvent;
 
-typedef struct Fn800E6A48State {
+typedef struct BattleResultsAwardExperienceState {
     u8 pad_00[4];
     s32 phase_04;
     u8 pad_08[4];
@@ -38,24 +38,24 @@ typedef struct Fn800E6A48State {
     u8 pad_14[0x20];
     s8 levels_34[4];
     u8 pad_38[0x18];
-    Fn800E6A48Stats stats_50[4];
+    BattleResultsAwardExperienceStats stats_50[4];
     u8 pad_80[0x140];
-    Fn800E6A48Member members_1C0[4];
+    BattleResultsAwardExperienceMember members_1C0[4];
     u8 pad_2C8[0xC08];
-    Fn800E6A48Status status_ED0[4];
+    BattleResultsAwardExperienceStatus status_ED0[4];
     u8 pad_1088[0x46A];
     s16 pending_14F2;
     u8 pad_14F4[0x44];
-    Fn800E6A48Event events_1538[16];
-} Fn800E6A48State;
+    BattleResultsAwardExperienceEvent events_1538[16];
+} BattleResultsAwardExperienceState;
 
-typedef struct Fn800E6A48Config {
+typedef struct BattleResultsAwardExperienceConfig {
     u8 pad_00[0x1C];
     s32 (*tables_1C)[99];
-} Fn800E6A48Config;
+} BattleResultsAwardExperienceConfig;
 
-extern Fn800E6A48State *battle_results_state;
-extern Fn800E6A48Config battle_result;
+extern BattleResultsAwardExperienceState *battle_results_state;
+extern BattleResultsAwardExperienceConfig battle_result;
 
 static inline void level_up(s32 i, s8 new_level)
 {
@@ -85,7 +85,7 @@ static inline void flag_events(void)
 
 void battle_results_award_experience(void)
 {
-    Fn800E6A48Config *config = &battle_result;
+    BattleResultsAwardExperienceConfig *config = &battle_result;
     s32 i;
     s32 *table;
     s32 level;

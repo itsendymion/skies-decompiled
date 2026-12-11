@@ -3,42 +3,42 @@ typedef signed short s16;
 typedef unsigned char u8;
 typedef unsigned int u32;
 
-typedef struct State80068E20 {
+typedef struct BattleActionSummonAndDismissOthersState {
     unsigned char pad_00[2];
     s16 resource_value;
     unsigned char pad_04[0x40];
     s16 value;
-} State80068E20;
+} BattleActionSummonAndDismissOthersState;
 
-typedef struct Object80068E20 {
+typedef struct BattleActionSummonAndDismissOthersObject {
     unsigned char pad_00[0x18];
     u8 flags;
     unsigned char pad_19[0xB];
-    State80068E20 *state;
-} Object80068E20;
+    BattleActionSummonAndDismissOthersState *state;
+} BattleActionSummonAndDismissOthersObject;
 
-typedef struct Slot80068E20 {
+typedef struct BattleActionSummonAndDismissOthersSlot {
     unsigned char pad_00[6];
     s16 resource;
     unsigned char pad_08[0x18];
-} Slot80068E20;
+} BattleActionSummonAndDismissOthersSlot;
 
-typedef struct Resource80068E20 {
+typedef struct BattleActionSummonAndDismissOthersResource {
     unsigned char pad_00[0x18];
     s16 value;
     unsigned char pad_1A[0xA];
-} Resource80068E20;
+} BattleActionSummonAndDismissOthersResource;
 
-typedef struct Data80068E20 {
+typedef struct BattleActionSummonAndDismissOthersData {
     unsigned char pad_00[0x1C];
     u32 flags;
-} Data80068E20;
+} BattleActionSummonAndDismissOthersData;
 
-extern Slot80068E20 battle_command_records[];
-extern Object80068E20 *battle_piece_tasks[];
+extern BattleActionSummonAndDismissOthersSlot battle_command_records[];
+extern BattleActionSummonAndDismissOthersObject *battle_piece_tasks[];
 extern s16 battle_slot_characters[];
-extern Data80068E20 *battle_members[];
-extern Resource80068E20 enemy_moves[];
+extern BattleActionSummonAndDismissOthersData *battle_members[];
+extern BattleActionSummonAndDismissOthersResource enemy_moves[];
 extern s16 battle_turn_wait_bits;
 
 extern void battle_summon_enemy(s16 source, s16 target, int arg2, s8 value);
@@ -48,7 +48,7 @@ extern void battle_board_restore_footprint(int index);
 void battle_action_summon_and_dismiss_others(s16 source, s16 target, int arg2, s8 value)
 {
     int index;
-    Resource80068E20 *resource;
+    BattleActionSummonAndDismissOthersResource *resource;
     s16 resource_value;
 
     battle_summon_enemy(source, target, arg2, value);

@@ -4,58 +4,58 @@ typedef signed int s32;
 typedef unsigned char u8;
 typedef unsigned int u32;
 
-typedef struct Fn8013506CCell {
+typedef struct ShipSummarySnapshotCell {
     s16 value_00;
     u8 flag_02;
     u8 pad_03;
-} Fn8013506CCell;
+} ShipSummarySnapshotCell;
 
-typedef struct Fn8013506CSummary {
+typedef struct ShipSummarySnapshotSummary {
     s8 head_00[4];
     s16 level_04;
     s16 hp_06;
     s16 mp_08;
     s16 zero_0A;
     s16 mpMax_0C;
-    Fn8013506CCell grid_0E[10][8];
-    Fn8013506CCell extra_14E[5][6];
-} Fn8013506CSummary;
+    ShipSummarySnapshotCell grid_0E[10][8];
+    ShipSummarySnapshotCell extra_14E[5][6];
+} ShipSummarySnapshotSummary;
 
-typedef struct Fn8013506CState {
+typedef struct ShipSummarySnapshotState {
     u8 head_00[4];
     u8 pad_04[0x1C];
     s16 level_20;
     u8 pad_22[0x3EC - 0x22];
-    Fn8013506CCell grid_3EC[10][8];
+    ShipSummarySnapshotCell grid_3EC[10][8];
     u8 pad_52C[0x66C - 0x52C];
-    Fn8013506CCell extra_66C[5][6];
-} Fn8013506CState;
+    ShipSummarySnapshotCell extra_66C[5][6];
+} ShipSummarySnapshotState;
 
-typedef struct Fn8013506CGame {
+typedef struct ShipSummarySnapshotGame {
     u8 pad_00[0x328];
-    Fn8013506CState state_328;
-    u8 pad_A0C[0x1568 - 0x328 - sizeof(Fn8013506CState)];
+    ShipSummarySnapshotState state_328;
+    u8 pad_A0C[0x1568 - 0x328 - sizeof(ShipSummarySnapshotState)];
     s8 party_1568[0x138];
-} Fn8013506CGame;
+} ShipSummarySnapshotGame;
 
-typedef struct Fn8013506CConfig {
+typedef struct ShipSummarySnapshotConfig {
     u8 pad_00[0x2D0];
     s16 hpBase_2D0;
     s16 mpBase_2D2;
-} Fn8013506CConfig;
+} ShipSummarySnapshotConfig;
 
-extern Fn8013506CGame game_progress;
-extern Fn8013506CConfig party_derived_stats;
+extern ShipSummarySnapshotGame game_progress;
+extern ShipSummarySnapshotConfig party_derived_stats;
 
 extern void ship_stats_active_selectors(void *selectors);
 extern s32 ship_stats_value_18_capped_99(s8 *party, void *selectors);
 extern s32 ship_stats_value_1a_capped_99(s8 *party, void *selectors);
 
-void ship_summary_snapshot(Fn8013506CSummary *summary)
+void ship_summary_snapshot(ShipSummarySnapshotSummary *summary)
 {
     s8 selectors[0x18];
     s8 *party;
-    Fn8013506CState *state;
+    ShipSummarySnapshotState *state;
     s32 value;
     u32 i;
     s32 j;

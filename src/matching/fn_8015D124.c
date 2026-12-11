@@ -3,38 +3,38 @@ typedef signed int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn8015D124Data {
+typedef struct ScriptCmdMovePositionTimedData {
     char pad_00[0x50];
     f32 x_50;
     f32 y_54;
     f32 z_58;
     char pad_5C[0x168 - 0x5C];
     s16 phase_168;
-} Fn8015D124Data;
+} ScriptCmdMovePositionTimedData;
 
-typedef struct Fn8015D124Context {
+typedef struct ScriptCmdMovePositionTimedContext {
     char pad_00[0x08];
-    Fn8015D124Data *data_08;
-} Fn8015D124Context;
+    ScriptCmdMovePositionTimedData *data_08;
+} ScriptCmdMovePositionTimedContext;
 
-typedef struct Fn8015D124Object {
+typedef struct ScriptCmdMovePositionTimedObject {
     char pad_00[0x1D8];
-    Fn8015D124Context *context_1D8;
-} Fn8015D124Object;
+    ScriptCmdMovePositionTimedContext *context_1D8;
+} ScriptCmdMovePositionTimedObject;
 
-typedef struct Fn8015D124Motion {
+typedef struct ScriptCmdMovePositionTimedMotion {
     char pad_00[0x1C];
     f32 x_1C;
     f32 y_20;
     f32 z_24;
     u32 steps_28;
-} Fn8015D124Motion;
+} ScriptCmdMovePositionTimedMotion;
 
 extern f32 lbl_8034AA40;
 
-s32 script_cmd_move_position_timed(Fn8015D124Object *object, Fn8015D124Motion *motion)
+s32 script_cmd_move_position_timed(ScriptCmdMovePositionTimedObject *object, ScriptCmdMovePositionTimedMotion *motion)
 {
-    Fn8015D124Data *data = object->context_1D8->data_08;
+    ScriptCmdMovePositionTimedData *data = object->context_1D8->data_08;
     f32 scale;
     f32 x;
     f32 y;

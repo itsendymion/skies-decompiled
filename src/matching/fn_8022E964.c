@@ -1,12 +1,12 @@
 typedef signed short s16;
 typedef signed int s32;
 
-typedef struct Fn8022E964Node Fn8022E964Node;
+typedef struct ChunkEditSetTextureFlagsTreeNode ChunkEditSetTextureFlagsTreeNode;
 
-struct Fn8022E964Node {
+struct ChunkEditSetTextureFlagsTreeNode {
     char pad_00[0x2C];
-    Fn8022E964Node *child_2c;
-    Fn8022E964Node *sibling_30;
+    ChunkEditSetTextureFlagsTreeNode *child_2c;
+    ChunkEditSetTextureFlagsTreeNode *sibling_30;
 };
 
 extern s32 chunk_edit_find_next_chunk(s32 type, void *object, s16 **current, s16 **next, s32 forward, s32 arg5, s32 arg6);
@@ -25,7 +25,7 @@ inline void chunk_edit_set_texture_flags_list(void *object, s32 mode) {
     }
 }
 
-void chunk_edit_set_texture_flags_tree(Fn8022E964Node *node, s32 mode) {
+void chunk_edit_set_texture_flags_tree(ChunkEditSetTextureFlagsTreeNode *node, s32 mode) {
     chunk_edit_set_texture_flags_list(node, mode);
 
     if (node->child_2c != 0) {

@@ -2,42 +2,42 @@ typedef signed short s16;
 typedef unsigned char u8;
 typedef float f32;
 
-typedef struct Fn8001712CRecord {
+typedef struct BattleCharacterRecordSizeRecord {
     char pad_00[0x0E];
     s16 value_0E;
     f32 value_10;
     f32 value_14;
-} Fn8001712CRecord;
+} BattleCharacterRecordSizeRecord;
 
-typedef struct Fn8001712CState {
+typedef struct BattleCharacterRecordSizeState {
     u8 id;
     char pad_01[0xDB];
-    Fn8001712CRecord *table_DC;
+    BattleCharacterRecordSizeRecord *table_DC;
     char pad_E0[0x48];
     f32 field_128;
     f32 field_12C;
     f32 field_130;
     char pad_134[0x28];
     char field_15C[1];
-} Fn8001712CState;
+} BattleCharacterRecordSizeState;
 
-typedef struct Fn8001712CInner {
+typedef struct BattleCharacterRecordSizeInner {
     char pad_00[0x4C];
-    Fn8001712CState *state_4C;
-} Fn8001712CInner;
+    BattleCharacterRecordSizeState *state_4C;
+} BattleCharacterRecordSizeInner;
 
-typedef struct Fn8001712CObject {
+typedef struct BattleCharacterRecordSizeObject {
     char pad_00[0x24];
-    Fn8001712CInner *inner_24;
-} Fn8001712CObject;
+    BattleCharacterRecordSizeInner *inner_24;
+} BattleCharacterRecordSizeObject;
 
-extern Fn8001712CObject *battle_character_find_by_id_or_first(u8 index);
-extern s16 battle_actor_find_record_with_callback(Fn8001712CInner *inner, int arg1, int arg2, int arg3);
+extern BattleCharacterRecordSizeObject *battle_character_find_by_id_or_first(u8 index);
+extern s16 battle_actor_find_record_with_callback(BattleCharacterRecordSizeInner *inner, int arg1, int arg2, int arg3);
 
 int battle_character_record_size(u8 index, f32 *output) {
-    Fn8001712CObject *object = battle_character_find_by_id_or_first(index);
-    Fn8001712CInner *inner;
-    Fn8001712CState *state;
+    BattleCharacterRecordSizeObject *object = battle_character_find_by_id_or_first(index);
+    BattleCharacterRecordSizeInner *inner;
+    BattleCharacterRecordSizeState *state;
     s16 record_index;
     s16 value;
     f32 converted;

@@ -5,28 +5,28 @@ typedef signed int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn802297C4Vec3 {
+typedef struct TitleDrawCycleSceneVec3 {
     f32 x;
     f32 y;
     f32 z;
-} Fn802297C4Vec3;
+} TitleDrawCycleSceneVec3;
 
-typedef struct Fn802297C4Color {
+typedef struct TitleDrawCycleSceneColor {
     f32 r;
     f32 g;
     f32 b;
     f32 a;
-} Fn802297C4Color;
+} TitleDrawCycleSceneColor;
 
-typedef struct Fn802297C4Camera {
-    Fn802297C4Vec3 origin_00;
-    Fn802297C4Vec3 offset_0C;
+typedef struct TitleDrawCycleSceneCamera {
+    TitleDrawCycleSceneVec3 origin_00;
+    TitleDrawCycleSceneVec3 offset_0C;
     s16 angle_18;
     s16 sound_1A;
     u32 mode_1C;
-} Fn802297C4Camera;
+} TitleDrawCycleSceneCamera;
 
-typedef struct Fn802297C4VectorTween {
+typedef struct TitleDrawCycleSceneVectorTween {
     u32 active;
     f32 start[4];
     f32 end[4];
@@ -35,9 +35,9 @@ typedef struct Fn802297C4VectorTween {
     u32 duration;
     u32 elapsed;
     s32 delay;
-} Fn802297C4VectorTween;
+} TitleDrawCycleSceneVectorTween;
 
-typedef struct Fn802297C4ScalarTween {
+typedef struct TitleDrawCycleSceneScalarTween {
     u32 active;
     f32 start;
     u8 pad_08[0xC];
@@ -50,70 +50,70 @@ typedef struct Fn802297C4ScalarTween {
     u32 duration;
     u32 elapsed;
     s32 delay;
-} Fn802297C4ScalarTween;
+} TitleDrawCycleSceneScalarTween;
 
-typedef struct Fn802297C4TweenPair {
-    Fn802297C4VectorTween vector;
-    Fn802297C4ScalarTween scalar;
-} Fn802297C4TweenPair;
+typedef struct TitleDrawCycleSceneTweenPair {
+    TitleDrawCycleSceneVectorTween vector;
+    TitleDrawCycleSceneScalarTween scalar;
+} TitleDrawCycleSceneTweenPair;
 
-typedef struct Fn802297C4Mesh {
+typedef struct TitleDrawCycleSceneMesh {
     u8 pad_00[8];
     u8 data_08[1];
-} Fn802297C4Mesh;
+} TitleDrawCycleSceneMesh;
 
-typedef struct Fn802297C4Model {
-    Fn802297C4Mesh *mesh_00;
+typedef struct TitleDrawCycleSceneModel {
+    TitleDrawCycleSceneMesh *mesh_00;
     u8 pad_04[4];
     u8 texture_08[1];
-} Fn802297C4Model;
+} TitleDrawCycleSceneModel;
 
-typedef struct Fn802297C4ModelHolder {
+typedef struct TitleDrawCycleSceneModelHolder {
     u8 pad_00[4];
-    Fn802297C4Model *model_04;
-} Fn802297C4ModelHolder;
+    TitleDrawCycleSceneModel *model_04;
+} TitleDrawCycleSceneModelHolder;
 
-typedef struct Fn802297C4Entry {
+typedef struct TitleDrawCycleSceneEntry {
     u8 pad_00[0x14];
-    Fn802297C4ModelHolder *holder_14;
+    TitleDrawCycleSceneModelHolder *holder_14;
     u8 pad_18[0x2C];
-    Fn802297C4Vec3 position_44;
+    TitleDrawCycleSceneVec3 position_44;
     u8 pad_50[0x18];
-} Fn802297C4Entry;
+} TitleDrawCycleSceneEntry;
 
-typedef struct Fn802297C4EntryTable {
+typedef struct TitleDrawCycleSceneEntryTable {
     u8 pad_00[4];
-    Fn802297C4Entry *entries_04;
-} Fn802297C4EntryTable;
+    TitleDrawCycleSceneEntry *entries_04;
+} TitleDrawCycleSceneEntryTable;
 
-typedef struct Fn802297C4Placement {
-    Fn802297C4Vec3 rotation_00;
-    Fn802297C4Vec3 position_0C;
+typedef struct TitleDrawCycleScenePlacement {
+    TitleDrawCycleSceneVec3 rotation_00;
+    TitleDrawCycleSceneVec3 position_0C;
     u8 pad_18[4];
-} Fn802297C4Placement;
+} TitleDrawCycleScenePlacement;
 
-typedef struct Fn802297C4Root {
+typedef struct TitleDrawCycleSceneRoot {
     u8 pad_000[0x40];
-    Fn802297C4Placement placements_040[3];
+    TitleDrawCycleScenePlacement placements_040[3];
     u8 pad_094[0x34];
-    Fn802297C4Vec3 eye_0C8;
+    TitleDrawCycleSceneVec3 eye_0C8;
     f32 zoom_0D4;
     f32 lift_0D8;
-    Fn802297C4Vec3 target_0DC;
+    TitleDrawCycleSceneVec3 target_0DC;
     u8 pad_0E8[0xE];
     u16 selected_0F6;
     u8 kinds_0F8[8];
     f32 fade_100;
     u8 pad_104[0x1B4];
-    Fn802297C4TweenPair tweens_2B8;
-    Fn802297C4EntryTable *table_358;
-} Fn802297C4Root;
+    TitleDrawCycleSceneTweenPair tweens_2B8;
+    TitleDrawCycleSceneEntryTable *table_358;
+} TitleDrawCycleSceneRoot;
 
-extern Fn802297C4Root *lbl_8034784C;
-extern Fn802297C4Camera camera_view;
+extern TitleDrawCycleSceneRoot *lbl_8034784C;
+extern TitleDrawCycleSceneCamera camera_view;
 extern const f32 lbl_8034C640;
 
-extern void title_day_night_cycle(Fn802297C4Root *root);
+extern void title_day_night_cycle(TitleDrawCycleSceneRoot *root);
 extern void chunk_cpu_set_control_flags(s32 value);
 extern void camera_reset_view_from_eye(void *camera);
 extern void render_matrix_push(void);
@@ -124,7 +124,7 @@ extern void render_matrix_translate(void *matrix, f32 x, f32 y, f32 z);
 extern void render_texture_select_list(void *texture);
 extern void chunk_cpu_set_forced_strip_flags(s32 first, s32 second);
 extern void render_set_blend_side(s32 index, s32 value);
-extern void chunk_cpu_set_four_values(Fn802297C4Color *color);
+extern void chunk_cpu_set_four_values(TitleDrawCycleSceneColor *color);
 extern void chunk_cpu_draw_tree_effect(void *mesh);
 extern void render_matrix_pop(void);
 extern s32 disc_error_read_latch(void);
@@ -152,15 +152,15 @@ const u32 *fn_802297C4_pool(void)
 
 void title_draw_cycle_scene(void)
 {
-    Fn802297C4Color base = { 0.0f, 0.0f, 0.0f, 0.0f };
-    Fn802297C4Color dim = { 0.0f, 0.0f, 0.0f, 0.0f };
-    Fn802297C4Color lit = { 0.0f, 0.0f, 0.0f, 0.0f };
+    TitleDrawCycleSceneColor base = { 0.0f, 0.0f, 0.0f, 0.0f };
+    TitleDrawCycleSceneColor dim = { 0.0f, 0.0f, 0.0f, 0.0f };
+    TitleDrawCycleSceneColor lit = { 0.0f, 0.0f, 0.0f, 0.0f };
     u8 *texture;
     u8 *mesh_data;
-    Fn802297C4Entry *entries;
-    Fn802297C4Entry *entry;
+    TitleDrawCycleSceneEntry *entries;
+    TitleDrawCycleSceneEntry *entry;
     u8 *data;
-    Fn802297C4TweenPair *tweens;
+    TitleDrawCycleSceneTweenPair *tweens;
     s32 i;
     s32 offset;
 

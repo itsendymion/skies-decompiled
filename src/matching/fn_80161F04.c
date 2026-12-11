@@ -4,7 +4,7 @@ typedef unsigned short u16;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn80161F04Owner {
+typedef struct ScriptCmdPoseLinkEndOwner {
     u8 pad_00[0xB4];
     f32 value_b4;
     f32 value_b8;
@@ -14,32 +14,32 @@ typedef struct Fn80161F04Owner {
     void *value_c8;
     u8 pad_cc[0xA0];
     u16 flag_16c;
-} Fn80161F04Owner;
+} ScriptCmdPoseLinkEndOwner;
 
-typedef struct Fn80161F04Child {
+typedef struct ScriptCmdPoseLinkEndChild {
     u8 pad_00[8];
-    Fn80161F04Owner *owner_08;
+    ScriptCmdPoseLinkEndOwner *owner_08;
     u8 pad_0c[0x16C];
     s32 state_178;
     u32 value_17c;
-} Fn80161F04Child;
+} ScriptCmdPoseLinkEndChild;
 
-typedef struct Fn80161F04Root {
+typedef struct ScriptCmdPoseLinkEndRoot {
     u8 pad_00[0x1D8];
-    Fn80161F04Child *child_1d8;
-} Fn80161F04Root;
+    ScriptCmdPoseLinkEndChild *child_1d8;
+} ScriptCmdPoseLinkEndRoot;
 
-typedef struct Fn80161F04Event {
+typedef struct ScriptCmdPoseLinkEndEvent {
     u8 pad_00[0x18];
     u16 value_18;
-} Fn80161F04Event;
+} ScriptCmdPoseLinkEndEvent;
 
 extern const f32 lbl_8034AA80;
-extern void attached_actor_pose(Fn80161F04Root *root);
+extern void attached_actor_pose(ScriptCmdPoseLinkEndRoot *root);
 
-s32 script_cmd_pose_link_end(Fn80161F04Root *root, Fn80161F04Event *event) {
-    Fn80161F04Child *child = root->child_1d8;
-    Fn80161F04Owner *owner = child->owner_08;
+s32 script_cmd_pose_link_end(ScriptCmdPoseLinkEndRoot *root, ScriptCmdPoseLinkEndEvent *event) {
+    ScriptCmdPoseLinkEndChild *child = root->child_1d8;
+    ScriptCmdPoseLinkEndOwner *owner = child->owner_08;
     u32 valid;
 
     if (child == 0) {

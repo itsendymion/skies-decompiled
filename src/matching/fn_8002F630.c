@@ -2,12 +2,12 @@ typedef signed char s8;
 typedef unsigned char u8;
 typedef unsigned int u32;
 
-typedef struct Fn8002F630State {
+typedef struct BattleStateFlagsClearState {
     u8 pad_00[0x194];
     u32 flags_194[10];
-} Fn8002F630State;
+} BattleStateFlagsClearState;
 
-extern Fn8002F630State battle_state;
+extern BattleStateFlagsClearState battle_state;
 
 void battle_state_flags_clear(void) {
     s8 index;

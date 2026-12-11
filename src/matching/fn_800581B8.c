@@ -4,7 +4,7 @@ typedef signed int s32;
 typedef unsigned char u8;
 typedef unsigned int u32;
 
-typedef struct Fn800581B8Config {
+typedef struct BattleCommandPauseRangeTaskConfig {
     u8 pad_00[0x14];
     s16 action_14;
     s16 modulus_16;
@@ -13,57 +13,57 @@ typedef struct Fn800581B8Config {
     s16 y_1C;
     u8 pad_1E[2];
     u8 extra_20[4];
-} Fn800581B8Config;
+} BattleCommandPauseRangeTaskConfig;
 
-typedef struct Fn800581B8Data {
+typedef struct BattleCommandPauseRangeTaskData {
     s16 timer_00;
     u8 pad_02[2];
     void *object_04;
     u8 pad_08[8];
-    Fn800581B8Config *config_10;
+    BattleCommandPauseRangeTaskConfig *config_10;
     s16 ids_14[8];
     s16 slots_24[8];
     s8 count_34;
-} Fn800581B8Data;
+} BattleCommandPauseRangeTaskData;
 
-typedef struct Fn800581B8Task {
+typedef struct BattleCommandPauseRangeTaskTask {
     u8 pad_00[0x18];
     u8 flags_18;
     u8 state_19;
     u8 pad_1A[0x0A];
-    Fn800581B8Data *data_24;
-} Fn800581B8Task;
+    BattleCommandPauseRangeTaskData *data_24;
+} BattleCommandPauseRangeTaskTask;
 
-typedef struct Fn800581B8Inner {
+typedef struct BattleCommandPauseRangeTaskInner {
     u8 pad_00[6];
     s16 kind_06;
     u8 pad_08[0xE4];
     u32 flags_EC;
-} Fn800581B8Inner;
+} BattleCommandPauseRangeTaskInner;
 
-typedef struct Fn800581B8Outer {
+typedef struct BattleCommandPauseRangeTaskOuter {
     u8 pad_00[0x4C];
-    Fn800581B8Inner *inner_4C;
-} Fn800581B8Outer;
+    BattleCommandPauseRangeTaskInner *inner_4C;
+} BattleCommandPauseRangeTaskOuter;
 
-typedef struct Fn800581B8Object {
+typedef struct BattleCommandPauseRangeTaskObject {
     u8 pad_00[0x24];
-    Fn800581B8Outer *outer_24;
-} Fn800581B8Object;
+    BattleCommandPauseRangeTaskOuter *outer_24;
+} BattleCommandPauseRangeTaskObject;
 
 extern u8 battle_state[];
 
 extern u8 battle_grid_collect_rectangle(void *object, s16 *values, s8 x, s8 y, u8 *extra, s8 enabled);
 extern s32 game_rand(void);
-extern Fn800581B8Object *battle_character_find_by_id_or_first(s8 index);
-extern s32 battle_character_start_action_motion(Fn800581B8Object *object, s16 action, s16 slot);
-extern void battle_command_task_abort_check(Fn800581B8Config *config, u8 *state);
+extern BattleCommandPauseRangeTaskObject *battle_character_find_by_id_or_first(s8 index);
+extern s32 battle_character_start_action_motion(BattleCommandPauseRangeTaskObject *object, s16 action, s16 slot);
+extern void battle_command_task_abort_check(BattleCommandPauseRangeTaskConfig *config, u8 *state);
 
-void battle_command_pause_range_task(Fn800581B8Task *task) {
-    Fn800581B8Data *d = task->data_24;
-    Fn800581B8Config *config;
-    Fn800581B8Object *object;
-    Fn800581B8Inner *inner;
+void battle_command_pause_range_task(BattleCommandPauseRangeTaskTask *task) {
+    BattleCommandPauseRangeTaskData *d = task->data_24;
+    BattleCommandPauseRangeTaskConfig *config;
+    BattleCommandPauseRangeTaskObject *object;
+    BattleCommandPauseRangeTaskInner *inner;
     s8 alive = 0;
     s8 i;
     s32 random;

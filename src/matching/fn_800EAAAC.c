@@ -5,33 +5,33 @@ typedef unsigned char u8;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn800EAAACTask Fn800EAAACTask;
-typedef struct Fn800EAAACOwner Fn800EAAACOwner;
-typedef struct Fn800EAAACOwnerData Fn800EAAACOwnerData;
-typedef struct Fn800EAAACConfig Fn800EAAACConfig;
+typedef struct EsahaitiTaskTask EsahaitiTaskTask;
+typedef struct EsahaitiTaskOwner EsahaitiTaskOwner;
+typedef struct EsahaitiTaskOwnerData EsahaitiTaskOwnerData;
+typedef struct EsahaitiTaskConfig EsahaitiTaskConfig;
 
-struct Fn800EAAACTask {
+struct EsahaitiTaskTask {
     u8 pad_00[0x19];
     u8 state_19;
     u8 pad_1A[0x0A];
-    Fn800EAAACOwner *owner_24;
+    EsahaitiTaskOwner *owner_24;
 };
 
-typedef struct Fn800EAAACStream {
+typedef struct EsahaitiTaskStream {
     u8 pad_00[0x24];
     u32 flag;
-} Fn800EAAACStream;
+} EsahaitiTaskStream;
 
-struct Fn800EAAACOwnerData {
+struct EsahaitiTaskOwnerData {
     u8 pad_00[0x10];
-    Fn800EAAACStream *stream;
+    EsahaitiTaskStream *stream;
     u8 pad_14[0x0c];
     void *resource_20;
 };
 
-struct Fn800EAAACOwner {
+struct EsahaitiTaskOwner {
     u8 pad_000[0x1C8];
-    Fn800EAAACOwnerData *data_1C8;
+    EsahaitiTaskOwnerData *data_1C8;
     u8 pad_1CC[0x21];
     s8 byte_1ED;
     u8 pad_1EE[0x0E];
@@ -47,29 +47,29 @@ struct Fn800EAAACOwner {
     f32 field_250;
 };
 
-typedef struct Fn800EAAACControl {
+typedef struct EsahaitiTaskControl {
     u8 field_00;
     u8 flags_01;
     s8 level_02;
     u8 field_03;
     u8 field_04;
-} Fn800EAAACControl;
+} EsahaitiTaskControl;
 
-typedef struct Fn800EAAACTable {
+typedef struct EsahaitiTaskTable {
     s16 values[5];
-} Fn800EAAACTable;
+} EsahaitiTaskTable;
 
-struct Fn800EAAACConfig {
+struct EsahaitiTaskConfig {
     u8 pad_000[0x14c];
-    Fn800EAAACTable table0;
+    EsahaitiTaskTable table0;
     u8 pad_156[2];
-    Fn800EAAACTable table1;
+    EsahaitiTaskTable table1;
     u8 pad_162[2];
-    Fn800EAAACTable table2;
+    EsahaitiTaskTable table2;
 };
 
-extern Fn800EAAACConfig lbl_802B1B50;
-extern Fn800EAAACOwner *player_actor;
+extern EsahaitiTaskConfig lbl_802B1B50;
+extern EsahaitiTaskOwner *player_actor;
 extern s32 player_script_held;
 extern u8 event_flag_bits[];
 extern u8 game_progress[];
@@ -78,17 +78,17 @@ extern f32 lbl_803497F4;
 extern f32 lbl_803497F8;
 extern f32 lbl_803497FC;
 
-extern void actor_script_state_create(Fn800EAAACTask *task);
-extern s32 script_actor_step(Fn800EAAACOwner *owner);
+extern void actor_script_state_create(EsahaitiTaskTask *task);
+extern s32 script_actor_step(EsahaitiTaskOwner *owner);
 extern void texture_cache_register_list(void *resource);
-extern void esahaiti_proximity_step(Fn800EAAACOwner *global, Fn800EAAACOwner *owner);
+extern void esahaiti_proximity_step(EsahaitiTaskOwner *global, EsahaitiTaskOwner *owner);
 extern s32 rumble_set_duration(s32 channel, s32 duration_steps);
 extern void rumble_apply_packet(s32 channel, void *packet);
-extern void actor_script_state_free(Fn800EAAACOwner *owner);
-extern void route_task_release(Fn800EAAACTask *task);
+extern void actor_script_state_free(EsahaitiTaskOwner *owner);
+extern void route_task_release(EsahaitiTaskTask *task);
 
 /* Index 0..4: +0x24C below 2, 4, 7 or 10 times +0x250. */
-static inline s16 threshold_index(Fn800EAAACOwner *owner) {
+static inline s16 threshold_index(EsahaitiTaskOwner *owner) {
     if (owner->field_24C < lbl_803497F4 * owner->field_250)
         return 0;
     if (owner->field_24C < lbl_803497F8 * owner->field_250)
@@ -103,12 +103,12 @@ static inline s16 threshold_index(Fn800EAAACOwner *owner) {
 /* "esahaiti" handler (lbl_802E2888): after a 45-frame wait, emits
    pad rumble pulses (rumble_set_duration/fn_801D6CBC) whose level, duration and period
    depend on the ratio of +0x24C to +0x250, while the route's event flag is clear. */
-void esahaiti_task(Fn800EAAACTask *task) {
-    Fn800EAAACOwner *owner;
-    Fn800EAAACTable table0;
-    Fn800EAAACTable table1;
-    Fn800EAAACTable table2;
-    Fn800EAAACControl control;
+void esahaiti_task(EsahaitiTaskTask *task) {
+    EsahaitiTaskOwner *owner;
+    EsahaitiTaskTable table0;
+    EsahaitiTaskTable table1;
+    EsahaitiTaskTable table2;
+    EsahaitiTaskControl control;
     s16 index0;
     s16 index1;
     s16 index2;

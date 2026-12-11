@@ -1,24 +1,24 @@
 typedef unsigned char u8;
 typedef unsigned int u32;
 
-typedef struct Fn80014AB8Object {
+typedef struct BattleCameraInstallBodyObject {
     u8 pad_00[0x68];
     u32 flags_68;
-} Fn80014AB8Object;
+} BattleCameraInstallBodyObject;
 
-typedef struct Fn80014AB8Globals {
+typedef struct BattleCameraInstallBodyGlobals {
     u8 pad_00[0x40];
-    Fn80014AB8Object *primary_40;
-    Fn80014AB8Object *secondary_44;
+    BattleCameraInstallBodyObject *primary_40;
+    BattleCameraInstallBodyObject *secondary_44;
     u8 pad_48[0x40];
     u8 data_88[0x17C];
-} Fn80014AB8Globals;
+} BattleCameraInstallBodyGlobals;
 
-extern Fn80014AB8Globals battle_camera_globals;
+extern BattleCameraInstallBodyGlobals battle_camera_globals;
 extern void render_camera_set_defaults(void *object);
 extern void *memset(void *destination, int value, unsigned int size);
 
-void battle_camera_install_body(u8 selector, Fn80014AB8Object *object)
+void battle_camera_install_body(u8 selector, BattleCameraInstallBodyObject *object)
 {
     if (object != 0) {
         render_camera_set_defaults(object);

@@ -4,10 +4,10 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef float f32;
 
-typedef struct Fn80197B1CNode {
+typedef struct FieldMenuCreateNodes484eNode {
     u8 pad0[0x24];
     u8 *payload;
-} Fn80197B1CNode;
+} FieldMenuCreateNodes484eNode;
 
 extern u8 *field_menu_root;
 extern u8 menu_screen_table[];
@@ -26,11 +26,11 @@ extern void command_list_setup_two_entry_state(void *context, void *state, f32 v
 extern void command_list_entry_init(void *descriptor, s8 byte02, s8 byte01,
                         s8 byte00, s8 variant);
 extern void *arena_allocate_tracked(s32 size);
-extern Fn80197B1CNode *task_set_task(void *owner, void (*callback)(void));
+extern FieldMenuCreateNodes484eNode *task_set_task(void *owner, void (*callback)(void));
 
 void field_menu_create_nodes_48_4e(s32 arg0) {
     s32 i;
-    Fn80197B1CNode *node;
+    FieldMenuCreateNodes484eNode *node;
     u8 *payload;
     u8 *inner;
     u8 *state;
@@ -74,7 +74,7 @@ void field_menu_create_nodes_48_4e(s32 arg0) {
         *(s32 *)(payload + 0x44) = 0;
         *(u8 *)(payload + 0x49) = 0;
 
-        *(Fn80197B1CNode **)(menu_screen_table + 0x130 + i * 4) = node;
+        *(FieldMenuCreateNodes484eNode **)(menu_screen_table + 0x130 + i * 4) = node;
         *(s32 *)(node->payload + 0x04) = i + 0x48;
     }
 }

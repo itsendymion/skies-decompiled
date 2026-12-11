@@ -2,18 +2,18 @@ typedef signed short s16;
 typedef unsigned char u8;
 typedef unsigned int u32;
 
-typedef struct Fn800ED360State {
+typedef struct SonarMapModeDispatchState {
     u8 pad_00[0x0A];
     s16 active_0A;
     s16 mode_0C;
-} Fn800ED360State;
+} SonarMapModeDispatchState;
 
-typedef struct Fn800ED360Owner {
+typedef struct SonarMapModeDispatchOwner {
     u8 pad_00[0x19];
     u8 state_19;
-} Fn800ED360Owner;
+} SonarMapModeDispatchOwner;
 
-typedef struct Fn800ED360Selection {
+typedef struct SonarMapModeDispatchSelection {
     s16 active_00;
     u8 pad_02[0x02];
     s16 horizontal_04;
@@ -21,11 +21,11 @@ typedef struct Fn800ED360Selection {
     u8 pad_08[0x24];
     u8 table_2C[8][9];
     s16 saved_74;
-} Fn800ED360Selection;
+} SonarMapModeDispatchSelection;
 
-extern Fn800ED360State *sonar_map_data;
-extern Fn800ED360Owner *sonar_map_task;
-extern Fn800ED360Selection sonar_map_grid;
+extern SonarMapModeDispatchState *sonar_map_data;
+extern SonarMapModeDispatchOwner *sonar_map_task;
+extern SonarMapModeDispatchSelection sonar_map_grid;
 extern u8 event_flag_bits[];
 extern const char lbl_80349884[6];
 extern const char lbl_8034988C[6];

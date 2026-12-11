@@ -1,15 +1,15 @@
 typedef float f32;
 
-typedef struct Fn80120A50Vec {
+typedef struct Vec3LerpPointsVec {
     f32 x;
     f32 y;
     f32 z;
-} Fn80120A50Vec;
+} Vec3LerpPointsVec;
 
 /* Vec3 lerp: out = start + (end - start) * t, one fused multiply-add per
    component (z, y, x). All inputs are read first, so out may alias an input. */
 #pragma fp_contract on
-void vec3_lerp_points(Fn80120A50Vec *out, f32 t, Fn80120A50Vec *start, Fn80120A50Vec *end) {
+void vec3_lerp_points(Vec3LerpPointsVec *out, f32 t, Vec3LerpPointsVec *start, Vec3LerpPointsVec *end) {
     f32 start_z = start->z;
     f32 end_z = end->z;
     f32 start_x = start->x;

@@ -5,25 +5,25 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
 
-typedef struct Fn800C5940Vec {
+typedef struct CameraKind13SetupVec {
     float x;
     float y;
     float z;
-} Fn800C5940Vec;
+} CameraKind13SetupVec;
 
-typedef struct Fn800C5940Step {
+typedef struct CameraKind13SetupStep {
     s32 first;
     s32 second;
-} Fn800C5940Step;
+} CameraKind13SetupStep;
 
 extern const float lbl_803490C0;
 extern const float lbl_803490C4;
 extern const float lbl_803490C8;
 extern const u16 worldmap_camera_view_steps[];
-extern const Fn800C5940Step worldmap_view_angle_offsets[];
+extern const CameraKind13SetupStep worldmap_view_angle_offsets[];
 
 extern void camera_tracked_actor_pose(void *position, void *angles);
-extern void rotation_length_vector(Fn800C5940Vec *output, void *input, float angle);
+extern void rotation_length_vector(CameraKind13SetupVec *output, void *input, float angle);
 extern void camera_motion_state_init(void *object, s32 first, s32 second);
 
 static inline s32 fn_800C5940_find_kind(const u8 *config) {
@@ -51,7 +51,7 @@ static inline s32 fn_800C5940_find_kind(const u8 *config) {
 
 void camera_kind13_setup(u8 *object, u8 *config) {
     u8 *resource;
-    Fn800C5940Vec offset;
+    CameraKind13SetupVec offset;
     s32 mode;
     u8 *target;
 

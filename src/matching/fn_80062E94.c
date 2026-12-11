@@ -2,35 +2,35 @@ typedef unsigned char u8;
 typedef signed short s16;
 typedef float f32;
 
-typedef struct Fn80062E94Payload {
+typedef struct BattleCommandFpFloatTaskPayload {
     void *context_00;
     f32 value_04;
     s16 value_08;
     u8 pad_0A[2];
-} Fn80062E94Payload;
+} BattleCommandFpFloatTaskPayload;
 
-typedef struct Fn80062E94Task {
+typedef struct BattleCommandFpFloatTaskTask {
     u8 pad_00[0x18];
     u8 flags_18;
     u8 state_19;
     u8 pad_1A[0x0A];
-    Fn80062E94Payload *payload_24;
-} Fn80062E94Task;
+    BattleCommandFpFloatTaskPayload *payload_24;
+} BattleCommandFpFloatTaskTask;
 
-typedef struct Fn80062E94SharedState {
+typedef struct BattleCommandFpFloatTaskSharedState {
     u8 pad_00[0x18];
     f32 value_18;
     u8 pad_1C[4];
     f32 value_20;
     u8 pad_24[0x64];
     s16 value_88;
-} Fn80062E94SharedState;
+} BattleCommandFpFloatTaskSharedState;
 
-extern Fn80062E94SharedState *battle_cut_record;
+extern BattleCommandFpFloatTaskSharedState *battle_cut_record;
 
-void battle_command_fp_float_task(Fn80062E94Task *task)
+void battle_command_fp_float_task(BattleCommandFpFloatTaskTask *task)
 {
-    Fn80062E94Payload *payload = task->payload_24;
+    BattleCommandFpFloatTaskPayload *payload = task->payload_24;
 
     switch (task->state_19) {
     case 0:

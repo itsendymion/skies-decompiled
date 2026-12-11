@@ -1,18 +1,18 @@
-typedef struct Fn800BF7ACResource {
+typedef struct EmitterFreeTwoListsResource {
     char nested_00[1];
-} Fn800BF7ACResource;
+} EmitterFreeTwoListsResource;
 
-typedef struct Fn800BF7ACOwner {
+typedef struct EmitterFreeTwoListsOwner {
     char pad_000[0x25C];
-    Fn800BF7ACResource *first_25C;
-    Fn800BF7ACResource *second_260;
-} Fn800BF7ACOwner;
+    EmitterFreeTwoListsResource *first_25C;
+    EmitterFreeTwoListsResource *second_260;
+} EmitterFreeTwoListsOwner;
 
 extern void arena_free_list0(void *resource);
 
-void emitter_free_two_lists(Fn800BF7ACOwner *owner) {
-    Fn800BF7ACResource *first = owner->first_25C;
-    Fn800BF7ACResource *second = owner->second_260;
+void emitter_free_two_lists(EmitterFreeTwoListsOwner *owner) {
+    EmitterFreeTwoListsResource *first = owner->first_25C;
+    EmitterFreeTwoListsResource *second = owner->second_260;
 
     if (first != 0 && first->nested_00 != 0) {
         arena_free_list0(first->nested_00);

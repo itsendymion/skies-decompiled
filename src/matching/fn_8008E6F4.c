@@ -6,109 +6,109 @@ typedef unsigned int u32;
 typedef unsigned char u8;
 typedef float f32;
 
-typedef struct Fn8008E6F4Vec3 {
+typedef struct BattlePieceKnockOffTaskVec3 {
     f32 x;
     f32 y;
     f32 z;
-} Fn8008E6F4Vec3;
+} BattlePieceKnockOffTaskVec3;
 
-typedef struct Fn8008E6F4Actor {
+typedef struct BattlePieceKnockOffTaskActor {
     s8 id_00;
     u8 pad_01[0x153];
     void *model_154;
-} Fn8008E6F4Actor;
+} BattlePieceKnockOffTaskActor;
 
-typedef struct Fn8008E6F4Inner {
+typedef struct BattlePieceKnockOffTaskInner {
     u8 pad_00[0x14];
     s16 count_14;
     u8 pad_16[6];
-    Fn8008E6F4Vec3 position_1C;
+    BattlePieceKnockOffTaskVec3 position_1C;
     u8 pad_28[0x24];
-    Fn8008E6F4Actor *actor_4C;
-} Fn8008E6F4Inner;
+    BattlePieceKnockOffTaskActor *actor_4C;
+} BattlePieceKnockOffTaskInner;
 
-typedef struct Fn8008E6F4Owner {
+typedef struct BattlePieceKnockOffTaskOwner {
     u8 pad_00[0x24];
-    Fn8008E6F4Inner *inner_24;
-} Fn8008E6F4Owner;
+    BattlePieceKnockOffTaskInner *inner_24;
+} BattlePieceKnockOffTaskOwner;
 
-typedef struct Fn8008E6F4Resource {
+typedef struct BattlePieceKnockOffTaskResource {
     u8 pad_00[0x10];
     s16 kind_10;
     s16 delay_12;
-    Fn8008E6F4Vec3 scale_14;
-} Fn8008E6F4Resource;
+    BattlePieceKnockOffTaskVec3 scale_14;
+} BattlePieceKnockOffTaskResource;
 
-typedef struct Fn8008E6F4Piece {
+typedef struct BattlePieceKnockOffTaskPiece {
     void *handle_00;
     u8 pad_04[4];
     void *model_08;
     u8 pad_0C[0x10];
-    Fn8008E6F4Vec3 position_1C;
+    BattlePieceKnockOffTaskVec3 position_1C;
     s32 rotation_28[3];
-} Fn8008E6F4Piece;
+} BattlePieceKnockOffTaskPiece;
 
-typedef struct Fn8008E6F4Render {
+typedef struct BattlePieceKnockOffTaskRender {
     u32 flags_00;
     u32 pad_04;
     u32 flags_08;
     f32 alpha_0C;
-} Fn8008E6F4Render;
+} BattlePieceKnockOffTaskRender;
 
-typedef struct Fn8008E6F4Work {
-    Fn8008E6F4Owner *owner_00;
-    Fn8008E6F4Resource *resource_04;
-    Fn8008E6F4Piece piece_08;
+typedef struct BattlePieceKnockOffTaskWork {
+    BattlePieceKnockOffTaskOwner *owner_00;
+    BattlePieceKnockOffTaskResource *resource_04;
+    BattlePieceKnockOffTaskPiece piece_08;
     u8 pad_3C[0x18];
     u8 motion_54[0x40];
     u8 effect_94[0x30];
     s32 enabled_C4;
     u32 color_C8;
     f32 fade_CC;
-    Fn8008E6F4Render render_D0;
+    BattlePieceKnockOffTaskRender render_D0;
     u8 pad_E0[0x18];
-    Fn8008E6F4Vec3 velocity_F8;
-    Fn8008E6F4Vec3 direction_104;
+    BattlePieceKnockOffTaskVec3 velocity_F8;
+    BattlePieceKnockOffTaskVec3 direction_104;
     s16 timer_110;
     s16 bounces_112;
-} Fn8008E6F4Work;
+} BattlePieceKnockOffTaskWork;
 
-typedef struct Fn8008E6F4Task {
+typedef struct BattlePieceKnockOffTaskTask {
     u8 pad_00[0x18];
     u8 flags_18;
     u8 state_19;
     u8 pad_1A[0x0A];
-    Fn8008E6F4Work *work_24;
-} Fn8008E6F4Task;
+    BattlePieceKnockOffTaskWork *work_24;
+} BattlePieceKnockOffTaskTask;
 
 extern s16 *battle_keyed_list_values[];
 
 extern void battle_mld_add_reference(s32 value);
 extern s32 battle_keyed_node_insert(s32 id, s32 kind);
 extern void battle_motion_matrix_push(void *motion, void *model, u16 kind, s32 flag);
-extern void battle_point_transform_optional(Fn8008E6F4Vec3 *origin, Fn8008E6F4Vec3 *position, void *motion);
-extern void vector_normalise(Fn8008E6F4Vec3 *vector);
-extern void battle_vector_copy(Fn8008E6F4Vec3 *source, Fn8008E6F4Vec3 *destination);
+extern void battle_point_transform_optional(BattlePieceKnockOffTaskVec3 *origin, BattlePieceKnockOffTaskVec3 *position, void *motion);
+extern void vector_normalise(BattlePieceKnockOffTaskVec3 *vector);
+extern void battle_vector_copy(BattlePieceKnockOffTaskVec3 *source, BattlePieceKnockOffTaskVec3 *destination);
 extern s32 game_rand(void);
-extern void draw_context_init_default(Fn8008E6F4Render *render);
+extern void draw_context_init_default(BattlePieceKnockOffTaskRender *render);
 extern void battle_keyed_node_set_value(s32 id, s32 kind, s32 flag);
 extern void battle_object_submit_glow(void *effect);
 extern void battle_mld_file_id_release(s32 value);
 extern void battle_motion_matrix_remove_by_node(void *motion, void *model, u16 kind);
 extern void battle_keyed_node_remove(s32 id, s32 kind);
-extern void draw_context_push(Fn8008E6F4Render *render);
-extern Fn8008E6F4Owner *battle_character_find_by_id_or_first(s32 id);
+extern void draw_context_push(BattlePieceKnockOffTaskRender *render);
+extern BattlePieceKnockOffTaskOwner *battle_character_find_by_id_or_first(s32 id);
 extern void *ninja_tree_nth_node_preorder(void *model, u16 kind);
 extern void ninja_tree_show_or_hide_forward(void *handle, s32 flag);
 extern void battle_object_bind_texture_list(void *model);
-extern void battle_model_reference_draw(Fn8008E6F4Piece *piece);
-extern void draw_context_pop(Fn8008E6F4Render *render);
+extern void battle_model_reference_draw(BattlePieceKnockOffTaskPiece *piece);
+extern void draw_context_pop(BattlePieceKnockOffTaskRender *render);
 extern void fog_turn_off(void);
 
-static inline void show_piece(Fn8008E6F4Work *work, Fn8008E6F4Actor *actor, Fn8008E6F4Piece *piece)
+static inline void show_piece(BattlePieceKnockOffTaskWork *work, BattlePieceKnockOffTaskActor *actor, BattlePieceKnockOffTaskPiece *piece)
 {
-    Fn8008E6F4Owner *owner;
-    Fn8008E6F4Inner *other;
+    BattlePieceKnockOffTaskOwner *owner;
+    BattlePieceKnockOffTaskInner *other;
     s16 kind;
     s32 id;
     s32 i;
@@ -131,16 +131,16 @@ static inline void show_piece(Fn8008E6F4Work *work, Fn8008E6F4Actor *actor, Fn80
     ninja_tree_show_or_hide_forward(piece->handle_00, 0);
 }
 
-void battle_piece_knock_off_task(Fn8008E6F4Task *task)
+void battle_piece_knock_off_task(BattlePieceKnockOffTaskTask *task)
 {
-    Fn8008E6F4Work *work;
-    Fn8008E6F4Resource *resource;
-    Fn8008E6F4Inner *inner;
-    Fn8008E6F4Actor *actor;
-    Fn8008E6F4Piece *piece;
+    BattlePieceKnockOffTaskWork *work;
+    BattlePieceKnockOffTaskResource *resource;
+    BattlePieceKnockOffTaskInner *inner;
+    BattlePieceKnockOffTaskActor *actor;
+    BattlePieceKnockOffTaskPiece *piece;
     s32 active;
-    Fn8008E6F4Vec3 delta;
-    Fn8008E6F4Vec3 origin;
+    BattlePieceKnockOffTaskVec3 delta;
+    BattlePieceKnockOffTaskVec3 origin;
     active = 0;
     work = task->work_24;
     piece = &work->piece_08;

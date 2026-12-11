@@ -4,10 +4,10 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef float f32;
 
-typedef struct Fn80199678Node {
+typedef struct FieldMenuCreateNodes6c77Node {
     u8 pad0[0x24];
     u8 *payload;
-} Fn80199678Node;
+} FieldMenuCreateNodes6c77Node;
 
 extern u8 *field_menu_root;
 extern u8 menu_screen_table[];
@@ -18,13 +18,13 @@ extern void status_equipment_panel_run(void);
 extern void status_equipment_node_init(void *inner, s32 kind, s32 value);
 extern void ship_status_setup_state_by_mode(void *state, s32 kind);
 extern void *arena_allocate_tracked(s32 size);
-extern Fn80199678Node *task_set_task(void *owner, void (*callback)(void));
+extern FieldMenuCreateNodes6c77Node *task_set_task(void *owner, void (*callback)(void));
 
 /* Creates the twelve choice-panel nodes (callback status_equipment_panel_run) in slots
  * 0x6C..0x77, one panel kind per index.
  */
 void field_menu_create_nodes_6c_77(void) {
-    Fn80199678Node *node;
+    FieldMenuCreateNodes6c77Node *node;
     u8 *payload;
     u8 *state;
     u8 *inner;
@@ -96,7 +96,7 @@ void field_menu_create_nodes_6c_77(void) {
         *(s32 *)(payload + 0x44) = 0;
         *(u8 *)(payload + 0x49) = 0;
         /* slot 0x6C + i, recorded as the payload id */
-        *(Fn80199678Node **)(menu_screen_table + 0x1C0 + i * 4) = node;
+        *(FieldMenuCreateNodes6c77Node **)(menu_screen_table + 0x1C0 + i * 4) = node;
         *(s32 *)(node->payload + 0x04) = i + 0x6C;
     }
 }

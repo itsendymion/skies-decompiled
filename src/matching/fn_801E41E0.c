@@ -2,25 +2,25 @@ typedef unsigned int u32;
 typedef signed int s32;
 typedef float f32;
 
-typedef struct Fn801E41E0Key {
+typedef struct ModelAnimSplineS32KeysKey {
     u32 time;
     s32 x;
     s32 y;
     s32 z;
-} Fn801E41E0Key;
+} ModelAnimSplineS32KeysKey;
 
-typedef struct Fn801E41E0State {
+typedef struct ModelAnimSplineS32KeysState {
     u32 base;
     char pad_04[8];
     f32 frame;
-} Fn801E41E0State;
+} ModelAnimSplineS32KeysState;
 
-typedef union Fn801E41E0Scale {
+typedef union ModelAnimSplineS32KeysScale {
     u32 word;
     f32 value;
-} Fn801E41E0Scale;
+} ModelAnimSplineS32KeysScale;
 
-extern Fn801E41E0State anim_track_state;
+extern ModelAnimSplineS32KeysState anim_track_state;
 extern u32 lbl_8034BFC0;
 extern u32 lbl_8034BFC4;
 extern const f32 lbl_8034BFD4;
@@ -29,12 +29,12 @@ extern const f32 lbl_8034BFDC;
 extern const f32 lbl_8034BFE0;
 extern const f32 lbl_8034BFE4;
 
-void model_anim_spline_s32_keys(Fn801E41E0Key *keys, u32 index, u32 count, s32 *out) {
-    Fn801E41E0Key *current;
-    Fn801E41E0Key *next;
-    Fn801E41E0Key *previous;
-    Fn801E41E0Key *following;
-    Fn801E41E0Scale scales[2];
+void model_anim_spline_s32_keys(ModelAnimSplineS32KeysKey *keys, u32 index, u32 count, s32 *out) {
+    ModelAnimSplineS32KeysKey *current;
+    ModelAnimSplineS32KeysKey *next;
+    ModelAnimSplineS32KeysKey *previous;
+    ModelAnimSplineS32KeysKey *following;
+    ModelAnimSplineS32KeysScale scales[2];
     s32 delta;
     f32 t;
     f32 t2;

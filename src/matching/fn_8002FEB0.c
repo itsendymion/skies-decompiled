@@ -1,29 +1,29 @@
-typedef struct Fn8002FEB0Node Fn8002FEB0Node;
+typedef struct BattleDeferredQueueAppendNode BattleDeferredQueueAppendNode;
 
-struct Fn8002FEB0Node {
+struct BattleDeferredQueueAppendNode {
     void *callback;
     void *argument;
-    Fn8002FEB0Node *previous;
-    Fn8002FEB0Node *next;
+    BattleDeferredQueueAppendNode *previous;
+    BattleDeferredQueueAppendNode *next;
     int flags;
 };
 
-typedef struct Fn8002FEB0Globals {
+typedef struct BattleDeferredQueueAppendGlobals {
     unsigned char pad_00[0xC4];
-    Fn8002FEB0Node *head;
-} Fn8002FEB0Globals;
+    BattleDeferredQueueAppendNode *head;
+} BattleDeferredQueueAppendGlobals;
 
-extern Fn8002FEB0Globals battle_state;
+extern BattleDeferredQueueAppendGlobals battle_state;
 extern void arena_allocate_filled(void *out, int size, int value);
 
 void battle_deferred_queue_append(void *callback, void *argument, int flags) {
-    Fn8002FEB0Globals *global = &battle_state;
-    Fn8002FEB0Node **head = &global->head;
-    Fn8002FEB0Node *tail = *head;
-    Fn8002FEB0Node *node;
+    BattleDeferredQueueAppendGlobals *global = &battle_state;
+    BattleDeferredQueueAppendNode **head = &global->head;
+    BattleDeferredQueueAppendNode *tail = *head;
+    BattleDeferredQueueAppendNode *node;
 
     if (tail == 0) {
-        arena_allocate_filled(head, sizeof(Fn8002FEB0Node), 0);
+        arena_allocate_filled(head, sizeof(BattleDeferredQueueAppendNode), 0);
         (*head)->callback = callback;
         (*head)->argument = argument;
         (*head)->flags = flags;
@@ -31,7 +31,7 @@ void battle_deferred_queue_append(void *callback, void *argument, int flags) {
     }
 
     for (;;) {
-        Fn8002FEB0Node *next = tail->next;
+        BattleDeferredQueueAppendNode *next = tail->next;
 
         if (next == 0) {
             break;
@@ -39,7 +39,7 @@ void battle_deferred_queue_append(void *callback, void *argument, int flags) {
         tail = next;
     }
 
-    arena_allocate_filled(&node, sizeof(Fn8002FEB0Node), 0);
+    arena_allocate_filled(&node, sizeof(BattleDeferredQueueAppendNode), 0);
     tail->next = node;
     node->previous = tail;
     node->callback = callback;

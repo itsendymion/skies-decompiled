@@ -2,40 +2,40 @@ typedef signed char s8;
 typedef signed short s16;
 typedef signed int s32;
 
-typedef struct State80069AE4 {
+typedef struct BattleActionRestoreAllHpState {
     unsigned char pad_00[0x3C];
     s32 delta;
     unsigned char pad_40[4];
     s16 value;
-} State80069AE4;
+} BattleActionRestoreAllHpState;
 
-typedef struct Object80069AE4 {
+typedef struct BattleActionRestoreAllHpObject {
     unsigned char pad_00[0x24];
-    State80069AE4 *state;
-} Object80069AE4;
+    BattleActionRestoreAllHpState *state;
+} BattleActionRestoreAllHpObject;
 
-typedef struct Source80069AE4 {
+typedef struct BattleActionRestoreAllHpSource {
     unsigned char pad_00[0x14];
     s32 first;
     s32 second;
-} Source80069AE4;
+} BattleActionRestoreAllHpSource;
 
-typedef struct Flag20_80069AE4 {
+typedef struct BattleActionRestoreAllHpFlag20 {
     unsigned char pad_00[8];
     s8 active;
     unsigned char pad_09[0x17];
-} Flag20_80069AE4;
+} BattleActionRestoreAllHpFlag20;
 
-typedef struct Flag10_80069AE4 {
+typedef struct BattleActionRestoreAllHpFlag10 {
     unsigned char pad_00[8];
     s8 active;
     unsigned char pad_09[7];
-} Flag10_80069AE4;
+} BattleActionRestoreAllHpFlag10;
 
-extern Object80069AE4 *battle_piece_tasks[];
-extern Flag20_80069AE4 battle_command_records[];
-extern Flag10_80069AE4 battle_slots[];
-extern Source80069AE4 *battle_members[];
+extern BattleActionRestoreAllHpObject *battle_piece_tasks[];
+extern BattleActionRestoreAllHpFlag20 battle_command_records[];
+extern BattleActionRestoreAllHpFlag10 battle_slots[];
+extern BattleActionRestoreAllHpSource *battle_members[];
 
 void battle_action_restore_all_hp(int unused0, s16 index, int unused2, s8 value)
 {

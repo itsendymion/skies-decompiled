@@ -1,14 +1,14 @@
-typedef struct Fn801778ACRecord {
+typedef struct InventorySortApplyChoiceRecord {
     unsigned char pad_00[0x14];
     int state_14;
-} Fn801778ACRecord;
+} InventorySortApplyChoiceRecord;
 
-typedef struct Fn801778ACOwner {
+typedef struct InventorySortApplyChoiceOwner {
     unsigned char pad_00[0x24];
-    Fn801778ACRecord **records_24;
-} Fn801778ACOwner;
+    InventorySortApplyChoiceRecord **records_24;
+} InventorySortApplyChoiceOwner;
 
-extern Fn801778ACOwner *field_menu_root;
+extern InventorySortApplyChoiceOwner *field_menu_root;
 
 extern void inventory_sort_flip_order(int arg0);
 extern void inventory_sort_with_toggle(int arg0, int arg1);

@@ -5,15 +5,15 @@ typedef float f32;
 
 typedef struct Fn8009D6C0Owner Fn8009D6C0Owner;
 
-typedef struct Fn8009D6C0Selection {
+typedef struct EffectMotionStartSelection {
     s32 count;
     void *entries[];
-} Fn8009D6C0Selection;
+} EffectMotionStartSelection;
 
-typedef struct Fn8009D6C0Entry {
+typedef struct EffectMotionStartEntry {
     u32 kind;
     u32 duration;
-} Fn8009D6C0Entry;
+} EffectMotionStartEntry;
 
 extern const f32 lbl_80348D70;
 extern const f32 lbl_80348D74;
@@ -36,9 +36,9 @@ static inline s32 *update_state(Fn8009D6C0Owner *owner) {
 
 void effect_motion_start(Fn8009D6C0Owner *owner, s32 index, f32 value) {
     void *context = *(void **)((u8 *)owner + 0x1C8);
-    Fn8009D6C0Selection *selection =
-        *(Fn8009D6C0Selection **)((u8 *)context + 0x1C);
-    Fn8009D6C0Entry *entry;
+    EffectMotionStartSelection *selection =
+        *(EffectMotionStartSelection **)((u8 *)context + 0x1C);
+    EffectMotionStartEntry *entry;
 
     if (selection->count > index) {
         entry = selection->entries[index];
@@ -53,7 +53,7 @@ void effect_motion_start(Fn8009D6C0Owner *owner, s32 index, f32 value) {
 
         if (lbl_80348D70 > value) {
             *countdown(owner) =
-                (f32)((Fn8009D6C0Entry *)*selected_entry(owner))->duration -
+                (f32)((EffectMotionStartEntry *)*selected_entry(owner))->duration -
                 lbl_80348D74;
         } else {
             *countdown(owner) = lbl_80348D70;

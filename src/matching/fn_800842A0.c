@@ -6,30 +6,30 @@ typedef signed int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn800842A0Ship {
+typedef struct BattleBoardCreateGridPieceShip {
     u8 pad_00[0xAC];
     s8 size_x_AC;
     s8 size_y_AD;
-} Fn800842A0Ship;
+} BattleBoardCreateGridPieceShip;
 
-typedef struct Fn800842A0Piece {
+typedef struct BattleBoardCreateGridPiecePiece {
     s16 index_00;
     s16 kind_02;
     u8 pad_04[4];
-    Fn800842A0Ship *ship_08;
+    BattleBoardCreateGridPieceShip *ship_08;
     s8 x_0C;
     s8 y_0D;
     s8 previous_x_0E;
     s8 previous_y_0F;
     s32 state_10;
-} Fn800842A0Piece;
+} BattleBoardCreateGridPiecePiece;
 
-typedef struct Fn800842A0Task {
+typedef struct BattleBoardCreateGridPieceTask {
     u8 pad_00[0x24];
-    Fn800842A0Piece *piece_24;
-} Fn800842A0Task;
+    BattleBoardCreateGridPiecePiece *piece_24;
+} BattleBoardCreateGridPieceTask;
 
-typedef struct Fn800842A0Placement {
+typedef struct BattleBoardCreateGridPiecePlacement {
     u8 pad_00;
     s8 x_01;
     s8 y_02;
@@ -37,14 +37,14 @@ typedef struct Fn800842A0Placement {
     f32 x_04;
     f32 y_08;
     s32 field_0C;
-} Fn800842A0Placement;
+} BattleBoardCreateGridPiecePlacement;
 
-typedef struct Fn800842A0Board {
+typedef struct BattleBoardCreateGridPieceBoard {
     u8 pad_00[0x18];
-    Fn800842A0Placement slots_18[12];
-} Fn800842A0Board;
+    BattleBoardCreateGridPiecePlacement slots_18[12];
+} BattleBoardCreateGridPieceBoard;
 
-typedef struct Fn800842A0Motion {
+typedef struct BattleBoardCreateGridPieceMotion {
     u8 pad_00[0x10];
     u32 field_10;
     u8 field_14;
@@ -55,26 +55,26 @@ typedef struct Fn800842A0Motion {
     u16 field_1A;
     u8 field_1C;
     u8 pad_1D[3];
-} Fn800842A0Motion;
+} BattleBoardCreateGridPieceMotion;
 
-typedef struct Fn800842A0Runtime {
+typedef struct BattleBoardCreateGridPieceRuntime {
     u8 pad_00[4];
     s8 index_04;
     u8 pad_05[0x0B];
-} Fn800842A0Runtime;
+} BattleBoardCreateGridPieceRuntime;
 
 extern s16 battle_slot_characters[];
-extern Fn800842A0Task *battle_piece_tasks[];
-extern Fn800842A0Ship *battle_members[];
-extern Fn800842A0Board battle_setup;
-extern Fn800842A0Motion battle_command_records[];
-extern Fn800842A0Runtime battle_slots[];
+extern BattleBoardCreateGridPieceTask *battle_piece_tasks[];
+extern BattleBoardCreateGridPieceShip *battle_members[];
+extern BattleBoardCreateGridPieceBoard battle_setup;
+extern BattleBoardCreateGridPieceMotion battle_command_records[];
+extern BattleBoardCreateGridPieceRuntime battle_slots[];
 extern void *task_layer4;
 extern f32 lbl_80348AC8;
 extern f32 lbl_80348AD8;
 
 extern void battle_piece_task_idle(void);
-extern Fn800842A0Task *task_set_task(void *owner, void (*callback)(void));
+extern BattleBoardCreateGridPieceTask *task_set_task(void *owner, void (*callback)(void));
 extern void *arena_allocate_counted_flagged_list0(s32 size, s32 count);
 extern void battle_slot_update_low_value_flag(s16 index);
 extern void battle_slot_pick_idle_state(s16 index, s32 mode);
@@ -123,9 +123,9 @@ static inline f32 battle_board_cell_coordinate(s32 value, s32 mode)
 
 void battle_board_create_grid_piece(s16 index)
 {
-    Fn800842A0Task *task;
-    Fn800842A0Piece *piece;
-    Fn800842A0Ship *ship;
+    BattleBoardCreateGridPieceTask *task;
+    BattleBoardCreateGridPiecePiece *piece;
+    BattleBoardCreateGridPieceShip *ship;
     s32 kind;
     s8 size_x;
     s8 size_y;

@@ -1,25 +1,25 @@
 typedef signed short s16;
 typedef unsigned int u32;
 
-typedef struct Fn8006E6E4Entry {
+typedef struct BattleArchiveLoadAllModelsEntry {
     u32 field_00;
     void *data_04;
     u32 field_08;
     u32 field_0C;
-} Fn8006E6E4Entry;
+} BattleArchiveLoadAllModelsEntry;
 
-typedef struct Fn8006E6E4Block {
+typedef struct BattleArchiveLoadAllModelsBlock {
     u32 field_00;
     s16 count_04;
     s16 field_06;
-    Fn8006E6E4Entry entries_08[];
-} Fn8006E6E4Block;
+    BattleArchiveLoadAllModelsEntry entries_08[];
+} BattleArchiveLoadAllModelsBlock;
 
-extern void battle_archive_load_entry_model(Fn8006E6E4Entry *entry, int mode);
+extern void battle_archive_load_entry_model(BattleArchiveLoadAllModelsEntry *entry, int mode);
 
-int battle_archive_load_all_models(Fn8006E6E4Block *block)
+int battle_archive_load_all_models(BattleArchiveLoadAllModelsBlock *block)
 {
-    Fn8006E6E4Entry *entry;
+    BattleArchiveLoadAllModelsEntry *entry;
     s16 index;
 
     index = 0;

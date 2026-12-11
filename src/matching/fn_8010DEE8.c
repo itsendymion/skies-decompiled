@@ -2,7 +2,7 @@ typedef signed int s32;
 typedef unsigned char u8;
 typedef float f32;
 
-typedef struct Fn8010DEE8Object {
+typedef struct FadingModelTaskObject {
     char pad_00[0x1C];
     f32 alpha_1C;
     char pad_20[0x18C - 0x20];
@@ -15,27 +15,27 @@ typedef struct Fn8010DEE8Object {
     f32 fade_in_rate_250;
     f32 progress_254;
     f32 fade_out_rate_258;
-} Fn8010DEE8Object;
+} FadingModelTaskObject;
 
-typedef struct Fn8010DEE8Task {
+typedef struct FadingModelTaskTask {
     char pad_00[0x19];
     u8 state_19;
     char pad_1A[0x06];
     f32 timer_20;
-    Fn8010DEE8Object *object_24;
-} Fn8010DEE8Task;
+    FadingModelTaskObject *object_24;
+} FadingModelTaskTask;
 
 extern const f32 lbl_80349D38;
 extern const f32 lbl_80349D3C;
 extern const f32 lbl_80349D40;
 extern const f32 lbl_80349D44;
 
-extern void route_object_draw_with_textures(Fn8010DEE8Object *object);
-extern void field_object_release_model(Fn8010DEE8Task *task);
+extern void route_object_draw_with_textures(FadingModelTaskObject *object);
+extern void field_object_release_model(FadingModelTaskTask *task);
 
-void fading_model_task(Fn8010DEE8Task *task)
+void fading_model_task(FadingModelTaskTask *task)
 {
-    Fn8010DEE8Object *object = task->object_24;
+    FadingModelTaskObject *object = task->object_24;
     f32 progress;
     f32 limit;
 

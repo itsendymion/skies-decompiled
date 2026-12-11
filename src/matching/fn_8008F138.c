@@ -2,12 +2,12 @@ typedef signed int s32;
 typedef signed short s16;
 typedef unsigned char u8;
 
-typedef struct Fn8008F138Nested {
+typedef struct BattleCommandStartPieceKnockOffNested {
     u8 pad_000[0x154];
     s32 value_154;
-} Fn8008F138Nested;
+} BattleCommandStartPieceKnockOffNested;
 
-typedef struct Fn8008F138Resource {
+typedef struct BattleCommandStartPieceKnockOffResource {
     u8 pad_00[0x08];
     s32 value_08;
     u8 pad_0C[0x28];
@@ -15,26 +15,26 @@ typedef struct Fn8008F138Resource {
     u8 pad_40[0x04];
     u8 flag_44;
     u8 pad_45[0x07];
-    Fn8008F138Nested* nested_4C;
-} Fn8008F138Resource;
+    BattleCommandStartPieceKnockOffNested* nested_4C;
+} BattleCommandStartPieceKnockOffResource;
 
-typedef struct Fn8008F138Descriptor {
+typedef struct BattleCommandStartPieceKnockOffDescriptor {
     u8 pad_00[0x24];
-    Fn8008F138Resource* resource_24;
-} Fn8008F138Descriptor;
+    BattleCommandStartPieceKnockOffResource* resource_24;
+} BattleCommandStartPieceKnockOffDescriptor;
 
-typedef struct Fn8008F138OwnerValue {
+typedef struct BattleCommandStartPieceKnockOffOwnerValue {
     u8 pad_00[0x10];
     s16 value_10;
-} Fn8008F138OwnerValue;
+} BattleCommandStartPieceKnockOffOwnerValue;
 
-typedef struct Fn8008F138Owner {
+typedef struct BattleCommandStartPieceKnockOffOwner {
     u8 pad_00[0x0C];
-    Fn8008F138OwnerValue* value_0C;
-} Fn8008F138Owner;
+    BattleCommandStartPieceKnockOffOwnerValue* value_0C;
+} BattleCommandStartPieceKnockOffOwner;
 
-typedef struct Fn8008F138Payload {
-    Fn8008F138Descriptor* descriptor_00;
+typedef struct BattleCommandStartPieceKnockOffPayload {
+    BattleCommandStartPieceKnockOffDescriptor* descriptor_00;
     void* owner_value_04;
     s32 nested_value_08;
     u8 pad_0C[0x04];
@@ -43,26 +43,26 @@ typedef struct Fn8008F138Payload {
     float vector_3C[3];
     u8 pad_48[0x04];
     u8 flag_4C;
-} Fn8008F138Payload;
+} BattleCommandStartPieceKnockOffPayload;
 
-typedef struct Fn8008F138Wrapper {
+typedef struct BattleCommandStartPieceKnockOffWrapper {
     u8 pad_00[0x24];
-    Fn8008F138Payload* payload_24;
-} Fn8008F138Wrapper;
+    BattleCommandStartPieceKnockOffPayload* payload_24;
+} BattleCommandStartPieceKnockOffWrapper;
 
-extern s32 battle_command_params_apply_to_actor(void* owner_value, Fn8008F138Nested* nested);
-extern Fn8008F138Wrapper* battle_task_node_create_counted(void (*callback)(void));
-extern void arena_allocate_filled(Fn8008F138Payload** payload, s32 size, s32 mode);
+extern s32 battle_command_params_apply_to_actor(void* owner_value, BattleCommandStartPieceKnockOffNested* nested);
+extern BattleCommandStartPieceKnockOffWrapper* battle_task_node_create_counted(void (*callback)(void));
+extern void arena_allocate_filled(BattleCommandStartPieceKnockOffPayload** payload, s32 size, s32 mode);
 extern s32 ninja_tree_nth_node_preorder(s32 nested_value, unsigned short owner_value);
 extern void battle_piece_knock_off_task(void);
 
-s32 battle_command_start_piece_knock_off(Fn8008F138Owner* owner,
-                 Fn8008F138Descriptor* descriptor) {
-    Fn8008F138Resource* resource = descriptor->resource_24;
-    Fn8008F138Nested* nested = resource->nested_4C;
-    Fn8008F138OwnerValue* owner_value = owner->value_0C;
-    Fn8008F138Wrapper* wrapper;
-    Fn8008F138Payload* payload;
+s32 battle_command_start_piece_knock_off(BattleCommandStartPieceKnockOffOwner* owner,
+                 BattleCommandStartPieceKnockOffDescriptor* descriptor) {
+    BattleCommandStartPieceKnockOffResource* resource = descriptor->resource_24;
+    BattleCommandStartPieceKnockOffNested* nested = resource->nested_4C;
+    BattleCommandStartPieceKnockOffOwnerValue* owner_value = owner->value_0C;
+    BattleCommandStartPieceKnockOffWrapper* wrapper;
+    BattleCommandStartPieceKnockOffPayload* payload;
 
     if (battle_command_params_apply_to_actor(owner_value, nested) != 0) {
         wrapper = battle_task_node_create_counted(battle_piece_knock_off_task);

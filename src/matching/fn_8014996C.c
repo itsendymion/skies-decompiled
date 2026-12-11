@@ -6,43 +6,43 @@ typedef signed int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn8014996CVec3 {
+typedef struct ShipSmokeEmitterVec3 {
     f32 x;
     f32 y;
     f32 z;
-} Fn8014996CVec3;
+} ShipSmokeEmitterVec3;
 
-typedef struct Fn8014996CSlot {
-    Fn8014996CVec3 position_00;
+typedef struct ShipSmokeEmitterSlot {
+    ShipSmokeEmitterVec3 position_00;
     s32 angle_0C;
     s32 timer_10;
     f32 scale_14;
-} Fn8014996CSlot;
+} ShipSmokeEmitterSlot;
 
-typedef struct Fn8014996CSlotList {
-    struct Fn8014996CTask **entries_00;
+typedef struct ShipSmokeEmitterSlotList {
+    struct ShipSmokeEmitterTask **entries_00;
     u32 used_04;
-} Fn8014996CSlotList;
+} ShipSmokeEmitterSlotList;
 
-typedef struct Fn8014996CParticle {
+typedef struct ShipSmokeEmitterParticle {
     u32 flags_00;
     u8 pad_04[0x20];
     f32 rate_24;
     u8 pad_28[0x38];
     u8 record_60[0x60];
     u8 matrix_C0[0x40];
-} Fn8014996CParticle;
+} ShipSmokeEmitterParticle;
 
-typedef struct Fn8014996CResourceInner {
+typedef struct ShipSmokeEmitterResourceInner {
     u8 pad_00[0x8];
     void *field_08;
-} Fn8014996CResourceInner;
+} ShipSmokeEmitterResourceInner;
 
-typedef struct Fn8014996CResource {
-    Fn8014996CResourceInner *inner_00;
-} Fn8014996CResource;
+typedef struct ShipSmokeEmitterResource {
+    ShipSmokeEmitterResourceInner *inner_00;
+} ShipSmokeEmitterResource;
 
-typedef struct Fn8014996CSettings {
+typedef struct ShipSmokeEmitterSettings {
     u8 pad_00[0x20];
     u8 record_20[0x20];
     s32 value_40;
@@ -54,23 +54,23 @@ typedef struct Fn8014996CSettings {
     u8 pad_80[0x30];
     s32 timer_max_B0;
     s32 timer_min_B4;
-} Fn8014996CSettings;
+} ShipSmokeEmitterSettings;
 
-typedef struct Fn8014996CParameters {
+typedef struct ShipSmokeEmitterParameters {
     u32 frame_00;
-    Fn8014996CSettings settings_04;
-} Fn8014996CParameters;
+    ShipSmokeEmitterSettings settings_04;
+} ShipSmokeEmitterParameters;
 
-typedef struct Fn8014996CContainer {
+typedef struct ShipSmokeEmitterContainer {
     u32 pad_00;
     s32 id_04;
     u8 pad_08[0x8];
-    Fn8014996CParameters *parameters_10;
+    ShipSmokeEmitterParameters *parameters_10;
     u8 pad_14[0x24];
-    struct Fn8014996CTask *child_38;
-} Fn8014996CContainer;
+    struct ShipSmokeEmitterTask *child_38;
+} ShipSmokeEmitterContainer;
 
-typedef struct Fn8014996CRecordTask {
+typedef struct ShipSmokeEmitterRecordTask {
     u8 pad_000[0x178];
     s32 field_178;
     u8 pad_17C[0x24];
@@ -79,9 +79,9 @@ typedef struct Fn8014996CRecordTask {
     void *callback_260;
     u8 pad_264[0xB8];
     void *callback_31C;
-} Fn8014996CRecordTask;
+} ShipSmokeEmitterRecordTask;
 
-typedef struct Fn8014996COwner {
+typedef struct ShipSmokeEmitterOwner {
     u8 pad_000[0x14];
     s32 field_14;
     s32 field_18;
@@ -89,23 +89,23 @@ typedef struct Fn8014996COwner {
     s32 field_2C;
     s32 field_30;
     s32 field_34;
-    Fn8014996CVec3 origin_38;
+    ShipSmokeEmitterVec3 origin_38;
     u8 pad_044[0xC];
-    Fn8014996CVec3 scale_50;
-    Fn8014996CVec3 velocity_5C;
+    ShipSmokeEmitterVec3 scale_50;
+    ShipSmokeEmitterVec3 velocity_5C;
     u8 pad_068[0x7C];
     s32 field_E4;
     u8 pad_0E8[0x18];
-    Fn8014996CResource *resource_100;
+    ShipSmokeEmitterResource *resource_100;
     u8 pad_104[0x74];
     unsigned short kind_178;
     s16 id_17A;
     u8 pad_17C[0x40];
     s32 field_1BC;
     u8 pad_1C0[0x8];
-    Fn8014996CContainer *container_1C8;
+    ShipSmokeEmitterContainer *container_1C8;
     u8 pad_1CC[0xC];
-    Fn8014996CRecordTask *record_task_1D8;
+    ShipSmokeEmitterRecordTask *record_task_1D8;
     u8 pad_1DC[0x10];
     u8 field_1EC;
     u8 pad_1ED[0xD];
@@ -120,65 +120,65 @@ typedef struct Fn8014996COwner {
     u16 index_238;
     u8 pad_23A[0x1E];
     f32 speed_258;
-    Fn8014996CSlot *slots_25C;
-    Fn8014996CParticle *particle_260;
-    Fn8014996CSlotList *list_264;
+    ShipSmokeEmitterSlot *slots_25C;
+    ShipSmokeEmitterParticle *particle_260;
+    ShipSmokeEmitterSlotList *list_264;
     s32 field_268;
     u8 field_26C;
-} Fn8014996COwner;
+} ShipSmokeEmitterOwner;
 
-typedef struct Fn8014996CTask {
+typedef struct ShipSmokeEmitterTask {
     u8 pad_00[0x18];
     u8 flags_18;
     u8 state_19;
     u8 pad_1A;
     u8 field_1B;
     u8 pad_1C[0x8];
-    Fn8014996COwner *owner_24;
-} Fn8014996CTask;
+    ShipSmokeEmitterOwner *owner_24;
+} ShipSmokeEmitterTask;
 
-typedef struct Fn8014996CGlobal {
+typedef struct ShipSmokeEmitterGlobal {
     u32 pad_00;
     s32 state_04;
     u8 pad_08[0xC];
-} Fn8014996CGlobal;
+} ShipSmokeEmitterGlobal;
 
-extern Fn8014996CGlobal party_route;
+extern ShipSmokeEmitterGlobal party_route;
 extern const f32 lbl_8034A6E4;   /* 0.0f */
 extern const f32 lbl_8034A6EC;   /* 1.0f */
 extern const f32 lbl_8034A6F0;   /* 1/32768 */
 extern const f32 lbl_8034A6F4;   /* 182.04445 */
 extern const f32 lbl_8034A6F8;   /* 90.0f */
 
-extern void actor_script_state_create(Fn8014996CTask *task);
-extern s32 script_actor_step(Fn8014996COwner *owner);
-extern s32 actor_poll_sync_record(Fn8014996COwner *owner);
-extern void actor_script_state_free(Fn8014996COwner *owner);
-extern void effect_attach_apply_if_fixed(Fn8014996COwner *owner);
-extern void effect_motion_start(Fn8014996COwner *owner, s32 index, f32 value);
-extern void effect_chunk_select(Fn8014996COwner *owner, s32 index);
-extern void *object_texture_list(Fn8014996COwner *owner);
-extern s32 texture_cache_register_list(Fn8014996CResource *resource);
-extern void texture_cache_release_list(Fn8014996CResource *resource, s32 force);
+extern void actor_script_state_create(ShipSmokeEmitterTask *task);
+extern s32 script_actor_step(ShipSmokeEmitterOwner *owner);
+extern s32 actor_poll_sync_record(ShipSmokeEmitterOwner *owner);
+extern void actor_script_state_free(ShipSmokeEmitterOwner *owner);
+extern void effect_attach_apply_if_fixed(ShipSmokeEmitterOwner *owner);
+extern void effect_motion_start(ShipSmokeEmitterOwner *owner, s32 index, f32 value);
+extern void effect_chunk_select(ShipSmokeEmitterOwner *owner, s32 index);
+extern void *object_texture_list(ShipSmokeEmitterOwner *owner);
+extern s32 texture_cache_register_list(ShipSmokeEmitterResource *resource);
+extern void texture_cache_release_list(ShipSmokeEmitterResource *resource, s32 force);
 extern void debug_print_compiled_out(const char *format, ...);
 extern void *arena_allocate_counted_list0(s32 value, u32 size);
-extern void ship_particle_emitter_setup_record(Fn8014996COwner *owner, void *data);
-extern void effect_emitter_pose_resolve(Fn8014996COwner *owner, void *matrix);
+extern void ship_particle_emitter_setup_record(ShipSmokeEmitterOwner *owner, void *data);
+extern void effect_emitter_pose_resolve(ShipSmokeEmitterOwner *owner, void *matrix);
 extern s32 render_texture_select_list(void *resource);
 extern s32 draw_context_push(const void *record);
-extern void effect_attach_record_apply(Fn8014996COwner *owner, void *record);
-extern void slot_list_release_children(Fn8014996CSlotList *list, s32 count);
-extern void slot_list_free(Fn8014996CSlotList *list, s32 count);
-extern void ring_emitter_entries_init(Fn8014996COwner *owner);
-extern void emitter_free_two_lists(Fn8014996COwner *owner);
-extern Fn8014996CTask *slot_list_find_finished(Fn8014996CSlotList *list, s32 count);
-extern Fn8014996CTask *task_create_payload_after_parent(Fn8014996CTask *parent, void *callback, s32 size);
+extern void effect_attach_record_apply(ShipSmokeEmitterOwner *owner, void *record);
+extern void slot_list_release_children(ShipSmokeEmitterSlotList *list, s32 count);
+extern void slot_list_free(ShipSmokeEmitterSlotList *list, s32 count);
+extern void ring_emitter_entries_init(ShipSmokeEmitterOwner *owner);
+extern void emitter_free_two_lists(ShipSmokeEmitterOwner *owner);
+extern ShipSmokeEmitterTask *slot_list_find_finished(ShipSmokeEmitterSlotList *list, s32 count);
+extern ShipSmokeEmitterTask *task_create_payload_after_parent(ShipSmokeEmitterTask *parent, void *callback, s32 size);
 extern void ship_smoke_particle_task(void);
-extern void ship_particle_state_copy_jittered(Fn8014996CParticle *source, void *destination);
+extern void ship_particle_state_copy_jittered(ShipSmokeEmitterParticle *source, void *destination);
 extern u32 game_rand(void);
-extern void point_on_horizontal_circle(Fn8014996CVec3 *out, const Fn8014996CVec3 *base, f32 scale, s32 angle);
-extern void point_push_from_centre(f32 scale, Fn8014996CVec3 *out, const Fn8014996CVec3 *base, s32 mode);
-extern void route_task_release(Fn8014996CTask *task);
+extern void point_on_horizontal_circle(ShipSmokeEmitterVec3 *out, const ShipSmokeEmitterVec3 *base, f32 scale, s32 angle);
+extern void point_push_from_centre(f32 scale, ShipSmokeEmitterVec3 *out, const ShipSmokeEmitterVec3 *base, s32 mode);
+extern void route_task_release(ShipSmokeEmitterTask *task);
 extern void effect_callback0_empty(void);
 extern void particle_emitter_callback13(void *record);
 
@@ -186,9 +186,9 @@ extern void particle_emitter_callback13(void *record);
  * r22 + offset): zero vectors at 0x802B3918 and 0x802B3924 (the latter read
  * by ship_smoke_particle_task as ship_smoke_pivot) are matching-only layout declarations that
  * place this function's own zero origin at +0x18 (0x802B3930). */
-static const Fn8014996CVec3 pool_zero_3918 = { 0.0f, 0.0f, 0.0f };
-static const Fn8014996CVec3 pool_zero_3924 = { 0.0f, 0.0f, 0.0f };
-static const Fn8014996CVec3 zero_origin = { 0.0f, 0.0f, 0.0f };
+static const ShipSmokeEmitterVec3 pool_zero_3918 = { 0.0f, 0.0f, 0.0f };
+static const ShipSmokeEmitterVec3 pool_zero_3924 = { 0.0f, 0.0f, 0.0f };
+static const ShipSmokeEmitterVec3 zero_origin = { 0.0f, 0.0f, 0.0f };
 
 /* Matching-only emission-order aid: ship_actor_create_script_state's format string (retail
  * lbl_802B393C) sits between this unit's zero vectors and its own strings in
@@ -202,7 +202,7 @@ static const char *fn_8014996C_pool(void)
 static inline s32 busy_window(void)
 {
     s32 busy = 0;
-    Fn8014996CGlobal *global = &party_route;
+    ShipSmokeEmitterGlobal *global = &party_route;
     if (global->state_04 >= 500 && global->state_04 < 600) {
         busy = 1;
     }
@@ -210,9 +210,9 @@ static inline s32 busy_window(void)
     return busy;
 }
 
-static inline void insert_child(Fn8014996COwner *owner, Fn8014996CTask *child)
+static inline void insert_child(ShipSmokeEmitterOwner *owner, ShipSmokeEmitterTask *child)
 {
-    Fn8014996CTask **entry;
+    ShipSmokeEmitterTask **entry;
     s32 j;
 
     entry = owner->list_264->entries_00;
@@ -229,11 +229,11 @@ static inline void insert_child(Fn8014996COwner *owner, Fn8014996CTask *child)
     }
 }
 
-static inline Fn8014996CTask *spawn_child(Fn8014996CTask *task, Fn8014996COwner *owner)
+static inline ShipSmokeEmitterTask *spawn_child(ShipSmokeEmitterTask *task, ShipSmokeEmitterOwner *owner)
 {
-    Fn8014996CContainer *container;
+    ShipSmokeEmitterContainer *container;
     u16 kind;
-    Fn8014996CTask *child;
+    ShipSmokeEmitterTask *child;
 
     container = owner->container_1C8;
     kind = owner->kind_178;
@@ -242,9 +242,9 @@ static inline Fn8014996CTask *spawn_child(Fn8014996CTask *task, Fn8014996COwner 
         debug_print_compiled_out("Effect: Particle task make failed.");
     }
     child->flags_18 |= 1;
-    child->owner_24 = (Fn8014996COwner *)((u8 *)child + 0x40);
+    child->owner_24 = (ShipSmokeEmitterOwner *)((u8 *)child + 0x40);
     if (child != 0) {
-        Fn8014996COwner *inner = child->owner_24;
+        ShipSmokeEmitterOwner *inner = child->owner_24;
         inner->container_1C8 = container;
         if (container->child_38 == 0) {
             container->child_38 = child;
@@ -267,17 +267,17 @@ static inline Fn8014996CTask *spawn_child(Fn8014996CTask *task, Fn8014996COwner 
     return child;
 }
 
-void ship_smoke_emitter(Fn8014996CTask *task)
+void ship_smoke_emitter(ShipSmokeEmitterTask *task)
 {
-    Fn8014996COwner *owner = task->owner_24;
-    Fn8014996CSlot *slots;
-    Fn8014996CRecordTask *record_task;
-    Fn8014996CParticle *particle;
-    Fn8014996CSlot *slot;
-    Fn8014996CSettings *settings = &owner->container_1C8->parameters_10->settings_04;
-    Fn8014996CParticle *source;
-    Fn8014996CParticle *fresh;
-    Fn8014996CTask *found;
+    ShipSmokeEmitterOwner *owner = task->owner_24;
+    ShipSmokeEmitterSlot *slots;
+    ShipSmokeEmitterRecordTask *record_task;
+    ShipSmokeEmitterParticle *particle;
+    ShipSmokeEmitterSlot *slot;
+    ShipSmokeEmitterSettings *settings = &owner->container_1C8->parameters_10->settings_04;
+    ShipSmokeEmitterParticle *source;
+    ShipSmokeEmitterParticle *fresh;
+    ShipSmokeEmitterTask *found;
     void *data;
     s32 ready;
     s32 range;

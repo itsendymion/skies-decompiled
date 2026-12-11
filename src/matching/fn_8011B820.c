@@ -4,7 +4,7 @@ typedef unsigned char u8;
 typedef signed short s16;
 typedef float f32;
 
-typedef struct Fn8011B820Data {
+typedef struct FadeWipeDrawData {
     u32 flags_00;
     s32 frame_04;
     s32 timer_08;
@@ -21,21 +21,21 @@ typedef struct Fn8011B820Data {
     u32 color_7C;
     u8 pad_80[0x14];
     u32 color_94;
-} Fn8011B820Data;
+} FadeWipeDrawData;
 
-typedef struct Fn8011B820Owner {
+typedef struct FadeWipeDrawOwner {
     u8 pad_00[0x18];
     u8 flags_18;
     u8 pad_19[0x0B];
-    Fn8011B820Data *data_24;
-} Fn8011B820Owner;
+    FadeWipeDrawData *data_24;
+} FadeWipeDrawOwner;
 
-typedef struct Fn8011B820Context {
+typedef struct FadeWipeDrawContext {
     u32 words[10];
-} Fn8011B820Context;
+} FadeWipeDrawContext;
 
 extern s32 fade_wipe_drawing;
-extern Fn8011B820Owner *fade_wipe_node;
+extern FadeWipeDrawOwner *fade_wipe_node;
 extern const f32 lbl_80349F44;
 extern const f32 lbl_80349F58;
 extern const double lbl_80349F60;
@@ -44,21 +44,21 @@ extern const f32 lbl_80349F6C;
 
 extern void render_set_blend_side(s32 index, s32 value);
 extern void capture_copy_frame(void);
-extern void draw_context_init_default(Fn8011B820Context *context);
-extern void draw_context_push(Fn8011B820Context *context);
+extern void draw_context_init_default(FadeWipeDrawContext *context);
+extern void draw_context_push(FadeWipeDrawContext *context);
 extern void render_texture_bind_by_key(void *resource);
 extern void primitive_textured_strip_2d(void *vertices, s32 count, s32 mode);
 extern s32 draw_context_pop(s32 mode);
 extern void bspline_value_1d(void *resource, s32 mode, s32 channel,
                         f32 *result, f32 frame);
 extern s32 fn_8025A1A4(f32 value);
-extern void fade_wipe_update_bounds(Fn8011B820Data *data);
+extern void fade_wipe_update_bounds(FadeWipeDrawData *data);
 
 void fade_wipe_draw(void) {
-    Fn8011B820Owner *owner;
-    Fn8011B820Data *data;
-    Fn8011B820Context context_active;
-    Fn8011B820Context context_terminal;
+    FadeWipeDrawOwner *owner;
+    FadeWipeDrawData *data;
+    FadeWipeDrawContext context_active;
+    FadeWipeDrawContext context_terminal;
     f32 sample;
     f32 ratio;
     u32 color;

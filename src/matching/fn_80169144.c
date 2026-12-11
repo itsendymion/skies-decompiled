@@ -5,13 +5,13 @@ typedef unsigned short u16;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn80169144Task Fn80169144Task;
-typedef struct Fn80169144Payload Fn80169144Payload;
+typedef struct PannedSfxStartTask PannedSfxStartTask;
+typedef struct PannedSfxStartPayload PannedSfxStartPayload;
 
-struct Fn80169144Task {
+struct PannedSfxStartTask {
     void *callback_00;
-    Fn80169144Task *next_04;
-    Fn80169144Task *parent_08;
+    PannedSfxStartTask *next_04;
+    PannedSfxStartTask *parent_08;
     void *field_0c;
     s32 size_10;
     s32 index_14;
@@ -24,10 +24,10 @@ struct Fn80169144Task {
     u8 field_1e;
     u8 field_1f;
     f32 value_20;
-    Fn80169144Payload *payload_24;
+    PannedSfxStartPayload *payload_24;
 };
 
-struct Fn80169144Payload {
+struct PannedSfxStartPayload {
     u32 field_00;
     u32 field_04;
     s32 value_08;
@@ -43,23 +43,23 @@ struct Fn80169144Payload {
     f32 value_20;
     f32 value_24;
     f32 value_28;
-    Fn80169144Task *field_2c;
-    Fn80169144Task *previous_30;
-    Fn80169144Task *next_34;
+    PannedSfxStartTask *field_2c;
+    PannedSfxStartTask *previous_30;
+    PannedSfxStartTask *next_34;
 };
 
-extern Fn80169144Task *task_layer1;
-extern Fn80169144Task *sound_emitter_list;
-extern void panned_sfx_task_run(Fn80169144Task *task);
-extern Fn80169144Task *task_create_after_parent(Fn80169144Task *parent,
-                                   void (*callback)(Fn80169144Task *));
-extern Fn80169144Payload *arena_allocate_counted_flagged_list0(s32 count, s32 size);
+extern PannedSfxStartTask *task_layer1;
+extern PannedSfxStartTask *sound_emitter_list;
+extern void panned_sfx_task_run(PannedSfxStartTask *task);
+extern PannedSfxStartTask *task_create_after_parent(PannedSfxStartTask *parent,
+                                   void (*callback)(PannedSfxStartTask *));
+extern PannedSfxStartPayload *arena_allocate_counted_flagged_list0(s32 count, s32 size);
 
 void panned_sfx_start(s32 value_08, u8 value_0c, u8 value_0d, s8 value_18,
                  u16 packed_high, u8 packed_middle, f32 value_1c,
                  f32 value_20, f32 value_24, f32 value_28)
 {
-    Fn80169144Task *task = task_create_after_parent(task_layer1, panned_sfx_task_run);
+    PannedSfxStartTask *task = task_create_after_parent(task_layer1, panned_sfx_task_run);
 
     task->payload_24 = arena_allocate_counted_flagged_list0(1, 0x4c);
     task->payload_24->field_00 = 0;

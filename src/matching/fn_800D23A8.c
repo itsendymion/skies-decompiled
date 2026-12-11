@@ -1,7 +1,7 @@
 typedef unsigned short u16;
 typedef signed int s32;
 
-typedef struct Fn800D23A8State {
+typedef struct FadeWavePrimaryStartBoundedState {
     u16 mode_00;
     u16 pad_02;
     float start_04;
@@ -9,10 +9,10 @@ typedef struct Fn800D23A8State {
     float end_0C;
     s32 value_10;
     s32 step_14;
-} Fn800D23A8State;
+} FadeWavePrimaryStartBoundedState;
 
 extern float lbl_80349408;
-extern Fn800D23A8State fade_waves;
+extern FadeWavePrimaryStartBoundedState fade_waves;
 
 void fade_wave_primary_start_bounded(s32 value, s32 count, float start, float end) {
     if (lbl_80349408 > end && count > 1) {

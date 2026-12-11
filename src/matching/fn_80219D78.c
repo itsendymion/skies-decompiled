@@ -7,7 +7,7 @@ typedef unsigned int u32;
 typedef unsigned char u8;
 typedef float f32;
 
-typedef struct Fn80219D78Reverb {
+typedef struct AudioSystemStartReverb {
     u8 pad_000[0x1C4];
     u8 enabled_1C4;
     u8 pad_1C5[3];
@@ -17,16 +17,16 @@ typedef struct Fn80219D78Reverb {
     f32 value_1D4;
     f32 value_1D8;
     f32 value_1DC;
-} Fn80219D78Reverb;
+} AudioSystemStartReverb;
 
-typedef struct Fn80219D78Chorus {
+typedef struct AudioSystemStartChorus {
     u8 pad_00[0x90];
     s32 value_90;
     s32 value_94;
     s32 value_98;
-} Fn80219D78Chorus;
+} AudioSystemStartChorus;
 
-typedef struct Fn80219D78Stream {
+typedef struct AudioSystemStartStream {
     u8 active_00;
     u8 pad_01[0x53];
     u32 handle_54;
@@ -35,41 +35,41 @@ typedef struct Fn80219D78Stream {
     u32 size_64;
     u32 samples_68;
     u8 pad_6C[0x14];
-} Fn80219D78Stream;
+} AudioSystemStartStream;
 
-typedef struct Fn80219D78Streams {
-    Fn80219D78Stream stream[4];
+typedef struct AudioSystemStartStreams {
+    AudioSystemStartStream stream[4];
     s32 field_200;
     s32 field_204;
     s32 field_208;
-} Fn80219D78Streams;
+} AudioSystemStartStreams;
 
-typedef struct Fn80219D78Track {
+typedef struct AudioSystemStartTrack {
     u8 pad_00[0x10];
     s32 state_10;
     u8 pad_14[0x28];
-} Fn80219D78Track;
+} AudioSystemStartTrack;
 
-typedef struct Fn80219D78Slot {
+typedef struct AudioSystemStartSlot {
     u32 handle_00;
     s32 index_04;
     s32 age_08;
     s32 state_0C;
     u8 volume_10;
     u8 pad_11[3];
-} Fn80219D78Slot;
+} AudioSystemStartSlot;
 
-typedef struct Fn80219D78Request {
+typedef struct AudioSystemStartRequest {
     u8 pad_00[4];
     u32 count_04;
     u8 pad_08[0x20];
-} Fn80219D78Request;
+} AudioSystemStartRequest;
 
-typedef struct Fn80219D78Counter {
+typedef struct AudioSystemStartCounter {
     u8 pad_00[4];
     u32 count_04;
     u8 pad_08[0x24];
-} Fn80219D78Counter;
+} AudioSystemStartCounter;
 
 /* The stream module's private state, held together in one section base by
  * retail (translation-unit-local objects). This function initialises most of
@@ -78,17 +78,17 @@ static char audio_stream_right_names[2][0x20];
 static char lbl_80314900[2][0x20];
 static u8 audio_stream_requests[2][0x60];
 static u8 lbl_80314A00[2][0xC0];
-static Fn80219D78Streams audio_stream_pool;
+static AudioSystemStartStreams audio_stream_pool;
 static u8 lbl_80314D8C[0x28];
-static Fn80219D78Chorus lbl_80314DB4;
-static Fn80219D78Reverb lbl_80314E50;
-static Fn80219D78Slot sound_effect_slots[6];
+static AudioSystemStartChorus lbl_80314DB4;
+static AudioSystemStartReverb lbl_80314E50;
+static AudioSystemStartSlot sound_effect_slots[6];
 static u8 lbl_803150A8[0x78];
-static Fn80219D78Track sound_tracks[11];
+static AudioSystemStartTrack sound_tracks[11];
 static u8 lbl_803153B4[0x80];
 static u8 music_request_set_aside[0x28];
-static Fn80219D78Request music_request_pending;
-static Fn80219D78Counter music_request_current;
+static AudioSystemStartRequest music_request_pending;
+static AudioSystemStartCounter music_request_current;
 
 extern s32 heap_current_index;
 extern s32 audio_stream_channel_handles[2];
@@ -173,7 +173,7 @@ void audio_system_start(void)
     AudioHeapHooks pair = { audio_system_allocate_hook, audio_system_free_hook };
     u32 n;
     s32 i;
-    Fn80219D78Stream *stream;
+    AudioSystemStartStream *stream;
 
     fn_802420F4(lbl_803153B4, 0x20);
     fn_80243C04();

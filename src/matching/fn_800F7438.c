@@ -5,31 +5,31 @@ typedef unsigned short u16;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn800F7438Vector {
+typedef struct NpcWalkerChooseNextVector {
     f32 x_00;
     f32 y_04;
     f32 z_08;
-} Fn800F7438Vector;
+} NpcWalkerChooseNextVector;
 
-typedef struct Fn800F7438Record {
+typedef struct NpcWalkerChooseNextRecord {
     u8 pad_00[0x2C];
     u32 range_2C;
     u8 pad_30[8];
     u32 word_38;
-} Fn800F7438Record;
+} NpcWalkerChooseNextRecord;
 
-typedef struct Fn800F7438Controller {
+typedef struct NpcWalkerChooseNextController {
     u8 pad_00[0x10];
-    Fn800F7438Record *record_10;
+    NpcWalkerChooseNextRecord *record_10;
     u8 pad_14[8];
     u32 *list_1C;
     u8 pad_20[0x24];
-    Fn800F7438Vector position_44;
-} Fn800F7438Controller;
+    NpcWalkerChooseNextVector position_44;
+} NpcWalkerChooseNextController;
 
-typedef struct Fn800F7438Route {
+typedef struct NpcWalkerChooseNextRoute {
     u8 pad_000[0x38];
-    Fn800F7438Vector position_38;
+    NpcWalkerChooseNextVector position_38;
     u8 pad_044[4];
     u32 word_48;
     u8 pad_04C[0x10];
@@ -55,27 +55,27 @@ typedef struct Fn800F7438Route {
     f32 f_1A0;
     f32 f_1A4;
     u8 pad_1A8[0x20];
-    Fn800F7438Controller *controller_1C8;
+    NpcWalkerChooseNextController *controller_1C8;
     u8 pad_1CC[0x4C];
     u32 word_218;
     u8 kind_21C;
     u8 pad_21D[0x37];
     f32 f_254;
-} Fn800F7438Route;
+} NpcWalkerChooseNextRoute;
 
 extern const f32 lbl_80349A28;
 extern const f32 lbl_80349A38;
 extern const f32 lbl_80349A50;
 extern const f32 lbl_80349A5C;
 
-extern s32 controller_table_nonempty(Fn800F7438Route *route);
-extern s32 route_parameter_count_at_least(Fn800F7438Route *route, s32 id);
-extern f32 points_distance(const Fn800F7438Vector *left, const Fn800F7438Vector *right);
-extern u32 actor_record_motion_entry(Fn800F7438Route *route, u32 kind);
-extern void route_object_clear_draw_state(Fn800F7438Route *route);
+extern s32 controller_table_nonempty(NpcWalkerChooseNextRoute *route);
+extern s32 route_parameter_count_at_least(NpcWalkerChooseNextRoute *route, s32 id);
+extern f32 points_distance(const NpcWalkerChooseNextVector *left, const NpcWalkerChooseNextVector *right);
+extern u32 actor_record_motion_entry(NpcWalkerChooseNextRoute *route, u32 kind);
+extern void route_object_clear_draw_state(NpcWalkerChooseNextRoute *route);
 extern s32 game_rand(void);
 
-static inline u8 fn_800F7438_current_kind(Fn800F7438Route *route)
+static inline u8 fn_800F7438_current_kind(NpcWalkerChooseNextRoute *route)
 {
     u8 kind;
     kind = 1;
@@ -86,7 +86,7 @@ static inline u8 fn_800F7438_current_kind(Fn800F7438Route *route)
     return kind;
 }
 
-static inline void fn_800F7438_restore(Fn800F7438Route *route)
+static inline void fn_800F7438_restore(NpcWalkerChooseNextRoute *route)
 {
     if (route != 0) {
         if (route->target_F0 == route->current_E8) {
@@ -97,7 +97,7 @@ static inline void fn_800F7438_restore(Fn800F7438Route *route)
     }
 }
 
-static inline void fn_800F7438_resume(Fn800F7438Route *route)
+static inline void fn_800F7438_resume(NpcWalkerChooseNextRoute *route)
 {
     u8 kind;
 
@@ -115,7 +115,7 @@ static inline void fn_800F7438_resume(Fn800F7438Route *route)
     }
 }
 
-static inline void fn_800F7438_stop(Fn800F7438Route *route)
+static inline void fn_800F7438_stop(NpcWalkerChooseNextRoute *route)
 {
     if (route != 0) {
         route->f_5C = lbl_80349A28;
@@ -125,7 +125,7 @@ static inline void fn_800F7438_stop(Fn800F7438Route *route)
     }
 }
 
-static inline void fn_800F7438_reset(Fn800F7438Route *route)
+static inline void fn_800F7438_reset(NpcWalkerChooseNextRoute *route)
 {
     if (route != 0) {
         fn_800F7438_resume(route);
@@ -133,7 +133,7 @@ static inline void fn_800F7438_reset(Fn800F7438Route *route)
     }
 }
 
-static inline s32 fn_800F7438_in_range(Fn800F7438Route *route)
+static inline s32 fn_800F7438_in_range(NpcWalkerChooseNextRoute *route)
 {
     struct RouteLimitQuery {
         s32 ready;
@@ -159,7 +159,7 @@ static inline s32 fn_800F7438_in_range(Fn800F7438Route *route)
     return query.chase;
 }
 
-static inline s32 fn_800F7438_random_pick(Fn800F7438Route *route)
+static inline s32 fn_800F7438_random_pick(NpcWalkerChooseNextRoute *route)
 {
     s32 hit;
     s32 any;
@@ -192,7 +192,7 @@ static inline s32 fn_800F7438_random_pick(Fn800F7438Route *route)
     return hit;
 }
 
-void npc_walker_choose_next(Fn800F7438Route *route)
+void npc_walker_choose_next(NpcWalkerChooseNextRoute *route)
 {
     if (route == 0) {
         return;

@@ -3,41 +3,41 @@ typedef signed short s16;
 typedef signed int s32;
 typedef float f32;
 
-typedef struct Vec3f80095220 {
+typedef struct CameraActorPoseVec3f {
     f32 x;
     f32 y;
     f32 z;
-} Vec3f80095220;
+} CameraActorPoseVec3f;
 
-typedef struct GazeObject80095220 {
+typedef struct CameraActorPoseGazeObject {
     u8 pad_000[0x38];
-    Vec3f80095220 position_038;
+    CameraActorPoseVec3f position_038;
     s32 rotation_044[3];
     u8 pad_050[0x64];
-    Vec3f80095220 offset_0B4;
+    CameraActorPoseVec3f offset_0B4;
     s32 offset_rotation_0C0[3];
     u8 pad_0CC[0xA0];
     s16 attached_16C;
     u8 pad_16E[0x6A];
-    struct GazeLink80095220 *link_1D8;
-} GazeObject80095220;
+    struct CameraActorPoseGazeLink *link_1D8;
+} CameraActorPoseGazeObject;
 
-typedef struct GazeLink80095220 {
+typedef struct CameraActorPoseGazeLink {
     u8 pad_00[0x08];
-    GazeObject80095220 *target_08;
-} GazeLink80095220;
+    CameraActorPoseGazeObject *target_08;
+} CameraActorPoseGazeLink;
 
-extern s32 actor_has_script_target(GazeObject80095220 *object);
+extern s32 actor_has_script_target(CameraActorPoseGazeObject *object);
 extern void render_matrix_set_identity(void *matrix);
 extern void render_matrix_translate(void *matrix, f32 x, f32 y, f32 z);
 extern void render_matrix_rotate_yxz(void *matrix, s32 x, s32 y, s32 z);
-extern void render_matrix_transform_point(void *matrix, Vec3f80095220 *input, Vec3f80095220 *output);
+extern void render_matrix_transform_point(void *matrix, CameraActorPoseVec3f *input, CameraActorPoseVec3f *output);
 
-void camera_actor_pose(GazeObject80095220 *source, Vec3f80095220 *position, s32 *rotation)
+void camera_actor_pose(CameraActorPoseGazeObject *source, CameraActorPoseVec3f *position, s32 *rotation)
 {
-    Vec3f80095220 origin = { 0.0f, 0.0f, 0.0f };
+    CameraActorPoseVec3f origin = { 0.0f, 0.0f, 0.0f };
     f32 matrix[4][4];
-    GazeObject80095220 *object = source;
+    CameraActorPoseGazeObject *object = source;
 
     if (actor_has_script_target(object) != 0 && object->link_1D8 != 0 && object->link_1D8->target_08 != 0) {
         object = object->link_1D8->target_08;

@@ -3,58 +3,58 @@ typedef unsigned int u32;
 typedef struct {
     char pad0[0x8];
     void *unk8;
-} fn_800394E4_owner;
+} BattleCommandMotionBindStartOwner;
 
 typedef struct {
     char pad0[0xC];
-    fn_800394E4_owner *unkC;
-} fn_800394E4_arg0;
+    BattleCommandMotionBindStartOwner *unkC;
+} BattleCommandMotionBindStartArg0;
 
 typedef struct {
     char pad0[0x4C];
     void *unk4C;
-} fn_800394E4_inner;
+} BattleCommandMotionBindStartInner;
 
 typedef struct {
     char pad0[0x24];
-    fn_800394E4_inner *unk24;
-} fn_800394E4_arg1;
+    BattleCommandMotionBindStartInner *unk24;
+} BattleCommandMotionBindStartArg1;
 
 typedef struct {
     char pad0[0x1C4];
     int unk1C4;
-} fn_800394E4_globals;
+} BattleCommandMotionBindStartGlobals;
 
 typedef struct {
     char pad0[0x4C];
-} fn_800394E4_copy;
+} BattleCommandMotionBindStartCopy;
 
 typedef struct {
     char pad0[0x4];
-    fn_800394E4_arg1 *unk4;
+    BattleCommandMotionBindStartArg1 *unk4;
     char pad8[0x2C];
     void *unk34;
-} fn_800394E4_inner_payload;
+} BattleCommandMotionBindStartInner_payload;
 
 typedef struct {
-    fn_800394E4_copy copy;
-    fn_800394E4_inner_payload *unk4C;
-} fn_800394E4_payload;
+    BattleCommandMotionBindStartCopy copy;
+    BattleCommandMotionBindStartInner_payload *unk4C;
+} BattleCommandMotionBindStartPayload;
 
 typedef struct {
     char pad0[0x24];
-    fn_800394E4_payload *unk24;
-} fn_800394E4_node;
+    BattleCommandMotionBindStartPayload *unk24;
+} BattleCommandMotionBindStartNode;
 
 extern void *task_layer4;
-extern fn_800394E4_globals battle_state;
+extern BattleCommandMotionBindStartGlobals battle_state;
 extern char battle_task_null_message[];
 extern char battle_task_misaligned_message[];
 
 extern int battle_command_params_apply_to_actor(void *arg0, void *arg1);
-extern int battle_model_reference_load_by_id(void *arg0, fn_800394E4_copy *arg1);
+extern int battle_model_reference_load_by_id(void *arg0, BattleCommandMotionBindStartCopy *arg1);
 extern void battle_effect_hold_source_actor_task(void);
-extern fn_800394E4_node *task_set_task(void *arg0, void (*arg1)(void));
+extern BattleCommandMotionBindStartNode *task_set_task(void *arg0, void (*arg1)(void));
 extern void debug_print_compiled_out(char *fmt, ...);
 extern void arena_allocate_filled(void *arg0, int arg1, int arg2);
 
@@ -63,14 +63,14 @@ extern void arena_allocate_filled(void *arg0, int arg1, int arg2);
  * battle_match_dispatch_group3_handler): when the params (entry +0xC) apply to the context actor,
  * starts a battle_effect_hold_source_actor_task task with a 0x58-byte payload and returns 1; else 0.
  */
-int battle_command_motion_bind_start(fn_800394E4_arg0 *arg0, fn_800394E4_arg1 *arg1) {
+int battle_command_motion_bind_start(BattleCommandMotionBindStartArg0 *arg0, BattleCommandMotionBindStartArg1 *arg1) {
     void *unk4C = arg1->unk24->unk4C;
-    fn_800394E4_owner *unkC = arg0->unkC;
+    BattleCommandMotionBindStartOwner *unkC = arg0->unkC;
 
     /* Target applicability of params vs actor (context +0x24 -> +0x4C). */
     if (battle_command_params_apply_to_actor(unkC, unk4C) != 0) {
-        fn_800394E4_copy copy;
-        fn_800394E4_node *node;
+        BattleCommandMotionBindStartCopy copy;
+        BattleCommandMotionBindStartNode *node;
 
         /* 0x4C-byte record for the id at params +0x8. */
         battle_model_reference_load_by_id(unkC->unk8, &copy);
@@ -88,11 +88,11 @@ int battle_command_motion_bind_start(fn_800394E4_arg0 *arg0, fn_800394E4_arg1 *a
         battle_state.unk1C4++;
         arena_allocate_filled(&node->unk24, 0x58, 0);
         {
-            fn_800394E4_payload *payload = node->unk24;
+            BattleCommandMotionBindStartPayload *payload = node->unk24;
             payload->copy = copy;
             arena_allocate_filled(&payload->unk4C, 0x3C, 0);
             {
-                fn_800394E4_inner_payload *inner = payload->unk4C;
+                BattleCommandMotionBindStartInner_payload *inner = payload->unk4C;
                 inner->unk34 = unkC;
                 inner->unk4 = arg1;
             }

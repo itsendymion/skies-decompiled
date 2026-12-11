@@ -2,26 +2,26 @@ typedef float f32;
 typedef signed short s16;
 typedef unsigned int u32;
 
-typedef struct Fn8021C4D4Point {
+typedef struct StatusWindowDrawFlatRectPoint {
     f32 x;
     f32 y;
-} Fn8021C4D4Point;
+} StatusWindowDrawFlatRectPoint;
 
-typedef struct Fn8021C4D4Packet {
-    Fn8021C4D4Point *points;
+typedef struct StatusWindowDrawFlatRectPacket {
+    StatusWindowDrawFlatRectPoint *points;
     u32 *colors;
     int flags;
     int count;
-} Fn8021C4D4Packet;
+} StatusWindowDrawFlatRectPacket;
 
 extern f32 screen_depth_map_range(f32 value);
-extern void sprite_draw_polygon(Fn8021C4D4Packet *packet, int count, int flags, f32 depth);
+extern void sprite_draw_polygon(StatusWindowDrawFlatRectPacket *packet, int count, int flags, f32 depth);
 
 void status_window_draw_flat_rect(s16 arg0, s16 arg1, s16 arg2, s16 arg3, u32 color, f32 depth)
 {
-    Fn8021C4D4Packet packet;
+    StatusWindowDrawFlatRectPacket packet;
     u32 colors[4];
-    Fn8021C4D4Point points[4];
+    StatusWindowDrawFlatRectPoint points[4];
 
     packet.points = points;
     packet.colors = colors;

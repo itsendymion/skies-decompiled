@@ -2,32 +2,32 @@ typedef unsigned char u8;
 typedef signed int s32;
 typedef unsigned int u32;
 
-typedef struct Fn800B0FD0Payload {
+typedef struct ScreenTransitionTaskPayload {
     u8 pad_00[4];
     s32 mode_04;
-} Fn800B0FD0Payload;
+} ScreenTransitionTaskPayload;
 
-typedef struct Fn800B0FD0Task {
+typedef struct ScreenTransitionTaskTask {
     u8 pad_00[0x18];
     u8 flags_18;
     u8 state_19;
     u8 pad_1A[0x0A];
-    Fn800B0FD0Payload *payload_24;
-} Fn800B0FD0Task;
+    ScreenTransitionTaskPayload *payload_24;
+} ScreenTransitionTaskTask;
 
-typedef struct Fn800B0FD0Transition {
+typedef struct ScreenTransitionTaskTransition {
     s32 mode;
     void *entries;
     u8 pad_08[0x14];
-} Fn800B0FD0Transition;
+} ScreenTransitionTaskTransition;
 
-typedef struct Fn800B0FD0Render {
+typedef struct ScreenTransitionTaskRender {
     u32 flags;
     u8 state_04[0x94];
-} Fn800B0FD0Render;
+} ScreenTransitionTaskRender;
 
-extern Fn800B0FD0Transition screen_transition_grid;
-extern Fn800B0FD0Render screen_transition_render;
+extern ScreenTransitionTaskTransition screen_transition_grid;
+extern ScreenTransitionTaskRender screen_transition_render;
 
 extern void capture_copy_frame(void);
 extern void render_set_texture_filter(s32 value);
@@ -35,10 +35,10 @@ extern void screen_transition_wave_draw(void);
 extern void screen_transition_grid_draw(void);
 extern void screen_transition_swirl(void);
 
-void screen_transition_task(Fn800B0FD0Task *task)
+void screen_transition_task(ScreenTransitionTaskTask *task)
 {
     u8 flags = task->flags_18;
-    Fn800B0FD0Payload *payload = task->payload_24;
+    ScreenTransitionTaskPayload *payload = task->payload_24;
 
     if (flags & 0x20) {
         task->flags_18 = flags | 0x40;

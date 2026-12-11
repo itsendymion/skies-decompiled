@@ -4,29 +4,29 @@ typedef unsigned char u8;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn801920ACTask {
+typedef struct FieldMenuOpenerTaskTask {
     u8 pad_00[0x14];
     void *payload_14;
     u8 flags_18;
     u8 state_19;
     u8 pad_1A[0x0A];
     void *inner_24;
-} Fn801920ACTask;
+} FieldMenuOpenerTaskTask;
 
-typedef struct Fn801920ACController {
+typedef struct FieldMenuOpenerTaskController {
     u8 pad_00[8];
     u32 flags_08;
-} Fn801920ACController;
+} FieldMenuOpenerTaskController;
 
-typedef struct Fn801920ACMenu {
+typedef struct FieldMenuOpenerTaskMenu {
     u8 pad_000[0x34C];
     f32 scale_34C;
     f32 scale_350;
     f32 scale_354;
     f32 scale_358;
-} Fn801920ACMenu;
+} FieldMenuOpenerTaskMenu;
 
-extern Fn801920ACTask *lbl_803470FC;
+extern FieldMenuOpenerTaskTask *lbl_803470FC;
 extern s32 lbl_80347154;
 extern s32 player_control_locked;
 extern u8 event_flag_bits[];
@@ -34,7 +34,7 @@ extern s32 screen_fading;
 extern s32 field_menu_allowed;
 extern s32 lbl_803473E0;
 extern s32 field_menu_open;
-extern Fn801920ACController *pad_record_table[];
+extern FieldMenuOpenerTaskController *pad_record_table[];
 extern const f32 lbl_8034B470;
 extern const f32 lbl_8034B474;
 extern s32 lbl_80347130;
@@ -45,7 +45,7 @@ extern s8 script_byte_variables[];
 extern s8 game_progress[];
 extern s32 lbl_8034713C;
 extern void *lbl_80347100;
-extern Fn801920ACMenu menu_screen_table;
+extern FieldMenuOpenerTaskMenu menu_screen_table;
 extern s32 lbl_80347128;
 extern s32 field_fog_enabled;
 extern const char lbl_802B45F0[];
@@ -69,8 +69,8 @@ extern void field_menu_recompute_ship_stats(void);
 extern s32 archive_read_completed(void *resource);
 extern void field_menu_load_archive(void);
 extern void menu_sprite_model_load(void);
-extern Fn801920ACTask *task_create_after_parent(Fn801920ACTask *parent, void (*callback)(Fn801920ACTask *));
-extern void field_menu_screen_task(Fn801920ACTask *task);
+extern FieldMenuOpenerTaskTask *task_create_after_parent(FieldMenuOpenerTaskTask *parent, void (*callback)(FieldMenuOpenerTaskTask *));
+extern void field_menu_screen_task(FieldMenuOpenerTaskTask *task);
 extern void *arena_allocate_tracked(s32 size);
 extern void *memset(void *destination, s32 value, u32 size);
 extern void field_menu_seed_sound_mode(void);
@@ -87,9 +87,9 @@ extern void field_menu_apply_sound_mode(void);
 extern void draw_context_pop(s32 mode);
 extern void draw_context_reapply_full(void);
 extern void route_manager_request_end(void);
-extern void task_release(Fn801920ACTask *task);
+extern void task_release(FieldMenuOpenerTaskTask *task);
 
-void field_menu_opener_task(Fn801920ACTask *task)
+void field_menu_opener_task(FieldMenuOpenerTaskTask *task)
 {
     u32 record[10];
     u32 handle;
@@ -165,7 +165,7 @@ void field_menu_opener_task(Fn801920ACTask *task)
             menu_sprite_model_load();
             lbl_803470FC = task_create_after_parent(task, field_menu_screen_task);
             lbl_803470FC->inner_24 = arena_allocate_tracked(4);
-            *(Fn801920ACMenu **)lbl_803470FC->inner_24 = &menu_screen_table;
+            *(FieldMenuOpenerTaskMenu **)lbl_803470FC->inner_24 = &menu_screen_table;
             memset(&menu_screen_table, 0, 0x35C);
             menu_screen_table.scale_34C = lbl_8034B474;
             menu_screen_table.scale_350 = lbl_8034B474;

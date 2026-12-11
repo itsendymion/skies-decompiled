@@ -4,7 +4,7 @@ typedef signed short s16;
 typedef signed int s32;
 typedef unsigned int u32;
 
-typedef struct Fn80048C40Input {
+typedef struct BattleShatterSpawnTaskInput {
     u8 prefix[0x1C];
     f32 translation_x;
     f32 translation_y;
@@ -13,25 +13,25 @@ typedef struct Fn80048C40Input {
     s32 angle;
     u32 value_30;
     u32 suffix[6];
-} Fn80048C40Input;
+} BattleShatterSpawnTaskInput;
 
-typedef struct Fn80048C40Vector {
+typedef struct BattleShatterSpawnTaskVector {
     f32 x;
     f32 y;
     f32 z;
-} Fn80048C40Vector;
+} BattleShatterSpawnTaskVector;
 
-typedef struct Fn80048C40Pair {
+typedef struct BattleShatterSpawnTaskPair {
     u32 first;
     u32 second;
-} Fn80048C40Pair;
+} BattleShatterSpawnTaskPair;
 
-typedef struct Fn80048C40Source {
-    Fn80048C40Pair pair_00;
-    Fn80048C40Pair pair_08;
-} Fn80048C40Source;
+typedef struct BattleShatterSpawnTaskSource {
+    BattleShatterSpawnTaskPair pair_00;
+    BattleShatterSpawnTaskPair pair_08;
+} BattleShatterSpawnTaskSource;
 
-typedef struct Fn80048C40Child {
+typedef struct BattleShatterSpawnTaskChild {
     s16 value_00;
     s16 value_02;
     u8 vector_bytes[0x0C];
@@ -43,40 +43,40 @@ typedef struct Fn80048C40Child {
     void *matrix;
     u32 value_2C;
     u32 value_30;
-    Fn80048C40Pair pair_34;
-    Fn80048C40Pair pair_3C;
-} Fn80048C40Child;
+    BattleShatterSpawnTaskPair pair_34;
+    BattleShatterSpawnTaskPair pair_3C;
+} BattleShatterSpawnTaskChild;
 
-typedef struct Fn80048C40Payload {
-    Fn80048C40Input record;
-    Fn80048C40Child *child;
-} Fn80048C40Payload;
+typedef struct BattleShatterSpawnTaskPayload {
+    BattleShatterSpawnTaskInput record;
+    BattleShatterSpawnTaskChild *child;
+} BattleShatterSpawnTaskPayload;
 
-typedef struct Fn80048C40Node {
+typedef struct BattleShatterSpawnTaskNode {
     u8 padding[0x24];
-    Fn80048C40Payload *payload;
-} Fn80048C40Node;
+    BattleShatterSpawnTaskPayload *payload;
+} BattleShatterSpawnTaskNode;
 
 extern void battle_shatter_task(void);
-extern Fn80048C40Node *battle_task_node_create_counted(void (*callback)(void));
+extern BattleShatterSpawnTaskNode *battle_task_node_create_counted(void (*callback)(void));
 extern void arena_allocate_filled(void *address, s32 size, s32 value);
 extern void battle_vector_copy(void *source, void *destination);
 extern void *arena_allocate_tracked(s32 size);
 extern void *memcpy(void *destination, const void *source, unsigned long size);
 extern void render_matrix_set_identity(void *matrix);
-extern void render_matrix_translate_by_vector(void *matrix, Fn80048C40Vector *translation);
+extern void render_matrix_translate_by_vector(void *matrix, BattleShatterSpawnTaskVector *translation);
 extern void render_matrix_rotate_y(void *matrix, s32 angle);
 extern f32 lbl_803486A0;
 
-void battle_shatter_spawn_task(Fn80048C40Input *input, void *optional_matrix,
+void battle_shatter_spawn_task(BattleShatterSpawnTaskInput *input, void *optional_matrix,
                  f32 value_10, s32 value_02, void *vector_source,
                  s16 value_14, s16 value_16, s32 value_30,
-                 Fn80048C40Source *source, f32 value_18)
+                 BattleShatterSpawnTaskSource *source, f32 value_18)
 {
-    Fn80048C40Node *node;
-    Fn80048C40Payload *payload;
-    Fn80048C40Child *child;
-    Fn80048C40Vector translation;
+    BattleShatterSpawnTaskNode *node;
+    BattleShatterSpawnTaskPayload *payload;
+    BattleShatterSpawnTaskChild *child;
+    BattleShatterSpawnTaskVector translation;
     void *matrix;
     f32 zero;
 

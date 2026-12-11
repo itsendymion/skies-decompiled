@@ -6,11 +6,11 @@ typedef signed int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn801B0B9CPayload24 {
+typedef struct ShopDrawOptionListPanelPayload24 {
     u8 mode;
-} Fn801B0B9CPayload24;
+} ShopDrawOptionListPanelPayload24;
 
-typedef struct Fn801B0B9CPayload28 {
+typedef struct ShopDrawOptionListPanelPayload28 {
     f32 field_00;
     u8 pad_04[0x20];
     f32 field_24;
@@ -19,31 +19,31 @@ typedef struct Fn801B0B9CPayload28 {
     u8 pad_30[4];
     f32 field_34;
     f32 field_38;
-} Fn801B0B9CPayload28;
+} ShopDrawOptionListPanelPayload28;
 
-typedef struct Fn801B0B9CPayload30 {
+typedef struct ShopDrawOptionListPanelPayload30 {
     u8 pad_00[0x18];
     u16 field_18;
-} Fn801B0B9CPayload30;
+} ShopDrawOptionListPanelPayload30;
 
-typedef struct Fn801B0B9CPayload38 {
+typedef struct ShopDrawOptionListPanelPayload38 {
     f32 field_00;
     f32 field_04;
     u16 field_08;
-} Fn801B0B9CPayload38;
+} ShopDrawOptionListPanelPayload38;
 
-typedef struct Fn801B0B9CTask {
+typedef struct ShopDrawOptionListPanelTask {
     u8 pad_00[0x18];
     u8 flags_18;
     u8 state_19;
     u8 pad_1a[0x0a];
-    Fn801B0B9CPayload24 *payload_24;
-    Fn801B0B9CPayload28 *payload_28;
+    ShopDrawOptionListPanelPayload24 *payload_24;
+    ShopDrawOptionListPanelPayload28 *payload_28;
     u8 pad_2c[4];
-    Fn801B0B9CPayload30 *payload_30;
+    ShopDrawOptionListPanelPayload30 *payload_30;
     u8 pad_34[4];
-    Fn801B0B9CPayload38 *payload_38;
-} Fn801B0B9CTask;
+    ShopDrawOptionListPanelPayload38 *payload_38;
+} ShopDrawOptionListPanelTask;
 
 /* 0x14-byte positioned menu item (menu_sprites_draw_run / menu_sprites_draw_placed_list records). */
 typedef struct MenuItem {
@@ -202,8 +202,8 @@ static const f32 menu_depths_24C4[5] = MENU_DEPTHS_24C4;
 extern char lbl_803082D0[];
 extern void *lbl_802EC04C[];
 
-extern void panel_record_step(Fn801B0B9CPayload28 *payload);
-extern void panel_record_update_corners(Fn801B0B9CPayload28 *payload);
+extern void panel_record_step(ShopDrawOptionListPanelPayload28 *payload);
+extern void panel_record_update_corners(ShopDrawOptionListPanelPayload28 *payload);
 extern f32 text_style_get_depth(void);
 extern void text_colour_stack_push(void);
 extern void text_style_set_colour(s32 color);
@@ -211,12 +211,12 @@ extern s32 menu_sprites_draw_run(void *entries, const MenuItem *items, s32 count
                        f32 depth, f32 scale_x, f32 scale_y);
 extern s8 moon_stones_owned_mask(void);
 extern void text_queue_at_position(s32 x, s32 y, void *text);
-extern void menu_panel_draw_anchor_marker(Fn801B0B9CTask *task);
+extern void menu_panel_draw_anchor_marker(ShopDrawOptionListPanelTask *task);
 extern void text_colour_stack_pop(s32 amount);
 extern void text_style_set_depth(f32 value);
-extern void panel_record_empty_stub(Fn801B0B9CTask *task);
+extern void panel_record_empty_stub(ShopDrawOptionListPanelTask *task);
 
-static inline f32 entry_row(Fn801B0B9CTask *self, Fn801B0B9CPayload28 *payload, u32 index) {
+static inline f32 entry_row(ShopDrawOptionListPanelTask *self, ShopDrawOptionListPanelPayload28 *payload, u32 index) {
     if (index == self->payload_30->field_18) {
         return payload->field_34;
     }
@@ -226,7 +226,7 @@ static inline f32 entry_row(Fn801B0B9CTask *self, Fn801B0B9CPayload28 *payload, 
 /* Option list panel: draws the header items, then each of the six option lists
  * whose bit is set in moon_stones_owned_mask's mask (unselected rows at field_34 - 0.5).
  * No visible list draws a notice text; two or more place the row cursor. */
-void shop_draw_option_list_panel(Fn801B0B9CTask *self) {
+void shop_draw_option_list_panel(ShopDrawOptionListPanelTask *self) {
     f32 saved;
     const MenuItemList *entry;
     u32 index;

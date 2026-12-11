@@ -2,26 +2,26 @@ typedef signed int s32;
 typedef unsigned char u8;
 typedef unsigned int u32;
 
-typedef struct Fn802A8D64Header {
+typedef struct DisplayListOpenRecordingHeader {
     u32 magic_00;
     u32 pad_04;
     s32 first_08;
     s32 second_0C;
     u32 group_magic_10;
     u32 group_count_14;
-} Fn802A8D64Header;
+} DisplayListOpenRecordingHeader;
 
-typedef struct Fn802A8D64Group {
+typedef struct DisplayListOpenRecordingGroup {
     u32 magic_00;
     u32 count_04;
-} Fn802A8D64Group;
+} DisplayListOpenRecordingGroup;
 
-typedef struct Fn802A8D64State {
+typedef struct DisplayListOpenRecordingState {
     u8 pad_00[0x48];
     s32 current_48;
-} Fn802A8D64State;
+} DisplayListOpenRecordingState;
 
-extern Fn802A8D64State render_state_current;
+extern DisplayListOpenRecordingState render_state_current;
 extern s32 draw_pass;
 extern s32 loaded_projection;
 extern s32 loaded_position_matrix;
@@ -35,10 +35,10 @@ extern s32 display_list_drawn;
 extern void block_fill_bytes(void *dst, int value, int count);
 extern void fn_80251D80(u8 *start, s32 length);
 
-void display_list_open_recording(Fn802A8D64Header *header, s32 size, s32 mode)
+void display_list_open_recording(DisplayListOpenRecordingHeader *header, s32 size, s32 mode)
 {
     u8 *table;
-    Fn802A8D64Group *group;
+    DisplayListOpenRecordingGroup *group;
     u32 slack;
     u8 *origin;
     u8 *base;
@@ -56,7 +56,7 @@ void display_list_open_recording(Fn802A8D64Header *header, s32 size, s32 mode)
         header->magic_00 = 0x4E47444C;
         header->second_0C = header->first_08 = -1;
         base = (u8 *)header;
-        group = (Fn802A8D64Group *)(base + 0x10);
+        group = (DisplayListOpenRecordingGroup *)(base + 0x10);
         display_list_open_block = (u8 *)group;
         group->magic_00 = 0x4E474744;
         group->count_04 = 0;

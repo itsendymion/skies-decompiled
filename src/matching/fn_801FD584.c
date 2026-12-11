@@ -3,21 +3,21 @@ typedef unsigned int u32;
 typedef unsigned char u8;
 typedef float f32;
 
-typedef struct Fn801FD584State {
+typedef struct ScriptCmdParentOffState {
     char pad_0[0x1c];
     u32 cursor;
-} Fn801FD584State;
+} ScriptCmdParentOffState;
 
-typedef struct Fn801FD584Obj {
+typedef struct ScriptCmdParentOffObj {
     char pad_0[0x24];
     void *field_24;
-} Fn801FD584Obj;
+} ScriptCmdParentOffObj;
 
 extern f32 lbl_8034C1E0;
 extern char lbl_802D4D7C[];
 
 extern f32 script_eval_expression(u8 **cursor);
-extern Fn801FD584Obj *field_index_spawned_object(s32 id);
+extern ScriptCmdParentOffObj *field_index_spawned_object(s32 id);
 extern void debug_print_compiled_out(char *format, ...);
 extern void pose_link_end(void *arg);
 
@@ -27,10 +27,10 @@ extern void pose_link_end(void *arg);
  * "scptParentOffD": looks up entity `id` (field_index_spawned_object) and clears its actor's
  * pose link (pose_link_end). A failed lookup is logged and then dereferenced.
  */
-s32 script_cmd_parent_off(u32 flags, Fn801FD584State *state) {
+s32 script_cmd_parent_off(u32 flags, ScriptCmdParentOffState *state) {
     u8 *cursor;
     s32 id;
-    Fn801FD584Obj *obj;
+    ScriptCmdParentOffObj *obj;
 
     if (flags & 1) {
         cursor = (u8 *)(state->cursor + 4);

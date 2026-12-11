@@ -5,15 +5,15 @@ typedef signed int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn80098084Command {
+typedef struct EffectCommandStreamRunCommand {
     s16 delay_00;
     s16 kind_02;
     s16 slot_04;
     s16 value_06;
     void *data_08;
-} Fn80098084Command;
+} EffectCommandStreamRunCommand;
 
-typedef struct Fn80098084Shape {
+typedef struct EffectCommandStreamRunShape {
     u8 pad_00[4];
     u32 first_04;
     u32 second_08;
@@ -22,94 +22,94 @@ typedef struct Fn80098084Shape {
     u16 count_12;
     u8 pad_14[2];
     u8 points_16[1];
-} Fn80098084Shape;
+} EffectCommandStreamRunShape;
 
-typedef struct Fn80098084Mesh {
+typedef struct EffectCommandStreamRunMesh {
     u16 count_00;
     u8 pad_02[6];
     u8 vertices_08[1];
-} Fn80098084Mesh;
+} EffectCommandStreamRunMesh;
 
-typedef struct Fn80098084Model {
-    Fn80098084Mesh *mesh_00;
-    Fn80098084Shape *shape_04;
-} Fn80098084Model;
+typedef struct EffectCommandStreamRunModel {
+    EffectCommandStreamRunMesh *mesh_00;
+    EffectCommandStreamRunShape *shape_04;
+} EffectCommandStreamRunModel;
 
-typedef struct Fn80098084Source {
+typedef struct EffectCommandStreamRunSource {
     u8 pad_00[4];
-    Fn80098084Model *model_04;
+    EffectCommandStreamRunModel *model_04;
     u8 pad_08[0x2C];
-} Fn80098084Source;
+} EffectCommandStreamRunSource;
 
-typedef struct Fn80098084Instance {
+typedef struct EffectCommandStreamRunInstance {
     u16 state_00;
     s16 index_02;
-    Fn80098084Source *source_04;
+    EffectCommandStreamRunSource *source_04;
     u8 pad_08[0xA0];
     f32 scale_A8;
     s16 index_AC;
     u8 pad_AE[2];
     f32 speed_B0;
-} Fn80098084Instance;
+} EffectCommandStreamRunInstance;
 
-typedef struct Fn80098084Record {
+typedef struct EffectCommandStreamRunRecord {
     u32 active_00;
-    Fn80098084Source source_04;
-    Fn80098084Model model_38;
+    EffectCommandStreamRunSource source_04;
+    EffectCommandStreamRunModel model_38;
     u8 pad_40[0x10];
-    Fn80098084Mesh *mesh_50;
-    Fn80098084Shape *shape_54;
+    EffectCommandStreamRunMesh *mesh_50;
+    EffectCommandStreamRunShape *shape_54;
     u8 mesh_data_58[0x94C0];
     u8 shape_data_9518[0x25F0];
     s32 count_BB08;
-    Fn80098084Instance *instances_BB0C;
+    EffectCommandStreamRunInstance *instances_BB0C;
     u8 pad_BB10[0x0C];
-} Fn80098084Record;
+} EffectCommandStreamRunRecord;
 
-typedef struct Fn80098084Batch {
+typedef struct EffectCommandStreamRunBatch {
     u8 pad_00[4];
-    Fn80098084Source source_04;
-    Fn80098084Model model_38;
+    EffectCommandStreamRunSource source_04;
+    EffectCommandStreamRunModel model_38;
     u8 pad_40[0x10];
-    Fn80098084Mesh *mesh_50;
-    Fn80098084Shape *shape_54;
+    EffectCommandStreamRunMesh *mesh_50;
+    EffectCommandStreamRunShape *shape_54;
     u8 mesh_data_58[0xA0];
     u8 shape_data_F8[0x88];
-} Fn80098084Batch;
+} EffectCommandStreamRunBatch;
 
-typedef struct Fn80098084Vec2 {
+typedef struct EffectCommandStreamRunVec2 {
     f32 x;
     f32 y;
     u8 pad_08[0x10];
     f32 scale_18;
-} Fn80098084Vec2;
+} EffectCommandStreamRunVec2;
 
 extern s16 effect_piece_rotation_yxz;
 extern s16 effect_model_rotate_yxz;
 extern void *effect_transition_scatter_params;
 extern s32 effect_transition_command_delay;
-extern Fn80098084Command *effect_transition_command_cursor;
+extern EffectCommandStreamRunCommand *effect_transition_command_cursor;
 extern u16 *effect_transition_root_instance;
 extern s32 effect_transition_instance_count;
-extern Fn80098084Instance *effect_transition_next_instance;
-extern Fn80098084Batch *effect_transition_next_batch;
-extern Fn80098084Record *effect_transition_buffers;
-extern Fn80098084Source effect_template_object;
+extern EffectCommandStreamRunInstance *effect_transition_next_instance;
+extern EffectCommandStreamRunBatch *effect_transition_next_batch;
+extern EffectCommandStreamRunRecord *effect_transition_buffers;
+extern EffectCommandStreamRunSource effect_template_object;
 extern const f32 lbl_80348BEC;
 extern const f32 lbl_80348C08;
 
 extern void *memcpy(void *destination, const void *source, u32 size);
 extern void *memset(void *destination, int value, u32 size);
 extern void fn_80232E94(void *address, u32 size);
-extern void effect_vertex_records_build(Fn80098084Record *record, s16 value);
-extern s32 effect_strips_split(Fn80098084Batch *batch, Fn80098084Source *source);
-extern void effect_instances_attach(Fn80098084Record *record, Fn80098084Batch *batch, s32 count);
+extern void effect_vertex_records_build(EffectCommandStreamRunRecord *record, s16 value);
+extern s32 effect_strips_split(EffectCommandStreamRunBatch *batch, EffectCommandStreamRunSource *source);
+extern void effect_instances_attach(EffectCommandStreamRunRecord *record, EffectCommandStreamRunBatch *batch, s32 count);
 extern void effect_springs_randomise(void *target, s32 count, void *data);
-extern void effect_records_apply_impulse(Fn80098084Instance *instances, s32 count, void *data);
-extern void effect_records_advance_angle(Fn80098084Instance *instances, s32 count, void *data);
+extern void effect_records_apply_impulse(EffectCommandStreamRunInstance *instances, s32 count, void *data);
+extern void effect_records_advance_angle(EffectCommandStreamRunInstance *instances, s32 count, void *data);
 extern s32 game_rand(void);
 
-static inline Fn80098084Source *fn_80098084_source(s32 index)
+static inline EffectCommandStreamRunSource *fn_80098084_source(s32 index)
 {
     if (index < 0) {
         return &effect_template_object;
@@ -117,9 +117,9 @@ static inline Fn80098084Source *fn_80098084_source(s32 index)
     return &effect_transition_buffers[index].source_04;
 }
 
-static inline void fn_80098084_attach_instance(Fn80098084Record *record, Fn80098084Source *source)
+static inline void fn_80098084_attach_instance(EffectCommandStreamRunRecord *record, EffectCommandStreamRunSource *source)
 {
-    Fn80098084Instance *instance;
+    EffectCommandStreamRunInstance *instance;
 
     instance = effect_transition_next_instance;
     record->active_00 = 1;
@@ -127,16 +127,16 @@ static inline void fn_80098084_attach_instance(Fn80098084Record *record, Fn80098
     record->instances_BB0C = instance;
     effect_transition_next_instance++;
     effect_transition_instance_count++;
-    memset(instance, 0, sizeof(Fn80098084Instance));
+    memset(instance, 0, sizeof(EffectCommandStreamRunInstance));
     instance->source_04 = source;
     instance->state_00 = 1;
-    fn_80232E94(instance, sizeof(Fn80098084Instance));
+    fn_80232E94(instance, sizeof(EffectCommandStreamRunInstance));
 }
 
-static inline void fn_80098084_bind_shared(Fn80098084Record *record, s32 index)
+static inline void fn_80098084_bind_shared(EffectCommandStreamRunRecord *record, s32 index)
 {
-    Fn80098084Source *source;
-    Fn80098084Model *model;
+    EffectCommandStreamRunSource *source;
+    EffectCommandStreamRunModel *model;
 
     if (index < 0) {
         source = &effect_template_object;
@@ -149,19 +149,19 @@ static inline void fn_80098084_bind_shared(Fn80098084Record *record, s32 index)
     record->shape_54 = model->shape_04;
 }
 
-static inline void fn_80098084_clone_batches(Fn80098084Source *source)
+static inline void fn_80098084_clone_batches(EffectCommandStreamRunSource *source)
 {
-    Fn80098084Model *model;
-    Fn80098084Batch *batch;
+    EffectCommandStreamRunModel *model;
+    EffectCommandStreamRunBatch *batch;
     s32 i;
 
     batch = effect_transition_next_batch;
     for (i = 0; i < 0x600; i++) {
-        batch->mesh_50 = (Fn80098084Mesh *)batch->mesh_data_58;
-        batch->shape_54 = (Fn80098084Shape *)batch->shape_data_F8;
+        batch->mesh_50 = (EffectCommandStreamRunMesh *)batch->mesh_data_58;
+        batch->shape_54 = (EffectCommandStreamRunShape *)batch->shape_data_F8;
         batch->source_04.model_04 = &batch->model_38;
         model = source->model_04;
-        memcpy(&batch->source_04, source, sizeof(Fn80098084Source));
+        memcpy(&batch->source_04, source, sizeof(EffectCommandStreamRunSource));
         memcpy(&batch->model_38, model, 0x18);
         memcpy(batch->shape_54, model->shape_04, 0x18);
         memcpy(batch->mesh_50, model->mesh_00, 0x20);
@@ -172,9 +172,9 @@ static inline void fn_80098084_clone_batches(Fn80098084Source *source)
     }
 }
 
-static inline void fn_80098084_spawn_batches(Fn80098084Record *record, s32 index)
+static inline void fn_80098084_spawn_batches(EffectCommandStreamRunRecord *record, s32 index)
 {
-    Fn80098084Source *source;
+    EffectCommandStreamRunSource *source;
     s32 count;
 
     if (index < 0) {
@@ -188,10 +188,10 @@ static inline void fn_80098084_spawn_batches(Fn80098084Record *record, s32 index
     effect_transition_next_batch += count;
 }
 
-static inline void fn_80098084_scatter_speed(Fn80098084Record *record, Fn80098084Vec2 *input, s16 index)
+static inline void fn_80098084_scatter_speed(EffectCommandStreamRunRecord *record, EffectCommandStreamRunVec2 *input, s16 index)
 {
     s32 count;
-    Fn80098084Instance *instance;
+    EffectCommandStreamRunInstance *instance;
     s32 i;
 
     count = record->count_BB08;
@@ -208,13 +208,13 @@ void effect_command_stream_run(void)
 {
     s16 delay;
     void *data;
-    Fn80098084Record *record;
-    Fn80098084Source *source;
-    Fn80098084Model *model;
+    EffectCommandStreamRunRecord *record;
+    EffectCommandStreamRunSource *source;
+    EffectCommandStreamRunModel *model;
     s32 i;
-    Fn80098084Instance *entry;
-    Fn80098084Instance *instance;
-    Fn80098084Command *command;
+    EffectCommandStreamRunInstance *entry;
+    EffectCommandStreamRunInstance *instance;
+    EffectCommandStreamRunCommand *command;
     s16 kind;
     s16 slot;
     s16 value;
@@ -249,11 +249,11 @@ void effect_command_stream_run(void)
             break;
         case 2:
             source = fn_80098084_source(value);
-            record->mesh_50 = (Fn80098084Mesh *)record->mesh_data_58;
-            record->shape_54 = (Fn80098084Shape *)record->shape_data_9518;
+            record->mesh_50 = (EffectCommandStreamRunMesh *)record->mesh_data_58;
+            record->shape_54 = (EffectCommandStreamRunShape *)record->shape_data_9518;
             record->source_04.model_04 = &record->model_38;
             model = source->model_04;
-            memcpy(&record->source_04, source, sizeof(Fn80098084Source));
+            memcpy(&record->source_04, source, sizeof(EffectCommandStreamRunSource));
             memcpy(&record->model_38, model, 0x18);
             memcpy(record->shape_54, model->shape_04, 0x18);
             memcpy(record->mesh_50, model->mesh_00, 0x20);
@@ -272,10 +272,10 @@ void effect_command_stream_run(void)
             record->instances_BB0C = instance;
             effect_transition_next_instance++;
             effect_transition_instance_count++;
-            memset(instance, 0, sizeof(Fn80098084Instance));
+            memset(instance, 0, sizeof(EffectCommandStreamRunInstance));
             instance->source_04 = &record->source_04;
             instance->state_00 = 1;
-            fn_80232E94(instance, sizeof(Fn80098084Instance));
+            fn_80232E94(instance, sizeof(EffectCommandStreamRunInstance));
             record->shape_54->flags_10 |= 0x400;
             record->shape_54->first_04 = -1;
             record->shape_54->second_08 = -1;

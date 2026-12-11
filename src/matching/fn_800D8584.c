@@ -5,46 +5,46 @@ typedef unsigned char u8;
 typedef float f32;
 typedef double f64;
 
-typedef struct Fn800D8584Task Fn800D8584Task;
-typedef struct Fn800D8584Route Fn800D8584Route;
-typedef struct Fn800D8584Gate Fn800D8584Gate;
-typedef struct Fn800D8584Vec3f Fn800D8584Vec3f;
-typedef struct Fn800D8584Vec3i Fn800D8584Vec3i;
-typedef struct Fn800D8584Global Fn800D8584Global;
-typedef struct Fn800D8584ControllerData Fn800D8584ControllerData;
-typedef struct Fn800D8584Controller Fn800D8584Controller;
-typedef struct Fn800D8584List Fn800D8584List;
+typedef struct ProximityEventObjectTaskTask ProximityEventObjectTaskTask;
+typedef struct ProximityEventObjectTaskRoute ProximityEventObjectTaskRoute;
+typedef struct ProximityEventObjectTaskGate ProximityEventObjectTaskGate;
+typedef struct ProximityEventObjectTaskVec3f ProximityEventObjectTaskVec3f;
+typedef struct ProximityEventObjectTaskVec3i ProximityEventObjectTaskVec3i;
+typedef struct ProximityEventObjectTaskGlobal ProximityEventObjectTaskGlobal;
+typedef struct ProximityEventObjectTaskControllerData ProximityEventObjectTaskControllerData;
+typedef struct ProximityEventObjectTaskController ProximityEventObjectTaskController;
+typedef struct ProximityEventObjectTaskList ProximityEventObjectTaskList;
 
-struct Fn800D8584Task {
+struct ProximityEventObjectTaskTask {
     u8 pad_00[0x19];
     u8 state_19;
     u8 pad_1A[0x06];
     f32 field_20;
-    Fn800D8584Route *route_24;
+    ProximityEventObjectTaskRoute *route_24;
 };
 
-struct Fn800D8584Vec3f {
+struct ProximityEventObjectTaskVec3f {
     f32 x;
     f32 y;
     f32 z;
 };
 
-struct Fn800D8584Vec3i {
+struct ProximityEventObjectTaskVec3i {
     s32 x;
     s32 y;
     s32 z;
 };
 
-struct Fn800D8584Global {
+struct ProximityEventObjectTaskGlobal {
     u8 pad_00[0x38];
-    Fn800D8584Vec3f position;
+    ProximityEventObjectTaskVec3f position;
 };
 
-struct Fn800D8584Gate {
+struct ProximityEventObjectTaskGate {
     s32 value_00;
 };
 
-struct Fn800D8584ControllerData {
+struct ProximityEventObjectTaskControllerData {
     u32 id_00;
     u8 pad_04[0x20];
     s32 value_24;
@@ -58,20 +58,20 @@ struct Fn800D8584ControllerData {
     f32 max_distance_44;
 };
 
-struct Fn800D8584Controller {
+struct ProximityEventObjectTaskController {
     u8 pad_00[0x10];
-    Fn800D8584ControllerData *data_10;
+    ProximityEventObjectTaskControllerData *data_10;
     u8 pad_14[0x08];
-    Fn800D8584List *data_1C;
+    ProximityEventObjectTaskList *data_1C;
 };
 
-struct Fn800D8584List {
+struct ProximityEventObjectTaskList {
     s32 count_00;
     u8 pad_04[0x04];
     s32 value_08;
 };
 
-struct Fn800D8584Route {
+struct ProximityEventObjectTaskRoute {
     u8 pad_00[0x08];
     s32 field_08;
     f32 field_0C;
@@ -100,16 +100,16 @@ struct Fn800D8584Route {
     u8 pad_16C[0x50];
     void *resource_1BC;
     u8 pad_1C0[0x08];
-    Fn800D8584Controller *controller_1C8;
+    ProximityEventObjectTaskController *controller_1C8;
     u8 pad_1CC[0x20];
     s8 value_1EC;
     u8 pad_1ED[0x1F];
     s32 value_20C;
     u8 pad_210[0x50];
-    Fn800D8584Gate *gate_260;
+    ProximityEventObjectTaskGate *gate_260;
 };
 
-extern Fn800D8584Global *player_actor;
+extern ProximityEventObjectTaskGlobal *player_actor;
 extern s32 player_ship_placed;
 extern const f32 lbl_80349570;
 extern const f32 lbl_80349574;
@@ -122,15 +122,15 @@ extern unsigned int event_flag_bits[];
 extern const char lbl_802B15E0[];
 
 extern void texcoord_scroll_tree(void *object, s32 x, s32 z);
-extern void route_task_release(Fn800D8584Task *task);
-extern void actor_script_state_free(Fn800D8584Route *route);
-extern void actor_script_state_create(Fn800D8584Task *task);
-extern void actor_poll_sync_record(Fn800D8584Route *route);
-extern s32 script_actor_step(Fn800D8584Route *route);
+extern void route_task_release(ProximityEventObjectTaskTask *task);
+extern void actor_script_state_free(ProximityEventObjectTaskRoute *route);
+extern void actor_script_state_create(ProximityEventObjectTaskTask *task);
+extern void actor_poll_sync_record(ProximityEventObjectTaskRoute *route);
+extern s32 script_actor_step(ProximityEventObjectTaskRoute *route);
 extern void clip_planes_pop(void);
 extern void clip_planes_push(void);
 extern void debug_print_compiled_out(const char *message, ...);
-extern void route_object_draw_with_textures(Fn800D8584Route *route);
+extern void route_object_draw_with_textures(ProximityEventObjectTaskRoute *route);
 extern void collision_list_unlink(void *resource);
 extern void collision_sorted_node_insert(void *resource);
 extern void texture_cache_release_list(void *object, s32 value);
@@ -145,10 +145,10 @@ static inline f32 absolute_float(f32 value) {
 }
 
 #pragma fp_contract on
-void proximity_event_object_task(Fn800D8584Task *task) {
-    Fn800D8584ControllerData *data;
-    Fn800D8584Route *route;
-    Fn800D8584Vec3f point;
+void proximity_event_object_task(ProximityEventObjectTaskTask *task) {
+    ProximityEventObjectTaskControllerData *data;
+    ProximityEventObjectTaskRoute *route;
+    ProximityEventObjectTaskVec3f point;
 
     route = task->route_24;
     data = route->controller_1C8->data_10;
@@ -173,7 +173,7 @@ void proximity_event_object_task(Fn800D8584Task *task) {
         route->field_08 = data->value_24;
         actor_script_state_create(task);
         {
-            Fn800D8584List *list = route->controller_1C8->data_1C;
+            ProximityEventObjectTaskList *list = route->controller_1C8->data_1C;
             route->field_EC = list->count_00 > 1 ? list->value_08 : 0;
         }
         task->state_19 = 1;

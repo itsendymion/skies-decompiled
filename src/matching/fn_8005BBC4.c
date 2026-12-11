@@ -10,37 +10,37 @@ typedef struct Vec3f {
     f32 z;
 } Vec3f;
 
-typedef struct Fn8005BBC4Copy {
+typedef struct BattleEffectHoldSourceActorTaskCopy {
     void *value_00;
     u8 pad_04[0x04];
     void *value_08;
     void *value_0C;
-    struct Fn8005BBC4Root *root_10;
+    struct BattleEffectHoldSourceActorTaskRoot *root_10;
     u8 pad_14[0x02];
     s16 index_16;
     u8 pad_18[0x04];
     Vec3f vector_1C;
     u32 words_28[3];
     u8 pad_34[0x18];
-} Fn8005BBC4Copy;
+} BattleEffectHoldSourceActorTaskCopy;
 
-typedef struct Fn8005BBC4Root {
+typedef struct BattleEffectHoldSourceActorTaskRoot {
     u8 pad_00[0x08];
     void *values_08;
-} Fn8005BBC4Root;
+} BattleEffectHoldSourceActorTaskRoot;
 
-typedef struct Fn8005BBC4ResolvedInner {
+typedef struct BattleEffectHoldSourceActorTaskResolvedInner {
     u8 pad_00[0x1C];
     Vec3f vector_1C;
     u32 words_28[3];
-} Fn8005BBC4ResolvedInner;
+} BattleEffectHoldSourceActorTaskResolvedInner;
 
-typedef struct Fn8005BBC4Resolved {
+typedef struct BattleEffectHoldSourceActorTaskResolved {
     u8 pad_00[0x24];
-    Fn8005BBC4ResolvedInner *inner_24;
-} Fn8005BBC4Resolved;
+    BattleEffectHoldSourceActorTaskResolvedInner *inner_24;
+} BattleEffectHoldSourceActorTaskResolved;
 
-typedef struct Fn8005BBC4Owner {
+typedef struct BattleEffectHoldSourceActorTaskOwner {
     u8 pad_00[0x08];
     int helper_08;
     u8 pad_0C[0x04];
@@ -52,9 +52,9 @@ typedef struct Fn8005BBC4Owner {
     s16 threshold_2A;
     u8 pad_2C[0x08];
     void *state_34;
-} Fn8005BBC4Owner;
+} BattleEffectHoldSourceActorTaskOwner;
 
-typedef struct Fn8005BBC4Inner {
+typedef struct BattleEffectHoldSourceActorTaskInner {
     s16 count_00;
     void *source_04;
     void *handle_08;
@@ -62,37 +62,37 @@ typedef struct Fn8005BBC4Inner {
     Vec3f vector_10;
     Vec3f vector_1C;
     u32 words_28[3];
-    Fn8005BBC4Owner *owner_34;
+    BattleEffectHoldSourceActorTaskOwner *owner_34;
     s32 ready_38;
-} Fn8005BBC4Inner;
+} BattleEffectHoldSourceActorTaskInner;
 
-typedef struct Fn8005BBC4Payload {
-    Fn8005BBC4Copy copy_00;
-    Fn8005BBC4Inner *inner_4C;
+typedef struct BattleEffectHoldSourceActorTaskPayload {
+    BattleEffectHoldSourceActorTaskCopy copy_00;
+    BattleEffectHoldSourceActorTaskInner *inner_4C;
     int helper_50;
     int value_54;
-} Fn8005BBC4Payload;
+} BattleEffectHoldSourceActorTaskPayload;
 
-typedef struct Fn8005BBC4Task {
+typedef struct BattleEffectHoldSourceActorTaskTask {
     u8 pad_00[0x18];
     u8 flags_18;
     u8 state_19;
     u8 pad_1A[0x0A];
-    Fn8005BBC4Payload *payload_24;
-} Fn8005BBC4Task;
+    BattleEffectHoldSourceActorTaskPayload *payload_24;
+} BattleEffectHoldSourceActorTaskTask;
 
-typedef struct Fn8005BBC4Globals {
+typedef struct BattleEffectHoldSourceActorTaskGlobals {
     u8 pad_00[0xF0];
     u32 flags_F0;
     u8 pad_F4[0xD0];
     s32 pending_1C4;
-} Fn8005BBC4Globals;
+} BattleEffectHoldSourceActorTaskGlobals;
 
-typedef struct Fn8005BBC4Context {
+typedef struct BattleEffectHoldSourceActorTaskContext {
     u32 words[10];
-} Fn8005BBC4Context;
+} BattleEffectHoldSourceActorTaskContext;
 
-extern Fn8005BBC4Globals battle_state;
+extern BattleEffectHoldSourceActorTaskGlobals battle_state;
 extern const f32 lbl_80348820;
 extern const f32 lbl_80348838;
 extern void *battle_character_resolve_partner(void *source);
@@ -104,19 +104,19 @@ extern void battle_model_record_read_chunk_value(void *root, s32 *out, u32 value
 extern void battle_vector_copy(void *source, void *destination);
 extern void battle_vector_copy_words(void *source, void *destination);
 extern void arena_free_list0_clone(void *value);
-extern void draw_context_init_default(Fn8005BBC4Context *context);
-extern int draw_context_push(Fn8005BBC4Context *context);
+extern void draw_context_init_default(BattleEffectHoldSourceActorTaskContext *context);
+extern int draw_context_push(BattleEffectHoldSourceActorTaskContext *context);
 extern void draw_context_pop(int mode);
 extern void battle_object_bind_texture_list(void *value);
 extern void battle_model_reference_draw_attached(void *value, int arg1, int arg2, void *arg3, int arg4, int arg5,
                         f32 amount);
 extern void battle_command_task_abort_check(void *value, u8 *state);
 
-void battle_effect_hold_source_actor_task(Fn8005BBC4Task *task) {
-    Fn8005BBC4Payload *payload = task->payload_24;
-    Fn8005BBC4Inner *inner = payload->inner_4C;
+void battle_effect_hold_source_actor_task(BattleEffectHoldSourceActorTaskTask *task) {
+    BattleEffectHoldSourceActorTaskPayload *payload = task->payload_24;
+    BattleEffectHoldSourceActorTaskInner *inner = payload->inner_4C;
     void *resolved_state = 0;
-    Fn8005BBC4Resolved *resolved = battle_character_resolve_partner(inner->source_04);
+    BattleEffectHoldSourceActorTaskResolved *resolved = battle_character_resolve_partner(inner->source_04);
 
     if (resolved != 0) {
         resolved_state = *(void **)((u8 *)resolved->inner_24 + 0x4C);
@@ -208,7 +208,7 @@ void battle_effect_hold_source_actor_task(Fn8005BBC4Task *task) {
     }
 
     {
-        Fn8005BBC4Context context;
+        BattleEffectHoldSourceActorTaskContext context;
 
         draw_context_init_default(&context);
         if (draw_context_push(&context) != 0) {

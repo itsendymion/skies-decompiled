@@ -1,18 +1,18 @@
 typedef signed int s32;
 typedef unsigned int u32;
 
-typedef struct Fn801869B8Pair {
+typedef struct SkillTableCopyPairsPair {
     s32 first;
     s32 second;
-} Fn801869B8Pair;
+} SkillTableCopyPairsPair;
 
-typedef struct Fn801869B8State {
-    Fn801869B8Pair entries[11];
+typedef struct SkillTableCopyPairsState {
+    SkillTableCopyPairsPair entries[11];
     u32 mask_first;
     u32 mask_second;
-} Fn801869B8State;
+} SkillTableCopyPairsState;
 
-void skill_table_copy_pairs(Fn801869B8State *state, Fn801869B8Pair *source) {
+void skill_table_copy_pairs(SkillTableCopyPairsState *state, SkillTableCopyPairsPair *source) {
     s32 i;
     u32 bit;
 

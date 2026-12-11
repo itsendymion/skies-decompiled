@@ -6,43 +6,43 @@ typedef signed char s8;
 typedef unsigned char u8;
 typedef float f32;
 
-typedef struct Fn801A58A0Payload24 {
+typedef struct SaveDisplayDrawSlotStatusPayload24 {
     u8 mode;
-} Fn801A58A0Payload24;
+} SaveDisplayDrawSlotStatusPayload24;
 
-typedef struct Fn801A58A0Payload28 {
+typedef struct SaveDisplayDrawSlotStatusPayload28 {
     f32 field_00;
     f32 field_04;
     f32 field_08;
     u8 pad_0c[0x28];
     f32 field_34;
-} Fn801A58A0Payload28;
+} SaveDisplayDrawSlotStatusPayload28;
 
-typedef struct Fn801A58A0ParentPayload {
+typedef struct SaveDisplayDrawSlotStatusParentPayload {
     u8 pad_00[0x18];
     f32 scale;
-} Fn801A58A0ParentPayload;
-typedef struct Fn801A58A0Parent {
+} SaveDisplayDrawSlotStatusParentPayload;
+typedef struct SaveDisplayDrawSlotStatusParent {
     u8 pad_00[0x24];
-    Fn801A58A0ParentPayload *payload_24;
-} Fn801A58A0Parent;
+    SaveDisplayDrawSlotStatusParentPayload *payload_24;
+} SaveDisplayDrawSlotStatusParent;
 
-typedef struct Fn801A58A0Object {
+typedef struct SaveDisplayDrawSlotStatusObject {
     u8 pad_00[0x08];
-    Fn801A58A0Parent *parent;
+    SaveDisplayDrawSlotStatusParent *parent;
     u8 pad_0c[0x18];
-    Fn801A58A0Payload24 *payload_24;
-    Fn801A58A0Payload28 *payload_28;
-} Fn801A58A0Object;
+    SaveDisplayDrawSlotStatusPayload24 *payload_24;
+    SaveDisplayDrawSlotStatusPayload28 *payload_28;
+} SaveDisplayDrawSlotStatusObject;
 
-typedef struct Fn801A58A0Entry {
+typedef struct SaveDisplayDrawSlotStatusEntry {
     u8 pad_00[0x04];
     u16 resource_mode;
     u16 icon_index;
     u32 elapsed;
     s16 value;
     s8 markers[4];
-} Fn801A58A0Entry;
+} SaveDisplayDrawSlotStatusEntry;
 
 typedef struct Event {
     void *list;
@@ -88,8 +88,8 @@ extern void menu_sprites_draw_list_at(Event *event, const f32 *position);
 extern void *sprite_file_find_group(void *table, u32 index);
 extern void text_queue_at_position(s32 x, s32 y, void *text);
 
-void save_display_draw_slot_status(Fn801A58A0Object *object, Fn801A58A0Entry *status) {
-    Fn801A58A0Payload28 *payload;
+void save_display_draw_slot_status(SaveDisplayDrawSlotStatusObject *object, SaveDisplayDrawSlotStatusEntry *status) {
+    SaveDisplayDrawSlotStatusPayload28 *payload;
     Event event;
     f32 position[2];
     s32 i;

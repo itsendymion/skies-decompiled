@@ -3,7 +3,7 @@ typedef signed short s16;
 typedef unsigned char u8;
 typedef unsigned int u32;
 
-typedef struct Fn8017BCA8Record {
+typedef struct EquipmentPageCompareInputRecord {
     int field_00;
     int field_04;
     int field_08;
@@ -12,33 +12,33 @@ typedef struct Fn8017BCA8Record {
     int field_44;
     int field_48;
     int field_4C;
-} Fn8017BCA8Record;
+} EquipmentPageCompareInputRecord;
 
-typedef struct Fn8017BCA8Owner {
+typedef struct EquipmentPageCompareInputOwner {
     u8 pad_00[0x24];
-    Fn8017BCA8Record **slot_24;
-} Fn8017BCA8Owner;
+    EquipmentPageCompareInputRecord **slot_24;
+} EquipmentPageCompareInputOwner;
 
-typedef struct Fn8017BCA8Payload {
+typedef struct EquipmentPageCompareInputPayload {
     u32 enabled_00;
-} Fn8017BCA8Payload;
+} EquipmentPageCompareInputPayload;
 
-typedef struct Fn8017BCA8Node {
+typedef struct EquipmentPageCompareInputNode {
     u8 pad_00[0x24];
-    Fn8017BCA8Payload *payload_24;
-} Fn8017BCA8Node;
+    EquipmentPageCompareInputPayload *payload_24;
+} EquipmentPageCompareInputNode;
 
-typedef struct Fn8017BCA8Config {
+typedef struct EquipmentPageCompareInputConfig {
     u8 pad_000[0x52C];
     u32 member_52C;
     u8 pad_530[0x1C];
     u32 category_54C;
-} Fn8017BCA8Config;
+} EquipmentPageCompareInputConfig;
 
-extern Fn8017BCA8Owner *field_menu_root;
+extern EquipmentPageCompareInputOwner *field_menu_root;
 extern void *lbl_80347154;
-extern Fn8017BCA8Node *menu_screen_table[];
-/* Menu configuration block, viewed through Fn8017BCA8Config. */
+extern EquipmentPageCompareInputNode *menu_screen_table[];
+/* Menu configuration block, viewed through EquipmentPageCompareInputConfig. */
 extern u8 menu_page_records[];
 
 extern int inventory_query_row_count(s8 selector, s8 row, int mode, s8 column);
@@ -59,12 +59,12 @@ extern void equipment_page_store_selection(void);
    change; input 2 runs equipment_page_store_selection when entries exist; input 1 returns -1. */
 int equipment_page_compare_input(void)
 {
-    Fn8017BCA8Config *config;
-    Fn8017BCA8Record *record;
+    EquipmentPageCompareInputConfig *config;
+    EquipmentPageCompareInputRecord *record;
     int count;
     int index;
 
-    config = (Fn8017BCA8Config *)menu_page_records;
+    config = (EquipmentPageCompareInputConfig *)menu_page_records;
     record = field_menu_root->slot_24[0];
     count = inventory_query_row_count((s8)config->member_52C, (s8)(config->category_54C + 6),
                         4, (s8)record->field_44);

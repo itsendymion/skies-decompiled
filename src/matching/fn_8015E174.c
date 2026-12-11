@@ -4,7 +4,7 @@ typedef unsigned char u8;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn8015E174State {
+typedef struct ActorScriptStateCopyCreateState {
     u8 pad_000[0x1C];
     f32 fade_1C;
     u8 pad_020[0xCC];
@@ -17,12 +17,12 @@ typedef struct Fn8015E174State {
     u8 pad_174[0x44];
     void *texture_1B8;
     s32 field_1BC;
-} Fn8015E174State;
+} ActorScriptStateCopyCreateState;
 
-typedef struct Fn8015E174Link {
+typedef struct ActorScriptStateCopyCreateLink {
     s32 flags_00;
     u8 pad_04[4];
-    Fn8015E174State *state_08;
+    ActorScriptStateCopyCreateState *state_08;
     s16 slot_0C;
     u8 pad_0E[0x0A];
     s16 kind_18;
@@ -39,9 +39,9 @@ typedef struct Fn8015E174Link {
     u8 pad_48[0x0C];
     u8 first_54[0x0C];
     u8 second_60[0x0C];
-} Fn8015E174Link;
+} ActorScriptStateCopyCreateLink;
 
-typedef struct Fn8015E174Object {
+typedef struct ActorScriptStateCopyCreateObject {
     u8 pad_000[0x38];
     f32 x_38;
     f32 y_3C;
@@ -56,10 +56,10 @@ typedef struct Fn8015E174Object {
     f32 prev_z_10C;
     u8 pad_110[0xC4];
     s32 started_1D4;
-    Fn8015E174Link *link_1D8;
-} Fn8015E174Object;
+    ActorScriptStateCopyCreateLink *link_1D8;
+} ActorScriptStateCopyCreateObject;
 
-extern Fn8015E174Object *player_actor;
+extern ActorScriptStateCopyCreateObject *player_actor;
 extern s32 player_script_held;
 extern const f32 lbl_8034AA44;
 
@@ -69,10 +69,10 @@ extern void words_copy_block(void *destination, const void *source, s32 size);
 extern void *ground_probe_state_new(s32 first, s32 second, s32 third);
 extern void *memset(void *destination, int value, u32 size);
 
-s32 actor_script_state_copy_create(Fn8015E174Object *object)
+s32 actor_script_state_copy_create(ActorScriptStateCopyCreateObject *object)
 {
-    Fn8015E174State *state;
-    Fn8015E174Link *link;
+    ActorScriptStateCopyCreateState *state;
+    ActorScriptStateCopyCreateLink *link;
     f32 x;
     f32 y;
     f32 z;

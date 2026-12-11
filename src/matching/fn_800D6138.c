@@ -3,7 +3,7 @@ typedef unsigned char u8;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn800D6138Record {
+typedef struct OverlayAttachColourTableRecord {
     u8 pad_00;
     u8 value_01;
     u8 value_02;
@@ -15,9 +15,9 @@ typedef struct Fn800D6138Record {
     u8 value_0A;
     u8 value_0B;
     u32 value_0C;
-} Fn800D6138Record;
+} OverlayAttachColourTableRecord;
 
-typedef struct Fn800D6138State {
+typedef struct OverlayAttachColourTableState {
     u8 pad_000[0x20];
     f32 value_020;
     f32 value_024;
@@ -34,11 +34,11 @@ typedef struct Fn800D6138State {
     f32 value_254;
     f32 value_258;
     u8 pad_25C[0x8];
-    Fn800D6138Record* record_264;
-} Fn800D6138State;
+    OverlayAttachColourTableRecord* record_264;
+} OverlayAttachColourTableState;
 
-int overlay_attach_colour_table(void* context, Fn800D6138State* state,
-                Fn800D6138Record* record, int index) {
+int overlay_attach_colour_table(void* context, OverlayAttachColourTableState* state,
+                OverlayAttachColourTableRecord* record, int index) {
     short requested = index;
     int result = 0;
     int mode;

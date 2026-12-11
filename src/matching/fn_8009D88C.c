@@ -2,46 +2,46 @@ typedef signed int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef union Fn8009D88CWordFloat {
+typedef union EffectObjectDrawContextPushWordFloat {
     f32 f;
     u32 u;
-} Fn8009D88CWordFloat;
+} EffectObjectDrawContextPushWordFloat;
 
-typedef struct Fn8009D88CPayload {
-    Fn8009D88CWordFloat value_1C;
+typedef struct EffectObjectDrawContextPushPayload {
+    EffectObjectDrawContextPushWordFloat value_1C;
     u32 word_20;
     u32 word_24;
     u32 word_28;
-} Fn8009D88CPayload;
+} EffectObjectDrawContextPushPayload;
 
-typedef struct Fn8009D88CArg {
+typedef struct EffectObjectDrawContextPushArg {
     unsigned char pad_00[0x14];
     u32 mask_14;
     u32 flags_18;
-    Fn8009D88CPayload payload;
+    EffectObjectDrawContextPushPayload payload;
     u32 word_2C;
     u32 word_30;
     u32 word_34;
-} Fn8009D88CArg;
+} EffectObjectDrawContextPushArg;
 
-typedef struct Fn8009D88CContext {
+typedef struct EffectObjectDrawContextPushContext {
     u32 flags_00;
     u32 mask_04;
     u32 flags_08;
-    Fn8009D88CPayload payload;
+    EffectObjectDrawContextPushPayload payload;
     u32 word_1C;
     u32 word_20;
     u32 word_24;
-} Fn8009D88CContext;
+} EffectObjectDrawContextPushContext;
 
 extern s32 object_draw_cull_off;
 extern f32 lbl_80348D70;
 
-extern void draw_context_copy_current(Fn8009D88CContext* context);
-extern void draw_context_push(Fn8009D88CContext* context);
+extern void draw_context_copy_current(EffectObjectDrawContextPushContext* context);
+extern void draw_context_push(EffectObjectDrawContextPushContext* context);
 
-void effect_object_draw_context_push(Fn8009D88CArg* arg0) {
-    Fn8009D88CContext context;
+void effect_object_draw_context_push(EffectObjectDrawContextPushArg* arg0) {
+    EffectObjectDrawContextPushContext context;
 
     draw_context_copy_current(&context);
 

@@ -3,16 +3,16 @@ typedef signed int s32;
 typedef unsigned char u8;
 typedef float f32;
 
-typedef struct Fn8000D8FCNode Fn8000D8FCNode;
-typedef struct Fn8000D8FCRecord Fn8000D8FCRecord;
-typedef struct Fn8000D8FCHolder Fn8000D8FCHolder;
-typedef struct Fn8000D8FCAnchor Fn8000D8FCAnchor;
-typedef struct Fn8000D8FCPayload Fn8000D8FCPayload;
-typedef struct Fn8000D8FCInner Fn8000D8FCInner;
-typedef struct Fn8000D8FCTask Fn8000D8FCTask;
-typedef struct Fn8000D8FCPose Fn8000D8FCPose;
+typedef struct BattleStageHeadingTaskNode BattleStageHeadingTaskNode;
+typedef struct BattleStageHeadingTaskRecord BattleStageHeadingTaskRecord;
+typedef struct BattleStageHeadingTaskHolder BattleStageHeadingTaskHolder;
+typedef struct BattleStageHeadingTaskAnchor BattleStageHeadingTaskAnchor;
+typedef struct BattleStageHeadingTaskPayload BattleStageHeadingTaskPayload;
+typedef struct BattleStageHeadingTaskInner BattleStageHeadingTaskInner;
+typedef struct BattleStageHeadingTaskTask BattleStageHeadingTaskTask;
+typedef struct BattleStageHeadingTaskPose BattleStageHeadingTaskPose;
 
-struct Fn8000D8FCRecord {
+struct BattleStageHeadingTaskRecord {
     u8 pad_00[8];
     f32 x_08;
     f32 y_0C;
@@ -20,66 +20,66 @@ struct Fn8000D8FCRecord {
     u8 pad_14[4];
 };
 
-struct Fn8000D8FCHolder {
-    Fn8000D8FCRecord *records_00;
+struct BattleStageHeadingTaskHolder {
+    BattleStageHeadingTaskRecord *records_00;
     u8 pad_04[4];
     f32 x_08;
     f32 y_0C;
     f32 z_10;
 };
 
-struct Fn8000D8FCNode {
+struct BattleStageHeadingTaskNode {
     u8 pad_00[4];
-    Fn8000D8FCHolder *holder_04;
+    BattleStageHeadingTaskHolder *holder_04;
     f32 position_08[3];
     u8 pad_14[0x18];
-    Fn8000D8FCNode *next_2C;
+    BattleStageHeadingTaskNode *next_2C;
 };
 
-struct Fn8000D8FCAnchor {
-    Fn8000D8FCNode *node_00;
+struct BattleStageHeadingTaskAnchor {
+    BattleStageHeadingTaskNode *node_00;
     u8 pad_04[0x18];
     f32 offset_1C[3];
     u8 pad_28[4];
     s32 heading_2C;
 };
 
-struct Fn8000D8FCPayload {
-    Fn8000D8FCAnchor *anchor_00;
+struct BattleStageHeadingTaskPayload {
+    BattleStageHeadingTaskAnchor *anchor_00;
     s16 direction_04;
 };
 
-struct Fn8000D8FCInner {
+struct BattleStageHeadingTaskInner {
     u8 pad_00[0x4C];
-    Fn8000D8FCPayload *payload_4C;
+    BattleStageHeadingTaskPayload *payload_4C;
 };
 
-struct Fn8000D8FCTask {
+struct BattleStageHeadingTaskTask {
     u8 pad_00[0x18];
     u8 flags_18;
     u8 state_19;
     u8 pad_1A[0xA];
-    Fn8000D8FCInner *inner_24;
+    BattleStageHeadingTaskInner *inner_24;
 };
 
-struct Fn8000D8FCPose {
+struct BattleStageHeadingTaskPose {
     u8 pad_00[4];
     s32 angle_04;
     u8 pad_08[8];
 };
 
 extern const f32 lbl_80348140;
-extern void battle_camera_copy_state_64(Fn8000D8FCPose *pose);
+extern void battle_camera_copy_state_64(BattleStageHeadingTaskPose *pose);
 
-void battle_stage_heading_task(Fn8000D8FCTask *task)
+void battle_stage_heading_task(BattleStageHeadingTaskTask *task)
 {
-    Fn8000D8FCPayload *payload = task->inner_24->payload_4C;
-    Fn8000D8FCAnchor *anchor = payload->anchor_00;
-    Fn8000D8FCNode *node = anchor->node_00;
-    Fn8000D8FCNode *third = node->next_2C->next_2C;
-    Fn8000D8FCHolder *holder = third->holder_04;
-    Fn8000D8FCRecord *records = holder->records_00;
-    Fn8000D8FCPose pose;
+    BattleStageHeadingTaskPayload *payload = task->inner_24->payload_4C;
+    BattleStageHeadingTaskAnchor *anchor = payload->anchor_00;
+    BattleStageHeadingTaskNode *node = anchor->node_00;
+    BattleStageHeadingTaskNode *third = node->next_2C->next_2C;
+    BattleStageHeadingTaskHolder *holder = third->holder_04;
+    BattleStageHeadingTaskRecord *records = holder->records_00;
+    BattleStageHeadingTaskPose pose;
     f32 sum[3];
     s32 i;
 

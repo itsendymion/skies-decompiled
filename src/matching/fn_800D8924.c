@@ -6,46 +6,46 @@ typedef unsigned char u8;
 typedef float f32;
 typedef double f64;
 
-typedef struct Fn800D8924Task Fn800D8924Task;
-typedef struct Fn800D8924Route Fn800D8924Route;
-typedef struct Fn800D8924Gate Fn800D8924Gate;
-typedef struct Fn800D8924Vec3f Fn800D8924Vec3f;
-typedef struct Fn800D8924Vec3i Fn800D8924Vec3i;
-typedef struct Fn800D8924Global Fn800D8924Global;
-typedef struct Fn800D8924ControllerData Fn800D8924ControllerData;
-typedef struct Fn800D8924Controller Fn800D8924Controller;
-typedef struct Fn800D8924List Fn800D8924List;
+typedef struct FadedScriptedActorTaskTask FadedScriptedActorTaskTask;
+typedef struct FadedScriptedActorTaskRoute FadedScriptedActorTaskRoute;
+typedef struct FadedScriptedActorTaskGate FadedScriptedActorTaskGate;
+typedef struct FadedScriptedActorTaskVec3f FadedScriptedActorTaskVec3f;
+typedef struct FadedScriptedActorTaskVec3i FadedScriptedActorTaskVec3i;
+typedef struct FadedScriptedActorTaskGlobal FadedScriptedActorTaskGlobal;
+typedef struct FadedScriptedActorTaskControllerData FadedScriptedActorTaskControllerData;
+typedef struct FadedScriptedActorTaskController FadedScriptedActorTaskController;
+typedef struct FadedScriptedActorTaskList FadedScriptedActorTaskList;
 
-struct Fn800D8924Task {
+struct FadedScriptedActorTaskTask {
     u8 pad_00[0x19];
     u8 state_19;
     u8 pad_1A[0x06];
     f32 field_20;
-    Fn800D8924Route *route_24;
+    FadedScriptedActorTaskRoute *route_24;
 };
 
-struct Fn800D8924Vec3f {
+struct FadedScriptedActorTaskVec3f {
     f32 x;
     f32 y;
     f32 z;
 };
 
-struct Fn800D8924Vec3i {
+struct FadedScriptedActorTaskVec3i {
     s32 x;
     s32 y;
     s32 z;
 };
 
-struct Fn800D8924Global {
+struct FadedScriptedActorTaskGlobal {
     u8 pad_00[0x38];
-    Fn800D8924Vec3f position;
+    FadedScriptedActorTaskVec3f position;
 };
 
-struct Fn800D8924Gate {
+struct FadedScriptedActorTaskGate {
     s32 value_00;
 };
 
-struct Fn800D8924ControllerData {
+struct FadedScriptedActorTaskControllerData {
     u32 id_00;
     u8 pad_04[0x20];
     s32 value_24;
@@ -59,20 +59,20 @@ struct Fn800D8924ControllerData {
     f32 max_distance_44;
 };
 
-struct Fn800D8924Controller {
+struct FadedScriptedActorTaskController {
     u8 pad_00[0x10];
-    Fn800D8924ControllerData *data_10;
+    FadedScriptedActorTaskControllerData *data_10;
     u8 pad_14[0x08];
-    Fn800D8924List *data_1C;
+    FadedScriptedActorTaskList *data_1C;
 };
 
-struct Fn800D8924List {
+struct FadedScriptedActorTaskList {
     s32 count_00;
     u8 pad_04[0x04];
     s32 value_08;
 };
 
-struct Fn800D8924Route {
+struct FadedScriptedActorTaskRoute {
     u8 pad_00[0x08];
     s32 field_08;
     f32 field_0C;
@@ -101,16 +101,16 @@ struct Fn800D8924Route {
     u8 pad_16C[0x50];
     void *resource_1BC;
     u8 pad_1C0[0x08];
-    Fn800D8924Controller *controller_1C8;
+    FadedScriptedActorTaskController *controller_1C8;
     u8 pad_1CC[0x20];
     s8 value_1EC;
     u8 pad_1ED[0x1F];
     s32 value_20C;
     u8 pad_210[0x50];
-    Fn800D8924Gate *gate_260;
+    FadedScriptedActorTaskGate *gate_260;
 };
 
-extern Fn800D8924Global *player_actor;
+extern FadedScriptedActorTaskGlobal *player_actor;
 extern s32 player_input_diverted;
 extern s32 player_ship_placed;
 extern const f32 lbl_80349570;
@@ -130,21 +130,21 @@ extern unsigned int event_flag_bits[];
 extern const char lbl_802B1604[];
 
 extern void texcoord_scroll_tree(void *object, s32 x, s32 z);
-extern void grid_cell_centre(const Fn800D8924Vec3f *input,
-                        Fn800D8924Vec3f *output);
-extern void world_cell_centre_position(const Fn800D8924Vec3i *input,
-                        Fn800D8924Vec3f *output);
-extern void grid_cell_steps(const Fn800D8924Vec3f *input,
-                        Fn800D8924Vec3i *output);
-extern void route_task_release(Fn800D8924Task *task);
-extern void actor_script_state_free(Fn800D8924Route *route);
-extern void actor_script_state_create(Fn800D8924Task *task);
-extern void actor_poll_sync_record(Fn800D8924Route *route);
-extern s32 script_actor_step(Fn800D8924Route *route);
+extern void grid_cell_centre(const FadedScriptedActorTaskVec3f *input,
+                        FadedScriptedActorTaskVec3f *output);
+extern void world_cell_centre_position(const FadedScriptedActorTaskVec3i *input,
+                        FadedScriptedActorTaskVec3f *output);
+extern void grid_cell_steps(const FadedScriptedActorTaskVec3f *input,
+                        FadedScriptedActorTaskVec3i *output);
+extern void route_task_release(FadedScriptedActorTaskTask *task);
+extern void actor_script_state_free(FadedScriptedActorTaskRoute *route);
+extern void actor_script_state_create(FadedScriptedActorTaskTask *task);
+extern void actor_poll_sync_record(FadedScriptedActorTaskRoute *route);
+extern s32 script_actor_step(FadedScriptedActorTaskRoute *route);
 extern void clip_planes_pop(void);
 extern void clip_planes_push(void);
 extern void debug_print_compiled_out(const char *message, ...);
-extern void route_object_draw_with_textures(Fn800D8924Route *route);
+extern void route_object_draw_with_textures(FadedScriptedActorTaskRoute *route);
 extern void collision_list_unlink(void *resource);
 extern void collision_sorted_node_insert(void *resource);
 extern void texture_cache_release_list(void *object, s32 value);
@@ -159,11 +159,11 @@ static inline f32 absolute_float(f32 value) {
 }
 
 #pragma fp_contract on
-void faded_scripted_actor_task(Fn800D8924Task *task) {
-    Fn800D8924ControllerData *data;
-    Fn800D8924Route *route;
-    Fn800D8924Vec3i coords;
-    Fn800D8924Vec3f point;
+void faded_scripted_actor_task(FadedScriptedActorTaskTask *task) {
+    FadedScriptedActorTaskControllerData *data;
+    FadedScriptedActorTaskRoute *route;
+    FadedScriptedActorTaskVec3i coords;
+    FadedScriptedActorTaskVec3f point;
     f32 grid_scale;
 
     route = task->route_24;
@@ -214,7 +214,7 @@ void faded_scripted_actor_task(Fn800D8924Task *task) {
         route->backup_z_10C = route->z_40;
         actor_script_state_create(task);
         {
-            Fn800D8924List *list = route->controller_1C8->data_1C;
+            FadedScriptedActorTaskList *list = route->controller_1C8->data_1C;
             route->field_EC = list->count_00 > 1 ? list->value_08 : 0;
         }
         task->field_20 = (task->state_19 = 1, lbl_80349588);

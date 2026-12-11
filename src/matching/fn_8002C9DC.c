@@ -4,9 +4,9 @@ typedef struct {
     short delta;
     char pad1[0x2];
     short flags;
-} Obj8002C9DC;
+} BattleEffectHandlerKind37Obj;
 
-extern Obj8002C9DC* battle_members[];
+extern BattleEffectHandlerKind37Obj* battle_members[];
 
 /*
  * Effect handler for kind 37 of battle_effect_handlers, called by
@@ -14,7 +14,7 @@ extern Obj8002C9DC* battle_members[];
  * change in +0xA.
  */
 void battle_effect_handler_kind_37(void* unused, short index) {
-    Obj8002C9DC* obj;
+    BattleEffectHandlerKind37Obj* obj;
 
     (void)unused;
 

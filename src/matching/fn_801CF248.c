@@ -5,17 +5,17 @@ typedef unsigned char u8;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn801CF248Vec {
+typedef struct SceneRenderLayeredPassVec {
     f32 x;
     f32 y;
     f32 z;
-} Fn801CF248Vec;
+} SceneRenderLayeredPassVec;
 
-typedef struct Fn801CF248Map {
+typedef struct SceneRenderLayeredPassMap {
     s32 id_00;
     u8 pad_04[4];
     s8 letter_08;
-} Fn801CF248Map;
+} SceneRenderLayeredPassMap;
 
 extern f32 lbl_8034BD18;
 extern f32 lbl_8034BD1C;
@@ -25,7 +25,7 @@ extern f32 lbl_8034BD34;
 extern f32 lbl_8034BD38;
 extern f32 lbl_8034BD3C;
 extern f32 view_frustum[];
-extern Fn801CF248Map party_route;
+extern SceneRenderLayeredPassMap party_route;
 extern s32 deferred_arena_exists;
 extern s32 deferred_sorting_on;
 extern s32 deferred_depth_key_mode;
@@ -63,7 +63,7 @@ extern void material_set_uses_default_texture(s32 value);
 extern void display_list_close_recording(void);
 extern void display_list_open_recording(void *destination, u32 length, s32 mode);
 extern void display_list_open_first_recording(void *destination, u32 length, s32 mode);
-extern void render_matrix_transform_point(void *matrix, void *input, Fn801CF248Vec *output);
+extern void render_matrix_transform_point(void *matrix, void *input, SceneRenderLayeredPassVec *output);
 extern void render_matrix_push(void);
 extern void light_bank1_to_view_space(void);
 extern void light_bank2_to_view_space(void);
@@ -99,7 +99,7 @@ static inline void fn_801CF248_object_depth_key(u8 *object, s32 category)
 {
     if (deferred_nodes_used < 0x400 && deferred_arena_size > deferred_arena_used && deferred_arena_exists != 0 && deferred_sorting_on != 0) {
         f32 key;
-        Fn801CF248Vec position;
+        SceneRenderLayeredPassVec position;
 
         if (deferred_depth_key_mode == 1) {
             key = 1410055424.0f;

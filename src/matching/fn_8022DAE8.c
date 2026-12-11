@@ -3,45 +3,45 @@ typedef signed int s32;
 typedef unsigned char u8;
 typedef float f32;
 
-typedef struct Fn8022DAE8Vector {
+typedef struct CameraSubmitRequestVector {
     f32 x;
     f32 y;
     f32 z;
-} Fn8022DAE8Vector;
+} CameraSubmitRequestVector;
 
-typedef struct Fn8022DAE8Input {
+typedef struct CameraSubmitRequestInput {
     s16 id;
     s16 type;
     u8 pad_04[0x24];
     s32 field_28;
     u8 pad_2C[0x14];
-} Fn8022DAE8Input;
+} CameraSubmitRequestInput;
 
-typedef struct Fn8022DAE8Current {
+typedef struct CameraSubmitRequestCurrent {
     s32 id;
     s32 type;
-    Fn8022DAE8Vector* position;
+    CameraSubmitRequestVector* position;
     void* context;
     f32 value;
-} Fn8022DAE8Current;
+} CameraSubmitRequestCurrent;
 
-typedef struct Fn8022DAE8State {
+typedef struct CameraSubmitRequestState {
     u8 pad_00[8];
-    Fn8022DAE8Vector* position;
+    CameraSubmitRequestVector* position;
     void* context;
-} Fn8022DAE8State;
+} CameraSubmitRequestState;
 
-extern Fn8022DAE8Input camera_active_request;
-extern Fn8022DAE8Current camera_current_request;
-extern Fn8022DAE8State live_camera;
-extern Fn8022DAE8Vector camera_request_position;
+extern CameraSubmitRequestInput camera_active_request;
+extern CameraSubmitRequestCurrent camera_current_request;
+extern CameraSubmitRequestState live_camera;
+extern CameraSubmitRequestVector camera_request_position;
 extern s32 camera_update_result;
 extern f32 lbl_8034C6E0;
 
 extern void* memcpy(void* destination, const void* source, unsigned int size);
 
-s32 camera_submit_request(Fn8022DAE8Vector* position, void* context,
-                 const Fn8022DAE8Input* input) {
+s32 camera_submit_request(CameraSubmitRequestVector* position, void* context,
+                 const CameraSubmitRequestInput* input) {
     s32 result;
     s32 id;
     s32 type;

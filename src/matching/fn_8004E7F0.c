@@ -109,8 +109,8 @@ extern s32 battle_key_animation_step_two_stream(Animation *animation);
 extern void battle_object_local_to_world(Vec3 *in, Vec3 *out, Node *node);
 extern void battle_vector_copy(const Vec3 *in, Vec3 *out);
 extern void direction_angles_from_a_to_b(Vec3 *out, const Vec3 *a, const Vec3 *b);
-extern void battle_actors_limit_speed_overwrite(s8 id, s32 value);
-extern void battle_actor_stop(s16 id, s32 value);
+extern void battle_characters_set_fade_near_eye(s8 id, s32 value);
+extern void battle_character_unfade(s16 id, s32 value);
 extern void battle_availability_bit_clear_if_inactive(s32 id);
 extern void battle_camera_release_body(u8 kind, void *work);
 extern void arena_free_list0_clone(void *work);
@@ -263,8 +263,8 @@ void battle_camera_path_effect_task(Node *task) {
             direction_angles_from_a_to_b(&work->delta, &work->second, &work->first);
         }
         if (!(battle_state.flags & 0x20000)) {
-            battle_actors_limit_speed_overwrite((s8)work->id, -1);
-            battle_actor_stop(work->id, 0);
+            battle_characters_set_fade_near_eye((s8)work->id, -1);
+            battle_character_unfade(work->id, 0);
             if (work->config->flags & 0x20) {
                 switch (work->config->mode) {
                 case 0:

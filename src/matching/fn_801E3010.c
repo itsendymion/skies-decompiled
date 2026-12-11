@@ -14,7 +14,7 @@ typedef struct VaList {
 #define va_start(arguments, format) \
     ((void)format, __builtin_va_info(&arguments))
 
-typedef struct Fn801E3010Header {
+typedef struct TextAddDebugLineHeader {
     s32 field_00;
     f32 field_04;
     f32 field_08;
@@ -25,25 +25,25 @@ typedef struct Fn801E3010Header {
     f32 field_1C;
     f32 field_20;
     f32 field_24;
-} Fn801E3010Header;
+} TextAddDebugLineHeader;
 
-typedef struct Fn801E3010Node {
-    Fn801E3010Header header;
+typedef struct TextAddDebugLineNode {
+    TextAddDebugLineHeader header;
     s32 state;
-    struct Fn801E3010Node *next;
-} Fn801E3010Node;
+    struct TextAddDebugLineNode *next;
+} TextAddDebugLineNode;
 
 extern int fn_8025CC04(char *string, const char *format, void *arguments);
-extern Fn801E3010Node *text_allocate_record_for_string(const char *text);
-extern Fn801E3010Header text_style;
+extern TextAddDebugLineNode *text_allocate_record_for_string(const char *text);
+extern TextAddDebugLineHeader text_style;
 extern int text_queue_count;
-extern Fn801E3010Node *text_queue_tail;
-extern Fn801E3010Node *text_queue_head;
+extern TextAddDebugLineNode *text_queue_tail;
+extern TextAddDebugLineNode *text_queue_head;
 
-Fn801E3010Node *text_add_debug_line(s16 x, s16 y, const char *format, ...) {
+TextAddDebugLineNode *text_add_debug_line(s16 x, s16 y, const char *format, ...) {
     char buffer[0x100];
     VaList arguments;
-    Fn801E3010Node *node;
+    TextAddDebugLineNode *node;
 
     va_start(arguments, format);
     fn_8025CC04(buffer, format, arguments);

@@ -6,7 +6,7 @@ typedef signed int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn8011BAE8Input {
+typedef struct LightLocusBuildParamsInput {
     u8 pad_00[0x24];
     u32 resource_24;
     u32 resource_28;
@@ -29,23 +29,23 @@ typedef struct Fn8011BAE8Input {
     u32 flag_74;
     f32 value_78;
     u32 flag_7C;
-} Fn8011BAE8Input;
+} LightLocusBuildParamsInput;
 
-typedef struct Fn8011BAE8Holder {
+typedef struct LightLocusBuildParamsHolder {
     u8 pad_00[0x10];
-    Fn8011BAE8Input *input_10;
-} Fn8011BAE8Holder;
+    LightLocusBuildParamsInput *input_10;
+} LightLocusBuildParamsHolder;
 
-typedef struct Fn8011BAE8Owner {
+typedef struct LightLocusBuildParamsOwner {
     u8 pad_000[0x17A];
     u16 value_17A;
     u8 pad_17C[0x1C8 - 0x17C];
-    Fn8011BAE8Holder *holder_1C8;
+    LightLocusBuildParamsHolder *holder_1C8;
     u8 pad_1CC[0x1DC - 0x1CC];
     s32 value_1DC;
-} Fn8011BAE8Owner;
+} LightLocusBuildParamsOwner;
 
-typedef struct Fn8011BAE8Output {
+typedef struct LightLocusBuildParamsOutput {
     u32 flags_00;
     u16 value_04;
     u16 value_06;
@@ -60,7 +60,7 @@ typedef struct Fn8011BAE8Output {
     u8 value_12;
     u8 value_13;
     f32 value_14;
-} Fn8011BAE8Output;
+} LightLocusBuildParamsOutput;
 
 extern const f32 lbl_80349F70;
 
@@ -68,12 +68,12 @@ extern void *actor_find_by_id(u16 value);
 extern void pose_link_start(void *resource, u32 value0, u32 value1,
                        f32 *vector, f32 *converted);
 
-void light_locus_build_params(Fn8011BAE8Owner *owner, Fn8011BAE8Output *out) {
+void light_locus_build_params(LightLocusBuildParamsOwner *owner, LightLocusBuildParamsOutput *out) {
     s16 addend;
     f32 scale;
     f32 vector[3];
     f32 converted[3];
-    Fn8011BAE8Input *input;
+    LightLocusBuildParamsInput *input;
     void *resource;
 
     addend = owner->value_1DC;

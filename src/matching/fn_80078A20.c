@@ -1,12 +1,12 @@
 typedef int s32;
 typedef unsigned char u8;
 
-typedef struct Fn80078A20State {
+typedef struct BattleLogMessageSubmitForCategoryState {
     u8 pad_00[0x0A];
     u8 field_0A;
-} Fn80078A20State;
+} BattleLogMessageSubmitForCategoryState;
 
-extern Fn80078A20State *battle_log_message;
+extern BattleLogMessageSubmitForCategoryState *battle_log_message;
 extern u8 enemy_moves[];
 extern u8 magic_records[];
 extern u8 item_records[];

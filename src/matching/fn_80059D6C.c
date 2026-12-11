@@ -5,8 +5,8 @@ typedef signed short s16;
 typedef unsigned int u32;
 
 typedef struct { float x, y, z; } Vec3;
-typedef struct Fn80059D6CState Fn80059D6CState;
-typedef struct Fn80059D6CConfig Fn80059D6CConfig;
+typedef struct BattleAttachedEffectTaskState BattleAttachedEffectTaskState;
+typedef struct BattleAttachedEffectTaskConfig BattleAttachedEffectTaskConfig;
 
 typedef struct { u32 pad_00; u32 count_04; } Auxiliary;
 
@@ -25,7 +25,7 @@ typedef struct {
     u8 pad_40[4];
     u8 output_44;
     u8 pad_45[7];
-    Fn80059D6CState *state_4C;
+    BattleAttachedEffectTaskState *state_4C;
     void *resource_50;
     int marker_54;
 } Payload;
@@ -64,7 +64,7 @@ typedef struct {
 } OuterPayload;
 typedef struct { u8 pad_00[0x10]; NestedFlags *nested_10; u8 pad_14[0x10]; OuterPayload *payload_24; } Owner;
 
-struct Fn80059D6CState {
+struct BattleAttachedEffectTaskState {
     s16 frame_00;
     s16 gate_count_02;
     Owner *owner_04;
@@ -86,10 +86,10 @@ struct Fn80059D6CState {
     Vec3 working_54;
     u8 pad_60[4];
     int latch_64;
-    Fn80059D6CConfig *config_68;
+    BattleAttachedEffectTaskConfig *config_68;
 };
 
-struct Fn80059D6CConfig {
+struct BattleAttachedEffectTaskConfig {
     u8 pad_000[0x10];
     u32 flags_010;
     s16 start_014;
@@ -158,7 +158,7 @@ extern void arena_free_list0_clone(void *);
 
 void battle_attached_effect_task(Task *task) {
     Payload *payload = task->payload_24;
-    Fn80059D6CState *state;
+    BattleAttachedEffectTaskState *state;
     OuterState *outer;
     int gate = 1;
     float render_progress;

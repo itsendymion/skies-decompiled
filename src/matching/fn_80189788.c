@@ -1,7 +1,7 @@
 typedef unsigned char u8;
 typedef unsigned int u32;
 
-typedef struct Fn80189788Object {
+typedef struct CommandListSetupOneEntryStateObject {
     float field_00;
     float field_04;
     u32 field_08;
@@ -14,7 +14,7 @@ typedef struct Fn80189788Object {
     float *field_24;
     u8 pad_28[0x1C];
     u32 field_44;
-} Fn80189788Object;
+} CommandListSetupOneEntryStateObject;
 
 extern const float lbl_8034B334;
 extern const float lbl_8034B31C;
@@ -22,10 +22,10 @@ extern const float lbl_8034B320;
 extern const float lbl_8034B340;
 extern void *field_menu_sprites2;
 extern void *sprite_file_find_group(void *owner, u32 size);
-extern void menu_draw_state_allocate_layers(Fn80189788Object *object, u32 arg1, u32 arg2,
+extern void menu_draw_state_allocate_layers(CommandListSetupOneEntryStateObject *object, u32 arg1, u32 arg2,
                         u32 arg3);
 
-void command_list_setup_one_entry_state(void *unused, Fn80189788Object *object, float value)
+void command_list_setup_one_entry_state(void *unused, CommandListSetupOneEntryStateObject *object, float value)
 {
     void *resource;
 

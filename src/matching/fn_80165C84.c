@@ -1,8 +1,8 @@
 typedef unsigned int u32;
 
-typedef struct Fn80165C84Object Fn80165C84Object;
+typedef struct SplinePathFreeObject SplinePathFreeObject;
 
-struct Fn80165C84Object {
+struct SplinePathFreeObject {
     u32 count;
     void *field_04;
     void *field_08;
@@ -12,7 +12,7 @@ struct Fn80165C84Object {
 
 extern void arena_free_list0(void *resource);
 
-void spline_path_free(Fn80165C84Object *object)
+void spline_path_free(SplinePathFreeObject *object)
 {
     u32 index;
 

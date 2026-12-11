@@ -3,7 +3,7 @@ typedef signed int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn80133900Arg {
+typedef struct ShipResultsPanelDrawArg {
     void *list;
     f32 field04;
     f32 field08;
@@ -11,42 +11,42 @@ typedef struct Fn80133900Arg {
     u32 mode;
     f32 field14;
     f32 field18;
-} Fn80133900Arg;
+} ShipResultsPanelDrawArg;
 
-typedef struct Fn80133900Child {
+typedef struct ShipResultsPanelDrawChild {
     u8 pad00[4];
     f32 base_04;
     u8 pad08[4];
     f32 height_0C;
     u8 pad10[4];
     u32 color_14;
-} Fn80133900Child;
+} ShipResultsPanelDrawChild;
 
-typedef struct Fn80133900Object {
+typedef struct ShipResultsPanelDrawObject {
     u8 pad00[4];
-    Fn80133900Child *child_04;
-} Fn80133900Object;
+    ShipResultsPanelDrawChild *child_04;
+} ShipResultsPanelDrawObject;
 
-typedef struct Fn80133900Record {
-    Fn80133900Object *object;
-} Fn80133900Record;
+typedef struct ShipResultsPanelDrawRecord {
+    ShipResultsPanelDrawObject *object;
+} ShipResultsPanelDrawRecord;
 
-typedef struct Fn80133900Progress {
+typedef struct ShipResultsPanelDrawProgress {
     u8 pad00[0x10];
     s32 current_10;
     s32 total_14;
-} Fn80133900Progress;
+} ShipResultsPanelDrawProgress;
 
-typedef struct Fn80133900State {
+typedef struct ShipResultsPanelDrawState {
     u8 pad00[0x24];
-    Fn80133900Progress *progress_24;
-    Fn80133900Record *records_28;
-} Fn80133900State;
+    ShipResultsPanelDrawProgress *progress_24;
+    ShipResultsPanelDrawRecord *records_28;
+} ShipResultsPanelDrawState;
 
-extern Fn80133900State *ship_menu_panel;
+extern ShipResultsPanelDrawState *ship_menu_panel;
 
 extern void packed_colour_scale_bytes(u32 color, u8 *bytes, f32 rgb, f32 alpha);
-extern void ship_draw_sprite_group_context_f4(Fn80133900Arg *arg);
+extern void ship_draw_sprite_group_context_f4(ShipResultsPanelDrawArg *arg);
 
 static inline u32 fn_80133900_pack(const u8 *bytes)
 {
@@ -56,9 +56,9 @@ static inline u32 fn_80133900_pack(const u8 *bytes)
 void ship_results_panel_draw(void)
 {
     u8 bytes[4];
-    Fn80133900Arg arg;
-    Fn80133900Object *object;
-    Fn80133900Progress *progress;
+    ShipResultsPanelDrawArg arg;
+    ShipResultsPanelDrawObject *object;
+    ShipResultsPanelDrawProgress *progress;
     f32 ratio;
     s32 offset;
     s32 i;
@@ -78,7 +78,7 @@ void ship_results_panel_draw(void)
             arg.list = *(void **)((u8 *)ship_menu_panel->records_28 + offset);
             object = arg.list;
             object->child_04->height_0C = 80.0f * ratio + object->child_04->base_04;
-            packed_colour_scale_bytes(((Fn80133900Object *)arg.list)->child_04->color_14, bytes, 1.0f, 1.0f);
+            packed_colour_scale_bytes(((ShipResultsPanelDrawObject *)arg.list)->child_04->color_14, bytes, 1.0f, 1.0f);
             if (ratio > 0.5f) {
                 bytes[0] = 0xFA;
                 bytes[3] = 0x20;
@@ -90,7 +90,7 @@ void ship_results_panel_draw(void)
                 bytes[1] = (s32)(30.0f * (1.0f - 2.0f * ratio)) + 0xDC;
                 bytes[2] = 0xC8 - (s32)(168.0f * (1.0f - 2.0f * ratio));
             }
-            ((Fn80133900Object *)arg.list)->child_04->color_14 = fn_80133900_pack(bytes);
+            ((ShipResultsPanelDrawObject *)arg.list)->child_04->color_14 = fn_80133900_pack(bytes);
             arg.field04 = 0.0001f * (f32)i + -1.3f;
             arg.field08 = 1.0f;
             arg.flags = 0;

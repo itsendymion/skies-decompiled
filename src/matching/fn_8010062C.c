@@ -5,13 +5,13 @@ typedef unsigned char u8;
 typedef struct {
     u32 count;
     u8* entries;
-} Fn8010062CTable;
+} FieldRecordFindIdTable;
 
 #pragma scheduling off
 
 /* Finds the map entry whose +0x00 id equals (u16)key: tries entries[key]
    first, then a linear search. Only runs when key < count. */
-void* field_record_find_id(Fn8010062CTable* table, u32 key) {
+void* field_record_find_id(FieldRecordFindIdTable* table, u32 key) {
     s32 count = table->count;
     u32 target = (unsigned short)key;
 

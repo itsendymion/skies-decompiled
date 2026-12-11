@@ -4,14 +4,14 @@
 
 #include "audio_stream_request.h"
 
-typedef struct Fn80218DDCStream Fn80218DDCStream;
+typedef struct AudioStreamPumpQueueStream AudioStreamPumpQueueStream;
 
-struct Fn80218DDCStream {
+struct AudioStreamPumpQueueStream {
     u8 used_00;
     u8 pad_01[3];
     u32 id_04;
-    Fn80218DDCStream *partner_08;
-    Fn80218DDCStream *partner_0C;
+    AudioStreamPumpQueueStream *partner_08;
+    AudioStreamPumpQueueStream *partner_0C;
     void *owner_10;
     u8 first_14;
     u8 second_15;
@@ -24,18 +24,18 @@ struct Fn80218DDCStream {
     s32 release_7C;
 };
 
-typedef struct Fn80218DDCPool {
-    Fn80218DDCStream slots_00[4];
+typedef struct AudioStreamPumpQueuePool {
+    AudioStreamPumpQueueStream slots_00[4];
     u32 next_200;
     BOOL saved_interrupts_204;
     u32 lock_depth_208;
-} Fn80218DDCPool;
+} AudioStreamPumpQueuePool;
 
-typedef struct Fn80218DDCCounter {
+typedef struct AudioStreamPumpQueueCounter {
     u8 pad_00[4];
     s32 count_04;
     u8 pad_08[0x24];
-} Fn80218DDCCounter;
+} AudioStreamPumpQueueCounter;
 
 /* The stream module's private state, held together in one section base by
  * retail (translation-unit-local objects). This function touches the slot
@@ -45,7 +45,7 @@ static char audio_stream_right_names[2][0x20];
 static char lbl_80314900[2][0x20];
 static AudioStreamRequest audio_stream_requests[2];
 static u8 lbl_80314A00[2][0xC0];
-static Fn80218DDCPool audio_stream_pool;
+static AudioStreamPumpQueuePool audio_stream_pool;
 static u8 lbl_80314D8C[0xC4];
 static u8 lbl_80314E50[0x1E0];
 static u8 sound_effect_slots[0x78];
@@ -55,7 +55,7 @@ static u8 sound_tracks[0x294];
 static u8 lbl_803153B4[0x80];
 static u8 music_request_set_aside[0x28];
 static u8 music_request_pending[0x28];
-static Fn80218DDCCounter music_request_current;
+static AudioStreamPumpQueueCounter music_request_current;
 
 /* Matching-only emission-order aid: the retail unit lays its objects out in
  * this order because earlier functions of the unit touch them first; the
@@ -116,14 +116,14 @@ extern s32 sound_track_release(s32 mode);
 extern void fn_802717C4(u32 handle);
 extern void fn_8026FED4(u32 handle, u8 volume, u8 pan, u8 surround, u8 aux_a, u8 aux_b);
 
-static inline void lock_pool(Fn80218DDCPool *pool)
+static inline void lock_pool(AudioStreamPumpQueuePool *pool)
 {
     if (pool->lock_depth_208++ == 0) {
         audio_stream_pool.saved_interrupts_204 = OSDisableInterrupts();
     }
 }
 
-static inline void unlock_pool(Fn80218DDCPool *pool)
+static inline void unlock_pool(AudioStreamPumpQueuePool *pool)
 {
     if (pool->lock_depth_208 != 0) {
         if (--pool->lock_depth_208 == 0) {
@@ -144,7 +144,7 @@ static inline u32 find_stream(u32 id)
     return 0xFFFFFFFF;
 }
 
-static inline void stop_stream(Fn80218DDCStream *stream)
+static inline void stop_stream(AudioStreamPumpQueueStream *stream)
 {
     if (stream->used_00 != 0 && stream->stopped_74 == 0) {
         fn_8026FED4(stream->handle_54, 0, stream->second_15, 0, 0, 0);

@@ -3,23 +3,23 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
 
-typedef struct Fn80219B7CHeader {
+typedef struct SoundBankCompleteLoadHeader {
     u16 first_00;
     u16 second_02;
     u16 third_04;
-} Fn80219B7CHeader;
+} SoundBankCompleteLoadHeader;
 
-typedef struct Fn80219B7CLoader {
-    Fn80219B7CHeader *header_00;
+typedef struct SoundBankCompleteLoadLoader {
+    SoundBankCompleteLoadHeader *header_00;
     void *buffer_04;
     s32 id_08;
     s32 kind_0C;
     s32 serial_10;
     u8 pad_14[0x20];
     s32 flags_34;
-} Fn80219B7CLoader;
+} SoundBankCompleteLoadLoader;
 
-extern Fn80219B7CLoader *sound_track_loading;
+extern SoundBankCompleteLoadLoader *sound_track_loading;
 extern s32 sound_track_loaded_count;
 extern int heap_current_index;
 
@@ -29,7 +29,7 @@ extern void fn_8027B758(u8 *entry, u16 id, void *buffer, u8 *third, u8 *first);
 
 s32 sound_bank_complete_load(void)
 {
-    Fn80219B7CLoader *loader;
+    SoundBankCompleteLoadLoader *loader;
     u8 *header;
     u8 *first;
     u8 *entry;

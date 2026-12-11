@@ -1,25 +1,25 @@
 typedef unsigned char u8;
 typedef unsigned int u32;
 
-typedef struct Fn8002FF70Node Fn8002FF70Node;
+typedef struct BattleDeferredQueueRunNode BattleDeferredQueueRunNode;
 typedef void (*Fn8002FF70Callback)(void *argument);
 
-struct Fn8002FF70Node {
+struct BattleDeferredQueueRunNode {
     Fn8002FF70Callback callback;
     void *argument;
-    Fn8002FF70Node *previous;
-    Fn8002FF70Node *next;
+    BattleDeferredQueueRunNode *previous;
+    BattleDeferredQueueRunNode *next;
     u32 flags;
 };
 
-typedef struct Fn8002FF70Globals {
+typedef struct BattleDeferredQueueRunGlobals {
     u8 pad_00[0x6C];
     u32 flags_6C;
     u8 pad_70[0x54];
-    Fn8002FF70Node *head_C4;
-} Fn8002FF70Globals;
+    BattleDeferredQueueRunNode *head_C4;
+} BattleDeferredQueueRunGlobals;
 
-extern Fn8002FF70Globals battle_state;
+extern BattleDeferredQueueRunGlobals battle_state;
 extern int battle_two_pass_state[];
 extern int current_battle_phase;
 
@@ -31,10 +31,10 @@ extern void arena_free_list0_clone(void *allocation);
 extern void battle_rumble_packet_flush(void);
 
 void battle_deferred_queue_run(void) {
-    Fn8002FF70Node *node;
-    Fn8002FF70Node *second;
-    Fn8002FF70Node *third;
-    Fn8002FF70Node *first;
+    BattleDeferredQueueRunNode *node;
+    BattleDeferredQueueRunNode *second;
+    BattleDeferredQueueRunNode *third;
+    BattleDeferredQueueRunNode *first;
 
     node = battle_state.head_C4;
     while (node != 0) {
@@ -77,7 +77,7 @@ void battle_deferred_queue_run(void) {
 
     node = battle_state.head_C4;
     while (node != 0) {
-        Fn8002FF70Node *current = node;
+        BattleDeferredQueueRunNode *current = node;
         node = node->next;
         arena_free_list0_clone(current);
     }

@@ -67,7 +67,7 @@ extern void battle_vector_copy(Vec3 *, Vec3 *), battle_vector_add(Vec3 *, Vec3 *
     battle_vector_copy_words(Vec3 *, Vec3 *);
 extern void battle_character_scaled_position(Vec3 *, int, float, float), battle_character_last_node_position(Object *, Vec3 *);
 extern void battle_vector_subtract(Vec3 *, Vec3 *, Vec3 *), direction_angles_from_a_to_b(Vec3 *, Vec3 *, Vec3 *);
-extern void battle_actors_limit_speed_overwrite(s8, int), battle_actor_stop(int, int), battle_status_window_show_or_hide_gated(s8, int),
+extern void battle_characters_set_fade_near_eye(s8, int), battle_character_unfade(int, int), battle_status_window_show_or_hide_gated(s8, int),
     battle_status_window_set_step_gated(s8, int);
 static inline int special_type(s16 type) {
     switch (type) {
@@ -121,19 +121,19 @@ void battle_camera_action_glide_to_target(Body *body) {
         }
         direction_angles_from_a_to_b(&body->direction, &body->rotation, &body->position);
         body->countdown = body->action->wait;
-        battle_actors_limit_speed_overwrite(actor->id, -1);
+        battle_characters_set_fade_near_eye(actor->id, -1);
         body->phase = 1;
     case 1:
         if (body->countdown) {
             body->countdown--;
-            battle_actors_limit_speed_overwrite(actor->id, -1);
-            battle_actor_stop(actor->id, 0);
+            battle_characters_set_fade_near_eye(actor->id, -1);
+            battle_character_unfade(actor->id, 0);
             battle_status_window_show_or_hide_gated(actor->id, 0);
         } else {
             body->countdown = body->action->duration;
-            battle_actors_limit_speed_overwrite(actor->id, actor->other.raw);
-            battle_actor_stop(actor->id, 0);
-            battle_actor_stop(actor->other.kind, 0);
+            battle_characters_set_fade_near_eye(actor->id, actor->other.raw);
+            battle_character_unfade(actor->id, 0);
+            battle_character_unfade(actor->other.kind, 0);
             body->phase = 2;
             if (special_type(actor->type))
                 battle_status_window_show_or_hide_gated(actor->id, 1);
@@ -142,17 +142,17 @@ void battle_camera_action_glide_to_target(Body *body) {
         break;
     case 2:
         if (body->countdown) {
-            battle_actors_limit_speed_overwrite(actor->id, actor->other.raw);
-            battle_actor_stop(actor->id, 0);
-            battle_actor_stop(actor->other.kind, 1);
+            battle_characters_set_fade_near_eye(actor->id, actor->other.raw);
+            battle_character_unfade(actor->id, 0);
+            battle_character_unfade(actor->other.kind, 1);
             battle_vector_add(&body->position_step, &body->position);
             battle_vector_add(&body->rotation_step, &body->rotation);
             direction_angles_from_a_to_b(&body->direction, &body->rotation, &body->position);
             body->countdown--;
         } else {
-            battle_actors_limit_speed_overwrite(actor->id, actor->other.raw);
-            battle_actor_stop(actor->id, 0);
-            battle_actor_stop(actor->other.kind, 1);
+            battle_characters_set_fade_near_eye(actor->id, actor->other.raw);
+            battle_character_unfade(actor->id, 0);
+            battle_character_unfade(actor->other.kind, 1);
             if (!(body->action->flags & 0x10000000) && special_type(actor->type))
                 battle_status_window_show_or_hide_gated(actor->other.kind, 1);
         }

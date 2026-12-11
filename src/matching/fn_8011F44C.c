@@ -2,14 +2,14 @@ typedef unsigned int u32;
 typedef int s32;
 typedef float f32;
 
-typedef struct Fn8011F44CChild {
+typedef struct DiscoveryStepChildScaleChild {
     unsigned char pad_00[0x50];
     f32 value_50;
     f32 value_54;
     f32 value_58;
-} Fn8011F44CChild;
+} DiscoveryStepChildScaleChild;
 
-typedef struct Fn8011F44CState {
+typedef struct DiscoveryStepChildScaleState {
     u32 flags_00;
     unsigned char pad_04[4];
     s32 frame_08;
@@ -18,8 +18,8 @@ typedef struct Fn8011F44CState {
     unsigned char pad_14[0x14];
     void *resource_28;
     unsigned char pad_2C[0x14];
-    Fn8011F44CChild *child_40;
-} Fn8011F44CState;
+    DiscoveryStepChildScaleChild *child_40;
+} DiscoveryStepChildScaleState;
 
 extern f32 lbl_8034A038;
 extern f32 lbl_8034A044;
@@ -27,9 +27,9 @@ extern f32 lbl_8034A058;
 extern f32 lbl_8034A05C;
 extern void bspline_value_1d(void *resource, s32 mode, s32 channel, f32 *result, f32 frame);
 
-void discovery_step_child_scale(Fn8011F44CState *state)
+void discovery_step_child_scale(DiscoveryStepChildScaleState *state)
 {
-    Fn8011F44CChild *child;
+    DiscoveryStepChildScaleChild *child;
     f32 progress;
     f32 sample;
     f32 value;

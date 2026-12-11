@@ -1,12 +1,12 @@
-typedef struct Fn80022AACState {
+typedef struct BattleMenuIconCreateTaskState {
     unsigned char pad[0x24];
     void* field_24;
-} Fn80022AACState;
+} BattleMenuIconCreateTaskState;
 
 extern void* task_layer4;
-extern Fn80022AACState* battle_menu_icon_task_ptr;
+extern BattleMenuIconCreateTaskState* battle_menu_icon_task_ptr;
 
-Fn80022AACState* task_set_task(void* arg0, void (*arg1)(void*));
+BattleMenuIconCreateTaskState* task_set_task(void* arg0, void (*arg1)(void*));
 void* arena_allocate_tracked(int size);
 void battle_menu_icon_task(void* arg0);
 

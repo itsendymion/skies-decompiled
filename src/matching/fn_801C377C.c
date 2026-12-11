@@ -2,7 +2,7 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef float f32;
 
-typedef struct Fn801C377CInterpolator {
+typedef struct PanelRecordStartTransitionInterpolator {
     f32 origin;
     f32 currentX;
     f32 currentY;
@@ -25,11 +25,11 @@ typedef struct Fn801C377CInterpolator {
     u16 elapsed;
     u16 easing;
     u16 targetId;
-} Fn801C377CInterpolator;
+} PanelRecordStartTransitionInterpolator;
 
 extern const f32 lbl_8034BBA8;
 
-void panel_record_start_transition(Fn801C377CInterpolator *interpolator, u16 duration,
+void panel_record_start_transition(PanelRecordStartTransitionInterpolator *interpolator, u16 duration,
                  u16 targetId, f32 target) {
     interpolator->targetY = interpolator->currentY;
     interpolator->stepY = lbl_8034BBA8;

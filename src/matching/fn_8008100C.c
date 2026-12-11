@@ -2,13 +2,13 @@ typedef unsigned char u8;
 typedef signed char s8;
 typedef signed int s32;
 
-typedef struct Fn8008100CSlot {
+typedef struct BattleTargetIsSelectableSlot {
     u8 pad_00[0x04];
     s8 kind_04;
     u8 pad_05[0x1B];
-} Fn8008100CSlot;
+} BattleTargetIsSelectableSlot;
 
-extern Fn8008100CSlot battle_command_records[];
+extern BattleTargetIsSelectableSlot battle_command_records[];
 extern s8 acting_battle_slot;
 
 extern u8 battle_move_targeting_code(s32 index);

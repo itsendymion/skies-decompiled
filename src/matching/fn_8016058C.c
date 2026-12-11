@@ -5,16 +5,16 @@ typedef unsigned int u32;
 typedef unsigned char u8;
 typedef float f32;
 
-typedef struct Fn8016058CRecord {
+typedef struct ScriptPathSnapGroundRecord {
     f32 value_00;
     f32 value_04;
     f32 value_08;
     u8 pad_0C[0x1C];
     s32 selector_28;
     u8 pad_2C[4];
-} Fn8016058CRecord;
+} ScriptPathSnapGroundRecord;
 
-typedef struct Fn8016058CResource {
+typedef struct ScriptPathSnapGroundResource {
     u8 pad_00[0x24];
     s16 field_24;
     s16 field_26;
@@ -23,36 +23,36 @@ typedef struct Fn8016058CResource {
     s16 field_2C;
     s16 field_2E;
     u16 field_30;
-} Fn8016058CResource;
+} ScriptPathSnapGroundResource;
 
-typedef struct Fn8016058CState {
+typedef struct ScriptPathSnapGroundState {
     u8 pad_00[0x38];
     f32 value_38;
     f32 value_3C;
     f32 value_40;
     u8 pad_44[0x174];
-    Fn8016058CResource *resource_1B8;
-} Fn8016058CState;
+    ScriptPathSnapGroundResource *resource_1B8;
+} ScriptPathSnapGroundState;
 
-typedef struct Fn8016058CQuery {
+typedef struct ScriptPathSnapGroundQuery {
     f32 value_00;
     f32 value_04;
     f32 value_08;
     f32 result_0C;
     s16 valid_10;
-} Fn8016058CQuery;
+} ScriptPathSnapGroundQuery;
 
 __declspec(section ".sdata2") extern const f32 lbl_8034AA9C;
 
-extern void ground_probe_state_init(s32 first, u16 second, Fn8016058CResource *resource);
-extern int ground_floor_named_mesh(f32 *context, Fn8016058CResource *resource,
+extern void ground_probe_state_init(s32 first, u16 second, ScriptPathSnapGroundResource *resource);
+extern int ground_floor_named_mesh(f32 *context, ScriptPathSnapGroundResource *resource,
                        s32 limit, u16 selector);
-extern int ground_heights_below(u32 selector, Fn8016058CQuery *query, s32 count);
+extern int ground_heights_below(u32 selector, ScriptPathSnapGroundQuery *query, s32 count);
 
-void script_path_snap_ground(s32 count, Fn8016058CRecord *records,
-                 Fn8016058CState *state) {
-    Fn8016058CRecord *record;
-    Fn8016058CState *owner;
+void script_path_snap_ground(s32 count, ScriptPathSnapGroundRecord *records,
+                 ScriptPathSnapGroundState *state) {
+    ScriptPathSnapGroundRecord *record;
+    ScriptPathSnapGroundState *owner;
     s32 index;
     u16 resource_value;
     s32 has_resource;
@@ -60,7 +60,7 @@ void script_path_snap_ground(s32 count, Fn8016058CRecord *records,
     u16 saved_field;
     f32 fallback_value;
     f32 context[3];
-    Fn8016058CQuery query;
+    ScriptPathSnapGroundQuery query;
 
     has_resource = 0;
     index = 0;

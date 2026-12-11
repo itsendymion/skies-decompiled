@@ -2,17 +2,17 @@ typedef unsigned char u8;
 typedef signed short s16;
 typedef signed int s32;
 
-typedef struct Fn801F6FC8Entry {
+typedef struct ScriptSlotReserveEntry {
     s32 active;
     s32 identifier;
-} Fn801F6FC8Entry;
+} ScriptSlotReserveEntry;
 
-typedef struct Fn801F6FC8Global {
+typedef struct ScriptSlotReserveGlobal {
     u8 pad_00[0x18];
-    Fn801F6FC8Entry slots[0x100];
-} Fn801F6FC8Global;
+    ScriptSlotReserveEntry slots[0x100];
+} ScriptSlotReserveGlobal;
 
-extern Fn801F6FC8Global field_script_state;
+extern ScriptSlotReserveGlobal field_script_state;
 
 s16 script_slot_reserve(s32 identifier)
 {

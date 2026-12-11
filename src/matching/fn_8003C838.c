@@ -3,42 +3,42 @@ typedef unsigned int u32;
 typedef struct {
     char pad0[0xC];
     void *unkC;
-} fn_8003C838_arg0;
+} BattleCommandCallEffectStartArg0;
 
 typedef struct {
     char pad0[0x4C];
     void *unk4C;
-} fn_8003C838_inner;
+} BattleCommandCallEffectStartInner;
 
 typedef struct {
     char pad0[0x24];
-    fn_8003C838_inner *unk24;
-} fn_8003C838_arg1;
+    BattleCommandCallEffectStartInner *unk24;
+} BattleCommandCallEffectStartArg1;
 
 typedef struct {
     char pad0[0x1C4];
     int unk1C4;
-} fn_8003C838_globals;
+} BattleCommandCallEffectStartGlobals;
 
 typedef struct {
     char pad0[0x4];
-    fn_8003C838_arg1 *unk4;
+    BattleCommandCallEffectStartArg1 *unk4;
     void *unk8;
-} fn_8003C838_payload;
+} BattleCommandCallEffectStartPayload;
 
 typedef struct {
     char pad0[0x24];
-    fn_8003C838_payload *unk24;
-} fn_8003C838_node;
+    BattleCommandCallEffectStartPayload *unk24;
+} BattleCommandCallEffectStartNode;
 
 extern void *task_layer4;
-extern fn_8003C838_globals battle_state;
+extern BattleCommandCallEffectStartGlobals battle_state;
 extern char battle_task_null_message[];
 extern char battle_task_misaligned_message[];
 
 extern int battle_command_params_apply_to_actor(void *arg0, void *arg1);
 extern void battle_command_timed_actor_selection_task(void);
-extern fn_8003C838_node *task_set_task(void *arg0, void (*arg1)(void));
+extern BattleCommandCallEffectStartNode *task_set_task(void *arg0, void (*arg1)(void));
 extern void debug_print_compiled_out(char *fmt, ...);
 extern void arena_allocate_filled(void *arg0, int arg1, int arg2);
 
@@ -48,13 +48,13 @@ extern void arena_allocate_filled(void *arg0, int arg1, int arg2);
  * battle_command_timed_actor_selection_task task (actor selection) with a zeroed payload.
  * Returns 1 on spawn, 0 on rejection.
  */
-int battle_command_call_effect_start(fn_8003C838_arg0 *arg0, fn_8003C838_arg1 *arg1) {
+int battle_command_call_effect_start(BattleCommandCallEffectStartArg0 *arg0, BattleCommandCallEffectStartArg1 *arg1) {
     void *unk4C = arg1->unk24->unk4C;
     void *unkC = arg0->unkC;
 
     /* Only spawn when the resource applies to the context state record. */
     if (battle_command_params_apply_to_actor(unkC, unk4C) != 0) {
-        fn_8003C838_node *node = task_set_task(task_layer4, battle_command_timed_actor_selection_task);
+        BattleCommandCallEffectStartNode *node = task_set_task(task_layer4, battle_command_timed_actor_selection_task);
         if (node == 0) {
             /* "Error: tasSetTask" -- logged only; execution continues. */
             debug_print_compiled_out(battle_task_null_message);
@@ -69,7 +69,7 @@ int battle_command_call_effect_start(fn_8003C838_arg0 *arg0, fn_8003C838_arg1 *a
         battle_state.unk1C4++;
         arena_allocate_filled(&node->unk24, 0xC, 0);
         {
-            fn_8003C838_payload *payload = node->unk24;
+            BattleCommandCallEffectStartPayload *payload = node->unk24;
             payload->unk8 = unkC;
             payload->unk4 = arg1;
         }

@@ -2,19 +2,19 @@ typedef unsigned char u8;
 typedef signed short s16;
 typedef signed int s32;
 
-typedef struct Fn80126E24Basis {
+typedef struct ShipPositionsWithin10ThenSampleBasis {
     float field_00;
     float field_04;
     float field_08;
     s32 field_0C[3];
     u8 field_18[0x0C];
-} Fn80126E24Basis;
+} ShipPositionsWithin10ThenSampleBasis;
 
-extern void ship_lane_table_sample(Fn80126E24Basis *out, s32 mode, float angle);
+extern void ship_lane_table_sample(ShipPositionsWithin10ThenSampleBasis *out, s32 mode, float angle);
 
 s32 ship_positions_within_10_then_sample(void *unused, float first_angle, float second_angle) {
-    Fn80126E24Basis first;
-    Fn80126E24Basis second;
+    ShipPositionsWithin10ThenSampleBasis first;
+    ShipPositionsWithin10ThenSampleBasis second;
 
     ship_lane_table_sample(&first, 1, first_angle);
     ship_lane_table_sample(&second, 1, second_angle);

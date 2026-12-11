@@ -2,17 +2,17 @@ typedef signed short s16;
 typedef signed int s32;
 typedef float f32;
 
-typedef struct Fn80150EF8Input {
+typedef struct ShipAutoCameraCommandValueInput {
     char pad_00[0x24];
     s16 index_24;
     s16 index_26;
-} Fn80150EF8Input;
+} ShipAutoCameraCommandValueInput;
 
-typedef struct Fn80150EF8Record {
+typedef struct ShipAutoCameraCommandValueRecord {
     char pad_000[0xC];
     s32 active_0C;
     char pad_010[0x214 - 0x10];
-} Fn80150EF8Record;
+} ShipAutoCameraCommandValueRecord;
 
 extern char ship_camera_command_error[];
 extern char ship_camera_value_error[];
@@ -25,7 +25,7 @@ extern s32 game_rand(void);
  * (0x1A04), selection mode (0x1A08), selection index (0x1A0C) and selected
  * value (0x1A10).  Entry word 4 is the selection mode, words 5..12 the values.
  */
-s32 ship_auto_camera_command_value(s32 *state, s32 command, Fn80150EF8Input *input)
+s32 ship_auto_camera_command_value(s32 *state, s32 command, ShipAutoCameraCommandValueInput *input)
 {
     s32 index = 0;
     s32 *entry;
@@ -82,7 +82,7 @@ s32 ship_auto_camera_command_value(s32 *state, s32 command, Fn80150EF8Input *inp
     state[0x682] = entry[4];
     state[0x683] = index;
     if (value != 0 &&
-        ((Fn80150EF8Record *)(void *)state[0])[value].active_0C == 0) {
+        ((ShipAutoCameraCommandValueRecord *)(void *)state[0])[value].active_0C == 0) {
         ship_diagnostic_format(ship_camera_value_error, value);
         return 0;
     }

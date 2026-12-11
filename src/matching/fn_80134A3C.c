@@ -4,7 +4,7 @@ typedef signed int s32;
 typedef unsigned char u8;
 typedef unsigned int u32;
 
-typedef struct Fn80134A3CPart {
+typedef struct ShipRecordInitFromTemplatePart {
     u8 raw_00[0x12];
     s16 level_12;
     s8 kind_14;
@@ -17,9 +17,9 @@ typedef struct Fn80134A3CPart {
     s8 flag_1F;
     s8 flag_20;
     u8 pad_21;
-} Fn80134A3CPart;
+} ShipRecordInitFromTemplatePart;
 
-typedef struct Fn80134A3CCard {
+typedef struct ShipRecordInitFromTemplateCard {
     u8 raw_00[0x11];
     s8 id_11;
     u8 pad_12[2];
@@ -46,14 +46,14 @@ typedef struct Fn80134A3CCard {
     s16 extra_4A[7];
     s32 exp_58;
     s32 next_5C;
-    Fn80134A3CPart parts_60[5];
-} Fn80134A3CCard;
+    ShipRecordInitFromTemplatePart parts_60[5];
+} ShipRecordInitFromTemplateCard;
 
-typedef struct Fn80134A3CSourcePart {
+typedef struct ShipRecordInitFromTemplateSourcePart {
     u8 raw_00[0x0A];
-} Fn80134A3CSourcePart;
+} ShipRecordInitFromTemplateSourcePart;
 
-typedef struct Fn80134A3CSource {
+typedef struct ShipRecordInitFromTemplateSource {
     u8 raw_00[0x14];
     s32 hp_14;
     s16 luck_18;
@@ -68,24 +68,24 @@ typedef struct Fn80134A3CSource {
     s16 stat_2A;
     s16 stat_2C;
     s16 stat_2E;
-    Fn80134A3CSourcePart parts_30[4];
+    ShipRecordInitFromTemplateSourcePart parts_30[4];
     u8 pad_58[0x20];
-} Fn80134A3CSource;
+} ShipRecordInitFromTemplateSource;
 
-typedef struct Fn80134A3CTable {
+typedef struct ShipRecordInitFromTemplateTable {
     const u8 *entries_00[4];
-} Fn80134A3CTable;
+} ShipRecordInitFromTemplateTable;
 
 /* Ship template table (.rodata; const as in accepted ship_apply_slot_score). */
-extern const Fn80134A3CSource ship_templates[];
-extern Fn80134A3CTable ship_record_part_tables[];
+extern const ShipRecordInitFromTemplateSource ship_templates[];
+extern ShipRecordInitFromTemplateTable ship_record_part_tables[];
 
 extern s32 ship_stats_table_id_valid(s32 id);
 extern void *words_copy_block(void *destination, const void *source, u32 size);
-extern void ship_descriptor_init(Fn80134A3CPart *part, const Fn80134A3CSourcePart *source, const u8 *text);
+extern void ship_descriptor_init(ShipRecordInitFromTemplatePart *part, const ShipRecordInitFromTemplateSourcePart *source, const u8 *text);
 extern void *memset(void *destination, int value, u32 size);
 
-static inline void clear_part(Fn80134A3CPart *part)
+static inline void clear_part(ShipRecordInitFromTemplatePart *part)
 {
     if (part != 0) {
         memset(part, 0, 0x11);
@@ -102,7 +102,7 @@ static inline void clear_part(Fn80134A3CPart *part)
     }
 }
 
-static inline void init_parts(Fn80134A3CPart *parts, const Fn80134A3CSourcePart *sources, const u8 **entries)
+static inline void init_parts(ShipRecordInitFromTemplatePart *parts, const ShipRecordInitFromTemplateSourcePart *sources, const u8 **entries)
 {
     s32 i;
 
@@ -119,9 +119,9 @@ static inline void init_parts(Fn80134A3CPart *parts, const Fn80134A3CSourcePart 
 
 /* Initialize a ship card from its template, then its four named parts and
  * one empty part. Maximum and current HP both begin at the template value. */
-void ship_record_init_from_template(Fn80134A3CCard *card, s32 id)
+void ship_record_init_from_template(ShipRecordInitFromTemplateCard *card, s32 id)
 {
-    const Fn80134A3CSource *source;
+    const ShipRecordInitFromTemplateSource *source;
     s32 value;
 
     if (card == 0 || ship_stats_table_id_valid(id) == 0) {
@@ -132,7 +132,7 @@ void ship_record_init_from_template(Fn80134A3CCard *card, s32 id)
     card->id_11 = id;
     card->max_hp_14 = source->hp_14;
     /* Matching-only read view preserves both retail HP loads at 80134A94/80134A9C. */
-    card->current_hp_18 = ((Fn80134A3CSource *)source)->hp_14;
+    card->current_hp_18 = ((ShipRecordInitFromTemplateSource *)source)->hp_14;
     card->mp_1C = source->mp_1A;
     card->mpBonus_1E = 0;
     card->attack_20 = source->attack_1C;

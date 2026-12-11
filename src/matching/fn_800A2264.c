@@ -5,14 +5,14 @@ typedef unsigned short u16;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn800A2264Input {
+typedef struct EffectQuadDrawWorldInput {
     f32 *positions;
     u8 *colors;
     s16 *rotations;
     s32 count;
-} Fn800A2264Input;
+} EffectQuadDrawWorldInput;
 
-typedef struct Fn800A2264State {
+typedef struct EffectQuadDrawWorldState {
     u8 pad_00[0x08];
     s16 index_08;
     s16 x_0A;
@@ -27,19 +27,19 @@ typedef struct Fn800A2264State {
     s16 offset_x_24;
     s16 offset_y_26;
     void *texture_28;
-} Fn800A2264State;
+} EffectQuadDrawWorldState;
 
 extern const double lbl_80348D78;
 extern const f32 lbl_80348D88;
 
 extern s32 render_texture_select_list(void *texture);
 extern void render_texture_bind_current_list(s32 index);
-extern void battle_effect_quad_build(void *texture, s32 index, Fn800A2264Input *input,
+extern void battle_effect_quad_build(void *texture, s32 index, EffectQuadDrawWorldInput *input,
                         s32 with_rotation, void *arg4);
 
-void effect_quad_draw_world(Fn800A2264State *self, void *positions, u32 arg2, s32 arg3) {
-    Fn800A2264Input input;
-    Fn800A2264Input *descriptor;
+void effect_quad_draw_world(EffectQuadDrawWorldState *self, void *positions, u32 arg2, s32 arg3) {
+    EffectQuadDrawWorldInput input;
+    EffectQuadDrawWorldInput *descriptor;
     u8 colors[16];
     s16 rotations[8];
     s32 base;

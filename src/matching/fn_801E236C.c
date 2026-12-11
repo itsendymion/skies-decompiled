@@ -5,7 +5,7 @@ typedef signed short s16;
 typedef signed int s32;
 typedef float f32;
 
-typedef struct Fn801E236CValues {
+typedef struct TextDrawQueuedRecordValues {
     u32 value_00;
     u32 value_04;
     u32 value_08;
@@ -15,16 +15,16 @@ typedef struct Fn801E236CValues {
     u32 value_18;
     u32 value_1C;
     u32 value_20;
-} Fn801E236CValues;
+} TextDrawQueuedRecordValues;
 
-typedef struct Fn801E236CNode {
+typedef struct TextDrawQueuedRecordNode {
     u32 color_00;
-    Fn801E236CValues values_04;
+    TextDrawQueuedRecordValues values_04;
     s32 mode_28;
-    struct Fn801E236CNode* next_2C;
+    struct TextDrawQueuedRecordNode* next_2C;
     s16 command_count_30;
     u16 commands_32[];
-} Fn801E236CNode;
+} TextDrawQueuedRecordNode;
 
 extern u32 text_last_record_colour;
 extern u32 text_tev_colour1;
@@ -36,9 +36,9 @@ extern f32 lbl_8034BFA0;
 
 extern void text_draw_queued_character(s32 command, f32* first, f32* second, f32* third);
 
-void text_draw_queued_record(Fn801E236CNode* node) {
+void text_draw_queued_record(TextDrawQueuedRecordNode* node) {
     f32 result;
-    Fn801E236CValues values;
+    TextDrawQueuedRecordValues values;
     u16* command;
     s32 command_count;
 

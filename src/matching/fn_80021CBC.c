@@ -4,10 +4,10 @@ typedef unsigned char u8;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn80021CBCState {
+typedef struct BattleModelObjectDrawState {
     s16 record_index_00;
     f32 frame_04;
-} Fn80021CBCState;
+} BattleModelObjectDrawState;
 
 extern f32 float_store_zero_return_one(f32 *value, f32 x, f32 z);
 extern void battle_model_dispatch_op1(void *object, s32 mode);
@@ -27,7 +27,7 @@ void battle_model_object_draw(void *object)
 {
     u8 *object_bytes = (u8 *)object;
     u8 *command = *(u8 **)(object_bytes + 0x24);
-    Fn80021CBCState *state = *(Fn80021CBCState **)(command + 0x4C);
+    BattleModelObjectDrawState *state = *(BattleModelObjectDrawState **)(command + 0x4C);
 
     switch (object_bytes[0x19]) {
     case 0:

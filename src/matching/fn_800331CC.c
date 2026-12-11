@@ -4,28 +4,28 @@ typedef unsigned int u32;
 typedef signed int s32;
 typedef float f32;
 
-typedef struct Fn800331CCQuad {
+typedef struct BattleDrawScreenQuadAtDepthQuad {
     f32 xy[4][2];
     u8 pad_20[8];
     u8 color[4][4];
     f32 uv[4][2];
-} Fn800331CCQuad;
+} BattleDrawScreenQuadAtDepthQuad;
 
-typedef struct Fn800331CCColorVertex {
+typedef struct BattleDrawScreenQuadAtDepthColorVertex {
     f32 x;
     f32 y;
     f32 z;
     u32 color;
-} Fn800331CCColorVertex;
+} BattleDrawScreenQuadAtDepthColorVertex;
 
-typedef struct Fn800331CCTexVertex {
+typedef struct BattleDrawScreenQuadAtDepthTexVertex {
     f32 x;
     f32 y;
     f32 z;
     f32 u;
     f32 v;
     u32 color;
-} Fn800331CCTexVertex;
+} BattleDrawScreenQuadAtDepthTexVertex;
 
 extern void viewport_unproject_point(f32 x, f32 y, f32 z, f32 *out);
 extern void primitive_coloured_strip_2d(void *vertices, s32 count, s32 blend);
@@ -42,16 +42,16 @@ extern void render_matrix_pop(void);
    Mode 2 draws untextured coloured vertices; any other mode draws textured
    vertices after binding texture id 99998. Blending is requested for mode 1
    or when any corner's first colour byte is below 0xFF. */
-void battle_draw_screen_quad_at_depth(Fn800331CCQuad *quad, s8 mode, f32 depth)
+void battle_draw_screen_quad_at_depth(BattleDrawScreenQuadAtDepthQuad *quad, s8 mode, f32 depth)
 {
     s32 blend = 0;
     f32 z;
     s32 i;
-    Fn800331CCColorVertex *vertex;
-    Fn800331CCTexVertex *tex;
+    BattleDrawScreenQuadAtDepthColorVertex *vertex;
+    BattleDrawScreenQuadAtDepthTexVertex *tex;
     f32 point[3];
-    Fn800331CCColorVertex plain[4];
-    Fn800331CCTexVertex textured[4];
+    BattleDrawScreenQuadAtDepthColorVertex plain[4];
+    BattleDrawScreenQuadAtDepthTexVertex textured[4];
 
     z = -1.0f / depth;
     if (z > -1.1f) {

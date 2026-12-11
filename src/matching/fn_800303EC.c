@@ -2,14 +2,14 @@ typedef signed short s16;
 typedef signed int s32;
 typedef unsigned char u8;
 
-typedef struct Fn800303ECRecord {
+typedef struct BattleResourcesCountPendingRecord {
     u8 pad_00[0x04];
     void *owner_04;
     u8 pad_08[0x10];
     s32 key_18;
-} Fn800303ECRecord;
+} BattleResourcesCountPendingRecord;
 
-extern Fn800303ECRecord *battle_resource_registry;
+extern BattleResourcesCountPendingRecord *battle_resource_registry;
 
 extern void battle_character_reload_model(s32 key);
 
@@ -33,7 +33,7 @@ s32 battle_resources_count_pending(s32 *keys, s32 create_missing)
     s16 index;
     s32 missing;
     s32 key;
-    Fn800303ECRecord *candidate;
+    BattleResourcesCountPendingRecord *candidate;
     s16 slot;
 
     key_ptr = keys;

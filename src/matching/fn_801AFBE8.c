@@ -3,18 +3,18 @@ typedef unsigned short u16;
 typedef signed int s32;
 typedef float f32;
 
-typedef struct Fn801AFBE8Point {
+typedef struct ShopTitledModeBoxCreatePoint {
     f32 x;
     f32 y;
-} Fn801AFBE8Point;
+} ShopTitledModeBoxCreatePoint;
 
-typedef struct Fn801AFBE8Payload24 {
+typedef struct ShopTitledModeBoxCreatePayload24 {
     u8 mode;
     char pad_01[0x47];
     void (*callback_48)(void);
-} Fn801AFBE8Payload24;
+} ShopTitledModeBoxCreatePayload24;
 
-typedef struct Fn801AFBE8Payload28 {
+typedef struct ShopTitledModeBoxCreatePayload28 {
     f32 field_00;
     f32 field_04;
     f32 field_08;
@@ -29,28 +29,28 @@ typedef struct Fn801AFBE8Payload28 {
     u16 field_52;
     u16 field_54;
     u16 field_56;
-} Fn801AFBE8Payload28;
+} ShopTitledModeBoxCreatePayload28;
 
-typedef struct Fn801AFBE8 {
+typedef struct ShopTitledModeBoxCreateRecord {
     char pad_00[0x24];
-    Fn801AFBE8Payload24 *payload24;
-    Fn801AFBE8Payload28 *payload28;
+    ShopTitledModeBoxCreatePayload24 *payload24;
+    ShopTitledModeBoxCreatePayload28 *payload28;
     s32 field_2c;
-} Fn801AFBE8;
+} ShopTitledModeBoxCreateRecord;
 
 extern const f32 lbl_8034B878;
 extern const f32 lbl_8034B8C4;
-extern const Fn801AFBE8Point lbl_802B8F20[];
+extern const ShopTitledModeBoxCreatePoint lbl_802B8F20[];
 
-extern Fn801AFBE8 *task_create_after_parent(void *owner, void (*callback)(Fn801AFBE8 *));
+extern ShopTitledModeBoxCreateRecord *task_create_after_parent(void *owner, void (*callback)(ShopTitledModeBoxCreateRecord *));
 extern void *arena_allocate_counted_flagged_list0(s32 count, s32 size);
-extern void shop_draw_titled_mode_box(Fn801AFBE8 *self);
+extern void shop_draw_titled_mode_box(ShopTitledModeBoxCreateRecord *self);
 extern void shop_draw_ship_item_stats(void);
 extern void shop_draw_ship_part_stats(void);
-extern void panel_record_reset_to_lower(Fn801AFBE8Payload28 *payload);
+extern void panel_record_reset_to_lower(ShopTitledModeBoxCreatePayload28 *payload);
 
-Fn801AFBE8 *shop_titled_mode_box_create(void *owner, u16 index, u16 flag, f32 value) {
-    Fn801AFBE8 *self;
+ShopTitledModeBoxCreateRecord *shop_titled_mode_box_create(void *owner, u16 index, u16 flag, f32 value) {
+    ShopTitledModeBoxCreateRecord *self;
 
     self = task_create_after_parent(owner, shop_draw_titled_mode_box);
     self->payload24 = arena_allocate_counted_flagged_list0(1, 0x58);

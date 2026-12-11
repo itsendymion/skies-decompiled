@@ -4,7 +4,7 @@ typedef signed int s32;
 typedef unsigned char u8;
 typedef unsigned int u32;
 
-typedef enum Fn8007B5B0State {
+typedef enum BattleSkillCategoryMenuTaskState {
     FN8007B5B0_STATE_INIT,
     FN8007B5B0_STATE_WAIT,
     FN8007B5B0_STATE_INPUT,
@@ -13,9 +13,9 @@ typedef enum Fn8007B5B0State {
     FN8007B5B0_STATE_UNUSED5,
     FN8007B5B0_STATE_RESUME,
     FN8007B5B0_STATE_CLOSE
-} Fn8007B5B0State;
+} BattleSkillCategoryMenuTaskState;
 
-typedef struct Fn8007B5B0Entry {
+typedef struct BattleSkillCategoryMenuTaskEntry {
     s8 active;
     s8 field_01;
     s16 field_02;
@@ -23,9 +23,9 @@ typedef struct Fn8007B5B0Entry {
     u8 pad_06[2];
     void *resource_08;
     u8 pad_0C[4];
-} Fn8007B5B0Entry;
+} BattleSkillCategoryMenuTaskEntry;
 
-typedef struct Fn8007B5B0Data {
+typedef struct BattleSkillCategoryMenuTaskData {
     s8 count;
     s8 selected;
     s8 available;
@@ -34,48 +34,48 @@ typedef struct Fn8007B5B0Data {
     s8 field_05;
     s8 state;
     s8 flags;
-    Fn8007B5B0Entry entries[8];
-} Fn8007B5B0Data;
+    BattleSkillCategoryMenuTaskEntry entries[8];
+} BattleSkillCategoryMenuTaskData;
 
-typedef struct Fn8007B5B0Object {
+typedef struct BattleSkillCategoryMenuTaskObject {
     u8 pad_00[0x18];
     u8 flags_18;
     u8 state_19;
     u8 pad_1A[0x0A];
-    Fn8007B5B0Data *data_24;
-} Fn8007B5B0Object;
+    BattleSkillCategoryMenuTaskData *data_24;
+} BattleSkillCategoryMenuTaskObject;
 
-typedef struct Fn8007B5B0Record {
+typedef struct BattleSkillCategoryMenuTaskRecord {
     s32 state;
     u8 pad_04[0x1C];
-} Fn8007B5B0Record;
+} BattleSkillCategoryMenuTaskRecord;
 
-typedef struct Fn8007B5B0Input {
+typedef struct BattleSkillCategoryMenuTaskInput {
     u8 pad_00[8];
     u32 flags_08;
     u32 direction_flags_0C;
     u8 pad_10[0x14];
-} Fn8007B5B0Input;
+} BattleSkillCategoryMenuTaskInput;
 
-extern Fn8007B5B0Record battle_command_records[];
-extern Fn8007B5B0Input lbl_8030A6D4[];
-extern Fn8007B5B0Object *command_ring_task;
-extern Fn8007B5B0Object *lbl_80347314;
+extern BattleSkillCategoryMenuTaskRecord battle_command_records[];
+extern BattleSkillCategoryMenuTaskInput lbl_8030A6D4[];
+extern BattleSkillCategoryMenuTaskObject *command_ring_task;
+extern BattleSkillCategoryMenuTaskObject *lbl_80347314;
 extern s32 battle_turn_slot;
 extern s32 lbl_80346C10;
 extern s32 active_pad_index;
 
 extern void *arena_allocate_tracked(s32 size);
-extern void battle_skill_menu_fill(Fn8007B5B0Data *data);
-extern void battle_command_store_and_open_cursor(Fn8007B5B0Object *object, s32 index, s16 value, s32 kind);
+extern void battle_skill_menu_fill(BattleSkillCategoryMenuTaskData *data);
+extern void battle_command_store_and_open_cursor(BattleSkillCategoryMenuTaskObject *object, s32 index, s16 value, s32 kind);
 extern void battle_menu_display_create_task(void *data);
 extern void battle_menu_display_request_release(void *data);
 extern void sound_effect_play(s32 first, s32 second, s32 third);
 
-void battle_skill_category_menu_task(Fn8007B5B0Object *object)
+void battle_skill_category_menu_task(BattleSkillCategoryMenuTaskObject *object)
 {
-    Fn8007B5B0Data *data;
-    Fn8007B5B0Entry *entry;
+    BattleSkillCategoryMenuTaskData *data;
+    BattleSkillCategoryMenuTaskEntry *entry;
     s32 index;
     s32 candidate;
     s32 current;

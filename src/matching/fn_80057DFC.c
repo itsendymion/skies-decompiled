@@ -3,32 +3,32 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
 
-typedef struct Fn80057DFCVec3 {
+typedef struct BattleCommandCharaPressTaskVec3 {
     float x;
     float y;
     float z;
-} Fn80057DFCVec3;
+} BattleCommandCharaPressTaskVec3;
 
-typedef struct Fn80057DFCConfig {
+typedef struct BattleCommandCharaPressTaskConfig {
     u8 pad_00[0x18];
     s16 start_18;
     s16 duration_1A;
     s16 finish_1C;
     s16 curve_start_1E;
     s16 curve_end_20;
-    Fn80057DFCVec3 scale_24;
+    BattleCommandCharaPressTaskVec3 scale_24;
     float rate_30;
     float rate_34;
     float rate_38;
-} Fn80057DFCConfig;
+} BattleCommandCharaPressTaskConfig;
 
-typedef struct Fn80057DFCPayload {
+typedef struct BattleCommandCharaPressTaskPayload {
     s16 count_00;
     u8 pad_02[0x02];
     void *source_04;
-    Fn80057DFCVec3 position_08;
-    Fn80057DFCVec3 delta_14;
-    Fn80057DFCVec3 target_20;
+    BattleCommandCharaPressTaskVec3 position_08;
+    BattleCommandCharaPressTaskVec3 delta_14;
+    BattleCommandCharaPressTaskVec3 target_20;
     s16 curve_tick_2C;
     u8 pad_2E[0x02];
     float rate_30;
@@ -38,60 +38,60 @@ typedef struct Fn80057DFCPayload {
     float curve_value_40;
     u16 curve_count_44;
     u8 pad_46[0x02];
-    Fn80057DFCConfig *config_48;
-} Fn80057DFCPayload;
+    BattleCommandCharaPressTaskConfig *config_48;
+} BattleCommandCharaPressTaskPayload;
 
-typedef struct Fn80057DFCTask {
+typedef struct BattleCommandCharaPressTaskTask {
     u8 pad_00[0x18];
     u8 flags_18;
     u8 state_19;
     u8 pad_1A[0x0A];
-    Fn80057DFCPayload *payload_24;
-} Fn80057DFCTask;
+    BattleCommandCharaPressTaskPayload *payload_24;
+} BattleCommandCharaPressTaskTask;
 
-typedef struct Fn80057DFCResource {
+typedef struct BattleCommandCharaPressTaskResource {
     u8 pad_00[0x34];
     float scale_34;
     float scale_38;
     float scale_3C;
     u8 pad_40[0xAC];
     u32 flags_EC;
-} Fn80057DFCResource;
+} BattleCommandCharaPressTaskResource;
 
-typedef struct Fn80057DFCResolvedInner {
+typedef struct BattleCommandCharaPressTaskResolvedInner {
     u8 pad_00[0x34];
     float scale_34;
     float scale_38;
     float scale_3C;
     u8 pad_40[0x0C];
-    Fn80057DFCResource *resource_4C;
-} Fn80057DFCResolvedInner;
+    BattleCommandCharaPressTaskResource *resource_4C;
+} BattleCommandCharaPressTaskResolvedInner;
 
-typedef struct Fn80057DFCResolved {
+typedef struct BattleCommandCharaPressTaskResolved {
     u8 pad_00[0x24];
-    Fn80057DFCResolvedInner *inner_24;
-} Fn80057DFCResolved;
+    BattleCommandCharaPressTaskResolvedInner *inner_24;
+} BattleCommandCharaPressTaskResolved;
 
-typedef struct Fn80057DFCGlobals {
+typedef struct BattleCommandCharaPressTaskGlobals {
     u8 pad_00[0x1C4];
     int pending_1C4;
-} Fn80057DFCGlobals;
+} BattleCommandCharaPressTaskGlobals;
 
-extern Fn80057DFCGlobals battle_state;
+extern BattleCommandCharaPressTaskGlobals battle_state;
 
-extern Fn80057DFCResolved *battle_character_resolve_partner(void *source);
-extern void battle_vector_subtract(Fn80057DFCVec3 *first, Fn80057DFCVec3 *second,
-                        Fn80057DFCVec3 *difference);
-extern void battle_vector_add(Fn80057DFCVec3 *source, Fn80057DFCVec3 *destination);
-extern void battle_vector_copy(Fn80057DFCVec3 *source, Fn80057DFCVec3 *destination);
+extern BattleCommandCharaPressTaskResolved *battle_character_resolve_partner(void *source);
+extern void battle_vector_subtract(BattleCommandCharaPressTaskVec3 *first, BattleCommandCharaPressTaskVec3 *second,
+                        BattleCommandCharaPressTaskVec3 *difference);
+extern void battle_vector_add(BattleCommandCharaPressTaskVec3 *source, BattleCommandCharaPressTaskVec3 *destination);
+extern void battle_vector_copy(BattleCommandCharaPressTaskVec3 *source, BattleCommandCharaPressTaskVec3 *destination);
 extern int oscillation_count_settle_steps(void *curve);
 extern void oscillation_after_steps(void *curve, s16 index, float *value);
-extern int battle_command_task_abort_check(Fn80057DFCConfig *config, u8 *state);
+extern int battle_command_task_abort_check(BattleCommandCharaPressTaskConfig *config, u8 *state);
 
-void battle_command_chara_press_task(Fn80057DFCTask *task) {
-    Fn80057DFCPayload *payload = task->payload_24;
-    Fn80057DFCResource *resource;
-    Fn80057DFCResolved *resolved = battle_character_resolve_partner(payload->source_04);
+void battle_command_chara_press_task(BattleCommandCharaPressTaskTask *task) {
+    BattleCommandCharaPressTaskPayload *payload = task->payload_24;
+    BattleCommandCharaPressTaskResource *resource;
+    BattleCommandCharaPressTaskResolved *resolved = battle_character_resolve_partner(payload->source_04);
 
     if (resolved == 0) {
         task->state_19 = 0xFA;
@@ -105,7 +105,7 @@ void battle_command_chara_press_task(Fn80057DFCTask *task) {
         payload->target_20.x = resolved->inner_24->scale_34 * payload->config_48->scale_24.x;
         payload->target_20.y = resolved->inner_24->scale_38 * payload->config_48->scale_24.y;
         payload->target_20.z = resolved->inner_24->scale_3C * payload->config_48->scale_24.z;
-        battle_vector_copy((Fn80057DFCVec3 *)&resolved->inner_24->scale_34,
+        battle_vector_copy((BattleCommandCharaPressTaskVec3 *)&resolved->inner_24->scale_34,
                     &payload->position_08);
         battle_vector_subtract(&payload->position_08, &payload->target_20,
                     &payload->delta_14);
@@ -126,7 +126,7 @@ void battle_command_chara_press_task(Fn80057DFCTask *task) {
         if (payload->count_00 >= payload->config_48->start_18 &&
             payload->count_00 < payload->config_48->start_18 + payload->config_48->duration_1A) {
             battle_vector_add(&payload->delta_14,
-                        (Fn80057DFCVec3 *)&resolved->inner_24->scale_34);
+                        (BattleCommandCharaPressTaskVec3 *)&resolved->inner_24->scale_34);
             break;
         }
         if (payload->count_00 < payload->config_48->start_18 + payload->config_48->duration_1A) {
@@ -156,17 +156,17 @@ void battle_command_chara_press_task(Fn80057DFCTask *task) {
                 break;
             }
             battle_vector_copy(&payload->position_08,
-                        (Fn80057DFCVec3 *)&resolved->inner_24->scale_34);
+                        (BattleCommandCharaPressTaskVec3 *)&resolved->inner_24->scale_34);
             task->state_19 = 0xFA;
         } else {
             battle_vector_copy(&payload->position_08,
-                        (Fn80057DFCVec3 *)&resolved->inner_24->scale_34);
+                        (BattleCommandCharaPressTaskVec3 *)&resolved->inner_24->scale_34);
             task->state_19 = 0xFA;
         }
         break;
     case 0xF9:
         battle_vector_copy(&payload->position_08,
-                    (Fn80057DFCVec3 *)&resolved->inner_24->scale_34);
+                    (BattleCommandCharaPressTaskVec3 *)&resolved->inner_24->scale_34);
         resource->flags_EC &= ~0x20000000u;
     case 0xFA:
         task->flags_18 |= 0x40;

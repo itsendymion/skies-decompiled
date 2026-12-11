@@ -4,32 +4,32 @@ typedef signed int s32;
 typedef unsigned char u8;
 typedef unsigned int u32;
 
-typedef struct Fn80046DE4Vec {
+typedef struct BattleCharacterDrawWithEffectColourVec {
     f32 x;
     f32 y;
     f32 z;
-} Fn80046DE4Vec;
+} BattleCharacterDrawWithEffectColourVec;
 
-typedef struct Fn80046DE4Source {
+typedef struct BattleCharacterDrawWithEffectColourSource {
     u8 pad_00[0x2C];
     u8 *records;
-} Fn80046DE4Source;
+} BattleCharacterDrawWithEffectColourSource;
 
-typedef struct Fn80046DE4Data Fn80046DE4Data;
+typedef struct BattleCharacterDrawWithEffectColourData BattleCharacterDrawWithEffectColourData;
 
-typedef union Fn80046DE4WordFloat {
+typedef union BattleCharacterDrawWithEffectColourWordFloat {
     u32 word;
     f32 floating;
-} Fn80046DE4WordFloat;
+} BattleCharacterDrawWithEffectColourWordFloat;
 
 
-typedef struct Fn80046DE4Block {
-    Fn80046DE4WordFloat value[15];
-} Fn80046DE4Block;
+typedef struct BattleCharacterDrawWithEffectColourBlock {
+    BattleCharacterDrawWithEffectColourWordFloat value[15];
+} BattleCharacterDrawWithEffectColourBlock;
 
-typedef struct Fn80046DE4Object {
+typedef struct BattleCharacterDrawWithEffectColourObject {
     u8 pad_00[0x10];
-    Fn80046DE4Source *source;
+    BattleCharacterDrawWithEffectColourSource *source;
     s16 count;
     u8 pad_16[0x12];
     void *transform_x;
@@ -41,10 +41,10 @@ typedef struct Fn80046DE4Object {
     u32 flags;
     u8 state;
     u8 pad_45[7];
-    Fn80046DE4Data *data;
-} Fn80046DE4Object;
+    BattleCharacterDrawWithEffectColourData *data;
+} BattleCharacterDrawWithEffectColourObject;
 
-struct Fn80046DE4Data {
+struct BattleCharacterDrawWithEffectColourData {
     u8 pad_00[0x5C];
     void *animation;
     u8 pad_60[0x7C];
@@ -56,16 +56,16 @@ struct Fn80046DE4Data {
     void *helper_resource;
     void *resource;
     u8 pad_15C[8];
-    Fn80046DE4Block input;
-    Fn80046DE4Block output;
+    BattleCharacterDrawWithEffectColourBlock input;
+    BattleCharacterDrawWithEffectColourBlock output;
 };
 
-typedef struct Fn80046DE4Context {
+typedef struct BattleCharacterDrawWithEffectColourContext {
     u8 pad_00[0x24];
-    Fn80046DE4Object *object;
-} Fn80046DE4Context;
+    BattleCharacterDrawWithEffectColourObject *object;
+} BattleCharacterDrawWithEffectColourContext;
 
-typedef struct Fn80046DE4Local {
+typedef struct BattleCharacterDrawWithEffectColourLocal {
     u8 pad_00[8];
     u32 flags;
     f32 limit;
@@ -73,7 +73,7 @@ typedef struct Fn80046DE4Local {
     f32 color_y;
     f32 color_z;
     u8 pad_1C[8];
-} Fn80046DE4Local;
+} BattleCharacterDrawWithEffectColourLocal;
 
 extern const f32 lbl_80348698;
 extern const f32 lbl_803486A0;
@@ -86,23 +86,23 @@ extern void light_bank2_to_view_space(void);
 extern void render_matrix_translate(void *matrix, f32 x, f32 y, f32 z);
 extern void render_matrix_rotate_zyx(void *matrix, u32 x, u32 y, u32 z);
 extern void render_matrix_scale(void *matrix, f32 x, f32 y, f32 z);
-extern void draw_context_init_default(Fn80046DE4Local *local);
-extern void battle_state_set_bit_800(void *resource, Fn80046DE4Local *local);
-extern s32 draw_context_push(Fn80046DE4Local *local);
+extern void draw_context_init_default(BattleCharacterDrawWithEffectColourLocal *local);
+extern void battle_state_set_bit_800(void *resource, BattleCharacterDrawWithEffectColourLocal *local);
+extern s32 draw_context_push(BattleCharacterDrawWithEffectColourLocal *local);
 extern void battle_object_submit_glow(void *state);
 extern void battle_model_dispatch_animation(f32 value, void *resource, void *table, u8 state);
 extern void battle_model_dispatch_op2_scalar_alt(f32 value, void *resource, void *table, u8 state);
 extern void battle_character_pop_draw_context(void);
 extern void render_matrix_pop(void);
 
-void battle_character_draw_with_effect_colour(Fn80046DE4Context *context, void *resource, u8 *source,
-                 Fn80046DE4Vec *scale, u8 *color, Fn80046DE4Vec *position,
+void battle_character_draw_with_effect_colour(BattleCharacterDrawWithEffectColourContext *context, void *resource, u8 *source,
+                 BattleCharacterDrawWithEffectColourVec *scale, u8 *color, BattleCharacterDrawWithEffectColourVec *position,
                  s32 mode, f32 value, f32 limit, f32 weight)
 {
-    Fn80046DE4Object *object = context->object;
-    Fn80046DE4Data *data = object->data;
+    BattleCharacterDrawWithEffectColourObject *object = context->object;
+    BattleCharacterDrawWithEffectColourData *data = object->data;
     u8 saved_state = object->state;
-    Fn80046DE4Local local;
+    BattleCharacterDrawWithEffectColourLocal local;
 
     if (source != 0) {
         ninja_records_apply_selection_bitset(object->source->records, data->resource, object->count,

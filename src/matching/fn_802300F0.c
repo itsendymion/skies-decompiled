@@ -3,32 +3,32 @@ typedef signed int s32;
 typedef unsigned char u8;
 typedef float f32;
 
-typedef struct Fn802300F0Input {
+typedef struct ChunkEditReadVertexPositionInput {
     u8 pad_00[4];
     void *data_04;
-} Fn802300F0Input;
+} ChunkEditReadVertexPositionInput;
 
-typedef struct Fn802300F0Descriptor {
+typedef struct ChunkEditReadVertexPositionDescriptor {
     s16 kind;
     s16 count;
     s16 field_04;
     u8 pad_06[2];
     f32 *values;
-} Fn802300F0Descriptor;
+} ChunkEditReadVertexPositionDescriptor;
 
-typedef struct Fn802300F0Vec3 {
+typedef struct ChunkEditReadVertexPositionVec3 {
     f32 x;
     f32 y;
     f32 z;
-} Fn802300F0Vec3;
+} ChunkEditReadVertexPositionVec3;
 
 extern u8 vertex_chunk_stride_words[];
 
-extern s32 chunk_edit_describe_vertex_chunk(const Fn802300F0Input *input, Fn802300F0Descriptor *descriptor);
+extern s32 chunk_edit_describe_vertex_chunk(const ChunkEditReadVertexPositionInput *input, ChunkEditReadVertexPositionDescriptor *descriptor);
 
-s32 chunk_edit_read_vertex_position(Fn802300F0Vec3 *out, const Fn802300F0Input *input, s16 index)
+s32 chunk_edit_read_vertex_position(ChunkEditReadVertexPositionVec3 *out, const ChunkEditReadVertexPositionInput *input, s16 index)
 {
-    Fn802300F0Descriptor descriptor;
+    ChunkEditReadVertexPositionDescriptor descriptor;
     const f32 *point;
 
     if (chunk_edit_describe_vertex_chunk(input, &descriptor) == 0) {

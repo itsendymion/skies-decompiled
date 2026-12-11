@@ -12,7 +12,7 @@ typedef struct Vec3f {
 typedef struct {
     char pad0[0x154];
     void *field_154;
-} Fn80040150Inner;
+} BattleEffectAttachmentMatrixCreateInner;
 
 typedef struct {
     char pad0[0x1C];
@@ -22,15 +22,15 @@ typedef struct {
     char pad28[0x4];
     void *field_2C;
     char pad30[0x1C];
-    Fn80040150Inner *field_4C;
-} Fn80040150Mid;
+    BattleEffectAttachmentMatrixCreateInner *field_4C;
+} BattleEffectAttachmentMatrixCreateMid;
 
 typedef struct {
     char pad0[0x24];
-    Fn80040150Mid *field_24;
-} Fn80040150Obj;
+    BattleEffectAttachmentMatrixCreateMid *field_24;
+} BattleEffectAttachmentMatrixCreateObj;
 
-extern void battle_character_last_node_position(Fn80040150Obj *obj, Vec3f *out);
+extern void battle_character_last_node_position(BattleEffectAttachmentMatrixCreateObj *obj, Vec3f *out);
 extern int battle_motion_matrix_push(void *payload, void *arg1, u16 arg2, u8 state);
 extern void *arena_allocate_tracked(int size);
 extern void render_matrix_rotate_y(void *arg0, void *arg1);
@@ -42,10 +42,10 @@ extern void render_matrix_set_identity(void *arg0);
  * flags & 0xF: 0/4/5 build translate + Y-rotate world matrices, 2
  * registers the buffer on model joint `index`; other modes do nothing.
  */
-void battle_effect_attachment_matrix_create(u32 flags, Fn80040150Obj *obj, u32 arg2, void **handle) {
+void battle_effect_attachment_matrix_create(u32 flags, BattleEffectAttachmentMatrixCreateObj *obj, u32 arg2, void **handle) {
     void **out = handle;
     u32 index = arg2;
-    Fn80040150Obj *object = obj;
+    BattleEffectAttachmentMatrixCreateObj *object = obj;
 
     switch (flags & 0xF) {
     case 0:

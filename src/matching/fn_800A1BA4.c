@@ -5,29 +5,29 @@ typedef unsigned short u16;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn800A1BA4Input {
+typedef struct EffectQuadDrawFullscreenInput {
     f32 *positions;
     u8 *colors;
     s16 *rotations;
     s32 count;
-} Fn800A1BA4Input;
+} EffectQuadDrawFullscreenInput;
 
-typedef struct Fn800A1BA4Entry {
+typedef struct EffectQuadDrawFullscreenEntry {
     f32 x_00;
     f32 y_04;
     u32 color_08;
-} Fn800A1BA4Entry;
+} EffectQuadDrawFullscreenEntry;
 
-typedef struct Fn800A1BA4State {
+typedef struct EffectQuadDrawFullscreenState {
     u8 pad_00[0x08];
     s16 index_08;
     u8 alpha_0A;
     u8 pad_0B;
-    Fn800A1BA4Entry entries_0C[4];
+    EffectQuadDrawFullscreenEntry entries_0C[4];
     s16 offset_x_3C;
     s16 offset_y_3E;
     void *texture_40;
-} Fn800A1BA4State;
+} EffectQuadDrawFullscreenState;
 
 extern const double lbl_80348D90;
 extern const f32 lbl_80348D88;
@@ -35,15 +35,15 @@ extern const f32 lbl_80348D88;
 extern s32 render_texture_select_list(void *texture);
 extern void render_texture_bind_current_list(s32 index);
 extern f32 screen_depth_map_range(f32 value);
-extern void effect_draw_polygon_2d(Fn800A1BA4Input *input, s32 count, s32 has_texture, void *texture,
+extern void effect_draw_polygon_2d(EffectQuadDrawFullscreenInput *input, s32 count, s32 has_texture, void *texture,
                         s32 index, s32 flags, f32 value);
 
-void effect_quad_draw_fullscreen(f32 depth, Fn800A1BA4State *self, s32 triangle, s32 flags, s32 masked) {
-    Fn800A1BA4Input input;
+void effect_quad_draw_fullscreen(f32 depth, EffectQuadDrawFullscreenState *self, s32 triangle, s32 flags, s32 masked) {
+    EffectQuadDrawFullscreenInput input;
     u8 colors[16];
     s16 rotations[8];
     f32 positions[8];
-    Fn800A1BA4Input *descriptor;
+    EffectQuadDrawFullscreenInput *descriptor;
     s32 i;
     s16 texture_index;
     s32 count;

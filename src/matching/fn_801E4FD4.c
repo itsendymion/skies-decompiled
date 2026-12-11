@@ -3,19 +3,19 @@ typedef unsigned short u16;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef union Fn801E4FD4WordFloat {
+typedef union RouteObjectPushDrawContextWordFloat {
     f32 f;
     u32 u;
-} Fn801E4FD4WordFloat;
+} RouteObjectPushDrawContextWordFloat;
 
-typedef struct Fn801E4FD4Payload {
-    Fn801E4FD4WordFloat value_1C;
+typedef struct RouteObjectPushDrawContextPayload {
+    RouteObjectPushDrawContextWordFloat value_1C;
     u32 word_20;
     u32 word_24;
     u32 word_28;
-} Fn801E4FD4Payload;
+} RouteObjectPushDrawContextPayload;
 
-typedef struct Fn801E4FD4Arg {
+typedef struct RouteObjectPushDrawContextArg {
     u32 pad_00;
     s32 mode_04;
     s32 flag_08;
@@ -23,33 +23,33 @@ typedef struct Fn801E4FD4Arg {
     u32 pad_10;
     u32 mask_14;
     u32 flags_18;
-    Fn801E4FD4Payload payload;
+    RouteObjectPushDrawContextPayload payload;
     u32 word_2C;
     u32 word_30;
     u32 word_34;
     char pad_38[0x13E];
     u16 field_176;
-} Fn801E4FD4Arg;
+} RouteObjectPushDrawContextArg;
 
-typedef struct Fn801E4FD4Context {
+typedef struct RouteObjectPushDrawContextContext {
     u32 flags_00;
     u32 mask_04;
     u32 flags_08;
-    Fn801E4FD4Payload payload;
+    RouteObjectPushDrawContextPayload payload;
     u32 word_1C;
     u32 word_20;
     u32 word_24;
-} Fn801E4FD4Context;
+} RouteObjectPushDrawContextContext;
 
 extern s32 object_draw_cull_off;
 extern s32 actor_draw_state_latched;
 extern f32 lbl_8034BFF0;
 
-extern void draw_context_copy_current(Fn801E4FD4Context* context);
-extern void draw_context_push(Fn801E4FD4Context* context);
+extern void draw_context_copy_current(RouteObjectPushDrawContextContext* context);
+extern void draw_context_push(RouteObjectPushDrawContextContext* context);
 
-void route_object_push_draw_context(Fn801E4FD4Arg* arg0) {
-    Fn801E4FD4Context context;
+void route_object_push_draw_context(RouteObjectPushDrawContextArg* arg0) {
+    RouteObjectPushDrawContextContext context;
 
     draw_context_copy_current(&context);
 

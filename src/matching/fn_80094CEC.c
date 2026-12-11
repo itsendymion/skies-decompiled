@@ -4,13 +4,13 @@ typedef signed int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Vec3f80094CEC {
+typedef struct CameraFollowHeadingResolveVec3f {
     f32 x;
     f32 y;
     f32 z;
-} Vec3f80094CEC;
+} CameraFollowHeadingResolveVec3f;
 
-typedef struct Camera80094CEC {
+typedef struct CameraFollowHeadingResolveCamera {
     u8 pad_000[0x3C];
     s32 yaw_03C;
     u8 pad_040[0x0C];
@@ -18,31 +18,31 @@ typedef struct Camera80094CEC {
     u8 pad_050[0x04];
     f32 anchor_z_054;
     u8 pad_058[0x0C];
-    Vec3f80094CEC focus_064;
+    CameraFollowHeadingResolveVec3f focus_064;
     s32 pitch_070;
     s32 heading_074;
     u8 pad_078[0x5C];
     f32 limit_0D4;
     u8 pad_0D8[0x18];
-    Vec3f80094CEC view_0F0;
+    CameraFollowHeadingResolveVec3f view_0F0;
     u8 pad_0FC[0x10];
     s32 request_10C;
-} Camera80094CEC;
+} CameraFollowHeadingResolveCamera;
 
-extern void angle_pitch_and_yaw_of_vector(s32 rotation[3], Vec3f80094CEC *direction);
+extern void angle_pitch_and_yaw_of_vector(s32 rotation[3], CameraFollowHeadingResolveVec3f *direction);
 extern s32 angle_yaw_of_xz(f32 x, f32 z);
-extern s32 camera_probe_path_sides(s32 heading, s32 step, Vec3f80094CEC *focus, Camera80094CEC *camera);
-extern f32 camera_probe_resolve(s32 rotation[3], s32 value, Vec3f80094CEC *focus, Camera80094CEC *camera);
+extern s32 camera_probe_path_sides(s32 heading, s32 step, CameraFollowHeadingResolveVec3f *focus, CameraFollowHeadingResolveCamera *camera);
+extern f32 camera_probe_resolve(s32 rotation[3], s32 value, CameraFollowHeadingResolveVec3f *focus, CameraFollowHeadingResolveCamera *camera);
 
 static inline s32 fn_80094CEC_angle_delta(s32 base, s32 angle)
 {
     return (s32)(u16)(base + (0x8000 - (u16)angle)) - 0x8000;
 }
 
-void camera_follow_heading_resolve(Camera80094CEC *camera)
+void camera_follow_heading_resolve(CameraFollowHeadingResolveCamera *camera)
 {
     s32 rotation[3];
-    Vec3f80094CEC direction;
+    CameraFollowHeadingResolveVec3f direction;
     s32 step;
     s32 delta;
     s32 value;

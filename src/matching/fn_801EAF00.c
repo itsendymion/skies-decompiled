@@ -4,36 +4,36 @@ typedef signed int s32;
 typedef unsigned char u8;
 typedef unsigned int u32;
 
-typedef struct Fn801EAF00Object {
+typedef struct RouteObjectMessageTransitionObject {
     u8 pad_0000[0x1EC];
     s8 state_01EC;
     u8 pad_01ED[0x1B];
     s16 field_0208;
-} Fn801EAF00Object;
+} RouteObjectMessageTransitionObject;
 
-typedef struct Fn801EAF00Block {
+typedef struct RouteObjectMessageTransitionBlock {
     u32 field_00;
     u8 pad_04[4];
     const char *field_08;
-} Fn801EAF00Block;
+} RouteObjectMessageTransitionBlock;
 
-typedef struct Fn801EAF00Global {
+typedef struct RouteObjectMessageTransitionGlobal {
     u8 pad_0000[0x15C8];
     s32 field_15C8;
-} Fn801EAF00Global;
+} RouteObjectMessageTransitionGlobal;
 
 extern s32 field_puzzle_mode;
-extern Fn801EAF00Block *field_puzzle_message_block;
+extern RouteObjectMessageTransitionBlock *field_puzzle_message_block;
 extern const char lbl_802C4824[];
-extern Fn801EAF00Global field_script_state;
+extern RouteObjectMessageTransitionGlobal field_script_state;
 
 extern void *sound_effect_play(s32 first, s32 enabled, s32 second);
-extern Fn801EAF00Block *arena_allocate_counted_list0(s32 heap, u32 size);
+extern RouteObjectMessageTransitionBlock *arena_allocate_counted_list0(s32 heap, u32 size);
 extern s32 field_message_post(u32 arg0, u32 arg1, u32 arg2, u32 arg3);
 extern void field_record_remove_by_kind(s32 value);
 extern void inventory_add_item(s16 value);
 
-void route_object_message_transition(Fn801EAF00Object *object)
+void route_object_message_transition(RouteObjectMessageTransitionObject *object)
 {
     switch (object->state_01EC) {
     case 3:

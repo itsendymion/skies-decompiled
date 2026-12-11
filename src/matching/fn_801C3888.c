@@ -1,21 +1,21 @@
 typedef float f32;
 typedef unsigned char u8;
 
-typedef struct Fn801C3888Record {
+typedef struct PanelRecordStepSizeRecord {
     char pad_00[0x1C];
     f32 value_1C;
     f32 value_20;
     char pad_24[0x1C];
     u8 flag_40;
     u8 state_41;
-} Fn801C3888Record;
+} PanelRecordStepSizeRecord;
 
 extern const f32 lbl_8034BBA8;
 extern const f32 lbl_8034BBB0;
 extern const f32 lbl_8034BBB4;
 extern const f32 lbl_8034BBCC;
 
-int panel_record_step_size(Fn801C3888Record *record, u8 direction) {
+int panel_record_step_size(PanelRecordStepSizeRecord *record, u8 direction) {
     if (direction == 1) {
         f32 value = record->value_1C;
 

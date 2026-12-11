@@ -3,13 +3,13 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
 
-typedef struct Fn80169360Task Fn80169360Task;
-typedef struct Fn80169360Payload Fn80169360Payload;
+typedef struct PlainSfxTaskRunTask PlainSfxTaskRunTask;
+typedef struct PlainSfxTaskRunPayload PlainSfxTaskRunPayload;
 
-struct Fn80169360Task {
-    void (*callback_00)(Fn80169360Task *task);
-    Fn80169360Task *next_04;
-    Fn80169360Task *parent_08;
+struct PlainSfxTaskRunTask {
+    void (*callback_00)(PlainSfxTaskRunTask *task);
+    PlainSfxTaskRunTask *next_04;
+    PlainSfxTaskRunTask *parent_08;
     void *field_0c;
     s32 size_10;
     s32 index_14;
@@ -22,10 +22,10 @@ struct Fn80169360Task {
     u8 field_1e;
     u8 field_1f;
     u32 field_20;
-    Fn80169360Payload *payload_24;
+    PlainSfxTaskRunPayload *payload_24;
 };
 
-struct Fn80169360Payload {
+struct PlainSfxTaskRunPayload {
     u32 handle_00;
     u32 status_04;
     s32 value_08;
@@ -41,31 +41,31 @@ struct Fn80169360Payload {
     u32 field_20;
     u32 field_24;
     u32 field_28;
-    Fn80169360Task *field_2c;
-    Fn80169360Task *previous_30;
-    Fn80169360Task *next_34;
+    PlainSfxTaskRunTask *field_2c;
+    PlainSfxTaskRunTask *previous_30;
+    PlainSfxTaskRunTask *next_34;
 };
 
-typedef struct Fn80169360Manager {
+typedef struct PlainSfxTaskRunManager {
     u32 activeCount;
     u32 pendingCount;
     u32 firstSequence;
     u32 lastSequence;
     u32 currentGeneration;
     u32 nextGeneration;
-} Fn80169360Manager;
+} PlainSfxTaskRunManager;
 
-extern Fn80169360Manager sfx_slot_table;
-extern Fn80169360Task *sound_emitter_list;
+extern PlainSfxTaskRunManager sfx_slot_table;
+extern PlainSfxTaskRunTask *sound_emitter_list;
 
 extern void bound_sfx_slots_service(void);
 extern s32 sound_effect_play(s32 first, s32 second, s32 third);
 extern s32 sound_handle_is_playing(u32 handle);
 extern void sound_request_stop_by_id(u32 handle);
 
-void plain_sfx_task_run(Fn80169360Task *task) {
+void plain_sfx_task_run(PlainSfxTaskRunTask *task) {
     s32 clear_manager = 0;
-    Fn80169360Payload *payload;
+    PlainSfxTaskRunPayload *payload;
 
     if ((task->flags_18 & 0x20) != 0) {
         task->state_19 = 0xFF;

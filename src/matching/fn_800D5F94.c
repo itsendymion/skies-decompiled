@@ -4,47 +4,47 @@ typedef unsigned char u8;
 typedef signed int s32;
 typedef unsigned int u32;
 
-typedef struct Fn800D5F94Entry {
+typedef struct OverlayStepTextureTableEntry {
     s16 frame;
     s16 resource;
     u32 word_04;
-} Fn800D5F94Entry;
+} OverlayStepTextureTableEntry;
 
-typedef struct Fn800D5F94Table {
+typedef struct OverlayStepTextureTableTable {
     u16 mode;
     s16 count;
-    Fn800D5F94Entry entries[1];
-} Fn800D5F94Table;
+    OverlayStepTextureTableEntry entries[1];
+} OverlayStepTextureTableTable;
 
-typedef struct Fn800D5F94Resource {
+typedef struct OverlayStepTextureTableResource {
     u8 pad_00[0x0C];
     s32 *value;
-} Fn800D5F94Resource;
+} OverlayStepTextureTableResource;
 
-typedef struct Fn800D5F94Slot {
+typedef struct OverlayStepTextureTableSlot {
     u8 pad_00[8];
-    Fn800D5F94Resource *resource;
-} Fn800D5F94Slot;
+    OverlayStepTextureTableResource *resource;
+} OverlayStepTextureTableSlot;
 
-typedef struct Fn800D5F94State {
+typedef struct OverlayStepTextureTableState {
     u8 pad_000[0x100];
-    Fn800D5F94Slot **root;
+    OverlayStepTextureTableSlot **root;
     u8 pad_104[0xFC];
     s16 index;
     s16 frame;
     u8 pad_204[0x38];
     s32 value;
     u8 pad_240[0x20];
-    Fn800D5F94Table *table;
-} Fn800D5F94State;
+    OverlayStepTextureTableTable *table;
+} OverlayStepTextureTableState;
 
-u8 overlay_step_texture_table(Fn800D5F94State *state)
+u8 overlay_step_texture_table(OverlayStepTextureTableState *state)
 {
-    Fn800D5F94Entry *entry;
+    OverlayStepTextureTableEntry *entry;
     u8 result = 0;
 
     if (state->frame <= 1) {
-        Fn800D5F94Entry *resourceEntry;
+        OverlayStepTextureTableEntry *resourceEntry;
 
         entry = state->table->entries;
         state->index = state->index + 1;
@@ -69,8 +69,8 @@ u8 overlay_step_texture_table(Fn800D5F94State *state)
         if (resourceEntry->resource >= 0) {
             s16 resource = resourceEntry->resource;
             u8 *root = (u8 *)*state->root;
-            Fn800D5F94Resource *object =
-                *(Fn800D5F94Resource **)(root + resource * 12 + 8);
+            OverlayStepTextureTableResource *object =
+                *(OverlayStepTextureTableResource **)(root + resource * 12 + 8);
             state->value = *object->value;
         } else {
             state->value = -1;

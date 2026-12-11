@@ -8,14 +8,14 @@
 
 #include "audio_stream_request.h"
 
-typedef struct Fn802159E0Stream Fn802159E0Stream;
+typedef struct AudioStreamRequestStream AudioStreamRequestStream;
 
-struct Fn802159E0Stream {
+struct AudioStreamRequestStream {
     u8 used_00;
     u8 pad_01[3];
     u32 id_04;
-    Fn802159E0Stream *partner_08;
-    Fn802159E0Stream *partner_0C;
+    AudioStreamRequestStream *partner_08;
+    AudioStreamRequestStream *partner_0C;
     void *owner_10;
     u8 first_14;
     u8 second_15;
@@ -28,25 +28,25 @@ struct Fn802159E0Stream {
     s32 release_7C;
 };
 
-typedef struct Fn802159E0Pool {
-    Fn802159E0Stream slots_00[4];
+typedef struct AudioStreamRequestPool {
+    AudioStreamRequestStream slots_00[4];
     u32 next_200;
     BOOL saved_interrupts_204;
     u32 lock_depth_208;
-} Fn802159E0Pool;
+} AudioStreamRequestPool;
 
-typedef struct Fn802159E0Header {
+typedef struct AudioStreamRequestHeader {
     u8 pad_00[4];
     u32 nibble_count;
     u32 sample_rate;
     u8 pad_0C[0x10];
     s16 coefficients_1C[8][2];
     u8 pad_3C[0x24];
-} Fn802159E0Header;
+} AudioStreamRequestHeader;
 
-typedef struct Fn802159E0Headers {
-    Fn802159E0Header halves_00[2];
-} Fn802159E0Headers;
+typedef struct AudioStreamRequestHeaders {
+    AudioStreamRequestHeader halves_00[2];
+} AudioStreamRequestHeaders;
 
 /* The stream module's private state, held together in one section base by
  * retail (translation-unit-local objects): the two name pairs, the stream
@@ -54,8 +54,8 @@ typedef struct Fn802159E0Headers {
 static char audio_stream_right_names[2][0x20];
 static char lbl_80314900[2][0x20];
 static AudioStreamRequest audio_stream_requests[2];
-static Fn802159E0Headers lbl_80314A00[2];
-static Fn802159E0Pool audio_stream_pool;
+static AudioStreamRequestHeaders lbl_80314A00[2];
+static AudioStreamRequestPool audio_stream_pool;
 
 extern u32 audio_stream_channel_next;
 extern u32 audio_stream_channel_handles[2];
@@ -69,14 +69,14 @@ extern void system_poll_reset_and_disc(s32 arg0);
 extern s32 disc_error_message_for_status(void);
 extern s32 disc_error_show_until_recovered(void);
 
-static inline void lock_pool(Fn802159E0Pool *pool)
+static inline void lock_pool(AudioStreamRequestPool *pool)
 {
     if (pool->lock_depth_208++ == 0) {
         audio_stream_pool.saved_interrupts_204 = OSDisableInterrupts();
     }
 }
 
-static inline void unlock_pool(Fn802159E0Pool *pool)
+static inline void unlock_pool(AudioStreamRequestPool *pool)
 {
     if (pool->lock_depth_208 != 0) {
         if (--pool->lock_depth_208 == 0) {
@@ -97,7 +97,7 @@ static inline u32 find_stream(u32 id)
     return 0xFFFFFFFF;
 }
 
-static inline void stop_stream(Fn802159E0Stream *stream)
+static inline void stop_stream(AudioStreamRequestStream *stream)
 {
     if (stream->used_00 != 0 && stream->stopped_74 == 0) {
         fn_8026FED4(stream->handle_54, 0, stream->second_15, 0, 0, 0);
@@ -144,7 +144,7 @@ void *fn_802159E0_tables(u32 which)
 static inline void stop_previous(s32 index)
 {
     u32 found;
-    Fn802159E0Stream *stream;
+    AudioStreamRequestStream *stream;
     u32 id;
     u32 *slot = &audio_stream_channel_handles[index];
 
@@ -172,7 +172,7 @@ static inline void stop_previous(s32 index)
 static inline u32 load_streams(s32 index)
 {
     AudioStreamRequest *record;
-    Fn802159E0Headers *header;
+    AudioStreamRequestHeaders *header;
     DVDFileInfo file_info;
 
     record = &audio_stream_requests[index];

@@ -3,12 +3,12 @@ typedef signed int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn800F0D5CTask {
+typedef struct RoutePathParticlesSpawnTask {
     char pad_00[0x24];
     void *payload_24;
-} Fn800F0D5CTask;
+} RoutePathParticlesSpawnTask;
 
-typedef struct Fn800F0D5CObject {
+typedef struct RoutePathParticlesSpawnObject {
     char pad_00[0x180];
     s32 timer_180;
     char pad_184[0x04];
@@ -20,21 +20,21 @@ typedef struct Fn800F0D5CObject {
     s16 spread_202;
     s16 used_204;
     s16 max_206;
-} Fn800F0D5CObject;
+} RoutePathParticlesSpawnObject;
 
 extern const f32 lbl_80349A00;
 
 extern s32 game_rand(void);
-extern Fn800F0D5CTask *route_actor_task_spawn(void *owner, void (*callback)(void *));
-extern void words_copy_block(void *payload, Fn800F0D5CObject *object, s32 size);
+extern RoutePathParticlesSpawnTask *route_actor_task_spawn(void *owner, void (*callback)(void *));
+extern void words_copy_block(void *payload, RoutePathParticlesSpawnObject *object, s32 size);
 extern void route_path_particle(void *task);
 
-void route_path_particles_spawn(void *owner, Fn800F0D5CObject *object)
+void route_path_particles_spawn(void *owner, RoutePathParticlesSpawnObject *object)
 {
     s32 slots;
     s32 remaining;
     s16 base;
-    Fn800F0D5CTask *task;
+    RoutePathParticlesSpawnTask *task;
 
     if (object->flags_188 & 0x10) {
         object->timer_180--;

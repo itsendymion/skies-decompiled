@@ -4,32 +4,32 @@ typedef signed int s32;
 typedef unsigned char u8;
 typedef unsigned int u32;
 
-typedef struct Fn801BD748Item {
+typedef struct DiscoveryListBuildSortedItem {
     s8 stage_00;
     s8 pad_01;
     s16 index_02;
     s16 order_04;
-} Fn801BD748Item;
+} DiscoveryListBuildSortedItem;
 
-typedef struct Fn801BD748Entry {
+typedef struct DiscoveryListBuildSortedEntry {
     u8 pad_00[0x0E];
     u8 low_0E;
     u8 high_0F;
     u8 pad_10[0x14];
     s32 order_24;
-} Fn801BD748Entry;
+} DiscoveryListBuildSortedEntry;
 
-typedef struct Fn801BD748Buffer {
+typedef struct DiscoveryListBuildSortedBuffer {
     u8 head_00[8];
-    Fn801BD748Item items_08[1];
-} Fn801BD748Buffer;
+    DiscoveryListBuildSortedItem items_08[1];
+} DiscoveryListBuildSortedBuffer;
 
-typedef struct Fn801BD748Owner {
+typedef struct DiscoveryListBuildSortedOwner {
     u8 pad_00[0x2C];
-    Fn801BD748Buffer *buffer_2C;
-} Fn801BD748Owner;
+    DiscoveryListBuildSortedBuffer *buffer_2C;
+} DiscoveryListBuildSortedOwner;
 
-extern Fn801BD748Entry discovery_entries[];
+extern DiscoveryListBuildSortedEntry discovery_entries[];
 extern u32 event_flag_bits[];
 extern u8 lbl_803473BE;
 
@@ -63,7 +63,7 @@ static inline s8 fn_801BD748_stage(s16 index)
     return stage;
 }
 
-s32 discovery_list_build_sorted(Fn801BD748Owner *owner, Fn801BD748Item *list, s32 start)
+s32 discovery_list_build_sorted(DiscoveryListBuildSortedOwner *owner, DiscoveryListBuildSortedItem *list, s32 start)
 {
     s32 i;
     s32 count;

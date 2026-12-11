@@ -6,27 +6,27 @@ typedef struct {
     u8 state19;
     char pad1A[0xA];
     void *unk24;
-} Fn80189DBCNode;
+} OptionRowNodeTaskNode;
 
 typedef struct {
     int mode;
     char pad4[0x14];
     u8 flags18;
     u8 state19;
-} Fn80189DBCPayload;
+} OptionRowNodeTaskPayload;
 
 extern int reset_in_progress;
 
-extern void node_panel_record_step(Fn80189DBCPayload *arg0);
-extern void panel_record_update_corners(Fn80189DBCPayload *arg0);
+extern void node_panel_record_step(OptionRowNodeTaskPayload *arg0);
+extern void panel_record_update_corners(OptionRowNodeTaskPayload *arg0);
 struct Fn80199BC4Menu;
 extern void menu_node_draw_sprite_layers(struct Fn80199BC4Menu *menu);
-extern void option_row_draw(Fn80189DBCPayload *arg0);
-extern void menu_node_free_record(Fn80189DBCPayload *arg0);
+extern void option_row_draw(OptionRowNodeTaskPayload *arg0);
+extern void menu_node_free_record(OptionRowNodeTaskPayload *arg0);
 
-void option_row_node_task(Fn80189DBCNode *arg0) {
-    Fn80189DBCNode *self = arg0;
-    Fn80189DBCPayload *payload8 = (Fn80189DBCPayload *)((char *)self->unk24 + 8);
+void option_row_node_task(OptionRowNodeTaskNode *arg0) {
+    OptionRowNodeTaskNode *self = arg0;
+    OptionRowNodeTaskPayload *payload8 = (OptionRowNodeTaskPayload *)((char *)self->unk24 + 8);
 
     if (reset_in_progress != 0) {
         self->state19 = 0xff;
@@ -39,7 +39,7 @@ void option_row_node_task(Fn80189DBCNode *arg0) {
     case 1:
         node_panel_record_step(payload8);
         panel_record_update_corners(payload8);
-        if (((Fn80189DBCPayload *)self->unk24)->mode == 1) {
+        if (((OptionRowNodeTaskPayload *)self->unk24)->mode == 1) {
             menu_node_draw_sprite_layers(self->unk24);
             option_row_draw(self->unk24);
         }

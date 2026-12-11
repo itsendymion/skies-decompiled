@@ -3,20 +3,20 @@ typedef unsigned short u16;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct StateRecord80076170 {
+typedef struct BattleCharacterBlendIntoMotionStateRecord {
     char pad_00[8];
     u32 flags_08;
     char pad_0C[0xC];
-} StateRecord80076170;
+} BattleCharacterBlendIntoMotionStateRecord;
 
-typedef struct Snapshot80076170 {
+typedef struct BattleCharacterBlendIntoMotionSnapshot {
     void *field_00;
     void *field_04;
     f32 field_08;
     f32 field_0C;
-} Snapshot80076170;
+} BattleCharacterBlendIntoMotionSnapshot;
 
-typedef struct State80076170 {
+typedef struct BattleCharacterBlendIntoMotionState {
     char pad_00[0x5C];
     u32 field_5C;
     void *field_60;
@@ -28,25 +28,25 @@ typedef struct State80076170 {
     u32 field_78;
     f32 field_7C;
     f32 field_80;
-    Snapshot80076170 snapshot_84;
+    BattleCharacterBlendIntoMotionSnapshot snapshot_84;
     char pad_94[0x48];
-    StateRecord80076170 *records_DC;
-} State80076170;
+    BattleCharacterBlendIntoMotionStateRecord *records_DC;
+} BattleCharacterBlendIntoMotionState;
 
-typedef struct Middle80076170 {
+typedef struct BattleCharacterBlendIntoMotionMiddle {
     char pad_00[0x4C];
-    State80076170 *state_4C;
-} Middle80076170;
+    BattleCharacterBlendIntoMotionState *state_4C;
+} BattleCharacterBlendIntoMotionMiddle;
 
-extern int battle_actor_find_record(Middle80076170 *middle, int entry_id, int variant);
-extern int battle_character_switch_motion(Middle80076170 *middle, u16 index, f32 first,
+extern int battle_actor_find_record(BattleCharacterBlendIntoMotionMiddle *middle, int entry_id, int variant);
+extern int battle_character_switch_motion(BattleCharacterBlendIntoMotionMiddle *middle, u16 index, f32 first,
                        f32 second, u32 flags, int entry_id, int variant);
 extern f32 lbl_80348A74;
 extern f32 lbl_80348A70;
 
-int battle_character_blend_into_motion(Middle80076170 *middle, u32 index, int entry_id, int variant,
+int battle_character_blend_into_motion(BattleCharacterBlendIntoMotionMiddle *middle, u32 index, int entry_id, int variant,
                 f32 first, f32 speed) {
-    State80076170 *state = middle->state_4C;
+    BattleCharacterBlendIntoMotionState *state = middle->state_4C;
     void *saved = 0;
     u32 flags = 0;
     s16 record_index;
@@ -59,8 +59,8 @@ int battle_character_blend_into_motion(Middle80076170 *middle, u32 index, int en
     if (state->field_60 != 0) {
         saved = &state->snapshot_84;
         flags = 0x40000000;
-        ((Snapshot80076170 *)saved)->field_00 = state->field_60;
-        ((Snapshot80076170 *)saved)->field_08 = state->field_68;
+        ((BattleCharacterBlendIntoMotionSnapshot *)saved)->field_00 = state->field_60;
+        ((BattleCharacterBlendIntoMotionSnapshot *)saved)->field_08 = state->field_68;
     }
 
     record_index = (s16)battle_actor_find_record(middle, entry_id, variant);

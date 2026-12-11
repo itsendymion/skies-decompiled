@@ -5,15 +5,15 @@ typedef unsigned short u16;
 typedef signed int s32;
 typedef float f32;
 
-typedef struct Fn801B06CCPayload24 {
+typedef struct ShopCreateMemberStatusPanelAlphaPayload24 {
     u8 field_00;
     u8 pad_01[0x05];
     s16 field_06;
     u8 pad_08[0x40];
     void (*draw_48)(void *);
-} Fn801B06CCPayload24;
+} ShopCreateMemberStatusPanelAlphaPayload24;
 
-typedef struct Fn801B06CCPayload28 {
+typedef struct ShopCreateMemberStatusPanelAlphaPayload28 {
     f32 field_00;
     f32 field_04;
     f32 field_08;
@@ -30,16 +30,16 @@ typedef struct Fn801B06CCPayload28 {
     u16 field_52;
     u16 kind_54;
     u16 member_56;
-} Fn801B06CCPayload28;
+} ShopCreateMemberStatusPanelAlphaPayload28;
 
-typedef struct Fn801B06CCTask {
+typedef struct ShopCreateMemberStatusPanelAlphaTask {
     u8 pad_00[0x24];
-    Fn801B06CCPayload24 *payload24;
-    Fn801B06CCPayload28 *payload28;
+    ShopCreateMemberStatusPanelAlphaPayload24 *payload24;
+    ShopCreateMemberStatusPanelAlphaPayload28 *payload28;
     s32 field_2c;
-} Fn801B06CCTask;
+} ShopCreateMemberStatusPanelAlphaTask;
 
-typedef struct Fn801B06CCMember {
+typedef struct ShopCreateMemberStatusPanelAlphaMember {
     void *name_00;
     s8 portrait_04;
     s8 level_05;
@@ -49,36 +49,36 @@ typedef struct Fn801B06CCMember {
     s16 hp_max_10;
     s16 mp_max_12;
     u8 pad_14[0x10];
-} Fn801B06CCMember;
+} ShopCreateMemberStatusPanelAlphaMember;
 
-typedef struct Fn801B06CCRootData {
+typedef struct ShopCreateMemberStatusPanelAlphaRootData {
     u8 pad_00[0x38];
-    Fn801B06CCMember members_38[1];
-} Fn801B06CCRootData;
+    ShopCreateMemberStatusPanelAlphaMember members_38[1];
+} ShopCreateMemberStatusPanelAlphaRootData;
 
-typedef struct Fn801B06CCRoot {
+typedef struct ShopCreateMemberStatusPanelAlphaRoot {
     u8 pad_00[0x24];
-    Fn801B06CCRootData *field_24;
-} Fn801B06CCRoot;
+    ShopCreateMemberStatusPanelAlphaRootData *field_24;
+} ShopCreateMemberStatusPanelAlphaRoot;
 
-typedef struct Fn801B06CCPlacement {
+typedef struct ShopCreateMemberStatusPanelAlphaPlacement {
     f32 x;
     f32 y;
-} Fn801B06CCPlacement;
+} ShopCreateMemberStatusPanelAlphaPlacement;
 
-extern Fn801B06CCRoot *shop_screen_task;
-extern const Fn801B06CCPlacement lbl_802B8F20[];
+extern ShopCreateMemberStatusPanelAlphaRoot *shop_screen_task;
+extern const ShopCreateMemberStatusPanelAlphaPlacement lbl_802B8F20[];
 extern const f32 lbl_8034B878;
 extern const f32 lbl_8034B8C4;
 
-extern Fn801B06CCTask *task_create_after_parent(void *owner, void (*callback)(Fn801B06CCTask *));
+extern ShopCreateMemberStatusPanelAlphaTask *task_create_after_parent(void *owner, void (*callback)(ShopCreateMemberStatusPanelAlphaTask *));
 extern void *arena_allocate_counted_flagged_list0(s32 count, s32 size);
-extern void shop_draw_selection_panel(Fn801B06CCTask *task);
+extern void shop_draw_selection_panel(ShopCreateMemberStatusPanelAlphaTask *task);
 extern void shop_draw_member_level_hp_mp(void *task);
-extern void panel_record_reset_to_lower(Fn801B06CCPayload28 *payload);
+extern void panel_record_reset_to_lower(ShopCreateMemberStatusPanelAlphaPayload28 *payload);
 
-Fn801B06CCTask *shop_create_member_status_panel_alpha(void *owner, u16 kind, u16 member, f32 value) {
-    Fn801B06CCTask *task;
+ShopCreateMemberStatusPanelAlphaTask *shop_create_member_status_panel_alpha(void *owner, u16 kind, u16 member, f32 value) {
+    ShopCreateMemberStatusPanelAlphaTask *task;
 
     task = task_create_after_parent(owner, shop_draw_selection_panel);
     task->payload24 = arena_allocate_counted_flagged_list0(1, 0x58);

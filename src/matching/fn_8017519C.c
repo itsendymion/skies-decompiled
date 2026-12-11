@@ -1,12 +1,12 @@
 typedef unsigned char u8;
 typedef unsigned short u16;
 
-typedef struct Fn8017519CNode {
+typedef struct ThreeSlotPageCloseNode {
     u8 pad_00[0x24];
     u8 *payload_24;
-} Fn8017519CNode;
+} ThreeSlotPageCloseNode;
 
-extern Fn8017519CNode *menu_screen_table[];
+extern ThreeSlotPageCloseNode *menu_screen_table[];
 
 extern const float lbl_8034AE94;
 extern const float lbl_8034AEA8;

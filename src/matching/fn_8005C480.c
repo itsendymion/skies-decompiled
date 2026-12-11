@@ -4,58 +4,58 @@ typedef unsigned int u32;
 typedef signed short s16;
 typedef signed int s32;
 
-typedef struct Fn8005C480Record {
+typedef struct BattleCommandStreamSetTaskRecord {
     u8 kind_00;
     u8 pad_01[0x05];
     s16 type_06;
-} Fn8005C480Record;
+} BattleCommandStreamSetTaskRecord;
 
-typedef struct Fn8005C480Model {
+typedef struct BattleCommandStreamSetTaskModel {
     u8 pad_00[0x4C];
-    Fn8005C480Record *record_4C;
-} Fn8005C480Model;
+    BattleCommandStreamSetTaskRecord *record_4C;
+} BattleCommandStreamSetTaskModel;
 
-typedef struct Fn8005C480Object {
+typedef struct BattleCommandStreamSetTaskObject {
     u8 pad_00[0x24];
-    Fn8005C480Model *payload_24;
-} Fn8005C480Object;
+    BattleCommandStreamSetTaskModel *payload_24;
+} BattleCommandStreamSetTaskObject;
 
-typedef struct Fn8005C480Owner {
+typedef struct BattleCommandStreamSetTaskOwner {
     u8 pad_00[0x1C];
     s16 end_1C;
-} Fn8005C480Owner;
+} BattleCommandStreamSetTaskOwner;
 
-typedef struct Fn8005C480Payload {
+typedef struct BattleCommandStreamSetTaskPayload {
     s16 frame_00;
     s16 slot_02;
-    Fn8005C480Object *object_04;
-    Fn8005C480Owner *owner_08;
-} Fn8005C480Payload;
+    BattleCommandStreamSetTaskObject *object_04;
+    BattleCommandStreamSetTaskOwner *owner_08;
+} BattleCommandStreamSetTaskPayload;
 
-typedef struct Fn8005C480Node {
+typedef struct BattleCommandStreamSetTaskNode {
     u8 pad_00[0x18];
     u8 flags_18;
     u8 state_19;
     u8 pad_1A[0x0A];
-    Fn8005C480Payload *payload_24;
-} Fn8005C480Node;
+    BattleCommandStreamSetTaskPayload *payload_24;
+} BattleCommandStreamSetTaskNode;
 
-typedef struct Fn8005C480Slot {
+typedef struct BattleCommandStreamSetTaskSlot {
     u32 handle_00;
     s8 kind_04;
     s8 mode_05;
     s16 type_06;
     u8 pad_08[0x08];
-} Fn8005C480Slot;
+} BattleCommandStreamSetTaskSlot;
 
 typedef struct {
     u8 pad_00[0xCC];
-    Fn8005C480Slot slots_CC[2];
+    BattleCommandStreamSetTaskSlot slots_CC[2];
     u8 pad_EC[0xD8];
     s32 pending_1C4;
-} Fn8005C480Globals;
+} BattleCommandStreamSetTaskGlobals;
 
-extern Fn8005C480Globals battle_state;
+extern BattleCommandStreamSetTaskGlobals battle_state;
 
 extern void battle_mld_add_reference(s32 kind);
 extern void battle_mld_file_id_release(s32 kind);
@@ -64,10 +64,10 @@ extern s32 sound_handle_is_playing(u32 handle);
 extern void sound_request_stop_by_id(u32 handle);
 extern void battle_command_task_abort_check(void *owner, u8 *state);
 
-void battle_command_stream_set_task(Fn8005C480Node *node)
+void battle_command_stream_set_task(BattleCommandStreamSetTaskNode *node)
 {
-    Fn8005C480Payload *payload;
-    Fn8005C480Record *record;
+    BattleCommandStreamSetTaskPayload *payload;
+    BattleCommandStreamSetTaskRecord *record;
     s8 i;
     s8 found;
     s32 matched;

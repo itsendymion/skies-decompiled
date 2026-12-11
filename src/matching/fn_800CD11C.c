@@ -8,9 +8,9 @@ typedef struct {
     u16 value_0A;
     u16 value_0C;
     u16 value_0E;
-} Fn800CD11CState;
+} FieldRecordTableFreeState;
 
-extern Fn800CD11CState field_message_queue;
+extern FieldRecordTableFreeState field_message_queue;
 extern void arena_free_list0(void *);
 
 void field_record_table_free(void) {

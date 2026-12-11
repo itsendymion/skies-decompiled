@@ -2,29 +2,29 @@ typedef unsigned int u32;
 typedef signed int s32;
 typedef float f32;
 
-typedef struct Fn80293F20Key {
+typedef struct MotionF32VectorSplineAtKey {
     u32 time;
     f32 x;
     f32 y;
     f32 z;
-} Fn80293F20Key;
+} MotionF32VectorSplineAtKey;
 
 extern u32 fn_8025A1A4(f32 value);
-extern u32 motion_search_last_key(Fn80293F20Key *keys, u32 stride, u32 count, u32 time);
+extern u32 motion_search_last_key(MotionF32VectorSplineAtKey *keys, u32 stride, u32 count, u32 time);
 
-static inline Fn80293F20Key *KeyAt(Fn80293F20Key *keys, u32 index)
+static inline MotionF32VectorSplineAtKey *KeyAt(MotionF32VectorSplineAtKey *keys, u32 index)
 {
     return &keys[index];
 }
 
 /* Cyclic cubic interpolation over four neighboring keys. Nonpositive signed
    time spans use a unit denominator, as recorded in the retail scale pair. */
-void motion_f32_vector_spline_at(Fn80293F20Key *keys, u32 count, f32 *out, f32 frame)
+void motion_f32_vector_spline_at(MotionF32VectorSplineAtKey *keys, u32 count, f32 *out, f32 frame)
 {
-    Fn80293F20Key *current;
-    Fn80293F20Key *next;
-    Fn80293F20Key *previous;
-    Fn80293F20Key *following;
+    MotionF32VectorSplineAtKey *current;
+    MotionF32VectorSplineAtKey *next;
+    MotionF32VectorSplineAtKey *previous;
+    MotionF32VectorSplineAtKey *following;
     f32 scales[2] = { 1.0f, 1.0f };
     u32 index;
     s32 delta;

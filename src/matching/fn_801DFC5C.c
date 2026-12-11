@@ -4,35 +4,35 @@ typedef signed int s32;
 typedef float f32;
 
 /* One animated vertex component group: phase input, rest position, amplitude. */
-typedef struct Fn801DFC5CWave {
+typedef struct VertexSetMoveAlongWavesWave {
     f32 phase;
     f32 base[3];
     f32 amplitude[3];
-} Fn801DFC5CWave;
+} VertexSetMoveAlongWavesWave;
 
-typedef struct Fn801DFC5CRecord {
+typedef struct VertexSetMoveAlongWavesRecord {
     u8 *commands;
-    Fn801DFC5CWave *waves;
+    VertexSetMoveAlongWavesWave *waves;
     s32 count;
-} Fn801DFC5CRecord;
+} VertexSetMoveAlongWavesRecord;
 
-typedef struct Fn801DFC5CScale {
+typedef struct VertexSetMoveAlongWavesScale {
     f32 frequency;
     f32 amplitude;
-} Fn801DFC5CScale;
+} VertexSetMoveAlongWavesScale;
 
 /* 65536 / 360: degrees to binary angle units. */
 extern const f32 lbl_8034BF40;
 extern s32 ninja_vertex_stride_words(s32 type);
 extern f32 angle_sine_16bit(s32 angle);
 
-void vertex_set_move_along_waves(Fn801DFC5CScale *scale, Fn801DFC5CRecord *records, s32 count, f32 offset) {
+void vertex_set_move_along_waves(VertexSetMoveAlongWavesScale *scale, VertexSetMoveAlongWavesRecord *records, s32 count, f32 offset) {
     f32 degrees_to_angle;
     f32 wave;
     s32 type;
     s32 advance;
     s32 element_count;
-    Fn801DFC5CWave *source;
+    VertexSetMoveAlongWavesWave *source;
     u8 *command;
     u8 *payload;
     s32 stride;

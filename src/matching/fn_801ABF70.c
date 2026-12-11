@@ -2,24 +2,24 @@ typedef signed int s32;
 typedef unsigned char u8;
 typedef float f32;
 
-typedef struct Fn801ABF70Payload24 {
+typedef struct ShopIconWindowTaskPayload24 {
     u8 mode;
-} Fn801ABF70Payload24;
+} ShopIconWindowTaskPayload24;
 
-typedef struct Fn801ABF70Payload28 {
+typedef struct ShopIconWindowTaskPayload28 {
     f32 field_00;
     f32 field_04;
     f32 field_08;
-} Fn801ABF70Payload28;
+} ShopIconWindowTaskPayload28;
 
-typedef struct Fn801ABF70Task {
+typedef struct ShopIconWindowTaskTask {
     u8 pad_00[0x18];
     u8 flags_18;
     u8 state_19;
     u8 pad_1a[0x0a];
-    Fn801ABF70Payload24 *payload_24;
-    Fn801ABF70Payload28 *payload_28;
-} Fn801ABF70Task;
+    ShopIconWindowTaskPayload24 *payload_24;
+    ShopIconWindowTaskPayload28 *payload_28;
+} ShopIconWindowTaskTask;
 
 extern const f32 lbl_8034B878;
 extern const f32 lbl_8034B8AC;
@@ -28,7 +28,7 @@ extern const f32 lbl_8034B8B4;
 extern char lbl_803082D0[];
 extern char lbl_802B7C14[];
 
-extern void panel_record_step(Fn801ABF70Payload28 *payload);
+extern void panel_record_step(ShopIconWindowTaskPayload28 *payload);
 extern void menu_sprites_draw_run(
     void *arg0,
     void *arg1,
@@ -45,7 +45,7 @@ extern void text_style_set_colour(s32 value);
 extern void text_colour_stack_pop(s32 amount);
 extern void text_colour_stack_push(void);
 
-void shop_icon_window_task(Fn801ABF70Task *self) {
+void shop_icon_window_task(ShopIconWindowTaskTask *self) {
     f32 saved;
 
     switch (self->state_19) {

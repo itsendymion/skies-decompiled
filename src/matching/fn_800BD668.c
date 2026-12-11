@@ -5,22 +5,22 @@ typedef signed int s32;
 typedef unsigned char u8;
 typedef float f32;
 
-typedef struct Fn800BD668Source Fn800BD668Source;
-typedef struct Fn800BD668Owner Fn800BD668Owner;
-typedef struct Fn800BD668Settings Fn800BD668Settings;
-typedef struct Fn800BD668State Fn800BD668State;
+typedef struct SnapshotEffectStateFromSettingsSource SnapshotEffectStateFromSettingsSource;
+typedef struct SnapshotEffectStateFromSettingsOwner SnapshotEffectStateFromSettingsOwner;
+typedef struct SnapshotEffectStateFromSettingsSettings SnapshotEffectStateFromSettingsSettings;
+typedef struct SnapshotEffectStateFromSettingsState SnapshotEffectStateFromSettingsState;
 
-struct Fn800BD668Source {
+struct SnapshotEffectStateFromSettingsSource {
     u8 pad_000[0x1c8];
-    Fn800BD668Owner *owner_1c8;
+    SnapshotEffectStateFromSettingsOwner *owner_1c8;
 };
 
-struct Fn800BD668Owner {
+struct SnapshotEffectStateFromSettingsOwner {
     u8 pad_000[0x10];
-    Fn800BD668Settings *settings_010;
+    SnapshotEffectStateFromSettingsSettings *settings_010;
 };
 
-struct Fn800BD668Settings {
+struct SnapshotEffectStateFromSettingsSettings {
     u8 pad_000[0x78];
     u32 count_078;
     u32 count_07c;
@@ -50,7 +50,7 @@ struct Fn800BD668Settings {
     f32 vector_0dc;
 };
 
-struct Fn800BD668State {
+struct SnapshotEffectStateFromSettingsState {
     u32 flags;
     u8 pad_004[0xb8 - 0x04];
     f32 vector_b8;
@@ -91,8 +91,8 @@ __declspec(section ".sdata2") extern const double lbl_80348FA0;
 extern double __fabs(double value);
 
 #pragma fp_contract on
-void snapshot_effect_state_from_settings(Fn800BD668Source *source, Fn800BD668State *state) {
-    Fn800BD668Settings *settings = source->owner_1c8->settings_010;
+void snapshot_effect_state_from_settings(SnapshotEffectStateFromSettingsSource *source, SnapshotEffectStateFromSettingsState *state) {
+    SnapshotEffectStateFromSettingsSettings *settings = source->owner_1c8->settings_010;
 
     state->count_fe = settings->count_084 + 1;
     state->count_fa = settings->count_084 + settings->count_080;

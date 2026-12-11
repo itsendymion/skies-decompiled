@@ -5,20 +5,20 @@ typedef signed int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn8002468CAnim {
+typedef struct BattleMenuDrawWindowAnim {
     u8 pad_00[0x14];
     u32 color_14;
-} Fn8002468CAnim;
+} BattleMenuDrawWindowAnim;
 
-typedef struct Fn8002468CIcon {
+typedef struct BattleMenuDrawWindowIcon {
     u8 pad_00[4];
-    Fn8002468CAnim *anim_04;
+    BattleMenuDrawWindowAnim *anim_04;
     u8 pad_08[0xC];
     f32 x_14;
     f32 y_18;
-} Fn8002468CIcon;
+} BattleMenuDrawWindowIcon;
 
-typedef struct Fn8002468CRow {
+typedef struct BattleMenuDrawWindowRow {
     s8 state_00;
     s8 value_01;
     u8 pad_02[2];
@@ -26,9 +26,9 @@ typedef struct Fn8002468CRow {
     u8 pad_06[2];
     char *text_08;
     char *help_0C;
-} Fn8002468CRow;
+} BattleMenuDrawWindowRow;
 
-typedef struct Fn8002468CPage {
+typedef struct BattleMenuDrawWindowPage {
     s8 count_00;
     s8 kind_01;
     s8 enabled_02;
@@ -36,18 +36,18 @@ typedef struct Fn8002468CPage {
     u8 pad_04;
     s8 page_count_05;
     u8 pad_06[2];
-    Fn8002468CRow rows_08[1];
-} Fn8002468CPage;
+    BattleMenuDrawWindowRow rows_08[1];
+} BattleMenuDrawWindowPage;
 
-typedef struct Fn8002468CWork {
-    Fn8002468CPage *page_00;
-} Fn8002468CWork;
+typedef struct BattleMenuDrawWindowWork {
+    BattleMenuDrawWindowPage *page_00;
+} BattleMenuDrawWindowWork;
 
-typedef struct Fn8002468CTask {
+typedef struct BattleMenuDrawWindowTask {
     u8 pad_00[0x24];
-    Fn8002468CWork *work_24;
-    Fn8002468CIcon **icons_28;
-} Fn8002468CTask;
+    BattleMenuDrawWindowWork *work_24;
+    BattleMenuDrawWindowIcon **icons_28;
+} BattleMenuDrawWindowTask;
 
 extern s8 battle_menu_resource_count;
 extern s32 battle_menu_window_frames;
@@ -77,13 +77,13 @@ extern void sprite_group_emit_battle_menu(void *icon, u32 arg1, u32 arg2, f32 va
 extern f32 text_style_get_depth(void);
 extern void text_style_set_depth(f32 value);
 extern void text_queue_at_position(s32 x, s32 y, const char *text);
-extern void battle_menu_draw_rows(Fn8002468CTask *task);
+extern void battle_menu_draw_rows(BattleMenuDrawWindowTask *task);
 
-void battle_menu_draw_window(Fn8002468CTask *task)
+void battle_menu_draw_window(BattleMenuDrawWindowTask *task)
 {
-    Fn8002468CIcon *frame;
-    Fn8002468CIcon *badge;
-    Fn8002468CIcon *icon;
+    BattleMenuDrawWindowIcon *frame;
+    BattleMenuDrawWindowIcon *badge;
+    BattleMenuDrawWindowIcon *icon;
     f32 scale;
 
     switch (task->work_24->page_00->kind_01) {
@@ -313,14 +313,14 @@ void battle_menu_draw_window(Fn8002468CTask *task)
     }
 
     if (battle_menu_help_shown == 1) {
-        Fn8002468CIcon *cursor;
+        BattleMenuDrawWindowIcon *cursor;
         f32 text_scale;
 
         cursor = task->icons_28[0];
         if (task->work_24->page_00->cursor_03 > 2) {
-            cursor->y_18 = -108.0f + ((Fn8002468CIcon *)sprite_file_find_group(lbl_80347628, 0x3B))->y_18;
+            cursor->y_18 = -108.0f + ((BattleMenuDrawWindowIcon *)sprite_file_find_group(lbl_80347628, 0x3B))->y_18;
         } else {
-            cursor->y_18 = ((Fn8002468CIcon *)sprite_file_find_group(lbl_80347628, 0x3B))->y_18;
+            cursor->y_18 = ((BattleMenuDrawWindowIcon *)sprite_file_find_group(lbl_80347628, 0x3B))->y_18;
         }
         sprite_group_emit_battle_menu(cursor, 0, 0, -1.0500001f, 0.0f, 1.0f, 1.0f);
         text_scale = text_style_get_depth();

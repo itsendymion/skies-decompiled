@@ -1,14 +1,14 @@
-typedef struct Fn8000AA08Resource {
+typedef struct BattlePortraitReleaseModelResource {
     char pad_0[0x20];
     void *model_20;
-} Fn8000AA08Resource;
+} BattlePortraitReleaseModelResource;
 
-typedef struct Fn8000AA08Handle {
+typedef struct BattlePortraitReleaseModelHandle {
     char pad_0[4];
-    Fn8000AA08Resource *resource_4;
-} Fn8000AA08Handle;
+    BattlePortraitReleaseModelResource *resource_4;
+} BattlePortraitReleaseModelHandle;
 
-extern Fn8000AA08Handle *portrait_model_file;
+extern BattlePortraitReleaseModelHandle *portrait_model_file;
 extern char battle_portrait_textures;
 
 extern void texture_slot_manager_destroy(void *manager);

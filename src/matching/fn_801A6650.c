@@ -1,16 +1,16 @@
-typedef struct Fn801A6650Inner {
+typedef struct CardMenuCloseDisplayInner {
     char pad_00[0x20C];
     void *slots_20C[16];
-} Fn801A6650Inner;
+} CardMenuCloseDisplayInner;
 
-typedef struct Fn801A6650Owner {
+typedef struct CardMenuCloseDisplayOwner {
     char pad_00[0x24];
-    Fn801A6650Inner *inner_24;
-} Fn801A6650Owner;
+    CardMenuCloseDisplayInner *inner_24;
+} CardMenuCloseDisplayOwner;
 
 extern void task_release(void *resource);
 
-void card_menu_close_display(Fn801A6650Owner *owner, unsigned short index) {
+void card_menu_close_display(CardMenuCloseDisplayOwner *owner, unsigned short index) {
     void *resource = owner->inner_24->slots_20C[index];
 
     if (resource != 0) {

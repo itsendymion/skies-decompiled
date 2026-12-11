@@ -2,48 +2,48 @@ typedef signed short s16;
 typedef unsigned char u8;
 typedef unsigned int u32;
 
-typedef struct Fn8005BAA0Resource {
+typedef struct BattleCommandMotionPause2TaskResource {
     u8 pad_00[0x3C];
     u32 flags_3C;
-} Fn8005BAA0Resource;
+} BattleCommandMotionPause2TaskResource;
 
-typedef struct Fn8005BAA0Config {
+typedef struct BattleCommandMotionPause2TaskConfig {
     u8 pad_00[0x06];
     s16 flags_06;
     int helper_08;
-} Fn8005BAA0Config;
+} BattleCommandMotionPause2TaskConfig;
 
-typedef struct Fn8005BAA0Payload {
+typedef struct BattleCommandMotionPause2TaskPayload {
     s16 count_00;
     u8 pad_02[0x16];
-    Fn8005BAA0Resource *resource_18;
+    BattleCommandMotionPause2TaskResource *resource_18;
     u8 pad_1C[0x38];
-    Fn8005BAA0Config config_54;
+    BattleCommandMotionPause2TaskConfig config_54;
     u8 pad_60[0x08];
     s16 threshold_68;
     s16 threshold_6A;
-} Fn8005BAA0Payload;
+} BattleCommandMotionPause2TaskPayload;
 
-typedef struct Fn8005BAA0Task {
+typedef struct BattleCommandMotionPause2TaskTask {
     u8 pad_00[0x18];
     u8 flags_18;
     u8 state_19;
     u8 pad_1A[0x0A];
-    Fn8005BAA0Payload *payload_24;
-} Fn8005BAA0Task;
+    BattleCommandMotionPause2TaskPayload *payload_24;
+} BattleCommandMotionPause2TaskTask;
 
-typedef struct Fn8005BAA0Globals {
+typedef struct BattleCommandMotionPause2TaskGlobals {
     u8 pad_00[0x1C4];
     int pending_1C4;
-} Fn8005BAA0Globals;
+} BattleCommandMotionPause2TaskGlobals;
 
-extern Fn8005BAA0Globals battle_state;
-extern void battle_command_task_abort_check(Fn8005BAA0Config *config, u8 *state);
+extern BattleCommandMotionPause2TaskGlobals battle_state;
+extern void battle_command_task_abort_check(BattleCommandMotionPause2TaskConfig *config, u8 *state);
 extern int battle_mld_add_reference(int count);
 extern void battle_mld_file_id_release(int count);
 
-void battle_command_motion_pause2_task(Fn8005BAA0Task *task) {
-    Fn8005BAA0Payload *payload = task->payload_24;
+void battle_command_motion_pause2_task(BattleCommandMotionPause2TaskTask *task) {
+    BattleCommandMotionPause2TaskPayload *payload = task->payload_24;
 
     switch (task->state_19) {
     case 0:

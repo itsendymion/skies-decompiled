@@ -2,51 +2,51 @@ typedef unsigned char u8;
 typedef signed int s32;
 typedef float f32;
 
-typedef struct Vec3f802224D4 {
+typedef struct CollisionShapeTestSphereVec3f {
     f32 x;
     f32 y;
     f32 z;
-} Vec3f802224D4;
+} CollisionShapeTestSphereVec3f;
 
-typedef struct ShapeHeader802224D4 {
+typedef struct CollisionShapeTestSphereShapeHeader {
     s32 kind_00;
-} ShapeHeader802224D4;
+} CollisionShapeTestSphereShapeHeader;
 
-typedef struct BoxShape802224D4 {
+typedef struct CollisionShapeTestSphereBoxShape {
     s32 kind_00;
-    Vec3f802224D4 points_04[8];
-    Vec3f802224D4 world_points_64[8];
-} BoxShape802224D4;
+    CollisionShapeTestSphereVec3f points_04[8];
+    CollisionShapeTestSphereVec3f world_points_64[8];
+} CollisionShapeTestSphereBoxShape;
 
-typedef struct SphereShape802224D4 {
+typedef struct CollisionShapeTestSphereSphereShape {
     s32 kind_00;
-    Vec3f802224D4 center_04;
+    CollisionShapeTestSphereVec3f center_04;
     f32 radius_10;
-    Vec3f802224D4 world_center_14;
+    CollisionShapeTestSphereVec3f world_center_14;
     f32 world_radius_20;
-} SphereShape802224D4;
+} CollisionShapeTestSphereSphereShape;
 
-typedef struct CapsuleShape802224D4 {
+typedef struct CollisionShapeTestSphereCapsuleShape {
     s32 kind_00;
-    Vec3f802224D4 start_04;
-    Vec3f802224D4 end_10;
+    CollisionShapeTestSphereVec3f start_04;
+    CollisionShapeTestSphereVec3f end_10;
     f32 radius_1C;
-    Vec3f802224D4 world_start_20;
-    Vec3f802224D4 world_end_2C;
+    CollisionShapeTestSphereVec3f world_start_20;
+    CollisionShapeTestSphereVec3f world_end_2C;
     f32 world_radius_38;
-} CapsuleShape802224D4;
+} CollisionShapeTestSphereCapsuleShape;
 
 extern u8 collision_match_context[];
 
-extern s32 geometry_box_sphere_intersect(Vec3f802224D4 *points, void *target);
-extern s32 geometry_spheres_intersect(void *target, Vec3f802224D4 *sphere);
-extern s32 geometry_sphere_capsule_intersect(void *target, Vec3f802224D4 *capsule);
+extern s32 geometry_box_sphere_intersect(CollisionShapeTestSphereVec3f *points, void *target);
+extern s32 geometry_spheres_intersect(void *target, CollisionShapeTestSphereVec3f *sphere);
+extern s32 geometry_sphere_capsule_intersect(void *target, CollisionShapeTestSphereVec3f *capsule);
 
 void *collision_shape_test_sphere(void *target, void *shape)
 {
-    switch (((ShapeHeader802224D4 *)shape)->kind_00) {
+    switch (((CollisionShapeTestSphereShapeHeader *)shape)->kind_00) {
     case 0: {
-        BoxShape802224D4 *box = (BoxShape802224D4 *)shape;
+        CollisionShapeTestSphereBoxShape *box = (CollisionShapeTestSphereBoxShape *)shape;
 
         *(s32 *)(collision_match_context + 0x18) = 0;
         if (geometry_box_sphere_intersect(box->world_points_64, target) != 0) {
@@ -57,7 +57,7 @@ void *collision_shape_test_sphere(void *target, void *shape)
         break;
     }
     case 1: {
-        SphereShape802224D4 *sphere = (SphereShape802224D4 *)shape;
+        CollisionShapeTestSphereSphereShape *sphere = (CollisionShapeTestSphereSphereShape *)shape;
 
         *(s32 *)(collision_match_context + 0x18) = 1;
         if (geometry_spheres_intersect(target, &sphere->world_center_14) != 0) {
@@ -68,7 +68,7 @@ void *collision_shape_test_sphere(void *target, void *shape)
         break;
     }
     case 2: {
-        CapsuleShape802224D4 *capsule = (CapsuleShape802224D4 *)shape;
+        CollisionShapeTestSphereCapsuleShape *capsule = (CollisionShapeTestSphereCapsuleShape *)shape;
 
         *(s32 *)(collision_match_context + 0x18) = 2;
         if (geometry_sphere_capsule_intersect(target, &capsule->world_start_20) != 0) {

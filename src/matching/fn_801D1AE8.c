@@ -1,11 +1,11 @@
 typedef unsigned int u32;
 
-typedef struct Flags801D1AE8 {
+typedef struct VideoShowFrameFlags {
     u32 value_00;
-} Flags801D1AE8;
+} VideoShowFrameFlags;
 
 extern void *video_next_framebuffer;
-extern Flags801D1AE8 *video_render_mode;
+extern VideoShowFrameFlags *video_render_mode;
 
 extern void fn_8023F614(void *object);
 extern void fn_8023F4E4(void);

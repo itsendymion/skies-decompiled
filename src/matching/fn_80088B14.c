@@ -2,35 +2,35 @@ typedef signed short s16;
 typedef unsigned char u8;
 typedef unsigned int u32;
 
-typedef struct Fn80088B14Record {
+typedef struct BattleSlotTaskFleeRecord {
     char pad_00[0x1C];
     u32 flags_1C;
-} Fn80088B14Record;
+} BattleSlotTaskFleeRecord;
 
-typedef struct Fn80088B14Work {
+typedef struct BattleSlotTaskFleeWork {
     s16 index_00;
     char pad_02[2];
     u32 flags_04;
-} Fn80088B14Work;
+} BattleSlotTaskFleeWork;
 
-typedef struct Fn80088B14Object {
+typedef struct BattleSlotTaskFleeObject {
     void (*callback)(void);
     char pad_04[0x15];
     u8 state_19;
     char pad_1A[0x0A];
-    Fn80088B14Work* work_24;
-} Fn80088B14Object;
+    BattleSlotTaskFleeWork* work_24;
+} BattleSlotTaskFleeObject;
 
-typedef struct Fn80088B14Slot {
+typedef struct BattleSlotTaskFleeSlot {
     char pad_00[8];
     u8 state_08;
     char pad_09[7];
-} Fn80088B14Slot;
+} BattleSlotTaskFleeSlot;
 
-extern Fn80088B14Record* battle_members[];
+extern BattleSlotTaskFleeRecord* battle_members[];
 extern s16 battle_slot_characters[];
-extern Fn80088B14Slot battle_slots[];
-extern Fn80088B14Object* battle_piece_tasks[];
+extern BattleSlotTaskFleeSlot battle_slots[];
+extern BattleSlotTaskFleeObject* battle_piece_tasks[];
 
 extern void battle_slot_state_change(s16 index, int mode);
 extern int battle_slot_random_progress_test(s16 index);
@@ -38,9 +38,9 @@ extern int battle_slot_readiness_filter(s16 index, int mode);
 extern void battle_slot_pick_idle_state(s16 index, int mode);
 extern void battle_piece_task_idle_forward_twin(void);
 
-void battle_slot_task_flee(Fn80088B14Object* object)
+void battle_slot_task_flee(BattleSlotTaskFleeObject* object)
 {
-    Fn80088B14Work* work = object->work_24;
+    BattleSlotTaskFleeWork* work = object->work_24;
     s16 index = work->index_00;
 
     switch (object->state_19) {

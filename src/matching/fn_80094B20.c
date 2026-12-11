@@ -5,20 +5,20 @@ typedef unsigned char u8;
 typedef float f32;
 typedef double f64;
 
-typedef struct Fn80094B20Vec {
+typedef struct CameraInputStepGroundVec {
     f32 x;
     f32 y;
     f32 z;
-} Fn80094B20Vec;
+} CameraInputStepGroundVec;
 
-typedef struct Fn80094B20Query {
-    Fn80094B20Vec position;
+typedef struct CameraInputStepGroundQuery {
+    CameraInputStepGroundVec position;
     f32 value;
     s16 valid;
     u16 flags;
-} Fn80094B20Query;
+} CameraInputStepGroundQuery;
 
-typedef struct Fn80094B20Object {
+typedef struct CameraInputStepGroundObject {
     u8 pad_00[2];
     s16 flags_02;
     u8 pad_04[0x0C];
@@ -32,19 +32,19 @@ typedef struct Fn80094B20Object {
     u8 pad_fc[4];
     s32 input_100;
     s32 output_104;
-} Fn80094B20Object;
+} CameraInputStepGroundObject;
 
 extern const f32 lbl_80348B58;
 extern const f32 lbl_80348B94;
 extern const f32 lbl_80348BB4;
 
-extern void matrix_transform_point(Fn80094B20Vec *destination,
-                        const Fn80094B20Vec *source, const void *transform);
-extern s32 ground_heights_below(s32 selector, Fn80094B20Query *query, s32 count);
+extern void matrix_transform_point(CameraInputStepGroundVec *destination,
+                        const CameraInputStepGroundVec *source, const void *transform);
+extern s32 ground_heights_below(s32 selector, CameraInputStepGroundQuery *query, s32 count);
 extern double fn_802629B0(f32 y, f64 x);
 
-void camera_input_step_ground(Fn80094B20Object *object) {
-    Fn80094B20Query query;
+void camera_input_step_ground(CameraInputStepGroundObject *object) {
+    CameraInputStepGroundQuery query;
 
     if ((object->flags_02 & 2) == 0) {
         object->output_104 = object->input_100;

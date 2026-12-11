@@ -6,10 +6,10 @@ typedef unsigned short u16;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn801CCD90Texture {
+typedef struct EffectDrawPolygon2dTexture {
     char pad_00[4];
     u32 count_04;
-} Fn801CCD90Texture;
+} EffectDrawPolygon2dTexture;
 
 extern s32 party_route[];
 extern s32 deferred_arena_exists;
@@ -31,7 +31,7 @@ extern void fn_8024DE18(void);
 extern void fn_8024DE74(void);
 extern void render_set_depth_test(s32 arg0, s32 arg1, s32 arg2);
 extern void render_texture_bind_current_list(s16 index);
-extern void render_texture_select_list(Fn801CCD90Texture *texture);
+extern void render_texture_select_list(EffectDrawPolygon2dTexture *texture);
 extern void material_set_uses_default_texture(s32 value);
 extern void display_list_open_recording(void *buffer, u32 amount, s32 mode);
 extern void display_list_open_first_recording(void *buffer, u32 amount, s32 mode);
@@ -61,7 +61,7 @@ extern void display_list_note_drawn(s32 value);
     } while (0)
 
 void effect_draw_polygon_2d(void *input, s32 count, s32 has_texture,
-                 Fn801CCD90Texture *texture, s16 texture_index,
+                 EffectDrawPolygon2dTexture *texture, s16 texture_index,
                  s32 flags, f32 value) {
     f32 depth;
 

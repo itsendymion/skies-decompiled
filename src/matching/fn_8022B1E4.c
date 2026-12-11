@@ -2,25 +2,25 @@ typedef signed int s32;
 typedef unsigned int u32;
 typedef unsigned char u8;
 
-typedef struct Fn8022B1E4Controller {
+typedef struct StorageState5FormatCompletedController {
     u8 pad_00[0x08];
     u32 flags_08;
-} Fn8022B1E4Controller;
+} StorageState5FormatCompletedController;
 
-typedef struct Fn8022B1E4Descriptor {
+typedef struct StorageState5FormatCompletedDescriptor {
     u8 pad_00[0x08];
     s32 field_08;
     u8 pad_0C[0x10];
     s32 field_1C;
-} Fn8022B1E4Descriptor;
+} StorageState5FormatCompletedDescriptor;
 
 extern void* lbl_802F9238[];
-extern Fn8022B1E4Controller* pad_record_table[];
+extern StorageState5FormatCompletedController* pad_record_table[];
 
 extern void text_queue_at_position(s32 arg0, s32 arg1, void* arg2);
 
 /* Storage state 5: "Formatting completed"; on A, fade out with result 0. */
-void storage_state5_format_completed(Fn8022B1E4Descriptor* descriptor) {
+void storage_state5_format_completed(StorageState5FormatCompletedDescriptor* descriptor) {
     text_queue_at_position(0x18, 0xF8, lbl_802F9238[0x17]);
 
     if (descriptor->field_1C == 0) {

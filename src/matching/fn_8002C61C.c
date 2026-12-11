@@ -7,7 +7,7 @@ typedef struct {
     s16 timer_02;
     u32 flags_04;
     s32 amount_08;
-} Fn8002C61CInput;
+} BattleEffectHealPartyElseDamageInput;
 
 typedef struct {
     u32 identifier_00;
@@ -17,16 +17,16 @@ typedef struct {
     u32 flags_10;
     s32 value_14;
     s32 limit_18;
-} Fn8002C61CRecord;
+} BattleEffectHealPartyElseDamageRecord;
 
-extern Fn8002C61CRecord *battle_members[];
+extern BattleEffectHealPartyElseDamageRecord *battle_members[];
 extern void battle_slot_update_low_value_flag(s16 index);
-extern void battle_effect_damage_member(Fn8002C61CInput *input, s16 index);
+extern void battle_effect_damage_member(BattleEffectHealPartyElseDamageInput *input, s16 index);
 
-void battle_effect_heal_party_else_damage(Fn8002C61CInput *input, s16 index) {
+void battle_effect_heal_party_else_damage(BattleEffectHealPartyElseDamageInput *input, s16 index) {
     if (index < 4) {
         s32 value;
-        Fn8002C61CRecord *record;
+        BattleEffectHealPartyElseDamageRecord *record;
         s32 limit;
 
         record = battle_members[index];

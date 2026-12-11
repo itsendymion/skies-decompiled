@@ -4,12 +4,12 @@ typedef signed short s16;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn80033CF8Carrier {
+typedef struct BattleDrawRecordQuadCarrier {
     f32 *vertices;
     u32 *colors;
     u16 *uv;
     int count;
-} Fn80033CF8Carrier;
+} BattleDrawRecordQuadCarrier;
 
 extern void *arena_allocate_counted_flagged_list0(u32 size, int kind);
 extern void arena_free_list0_clone(void *allocation);
@@ -17,20 +17,20 @@ extern int render_matrix_push(void);
 extern void light_bank1_to_view_space(void);
 extern void light_bank2_to_view_space(void);
 extern void render_matrix_pop(void);
-extern void battle_effect_state_update_colours(Fn80033CF8Carrier *carrier, u8 *source, f32 half_x, f32 half_z, u8 mode);
-extern void battle_draw_source_quad(void *texture, int index, Fn80033CF8Carrier *carrier, int textured);
+extern void battle_effect_state_update_colours(BattleDrawRecordQuadCarrier *carrier, u8 *source, f32 half_x, f32 half_z, u8 mode);
+extern void battle_draw_source_quad(void *texture, int index, BattleDrawRecordQuadCarrier *carrier, int textured);
 
 void battle_draw_record_quad(u8 *source)
 {
     int textured = 0;
-    Fn80033CF8Carrier *carrier;
+    BattleDrawRecordQuadCarrier *carrier;
     f32 half_x;
     f32 half_z;
 
     if (*(void **)(source + 0x4C) != 0) {
         textured = 1;
     }
-    carrier = arena_allocate_counted_flagged_list0(sizeof(Fn80033CF8Carrier), 1);
+    carrier = arena_allocate_counted_flagged_list0(sizeof(BattleDrawRecordQuadCarrier), 1);
     carrier->vertices = arena_allocate_counted_flagged_list0(48, 1);
     carrier->colors = arena_allocate_counted_flagged_list0(16, 1);
     carrier->uv = arena_allocate_counted_flagged_list0(16, 1);

@@ -4,27 +4,27 @@ typedef unsigned int u32;
 typedef int s32;
 typedef float f32;
 
-typedef struct Fn801E203CInput {
+typedef struct TextDrawQueuedCharacterInput {
     f32 x;
     f32 y;
     f32 scale;
-} Fn801E203CInput;
+} TextDrawQueuedCharacterInput;
 
-typedef struct Fn801E203CGlyph {
+typedef struct TextDrawQueuedCharacterGlyph {
     char data[0x120];
-} Fn801E203CGlyph;
+} TextDrawQueuedCharacterGlyph;
 
-typedef struct Fn801E203CVertex {
+typedef struct TextDrawQueuedCharacterVertex {
     f32 x;
     f32 y;
     f32 s;
     f32 t;
-} Fn801E203CVertex;
+} TextDrawQueuedCharacterVertex;
 
 extern s32 font_loader_state;
 extern s32 text_glyph_ring_slot;
-extern Fn801E203CGlyph *glyph_ring;
-extern Fn801E203CVertex text_character_quad[];
+extern TextDrawQueuedCharacterGlyph *glyph_ring;
+extern TextDrawQueuedCharacterVertex text_character_quad[];
 extern char text_glyph_texture_object[];
 extern u32 text_tev_colour1;
 extern u32 text_tev_colour2;
@@ -37,18 +37,18 @@ extern f32 screen_depth_map_range(f32 value);
 extern void text_place_character_quad(
     s32 mode,
     s32 code,
-    const Fn801E203CInput *input,
-    Fn801E203CVertex *vertices,
+    const TextDrawQueuedCharacterInput *input,
+    TextDrawQueuedCharacterVertex *vertices,
     f32 *arg4,
     f32 *arg5,
     f32 width,
     f32 height
 );
-extern void text_expand_glyph(Fn801E203CGlyph *destination, Fn801E203CGlyph *source);
-extern Fn801E203CGlyph *text_find_glyph(s32 code, s32 *fallback);
+extern void text_expand_glyph(TextDrawQueuedCharacterGlyph *destination, TextDrawQueuedCharacterGlyph *source);
+extern TextDrawQueuedCharacterGlyph *text_find_glyph(s32 code, s32 *fallback);
 extern void fn_80235270(
     u8 *code,
-    Fn801E203CGlyph *destination,
+    TextDrawQueuedCharacterGlyph *destination,
     s32 arg2,
     s32 arg3,
     s32 *width
@@ -97,10 +97,10 @@ static inline void write_uv(f32 s, f32 t) {
     *fifo = t;
 }
 
-void text_draw_queued_character(s32 code, const Fn801E203CInput *input, f32 *arg2, f32 *arg3) {
+void text_draw_queued_character(s32 code, const TextDrawQueuedCharacterInput *input, f32 *arg2, f32 *arg3) {
     f32 z;
-    Fn801E203CVertex *vertices;
-    Fn801E203CGlyph *destination;
+    TextDrawQueuedCharacterVertex *vertices;
+    TextDrawQueuedCharacterGlyph *destination;
     s32 fallback;
 
     z = screen_depth_map_range(input->scale);
@@ -111,7 +111,7 @@ void text_draw_queued_character(s32 code, const Fn801E203CInput *input, f32 *arg
 
         text_place_character_quad(0, code, input, text_character_quad, arg2, arg3, one, one);
         {
-            Fn801E203CGlyph *glyph = text_find_glyph(code, &fallback);
+            TextDrawQueuedCharacterGlyph *glyph = text_find_glyph(code, &fallback);
 
             if (glyph == 0) {
                 return;

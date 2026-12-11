@@ -1,7 +1,7 @@
 typedef signed short s16;
 typedef unsigned int u32;
 
-typedef struct Fn801583D8State {
+typedef struct ShipDisplaySlotSetTargetState {
     u32 flags;
     char pad_04[0xe];
     s16 field_12;
@@ -13,9 +13,9 @@ typedef struct Fn801583D8State {
     int field_34;
     char pad_38[0x1b6];
     s16 field_1ee;
-} Fn801583D8State;
+} ShipDisplaySlotSetTargetState;
 
-extern Fn801583D8State *ship_display_slots[];
+extern ShipDisplaySlotSetTargetState *ship_display_slots[];
 
 /*
  * Sets a display slot's target value from a signed delta: direction,

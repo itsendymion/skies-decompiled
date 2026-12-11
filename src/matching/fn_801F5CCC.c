@@ -1,14 +1,14 @@
 typedef unsigned char u8;
 typedef unsigned int u32;
 
-typedef struct Fn801F5CCCStream {
+typedef struct ScriptCmdGotoStream {
     u8 padding_00[0x1C];
     u8 *cursor_1C;
-} Fn801F5CCCStream;
+} ScriptCmdGotoStream;
 
 extern void __stwbrx(u32 value, void *base, int offset);
 
-int script_cmd_goto(void *unused, Fn801F5CCCStream *stream) {
+int script_cmd_goto(void *unused, ScriptCmdGotoStream *stream) {
     u8 *cursor;
     u32 value;
 

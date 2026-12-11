@@ -1,7 +1,7 @@
 typedef signed short s16;
 typedef signed int s32;
 
-typedef struct Fn8014FA10Leaf {
+typedef struct ShipRecordResetLeaf {
     char pad_00[0x28];
     s32 value_28;
     char pad_2C[0x18];
@@ -10,26 +10,26 @@ typedef struct Fn8014FA10Leaf {
     s32 value_60;
     char pad_64[0x18];
     s32 value_7C;
-} Fn8014FA10Leaf;
+} ShipRecordResetLeaf;
 
-typedef struct Fn8014FA10Container {
+typedef struct ShipRecordResetContainer {
     char pad_00[0x24];
-    struct Fn8014FA10Owner *owner_24;
-} Fn8014FA10Container;
+    struct ShipRecordResetOwner *owner_24;
+} ShipRecordResetContainer;
 
-typedef struct Fn8014FA10Owner {
+typedef struct ShipRecordResetOwner {
     char pad_00[0x1E4];
-    Fn8014FA10Leaf *leaf_1E4;
-} Fn8014FA10Owner;
+    ShipRecordResetLeaf *leaf_1E4;
+} ShipRecordResetOwner;
 
-typedef struct Fn8014FA10Resource {
+typedef struct ShipRecordResetResource {
     char pad_00[0x10];
-    Fn8014FA10Container *container_10;
-} Fn8014FA10Resource;
+    ShipRecordResetContainer *container_10;
+} ShipRecordResetResource;
 
-typedef struct Fn8014FA10Self {
+typedef struct ShipRecordResetSelf {
     char pad_00[0x08];
-    Fn8014FA10Resource *resource_08;
+    ShipRecordResetResource *resource_08;
     char pad_0C[0x0C];
     s32 value_18;
     s32 value_1C;
@@ -76,14 +76,14 @@ typedef struct Fn8014FA10Self {
     s32 value_9BC;
     char pad_9C0[0x30];
     s32 value_9F0;
-} Fn8014FA10Self;
+} ShipRecordResetSelf;
 
 extern s32 ship_round_counter;
-extern s32 ship_side_status_bits(Fn8014FA10Self *self, s32 index);
+extern s32 ship_side_status_bits(ShipRecordResetSelf *self, s32 index);
 extern void *memset(void *destination, int value, unsigned long size);
 
-void ship_record_reset(Fn8014FA10Self *self) {
-    Fn8014FA10Self *record;
+void ship_record_reset(ShipRecordResetSelf *self) {
+    ShipRecordResetSelf *record;
     s32 i;
 
     self->value_20 = 0;
@@ -112,7 +112,7 @@ void ship_record_reset(Fn8014FA10Self *self) {
 
     for (i = 0; i < 2; i++) {
         record->value_44 = ship_side_status_bits(self, i);
-        record = (Fn8014FA10Self *)((char *)record + 0xA8);
+        record = (ShipRecordResetSelf *)((char *)record + 0xA8);
     }
 
     memset((char *)self + 0x2DC, 0, 0x680);
@@ -128,7 +128,7 @@ void ship_record_reset(Fn8014FA10Self *self) {
 
     if (self != 0 && self->resource_08 != 0 &&
         self->resource_08->container_10 != 0) {
-        Fn8014FA10Leaf *leaf =
+        ShipRecordResetLeaf *leaf =
             self->resource_08->container_10->owner_24->leaf_1E4;
 
         leaf->value_28 = 0;

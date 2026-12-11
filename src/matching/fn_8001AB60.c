@@ -6,29 +6,29 @@ typedef signed int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Record8001AB60 {
+typedef struct BattleEnemyCharacterTaskRecord {
     u8 pad_00[0x10];
     f32 value_10;
     f32 value_14;
-} Record8001AB60;
+} BattleEnemyCharacterTaskRecord;
 
-typedef struct Path8001AB60 {
+typedef struct BattleEnemyCharacterTaskPath {
     u8 pad_00[0x30];
     void *resource_30;
-} Path8001AB60;
+} BattleEnemyCharacterTaskPath;
 
-typedef union ActorId8001AB60 {
+typedef union BattleEnemyCharacterTaskActorId {
     s8 signed_value;
     u8 unsigned_value;
-} ActorId8001AB60;
+} BattleEnemyCharacterTaskActorId;
 
-typedef struct Owner8001AB60 {
+typedef struct BattleEnemyCharacterTaskOwner {
     u8 pad_00[0x24];
     s16 *slot_24;
-} Owner8001AB60;
+} BattleEnemyCharacterTaskOwner;
 
-typedef struct State8001AB60 {
-    ActorId8001AB60 id_00;
+typedef struct BattleEnemyCharacterTaskState {
+    BattleEnemyCharacterTaskActorId id_00;
     u8 pad_01;
     s16 animation_02;
     u8 pad_04[2];
@@ -43,7 +43,7 @@ typedef struct State8001AB60 {
     u8 pad_54[0x1C];
     s32 field_70;
     u8 pad_74[0x68];
-    Record8001AB60 *records_DC;
+    BattleEnemyCharacterTaskRecord *records_DC;
     u8 pad_E0[4];
     s16 animation_E4;
     s16 animation_E6;
@@ -66,7 +66,7 @@ typedef struct State8001AB60 {
     u8 animation_data_15C[8];
     f32 timer_164;
     u8 pad_168[0x74];
-    Owner8001AB60 *owner_1DC;
+    BattleEnemyCharacterTaskOwner *owner_1DC;
     u8 pad_1E0[0x10];
     s8 field_1F0;
     s8 field_1F1;
@@ -78,11 +78,11 @@ typedef struct State8001AB60 {
     u32 retry_214;
     u8 pad_218[0x80];
     u32 handle_298;
-} State8001AB60;
+} BattleEnemyCharacterTaskState;
 
-typedef struct Inner8001AB60 {
+typedef struct BattleEnemyCharacterTaskInner {
     u8 pad_00[0x10];
-    Path8001AB60 *path_10;
+    BattleEnemyCharacterTaskPath *path_10;
     u8 pad_14[8];
     f32 position_1C;
     u8 pad_20[4];
@@ -90,37 +90,37 @@ typedef struct Inner8001AB60 {
     u8 pad_28[4];
     u32 field_2C;
     u8 pad_30[0x1C];
-    State8001AB60 *state_4C;
-} Inner8001AB60;
+    BattleEnemyCharacterTaskState *state_4C;
+} BattleEnemyCharacterTaskInner;
 
-typedef struct Object8001AB60 {
+typedef struct BattleEnemyCharacterTaskObject {
     u8 pad_00[0x24];
-    Inner8001AB60 *inner_24;
-} Object8001AB60;
+    BattleEnemyCharacterTaskInner *inner_24;
+} BattleEnemyCharacterTaskObject;
 
 
 
-typedef struct Placement8001AB60 {
+typedef struct BattleEnemyCharacterTaskPlacement {
     f32 x_00;
     f32 y_04;
     u32 word_08;
     u8 pad_0C[4];
-} Placement8001AB60;
+} BattleEnemyCharacterTaskPlacement;
 
-typedef struct Board8001AB60 {
+typedef struct BattleEnemyCharacterTaskBoard {
     u8 pad_00[0x1C];
-    Placement8001AB60 slots_1C[8];
-} Board8001AB60;
+    BattleEnemyCharacterTaskPlacement slots_1C[8];
+} BattleEnemyCharacterTaskBoard;
 
-typedef struct Global8001AB60 {
+typedef struct BattleEnemyCharacterTaskGlobal {
     u8 pad_00[0x6C];
     s32 flags_6C;
     u8 pad_70[0x7C];
     f32 scale_EC;
-} Global8001AB60;
+} BattleEnemyCharacterTaskGlobal;
 
-extern Global8001AB60 battle_state;
-extern Board8001AB60 battle_setup;
+extern BattleEnemyCharacterTaskGlobal battle_state;
+extern BattleEnemyCharacterTaskBoard battle_setup;
 extern u32 lbl_80347394;
 extern const f32 lbl_80348288;
 extern const f32 lbl_80348294;
@@ -128,43 +128,43 @@ extern const f32 lbl_803482C4;
 
 extern void *battle_match_build_tree(void *resource);
 extern s32 battle_match_list_predicate(void *resource, s32 a, s32 b, s32 c, s32 d, s32 e, u32 handle);
-extern s16 battle_match_dispatch_list_nodes(Object8001AB60 *object, s32 action, s32 slot, void *resource, u32 handle);
-extern void battle_match_dispatch_with_selectors(Object8001AB60 *object, s32 action, s32 slot, void *resource, s32 e, s32 f);
+extern s16 battle_match_dispatch_list_nodes(BattleEnemyCharacterTaskObject *object, s32 action, s32 slot, void *resource, u32 handle);
+extern void battle_match_dispatch_with_selectors(BattleEnemyCharacterTaskObject *object, s32 action, s32 slot, void *resource, s32 e, s32 f);
 extern s8 battle_active_status_value(u8 id);
 extern s8 battle_active_byte_value_normalised(u8 id);
 extern void battle_character_set_scale_from_record(u8 id);
 extern void battle_character_record_size(u8 id, void *destination);
-extern void battle_character_draw_and_advance(Object8001AB60 *object, s16 animation, s32, s32, s16 value);
-extern void battle_object_set_mode_from_record(Object8001AB60 *object);
-extern void battle_actor_start_motion(Object8001AB60 *object, s16 value);
-extern s8 battle_actor_choose_record_for_motion(Object8001AB60 *object, s32 action, s16 *output, s32 slot);
-extern void battle_actor_face_origin(Object8001AB60 *object);
-extern s16 battle_record_table_first_type0(Record8001AB60 *records);
-extern s16 battle_actor_find_record_with_callback(Inner8001AB60 *inner, s32, s32, s32, Record8001AB60 *record, f32 scale);
+extern void battle_character_draw_and_advance(BattleEnemyCharacterTaskObject *object, s16 animation, s32, s32, s16 value);
+extern void battle_object_set_mode_from_record(BattleEnemyCharacterTaskObject *object);
+extern void battle_actor_start_motion(BattleEnemyCharacterTaskObject *object, s16 value);
+extern s8 battle_actor_choose_record_for_motion(BattleEnemyCharacterTaskObject *object, s32 action, s16 *output, s32 slot);
+extern void battle_actor_face_origin(BattleEnemyCharacterTaskObject *object);
+extern s16 battle_record_table_first_type0(BattleEnemyCharacterTaskRecord *records);
+extern s16 battle_actor_find_record_with_callback(BattleEnemyCharacterTaskInner *inner, s32, s32, s32, BattleEnemyCharacterTaskRecord *record, f32 scale);
 extern s8 battle_name_classify_six_pairs(u8 *value);
 extern s32 battle_status_window_exists(s32 id);
 extern void battle_status_window_create_or_reset(s32 id);
 extern void battle_status_window_clear_activity(s32 id);
-extern s8 battle_actor_request_voice_for_mode(Object8001AB60 *object, s16 action, s16 argument, s16 slot, s16 extra);
-extern s32 battle_voice_is_ready(Object8001AB60 *object);
+extern s8 battle_actor_request_voice_for_mode(BattleEnemyCharacterTaskObject *object, s16 action, s16 argument, s16 slot, s16 extra);
+extern s32 battle_voice_is_ready(BattleEnemyCharacterTaskObject *object);
 extern void battle_vector_copy(f32 *destination, f32 *source);
-extern u32 battle_actor_pending_bit31_done(Object8001AB60 *object);
-extern void battle_character_restart_looping_motion(Object8001AB60 *object);
-extern void battle_character_start_action_motion(Object8001AB60 *object, s32 action, s32 slot);
+extern u32 battle_actor_pending_bit31_done(BattleEnemyCharacterTaskObject *object);
+extern void battle_character_restart_looping_motion(BattleEnemyCharacterTaskObject *object);
+extern void battle_character_start_action_motion(BattleEnemyCharacterTaskObject *object, s32 action, s32 slot);
 
-void battle_enemy_character_task(Object8001AB60 *object)
+void battle_enemy_character_task(BattleEnemyCharacterTaskObject *object)
 {
-    Inner8001AB60 *inner;
-    State8001AB60 *state;
-    Inner8001AB60 *current_inner;
-    Record8001AB60 *records;
-    State8001AB60 *current_state;
+    BattleEnemyCharacterTaskInner *inner;
+    BattleEnemyCharacterTaskState *state;
+    BattleEnemyCharacterTaskInner *current_inner;
+    BattleEnemyCharacterTaskRecord *records;
+    BattleEnemyCharacterTaskState *current_state;
     s16 result;
     void *resource;
     s32 i;
     s8 *bytes;
     s8 action;
-    Record8001AB60 *record;
+    BattleEnemyCharacterTaskRecord *record;
     s16 record_index;
     f32 scale;
     f32 record_value;
@@ -253,7 +253,7 @@ void battle_enemy_character_task(Object8001AB60 *object)
         current_state = current_inner->state_4C;
         records = current_state->records_DC;
         record_index = battle_record_table_first_type0(records);
-        record = (Record8001AB60 *)((u8 *)records + record_index * 0x18);
+        record = (BattleEnemyCharacterTaskRecord *)((u8 *)records + record_index * 0x18);
         current_state->value_128 = record->value_14;
         scale = battle_state.scale_EC;
         current_state->value_12C = scale * record->value_10;

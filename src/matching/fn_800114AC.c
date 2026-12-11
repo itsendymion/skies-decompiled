@@ -9,30 +9,30 @@ typedef struct Vec3f {
     f32 z;
 } Vec3f;
 
-typedef struct Fn800114ACState {
+typedef struct BattleCharactersBoundingSquareState {
     char pad_00[0xEC];
     u32 flags_EC;
     char pad_F0[0x4C];
     Vec3f position_13C;
     char pad_148[0x14];
     f32 radius_15C;
-} Fn800114ACState;
+} BattleCharactersBoundingSquareState;
 
-typedef struct Fn800114ACMiddle {
+typedef struct BattleCharactersBoundingSquareMiddle {
     char pad_00[0x10];
     void *probe_10;
     char pad_14[0x08];
     Vec3f position_1C;
     char pad_28[0x24];
-    Fn800114ACState *state_4C;
-} Fn800114ACMiddle;
+    BattleCharactersBoundingSquareState *state_4C;
+} BattleCharactersBoundingSquareMiddle;
 
-typedef struct Fn800114ACEntry {
+typedef struct BattleCharactersBoundingSquareEntry {
     char pad_00[0x24];
-    Fn800114ACMiddle *middle_24;
-} Fn800114ACEntry;
+    BattleCharactersBoundingSquareMiddle *middle_24;
+} BattleCharactersBoundingSquareEntry;
 
-extern Fn800114ACEntry *battle_character_tasks[];
+extern BattleCharactersBoundingSquareEntry *battle_character_tasks[];
 extern f32 lbl_803481BC;
 extern f32 lbl_803481CC;
 extern f32 lbl_803481D0;
@@ -50,9 +50,9 @@ f32 battle_characters_bounding_square(Vec3f *output, f32 *width_output, f32 *dep
     f32 min_x;
     f32 max_z;
     f32 max_radius;
-    Fn800114ACEntry *entry;
-    Fn800114ACState *state;
-    Fn800114ACMiddle *middle;
+    BattleCharactersBoundingSquareEntry *entry;
+    BattleCharactersBoundingSquareState *state;
+    BattleCharactersBoundingSquareMiddle *middle;
     s16 index;
 
     max_z = max_x = lbl_803481D0;

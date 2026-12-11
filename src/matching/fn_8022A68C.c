@@ -1,10 +1,10 @@
 typedef signed int s32;
 typedef unsigned int u32;
 
-typedef struct Fn8022A68CState {
+typedef struct TitleState0ResetSubsystemsState {
     char pad_00[0x0C];
     s32 field_0C;
-} Fn8022A68CState;
+} TitleState0ResetSubsystemsState;
 
 extern float lbl_8034C688;
 extern float lbl_8034C6A0;
@@ -13,7 +13,7 @@ extern float fog_far;
 extern s32 field_leave_to_title;
 extern char camera_view[];
 extern char lbl_803165A0[];
-extern Fn8022A68CState main_mode_states;
+extern TitleState0ResetSubsystemsState main_mode_states;
 
 extern void draw_context_fill_defaults(s32 arg0, char* arg1);
 extern void scene_light_set_defaults(void);
@@ -30,7 +30,7 @@ extern void view_set_near_far(float arg0, float arg1);
  * subsystems for the front end, set the near/far planes (-1, -65535) and
  * enter state 1 (title_state1_choose_screens). */
 void title_state0_reset_subsystems(void) {
-    Fn8022A68CState* state;
+    TitleState0ResetSubsystemsState* state;
 
     arena_free_all_list0_clone();
     task_reset_with_layer_task();

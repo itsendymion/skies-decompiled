@@ -5,28 +5,28 @@ typedef unsigned char u8;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn80124428Object {
+typedef struct ShipSpecValueMatchFlagObject {
     u8 pad_000[0x18C];
     f32 value_18C;
-} Fn80124428Object;
+} ShipSpecValueMatchFlagObject;
 
-typedef struct Fn80124428Spec {
+typedef struct ShipSpecValueMatchFlagSpec {
     u8 pad_00[4];
     s8 kind_04;
     s8 sub_05;
-} Fn80124428Spec;
+} ShipSpecValueMatchFlagSpec;
 
-typedef struct Fn80124428Slot {
+typedef struct ShipSpecValueMatchFlagSlot {
     u8 pad_000[0x61C];
     s32 matched_61C;
-} Fn80124428Slot;
+} ShipSpecValueMatchFlagSlot;
 
-__declspec(section ".sdata") extern Fn80124428Slot *route_owners[];
+__declspec(section ".sdata") extern ShipSpecValueMatchFlagSlot *route_owners[];
 
-void ship_spec_value_match_flag(f32 value, Fn80124428Object *object, Fn80124428Spec *spec)
+void ship_spec_value_match_flag(f32 value, ShipSpecValueMatchFlagObject *object, ShipSpecValueMatchFlagSpec *spec)
 {
     s16 i;
-    Fn80124428Slot *slot;
+    ShipSpecValueMatchFlagSlot *slot;
 
     switch (spec->kind_04) {
     case 0x18:

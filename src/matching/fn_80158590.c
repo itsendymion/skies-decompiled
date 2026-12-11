@@ -2,7 +2,7 @@ typedef signed char s8;
 typedef signed short s16;
 typedef unsigned int u32;
 
-typedef struct Fn80158590State {
+typedef struct ShipDisplaySlotStartFadeState {
     u32 flags;
     int field_04;
     char pad_08[0x3c];
@@ -11,9 +11,9 @@ typedef struct Fn80158590State {
     s16 field_48;
     char pad_4a[0x24];
     s16 field_6e;
-} Fn80158590State;
+} ShipDisplaySlotStartFadeState;
 
-extern Fn80158590State *ship_display_slots[];
+extern ShipDisplaySlotStartFadeState *ship_display_slots[];
 
 /*
  * Starts a display slot fade: mode 1 fades in, mode 2 fades out, mode 3
@@ -22,7 +22,7 @@ extern Fn80158590State *ship_display_slots[];
  */
 void ship_display_slot_start_fade(int slot, s8 mode, s16 value_a, s16 value_b) {
     s16 index = slot;
-    Fn80158590State *state = ship_display_slots[index];
+    ShipDisplaySlotStartFadeState *state = ship_display_slots[index];
     u32 flags;
 
     if (state == 0) {

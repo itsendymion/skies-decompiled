@@ -1,15 +1,15 @@
 typedef unsigned char u8;
 typedef unsigned int u32;
 
-typedef struct Fn80176868Table {
+typedef struct SelectionScreenSetupPayloadRecordsTable {
     void *field_00;
     void *field_04;
     void *field_08;
     u8 field_0c;
     u8 *entries[0xD4];
-} Fn80176868Table;
+} SelectionScreenSetupPayloadRecordsTable;
 
-extern Fn80176868Table menu_screen_table;
+extern SelectionScreenSetupPayloadRecordsTable menu_screen_table;
 extern u8 menu_page_records[];
 
 extern const float lbl_8034AEC8;

@@ -5,13 +5,13 @@ typedef unsigned char u8;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn800184F0Actor {
+typedef struct BattleCharacterMarkGridCellsActor {
     s8 id_00;
     u8 pad_01[0xEB];
     u32 flags_EC;
-} Fn800184F0Actor;
+} BattleCharacterMarkGridCellsActor;
 
-typedef struct Fn800184F0Owner {
+typedef struct BattleCharacterMarkGridCellsOwner {
     u8 pad_00[0x10];
     u8 *record_10;
     u8 pad_14[8];
@@ -19,20 +19,20 @@ typedef struct Fn800184F0Owner {
     u8 pad_20[4];
     f32 x_24;
     u8 pad_28[0x24];
-    Fn800184F0Actor *actor_4C;
-} Fn800184F0Owner;
+    BattleCharacterMarkGridCellsActor *actor_4C;
+} BattleCharacterMarkGridCellsOwner;
 
-typedef struct Fn800184F0Task {
+typedef struct BattleCharacterMarkGridCellsTask {
     u8 pad_00[0x24];
-    Fn800184F0Owner *owner_24;
-} Fn800184F0Task;
+    BattleCharacterMarkGridCellsOwner *owner_24;
+} BattleCharacterMarkGridCellsTask;
 
-typedef struct Fn800184F0Grid {
+typedef struct BattleCharacterMarkGridCellsGrid {
     u8 pad_00[0x14];
     s8 cells[9][9];
-} Fn800184F0Grid;
+} BattleCharacterMarkGridCellsGrid;
 
-extern Fn800184F0Grid battle_state;
+extern BattleCharacterMarkGridCellsGrid battle_state;
 
 extern s8 battle_name_classify_six_pairs(u8 *record);
 
@@ -49,9 +49,9 @@ static inline void clear_cells(s8 id) {
     }
 }
 
-void battle_character_mark_grid_cells(Fn800184F0Task *task) {
-    Fn800184F0Actor *actor;
-    Fn800184F0Owner *owner;
+void battle_character_mark_grid_cells(BattleCharacterMarkGridCellsTask *task) {
+    BattleCharacterMarkGridCellsActor *actor;
+    BattleCharacterMarkGridCellsOwner *owner;
     s16 row;
     s16 col;
 

@@ -1,7 +1,7 @@
 typedef signed short s16;
 typedef unsigned int u32;
 
-typedef struct Fn800325B8State {
+typedef struct BattleActorReleaseVertexTableState {
     char pad_00[0x06];
     s16 mode_06;
     char pad_08[0xE4];
@@ -9,24 +9,24 @@ typedef struct Fn800325B8State {
     u32 flags_F0;
     char pad_F4[0x100];
     void *resource_1F4;
-} Fn800325B8State;
+} BattleActorReleaseVertexTableState;
 
-typedef struct Fn800325B8Middle {
+typedef struct BattleActorReleaseVertexTableMiddle {
     char pad_00[0x4C];
-    Fn800325B8State *state_4C;
-} Fn800325B8Middle;
+    BattleActorReleaseVertexTableState *state_4C;
+} BattleActorReleaseVertexTableMiddle;
 
-typedef struct Fn800325B8Root {
+typedef struct BattleActorReleaseVertexTableRoot {
     char pad_00[0x24];
-    Fn800325B8Middle *middle_24;
-} Fn800325B8Root;
+    BattleActorReleaseVertexTableMiddle *middle_24;
+} BattleActorReleaseVertexTableRoot;
 
-extern int battle_character_record_flag_80000(Fn800325B8Root *root);
-extern int battle_character_restart_looping_motion(Fn800325B8Root *root);
+extern int battle_character_record_flag_80000(BattleActorReleaseVertexTableRoot *root);
+extern int battle_character_restart_looping_motion(BattleActorReleaseVertexTableRoot *root);
 extern void arena_free_list0_clone(void *resource);
 
-void battle_actor_release_vertex_table(Fn800325B8Root *root) {
-    Fn800325B8State *state = root->middle_24->state_4C;
+void battle_actor_release_vertex_table(BattleActorReleaseVertexTableRoot *root) {
+    BattleActorReleaseVertexTableState *state = root->middle_24->state_4C;
 
     state->flags_EC &= ~0x400u;
     state->flags_F0 &= ~0x800u;

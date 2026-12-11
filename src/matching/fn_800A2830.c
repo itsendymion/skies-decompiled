@@ -5,12 +5,12 @@ typedef signed short s16;
 typedef signed int s32;
 typedef float f32;
 
-typedef struct Fn800A2830Resource {
+typedef struct EffectQuadDrawOffsetResource {
     u8 pad_00[4];
     u32 count_04;
-} Fn800A2830Resource;
+} EffectQuadDrawOffsetResource;
 
-typedef struct Fn800A2830Input {
+typedef struct EffectQuadDrawOffsetInput {
     f32 width_00;
     f32 height_04;
     s16 index_08;
@@ -20,29 +20,29 @@ typedef struct Fn800A2830Input {
     u8 color_14[4];
     s16 offset_x_18;
     s16 offset_y_1a;
-    Fn800A2830Resource *resource_1c;
-} Fn800A2830Input;
+    EffectQuadDrawOffsetResource *resource_1c;
+} EffectQuadDrawOffsetInput;
 
-typedef union Fn800A2830Color {
+typedef union EffectQuadDrawOffsetColor {
     u8 bytes[4];
     u32 word;
-} Fn800A2830Color;
+} EffectQuadDrawOffsetColor;
 
-typedef struct Fn800A2830Vertex {
+typedef struct EffectQuadDrawOffsetVertex {
     f32 x;
     f32 y;
     f32 z;
     u32 color;
-} Fn800A2830Vertex;
+} EffectQuadDrawOffsetVertex;
 
-typedef struct Fn800A2830Record {
+typedef struct EffectQuadDrawOffsetRecord {
     f32 x;
     f32 y;
     f32 z;
     f32 s;
     f32 t;
     u32 color;
-} Fn800A2830Record;
+} EffectQuadDrawOffsetRecord;
 
 extern const f32 lbl_80348DCC;
 extern const f32 lbl_80348D70;
@@ -57,18 +57,18 @@ extern void render_matrix_current_rotate_euler(void *arg0, s32 arg1);
 extern s32 render_texture_select_list(void *resource);
 extern void render_texture_bind_current_list(s32 index);
 extern void render_set_depth_test(s32 enabled, s32 mode, s32 update);
-extern void primitive_textured_strip_3d(Fn800A2830Record *records, s32 count, s32 matrix_id);
-extern void primitive_coloured_strip_3d(Fn800A2830Vertex *vertices, s32 count, s32 matrix_id);
+extern void primitive_textured_strip_3d(EffectQuadDrawOffsetRecord *records, s32 count, s32 matrix_id);
+extern void primitive_coloured_strip_3d(EffectQuadDrawOffsetVertex *vertices, s32 count, s32 matrix_id);
 extern void render_matrix_pop(void);
 
-void effect_quad_draw_offset(Fn800A2830Input *input, void *arg1, void *arg2)
+void effect_quad_draw_offset(EffectQuadDrawOffsetInput *input, void *arg1, void *arg2)
 {
     f32 x;
     f32 y;
     u8 first_color;
-    Fn800A2830Color color;
-    Fn800A2830Vertex vertices[4];
-    Fn800A2830Record records[4];
+    EffectQuadDrawOffsetColor color;
+    EffectQuadDrawOffsetVertex vertices[4];
+    EffectQuadDrawOffsetRecord records[4];
     s16 index;
     f32 saved;
 

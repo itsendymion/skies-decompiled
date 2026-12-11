@@ -5,13 +5,13 @@ typedef unsigned short u16;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn8020B4ACObject {
+typedef struct ScriptCmdStatisticsMessageObject {
     u32 state;
     u8 pad_04[4];
     void *resource;
-} Fn8020B4ACObject;
+} ScriptCmdStatisticsMessageObject;
 
-typedef struct Fn8020B4ACState {
+typedef struct ScriptCmdStatisticsMessageState {
     u8 pad_00[8];
     s32 handle;
     u8 pad_0C[4];
@@ -22,40 +22,40 @@ typedef struct Fn8020B4ACState {
     void *handle_arg1;
     void *handle_arg2;
     void *handle_arg3;
-    Fn8020B4ACObject *object;
-} Fn8020B4ACState;
+    ScriptCmdStatisticsMessageObject *object;
+} ScriptCmdStatisticsMessageState;
 
-typedef struct Fn8020B4ACGlobal {
+typedef struct ScriptCmdStatisticsMessageGlobal {
     u8 pad_00[8];
     s16 next_id;
     u8 pad_0A[0x15BE];
     s32 active;
-} Fn8020B4ACGlobal;
+} ScriptCmdStatisticsMessageGlobal;
 
 extern f32 lbl_8034C248;
-extern Fn8020B4ACGlobal field_script_state;
+extern ScriptCmdStatisticsMessageGlobal field_script_state;
 extern char lbl_802D6320[];
 extern char lbl_802D6364[];
 
 extern f32 script_eval_expression(u8 **cursor);
 extern void debug_print_compiled_out(char *format, ...);
-extern Fn8020B4ACObject *arena_allocate_counted_list0(s32 heap, u32 size);
+extern ScriptCmdStatisticsMessageObject *arena_allocate_counted_list0(s32 heap, u32 size);
 extern s32 field_message_post(void *arg0, void *arg1, void *arg2, void *arg3);
 extern void arena_free_list0(void *resource);
 /* script_statistics_text_build is defined `char *script_statistics_text_build(s32 kind)`: it returns the
    formatted 0x96-byte message text. */
 extern void *script_statistics_text_build(s32 value);
-extern void script_command_post_object_unlinked(Fn8020B4ACState *state, s32 type, s32 identifier,
-                         s32 tag, s16 instance, Fn8020B4ACObject *object);
+extern void script_command_post_object_unlinked(ScriptCmdStatisticsMessageState *state, s32 type, s32 identifier,
+                         s32 tag, s16 instance, ScriptCmdStatisticsMessageObject *object);
 
 /* Script opcode 0x103 (script_opcode_table handler): post the script_statistics_text_build statistics text
  * of a script-chosen kind as a type-5 message, poll until it finishes, then free
  * the text. */
-s32 script_cmd_statistics_message(u32 flags, Fn8020B4ACState *state) {
+s32 script_cmd_statistics_message(u32 flags, ScriptCmdStatisticsMessageState *state) {
     u16 masked_flags;
     u8 *cursor;
     s32 value;
-    Fn8020B4ACObject *object;
+    ScriptCmdStatisticsMessageObject *object;
     void *text;
 
     masked_flags = flags;

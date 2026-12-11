@@ -6,13 +6,13 @@ typedef struct {
     s16 field_34;
     u8 pad36[0x26];
     void *field_5c;
-} fn_8003316C_obj;
+} BattleRibbonSubmitSegmentObj;
 
 extern void battle_draw_source_quad(void *arg0, s16 arg1, void **arg2, int arg3);
 
 /* Submits a draw record's four points (+0x04) and colours (+0x3C) to
    battle_draw_source_quad with its resource (+0x5C) and value (+0x34). */
-void battle_ribbon_submit_segment(fn_8003316C_obj *obj) {
+void battle_ribbon_submit_segment(BattleRibbonSubmitSegmentObj *obj) {
     void *range[4];
 
     /* Only the first two slots are written. */

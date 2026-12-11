@@ -1,12 +1,12 @@
 typedef float f32;
 
-typedef struct Fn80018498Vector {
+typedef struct BattlePointXzWithin675Vector {
     f32 x;
     f32 y;
     f32 z;
-} Fn80018498Vector;
+} BattlePointXzWithin675Vector;
 
-int battle_point_xz_within_67_5(Fn80018498Vector *vector) {
+int battle_point_xz_within_67_5(BattlePointXzWithin675Vector *vector) {
     f32 value = vector->x;
     f32 upper = 67.5f;
 

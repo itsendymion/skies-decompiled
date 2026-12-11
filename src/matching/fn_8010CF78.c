@@ -3,45 +3,45 @@ typedef signed short s16;
 typedef signed int s32;
 typedef unsigned int u32;
 
-typedef struct Fn8010CF78Controller {
+typedef struct MessageWindowStateMoveSelectionController {
     char pad_00[0x08];
     u32 flags_08;
-} Fn8010CF78Controller;
+} MessageWindowStateMoveSelectionController;
 
-typedef struct Fn8010CF78Input {
+typedef struct MessageWindowStateMoveSelectionInput {
     char pad_00[0x02];
     s8 field_02;
     s8 field_03;
     char pad_04[0x08];
-} Fn8010CF78Input;
+} MessageWindowStateMoveSelectionInput;
 
-typedef struct Fn8010CF78Record {
+typedef struct MessageWindowStateMoveSelectionRecord {
     char pad_00[0x08];
     s32 field_08;
-} Fn8010CF78Record;
+} MessageWindowStateMoveSelectionRecord;
 
-typedef struct Fn8010CF78Obj {
+typedef struct MessageWindowStateMoveSelectionObj {
     char pad_00[0x1A];
     s16 field_1A;
     s16 field_1C;
     s16 field_1E;
     s16 field_20;
     s16 field_22;
-    Fn8010CF78Record *field_24;
+    MessageWindowStateMoveSelectionRecord *field_24;
     char pad_28[0x38 - 0x28];
     s16 field_38;
     char pad_3A[0x40 - 0x3A];
     void *field_40;
-} Fn8010CF78Obj;
+} MessageWindowStateMoveSelectionObj;
 
-extern Fn8010CF78Input pad_button_hold_frames[];
-extern Fn8010CF78Controller *pad_record_table[];
-extern Fn8010CF78Obj *message_window_to_draw;
+extern MessageWindowStateMoveSelectionInput pad_button_hold_frames[];
+extern MessageWindowStateMoveSelectionController *pad_record_table[];
+extern MessageWindowStateMoveSelectionObj *message_window_to_draw;
 extern s32 active_pad_index;
 extern void message_window_highlight_line(void *arg0, s32 arg1, s32 arg2);
 extern void sound_effect_play(s32 arg0, s32 arg1, s32 arg2);
 
-s32 message_window_state_move_selection(Fn8010CF78Obj *arg0) {
+s32 message_window_state_move_selection(MessageWindowStateMoveSelectionObj *arg0) {
     s32 result = 6;
     s32 index;
     u32 flags;

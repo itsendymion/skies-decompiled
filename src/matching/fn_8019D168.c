@@ -3,14 +3,14 @@ typedef signed int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn8019D168Context {
+typedef struct SwingingSpriteStepContext {
     u32 words_00[2];
     u32 flags_08;
     f32 value_0C;
     u32 words_10[6];
-} Fn8019D168Context;
+} SwingingSpriteStepContext;
 
-typedef struct Fn8019D168Child {
+typedef struct SwingingSpriteStepChild {
     u8 pad_00[0x08];
     f32 field_08;
     u8 pad_0C[0x04];
@@ -31,28 +31,28 @@ typedef struct Fn8019D168Child {
     s32 field_48;
     s32 *field_4C;
     s32 field_50;
-} Fn8019D168Child;
+} SwingingSpriteStepChild;
 
-typedef struct Fn8019D168Task {
+typedef struct SwingingSpriteStepTask {
     u8 pad_00[0x08];
-    struct Fn8019D168Task *parent_08;
+    struct SwingingSpriteStepTask *parent_08;
     u8 pad_0C[0x0C];
     u8 flags_18;
     u8 state_19;
     u8 pad_1A[0x0A];
-    Fn8019D168Child *child_24;
-} Fn8019D168Task;
+    SwingingSpriteStepChild *child_24;
+} SwingingSpriteStepTask;
 
-extern Fn8019D168Context field_draw_context_template;
+extern SwingingSpriteStepContext field_draw_context_template;
 extern f32 angle_sine_16bit(s32 angle);
 extern void block_copy_words(void *destination, const void *source, s32 word_count);
-extern void draw_context_push(Fn8019D168Context *context);
-extern void model_draw_posed_plain(Fn8019D168Child *child);
+extern void draw_context_push(SwingingSpriteStepContext *context);
+extern void model_draw_posed_plain(SwingingSpriteStepChild *child);
 extern void draw_context_pop(void *destination);
 
-void swinging_sprite_step(Fn8019D168Task *task) {
-    Fn8019D168Child *child;
-    Fn8019D168Context context;
+void swinging_sprite_step(SwingingSpriteStepTask *task) {
+    SwingingSpriteStepChild *child;
+    SwingingSpriteStepContext context;
 
     child = task->child_24;
     if ((task->parent_08->flags_18 & 0x40) != 0) {

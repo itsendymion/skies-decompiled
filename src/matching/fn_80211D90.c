@@ -4,19 +4,19 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
 
-typedef struct Fn80211D90Key {
+typedef struct ScriptRumbleAdvanceKey {
     u8 first_00;
     s8 second_01;
     u16 duration_02;
-} Fn80211D90Key;
+} ScriptRumbleAdvanceKey;
 
-typedef struct Fn80211D90Target {
+typedef struct ScriptRumbleAdvanceTarget {
     u8 pad_00[0x02];
     u8 first_02;
     u8 second_03;
-} Fn80211D90Target;
+} ScriptRumbleAdvanceTarget;
 
-typedef struct Fn80211D90State {
+typedef struct ScriptRumbleAdvanceState {
     u8 pad_000[0x828];
     void *handle_828;
     s32 status_82C;
@@ -27,17 +27,17 @@ typedef struct Fn80211D90State {
     u16 step_842;
     u32 loops_844;
     u8 keys_848[0x400];
-    Fn80211D90Target target_C48;
-} Fn80211D90State;
+    ScriptRumbleAdvanceTarget target_C48;
+} ScriptRumbleAdvanceState;
 
-extern Fn80211D90State field_script_state;
+extern ScriptRumbleAdvanceState field_script_state;
 
-extern void rumble_apply_packet(void *handle, Fn80211D90Target *target);
+extern void rumble_apply_packet(void *handle, ScriptRumbleAdvanceTarget *target);
 extern void rumble_stop_and_clear(void *handle);
 
 void script_rumble_advance(void)
 {
-    Fn80211D90State *state;
+    ScriptRumbleAdvanceState *state;
     u32 frame;
     u32 offset;
     u32 step;

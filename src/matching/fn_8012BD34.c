@@ -4,7 +4,7 @@ typedef unsigned char u8;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn8012BD34Gauge {
+typedef struct ShipStatusGaugeAnimateBarGauge {
     u8 pad_00[0x14];
     s32 mode_14;
     s32 phase_18;
@@ -17,18 +17,18 @@ typedef struct Fn8012BD34Gauge {
     f32 width_34;
     u32 color_38;
     f32 width_3C;
-} Fn8012BD34Gauge;
+} ShipStatusGaugeAnimateBarGauge;
 
-typedef struct Fn8012BD34Root {
+typedef struct ShipStatusGaugeAnimateBarRoot {
     u8 pad_00[0x24];
-    Fn8012BD34Gauge *gauge_24;
-} Fn8012BD34Root;
+    ShipStatusGaugeAnimateBarGauge *gauge_24;
+} ShipStatusGaugeAnimateBarRoot;
 
-extern Fn8012BD34Root *ship_status_gauge;
+extern ShipStatusGaugeAnimateBarRoot *ship_status_gauge;
 
 void ship_status_gauge_animate_bar(void)
 {
-    Fn8012BD34Gauge *gauge;
+    ShipStatusGaugeAnimateBarGauge *gauge;
     f32 step;
     f32 max;
     f32 target;

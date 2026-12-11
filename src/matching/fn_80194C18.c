@@ -6,10 +6,10 @@ typedef struct {
     u8 pad[0x11];
     u8 field_11;
     u8 pad_12[0x12];
-} Entry80194C18;
+} CrewMemberRoleEntry;
 
 /* 22 crew records of 0x24 bytes; the name string is at +0. */
-extern Entry80194C18 crew_records[];
+extern CrewMemberRoleEntry crew_records[];
 
 /*
  * Returns crew member [index]'s role index (record byte +0x11), used to

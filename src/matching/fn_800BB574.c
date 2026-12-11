@@ -13,7 +13,7 @@ typedef struct Vec3 {
     f32 z;
 } Vec3;
 
-typedef struct Fn800BB574Ranges {
+typedef struct PutmodelExFillPoseRanges {
     s32 count_00;
     s32 rows_04;
     s32 columns_08;
@@ -36,9 +36,9 @@ typedef struct Fn800BB574Ranges {
     Vec3 add_5C;
     s32 sound_a_68;
     s32 sound_b_6C;
-} Fn800BB574Ranges;
+} PutmodelExFillPoseRanges;
 
-typedef struct Fn800BB574Config {
+typedef struct PutmodelExFillPoseConfig {
     u8 pad_000[0x20];
     u32 count_020;
     u8 pad_024[0x28];
@@ -50,7 +50,7 @@ typedef struct Fn800BB574Config {
     u32 flag_06C;
     u32 flag_070;
     f32 motion_074;
-    Fn800BB574Ranges ranges_078;
+    PutmodelExFillPoseRanges ranges_078;
     u8 pad_0E8[0x208];
     s32 extra_2F0;
     s32 extra_2F4;
@@ -62,14 +62,14 @@ typedef struct Fn800BB574Config {
     s32 color_30C;
     s32 color_310;
     s32 color_314;
-} Fn800BB574Config;
+} PutmodelExFillPoseConfig;
 
-typedef struct Fn800BB574Resource {
+typedef struct PutmodelExFillPoseResource {
     u8 pad_00[0x10];
-    Fn800BB574Config *config_10;
-} Fn800BB574Resource;
+    PutmodelExFillPoseConfig *config_10;
+} PutmodelExFillPoseResource;
 
-typedef struct Fn800BB574Owner {
+typedef struct PutmodelExFillPoseOwner {
     u8 pad_000[0x50];
     Vec3 position_50;
     u8 pad_05C[0x88];
@@ -80,13 +80,13 @@ typedef struct Fn800BB574Owner {
     u8 pad_128[0x68];
     f32 resource_motion_190;
     u8 pad_194[0x34];
-    Fn800BB574Resource *resource_1C8;
+    PutmodelExFillPoseResource *resource_1C8;
     u8 pad_1CC[0x38];
     s16 sound_a_204;
     s16 sound_b_206;
-} Fn800BB574Owner;
+} PutmodelExFillPoseOwner;
 
-typedef struct Fn800BB574Frame {
+typedef struct PutmodelExFillPoseFrame {
     u32 flags;
     s32 value_04;
     s32 value_08;
@@ -129,7 +129,7 @@ typedef struct Fn800BB574Frame {
     s8 blue_11B;
     f32 extra_11C;
     f32 scale_120;
-} Fn800BB574Frame;
+} PutmodelExFillPoseFrame;
 
 extern const f32 lbl_80348F70;
 extern const f32 lbl_80348F74;
@@ -139,17 +139,17 @@ extern const f64 lbl_80348F98;
 extern const f32 lbl_80348FB8;
 extern const f32 lbl_80348FBC;
 
-extern void effect_object_param_flags(Fn800BB574Owner *owner);
+extern void effect_object_param_flags(PutmodelExFillPoseOwner *owner);
 extern void draw_context_init_default(void *render);
-extern void putmodel_ex_params_from_settings(Fn800BB574Owner *owner, Fn800BB574Frame *frame);
-extern s32 effect_param_pairs_count(Fn800BB574Owner *owner, s32 kind);
-extern s32 effect_parameter_address(Fn800BB574Owner *owner, s32 kind);
+extern void putmodel_ex_params_from_settings(PutmodelExFillPoseOwner *owner, PutmodelExFillPoseFrame *frame);
+extern s32 effect_param_pairs_count(PutmodelExFillPoseOwner *owner, s32 kind);
+extern s32 effect_parameter_address(PutmodelExFillPoseOwner *owner, s32 kind);
 
 
-void putmodel_ex_fill_pose(Fn800BB574Owner *owner, Fn800BB574Frame *frame)
+void putmodel_ex_fill_pose(PutmodelExFillPoseOwner *owner, PutmodelExFillPoseFrame *frame)
 {
-    Fn800BB574Config *config = owner->resource_1C8->config_10;
-    Fn800BB574Ranges *ranges;
+    PutmodelExFillPoseConfig *config = owner->resource_1C8->config_10;
+    PutmodelExFillPoseRanges *ranges;
     s32 idle;
 
     frame->flags = 0;

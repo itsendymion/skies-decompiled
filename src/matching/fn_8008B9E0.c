@@ -3,42 +3,42 @@ typedef unsigned char u8;
 typedef signed short s16;
 typedef unsigned int u32;
 
-typedef struct Fn8008B9E0Record {
+typedef struct BattleSlotTaskChooseActionRecord {
     char pad_00[0x1C];
     u32 flags;
     char pad_20[0x8E];
     s16 field_AE;
-} Fn8008B9E0Record;
+} BattleSlotTaskChooseActionRecord;
 
-typedef struct Fn8008B9E0Data {
+typedef struct BattleSlotTaskChooseActionData {
     s16 index;
     char pad_02[2];
     u32 flags;
-    Fn8008B9E0Record* record;
+    BattleSlotTaskChooseActionRecord* record;
     char pad_0C[8];
     s8 field_14;
-} Fn8008B9E0Data;
+} BattleSlotTaskChooseActionData;
 
-typedef struct Fn8008B9E0Object Fn8008B9E0Object;
+typedef struct BattleSlotTaskChooseActionObject BattleSlotTaskChooseActionObject;
 
-struct Fn8008B9E0Object {
-    void (*callback)(Fn8008B9E0Object*);
+struct BattleSlotTaskChooseActionObject {
+    void (*callback)(BattleSlotTaskChooseActionObject*);
     char pad_04[0x15];
     u8 state;
     char pad_1A[0xA];
-    Fn8008B9E0Data* data;
+    BattleSlotTaskChooseActionData* data;
 };
 
-typedef struct Fn8008B9E0State {
+typedef struct BattleSlotTaskChooseActionState {
     int state;
     s8 value;
     char pad_05;
     s16 timer;
     char pad_08[0x18];
-} Fn8008B9E0State;
+} BattleSlotTaskChooseActionState;
 
-extern Fn8008B9E0State battle_command_records[];
-extern Fn8008B9E0Object* battle_piece_tasks[];
+extern BattleSlotTaskChooseActionState battle_command_records[];
+extern BattleSlotTaskChooseActionObject* battle_piece_tasks[];
 
 extern int battle_slot_is_able(s8 index);
 extern int battle_slot_readiness_filter(s16 index, int mode);
@@ -49,19 +49,19 @@ extern int battle_piece_moves_twice(s16 index);
 extern int battle_piece_touches(s16 index, int value);
 extern int game_rand(void);
 
-extern void battle_action_object_advance(Fn8008B9E0Object* object);
-extern void battle_slot_task_paired_interaction(Fn8008B9E0Object* object);
-extern void battle_piece_task_move(Fn8008B9E0Object* object);
-extern void battle_command_guard_twin(Fn8008B9E0Object* object);
-extern void battle_slot_task_flee(Fn8008B9E0Object* object);
+extern void battle_action_object_advance(BattleSlotTaskChooseActionObject* object);
+extern void battle_slot_task_paired_interaction(BattleSlotTaskChooseActionObject* object);
+extern void battle_piece_task_move(BattleSlotTaskChooseActionObject* object);
+extern void battle_command_guard_twin(BattleSlotTaskChooseActionObject* object);
+extern void battle_slot_task_flee(BattleSlotTaskChooseActionObject* object);
 
 /* Task callback for slots 4..11 (battle_phase_start_acting_slot): waits for the slot to become
    ready, then picks the action handler from battle_command_records[index] (command
    word, s8 target, s16 sub-value) and installs it on battle_piece_tasks[index]. */
-void battle_slot_task_choose_action(Fn8008B9E0Object* object) {
+void battle_slot_task_choose_action(BattleSlotTaskChooseActionObject* object) {
     s16 index;
-    Fn8008B9E0Data* data;
-    Fn8008B9E0Record* record;
+    BattleSlotTaskChooseActionData* data;
+    BattleSlotTaskChooseActionRecord* record;
     int state;
 
     data = object->data;

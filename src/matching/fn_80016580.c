@@ -4,12 +4,12 @@ typedef signed int s32;
 typedef unsigned char u8;
 typedef unsigned int u32;
 
-typedef struct Fn80016580Record {
+typedef struct BattleOpeningStatusTaskRecord {
     u8 pad_00[0x1C];
     u32 value_1C;
-} Fn80016580Record;
+} BattleOpeningStatusTaskRecord;
 
-typedef struct Fn80016580Object {
+typedef struct BattleOpeningStatusTaskObject {
     s8 index_00;
     u8 pad_01[0x43];
     u32 flags_44;
@@ -17,51 +17,51 @@ typedef struct Fn80016580Object {
     u32 flags_50;
     u8 pad_54[0x188];
     void *resource_1DC;
-} Fn80016580Object;
+} BattleOpeningStatusTaskObject;
 
-typedef struct Fn80016580Middle {
+typedef struct BattleOpeningStatusTaskMiddle {
     u8 pad_00[0x4C];
-    Fn80016580Object *object_4C;
-} Fn80016580Middle;
+    BattleOpeningStatusTaskObject *object_4C;
+} BattleOpeningStatusTaskMiddle;
 
-typedef struct Fn80016580Root {
+typedef struct BattleOpeningStatusTaskRoot {
     u8 pad_00[0x24];
-    Fn80016580Middle *middle_24;
-} Fn80016580Root;
+    BattleOpeningStatusTaskMiddle *middle_24;
+} BattleOpeningStatusTaskRoot;
 
-typedef struct Fn80016580State {
+typedef struct BattleOpeningStatusTaskState {
     s16 timer_00;
     u8 pad_02[0x02];
     u32 flags_04;
-} Fn80016580State;
+} BattleOpeningStatusTaskState;
 
-typedef struct Fn80016580Task {
+typedef struct BattleOpeningStatusTaskTask {
     u8 pad_00[0x18];
     u8 flags_18;
     u8 state_19;
     u8 pad_1A[0x0A];
-    Fn80016580State *state_24;
-} Fn80016580Task;
+    BattleOpeningStatusTaskState *state_24;
+} BattleOpeningStatusTaskTask;
 
-typedef struct Fn80016580Globals {
+typedef struct BattleOpeningStatusTaskGlobals {
     u8 pad_00[0x1C4];
     s32 pending_1C4;
-} Fn80016580Globals;
+} BattleOpeningStatusTaskGlobals;
 
-extern Fn80016580Record *battle_members[];
-extern Fn80016580Globals battle_state;
+extern BattleOpeningStatusTaskRecord *battle_members[];
+extern BattleOpeningStatusTaskGlobals battle_state;
 extern s16 battle_slot_wait_bits;
-extern Fn80016580Root *battle_character_find_by_id(s32 index);
+extern BattleOpeningStatusTaskRoot *battle_character_find_by_id(s32 index);
 extern void battle_slot_group_reconcile_capabilities(u8 group);
 extern s32 battle_slots_any_state_above_reference(s8 mode);
 extern s32 battle_queue_end_of_turn_task(u32 mask, void *value, u8 group);
 extern void battle_status_window_reset_forward(void);
 
-void battle_opening_status_task(Fn80016580Task *task)
+void battle_opening_status_task(BattleOpeningStatusTaskTask *task)
 {
-    Fn80016580State *state;
-    Fn80016580Root *root;
-    Fn80016580Object *object;
+    BattleOpeningStatusTaskState *state;
+    BattleOpeningStatusTaskRoot *root;
+    BattleOpeningStatusTaskObject *object;
     s32 index;
 
     state = task->state_24;

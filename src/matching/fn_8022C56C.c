@@ -24,13 +24,13 @@ typedef struct Rotation {
  * address-taken block of 0x24 bytes (stack +0x2C..+0x50) whose last twelve bytes are
  * never accessed; the reserved member reproduces that size and keeps the angle
  * stores in memory and ordered against the pointer loads, as retail does. */
-typedef struct Fn8022C56CWork {
+typedef struct CameraOrbitTowardReferenceWork {
     Vec3f point;
     Rotation angles;
     Vec3f reserved;
-} Fn8022C56CWork;
+} CameraOrbitTowardReferenceWork;
 
-typedef struct Fn8022C56CCamera {
+typedef struct CameraOrbitTowardReferenceCamera {
     u8 pad_00[0x0C];
     f32 zoom_0C;
     s32 pitch_10;
@@ -40,29 +40,29 @@ typedef struct Fn8022C56CCamera {
     u8 pad_28[0x04];
     f32 fov_2C;
     u8 pad_30[0x0C];
-    struct Fn8022C56CCamera *transition_3C;
-} Fn8022C56CCamera;
+    struct CameraOrbitTowardReferenceCamera *transition_3C;
+} CameraOrbitTowardReferenceCamera;
 
-typedef struct Fn8022C56CView {
+typedef struct CameraOrbitTowardReferenceView {
     u8 pad_00[0x18];
     f32 scale_18;
     u8 pad_1C[0x0C];
     f32 width_28;
-} Fn8022C56CView;
+} CameraOrbitTowardReferenceView;
 
-typedef struct Fn8022C56CReference {
+typedef struct CameraOrbitTowardReferenceReference {
     u8 pad_00[0x10];
     Vec3f position_10;
-} Fn8022C56CReference;
+} CameraOrbitTowardReferenceReference;
 
-typedef struct Fn8022C56CScreen {
+typedef struct CameraOrbitTowardReferenceScreen {
     u8 pad_00[0x1A];
     s16 angle_1A;
-} Fn8022C56CScreen;
+} CameraOrbitTowardReferenceScreen;
 
-extern Fn8022C56CReference live_camera;
-extern Fn8022C56CView camera_projection;
-extern Fn8022C56CScreen camera_view;
+extern CameraOrbitTowardReferenceReference live_camera;
+extern CameraOrbitTowardReferenceView camera_projection;
+extern CameraOrbitTowardReferenceScreen camera_view;
 extern f32 camera_field_of_view;
 
 extern const f32 lbl_8034C6C8;
@@ -82,14 +82,14 @@ extern f64 fn_802629B0(double y, double x);
 extern f32 math_signed_sqrt(double value);
 extern f32 render_math_angle_function(s32 angle);
 extern f32 vector_length(const Vec3f *vector);
-extern void view_set_projection_centre(Fn8022C56CView *view);
-extern u32 camera_keep_within_radius(Vec3f *position, Vec3f *point, Vec3f *reference, Fn8022C56CCamera *camera);
-extern u32 camera_turn_rotation_limited(Vec3f *position, Vec3f *point, Vec3f *origin, Fn8022C56CCamera *camera);
+extern void view_set_projection_centre(CameraOrbitTowardReferenceView *view);
+extern u32 camera_keep_within_radius(Vec3f *position, Vec3f *point, Vec3f *reference, CameraOrbitTowardReferenceCamera *camera);
+extern u32 camera_turn_rotation_limited(Vec3f *position, Vec3f *point, Vec3f *origin, CameraOrbitTowardReferenceCamera *camera);
 
-u32 camera_orbit_toward_reference(Vec3f *position, Vec3f *target, Rotation *rotation, Fn8022C56CCamera *camera)
+u32 camera_orbit_toward_reference(Vec3f *position, Vec3f *target, Rotation *rotation, CameraOrbitTowardReferenceCamera *camera)
 {
     Matrix4x4 matrix;
-    Fn8022C56CWork work;
+    CameraOrbitTowardReferenceWork work;
     Vec3f offset;
     Vec3f transformed;
     Vec3f delta;

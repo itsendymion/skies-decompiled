@@ -3,52 +3,52 @@ typedef unsigned int u32;
 typedef struct {
     char pad0[0xC];
     void *unkC;
-} fn_8003CD04_arg0;
+} BattleCommandCharaFadeStartArg0;
 
 typedef struct {
     char pad0[0x4C];
     void *unk4C;
-} fn_8003CD04_inner;
+} BattleCommandCharaFadeStartInner;
 
 typedef struct {
     char pad0[0x24];
-    fn_8003CD04_inner *unk24;
-} fn_8003CD04_arg1;
+    BattleCommandCharaFadeStartInner *unk24;
+} BattleCommandCharaFadeStartArg1;
 
 typedef struct {
     char pad0[0x1C4];
     int unk1C4;
-} fn_8003CD04_globals;
+} BattleCommandCharaFadeStartGlobals;
 
 typedef struct {
     char pad0[0x4];
-    fn_8003CD04_arg1 *unk4;
+    BattleCommandCharaFadeStartArg1 *unk4;
     char pad8[0x18];
     void *unk20;
-} fn_8003CD04_payload;
+} BattleCommandCharaFadeStartPayload;
 
 typedef struct {
     char pad0[0x24];
-    fn_8003CD04_payload *unk24;
-} fn_8003CD04_node;
+    BattleCommandCharaFadeStartPayload *unk24;
+} BattleCommandCharaFadeStartNode;
 
 extern void *task_layer4;
-extern fn_8003CD04_globals battle_state;
+extern BattleCommandCharaFadeStartGlobals battle_state;
 extern char battle_task_null_message[];
 extern char battle_task_misaligned_message[];
 
 extern int battle_command_params_apply_to_actor(void *arg0, void *arg1);
 extern void battle_command_chara_fade_task(void);
-extern fn_8003CD04_node *task_set_task(void *arg0, void (*arg1)(void));
+extern BattleCommandCharaFadeStartNode *task_set_task(void *arg0, void (*arg1)(void));
 extern void debug_print_compiled_out(char *fmt, ...);
 extern void arena_allocate_filled(void *arg0, int arg1, int arg2);
 
-int battle_command_chara_fade_start(fn_8003CD04_arg0 *arg0, fn_8003CD04_arg1 *arg1) {
+int battle_command_chara_fade_start(BattleCommandCharaFadeStartArg0 *arg0, BattleCommandCharaFadeStartArg1 *arg1) {
     void *unk4C = arg1->unk24->unk4C;
     void *unkC = arg0->unkC;
 
     if (battle_command_params_apply_to_actor(unkC, unk4C) != 0) {
-        fn_8003CD04_node *node = task_set_task(task_layer4, battle_command_chara_fade_task);
+        BattleCommandCharaFadeStartNode *node = task_set_task(task_layer4, battle_command_chara_fade_task);
         if (node == 0) {
             debug_print_compiled_out(battle_task_null_message);
         }
@@ -60,7 +60,7 @@ int battle_command_chara_fade_start(fn_8003CD04_arg0 *arg0, fn_8003CD04_arg1 *ar
         battle_state.unk1C4++;
         arena_allocate_filled(&node->unk24, 0x24, 0);
         {
-            fn_8003CD04_payload *payload = node->unk24;
+            BattleCommandCharaFadeStartPayload *payload = node->unk24;
             payload->unk20 = unkC;
             payload->unk4 = arg1;
         }

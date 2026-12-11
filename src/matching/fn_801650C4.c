@@ -4,12 +4,12 @@ typedef unsigned int u32;
 typedef signed int s32;
 typedef float f32;
 
-typedef struct Fn801650C4State Fn801650C4State;
-typedef struct Fn801650C4Container Fn801650C4Container;
-typedef struct Fn801650C4Object Fn801650C4Object;
-typedef struct Fn801650C4Descriptor Fn801650C4Descriptor;
+typedef struct ScriptCmdSwitchAnimationState ScriptCmdSwitchAnimationState;
+typedef struct ScriptCmdSwitchAnimationContainer ScriptCmdSwitchAnimationContainer;
+typedef struct ScriptCmdSwitchAnimationObject ScriptCmdSwitchAnimationObject;
+typedef struct ScriptCmdSwitchAnimationDescriptor ScriptCmdSwitchAnimationDescriptor;
 
-struct Fn801650C4State {
+struct ScriptCmdSwitchAnimationState {
     u8 pad_000[0xE8];
     void *current_E8;
     void *current_EC;
@@ -28,19 +28,19 @@ struct Fn801650C4State {
     f32 field_1A8;
 };
 
-struct Fn801650C4Container {
+struct ScriptCmdSwitchAnimationContainer {
     u8 pad_00[8];
-    Fn801650C4State *state_08;
+    ScriptCmdSwitchAnimationState *state_08;
     u8 pad_0C[0x90 - 0x0C];
     void *field_90;
 };
 
-struct Fn801650C4Object {
+struct ScriptCmdSwitchAnimationObject {
     u8 pad_000[0x1D8];
-    Fn801650C4Container *container_1D8;
+    ScriptCmdSwitchAnimationContainer *container_1D8;
 };
 
-struct Fn801650C4Descriptor {
+struct ScriptCmdSwitchAnimationDescriptor {
     u8 pad_00[0x1C];
     u32 field_1C;
     s32 field_20;
@@ -50,12 +50,12 @@ struct Fn801650C4Descriptor {
 extern const f32 lbl_8034AA80;
 extern const f32 lbl_8034AA88;
 extern const f32 lbl_8034AA98;
-extern s32 actor_route_animation(s32 index, Fn801650C4State *state, f32 value);
-extern void *route_chain_list_word(Fn801650C4State *state, s32 index);
+extern s32 actor_route_animation(s32 index, ScriptCmdSwitchAnimationState *state, f32 value);
+extern void *route_chain_list_word(ScriptCmdSwitchAnimationState *state, s32 index);
 
-s32 script_cmd_switch_animation(Fn801650C4Object *object, Fn801650C4Descriptor *descriptor) {
-    Fn801650C4State *state;
-    Fn801650C4Container *container;
+s32 script_cmd_switch_animation(ScriptCmdSwitchAnimationObject *object, ScriptCmdSwitchAnimationDescriptor *descriptor) {
+    ScriptCmdSwitchAnimationState *state;
+    ScriptCmdSwitchAnimationContainer *container;
     f32 value;
     s32 index;
 

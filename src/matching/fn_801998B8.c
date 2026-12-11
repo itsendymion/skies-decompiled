@@ -3,10 +3,10 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef float f32;
 
-typedef struct Fn801998B8Node {
+typedef struct FieldMenuCreateNode4Node {
     u8 pad0[0x24];
     u8 *payload;
-} Fn801998B8Node;
+} FieldMenuCreateNode4Node;
 
 extern u8 *field_menu_root;
 extern u8 menu_screen_table[];
@@ -19,10 +19,10 @@ extern void status_equipment_panel_run(void);
 extern void status_equipment_node_init(void *arg0, s32 arg1, s32 arg2);
 extern void ship_status_setup_line_state(void *arg0);
 extern void *arena_allocate_tracked(s32 size);
-extern Fn801998B8Node *task_set_task(void *owner, void (*callback)(void));
+extern FieldMenuCreateNode4Node *task_set_task(void *owner, void (*callback)(void));
 
 void field_menu_create_node_4(void) {
-    Fn801998B8Node *node;
+    FieldMenuCreateNode4Node *node;
     u8 *payload;
     u8 *inner;
 
@@ -56,6 +56,6 @@ void field_menu_create_node_4(void) {
     *(s32 *)(payload + 0x44) = 0;
     *(u8 *)(payload + 0x49) = 0;
 
-    *(Fn801998B8Node **)(menu_screen_table + 0x20) = node;
+    *(FieldMenuCreateNode4Node **)(menu_screen_table + 0x20) = node;
     *(s32 *)(node->payload + 0x04) = 4;
 }

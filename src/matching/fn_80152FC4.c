@@ -1,10 +1,10 @@
-typedef struct Fn80152FC4Entry {
+typedef struct ShipImpactSpellPcmNumberEntry {
     char pad0[5];
     signed char field5;
-} Fn80152FC4Entry;
+} ShipImpactSpellPcmNumberEntry;
 
 extern char ship_impact_spell_effect_error[];
-extern Fn80152FC4Entry *ship_impact_spell_effects[];
+extern ShipImpactSpellPcmNumberEntry *ship_impact_spell_effects[];
 extern void ship_diagnostic_format(char *arg0, int arg1);
 
 /* Returns signed byte +5 of impact-spell entry `index` (the PCM file number

@@ -3,13 +3,13 @@ typedef signed int s32;
 typedef unsigned char u8;
 typedef unsigned int u32;
 
-typedef struct Fn8003DCF4Item {
+typedef struct BattleCommandParamsApplyToActorItem {
     s16 kind_00;
     s16 slot_02;
     s16 sub_04;
-} Fn8003DCF4Item;
+} BattleCommandParamsApplyToActorItem;
 
-typedef struct Fn8003DCF4Actor {
+typedef struct BattleCommandParamsApplyToActorActor {
     u8 pad_00[6];
     s16 kind_06;
     s16 sub_08;
@@ -21,7 +21,7 @@ typedef struct Fn8003DCF4Actor {
     s16 extra_sub_58;
     u8 pad_5A[0x92];
     u32 flags_EC;
-} Fn8003DCF4Actor;
+} BattleCommandParamsApplyToActorActor;
 
 /*
  * Item/actor kind match: same predicate as the standalone battle_kind_sub_match
@@ -46,7 +46,7 @@ static inline s32 fn_8003DCF4_matches(s16 item_kind, s16 item_sub, s16 kind, s16
     return 0;
 }
 
-s32 battle_command_params_apply_to_actor(Fn8003DCF4Item *item, Fn8003DCF4Actor *actor)
+s32 battle_command_params_apply_to_actor(BattleCommandParamsApplyToActorItem *item, BattleCommandParamsApplyToActorActor *actor)
 {
     s32 result;
 

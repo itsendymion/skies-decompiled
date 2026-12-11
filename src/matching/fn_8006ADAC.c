@@ -2,40 +2,40 @@ typedef signed char s8;
 typedef signed short s16;
 typedef signed int s32;
 
-typedef struct Middle8006ADAC {
+typedef struct BattleActionRestoreAllHpTwinMiddle {
     unsigned char pad_00[0x3C];
     s32 delta;
     unsigned char pad_40[4];
     s16 value;
-} Middle8006ADAC;
+} BattleActionRestoreAllHpTwinMiddle;
 
-typedef struct Entity8006ADAC {
+typedef struct BattleActionRestoreAllHpTwinEntity {
     unsigned char pad_00[0x24];
-    Middle8006ADAC *middle;
-} Entity8006ADAC;
+    BattleActionRestoreAllHpTwinMiddle *middle;
+} BattleActionRestoreAllHpTwinEntity;
 
-typedef struct Data8006ADAC {
+typedef struct BattleActionRestoreAllHpTwinData {
     unsigned char pad_00[0x14];
     s32 first;
     s32 second;
-} Data8006ADAC;
+} BattleActionRestoreAllHpTwinData;
 
-typedef struct Flag20_8006ADAC {
+typedef struct BattleActionRestoreAllHpTwinFlag20 {
     unsigned char pad_00[8];
     s8 active;
     unsigned char pad_09[0x17];
-} Flag20_8006ADAC;
+} BattleActionRestoreAllHpTwinFlag20;
 
-typedef struct Flag10_8006ADAC {
+typedef struct BattleActionRestoreAllHpTwinFlag10 {
     unsigned char pad_00[8];
     s8 active;
     unsigned char pad_09[7];
-} Flag10_8006ADAC;
+} BattleActionRestoreAllHpTwinFlag10;
 
-extern Entity8006ADAC *battle_piece_tasks[];
-extern Data8006ADAC *battle_members[];
-extern Flag20_8006ADAC battle_command_records[];
-extern Flag10_8006ADAC battle_slots[];
+extern BattleActionRestoreAllHpTwinEntity *battle_piece_tasks[];
+extern BattleActionRestoreAllHpTwinData *battle_members[];
+extern BattleActionRestoreAllHpTwinFlag20 battle_command_records[];
+extern BattleActionRestoreAllHpTwinFlag10 battle_slots[];
 
 void battle_action_restore_all_hp_twin(int unused0, s16 index, int unused2, s8 value)
 {

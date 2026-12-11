@@ -1,12 +1,12 @@
 typedef signed int s32;
 typedef unsigned int u32;
 
-typedef struct Fn8001552CObject {
+typedef struct BattleObjectModeFromStatusBitsObject {
     unsigned char pad0[0xEC];
     u32 flags;
-} Fn8001552CObject;
+} BattleObjectModeFromStatusBitsObject;
 
-s32 battle_object_mode_from_status_bits(Fn8001552CObject *object) {
+s32 battle_object_mode_from_status_bits(BattleObjectModeFromStatusBitsObject *object) {
     u32 flags = object->flags;
 
     if (flags & 0x20) {

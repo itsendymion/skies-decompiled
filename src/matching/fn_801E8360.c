@@ -2,24 +2,24 @@ typedef signed short s16;
 typedef signed int s32;
 typedef unsigned int u32;
 
-typedef struct Fn801E8360Sequence {
+typedef struct TexcoordCountNinjaTreeSequence {
     u32 value_00;
     s16 *data_04;
-} Fn801E8360Sequence;
+} TexcoordCountNinjaTreeSequence;
 
-typedef struct Fn801E8360Object Fn801E8360Object;
+typedef struct TexcoordCountNinjaTreeObject TexcoordCountNinjaTreeObject;
 
-struct Fn801E8360Object {
+struct TexcoordCountNinjaTreeObject {
     u32 flags_00;
-    Fn801E8360Sequence *sequence_04;
+    TexcoordCountNinjaTreeSequence *sequence_04;
     char pad_08[0x24];
-    Fn801E8360Object *child_2c;
-    Fn801E8360Object *child_30;
+    TexcoordCountNinjaTreeObject *child_2c;
+    TexcoordCountNinjaTreeObject *child_30;
 };
 
 extern s32 ninja_chunk_length_words(s32 code);
 
-void texcoord_count_ninja_tree(Fn801E8360Object *object, s32 *recordCount, s32 *offsetCount) {
+void texcoord_count_ninja_tree(TexcoordCountNinjaTreeObject *object, s32 *recordCount, s32 *offsetCount) {
     s32 opcode;
     s32 totalOffsets;
     s16 *cursor;

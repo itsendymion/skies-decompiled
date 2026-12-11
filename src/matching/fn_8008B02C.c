@@ -1,10 +1,10 @@
-typedef struct Fn8008B02CRecord {
+typedef struct BattleAiAnyEnemyHpAtMostHalfRecord {
     char pad_0x0[0x14];
     int field_0x14;
     int field_0x18;
-} Fn8008B02CRecord;
+} BattleAiAnyEnemyHpAtMostHalfRecord;
 
-extern Fn8008B02CRecord *battle_members[];
+extern BattleAiAnyEnemyHpAtMostHalfRecord *battle_members[];
 
 int battle_slot_is_able(signed char index);
 
@@ -12,12 +12,12 @@ int battle_slot_is_able(signed char index);
  * +0x18 >= +0x14 * 2 (HP at most half of max if +0x14/+0x18 are HP/max).
  */
 int battle_ai_any_enemy_hp_at_most_half(void) {
-    Fn8008B02CRecord **records = &battle_members[4];
+    BattleAiAnyEnemyHpAtMostHalfRecord **records = &battle_members[4];
     int index;
 
     for (index = 4; index <= 0xB; index++, records++) {
         if (battle_slot_is_able((signed char)index) != 0) {
-            Fn8008B02CRecord *record = *records;
+            BattleAiAnyEnemyHpAtMostHalfRecord *record = *records;
 
             if (record->field_0x18 >= record->field_0x14 * 2) {
                 return 1;

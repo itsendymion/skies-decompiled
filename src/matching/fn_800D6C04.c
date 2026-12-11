@@ -4,94 +4,94 @@ typedef signed int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn800D6C04Vec3 {
+typedef struct DoorMotionStartVec3 {
     f32 x;
     f32 y;
     f32 z;
-} Fn800D6C04Vec3;
+} DoorMotionStartVec3;
 
-typedef struct Fn800D6C04Matrix {
+typedef struct DoorMotionStartMatrix {
     f32 values[4][4];
-} Fn800D6C04Matrix;
+} DoorMotionStartMatrix;
 
-typedef struct Fn800D6C04Record {
+typedef struct DoorMotionStartRecord {
     s32 count_00;
     u8 pad_04[0x24];
     s32 phase_28;
     u8 pad_2C[4];
     s32 speed_30;
-} Fn800D6C04Record;
+} DoorMotionStartRecord;
 
-typedef struct Fn800D6C04Route {
+typedef struct DoorMotionStartRoute {
     s32 count_00;
     u8 pad_04[8];
     void *animation_0C;
-} Fn800D6C04Route;
+} DoorMotionStartRoute;
 
-typedef struct Fn800D6C04Animation {
+typedef struct DoorMotionStartAnimation {
     u8 pad_00[4];
     u32 length_04;
-} Fn800D6C04Animation;
+} DoorMotionStartAnimation;
 
-typedef struct Fn800D6C04Context {
+typedef struct DoorMotionStartContext {
     u8 pad_00[0x10];
-    Fn800D6C04Record *record_10;
+    DoorMotionStartRecord *record_10;
     u8 pad_14[8];
-    Fn800D6C04Route *route_1C;
-} Fn800D6C04Context;
+    DoorMotionStartRoute *route_1C;
+} DoorMotionStartContext;
 
-typedef struct Fn800D6C04Attached {
+typedef struct DoorMotionStartAttached {
     u8 pad_00[0x0C];
     void *animation_0C;
     f32 frame_10;
-} Fn800D6C04Attached;
+} DoorMotionStartAttached;
 
-typedef struct Fn800D6C04State {
+typedef struct DoorMotionStartState {
     u8 pad_000[0x38];
-    Fn800D6C04Vec3 position_038;
+    DoorMotionStartVec3 position_038;
     s32 rotation_044[3];
     u8 pad_050[0x0C];
-    Fn800D6C04Vec3 direction_05C;
+    DoorMotionStartVec3 direction_05C;
     u8 pad_068[0x4C];
-    Fn800D6C04Vec3 offset_0B4;
+    DoorMotionStartVec3 offset_0B4;
     u8 pad_0C0[0x98];
-    Fn800D6C04Vec3 reference_158;
+    DoorMotionStartVec3 reference_158;
     u8 pad_164[0x50];
-    Fn800D6C04Attached *attached_1B4;
+    DoorMotionStartAttached *attached_1B4;
     u8 pad_1B8[0x10];
-    Fn800D6C04Context *context_1C8;
+    DoorMotionStartContext *context_1C8;
     u8 pad_1CC[0x22];
     s8 branch_1EE;
     u8 pad_1EF[0x5D];
     f32 speed_24C;
-} Fn800D6C04State;
+} DoorMotionStartState;
 
 extern const f32 lbl_80349500;
 extern const f32 lbl_80349504;
 extern const f32 lbl_80349510;
 extern const f32 lbl_80349514;
-extern const Fn800D6C04Vec3 lbl_802B15A0;
+extern const DoorMotionStartVec3 lbl_802B15A0;
 
-extern void path_object_apply_frame(Fn800D6C04Attached *attached);
-extern void actor_switch_motion(s32 target, Fn800D6C04State *state, f32 phase);
-extern void motion_first_node_difference(Fn800D6C04Vec3 *out, f32 first_frame, void *animation, f32 second_frame);
-extern void render_matrix_set_identity(Fn800D6C04Matrix *matrix);
-extern void render_matrix_rotate_zyx(Fn800D6C04Matrix *matrix, s32 x, s32 y, s32 z);
-extern void render_matrix_transform_direction(Fn800D6C04Matrix *matrix, Fn800D6C04Vec3 *source, Fn800D6C04Vec3 *destination);
-extern void render_matrix_translate(Fn800D6C04Matrix *matrix, f32 x, f32 y, f32 z);
-extern void render_matrix_transform_point(Fn800D6C04Matrix *matrix, Fn800D6C04Vec3 *source, Fn800D6C04Vec3 *destination);
+extern void path_object_apply_frame(DoorMotionStartAttached *attached);
+extern void actor_switch_motion(s32 target, DoorMotionStartState *state, f32 phase);
+extern void motion_first_node_difference(DoorMotionStartVec3 *out, f32 first_frame, void *animation, f32 second_frame);
+extern void render_matrix_set_identity(DoorMotionStartMatrix *matrix);
+extern void render_matrix_rotate_zyx(DoorMotionStartMatrix *matrix, s32 x, s32 y, s32 z);
+extern void render_matrix_transform_direction(DoorMotionStartMatrix *matrix, DoorMotionStartVec3 *source, DoorMotionStartVec3 *destination);
+extern void render_matrix_translate(DoorMotionStartMatrix *matrix, f32 x, f32 y, f32 z);
+extern void render_matrix_transform_point(DoorMotionStartMatrix *matrix, DoorMotionStartVec3 *source, DoorMotionStartVec3 *destination);
 
-void door_motion_start(Fn800D6C04State *state)
+void door_motion_start(DoorMotionStartState *state)
 {
-    Fn800D6C04Matrix rotation;
-    Fn800D6C04Matrix world;
-    Fn800D6C04Vec3 position;
-    Fn800D6C04Vec3 origin;
-    Fn800D6C04Context *context;
-    Fn800D6C04Animation *animation;
-    Fn800D6C04Record *record;
-    Fn800D6C04Attached *attached;
-    Fn800D6C04Route *route;
+    DoorMotionStartMatrix rotation;
+    DoorMotionStartMatrix world;
+    DoorMotionStartVec3 position;
+    DoorMotionStartVec3 origin;
+    DoorMotionStartContext *context;
+    DoorMotionStartAnimation *animation;
+    DoorMotionStartRecord *record;
+    DoorMotionStartAttached *attached;
+    DoorMotionStartRoute *route;
     f32 speed;
     s32 value;
 

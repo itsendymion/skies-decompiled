@@ -2,7 +2,7 @@ typedef signed char s8;
 typedef signed short s16;
 typedef unsigned int u32;
 
-typedef struct Fn80021934Entry {
+typedef struct BattleCharacterAttachRecordsEntry {
     s16 type_00;
     s16 subtype_02;
     u32 field_04;
@@ -10,21 +10,21 @@ typedef struct Fn80021934Entry {
     u32 field_0C;
     u32 field_10;
     u32 field_14;
-} Fn80021934Entry;
+} BattleCharacterAttachRecordsEntry;
 
-typedef struct Fn80021934Record {
+typedef struct BattleCharacterAttachRecordsRecord {
     u32 field_00;
     u32 field_04;
     u32 count_08;
-    Fn80021934Entry *entries_0C;
+    BattleCharacterAttachRecordsEntry *entries_0C;
     s16 state_10;
     s16 state_12;
     u32 field_14;
     u32 field_18;
     u32 field_1C;
-} Fn80021934Record;
+} BattleCharacterAttachRecordsRecord;
 
-typedef struct Fn80021934Node {
+typedef struct BattleCharacterAttachRecordsNode {
     u32 field_00;
     s16 state_04;
     s16 field_06;
@@ -38,10 +38,10 @@ typedef struct Fn80021934Node {
     u32 field_24;
     u32 field_28;
     u32 field_2C;
-    Fn80021934Record *record_30;
-} Fn80021934Node;
+    BattleCharacterAttachRecordsRecord *record_30;
+} BattleCharacterAttachRecordsNode;
 
-typedef struct Fn80021934Lookup {
+typedef struct BattleCharacterAttachRecordsLookup {
     u32 field_00;
     u32 field_04;
     u32 field_08;
@@ -61,24 +61,24 @@ typedef struct Fn80021934Lookup {
     u32 field_40;
     u32 field_44;
     u32 field_48;
-} Fn80021934Lookup;
+} BattleCharacterAttachRecordsLookup;
 
-typedef struct Fn80021934Call {
-    Fn80021934Node *node;
-    Fn80021934Lookup *lookup;
-} Fn80021934Call;
+typedef struct BattleCharacterAttachRecordsCall {
+    BattleCharacterAttachRecordsNode *node;
+    BattleCharacterAttachRecordsLookup *lookup;
+} BattleCharacterAttachRecordsCall;
 
 
-extern Fn80021934Node *battle_model_reference_fill(void *arg0, const char *arg1,
-                                    Fn80021934Lookup *buffer, int arg3, int arg4);
-extern int battle_resource_has_single_reference(Fn80021934Node *node);
+extern BattleCharacterAttachRecordsNode *battle_model_reference_fill(void *arg0, const char *arg1,
+                                    BattleCharacterAttachRecordsLookup *buffer, int arg3, int arg4);
+extern int battle_resource_has_single_reference(BattleCharacterAttachRecordsNode *node);
 extern char *fn_8025F120(char *destination, const char *source);
 extern void battle_string_strip_extension(char *string);
 extern char *fn_8025F0B0(char *destination, const char *source);
 extern int fn_8025CB24(char *destination, const char *format, ...);
 extern void *arena_allocate_tracked(int size);
-extern void battle_resource_attach_dispatch_pair(void *value, Fn80021934Record *record);
-extern void battle_record_dispatch_unless_negative(Fn80021934Record *record);
+extern void battle_resource_attach_dispatch_pair(void *value, BattleCharacterAttachRecordsRecord *record);
+extern void battle_record_dispatch_unless_negative(BattleCharacterAttachRecordsRecord *record);
 
 extern void *battle_record_table_find_named_payload(const char *path);
 extern void *memcpy(void *dst, const void *src, u32 size);
@@ -91,8 +91,8 @@ extern char battle_state[];
 
 void battle_character_attach_records(s8 *path, const char *suffix)
 {
-    Fn80021934Call call;
-    Fn80021934Lookup result;
+    BattleCharacterAttachRecordsCall call;
+    BattleCharacterAttachRecordsLookup result;
     char short_name[0x20];
     char file_path[0x20];
 
@@ -104,10 +104,10 @@ void battle_character_attach_records(s8 *path, const char *suffix)
     call.lookup = &result;
     if (battle_resource_has_single_reference(call.node) != 0) {
         void *cached;
-        Fn80021934Entry *entries;
+        BattleCharacterAttachRecordsEntry *entries;
         char *cursor;
         void *object;
-        Fn80021934Record *record;
+        BattleCharacterAttachRecordsRecord *record;
 
         fn_8025F120(short_name, suffix);
         battle_string_strip_extension(short_name);

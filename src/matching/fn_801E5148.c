@@ -21,7 +21,7 @@ typedef struct BlendValues {
     f32 current_frame;
 } BlendValues;
 
-typedef struct RouteRenderState801E5148 {
+typedef struct RouteObjectDrawBlendedRouteRenderState {
     char pad_000[0x1C];
     f32 field_01C;
     char pad_020[0x18];
@@ -55,9 +55,9 @@ typedef struct RouteRenderState801E5148 {
     f32 previous_frame_1A0;
     f32 blend_1A4;
     f32 blend_step_1A8;
-} RouteRenderState801E5148;
+} RouteObjectDrawBlendedRouteRenderState;
 
-extern void route_object_push_draw_context(RouteRenderState801E5148 *state);
+extern void route_object_push_draw_context(RouteObjectDrawBlendedRouteRenderState *state);
 extern const f32 lbl_8034C000;
 extern void render_matrix_push(void);
 extern void light_bank1_to_view_space(void);
@@ -76,13 +76,13 @@ extern void render_matrix_pop(void);
 extern const f32 lbl_8034BFF0;
 extern const f32 lbl_8034C004;
 extern const f32 lbl_8034C008;
-extern void route_object_draw_animated_model(RouteRenderState801E5148 *state, s32 flag, void *value);
+extern void route_object_draw_animated_model(RouteObjectDrawBlendedRouteRenderState *state, s32 flag, void *value);
 extern void render_texture_select_list(Context *context);
 extern void model_chunk_skip_known_header(void *model);
 extern void model_draw_with_staged_command(u32 kind, void *model);
 extern void model_draw_blended_motions(u32 kind, void *model, f32 blend, BlendValues *values, BlendValues *secondary);
 
-void route_object_draw_blended(RouteRenderState801E5148 *state)
+void route_object_draw_blended(RouteObjectDrawBlendedRouteRenderState *state)
 {
     if (state->model_0E4 == 0) {
         return;

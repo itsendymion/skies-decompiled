@@ -2,25 +2,25 @@ typedef signed int s32;
 typedef unsigned int u32;
 typedef unsigned char u8;
 
-typedef struct Fn801946E8Event {
+typedef struct FieldMenuListEntryFoundEvent {
     u32 pad_00;
     u32 flag_04;
     u32 pad_08;
-} Fn801946E8Event;
+} FieldMenuListEntryFoundEvent;
 
-typedef struct Fn801946E8GridEntry {
+typedef struct FieldMenuListEntryFoundGridEntry {
     s32 field_00[9];
     s32 key_24;
-} Fn801946E8GridEntry;
+} FieldMenuListEntryFoundGridEntry;
 
-typedef struct Fn801946E8Config {
+typedef struct FieldMenuListEntryFoundConfig {
     u8 pad_000[0x70C];
     s32 mode_70C;
-} Fn801946E8Config;
+} FieldMenuListEntryFoundConfig;
 
-extern Fn801946E8Event panel_labels[];
-extern Fn801946E8Config menu_page_records;
-extern Fn801946E8GridEntry discovery_entries[];
+extern FieldMenuListEntryFoundEvent panel_labels[];
+extern FieldMenuListEntryFoundConfig menu_page_records;
+extern FieldMenuListEntryFoundGridEntry discovery_entries[];
 extern u32 event_flag_bits[];
 
 /* Bit test on the global flag words; the argument is evaluated once per use. */

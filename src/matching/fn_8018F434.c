@@ -4,7 +4,7 @@ typedef unsigned int u32;
 typedef unsigned char u8;
 typedef float f32;
 
-typedef struct Fn8018F434Panel {
+typedef struct CrewStatPanelDrawPartPreviewPanel {
     u8 pad_00[0x2C];
     f32 x_2C;
     f32 y_30;
@@ -18,66 +18,66 @@ typedef struct Fn8018F434Panel {
     u8 pad_84[0x8];
     f32 offset_8C;
     f32 amount_90;
-} Fn8018F434Panel;
+} CrewStatPanelDrawPartPreviewPanel;
 
-typedef struct Fn8018F434Values {
+typedef struct CrewStatPanelDrawPartPreviewValues {
     u8 pad_00[0x4];
     s16 first_04;
     s16 second_06;
     s16 fourth_08;
     u8 pad_0A[0x10];
     s16 third_1A;
-} Fn8018F434Values;
+} CrewStatPanelDrawPartPreviewValues;
 
-typedef struct Fn8018F434Slots {
+typedef struct CrewStatPanelDrawPartPreviewSlots {
     s32 active;
     s32 preview;
-} Fn8018F434Slots;
+} CrewStatPanelDrawPartPreviewSlots;
 
-typedef struct Fn8018F434Snapshot {
+typedef struct CrewStatPanelDrawPartPreviewSnapshot {
     s16 first;
     s16 second;
     s16 fourth;
     s16 third;
-} Fn8018F434Snapshot;
+} CrewStatPanelDrawPartPreviewSnapshot;
 
-typedef struct Fn8018F434Entry {
+typedef struct CrewStatPanelDrawPartPreviewEntry {
     u8 pad_00[0x10];
     s32 slot_10;
-} Fn8018F434Entry;
+} CrewStatPanelDrawPartPreviewEntry;
 
-typedef struct Fn8018F434EntryData {
+typedef struct CrewStatPanelDrawPartPreviewEntryData {
     u8 pad_00[0xBC];
-    Fn8018F434Entry *entry_BC;
-} Fn8018F434EntryData;
+    CrewStatPanelDrawPartPreviewEntry *entry_BC;
+} CrewStatPanelDrawPartPreviewEntryData;
 
-typedef struct Fn8018F434Window {
+typedef struct CrewStatPanelDrawPartPreviewWindow {
     u8 pad_00[0x24];
-    Fn8018F434EntryData *data_24;
-} Fn8018F434Window;
+    CrewStatPanelDrawPartPreviewEntryData *data_24;
+} CrewStatPanelDrawPartPreviewWindow;
 
-typedef struct Fn8018F434State {
+typedef struct CrewStatPanelDrawPartPreviewState {
     u8 pad_000[0x8];
-    Fn8018F434Values *values_08;
+    CrewStatPanelDrawPartPreviewValues *values_08;
     u8 pad_00C[0x218];
-    Fn8018F434Window *windows_224[1];
-} Fn8018F434State;
+    CrewStatPanelDrawPartPreviewWindow *windows_224[1];
+} CrewStatPanelDrawPartPreviewState;
 
-typedef struct Fn8018F434Config {
+typedef struct CrewStatPanelDrawPartPreviewConfig {
     u8 pad_000[0x61C];
     s32 member_61C;
     u8 pad_620[0x74];
     s32 window_694;
-} Fn8018F434Config;
+} CrewStatPanelDrawPartPreviewConfig;
 
-typedef struct Fn8018F434Resource {
+typedef struct CrewStatPanelDrawPartPreviewResource {
     u8 pad_00[0x14];
     f32 x_14;
     f32 y_18;
-} Fn8018F434Resource;
+} CrewStatPanelDrawPartPreviewResource;
 
-extern Fn8018F434State menu_screen_table;
-extern Fn8018F434Config menu_page_records;
+extern CrewStatPanelDrawPartPreviewState menu_screen_table;
+extern CrewStatPanelDrawPartPreviewConfig menu_page_records;
 extern void *field_menu_sprites3;
 extern const f32 lbl_8034B440;
 extern const f32 lbl_8034B444;
@@ -87,8 +87,8 @@ extern s32 crew_role_shown_member(s32 member);
 extern void flag_425_clear(s32 slot);
 extern void flag_425_set(s32 slot);
 extern void field_menu_recompute_ship_stats(void);
-extern Fn8018F434Resource *sprite_file_find_group(void *pool, s32 index);
-extern void sprite_group_emit_menu_fourth(Fn8018F434Resource *resource, f32 depth, f32 scale, void *arg0, void *arg1,
+extern CrewStatPanelDrawPartPreviewResource *sprite_file_find_group(void *pool, s32 index);
+extern void sprite_group_emit_menu_fourth(CrewStatPanelDrawPartPreviewResource *resource, f32 depth, f32 scale, void *arg0, void *arg1,
                         f32 factor, f32 amount);
 extern u32 field_menu_stat_comparison_colour(s16 value, s16 base);
 extern void menu_draw_eight_digit_number(f32 x, f32 y, f32 depth, s32 value, u32 color, s32 flag);
@@ -115,15 +115,15 @@ static inline void draw_value(s16 *value, s16 base, f32 x, f32 y, f32 depth)
     }
 }
 
-void crew_stat_panel_draw_part_preview(Fn8018F434Panel *panel)
+void crew_stat_panel_draw_part_preview(CrewStatPanelDrawPartPreviewPanel *panel)
 {
     s16 x;
     s16 y;
-    Fn8018F434Values *values;
-    Fn8018F434Slots slots;
-    Fn8018F434Snapshot old;
+    CrewStatPanelDrawPartPreviewValues *values;
+    CrewStatPanelDrawPartPreviewSlots slots;
+    CrewStatPanelDrawPartPreviewSnapshot old;
     f32 saved;
-    Fn8018F434Resource *resource;
+    CrewStatPanelDrawPartPreviewResource *resource;
     f32 depth;
     f32 amount;
     f32 scale;

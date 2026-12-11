@@ -4,7 +4,7 @@ typedef unsigned short u16;
 typedef float f32;
 typedef double f64;
 
-typedef struct Fn8022BC64Camera {
+typedef struct CameraSetDefaultProjectionCamera {
     char pad_00[0x08];
     f32 field_08;
     f32 field_0C;
@@ -13,15 +13,15 @@ typedef struct Fn8022BC64Camera {
     char pad_1C[0x0C];
     f32 field_28;
     f32 field_2C;
-} Fn8022BC64Camera;
+} CameraSetDefaultProjectionCamera;
 
-typedef struct Fn8022BC64Output {
+typedef struct CameraSetDefaultProjectionOutput {
     char pad_00[0x1A];
     s16 field_1A;
-} Fn8022BC64Output;
+} CameraSetDefaultProjectionOutput;
 
-extern Fn8022BC64Camera camera_projection;
-extern Fn8022BC64Output camera_view;
+extern CameraSetDefaultProjectionCamera camera_projection;
+extern CameraSetDefaultProjectionOutput camera_view;
 extern f32 camera_field_of_view;
 
 extern const f32 lbl_8034C6C8;
@@ -36,7 +36,7 @@ extern const f64 lbl_8034C708;
 extern const f64 lbl_8034C710;
 
 extern double fn_802629B0(double y, double x);
-extern void view_set_projection_centre(Fn8022BC64Camera *camera);
+extern void view_set_projection_centre(CameraSetDefaultProjectionCamera *camera);
 
 void camera_set_default_projection(void) {
     f32 angle;

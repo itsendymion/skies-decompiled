@@ -10,9 +10,9 @@ typedef struct {
     f32 x;
     f32 y;
     f32 z;
-} Fn8004E474Vec3;
+} BattleExpandingRingTaskVec3;
 
-typedef struct Fn8004E474Owner {
+typedef struct BattleExpandingRingTaskOwner {
     u8 pad_00[0x06];
     s16 flags_06;
     u8 pad_08[0x08];
@@ -20,63 +20,63 @@ typedef struct Fn8004E474Owner {
     u8 pad_12[0x02];
     s32 value_14;
     f32 rate_18;
-} Fn8004E474Owner;
+} BattleExpandingRingTaskOwner;
 
-typedef struct Fn8004E474Record {
+typedef struct BattleExpandingRingTaskRecord {
     u8 kind_00;
     u8 pad_01[0x59];
     u8 kind_5A;
     u8 pad_5B[0x91];
     s32 flags_EC;
-} Fn8004E474Record;
+} BattleExpandingRingTaskRecord;
 
-typedef struct Fn8004E474Payload {
+typedef struct BattleExpandingRingTaskPayload {
     u16 frame_00;
     u8 pad_02[0x02];
-    struct Fn8004E474Node *object_04;
+    struct BattleExpandingRingTaskNode *object_04;
     s8 kinds_08[14];
     s16 x_16;
     s16 y_18;
     u8 pad_1A[0x02];
-    Fn8004E474Vec3 probe_1C;
+    BattleExpandingRingTaskVec3 probe_1C;
     f32 radius_28;
-    Fn8004E474Owner *owner_2C;
+    BattleExpandingRingTaskOwner *owner_2C;
     u8 pad_30[0x1C];
-    Fn8004E474Record *record_4C;
-} Fn8004E474Payload;
+    BattleExpandingRingTaskRecord *record_4C;
+} BattleExpandingRingTaskPayload;
 
-typedef struct Fn8004E474Node {
+typedef struct BattleExpandingRingTaskNode {
     u8 pad_00[0x18];
     u8 flags_18;
     u8 state_19;
     u8 pad_1A[0x0A];
-    Fn8004E474Payload *payload_24;
-} Fn8004E474Node;
+    BattleExpandingRingTaskPayload *payload_24;
+} BattleExpandingRingTaskNode;
 
 typedef struct {
     u8 pad_00[0x1C4];
     s32 pending_1C4;
     u8 pad_1C8[0x04];
     u32 flags_1CC;
-} Fn8004E474Globals;
+} BattleExpandingRingTaskGlobals;
 
-extern Fn8004E474Globals battle_state;
-extern Fn8004E474Node *battle_character_tasks[12];
-extern Fn8004E474Vec3 battle_ring_origin;
+extern BattleExpandingRingTaskGlobals battle_state;
+extern BattleExpandingRingTaskNode *battle_character_tasks[12];
+extern BattleExpandingRingTaskVec3 battle_ring_origin;
 extern f32 lbl_80348708;
 
-extern void battle_actor_effective_mode(Fn8004E474Node *node, s16 *x, s16 *y);
-extern s32 battle_point_xz_within_67_5(Fn8004E474Vec3 *probe);
-extern s32 battle_characters_on_opposite_sides(u8 kind, Fn8004E474Node *node);
-extern f32 battle_distance_3d(Fn8004E474Vec3 *origin, Fn8004E474Vec3 *position);
-extern void battle_object_prepare_update(Fn8004E474Node *node, s32 x, s32 y, s32 flag);
-extern void battle_character_finish_history_entry(Fn8004E474Record *record);
+extern void battle_actor_effective_mode(BattleExpandingRingTaskNode *node, s16 *x, s16 *y);
+extern s32 battle_point_xz_within_67_5(BattleExpandingRingTaskVec3 *probe);
+extern s32 battle_characters_on_opposite_sides(u8 kind, BattleExpandingRingTaskNode *node);
+extern f32 battle_distance_3d(BattleExpandingRingTaskVec3 *origin, BattleExpandingRingTaskVec3 *position);
+extern void battle_object_prepare_update(BattleExpandingRingTaskNode *node, s32 x, s32 y, s32 flag);
+extern void battle_character_finish_history_entry(BattleExpandingRingTaskRecord *record);
 
-void battle_expanding_ring_task(Fn8004E474Node *node)
+void battle_expanding_ring_task(BattleExpandingRingTaskNode *node)
 {
-    Fn8004E474Payload *payload;
-    Fn8004E474Record *record;
-    Fn8004E474Vec3 origin;
+    BattleExpandingRingTaskPayload *payload;
+    BattleExpandingRingTaskRecord *record;
+    BattleExpandingRingTaskVec3 origin;
     s16 i;
     s8 kind;
     s16 j;
@@ -111,9 +111,9 @@ void battle_expanding_ring_task(Fn8004E474Node *node)
             node->state_19 = 250;
         }
         for (i = 0; i < 12; i++) {
-            Fn8004E474Node *other = battle_character_tasks[i];
+            BattleExpandingRingTaskNode *other = battle_character_tasks[i];
             if (other != 0) {
-                Fn8004E474Record *target;
+                BattleExpandingRingTaskRecord *target;
                 origin = battle_ring_origin;
                 target = other->payload_24->record_4C;
                 if (battle_characters_on_opposite_sides(target->kind_00, payload->object_04) != 0) {

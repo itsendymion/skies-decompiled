@@ -3,7 +3,7 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef float f32;
 
-typedef struct RouteRecord80118368 {
+typedef struct PlayerApplyRouteCommandRouteRecord {
     u8 pad_00[0x24];
     u16 field_24;
     u16 field_26;
@@ -12,9 +12,9 @@ typedef struct RouteRecord80118368 {
     u16 field_2c;
     u16 field_2e;
     u16 field_30;
-} RouteRecord80118368;
+} PlayerApplyRouteCommandRouteRecord;
 
-typedef struct RouteObject80118368 {
+typedef struct PlayerApplyRouteCommandRouteObject {
     u8 pad_000[0x38];
     f32 value_038;
     f32 value_03c;
@@ -33,24 +33,24 @@ typedef struct RouteObject80118368 {
     u16 state_170;
     u16 state_172;
     u8 pad_174[0x1b8 - 0x174];
-    RouteRecord80118368 *record_1b8;
+    PlayerApplyRouteCommandRouteRecord *record_1b8;
     void *resource_1bc;
-} RouteObject80118368;
+} PlayerApplyRouteCommandRouteObject;
 
-typedef struct RouteCommand80118368 {
+typedef struct PlayerApplyRouteCommandRouteCommand {
     s32 kind_00;
     s32 limit_04;
     f32 values_08[6];
-} RouteCommand80118368;
+} PlayerApplyRouteCommandRouteCommand;
 
-extern RouteCommand80118368 placement_command_block;
+extern PlayerApplyRouteCommandRouteCommand placement_command_block;
 extern const f32 lbl_80349E68;
 extern const f32 lbl_80349E90;
 
 extern void collision_list_update_world(void *resource);
-extern void ground_probe_state_init(s32 first, u16 second, RouteRecord80118368 *record);
+extern void ground_probe_state_init(s32 first, u16 second, PlayerApplyRouteCommandRouteRecord *record);
 
-void player_apply_route_command(RouteObject80118368 *object) {
+void player_apply_route_command(PlayerApplyRouteCommandRouteObject *object) {
     f32 value;
     s32 converted;
     u16 saved;

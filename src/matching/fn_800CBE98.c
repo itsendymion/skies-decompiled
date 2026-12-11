@@ -5,28 +5,28 @@ typedef unsigned short u16;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn800CBE98Spec {
+typedef struct SpawnedParticleTaskSpec {
     f32 base_00;
     f32 range_04;
     s16 count_08;
     u16 id_0A;
-} Fn800CBE98Spec;
+} SpawnedParticleTaskSpec;
 
-typedef struct Fn800CBE98Entry {
+typedef struct SpawnedParticleTaskEntry {
     u32 value_00;
-} Fn800CBE98Entry;
+} SpawnedParticleTaskEntry;
 
-typedef struct Fn800CBE98List {
+typedef struct SpawnedParticleTaskList {
     u32 count_00;
-    Fn800CBE98Entry *entries_04[1];
-} Fn800CBE98List;
+    SpawnedParticleTaskEntry *entries_04[1];
+} SpawnedParticleTaskList;
 
-typedef struct Fn800CBE98Node {
+typedef struct SpawnedParticleTaskNode {
     u8 pad_00[0x14];
-    Fn800CBE98List *list_14;
-} Fn800CBE98Node;
+    SpawnedParticleTaskList *list_14;
+} SpawnedParticleTaskNode;
 
-typedef struct Fn800CBE98Actor {
+typedef struct SpawnedParticleTaskActor {
     u8 pad_000[0x1C];
     f32 timer_01C;
     u8 pad_020[0x18];
@@ -42,49 +42,49 @@ typedef struct Fn800CBE98Actor {
     u8 pad_184[0x34];
     void *handle_1B8;
     u8 pad_1BC[0x0C];
-    Fn800CBE98Node *node_1C8;
+    SpawnedParticleTaskNode *node_1C8;
     u8 pad_1CC[0x9C];
-    Fn800CBE98Spec *spec_268;
-} Fn800CBE98Actor;
+    SpawnedParticleTaskSpec *spec_268;
+} SpawnedParticleTaskActor;
 
-typedef struct Fn800CBE98Owner {
+typedef struct SpawnedParticleTaskOwner {
     u8 pad_000[0x202];
     s16 count_202;
     u8 pad_204[0x28];
     u16 flags_22C;
-} Fn800CBE98Owner;
+} SpawnedParticleTaskOwner;
 
-typedef struct Fn800CBE98Parent {
+typedef struct SpawnedParticleTaskParent {
     u8 pad_00[0x18];
     u8 flags_18;
     u8 pad_19[0x0B];
-    Fn800CBE98Owner *owner_24;
-} Fn800CBE98Parent;
+    SpawnedParticleTaskOwner *owner_24;
+} SpawnedParticleTaskParent;
 
-typedef struct Fn800CBE98Task {
+typedef struct SpawnedParticleTaskTask {
     u8 pad_00[0x08];
-    Fn800CBE98Parent *parent_08;
+    SpawnedParticleTaskParent *parent_08;
     u8 pad_0C[0x0D];
     u8 state_19;
     u8 pad_1A[0x0A];
-    Fn800CBE98Actor *actor_24;
-} Fn800CBE98Task;
+    SpawnedParticleTaskActor *actor_24;
+} SpawnedParticleTaskTask;
 
 extern f32 lbl_80349270;
 
 extern s32 game_rand(void);
 extern void *ground_probe_state_new(s32 arg0, s32 arg1, s32 arg2);
-extern void particle_grid_move_draw(Fn800CBE98Actor *actor);
+extern void particle_grid_move_draw(SpawnedParticleTaskActor *actor);
 extern void arena_free_list0_clone(void *resource);
-extern void route_task_release(Fn800CBE98Task *task);
+extern void route_task_release(SpawnedParticleTaskTask *task);
 
-void spawned_particle_task(Fn800CBE98Task *task)
+void spawned_particle_task(SpawnedParticleTaskTask *task)
 {
-    Fn800CBE98Actor *actor;
-    Fn800CBE98Spec *spec;
-    Fn800CBE98Owner *owner;
-    Fn800CBE98List *list;
-    Fn800CBE98Entry *entry;
+    SpawnedParticleTaskActor *actor;
+    SpawnedParticleTaskSpec *spec;
+    SpawnedParticleTaskOwner *owner;
+    SpawnedParticleTaskList *list;
+    SpawnedParticleTaskEntry *entry;
     s32 index;
 
     actor = task->actor_24;

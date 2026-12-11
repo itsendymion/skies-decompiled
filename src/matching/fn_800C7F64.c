@@ -4,18 +4,18 @@ typedef unsigned char u8;
 typedef unsigned int u32;
 
 /* Grid step state passed to map_cell_offset_classify (same layout as map_cell_loader_task's). */
-typedef struct Fn800C7F64Step {
+typedef struct WorldCellFilesRequestStep {
     s32 x_00;
     s32 y_04;
     s32 z_08;
-} Fn800C7F64Step;
+} WorldCellFilesRequestStep;
 
 /* Name-variant rule: a two-character key compared at name + 4, and the
  * index of the byte in script_byte_variables that selects the variant letter. */
-typedef struct Fn800C7F64Rule {
+typedef struct WorldCellFilesRequestRule {
     const char *key_00;
     s32 flag_04;
-} Fn800C7F64Rule;
+} WorldCellFilesRequestRule;
 
 extern s32 world_base_files_pending;
 extern void *world_base_file_data[2];
@@ -34,13 +34,13 @@ extern const char lbl_802B1410[];
 extern const char lbl_802B141C[];
 extern void *world_cell_file_requests[6][7];
 extern char world_cell_file_names[6][7][0x10];
-extern Fn800C7F64Rule world_cell_variant_rules[];
+extern WorldCellFilesRequestRule world_cell_variant_rules[];
 extern u8 script_byte_variables[];
 
 extern int fn_8025CB24(char *destination, const char *format, ...);
 extern void *field_data_request(char *path, s32 priority);
 extern int fn_8025EF48(const char *left, const char *right, u32 count);
-extern s8 map_cell_offset_classify(void *position, Fn800C7F64Step *state);
+extern s8 map_cell_offset_classify(void *position, WorldCellFilesRequestStep *state);
 extern void board_tile_load_callback(void *unused, void *object);
 extern void *file_request_queue_read_with_callback(char *path, void (*callback)(void *, void *), s32 value);
 
@@ -50,7 +50,7 @@ static inline void select_variant(char *name)
 {
     s32 rule;
     const char *key;
-    Fn800C7F64Rule *entry;
+    WorldCellFilesRequestRule *entry;
 
     key = name + 4;
     for (rule = 0, entry = world_cell_variant_rules; entry->key_00; entry++, rule++) {
@@ -65,7 +65,7 @@ void world_cell_files_request(void)
 {
     char first_path[64];
     char tile_path[64];
-    Fn800C7F64Step step;
+    WorldCellFilesRequestStep step;
     s32 column;
     s32 row;
     void *origin;

@@ -5,29 +5,29 @@ typedef unsigned int u32;
 
 typedef struct Fn800839D8Actor Fn800839D8Actor;
 
-typedef struct Fn800839D8Cell {
+typedef struct BattleBoardCollectCandidatesCell {
     u8 pad_00[0x0C];
     u8 x_0C;
     u8 y_0D;
-} Fn800839D8Cell;
+} BattleBoardCollectCandidatesCell;
 
-typedef struct Fn800839D8Object {
+typedef struct BattleBoardCollectCandidatesObject {
     u8 pad_00[0x24];
-    Fn800839D8Cell *payload_24;
-} Fn800839D8Object;
+    BattleBoardCollectCandidatesCell *payload_24;
+} BattleBoardCollectCandidatesObject;
 
-typedef struct Fn800839D8Entry {
+typedef struct BattleBoardCollectCandidatesEntry {
     s8 index_00;
     u8 pad_01[3];
     s32 distance_04;
     s32 cost_08;
-} Fn800839D8Entry;
+} BattleBoardCollectCandidatesEntry;
 
-extern Fn800839D8Object *battle_piece_tasks[];
+extern BattleBoardCollectCandidatesObject *battle_piece_tasks[];
 extern Fn800839D8Actor *battle_members[];
 
 extern s32 battle_record_is_able(Fn800839D8Actor *actor);
-extern void battle_piece_distance_and_cost(s32 unused, Fn800839D8Entry *result, s32 index, Fn800839D8Actor *actor, s8 x, s8 y);
+extern void battle_piece_distance_and_cost(s32 unused, BattleBoardCollectCandidatesEntry *result, s32 index, Fn800839D8Actor *actor, s8 x, s8 y);
 extern void game_qsort(void *base, u32 count, u32 size, s32 (*compare)(const void *, const void *));
 extern s32 sort_compare_second_word(const void *a, const void *b);
 
@@ -42,7 +42,7 @@ static inline s32 fn_800839D8_first_slot(s32 flags)
     return start;
 }
 
-void battle_board_collect_candidates(s32 index, Fn800839D8Entry *entries, s32 flags)
+void battle_board_collect_candidates(s32 index, BattleBoardCollectCandidatesEntry *entries, s32 flags)
 {
     s32 last;
     Fn800839D8Actor **slot;
@@ -50,7 +50,7 @@ void battle_board_collect_candidates(s32 index, Fn800839D8Entry *entries, s32 fl
     s8 x;
     s32 i;
     Fn800839D8Actor *actor;
-    Fn800839D8Entry *entry;
+    BattleBoardCollectCandidatesEntry *entry;
     u32 start;
 
     start = fn_800839D8_first_slot(flags);
@@ -75,5 +75,5 @@ void battle_board_collect_candidates(s32 index, Fn800839D8Entry *entries, s32 fl
         i++;
         slot++;
     } while (i <= last);
-    game_qsort(entries, 12, sizeof(Fn800839D8Entry), sort_compare_second_word);
+    game_qsort(entries, 12, sizeof(BattleBoardCollectCandidatesEntry), sort_compare_second_word);
 }

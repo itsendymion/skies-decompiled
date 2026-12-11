@@ -1,9 +1,9 @@
-typedef struct Fn80089CA8Record {
+typedef struct BattleAiPickEnemyHighestMagicRecord {
     unsigned char pad_00[0x94];
     short field_94;
-} Fn80089CA8Record;
+} BattleAiPickEnemyHighestMagicRecord;
 
-extern Fn80089CA8Record *battle_members[];
+extern BattleAiPickEnemyHighestMagicRecord *battle_members[];
 extern int ai_target_candidates[];
 
 int battle_slot_is_able(signed char index);

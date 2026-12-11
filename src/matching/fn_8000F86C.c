@@ -3,23 +3,23 @@ typedef signed int s32;
 typedef signed short s16;
 typedef unsigned char u8;
 
-typedef struct Fn8000F86CData {
+typedef struct BattleActiveStatusValueData {
     u8 padding_00[0x5C];
     s16 value_5C;
-} Fn8000F86CData;
+} BattleActiveStatusValueData;
 
-typedef struct Fn8000F86CRoot {
+typedef struct BattleActiveStatusValueRoot {
     u8 padding_00[0x24];
-    Fn8000F86CData *data_24;
-} Fn8000F86CRoot;
+    BattleActiveStatusValueData *data_24;
+} BattleActiveStatusValueRoot;
 
-typedef struct Fn8000F86CFallback {
+typedef struct BattleActiveStatusValueFallback {
     u8 padding_00[0x100];
     u8 value_100;
-} Fn8000F86CFallback;
+} BattleActiveStatusValueFallback;
 
-extern Fn8000F86CRoot *lbl_80347394;
-extern Fn8000F86CFallback *battle_members[];
+extern BattleActiveStatusValueRoot *lbl_80347394;
+extern BattleActiveStatusValueFallback *battle_members[];
 
 s32 battle_active_status_value(s8 index) {
     s8 value;

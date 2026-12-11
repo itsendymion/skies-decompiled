@@ -3,33 +3,33 @@ typedef unsigned short u16;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn801A1FBCResourceTable {
+typedef struct CardMenuDrawModeSpritesResourceTable {
     u8 *base;
     u32 count;
     u32 *offsets;
-} Fn801A1FBCResourceTable;
+} CardMenuDrawModeSpritesResourceTable;
 
-typedef struct Fn801A1FBCInner {
+typedef struct CardMenuDrawModeSpritesInner {
     u8 pad_00[6];
     u8 mode;
     u8 pad_07[0x11];
     f32 field_18;
-} Fn801A1FBCInner;
+} CardMenuDrawModeSpritesInner;
 
-typedef struct Fn801A1FBCObject {
+typedef struct CardMenuDrawModeSpritesObject {
     u8 pad_00[0x24];
-    Fn801A1FBCInner *inner_24;
-} Fn801A1FBCObject;
+    CardMenuDrawModeSpritesInner *inner_24;
+} CardMenuDrawModeSpritesObject;
 
-typedef struct Fn801A1FBCRoot {
+typedef struct CardMenuDrawModeSpritesRoot {
     u8 pad_00[0x0C];
     void *field_0C;
     u8 pad_10[4];
-    Fn801A1FBCResourceTable *resources_14;
+    CardMenuDrawModeSpritesResourceTable *resources_14;
     u8 pad_18[8];
-} Fn801A1FBCRoot;
+} CardMenuDrawModeSpritesRoot;
 
-typedef struct Fn801A1FBCEvent {
+typedef struct CardMenuDrawModeSpritesEvent {
     void *resource;
     void *owner;
     void *extra;
@@ -42,9 +42,9 @@ typedef struct Fn801A1FBCEvent {
     f32 field_24;
     u16 field_28;
     u16 field_2A;
-} Fn801A1FBCEvent;
+} CardMenuDrawModeSpritesEvent;
 
-extern Fn801A1FBCRoot lbl_803082D0;
+extern CardMenuDrawModeSpritesRoot lbl_803082D0;
 extern const f32 lbl_8034B640;
 extern const f32 lbl_8034B658;
 extern const f32 lbl_8034B67C;
@@ -52,11 +52,11 @@ extern const f32 lbl_8034B680;
 extern const f32 lbl_8034B684;
 extern const f32 lbl_8034B688;
 
-extern void *sprite_file_find_group(Fn801A1FBCResourceTable *table, u32 index);
-extern void menu_sprites_draw_list_scaled_rotated(Fn801A1FBCEvent *event);
+extern void *sprite_file_find_group(CardMenuDrawModeSpritesResourceTable *table, u32 index);
+extern void menu_sprites_draw_list_scaled_rotated(CardMenuDrawModeSpritesEvent *event);
 
-void card_menu_draw_mode_sprites(Fn801A1FBCObject *object) {
-    Fn801A1FBCEvent event;
+void card_menu_draw_mode_sprites(CardMenuDrawModeSpritesObject *object) {
+    CardMenuDrawModeSpritesEvent event;
     f32 zero;
 
     zero = lbl_8034B658;

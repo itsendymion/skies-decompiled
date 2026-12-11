@@ -1,7 +1,7 @@
 typedef signed int s32;
 typedef unsigned int u32;
 
-typedef struct Fn80219ACCState {
+typedef struct SoundTrackLoadCallbackBit1State {
     u32 word_00;
     u32 word_04;
     u32 word_08;
@@ -16,9 +16,9 @@ typedef struct Fn80219ACCState {
     u32 word_2C;
     u32 word_30;
     u32 flags;
-} Fn80219ACCState;
+} SoundTrackLoadCallbackBit1State;
 
-extern Fn80219ACCState *sound_track_loading;
+extern SoundTrackLoadCallbackBit1State *sound_track_loading;
 extern void fn_8023A8E0(void *value);
 
 void sound_track_load_callback_bit1(s32 enabled, void *value) {

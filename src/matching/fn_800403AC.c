@@ -1,16 +1,16 @@
 typedef signed short s16;
 typedef signed int s32;
 
-typedef struct Fn800403ACEntry {
+typedef struct BattleEffectKeyframeValueEntry {
     s16 value;
     s16 duration;
-} Fn800403ACEntry;
+} BattleEffectKeyframeValueEntry;
 
-static inline s16 find_loop_entry(Fn800403ACEntry *table, s16 first, s16 last, s16 loop_tick)
+static inline s16 find_loop_entry(BattleEffectKeyframeValueEntry *table, s16 first, s16 last, s16 loop_tick)
 {
     s16 duration;
     s16 sum;
-    Fn800403ACEntry *entry;
+    BattleEffectKeyframeValueEntry *entry;
 
     sum = 0;
     entry = &table[first];
@@ -25,9 +25,9 @@ static inline s16 find_loop_entry(Fn800403ACEntry *table, s16 first, s16 last, s
     return -1;
 }
 
-s16 battle_effect_keyframe_value(s16 tick, Fn800403ACEntry *table, s16 first, s16 last)
+s16 battle_effect_keyframe_value(s16 tick, BattleEffectKeyframeValueEntry *table, s16 first, s16 last)
 {
-    Fn800403ACEntry *entry;
+    BattleEffectKeyframeValueEntry *entry;
     s16 duration;
     s16 i;
     s16 total;

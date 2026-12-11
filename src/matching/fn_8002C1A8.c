@@ -5,24 +5,24 @@ typedef struct {
     short flags;
     char pad1[0xc];
     unsigned int flags2;
-} Obj8002C1A8;
+} BattleEffectSetStatus40000HeldObj;
 
 typedef struct {
     char pad0[0x24];
     void* sub;
-} Obj8002C1A8Entry;
+} BattleEffectSetStatus40000HeldObjEntry;
 
 typedef struct {
     char pad0[0x3c];
     int target_value;
-} Obj8002C1A8Sub;
+} BattleEffectSetStatus40000HeldObjSub;
 
-extern Obj8002C1A8Entry* battle_piece_tasks[];
-extern Obj8002C1A8* battle_members[];
+extern BattleEffectSetStatus40000HeldObjEntry* battle_piece_tasks[];
+extern BattleEffectSetStatus40000HeldObj* battle_members[];
 
 void battle_effect_set_status_40000_held(void* unused, short index) {
-    Obj8002C1A8* obj;
-    Obj8002C1A8Sub* sub;
+    BattleEffectSetStatus40000HeldObj* obj;
+    BattleEffectSetStatus40000HeldObjSub* sub;
 
     (void)unused;
 

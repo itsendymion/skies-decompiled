@@ -2,12 +2,12 @@ typedef signed char s8;
 typedef unsigned char u8;
 typedef unsigned int u32;
 
-typedef struct Fn80179554Node {
+typedef struct CommandColumnResetForMemberNode {
     u8 pad_00[0x24];
     u8 *payload_24;
-} Fn80179554Node;
+} CommandColumnResetForMemberNode;
 
-typedef struct Fn80179554State {
+typedef struct CommandColumnResetForMemberState {
     u32 flags_00;
     u8 pad_04[0x10];
     u32 selected_14;
@@ -23,73 +23,73 @@ typedef struct Fn80179554State {
     int query_result_4C;
     u8 pad_50[0x1C];
     u32 mode_6C;
-} Fn80179554State;
+} CommandColumnResetForMemberState;
 
-typedef struct Fn80179554Owner {
+typedef struct CommandColumnResetForMemberOwner {
     u8 pad_00[0x24];
-    Fn80179554State **records_24;
-} Fn80179554Owner;
+    CommandColumnResetForMemberState **records_24;
+} CommandColumnResetForMemberOwner;
 
-typedef struct Fn80179554Row {
+typedef struct CommandColumnResetForMemberRow {
     u8 state;
     s8 count;
     u8 unknown_02[2];
     short cost, id, value, priority;
     const void *entry;
     u32 metadata;
-} Fn80179554Row;
+} CommandColumnResetForMemberRow;
 
-typedef struct Fn80179554Query {
+typedef struct CommandColumnResetForMemberQuery {
     int field_00;
     int result_04;
     u8 field_08;
     u8 field_09;
     s8 result_0A;
     u8 unknown_0B[5];
-    Fn80179554Row rows[6];
-} Fn80179554Query;
+    CommandColumnResetForMemberRow rows[6];
+} CommandColumnResetForMemberQuery;
 
-typedef struct Fn80179554Record {
+typedef struct CommandColumnResetForMemberRecord {
     u8 pad_00[0x74];
     float field_74;
-} Fn80179554Record;
+} CommandColumnResetForMemberRecord;
 
-typedef struct Fn80179554Config {
+typedef struct CommandColumnResetForMemberConfig {
     u8 pad_00[0x7C];
     u32 index_7C;
-} Fn80179554Config;
+} CommandColumnResetForMemberConfig;
 
-typedef struct Fn80179554Global {
+typedef struct CommandColumnResetForMemberGlobal {
     u8 pad_00[0x0C];
     s8 member_count_0C;
     u8 pad_0D[3];
-    Fn80179554Node *entries[0x41];
-} Fn80179554Global;
+    CommandColumnResetForMemberNode *entries[0x41];
+} CommandColumnResetForMemberGlobal;
 
-extern Fn80179554Global menu_screen_table;
+extern CommandColumnResetForMemberGlobal menu_screen_table;
 extern s8 game_progress[];
-extern Fn80179554Config menu_page_records;
-extern Fn80179554Owner *field_menu_root;
+extern CommandColumnResetForMemberConfig menu_page_records;
+extern CommandColumnResetForMemberOwner *field_menu_root;
 
 extern const float lbl_8034AFCC;
 extern const float lbl_8034AFB0;
 
-extern void inventory_query_run(Fn80179554Query *entry, s8 selector, int value,
+extern void inventory_query_run(CommandColumnResetForMemberQuery *entry, s8 selector, int value,
                         int flags, int mode);
 
 extern int party_member_knows_any_spell(int selector);
 
 void command_column_reset_for_member(void)
 {
-    Fn80179554Config *config;
-    Fn80179554Node **entries;
+    CommandColumnResetForMemberConfig *config;
+    CommandColumnResetForMemberNode **entries;
     int i;
-    Fn80179554Query query;
+    CommandColumnResetForMemberQuery query;
     int j;
     int index;
     u32 mask;
     int selector;
-    Fn80179554State *state;
+    CommandColumnResetForMemberState *state;
     config = &menu_page_records;
 
     state = field_menu_root->records_24[0];
@@ -103,12 +103,12 @@ void command_column_reset_for_member(void)
                 state->query_value_44, 1);
 
     entries = menu_screen_table.entries;
-    ((Fn80179554Record *)entries[0x3B]->payload_24)->field_74 = lbl_8034AFCC;
-    ((Fn80179554Record *)entries[0x3C]->payload_24)->field_74 = lbl_8034AFCC;
-    ((Fn80179554Record *)entries[0x3D]->payload_24)->field_74 = lbl_8034AFCC;
-    ((Fn80179554Record *)entries[0x3E]->payload_24)->field_74 = lbl_8034AFCC;
-    ((Fn80179554Record *)entries[0x3F]->payload_24)->field_74 = lbl_8034AFCC;
-    ((Fn80179554Record *)entries[0x40]->payload_24)->field_74 = lbl_8034AFCC;
+    ((CommandColumnResetForMemberRecord *)entries[0x3B]->payload_24)->field_74 = lbl_8034AFCC;
+    ((CommandColumnResetForMemberRecord *)entries[0x3C]->payload_24)->field_74 = lbl_8034AFCC;
+    ((CommandColumnResetForMemberRecord *)entries[0x3D]->payload_24)->field_74 = lbl_8034AFCC;
+    ((CommandColumnResetForMemberRecord *)entries[0x3E]->payload_24)->field_74 = lbl_8034AFCC;
+    ((CommandColumnResetForMemberRecord *)entries[0x3F]->payload_24)->field_74 = lbl_8034AFCC;
+    ((CommandColumnResetForMemberRecord *)entries[0x40]->payload_24)->field_74 = lbl_8034AFCC;
 
     for (i = 0; i < 6; i++) {
         inventory_query_run(&query, selector, i, 0, 1);
@@ -121,8 +121,8 @@ void command_column_reset_for_member(void)
 
     mask = 0;
     index = state->selected_14 + 0x3B;
-    ((Fn80179554Record *)entries[index]->payload_24)->field_74 += lbl_8034AFB0;
-    ((Fn80179554Record *)entries[index]->payload_24)->field_74 += lbl_8034AFB0;
+    ((CommandColumnResetForMemberRecord *)entries[index]->payload_24)->field_74 += lbl_8034AFB0;
+    ((CommandColumnResetForMemberRecord *)entries[index]->payload_24)->field_74 += lbl_8034AFB0;
     state->query_result_4C = query.result_0A;
 
     for (j = 0; j < 6; j++) {

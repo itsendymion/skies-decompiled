@@ -2,37 +2,37 @@ typedef signed int s32;
 typedef unsigned char u8;
 typedef unsigned int u32;
 
-typedef struct Fn801A3A10Entry {
+typedef struct MemoryCardPrivateStateEntry {
     u8 pad_00[0x0C];
     s32 offset_0C;
     s32 flags_10;
     u8 pad_14[0x3C];
-} Fn801A3A10Entry;
+} MemoryCardPrivateStateEntry;
 
-typedef struct Fn801A3A10FileInfo {
+typedef struct MemoryCardPrivateStateFileInfo {
     s32 channel;
     s32 file_number;
     u8 pad_08[0x0C];
-} Fn801A3A10FileInfo;
+} MemoryCardPrivateStateFileInfo;
 
-typedef struct Fn801A3A10Data {
+typedef struct MemoryCardPrivateStateData {
     u8 pad_00[0x01];
     u8 mode_01;
     u8 pad_02[0x264 - 0x02];
     s32 base_264;
-} Fn801A3A10Data;
+} MemoryCardPrivateStateData;
 
-typedef struct Fn801A3A10Object {
+typedef struct MemoryCardPrivateStateObject {
     u8 pad_00[0x24];
-    Fn801A3A10Data *data_24;
-} Fn801A3A10Object;
+    MemoryCardPrivateStateData *data_24;
+} MemoryCardPrivateStateObject;
 
 extern void *lbl_8034718C[2];
 
 extern s32 fn_802470A8(s32 channel);
 extern s32 fn_80245960(s32 channel);
 extern s32 fn_8024AE34(s32 channel, s32 file_number, void *stat);
-extern void fn_80249C90(Fn801A3A10FileInfo *file_info);
+extern void fn_80249C90(MemoryCardPrivateStateFileInfo *file_info);
 extern void reset_button_track(void);
 extern s32 fn_80249008(s32 channel);
 extern void arena_free_list0_clone(void *payload);
@@ -42,11 +42,11 @@ extern void arena_free_list0_clone(void *payload);
  * per-channel entries, addressed from one section base in retail
  * (translation-unit-local objects). */
 static u8 lbl_803080F8[0x6C];
-static Fn801A3A10FileInfo lbl_80308164;
+static MemoryCardPrivateStateFileInfo lbl_80308164;
 static u8 lbl_80308178[0x20];
 static u8 lbl_80308198[0x0C];
 static u8 card_transfer_descriptor[0x28];
-static Fn801A3A10Entry lbl_803081CC[2];
+static MemoryCardPrivateStateEntry lbl_803081CC[2];
 
 /* Matching-only emission-order aid: the unit's earlier functions touch these
  * objects in address order before the entries this function uses first; the
@@ -69,11 +69,11 @@ void *fn_801A3A10_state(s32 which)
     }
 }
 
-s32 memory_card_private_state(s32 channel, Fn801A3A10Object *object)
+s32 memory_card_private_state(s32 channel, MemoryCardPrivateStateObject *object)
 {
     s32 result;
     s32 status;
-    Fn801A3A10Entry *entry = &lbl_803081CC[channel];
+    MemoryCardPrivateStateEntry *entry = &lbl_803081CC[channel];
 
     entry->flags_10 = 0x6000;
     if (object->data_24->mode_01 == 0) {

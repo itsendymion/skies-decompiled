@@ -4,49 +4,49 @@ typedef signed int s32;
 typedef unsigned char u8;
 typedef unsigned int u32;
 
-typedef struct Fn800692D8Result {
+typedef struct BattleSummonEnemyResult {
     u8 pad_00[0x44];
     s16 value_44;
-} Fn800692D8Result;
+} BattleSummonEnemyResult;
 
-typedef struct Fn800692D8Object {
+typedef struct BattleSummonEnemyObject {
     u8 pad_00[0x24];
-    Fn800692D8Result *result_24;
-} Fn800692D8Object;
+    BattleSummonEnemyResult *result_24;
+} BattleSummonEnemyObject;
 
-typedef struct Fn800692D8Slot {
+typedef struct BattleSummonEnemySlot {
     u8 pad_00[4];
     u8 owner_04;
     u8 pad_05;
     s16 resource_06;
     u8 pad_08[0x18];
-} Fn800692D8Slot;
+} BattleSummonEnemySlot;
 
-typedef struct Fn800692D8Stats {
+typedef struct BattleSummonEnemyStats {
     u8 pad_00[0x56];
     s16 cost_56;
-} Fn800692D8Stats;
+} BattleSummonEnemyStats;
 
-typedef struct Fn800692D8Record {
+typedef struct BattleSummonEnemyRecord {
     u8 pad_00[0x110];
-    Fn800692D8Stats *stats_110;
-} Fn800692D8Record;
+    BattleSummonEnemyStats *stats_110;
+} BattleSummonEnemyRecord;
 
-typedef struct Fn800692D8Resource {
+typedef struct BattleSummonEnemyResource {
     u8 pad_00[0x18];
     s16 spawn_18;
     u8 pad_1A[0xA];
-} Fn800692D8Resource;
+} BattleSummonEnemyResource;
 
-extern Fn800692D8Slot battle_command_records[];
-extern Fn800692D8Object *battle_piece_tasks[];
+extern BattleSummonEnemySlot battle_command_records[];
+extern BattleSummonEnemyObject *battle_piece_tasks[];
 extern s16 battle_slot_characters[];
-extern Fn800692D8Record *battle_members[];
-extern const Fn800692D8Resource enemy_moves[];
+extern BattleSummonEnemyRecord *battle_members[];
+extern const BattleSummonEnemyResource enemy_moves[];
 
 extern void *battle_enemy_config_lookup(u8 index);
-extern Fn800692D8Record *arena_allocate_tracked(s32 size);
-extern void battle_member_init_enemy(Fn800692D8Record *record, void *config);
+extern BattleSummonEnemyRecord *arena_allocate_tracked(s32 size);
+extern void battle_member_init_enemy(BattleSummonEnemyRecord *record, void *config);
 extern void battle_board_place_ship_randomly(s32 slot);
 extern void battle_board_create_grid_piece(s16 slot);
 
@@ -54,7 +54,7 @@ extern void battle_board_create_grid_piece(s16 slot);
 static inline void spawn_into(s32 slot, s32 spawn, s16 source, s16 target, s8 flag)
 {
     void *config = battle_enemy_config_lookup(spawn);
-    Fn800692D8Record *record;
+    BattleSummonEnemyRecord *record;
 
     battle_slot_characters[slot] = spawn;
     record = arena_allocate_tracked(0x114);
@@ -75,7 +75,7 @@ void battle_summon_enemy(s16 source, s16 target, s32 unused, s8 flag)
     s16 resource;
     s16 total;
     s16 mapped;
-    const Fn800692D8Resource *entry;
+    const BattleSummonEnemyResource *entry;
 
     resource = battle_command_records[source].resource_06 + 0x24;
     entry = &enemy_moves[resource];

@@ -5,7 +5,7 @@ typedef unsigned short u16;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn8020FB10Object {
+typedef struct ScriptObjectQueueTag20Object {
     u32 state;
     u8 unknown_04[0x14];
     u16 identifier;
@@ -16,13 +16,13 @@ typedef struct Fn8020FB10Object {
     f32 value;
     u32 field_2C;
     u8 unknown_30[0x14];
-} Fn8020FB10Object;
+} ScriptObjectQueueTag20Object;
 
-typedef struct Fn8020FB10Record {
+typedef struct ScriptObjectQueueTag20Record {
     s32 active;
     u32 field_04;
     void *handle;
-    Fn8020FB10Object *object_0C;
+    ScriptObjectQueueTag20Object *object_0C;
     u16 field_10;
     u16 field_12;
     u32 field_14;
@@ -31,55 +31,55 @@ typedef struct Fn8020FB10Record {
     u32 type;
     u32 identifier;
     u32 taggedId;
-    Fn8020FB10Object *object_2C;
-    Fn8020FB10Object *object_30;
-} Fn8020FB10Record;
+    ScriptObjectQueueTag20Object *object_2C;
+    ScriptObjectQueueTag20Object *object_30;
+} ScriptObjectQueueTag20Record;
 
-typedef struct Fn8020FB10EntityState {
+typedef struct ScriptObjectQueueTag20EntityState {
     u32 field_00;
     u32 field_04;
     void *activeObject;
-} Fn8020FB10EntityState;
+} ScriptObjectQueueTag20EntityState;
 
-typedef struct Fn8020FB10Entity {
+typedef struct ScriptObjectQueueTag20Entity {
     u8 unknown_000[0x1D8];
-    Fn8020FB10EntityState *state;
-} Fn8020FB10Entity;
+    ScriptObjectQueueTag20EntityState *state;
+} ScriptObjectQueueTag20Entity;
 
-typedef struct Fn8020FB10Lookup {
+typedef struct ScriptObjectQueueTag20Lookup {
     u8 unknown_00[0x24];
-    Fn8020FB10Entity *entity;
-} Fn8020FB10Lookup;
+    ScriptObjectQueueTag20Entity *entity;
+} ScriptObjectQueueTag20Lookup;
 
-typedef struct Fn8020FB10Global {
+typedef struct ScriptObjectQueueTag20Global {
     u8 unknown_00[8];
     s16 nextId;
-} Fn8020FB10Global;
+} ScriptObjectQueueTag20Global;
 
-extern Fn8020FB10Global field_script_state;
-extern Fn8020FB10Entity *player_actor;
+extern ScriptObjectQueueTag20Global field_script_state;
+extern ScriptObjectQueueTag20Entity *player_actor;
 extern const f32 lbl_8034C2C4;
 
-extern Fn8020FB10Lookup *field_index_spawned_object(u32 identifier);
-extern void *script_slot_object_post(Fn8020FB10Record *record, u16 identifier);
-extern Fn8020FB10Object *arena_allocate_counted_list0(u32 count, u32 size);
-extern void script_command_post_object(Fn8020FB10Record *record, u32 type,
+extern ScriptObjectQueueTag20Lookup *field_index_spawned_object(u32 identifier);
+extern void *script_slot_object_post(ScriptObjectQueueTag20Record *record, u16 identifier);
+extern ScriptObjectQueueTag20Object *arena_allocate_counted_list0(u32 count, u32 size);
+extern void script_command_post_object(ScriptObjectQueueTag20Record *record, u32 type,
                         u32 identifier, u32 tag, u32 instance,
-                        Fn8020FB10Object *object);
-extern void script_task_record_insert(Fn8020FB10Record *record);
+                        ScriptObjectQueueTag20Object *object);
+extern void script_task_record_insert(ScriptObjectQueueTag20Record *record);
 
 s32 script_object_queue_tag20(u32 identifier, u32 field_1C, u32 field_20,
                 s32 amount, u32 field_2C, f32 value)
 {
-    Fn8020FB10Record record;
-    Fn8020FB10Record prerequisite;
-    Fn8020FB10Object *object;
-    Fn8020FB10Entity *entity;
+    ScriptObjectQueueTag20Record record;
+    ScriptObjectQueueTag20Record prerequisite;
+    ScriptObjectQueueTag20Object *object;
+    ScriptObjectQueueTag20Entity *entity;
 
     if ((u16)identifier == 0xFFFF) {
         entity = player_actor;
     } else {
-        Fn8020FB10Lookup *lookup = field_index_spawned_object(identifier);
+        ScriptObjectQueueTag20Lookup *lookup = field_index_spawned_object(identifier);
 
         if (lookup == 0) {
             goto create_object;
@@ -98,7 +98,7 @@ s32 script_object_queue_tag20(u32 identifier, u32 field_1C, u32 field_20,
     }
 
 create_object:
-    object = arena_allocate_counted_list0(1, sizeof(Fn8020FB10Object));
+    object = arena_allocate_counted_list0(1, sizeof(ScriptObjectQueueTag20Object));
     if (object == 0) {
         return 0;
     }

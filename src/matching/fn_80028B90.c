@@ -3,32 +3,32 @@ typedef signed short s16;
 typedef signed int s32;
 typedef unsigned char u8;
 
-typedef struct Fn80028B90Entry {
+typedef struct BattleFrameCounterPhaseEntry {
     u8 pad_00[4];
     s16 kind_04;
     s16 index_06;
     u8 pad_08[2];
     s8 active_0A;
-} Fn80028B90Entry;
+} BattleFrameCounterPhaseEntry;
 
-typedef struct Fn80028B90Item {
+typedef struct BattleFrameCounterPhaseItem {
     u8 pad_00[0x15];
     s8 group_15;
     u8 pad_16[0x1A];
-} Fn80028B90Item;
+} BattleFrameCounterPhaseItem;
 
-typedef struct Fn80028B90Spell {
+typedef struct BattleFrameCounterPhaseSpell {
     u8 pad_00[0x12];
     s8 group_12;
     u8 pad_13[0x11];
-} Fn80028B90Spell;
+} BattleFrameCounterPhaseSpell;
 
 extern s32 current_battle_phase;
 extern s32 battle_frame_counter;
-extern Fn80028B90Item magic_records[];
-extern Fn80028B90Spell item_records[];
+extern BattleFrameCounterPhaseItem magic_records[];
+extern BattleFrameCounterPhaseSpell item_records[];
 
-extern Fn80028B90Entry *battle_log_message_step(void);
+extern BattleFrameCounterPhaseEntry *battle_log_message_step(void);
 
 /* Phase of a frame counter: first below 39, second below 78 (or limit), third after. */
 static inline s32 phase(s32 counter, s32 limit, s32 first, s32 second, s32 third)
@@ -44,7 +44,7 @@ static inline s32 phase(s32 counter, s32 limit, s32 first, s32 second, s32 third
 
 s32 battle_frame_counter_phase(void)
 {
-    Fn80028B90Entry *entry;
+    BattleFrameCounterPhaseEntry *entry;
     s32 counter;
 
     switch (current_battle_phase) {

@@ -2,38 +2,38 @@ typedef unsigned int u32;
 typedef signed int s32;
 typedef float f32;
 
-typedef struct Fn80165DE8Vector Fn80165DE8Vector;
-typedef struct Fn80165DE8Pair Fn80165DE8Pair;
-typedef struct Fn80165DE8State Fn80165DE8State;
+typedef struct KeyedPathSampleVector KeyedPathSampleVector;
+typedef struct KeyedPathSamplePair KeyedPathSamplePair;
+typedef struct KeyedPathSampleState KeyedPathSampleState;
 
-struct Fn80165DE8Vector {
+struct KeyedPathSampleVector {
     f32 x;
     f32 y;
     f32 z;
 };
 
-struct Fn80165DE8Pair {
-    Fn80165DE8Vector *first;
-    Fn80165DE8Vector *second;
+struct KeyedPathSamplePair {
+    KeyedPathSampleVector *first;
+    KeyedPathSampleVector *second;
 };
 
-struct Fn80165DE8State {
+struct KeyedPathSampleState {
     u32 count;
     u32 index;
     s32 *times;
-    Fn80165DE8Vector **first;
-    Fn80165DE8Pair *second;
+    KeyedPathSampleVector **first;
+    KeyedPathSamplePair *second;
 };
 
 extern void bezier_cubic_evaluate(f32 first, f32 second,
-                        Fn80165DE8Vector *a,
-                        Fn80165DE8Vector *b,
-                        Fn80165DE8Vector *c,
-                        Fn80165DE8Vector *d,
-                        Fn80165DE8Vector *out);
+                        KeyedPathSampleVector *a,
+                        KeyedPathSampleVector *b,
+                        KeyedPathSampleVector *c,
+                        KeyedPathSampleVector *d,
+                        KeyedPathSampleVector *out);
 
-s32 keyed_path_sample(Fn80165DE8State *state, s32 time,
-                Fn80165DE8Vector *out) {
+s32 keyed_path_sample(KeyedPathSampleState *state, s32 time,
+                KeyedPathSampleVector *out) {
     u32 index;
     u32 end;
 

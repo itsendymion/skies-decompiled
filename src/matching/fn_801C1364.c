@@ -5,7 +5,7 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
 
-typedef struct Fn801C1364Slot {
+typedef struct ShopCopyPartyMemberSlot {
     u8 *source_00;
     s8 member_04;
     u8 kind_05;
@@ -26,19 +26,19 @@ typedef struct Fn801C1364Slot {
     s16 stat_1E;
     u16 stat_20;
     u8 pad_22[2];
-} Fn801C1364Slot;
+} ShopCopyPartyMemberSlot;
 
-typedef struct Fn801C1364Table {
+typedef struct ShopCopyPartyMemberTable {
     u8 pad_00[0x38];
-    Fn801C1364Slot slots_38[4];
-} Fn801C1364Table;
+    ShopCopyPartyMemberSlot slots_38[4];
+} ShopCopyPartyMemberTable;
 
-typedef struct Fn801C1364Owner {
+typedef struct ShopCopyPartyMemberOwner {
     u8 pad_00[0x24];
-    Fn801C1364Table *table_24;
-} Fn801C1364Owner;
+    ShopCopyPartyMemberTable *table_24;
+} ShopCopyPartyMemberOwner;
 
-extern Fn801C1364Owner *shop_screen_task;
+extern ShopCopyPartyMemberOwner *shop_screen_task;
 extern u8 game_progress[];
 extern u8 party_derived_stats[];
 extern char lbl_802C3AE8[];

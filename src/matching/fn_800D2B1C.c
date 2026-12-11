@@ -2,14 +2,14 @@ typedef signed int s32;
 typedef unsigned short u16;
 typedef unsigned char u8;
 
-typedef struct Fn800D2B1CState {
+typedef struct LightAreaMarkFileState {
     char pad_00[0x30];
     u8 *container_30;
     char pad_34[8];
     s32 generation_3C;
-} Fn800D2B1CState;
+} LightAreaMarkFileState;
 
-extern Fn800D2B1CState fade_layer_current;
+extern LightAreaMarkFileState fade_layer_current;
 extern u8 *field_record_find_key(void *table, u16 key);
 
 void light_area_mark_file(void *table)

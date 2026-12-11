@@ -1,9 +1,9 @@
 typedef signed int s32;
 typedef float f32;
 
-typedef struct Fn8009DEF0Node Fn8009DEF0Node;
+typedef struct NinjaTreeExtentNode NinjaTreeExtentNode;
 
-struct Fn8009DEF0Node {
+struct NinjaTreeExtentNode {
     void *value_00;
     void *value_04;
     f32 value_08;
@@ -15,8 +15,8 @@ struct Fn8009DEF0Node {
     f32 value_20;
     f32 value_24;
     f32 value_28;
-    Fn8009DEF0Node *child_2c;
-    Fn8009DEF0Node *child_30;
+    NinjaTreeExtentNode *child_2c;
+    NinjaTreeExtentNode *child_30;
 };
 
 extern void render_matrix_set_identity(void *matrix);
@@ -45,16 +45,16 @@ extern f32 chunk_model_extent(void *owner, void *matrix, void *value, void *vect
     } while (0)
 
 f32 ninja_tree_extent(f32 best, void *owner, void *matrix,
-                Fn8009DEF0Node *node, void *vector) {
-    Fn8009DEF0Node *child_2c;
-    Fn8009DEF0Node *child_30;
-    Fn8009DEF0Node *child;
+                NinjaTreeExtentNode *node, void *vector) {
+    NinjaTreeExtentNode *child_2c;
+    NinjaTreeExtentNode *child_30;
+    NinjaTreeExtentNode *child;
 
     PROCESS_NODE(node);
 
     child_2c = node->child_2c;
     if (child_2c != 0) {
-        Fn8009DEF0Node *right;
+        NinjaTreeExtentNode *right;
 
         PROCESS_NODE(child_2c);
         child = child_2c->child_2c;
@@ -89,7 +89,7 @@ f32 ninja_tree_extent(f32 best, void *owner, void *matrix,
 
     child_30 = node->child_30;
     if (child_30 != 0) {
-        Fn8009DEF0Node *right;
+        NinjaTreeExtentNode *right;
 
         PROCESS_NODE(child_30);
         child = child_30->child_2c;

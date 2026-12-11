@@ -3,23 +3,23 @@ typedef unsigned char u8;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn800BBD4CTask Fn800BBD4CTask;
-typedef struct Fn800BBD4COwner Fn800BBD4COwner;
-typedef struct Fn800BBD4CSub Fn800BBD4CSub;
-typedef struct Fn800BBD4CGroup Fn800BBD4CGroup;
-typedef struct Fn800BBD4CGroupData Fn800BBD4CGroupData;
+typedef struct PutmodelExSetupTask PutmodelExSetupTask;
+typedef struct PutmodelExSetupOwner PutmodelExSetupOwner;
+typedef struct PutmodelExSetupSub PutmodelExSetupSub;
+typedef struct PutmodelExSetupGroup PutmodelExSetupGroup;
+typedef struct PutmodelExSetupGroupData PutmodelExSetupGroupData;
 
-struct Fn800BBD4CTask {
+struct PutmodelExSetupTask {
     u8 pad_00[0x18];
     u8 flags_18;
     u8 state_19;
     u8 pad_1a;
     u8 timer_1b;
     u8 pad_1c[0x24 - 0x1c];
-    Fn800BBD4COwner *owner_24;
+    PutmodelExSetupOwner *owner_24;
 };
 
-struct Fn800BBD4CSub {
+struct PutmodelExSetupSub {
     u8 pad_000[0x1a0];
     u32 field_1a0;
     u8 pad_1a4[0x260 - 0x1a4];
@@ -28,26 +28,26 @@ struct Fn800BBD4CSub {
     void (*callback_31c)(void);
 };
 
-struct Fn800BBD4CGroupData {
+struct PutmodelExSetupGroupData {
     u32 field_00;
     u8 pad_04[0x44];
     u32 field_48;
 };
 
-struct Fn800BBD4CGroup {
+struct PutmodelExSetupGroup {
     u8 pad_00[0x10];
-    Fn800BBD4CGroupData *data_10;
+    PutmodelExSetupGroupData *data_10;
 };
 
-struct Fn800BBD4COwner {
+struct PutmodelExSetupOwner {
     u8 pad_000[0x18];
     u32 flags_018;
     u8 pad_01c[0x100 - 0x1c];
     void *data_100;
     u8 pad_104[0x1c8 - 0x104];
-    Fn800BBD4CGroup *group_1c8;
+    PutmodelExSetupGroup *group_1c8;
     u8 pad_1cc[0x1d8 - 0x1cc];
-    Fn800BBD4CSub *sub_1d8;
+    PutmodelExSetupSub *sub_1d8;
     u8 pad_1dc[0x1fa - 0x1dc];
     u8 byte_1fa;
     u8 byte_1fb;
@@ -59,18 +59,18 @@ struct Fn800BBD4COwner {
 extern const f32 lbl_80348F80;
 extern void effect_callback0_empty(void);
 extern void particle_emitter_callback13(void);
-extern void actor_script_state_create(Fn800BBD4CTask *task);
-extern void *object_texture_list(Fn800BBD4COwner *owner);
+extern void actor_script_state_create(PutmodelExSetupTask *task);
+extern void *object_texture_list(PutmodelExSetupOwner *owner);
 extern void texture_cache_register_list(void *resource);
-extern u32 route_chain_list_word(Fn800BBD4COwner *owner, s32 index);
-extern s32 actor_route_animation(s32 index, Fn800BBD4COwner *owner, f32 value);
-extern void route_object_refresh_chain_word(s32 index, Fn800BBD4COwner *owner);
+extern u32 route_chain_list_word(PutmodelExSetupOwner *owner, s32 index);
+extern s32 actor_route_animation(s32 index, PutmodelExSetupOwner *owner, f32 value);
+extern void route_object_refresh_chain_word(s32 index, PutmodelExSetupOwner *owner);
 extern void *arena_allocate_counted_list0(s32 heap, u32 size);
-extern void putmodel_ex_fill_pose(Fn800BBD4COwner *owner, void *data);
+extern void putmodel_ex_fill_pose(PutmodelExSetupOwner *owner, void *data);
 
-void putmodel_ex_setup(Fn800BBD4CTask *task, Fn800BBD4COwner *owner) {
-    Fn800BBD4CSub *sub;
-    Fn800BBD4CGroupData *group_data;
+void putmodel_ex_setup(PutmodelExSetupTask *task, PutmodelExSetupOwner *owner) {
+    PutmodelExSetupSub *sub;
+    PutmodelExSetupGroupData *group_data;
     void *data;
 
     group_data = owner->group_1c8->data_10;

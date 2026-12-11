@@ -2,7 +2,7 @@ typedef signed short s16;
 typedef signed int s32;
 typedef unsigned int u32;
 
-typedef struct Fn80068CB8Inner {
+typedef struct BattleActionHandlerMode45Inner {
     char pad_00[0x3c];
     s32 field_3C;
     char pad_40[4];
@@ -10,22 +10,22 @@ typedef struct Fn80068CB8Inner {
     s16 field_46;
     s16 field_48;
     s16 field_4A;
-} Fn80068CB8Inner;
+} BattleActionHandlerMode45Inner;
 
-typedef struct Fn80068CB8Outer {
+typedef struct BattleActionHandlerMode45Outer {
     char pad_00[0x24];
-    Fn80068CB8Inner *inner;
-} Fn80068CB8Outer;
+    BattleActionHandlerMode45Inner *inner;
+} BattleActionHandlerMode45Outer;
 
-typedef struct Fn80068CB8Record {
+typedef struct BattleActionHandlerMode45Record {
     char pad_00[0x14];
     s32 field_14;
     char pad_18[4];
     u32 flags;
-} Fn80068CB8Record;
+} BattleActionHandlerMode45Record;
 
-extern Fn80068CB8Outer *battle_piece_tasks[];
-extern Fn80068CB8Record *battle_members[];
+extern BattleActionHandlerMode45Outer *battle_piece_tasks[];
+extern BattleActionHandlerMode45Record *battle_members[];
 
 void battle_action_status_roll(s32 arg0, s16 index, s32 arg2, s32 arg3);
 void battle_action_damage(s32 arg0, s16 index, s32 arg2, s32 arg3);
@@ -37,9 +37,9 @@ void battle_action_damage(s32 arg0, s16 index, s32 arg2, s32 arg3);
  */
 void battle_action_handler_mode_45(s32 arg0, s16 index, s32 arg2, s32 arg3) {
     s32 slot = index;
-    Fn80068CB8Outer **table = battle_piece_tasks;
-    Fn80068CB8Record **records = battle_members;
-    Fn80068CB8Inner *inner;
+    BattleActionHandlerMode45Outer **table = battle_piece_tasks;
+    BattleActionHandlerMode45Record **records = battle_members;
+    BattleActionHandlerMode45Inner *inner;
 
     inner = table[slot]->inner;
 

@@ -3,27 +3,27 @@ typedef signed int s32;
 typedef unsigned char u8;
 typedef unsigned int u32;
 
-typedef struct Fn800110C8Entry {
+typedef struct BattleActorsClearHiddenFlagEntry {
     u8 pad_00[0x24];
     void* field_24;
-} Fn800110C8Entry;
+} BattleActorsClearHiddenFlagEntry;
 
-typedef struct Fn800110C8Link {
+typedef struct BattleActorsClearHiddenFlagLink {
     u8 pad_00[0x4C];
     void* field_4C;
-} Fn800110C8Link;
+} BattleActorsClearHiddenFlagLink;
 
-typedef struct Fn800110C8Object {
+typedef struct BattleActorsClearHiddenFlagObject {
     u8 pad_00[0xF0];
     u32 flags_F0;
-} Fn800110C8Object;
+} BattleActorsClearHiddenFlagObject;
 
-extern Fn800110C8Entry* battle_character_find_by_id(u8 index);
-extern s32 battle_object_is_ma_model(Fn800110C8Entry *entry);
+extern BattleActorsClearHiddenFlagEntry* battle_character_find_by_id(u8 index);
+extern s32 battle_object_is_ma_model(BattleActorsClearHiddenFlagEntry *entry);
 
 void battle_actors_clear_hidden_flag(u32 encoded_list, s8 mode, s32 override_count) {
     s8 i;
-    Fn800110C8Entry* entry;
+    BattleActorsClearHiddenFlagEntry* entry;
     u8* list;
 
     list = (u8*)encoded_list;
@@ -37,9 +37,9 @@ void battle_actors_clear_hidden_flag(u32 encoded_list, s8 mode, s32 override_cou
             entry = 0;
         }
         if (entry != 0) {
-            Fn800110C8Object* object;
+            BattleActorsClearHiddenFlagObject* object;
 
-            object = (Fn800110C8Object*)((Fn800110C8Link*)entry->field_24)->field_4C;
+            object = (BattleActorsClearHiddenFlagObject*)((BattleActorsClearHiddenFlagLink*)entry->field_24)->field_4C;
             object->flags_F0 &= ~0x80000000U;
         }
     }

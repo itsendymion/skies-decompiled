@@ -4,35 +4,35 @@ typedef signed int s32;
 typedef unsigned char u8;
 typedef unsigned int u32;
 
-typedef struct Fn80020094Record {
+typedef struct BattleActorFindRecordWithCallbackRecord {
     s16 kind_00;
     s16 type_02;
     s16 slot_04;
     u8 pad_06[6];
     s16 value_0C;
     u8 pad_0E[0x0A];
-} Fn80020094Record;
+} BattleActorFindRecordWithCallbackRecord;
 
-typedef struct Fn80020094State {
+typedef struct BattleActorFindRecordWithCallbackState {
     u8 pad_00[0xDC];
-    Fn80020094Record *records_DC;
+    BattleActorFindRecordWithCallbackRecord *records_DC;
     void *resource_E0;
     u8 pad_E4[8];
     u32 flags_EC;
-} Fn80020094State;
+} BattleActorFindRecordWithCallbackState;
 
-typedef struct Fn80020094Middle {
+typedef struct BattleActorFindRecordWithCallbackMiddle {
     u8 pad_00[0x4C];
-    Fn80020094State *state_4C;
-} Fn80020094Middle;
+    BattleActorFindRecordWithCallbackState *state_4C;
+} BattleActorFindRecordWithCallbackMiddle;
 
 extern void *battle_task_kind_callback(s16 index);
 
-s16 battle_actor_find_record_with_callback(Fn80020094Middle *middle, s16 kind, s16 value, s8 flag)
+s16 battle_actor_find_record_with_callback(BattleActorFindRecordWithCallbackMiddle *middle, s16 kind, s16 value, s8 flag)
 {
     s16 i;
-    Fn80020094State *state;
-    Fn80020094Record *records;
+    BattleActorFindRecordWithCallbackState *state;
+    BattleActorFindRecordWithCallbackRecord *records;
 
     i = 0;
     state = middle->state_4C;

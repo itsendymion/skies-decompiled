@@ -18,47 +18,47 @@ typedef struct Vec2 {
     f32 y;
 } Vec2;
 
-typedef struct Fn801D38D4Face {
+typedef struct GroundGridTriangleAtOrBelowFace {
     u16 vertex_00;
     u8 pad_02[2];
     u16 vertex_04;
     u8 pad_06[2];
     u16 vertex_08;
     s16 flags_0A;
-} Fn801D38D4Face;
+} GroundGridTriangleAtOrBelowFace;
 
-typedef struct Fn801D38D4Mesh {
+typedef struct GroundGridTriangleAtOrBelowMesh {
     Vec3 origin_00;
     f32 *vertices_0C;
     u32 *faces_10;
     u8 pad_14[4];
-} Fn801D38D4Mesh;
+} GroundGridTriangleAtOrBelowMesh;
 
-typedef struct Fn801D38D4Ref {
+typedef struct GroundGridTriangleAtOrBelowRef {
     s16 mesh_00;
     s16 face_02;
-} Fn801D38D4Ref;
+} GroundGridTriangleAtOrBelowRef;
 
-typedef struct Fn801D38D4Cell {
+typedef struct GroundGridTriangleAtOrBelowCell {
     s32 count_00;
-    Fn801D38D4Ref *refs_04;
-} Fn801D38D4Cell;
+    GroundGridTriangleAtOrBelowRef *refs_04;
+} GroundGridTriangleAtOrBelowCell;
 
-typedef struct Fn801D38D4Grid {
-    Fn801D38D4Mesh *meshes_00;
-    Fn801D38D4Cell *cells_04;
+typedef struct GroundGridTriangleAtOrBelowGrid {
+    GroundGridTriangleAtOrBelowMesh *meshes_00;
+    GroundGridTriangleAtOrBelowCell *cells_04;
     f32 origin_x_08;
     f32 origin_z_0C;
     s16 columns_10;
     s16 rows_12;
     s16 cell_width_14;
     s16 cell_depth_16;
-} Fn801D38D4Grid;
+} GroundGridTriangleAtOrBelowGrid;
 
-typedef struct Fn801D38D4Hit {
+typedef struct GroundGridTriangleAtOrBelowHit {
     Vec3 corners_00[3];
     u16 flags_24;
-} Fn801D38D4Hit;
+} GroundGridTriangleAtOrBelowHit;
 
 extern void render_matrix_push(void);
 extern void light_bank1_to_view_space(void);
@@ -71,7 +71,7 @@ extern s32 triangle_contains_xz(Vec2 *point, Vec3 *a, Vec3 *b, Vec3 *c);
 extern const f32 lbl_8034BDB8;
 extern void geometry_three_point_normal(Vec3 *a, Vec3 *b, Vec3 *c, Vec3 *normal);
 
-s32 ground_grid_triangle_at_or_below(Vec3 *position, Fn801D38D4Grid *grid, Fn801D38D4Hit *hit)
+s32 ground_grid_triangle_at_or_below(Vec3 *position, GroundGridTriangleAtOrBelowGrid *grid, GroundGridTriangleAtOrBelowHit *hit)
 {
     s32 column;
     s16 columns;
@@ -81,11 +81,11 @@ s32 ground_grid_triangle_at_or_below(Vec3 *position, Fn801D38D4Grid *grid, Fn801
     Vec2 local;
     Vec3 normal;
     s32 count;
-    Fn801D38D4Ref *ref;
-    Fn801D38D4Mesh *mesh;
+    GroundGridTriangleAtOrBelowRef *ref;
+    GroundGridTriangleAtOrBelowMesh *mesh;
     f32 *a;
     f32 *b;
-    Fn801D38D4Face *face;
+    GroundGridTriangleAtOrBelowFace *face;
     f32 *c;
     s32 found;
 
@@ -117,7 +117,7 @@ s32 ground_grid_triangle_at_or_below(Vec3 *position, Fn801D38D4Grid *grid, Fn801
                 u32 v2;
 
                 mesh = &grid->meshes_00[ref->mesh_00];
-                face = (Fn801D38D4Face *)&mesh->faces_10[ref->face_02];
+                face = (GroundGridTriangleAtOrBelowFace *)&mesh->faces_10[ref->face_02];
                 c = mesh->vertices_0C;
                 local.x = world.x - mesh->origin_00.x;
                 local.y = world.z - mesh->origin_00.z;

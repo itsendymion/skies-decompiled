@@ -9,7 +9,7 @@ typedef struct ParserState {
     u8 *cursor_1C;
 } ParserState;
 
-typedef struct Fn80204CD0Global {
+typedef struct ScriptCmdCameraSetPoseGlobal {
     u8 pad_0000[0x18FC];
     f32 first_18FC;
     f32 second_1900;
@@ -17,10 +17,10 @@ typedef struct Fn80204CD0Global {
     s32 fourth_1908;
     s32 fifth_190C;
     s32 sixth_1910;
-} Fn80204CD0Global;
+} ScriptCmdCameraSetPoseGlobal;
 
 extern const f32 lbl_8034C1F0;
-extern Fn80204CD0Global field_script_state;
+extern ScriptCmdCameraSetPoseGlobal field_script_state;
 extern f32 script_eval_expression(u8 **cursor);
 extern void script_camera_path_free(void);
 

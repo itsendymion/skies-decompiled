@@ -1,16 +1,16 @@
 typedef unsigned char u8;
 
-typedef struct Fn8019E248Object {
+typedef struct CardMenuTaskObject {
     u8 pad_00[0x19];
     u8 state_19;
-} Fn8019E248Object;
+} CardMenuTaskObject;
 
-typedef void (*Fn8019E248Handler)(Fn8019E248Object *object);
+typedef void (*Fn8019E248Handler)(CardMenuTaskObject *object);
 
 extern int reset_in_progress;
 extern Fn8019E248Handler lbl_802EBD30[];
 
-void card_menu_task(Fn8019E248Object *object) {
+void card_menu_task(CardMenuTaskObject *object) {
     if (reset_in_progress != 0) {
         object->state_19 = 0x1F;
     }

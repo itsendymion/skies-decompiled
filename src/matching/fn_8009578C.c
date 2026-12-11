@@ -10,7 +10,7 @@ typedef struct Vec3f {
     f32 z;
 } Vec3f;
 
-typedef struct Fn8009578CRequest {
+typedef struct CameraLookModeEnterRequest {
     u8 mode_00;
     u8 flag_01;
     s16 value_02;
@@ -21,48 +21,48 @@ typedef struct Fn8009578CRequest {
     u8 pad_1C[0x24];
     s32 rotation_40[3];
     u8 pad_4C[0x24];
-} Fn8009578CRequest;
+} CameraLookModeEnterRequest;
 
-typedef struct Fn8009578CGate {
+typedef struct CameraLookModeEnterGate {
     s16 value_00;
     s16 flags_02;
     u8 pad_04[0x32C];
-} Fn8009578CGate;
+} CameraLookModeEnterGate;
 
-typedef struct Fn8009578CFlags {
+typedef struct CameraLookModeEnterFlags {
     u8 pad_00[0x84];
     u32 flags_84;
-} Fn8009578CFlags;
+} CameraLookModeEnterFlags;
 
-typedef struct Fn8009578CRoute {
+typedef struct CameraLookModeEnterRoute {
     u8 pad_000[0x44];
     Vec3f rotation_44;
     u8 pad_050[0x188];
-    struct Fn8009578CLink *link_1D8;
-} Fn8009578CRoute;
+    struct CameraLookModeEnterLink *link_1D8;
+} CameraLookModeEnterRoute;
 
-typedef struct Fn8009578CLink {
+typedef struct CameraLookModeEnterLink {
     u8 pad_00[8];
-    Fn8009578CRoute *target_08;
-} Fn8009578CLink;
+    CameraLookModeEnterRoute *target_08;
+} CameraLookModeEnterLink;
 
 extern s16 field_camera_init_state;
-extern Fn8009578CGate field_camera_state;
-extern Fn8009578CFlags event_flag_bits;
+extern CameraLookModeEnterGate field_camera_state;
+extern CameraLookModeEnterFlags event_flag_bits;
 extern s32 encounter_scheduler_state;
-extern Fn8009578CRoute *player_actor;
+extern CameraLookModeEnterRoute *player_actor;
 extern s32 player_script_held;
-extern Fn8009578CRequest camera_request;
+extern CameraLookModeEnterRequest camera_request;
 extern const f32 lbl_80348B58;
 extern const f32 lbl_80348B84;
 
-extern s32 actor_has_script_target(Fn8009578CRoute *route);
+extern s32 actor_has_script_target(CameraLookModeEnterRoute *route);
 extern void rotation_turn_fixed_pair_reversed(Vec3f *forward, Vec3f *up, Vec3f *rotation);
 extern void rotation_along_direction_with_roll(s32 rotation[3], const Vec3f *direction, const Vec3f *source);
 extern f32 player_variant_camera_value(void);
 
 s32 camera_look_mode_enter(void) {
-    Fn8009578CRoute *route;
+    CameraLookModeEnterRoute *route;
     s32 result = 0;
     f32 height;
     Vec3f forward;

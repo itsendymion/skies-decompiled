@@ -15,39 +15,39 @@ typedef struct Angles {
     s32 z;
 } Angles;
 
-typedef struct Fn800F34B0Parameters {
+typedef struct RouteActorProbeAllowsParameters {
     u8 pad_00[0x2C];
     u32 scale_2C;
-} Fn800F34B0Parameters;
+} RouteActorProbeAllowsParameters;
 
-typedef struct Fn800F34B0Controller {
+typedef struct RouteActorProbeAllowsController {
     u8 pad_00[0x10];
-    Fn800F34B0Parameters *parameters_10;
+    RouteActorProbeAllowsParameters *parameters_10;
     u8 pad_14[0x30];
     Vec3 position_44;
-} Fn800F34B0Controller;
+} RouteActorProbeAllowsController;
 
-typedef struct Fn800F34B0Owner {
+typedef struct RouteActorProbeAllowsOwner {
     u8 pad_000[0x38];
     Vec3 position_38;
     u8 pad_044[0x120];
     f32 speed_164;
     u8 pad_168[0x60];
-    Fn800F34B0Controller *controller_1C8;
-} Fn800F34B0Owner;
+    RouteActorProbeAllowsController *controller_1C8;
+} RouteActorProbeAllowsOwner;
 
 extern Vec3 route_actor_move_probe_step;
 extern Vec3 route_actor_offset_vector;
 
-extern void actor_record_rotation_angles(const Fn800F34B0Owner *owner, Angles *angles);
-extern s32 route_actor_probe_move(const Fn800F34B0Owner *owner, Angles *angles, Vec3 *direction);
+extern void actor_record_rotation_angles(const RouteActorProbeAllowsOwner *owner, Angles *angles);
+extern s32 route_actor_probe_move(const RouteActorProbeAllowsOwner *owner, Angles *angles, Vec3 *direction);
 extern u32 game_rand(void);
-extern s32 route_parameter_count_at_least(Fn800F34B0Owner *owner, u32 threshold);
+extern s32 route_parameter_count_at_least(RouteActorProbeAllowsOwner *owner, u32 threshold);
 extern void record_rotate_point_by_angles(Vec3 *scale, Vec3 *out, s32 x, s32 y, s32 z);
 extern s32 points_within_xz_distance(Vec3 *from, Vec3 *to, f32 radius);
 
 /* Nonzero when the collision probe lets the owner move along the angles. */
-static inline s32 move_toward(const Fn800F34B0Owner *owner, f32 speed, Angles *angles)
+static inline s32 move_toward(const RouteActorProbeAllowsOwner *owner, f32 speed, Angles *angles)
 {
     s32 moved = 0;
 
@@ -61,7 +61,7 @@ static inline s32 move_toward(const Fn800F34B0Owner *owner, f32 speed, Angles *a
 }
 
 /* Sets *moved when the owner can step in the given quarter-turn direction. */
-static inline void try_move(const Fn800F34B0Owner *owner, u8 direction, s32 *moved)
+static inline void try_move(const RouteActorProbeAllowsOwner *owner, u8 direction, s32 *moved)
 {
     *moved = 0;
     if (owner != 0 && owner->controller_1C8 != 0) {
@@ -76,7 +76,7 @@ static inline void try_move(const Fn800F34B0Owner *owner, u8 direction, s32 *mov
 }
 
 /* Point at the given distance from the controller along the angles. */
-static inline void offset_point(Vec3 *out, Fn800F34B0Controller *controller, Angles *angles, f32 distance)
+static inline void offset_point(Vec3 *out, RouteActorProbeAllowsController *controller, Angles *angles, f32 distance)
 {
     Vec3 offset;
 
@@ -92,9 +92,9 @@ static inline void offset_point(Vec3 *out, Fn800F34B0Controller *controller, Ang
 /* Picks the fallback direction: the opposite of a straight move (0 -> 1,
  * otherwise 0) when the owner is not yet within half a step of that
  * direction's goal point, else the original direction; 2 without an owner. */
-static inline s32 pick_next(Fn800F34B0Owner *owner, u8 direction, Vec3 *target_out)
+static inline s32 pick_next(RouteActorProbeAllowsOwner *owner, u8 direction, Vec3 *target_out)
 {
-    Fn800F34B0Controller *controller;
+    RouteActorProbeAllowsController *controller;
     s32 result = 2;
 
     if (owner != 0) {
@@ -127,7 +127,7 @@ static inline s32 pick_next(Fn800F34B0Owner *owner, u8 direction, Vec3 *target_o
     return result;
 }
 
-s32 route_actor_probe_allows(Fn800F34B0Owner *owner, u8 direction)
+s32 route_actor_probe_allows(RouteActorProbeAllowsOwner *owner, u8 direction)
 {
     s32 result = 2;
 

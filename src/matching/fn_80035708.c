@@ -3,42 +3,42 @@ typedef signed int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn80035518Vec3 {
+typedef struct BattleEffectQuadBuildVec3 {
     f32 x;
     f32 y;
     f32 z;
-} Fn80035518Vec3;
+} BattleEffectQuadBuildVec3;
 
-typedef struct Fn80035518Source {
-    Fn80035518Vec3 *positions_00;
+typedef struct BattleEffectQuadBuildSource {
+    BattleEffectQuadBuildVec3 *positions_00;
     u32 *colors_04;
     s16 *texcoords_08;
-} Fn80035518Source;
+} BattleEffectQuadBuildSource;
 
-typedef struct Fn80035518Record {
+typedef struct BattleEffectQuadBuildRecord {
     f32 x;
     f32 y;
     f32 z;
     f32 u;
     f32 v;
     u32 color;
-} Fn80035518Record;
+} BattleEffectQuadBuildRecord;
 
-typedef struct Fn80035518Point {
+typedef struct BattleEffectQuadBuildPoint {
     f32 x;
     f32 y;
     f32 z;
     u32 color;
-} Fn80035518Point;
+} BattleEffectQuadBuildPoint;
 
 extern const f32 lbl_80348578;
 extern s32 render_submit_flags;
 
-extern void effect_draw_coloured_strip(Fn80035518Point *points, s32 count, s32 flag, s32 flags);
-extern void effect_draw_textured_strip(void *resource, s16 index, Fn80035518Record *records, s32 count, s32 flag,
+extern void effect_draw_coloured_strip(BattleEffectQuadBuildPoint *points, s32 count, s32 flag, s32 flags);
+extern void effect_draw_textured_strip(void *resource, s16 index, BattleEffectQuadBuildRecord *records, s32 count, s32 flag,
                         s32 flags);
 
-static inline void set_record(Fn80035518Record *record, Fn80035518Source *source, s32 slot)
+static inline void set_record(BattleEffectQuadBuildRecord *record, BattleEffectQuadBuildSource *source, s32 slot)
 {
     s32 texcoord = slot * 2;
 
@@ -50,15 +50,15 @@ static inline void set_record(Fn80035518Record *record, Fn80035518Source *source
     record->color = source->colors_04[slot];
 }
 
-void battle_draw_source_quad(void *resource, s16 index, Fn80035518Source *source, s32 textured)
+void battle_draw_source_quad(void *resource, s16 index, BattleEffectQuadBuildSource *source, s32 textured)
 {
     s32 indices[4] = { 0, 3, 1, 2 };
-    Fn80035518Point points[4];
-    Fn80035518Record records[4];
+    BattleEffectQuadBuildPoint points[4];
+    BattleEffectQuadBuildRecord records[4];
     s32 i;
 
     if (textured != 0) {
-        Fn80035518Record *record = records;
+        BattleEffectQuadBuildRecord *record = records;
 
         for (i = 0; i < 4; i++) {
             set_record(record, source, indices[i]);
@@ -67,7 +67,7 @@ void battle_draw_source_quad(void *resource, s16 index, Fn80035518Source *source
         effect_draw_textured_strip(resource, index, records, 4, 1, render_submit_flags);
     } else {
         for (i = 0; i < 4; i++) {
-            Fn80035518Point *point = &points[i];
+            BattleEffectQuadBuildPoint *point = &points[i];
             s32 slot = indices[i];
 
             point->x = source->positions_00[slot].x;

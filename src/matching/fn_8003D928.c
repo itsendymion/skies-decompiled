@@ -1,24 +1,24 @@
 typedef unsigned int u32;
 
-typedef struct { char pad0[0xC]; void *unkC; } Fn8003D928Arg0;
-typedef struct { char pad0[0x4C]; void *unk4C; } Fn8003D928Inner;
-typedef struct { char pad0[0x24]; Fn8003D928Inner *unk24; } Fn8003D928Arg1;
-typedef struct { char pad0[0x1C4]; int unk1C4; } Fn8003D928Globals;
+typedef struct { char pad0[0xC]; void *unkC; } BattleCommandSetPauseStartArg0;
+typedef struct { char pad0[0x4C]; void *unk4C; } BattleCommandSetPauseStartInner;
+typedef struct { char pad0[0x24]; BattleCommandSetPauseStartInner *unk24; } BattleCommandSetPauseStartArg1;
+typedef struct { char pad0[0x1C4]; int unk1C4; } BattleCommandSetPauseStartGlobals;
 typedef struct {
     char pad0[0x4];
-    Fn8003D928Arg1 *unk4;
+    BattleCommandSetPauseStartArg1 *unk4;
     char pad8[0x8];
     void *unk10;
-} Fn8003D928Payload;
-typedef struct { char pad0[0x24]; Fn8003D928Payload *unk24; } Fn8003D928Node;
+} BattleCommandSetPauseStartPayload;
+typedef struct { char pad0[0x24]; BattleCommandSetPauseStartPayload *unk24; } BattleCommandSetPauseStartNode;
 
 extern void *task_layer4;
-extern Fn8003D928Globals battle_state;
+extern BattleCommandSetPauseStartGlobals battle_state;
 extern char battle_task_null_message[];
 extern char battle_task_misaligned_message[];
 extern int battle_command_params_apply_to_actor(void *arg0, void *arg1);
 extern void battle_command_set_pause_task(void);
-extern Fn8003D928Node *task_set_task(void *arg0, void (*arg1)(void));
+extern BattleCommandSetPauseStartNode *task_set_task(void *arg0, void (*arg1)(void));
 extern void debug_print_compiled_out(char *fmt, ...);
 extern void arena_allocate_filled(void *arg0, int arg1, int arg2);
 
@@ -28,13 +28,13 @@ extern void arena_allocate_filled(void *arg0, int arg1, int arg2);
  * battle_command_set_pause_task task (single-slot scheduled actions) with a zeroed payload.
  * Returns 1 on spawn, 0 on rejection.
  */
-int battle_command_set_pause_start(Fn8003D928Arg0 *arg0, Fn8003D928Arg1 *arg1) {
+int battle_command_set_pause_start(BattleCommandSetPauseStartArg0 *arg0, BattleCommandSetPauseStartArg1 *arg1) {
     void *unk4C = arg1->unk24->unk4C;
     void *unkC = arg0->unkC;
 
     /* Only spawn when the resource applies to the context state record. */
     if (battle_command_params_apply_to_actor(unkC, unk4C) != 0) {
-        Fn8003D928Node *node = task_set_task(task_layer4, battle_command_set_pause_task);
+        BattleCommandSetPauseStartNode *node = task_set_task(task_layer4, battle_command_set_pause_task);
         if (node == 0) {
             /* "Error: tasSetTask" -- logged only; execution continues. */
             debug_print_compiled_out(battle_task_null_message);
@@ -47,7 +47,7 @@ int battle_command_set_pause_start(Fn8003D928Arg0 *arg0, Fn8003D928Arg1 *arg1) {
         battle_state.unk1C4++;
         arena_allocate_filled(&node->unk24, 0x14, 0);
         {
-            Fn8003D928Payload *payload = node->unk24;
+            BattleCommandSetPauseStartPayload *payload = node->unk24;
             payload->unk10 = unkC;
             payload->unk4 = arg1;
         }

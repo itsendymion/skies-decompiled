@@ -4,11 +4,11 @@ typedef unsigned char u8;
 typedef float f32;
 typedef double f64;
 
-typedef struct Fn801299B4Entry {
+typedef struct ShipBattleClockStepEntry {
     u8 pad_0[0x4];
     s32 field_4;
     s32 field_8;
-} Fn801299B4Entry;
+} ShipBattleClockStepEntry;
 
 extern u8 party_route[];
 extern f64 lbl_8034A388;
@@ -21,7 +21,7 @@ extern s32 ship_turn_counter;
 extern f32 ship_battle_clock_rate;
 extern f32 ship_battle_clock;
 extern s32 ship_rounds_per_turn;
-extern Fn801299B4Entry *ship_route_entry;
+extern ShipBattleClockStepEntry *ship_route_entry;
 
 extern void ship_route_refresh_frame(void);
 extern void ship_clock_update_callback_empty(void);
@@ -34,7 +34,7 @@ void ship_battle_clock_step(void) {
     s32 sum;
     s32 count;
     s32 active;
-    Fn801299B4Entry *entry;
+    ShipBattleClockStepEntry *entry;
     f32 current;
 
     active = route_active(*(s32 *)(party_route + 4));

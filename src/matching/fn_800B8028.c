@@ -5,31 +5,31 @@ typedef signed int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn800B8028Vec3 {
+typedef struct RibbonSegmentTextureIndexVec3 {
     f32 x;
     f32 y;
     f32 z;
-} Fn800B8028Vec3;
+} RibbonSegmentTextureIndexVec3;
 
-typedef struct Fn800B8028Vec2 {
+typedef struct RibbonSegmentTextureIndexVec2 {
     f32 x;
     f32 y;
-} Fn800B8028Vec2;
+} RibbonSegmentTextureIndexVec2;
 
-typedef struct Fn800B8028Segment {
+typedef struct RibbonSegmentTextureIndexSegment {
     u8 pad_00[0x0C];
-    Fn800B8028Vec3 outer_0C;
-    Fn800B8028Vec3 inner_18;
+    RibbonSegmentTextureIndexVec3 outer_0C;
+    RibbonSegmentTextureIndexVec3 inner_18;
     u8 pad_24[0x1C];
     u8 alpha_40;
     u8 pad_41[0x0B];
     s32 frame_4C;
     s16 texture_50;
     u8 pad_52[6];
-    struct Fn800B8028Segment *next_58;
-} Fn800B8028Segment;
+    struct RibbonSegmentTextureIndexSegment *next_58;
+} RibbonSegmentTextureIndexSegment;
 
-typedef struct Fn800B8028View {
+typedef struct RibbonSegmentTextureIndexView {
     u8 pad_00[0x18];
     u32 flags_18;
     u8 pad_1C[0x30];
@@ -43,14 +43,14 @@ typedef struct Fn800B8028View {
     u8 pad_68[0x2C];
     s32 scroll_x_94;
     s32 scroll_y_98;
-} Fn800B8028View;
+} RibbonSegmentTextureIndexView;
 
-typedef struct Fn800B8028Camera {
+typedef struct RibbonSegmentTextureIndexCamera {
     u8 pad_00[0x10];
-    Fn800B8028View *view_10;
-} Fn800B8028Camera;
+    RibbonSegmentTextureIndexView *view_10;
+} RibbonSegmentTextureIndexCamera;
 
-typedef struct Fn800B8028Trail {
+typedef struct RibbonSegmentTextureIndexTrail {
     u8 pad_000[0x2C];
     u32 value_2C;
     u8 pad_030[0xD0];
@@ -58,15 +58,15 @@ typedef struct Fn800B8028Trail {
     u8 pad_104[0x72];
     u16 texture_index_176;
     u8 pad_178[0x50];
-    Fn800B8028Camera *camera_1C8;
+    RibbonSegmentTextureIndexCamera *camera_1C8;
     u8 pad_1CC[0x3C];
     s16 scroll_x_208;
     s16 scroll_y_20A;
     u8 pad_20C[0x50];
-    Fn800B8028Segment *segments_25C;
-} Fn800B8028Trail;
+    RibbonSegmentTextureIndexSegment *segments_25C;
+} RibbonSegmentTextureIndexTrail;
 
-typedef struct Fn800B8028State {
+typedef struct RibbonSegmentTextureIndexState {
     u8 pad_00[0x08];
     s16 index_08;
     s16 x_0A;
@@ -81,14 +81,14 @@ typedef struct Fn800B8028State {
     s16 offset_x_24;
     s16 offset_y_26;
     void *texture_28;
-} Fn800B8028State;
+} RibbonSegmentTextureIndexState;
 
-typedef struct Fn800B8028Record {
+typedef struct RibbonSegmentTextureIndexRecord {
     u32 words[9];
     u32 value_24;
-} Fn800B8028Record;
+} RibbonSegmentTextureIndexRecord;
 
-extern void render_matrix_project_to_screen(void *matrix, Fn800B8028Vec3 *input, Fn800B8028Vec2 *output);
+extern void render_matrix_project_to_screen(void *matrix, RibbonSegmentTextureIndexVec3 *input, RibbonSegmentTextureIndexVec2 *output);
 extern u32 effect_param_pairs_count(void *owner, u32 index);
 extern void *effect_parameter_address(void *root, u32 index);
 extern void *pair_table_first_word(void *table, s32 index, s32 count);
@@ -97,12 +97,12 @@ extern void effect_blend_mode_apply(void *record, s32 mode, u8 *shade);
 extern s32 draw_context_push(void *record);
 extern void render_set_clamped_wrap(s32 value);
 extern void render_set_texture_filter(s32 value);
-extern void effect_quad_draw_projected(f32 depth, Fn800B8028State *state, void *positions, u32 index, s32 flags);
-extern void effect_quad_draw_world(Fn800B8028State *state, void *positions, u32 index, s32 flags);
+extern void effect_quad_draw_projected(f32 depth, RibbonSegmentTextureIndexState *state, void *positions, u32 index, s32 flags);
+extern void effect_quad_draw_world(RibbonSegmentTextureIndexState *state, void *positions, u32 index, s32 flags);
 extern s32 draw_context_pop(void *destination);
 
 /* Resolves the segment's animation frame to a texture index in table 0x26. */
-static inline s16 fn_800B8028_frame_index(Fn800B8028Trail *trail, Fn800B8028Segment *segment)
+static inline s16 fn_800B8028_frame_index(RibbonSegmentTextureIndexTrail *trail, RibbonSegmentTextureIndexSegment *segment)
 {
     u32 count = effect_param_pairs_count(trail, 0x26);
     void *table = effect_parameter_address(trail, 0x26);
@@ -110,16 +110,16 @@ static inline s16 fn_800B8028_frame_index(Fn800B8028Trail *trail, Fn800B8028Segm
     return (s32)pair_table_first_word(table, segment->frame_4C, count);
 }
 
-void ribbon_segment_texture_index(Fn800B8028Trail *trail)
+void ribbon_segment_texture_index(RibbonSegmentTextureIndexTrail *trail)
 {
-    Fn800B8028Vec3 corners[4];
-    Fn800B8028State state;
-    Fn800B8028Record record;
-    Fn800B8028Vec2 projected[4];
+    RibbonSegmentTextureIndexVec3 corners[4];
+    RibbonSegmentTextureIndexState state;
+    RibbonSegmentTextureIndexRecord record;
+    RibbonSegmentTextureIndexVec2 projected[4];
     u8 shade;
-    Fn800B8028Segment *segment;
-    Fn800B8028State *output;
-    Fn800B8028View *view;
+    RibbonSegmentTextureIndexSegment *segment;
+    RibbonSegmentTextureIndexState *output;
+    RibbonSegmentTextureIndexView *view;
     s16 scroll_dx;
     s16 scroll_dy;
 

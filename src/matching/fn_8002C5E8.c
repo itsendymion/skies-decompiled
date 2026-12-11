@@ -1,9 +1,9 @@
 typedef struct {
     char pad[0x1c];
     unsigned int flags;
-} Obj8002C5E8;
+} BattleEffectSetStatus10And4Obj;
 
-extern Obj8002C5E8* battle_members[];
+extern BattleEffectSetStatus10And4Obj* battle_members[];
 
 void battle_effect_set_status_10_and_4(void* unused, short index) {
     (void)unused;

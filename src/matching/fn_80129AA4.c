@@ -1,29 +1,29 @@
 typedef unsigned short u16;
 
-typedef struct Fn80129AA4Inner {
+typedef struct ShipRouteModeSelectAndUpdateInner {
     unsigned char pad[0x17A];
     u16 field_17A;
-} Fn80129AA4Inner;
+} ShipRouteModeSelectAndUpdateInner;
 
-typedef struct Fn80129AA4Outer {
+typedef struct ShipRouteModeSelectAndUpdateOuter {
     unsigned char pad[0x24];
-    Fn80129AA4Inner *field_24;
-} Fn80129AA4Outer;
+    ShipRouteModeSelectAndUpdateInner *field_24;
+} ShipRouteModeSelectAndUpdateOuter;
 
-typedef struct Fn80129AA4Entry {
-    Fn80129AA4Outer *field_0;
+typedef struct ShipRouteModeSelectAndUpdateEntry {
+    ShipRouteModeSelectAndUpdateOuter *field_0;
     unsigned char pad[0x10];
-} Fn80129AA4Entry;
+} ShipRouteModeSelectAndUpdateEntry;
 
 extern char ship_search_error[];
-extern Fn80129AA4Entry ship_crew_entries[];
+extern ShipRouteModeSelectAndUpdateEntry ship_crew_entries[];
 extern int ship_crew_entry_count;
 extern int party_ship_id;
 
 extern void debug_print_compiled_out(char *format, ...);
 
-static inline Fn80129AA4Entry *find_entry(int id, Fn80129AA4Entry *entry, int count) {
-    Fn80129AA4Entry *found = 0;
+static inline ShipRouteModeSelectAndUpdateEntry *find_entry(int id, ShipRouteModeSelectAndUpdateEntry *entry, int count) {
+    ShipRouteModeSelectAndUpdateEntry *found = 0;
 
     while (count > 0) {
         if (id == entry->field_0->field_24->field_17A) {
@@ -36,8 +36,8 @@ static inline Fn80129AA4Entry *find_entry(int id, Fn80129AA4Entry *entry, int co
     return found;
 }
 
-static inline Fn80129AA4Entry *lookup_entry(int id) {
-    Fn80129AA4Entry *found;
+static inline ShipRouteModeSelectAndUpdateEntry *lookup_entry(int id) {
+    ShipRouteModeSelectAndUpdateEntry *found;
 
     if (id == 0xFFFF) {
         id = party_ship_id;
@@ -61,8 +61,8 @@ extern unsigned char party_route[];
 extern s8 script_byte_variables[];
 extern int ship_route_mode;
 extern RouteConfig *ship_route_entry;
-extern Fn80129AA4Outer *player_task;
-extern Fn80129AA4Inner *player_actor;
+extern ShipRouteModeSelectAndUpdateOuter *player_task;
+extern ShipRouteModeSelectAndUpdateInner *player_actor;
 extern int lbl_8034728C, lbl_80347290, lbl_80347288;
 extern void ship_subsystem_update_two_stages(void);
 extern void ship_cut_in_update_dispatch(void);
@@ -81,7 +81,7 @@ void ship_route_mode_select_and_update(void) {
     mode = script_byte_variables[0x10B];
     if (mode != ship_route_mode) {
         int id;
-        Fn80129AA4Entry *found;
+        ShipRouteModeSelectAndUpdateEntry *found;
         ship_route_mode = mode;
         if (mode == 0)
             id = 0;

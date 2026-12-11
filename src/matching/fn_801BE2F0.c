@@ -5,23 +5,23 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
 
-typedef struct Fn801BE2F0Entry {
+typedef struct DiscoveryItemFillRankEntry {
     u8 pad_00[0x0E];
     u8 threshold_0E;
     u8 threshold_0F;
     u32 cost_10;
     u32 cost_14;
     u8 pad_18[0x10];
-} Fn801BE2F0Entry;
+} DiscoveryItemFillRankEntry;
 
-typedef struct Fn801BE2F0Item {
+typedef struct DiscoveryItemFillRankItem {
     s8 rank_00;
     u8 available_01;
     s16 id_02;
-} Fn801BE2F0Item;
+} DiscoveryItemFillRankItem;
 
 extern u32 event_flag_bits[];
-extern Fn801BE2F0Entry discovery_entries[];
+extern DiscoveryItemFillRankEntry discovery_entries[];
 extern u8 lbl_803473BE;
 extern u8 game_progress[];
 
@@ -51,7 +51,7 @@ static inline s32 fn_801BE2F0_rank(s16 id)
     return result;
 }
 
-void discovery_item_fill_rank(Fn801BE2F0Item *item, u8 mode)
+void discovery_item_fill_rank(DiscoveryItemFillRankItem *item, u8 mode)
 {
     s8 rank;
     u32 required;

@@ -6,18 +6,18 @@ typedef signed int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn800AFCC0Vertex {
+typedef struct ScreenTransitionStartGridVertex {
     f32 x;
     f32 y;
     f32 z;
     f32 u;
     f32 v;
     u32 color;
-} Fn800AFCC0Vertex;
+} ScreenTransitionStartGridVertex;
 
-typedef struct Fn800AFCC0Transition {
+typedef struct ScreenTransitionStartGridTransition {
     s32 mode;
-    Fn800AFCC0Vertex *entries;
+    ScreenTransitionStartGridVertex *entries;
     u16 count;
     u16 a;
     u16 b;
@@ -25,10 +25,10 @@ typedef struct Fn800AFCC0Transition {
     u32 sequence;
     f32 scale;
     f32 depth;
-} Fn800AFCC0Transition;
+} ScreenTransitionStartGridTransition;
 
-typedef struct Fn800AFCC0Strip {
-    Fn800AFCC0Vertex *vertices;
+typedef struct ScreenTransitionStartGridStrip {
+    ScreenTransitionStartGridVertex *vertices;
     s16 count;
     s16 mode;
     f32 x;
@@ -36,18 +36,18 @@ typedef struct Fn800AFCC0Strip {
     f32 phase_10;
     f32 phase_14;
     f32 rate_18;
-} Fn800AFCC0Strip;
+} ScreenTransitionStartGridStrip;
 
-typedef struct Fn800AFCC0Render {
+typedef struct ScreenTransitionStartGridRender {
     u32 flags;
     u8 pad_04[0x94];
-} Fn800AFCC0Render;
+} ScreenTransitionStartGridRender;
 
-typedef struct Fn800AFCC0Task {
+typedef struct ScreenTransitionStartGridTask {
     u8 pad_00[0x24];
     s32 *payload_24;
     s32 storage_28[2];
-} Fn800AFCC0Task;
+} ScreenTransitionStartGridTask;
 
 extern void *task_layer6;
 
@@ -56,14 +56,14 @@ extern s32 fn_8025A1A4(f32 value);
 extern void *arena_allocate_counted_list0(u32 count, u32 size);
 extern void screen_transition_task(void);
 extern void screen_transition_create_capture(void);
-extern Fn800AFCC0Task *task_create_payload_after_parent(void *owner, void *callback, s32 size);
+extern ScreenTransitionStartGridTask *task_create_payload_after_parent(void *owner, void *callback, s32 size);
 
 /* The screen-transition module's private state (owned by the screen_transition_reset
  * unit); addressing all three from one section base needs the objects to be
  * translation-unit-local here as in retail. */
-static Fn800AFCC0Transition screen_transition_grid;
-static Fn800AFCC0Strip screen_transition_wave;
-static Fn800AFCC0Render screen_transition_render;
+static ScreenTransitionStartGridTransition screen_transition_grid;
+static ScreenTransitionStartGridStrip screen_transition_wave;
+static ScreenTransitionStartGridRender screen_transition_render;
 
 static inline f32 fn_800AFCC0_rate(double value)
 {
@@ -79,15 +79,15 @@ static inline f32 fn_800AFCC0_rate(double value)
 /* Matching-only emission-order aid: the unit's earlier functions touch the
  * first record before this one, which fixes the retail layout; the function
  * selector drops this helper's text. */
-Fn800AFCC0Transition *fn_800AFCC0_state(void)
+ScreenTransitionStartGridTransition *fn_800AFCC0_state(void)
 {
     return &screen_transition_grid;
 }
 
 void *screen_transition_start_grid(f32 depth, f32 steps, f32 scale, f32 limit, f32 speed, s8 mode, s8 flagged)
 {
-    Fn800AFCC0Transition *state;
-    Fn800AFCC0Task *task;
+    ScreenTransitionStartGridTransition *state;
+    ScreenTransitionStartGridTask *task;
     s32 row;
     s32 col;
     s32 quad;

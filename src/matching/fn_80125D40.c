@@ -6,48 +6,48 @@ typedef signed int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn80125D40Params {
+typedef struct ShipSelectorCreateWorkSlotParams {
     s32 count_00;
     s32 values_04[15];
-} Fn80125D40Params;
+} ShipSelectorCreateWorkSlotParams;
 
-typedef struct Fn80125D40Source {
+typedef struct ShipSelectorCreateWorkSlotSource {
     u8 pad_00[0x10];
-    Fn80125D40Params *params_10;
-} Fn80125D40Source;
+    ShipSelectorCreateWorkSlotParams *params_10;
+} ShipSelectorCreateWorkSlotSource;
 
-typedef struct Fn80125D40Route {
+typedef struct ShipSelectorCreateWorkSlotRoute {
     u8 pad_000[0x100];
     void *model_100;
     u8 pad_104[0x76];
     u16 id_17A;
     u8 pad_17C[0x4C];
-    Fn80125D40Source *source_1C8;
+    ShipSelectorCreateWorkSlotSource *source_1C8;
     u8 pad_1CC[0x18];
     void *model_1E4;
-    struct Fn80125D40Leader *leader_1E8;
+    struct ShipSelectorCreateWorkSlotLeader *leader_1E8;
     u8 pad_1EC[0x50];
-    struct Fn80125D40Slot *slot_23C;
-    struct Fn80125D40Slot *anchor_240;
+    struct ShipSelectorCreateWorkSlotSlot *slot_23C;
+    struct ShipSelectorCreateWorkSlotSlot *anchor_240;
     u8 pad_244[0x2C];
-} Fn80125D40Route;
+} ShipSelectorCreateWorkSlotRoute;
 
-typedef struct Fn80125D40Spec {
+typedef struct ShipSelectorCreateWorkSlotSpec {
     u8 pad_00[4];
     s8 kind_04;
-} Fn80125D40Spec;
+} ShipSelectorCreateWorkSlotSpec;
 
-typedef struct Fn80125D40LeaderRoute {
+typedef struct ShipSelectorCreateWorkSlotLeaderRoute {
     u8 pad_000[0x23C];
-    Fn80125D40Spec **spec_23C;
-} Fn80125D40LeaderRoute;
+    ShipSelectorCreateWorkSlotSpec **spec_23C;
+} ShipSelectorCreateWorkSlotLeaderRoute;
 
-typedef struct Fn80125D40Leader {
+typedef struct ShipSelectorCreateWorkSlotLeader {
     u8 pad_00[0x24];
-    Fn80125D40LeaderRoute *route_24;
-} Fn80125D40Leader;
+    ShipSelectorCreateWorkSlotLeaderRoute *route_24;
+} ShipSelectorCreateWorkSlotLeader;
 
-typedef struct Fn80125D40Object {
+typedef struct ShipSelectorCreateWorkSlotObject {
     s32 value_00;
     s8 kind_04;
     s8 active_05;
@@ -58,53 +58,53 @@ typedef struct Fn80125D40Object {
     u8 pad_22[2];
     u32 flags_24;
     u32 saved_28;
-} Fn80125D40Object;
+} ShipSelectorCreateWorkSlotObject;
 
-typedef struct Fn80125D40Motion {
+typedef struct ShipSelectorCreateWorkSlotMotion {
     s32 value_00;
     f32 value_04;
     f32 value_08;
     f32 value_0C;
     f32 value_10;
-} Fn80125D40Motion;
+} ShipSelectorCreateWorkSlotMotion;
 
-typedef struct Fn80125D40Slot {
-    Fn80125D40Object *object_00;
+typedef struct ShipSelectorCreateWorkSlotSlot {
+    ShipSelectorCreateWorkSlotObject *object_00;
     void *transform_04;
-    Fn80125D40Motion *motion_08;
+    ShipSelectorCreateWorkSlotMotion *motion_08;
     void *effect_0C;
-} Fn80125D40Slot;
+} ShipSelectorCreateWorkSlotSlot;
 
-typedef struct Fn80125D40Table {
+typedef struct ShipSelectorCreateWorkSlotTable {
     u8 pad_000[0x2D4];
     s8 mode_2D4;
-} Fn80125D40Table;
+} ShipSelectorCreateWorkSlotTable;
 
-extern Fn80125D40Table party_derived_stats;
+extern ShipSelectorCreateWorkSlotTable party_derived_stats;
 
 extern void *memset(void *destination, int value, u32 size);
 extern void *arena_allocate_tracked(u32 size);
-extern Fn80125D40Leader *field_record_spawned_object(u32 key);
+extern ShipSelectorCreateWorkSlotLeader *field_record_spawned_object(u32 key);
 extern void debug_print_compiled_out(const char *format, ...);
-extern void ship_object_copy_transform_state(Fn80125D40Route *route, Fn80125D40Object *object);
-extern void ship_selector_resource_record_init(Fn80125D40Route *route, Fn80125D40Object *object);
+extern void ship_object_copy_transform_state(ShipSelectorCreateWorkSlotRoute *route, ShipSelectorCreateWorkSlotObject *object);
+extern void ship_selector_resource_record_init(ShipSelectorCreateWorkSlotRoute *route, ShipSelectorCreateWorkSlotObject *object);
 extern void ship_gun_display_init(void *effect);
 extern void ship_display_worker_preset(void *effect, void *model, u32 kind, u32 size);
 
-Fn80125D40Slot *ship_selector_create_work_slot(Fn80125D40Route *route)
+ShipSelectorCreateWorkSlotSlot *ship_selector_create_work_slot(ShipSelectorCreateWorkSlotRoute *route)
 {
-    Fn80125D40Slot *slot;
+    ShipSelectorCreateWorkSlotSlot *slot;
     s32 key;
-    Fn80125D40Params *params;
+    ShipSelectorCreateWorkSlotParams *params;
     s32 count;
-    Fn80125D40Object *object;
-    Fn80125D40Motion *motion;
+    ShipSelectorCreateWorkSlotObject *object;
+    ShipSelectorCreateWorkSlotMotion *motion;
     /* Matching-only storage: retail keeps a 0x270-byte Route-sized local whose
      * leader_1E8 slot holds the looked-up leader (stack +0x1F0; the same layout
      * sits at +0x2A4 in ship_selector_update).  Reaching it through a pointer keeps the
      * slot in memory as retail does; no other field is read or written. */
-    Fn80125D40Route scratch;
-    Fn80125D40Route *work;
+    ShipSelectorCreateWorkSlotRoute scratch;
+    ShipSelectorCreateWorkSlotRoute *work;
     void *effect;
     void *transform;
     s8 kind;

@@ -3,40 +3,40 @@ typedef unsigned short u16;
 typedef unsigned int u32;
 typedef signed int s32;
 
-typedef struct Fn801BEB10Payload24 {
+typedef struct ShopScreenCreateTaskPayload24 {
     u8 pad_00[0x128];
     u32 field_128;
     u8 pad_12c[0xcc];
     u32 values[0x13];
-} Fn801BEB10Payload24;
+} ShopScreenCreateTaskPayload24;
 
-typedef struct Fn801BEB10Payload2C {
+typedef struct ShopScreenCreateTaskPayload2C {
     u32 field_00;
     u16 field_04;
     u16 field_06;
-} Fn801BEB10Payload2C;
+} ShopScreenCreateTaskPayload2C;
 
-typedef struct Fn801BEB10Object {
+typedef struct ShopScreenCreateTaskObject {
     u8 pad_00[0x24];
-    Fn801BEB10Payload24 *payload_24;
+    ShopScreenCreateTaskPayload24 *payload_24;
     void *payload_28;
-    Fn801BEB10Payload2C *payload_2c;
+    ShopScreenCreateTaskPayload2C *payload_2c;
     void *payload_30;
-} Fn801BEB10Object;
+} ShopScreenCreateTaskObject;
 
 extern s32 shop_screen_open;
 extern u16 lbl_803473BC;
 extern u8 lbl_803473BF;
-extern Fn801BEB10Object *shop_screen_task;
+extern ShopScreenCreateTaskObject *shop_screen_task;
 
-extern Fn801BEB10Object *task_create_after_parent(
+extern ShopScreenCreateTaskObject *task_create_after_parent(
     void *owner,
-    void (*callback)(Fn801BEB10Object *)
+    void (*callback)(ShopScreenCreateTaskObject *)
 );
 extern void *arena_allocate_counted_flagged_list0(s32 count, s32 size);
-extern void shop_screen_task_step(Fn801BEB10Object *object);
+extern void shop_screen_task_step(ShopScreenCreateTaskObject *object);
 
-Fn801BEB10Object *shop_screen_create_task(void *owner, s32 first, s32 value, s32 third) {
+ShopScreenCreateTaskObject *shop_screen_create_task(void *owner, s32 first, s32 value, s32 third) {
     u32 i;
 
     shop_screen_open = 1;

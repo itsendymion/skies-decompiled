@@ -3,12 +3,12 @@ typedef signed int s32;
 typedef unsigned char u8;
 typedef unsigned int u32;
 
-typedef struct Fn801D6CBCState {
+typedef struct RumbleApplyPacketState {
     s32 available_00;
     s32 motor_on_04;
     s32 fields_08[4];
     s32 level_18;
-} Fn801D6CBCState;
+} RumbleApplyPacketState;
 
 extern u8 rumble_state[];
 
@@ -21,7 +21,7 @@ extern void fn_80240BF8(void *channel, s32 command);
    fn_80240BF8) and clears the state, any other level starts it. */
 s32 rumble_apply_packet(void *channel, s8 *input)
 {
-    Fn801D6CBCState *state = (Fn801D6CBCState *)rumble_state;
+    RumbleApplyPacketState *state = (RumbleApplyPacketState *)rumble_state;
     s32 sign;
     s32 value;
     s8 raw;

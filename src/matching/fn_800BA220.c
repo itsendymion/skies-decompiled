@@ -4,55 +4,55 @@ typedef unsigned int u32;
 typedef signed short s16;
 typedef float f32;
 
-typedef struct Fn800BA220Resource {
+typedef struct PutmodelExDrawAfterimagesResource {
     u8 pad_00[4];
     u32 value_04;
-} Fn800BA220Resource;
+} PutmodelExDrawAfterimagesResource;
 
-typedef struct Fn800BA220Triple {
+typedef struct PutmodelExDrawAfterimagesTriple {
     u32 x;
     u32 y;
     u32 z;
-} Fn800BA220Triple;
+} PutmodelExDrawAfterimagesTriple;
 
-typedef struct Fn800BA220Node {
-    Fn800BA220Triple value_00;
-    Fn800BA220Triple value_0c;
-    Fn800BA220Triple value_18;
+typedef struct PutmodelExDrawAfterimagesNode {
+    PutmodelExDrawAfterimagesTriple value_00;
+    PutmodelExDrawAfterimagesTriple value_0c;
+    PutmodelExDrawAfterimagesTriple value_18;
     f32 value_24;
     f32 value_28;
     s16 value_2c;
     s16 duration_2e;
     f32 value_30;
-    struct Fn800BA220Node *next_34;
-} Fn800BA220Node;
+    struct PutmodelExDrawAfterimagesNode *next_34;
+} PutmodelExDrawAfterimagesNode;
 
-typedef struct Fn800BA220Owner {
+typedef struct PutmodelExDrawAfterimagesOwner {
     u8 pad_00[0x1c];
     f32 value_1c;
     u8 pad_20[0x0c];
     u32 value_2c;
     u8 pad_30[0x08];
-    Fn800BA220Triple value_38;
-    Fn800BA220Triple value_44;
-    Fn800BA220Triple value_50;
+    PutmodelExDrawAfterimagesTriple value_38;
+    PutmodelExDrawAfterimagesTriple value_44;
+    PutmodelExDrawAfterimagesTriple value_50;
     u8 pad_5c[0xa4];
-    Fn800BA220Resource *resource_100;
+    PutmodelExDrawAfterimagesResource *resource_100;
     u8 pad_104[0x88];
     f32 value_18c;
     u8 pad_190[0xd0];
-    Fn800BA220Node *nodes_260;
-} Fn800BA220Owner;
+    PutmodelExDrawAfterimagesNode *nodes_260;
+} PutmodelExDrawAfterimagesOwner;
 
-typedef struct Fn800BA220Context {
+typedef struct PutmodelExDrawAfterimagesContext {
     u8 pad_00[0x110];
     s16 limit_110;
     u8 pad_112[6];
     u32 color_118;
     f32 gate_11c;
-} Fn800BA220Context;
+} PutmodelExDrawAfterimagesContext;
 
-typedef struct Fn800BA220Saved {
+typedef struct PutmodelExDrawAfterimagesSaved {
     u32 value_44;
     u32 value_48;
     u32 value_4c;
@@ -62,20 +62,20 @@ typedef struct Fn800BA220Saved {
     u32 value_38;
     u32 value_3c;
     u32 value_40;
-} Fn800BA220Saved;
+} PutmodelExDrawAfterimagesSaved;
 
 extern const f32 lbl_80348F80;
 extern void fog_set_linear(u32 color, f32 scale);
 extern void fog_turn_off(void);
-extern void effect_object_draw_offset(Fn800BA220Owner *owner, s16 index, u32 resource);
+extern void effect_object_draw_offset(PutmodelExDrawAfterimagesOwner *owner, s16 index, u32 resource);
 extern void arena_free_list0(void *resource);
 
-void putmodel_ex_draw_afterimages(Fn800BA220Owner *owner, Fn800BA220Context *context) {
-    Fn800BA220Node *current;
-    Fn800BA220Node *previous;
-    Fn800BA220Node *next;
-    Fn800BA220Saved saved;
-    Fn800BA220Saved *saved_ptr = &saved;
+void putmodel_ex_draw_afterimages(PutmodelExDrawAfterimagesOwner *owner, PutmodelExDrawAfterimagesContext *context) {
+    PutmodelExDrawAfterimagesNode *current;
+    PutmodelExDrawAfterimagesNode *previous;
+    PutmodelExDrawAfterimagesNode *next;
+    PutmodelExDrawAfterimagesSaved saved;
+    PutmodelExDrawAfterimagesSaved *saved_ptr = &saved;
     f32 saved_value = owner->value_1c;
 
     saved_ptr->value_38 = owner->value_38.x;

@@ -3,7 +3,7 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef float f32;
 
-typedef struct Fn801EBA94Object {
+typedef struct FieldPuzzleTargetPathStepObject {
     u8 pad_000[0x20];
     f32 x_020;
     f32 y_024;
@@ -11,11 +11,11 @@ typedef struct Fn801EBA94Object {
     u8 pad_02C[0x200];
     u16 frame_22C;
     u16 point_22E;
-} Fn801EBA94Object;
+} FieldPuzzleTargetPathStepObject;
 
 extern f32 cube_path_point[3];
 
-void field_puzzle_target_path_step(Fn801EBA94Object *object, s32 steps)
+void field_puzzle_target_path_step(FieldPuzzleTargetPathStepObject *object, s32 steps)
 {
     f32 points[7][3] = {
         {1.0f, -1.0f, -1.0f}, {1.0f, 0.0f, -1.0f}, {1.0f, 1.0f, -1.0f},

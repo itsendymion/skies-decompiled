@@ -4,11 +4,11 @@ typedef signed short s16;
 typedef signed int s32;
 typedef float f32;
 
-typedef struct Fn801B1104Payload24 {
+typedef struct ShopItemCountLineCreatePayload24 {
     u8 mode;
-} Fn801B1104Payload24;
+} ShopItemCountLineCreatePayload24;
 
-typedef struct Fn801B1104Payload28 {
+typedef struct ShopItemCountLineCreatePayload28 {
     f32 field_00;
     f32 field_04;
     f32 field_08;
@@ -22,42 +22,42 @@ typedef struct Fn801B1104Payload28 {
     u8 pad_50[0x2];
     u16 field_52;
     u16 field_54;
-} Fn801B1104Payload28;
+} ShopItemCountLineCreatePayload28;
 
-typedef struct Fn801B1104Task {
+typedef struct ShopItemCountLineCreateTask {
     u8 pad_00[0x24];
-    Fn801B1104Payload24 *payload24;
-    Fn801B1104Payload28 *payload28;
+    ShopItemCountLineCreatePayload24 *payload24;
+    ShopItemCountLineCreatePayload28 *payload28;
     void *field_2c;
-} Fn801B1104Task;
+} ShopItemCountLineCreateTask;
 
-typedef struct Fn801B1104Entry {
+typedef struct ShopItemCountLineCreateEntry {
     u8 pad_00[0x6];
     u16 value_06;
-} Fn801B1104Entry;
+} ShopItemCountLineCreateEntry;
 
-typedef struct Fn801B1104Root {
+typedef struct ShopItemCountLineCreateRoot {
     u8 pad_00[0x24];
-    Fn801B1104Entry *entries;
-} Fn801B1104Root;
+    ShopItemCountLineCreateEntry *entries;
+} ShopItemCountLineCreateRoot;
 
 extern const f32 lbl_8034B878;
 extern const f32 lbl_8034B8C4;
 extern const f32 lbl_8034B8C8;
 extern const f32 lbl_8034B988;
-extern Fn801B1104Root *shop_screen_task;
+extern ShopItemCountLineCreateRoot *shop_screen_task;
 
-extern Fn801B1104Task *task_create_after_parent(
-    Fn801B1104Task *parent,
-    void (*callback)(Fn801B1104Task *)
+extern ShopItemCountLineCreateTask *task_create_after_parent(
+    ShopItemCountLineCreateTask *parent,
+    void (*callback)(ShopItemCountLineCreateTask *)
 );
 extern void *arena_allocate_counted_flagged_list0(s32 count, s32 size);
 extern void *item_data_row(s16 value);
-extern void panel_record_reset_to_lower(Fn801B1104Payload28 *payload);
-extern void shop_item_count_line_task(Fn801B1104Task *task);
+extern void panel_record_reset_to_lower(ShopItemCountLineCreatePayload28 *payload);
+extern void shop_item_count_line_task(ShopItemCountLineCreateTask *task);
 
-Fn801B1104Task *shop_item_count_line_create(Fn801B1104Task *parent) {
-    Fn801B1104Task *task;
+ShopItemCountLineCreateTask *shop_item_count_line_create(ShopItemCountLineCreateTask *parent) {
+    ShopItemCountLineCreateTask *task;
 
     task = task_create_after_parent(parent, shop_item_count_line_task);
     task->payload24 = arena_allocate_counted_flagged_list0(1, 0x58);

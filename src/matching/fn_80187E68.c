@@ -1,11 +1,11 @@
 typedef unsigned int u32;
 
-typedef struct Fn80187E68Pair {
+typedef struct CommandRowSetupTwoLayerStatePair {
     float first_00;
     float second_04;
-} Fn80187E68Pair;
+} CommandRowSetupTwoLayerStatePair;
 
-typedef struct Fn80187E68State {
+typedef struct CommandRowSetupTwoLayerStateState {
     float field_00;
     float field_04;
     u32 field_08;
@@ -15,13 +15,13 @@ typedef struct Fn80187E68State {
     float field_18;
     float field_1C;
     u32* field_20;
-    Fn80187E68Pair* field_24;
+    CommandRowSetupTwoLayerStatePair* field_24;
     char pad_28[4];
     u32* field_2C;
-    Fn80187E68Pair* field_30;
+    CommandRowSetupTwoLayerStatePair* field_30;
     char pad_34[0x10];
     u32 field_44;
-} Fn80187E68State;
+} CommandRowSetupTwoLayerStateState;
 
 extern const float lbl_8034B2C4;
 extern const float lbl_8034B2D8;
@@ -30,10 +30,10 @@ extern void* field_menu_sprites0;
 extern void* field_menu_sprites2;
 
 extern u32 sprite_file_find_group(void* owner, int size);
-extern void menu_draw_state_allocate_layers(Fn80187E68State* state, int first, int second,
+extern void menu_draw_state_allocate_layers(CommandRowSetupTwoLayerStateState* state, int first, int second,
                         int third);
 
-void command_row_setup_two_layer_state(Fn80187E68State* state) {
+void command_row_setup_two_layer_state(CommandRowSetupTwoLayerStateState* state) {
     state->field_00 = lbl_8034B2D8;
     state->field_04 = lbl_8034B2DC;
     state->field_10 = lbl_8034B2C4;

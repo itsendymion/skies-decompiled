@@ -4,7 +4,7 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
 
-typedef struct Fn80217FF4Track {
+typedef struct SoundEffectPlayTrack {
     u8 *table_00;
     u8 pad_04[4];
     u32 group_08;
@@ -14,16 +14,16 @@ typedef struct Fn80217FF4Track {
     s32 kind_34;
     u8 level_38;
     u8 pad_39[3];
-} Fn80217FF4Track;
+} SoundEffectPlayTrack;
 
-typedef struct Fn80217FF4Slot {
+typedef struct SoundEffectPlaySlot {
     u8 *handle_00;
     s32 index_04;
     s32 age_08;
     s32 state_0C;
     u8 volume_10;
     u8 pad_11[3];
-} Fn80217FF4Slot;
+} SoundEffectPlaySlot;
 
 /* The stream module's private state, held together in one section base by
  * retail (translation-unit-local objects). This function touches the request
@@ -36,9 +36,9 @@ static u8 lbl_80314A00[2][0xC0];
 static u8 audio_stream_pool[0x20C];
 static u8 lbl_80314D8C[0xC4];
 static u8 lbl_80314E50[0x1E0];
-static Fn80217FF4Slot sound_effect_slots[6];
+static SoundEffectPlaySlot sound_effect_slots[6];
 static u8 lbl_803150A8[0x78];
-static Fn80217FF4Track sound_tracks[11];
+static SoundEffectPlayTrack sound_tracks[11];
 
 /* Matching-only emission-order aid: the retail unit lays its objects out in
  * this order because earlier functions of the unit touch them first; the
@@ -90,9 +90,9 @@ extern void fn_8026DCE4(u8 volume, s32 time, u8 *handle, s32 mode);
 
 u8 *sound_effect_play(s32 priority, s8 index, s8 variant)
 {
-    Fn80217FF4Track *track;
-    Fn80217FF4Slot *selected;
-    Fn80217FF4Slot *slot;
+    SoundEffectPlayTrack *track;
+    SoundEffectPlaySlot *selected;
+    SoundEffectPlaySlot *slot;
     s32 offset;
     s32 best;
     s32 i;

@@ -3,39 +3,39 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
 
-typedef struct Fn8010A278Ref {
+typedef struct FieldDataSpawnObjectsRef {
     u32 first_00;
     u32 second_04;
-} Fn8010A278Ref;
+} FieldDataSpawnObjectsRef;
 
-typedef struct Fn8010A278Source {
+typedef struct FieldDataSpawnObjectsSource {
     u32 first_00;
     s32 owner_04;
-} Fn8010A278Source;
+} FieldDataSpawnObjectsSource;
 
-typedef struct Fn8010A278Entry {
+typedef struct FieldDataSpawnObjectsEntry {
     u32 handle_00;
     u32 id_04;
     u8 pad_08[8];
-    Fn8010A278Source *source_10;
+    FieldDataSpawnObjectsSource *source_10;
     u8 pad_14[4];
-    Fn8010A278Ref *target_18;
+    FieldDataSpawnObjectsRef *target_18;
     u8 pad_1C[8];
     char name_24[0x14];
     u32 field_38;
     u8 pad_3C[0x2C];
-} Fn8010A278Entry;
+} FieldDataSpawnObjectsEntry;
 
-typedef struct Fn8010A278Table {
+typedef struct FieldDataSpawnObjectsTable {
     s32 count_00;
-    Fn8010A278Entry *entries_04;
-} Fn8010A278Table;
+    FieldDataSpawnObjectsEntry *entries_04;
+} FieldDataSpawnObjectsTable;
 
-typedef struct Fn8010A278Item {
+typedef struct FieldDataSpawnObjectsItem {
     u32 parent_00;
-    Fn8010A278Entry *entry_04;
+    FieldDataSpawnObjectsEntry *entry_04;
     u32 object_08;
-} Fn8010A278Item;
+} FieldDataSpawnObjectsItem;
 
 extern u32 task_layer5;
 extern u32 window_task_layer;
@@ -43,11 +43,11 @@ extern u32 task_layer3;
 
 extern void *arena_allocate_tracked(s32 size);
 extern void arena_free_list0_clone(void *resource);
-extern void field_index_store(Fn8010A278Entry *entry);
-extern u32 route_script_spawn_new(u32 kind, u32 parent, Fn8010A278Table *table);
+extern void field_index_store(FieldDataSpawnObjectsEntry *entry);
+extern u32 route_script_spawn_new(u32 kind, u32 parent, FieldDataSpawnObjectsTable *table);
 extern s32 fn_8025EF48(const char *left, const char *right, u32 count);
 
-static inline Fn8010A278Item *fn_8010A278_find(Fn8010A278Item *item, s32 count, u32 key)
+static inline FieldDataSpawnObjectsItem *fn_8010A278_find(FieldDataSpawnObjectsItem *item, s32 count, u32 key)
 {
     while (count-- > 0) {
         if (key == (u16)item->entry_04->id_04) {
@@ -58,19 +58,19 @@ static inline Fn8010A278Item *fn_8010A278_find(Fn8010A278Item *item, s32 count, 
     return 0;
 }
 
-void field_data_spawn_objects(Fn8010A278Table *table)
+void field_data_spawn_objects(FieldDataSpawnObjectsTable *table)
 {
-    Fn8010A278Item *list;
-    Fn8010A278Item *item;
-    Fn8010A278Entry *entry;
+    FieldDataSpawnObjectsItem *list;
+    FieldDataSpawnObjectsItem *item;
+    FieldDataSpawnObjectsEntry *entry;
     s32 count;
     s32 i;
     s32 resolved;
     s32 matched;
     s32 n;
-    Fn8010A278Item *match;
-    Fn8010A278Ref *target;
-    Fn8010A278Source *source;
+    FieldDataSpawnObjectsItem *match;
+    FieldDataSpawnObjectsRef *target;
+    FieldDataSpawnObjectsSource *source;
     s32 handled;
 
     count = table->count_00;

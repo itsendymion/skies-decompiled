@@ -3,26 +3,26 @@ typedef signed int s32;
 typedef unsigned short u16;
 typedef unsigned int u32;
 
-typedef struct Fn801E1AC8Node {
+typedef struct ArenaFindOrAllocateStageBlockNode {
     void *data_00;
     u32 size_04;
     char pad_08[0x04];
     u32 key_0C;
     char pad_10[0x08];
-    struct Fn801E1AC8Node *next_18;
-} Fn801E1AC8Node;
+    struct ArenaFindOrAllocateStageBlockNode *next_18;
+} ArenaFindOrAllocateStageBlockNode;
 
-extern Fn801E1AC8Node *arena_list_heads[3];
+extern ArenaFindOrAllocateStageBlockNode *arena_list_heads[3];
 extern s32 stage_block_found;
 extern char lbl_802C4754[];
 extern char lbl_802C4774[];
 
 extern void debug_print_compiled_out(char *format, ...);
-extern void *arena_allocate_node(Fn801E1AC8Node **slot, u32 key, s32 flags, s32 size);
+extern void *arena_allocate_node(ArenaFindOrAllocateStageBlockNode **slot, u32 key, s32 flags, s32 size);
 
-static inline Fn801E1AC8Node *find_node(Fn801E1AC8Node *head, u32 key)
+static inline ArenaFindOrAllocateStageBlockNode *find_node(ArenaFindOrAllocateStageBlockNode *head, u32 key)
 {
-    Fn801E1AC8Node *node = head;
+    ArenaFindOrAllocateStageBlockNode *node = head;
 
     if (key + 0x10000 == 0xFFFF) {
         debug_print_compiled_out(lbl_802C4754);
@@ -40,8 +40,8 @@ static inline Fn801E1AC8Node *find_node(Fn801E1AC8Node *head, u32 key)
 
 void *arena_find_or_allocate_stage_block(u16 kind, s8 letter, u16 index, s32 size)
 {
-    Fn801E1AC8Node **slot;
-    Fn801E1AC8Node *node;
+    ArenaFindOrAllocateStageBlockNode **slot;
+    ArenaFindOrAllocateStageBlockNode *node;
     u32 key;
     void *data;
 

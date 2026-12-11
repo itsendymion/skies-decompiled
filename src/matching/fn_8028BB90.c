@@ -1,17 +1,17 @@
 typedef unsigned short u16;
 typedef unsigned int u32;
 
-typedef struct Fn8028BB90State {
+typedef struct RenderCameraSetDefaultsState {
     float values[6];
     u16 field_18;
     u16 field_1A;
     u32 field_1C;
-} Fn8028BB90State;
+} RenderCameraSetDefaultsState;
 
 extern const float lbl_8034CF90;
 extern const float lbl_8034CF94;
 
-void render_camera_set_defaults(Fn8028BB90State *state) {
+void render_camera_set_defaults(RenderCameraSetDefaultsState *state) {
     state->values[0] = lbl_8034CF90;
     state->values[1] = lbl_8034CF90;
     state->values[2] = lbl_8034CF90;

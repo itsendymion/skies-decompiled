@@ -5,7 +5,7 @@ typedef unsigned char u8;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Fn80047A68Entry {
+typedef struct BattleFragmentsDrawEntry {
     f32 *positions_00;
     u32 *colors_04;
     s16 *texcoords_08;
@@ -19,28 +19,28 @@ typedef struct Fn80047A68Entry {
     f32 rotate_x_30;
     f32 rotate_y_34;
     f32 rotate_z_38;
-} Fn80047A68Entry;
+} BattleFragmentsDrawEntry;
 
-typedef struct Fn80047A68Container {
+typedef struct BattleFragmentsDrawContainer {
     u32 count_00;
-    Fn80047A68Entry *entries_04;
-} Fn80047A68Container;
+    BattleFragmentsDrawEntry *entries_04;
+} BattleFragmentsDrawContainer;
 
-typedef struct Fn80047A68Vertex {
+typedef struct BattleFragmentsDrawVertex {
     f32 x;
     f32 y;
     f32 z;
     u32 color;
-} Fn80047A68Vertex;
+} BattleFragmentsDrawVertex;
 
-typedef struct Fn80047A68TexturedVertex {
+typedef struct BattleFragmentsDrawTexturedVertex {
     f32 x;
     f32 y;
     f32 z;
     f32 u;
     f32 v;
     u32 color;
-} Fn80047A68TexturedVertex;
+} BattleFragmentsDrawTexturedVertex;
 
 extern const f32 lbl_8034869C;
 extern const f32 lbl_803486A4;
@@ -52,15 +52,15 @@ extern void light_bank2_to_view_space(void);
 extern void render_matrix_translate(s32 matrix, f32 x, f32 y, f32 z);
 extern void render_matrix_rotate_zyx(s32 matrix, s32 x, s32 y, s32 z);
 extern void *arena_allocate_tracked(s32 size);
-extern void effect_draw_textured_strip(void *resource, s32 index, Fn80047A68TexturedVertex *records, s32 count,
+extern void effect_draw_textured_strip(void *resource, s32 index, BattleFragmentsDrawTexturedVertex *records, s32 count,
                         s32 mode, s32 flags);
-extern void effect_draw_coloured_strip(Fn80047A68Vertex *records, s32 count, s32 mode, s32 flags);
+extern void effect_draw_coloured_strip(BattleFragmentsDrawVertex *records, s32 count, s32 mode, s32 flags);
 extern void arena_free_list0_clone(void *resource);
 extern void render_matrix_pop(void);
 
-void battle_fragments_draw(f32 alpha, Fn80047A68Container *container)
+void battle_fragments_draw(f32 alpha, BattleFragmentsDrawContainer *container)
 {
-    Fn80047A68Entry *entry;
+    BattleFragmentsDrawEntry *entry;
     void *buffer;
     f32 scaled;
     u32 i;
@@ -70,8 +70,8 @@ void battle_fragments_draw(f32 alpha, Fn80047A68Container *container)
     f32 *positions;
     u32 *colors;
     s16 *texcoords;
-    Fn80047A68TexturedVertex *textured;
-    Fn80047A68Vertex *vertex;
+    BattleFragmentsDrawTexturedVertex *textured;
+    BattleFragmentsDrawVertex *vertex;
 
     if (container->entries_04 == 0) {
         return;
