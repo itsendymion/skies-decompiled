@@ -45,7 +45,7 @@ typedef struct RingEmitterEntriesInitObject {
     RingEmitterEntriesInitEntry *entries_25C;
 } RingEmitterEntriesInitObject;
 
-extern const RingEmitterEntriesInitVec3 lbl_802B11C8;
+extern const RingEmitterEntriesInitVec3 ring_emitter_circle_centre;
 extern const f32 lbl_80348F78;
 extern const f32 lbl_80348F88;
 
@@ -85,7 +85,7 @@ void ring_emitter_entries_init(RingEmitterEntriesInitObject *object)
             entry->phase_10 = (s32)((f32)spread * (lbl_80348F78 * (f32)game_rand()));
         }
         if (mode == 0) {
-            point_on_horizontal_circle(&entry->position_00, &lbl_802B11C8, scale, angle);
+            point_on_horizontal_circle(&entry->position_00, &ring_emitter_circle_centre, scale, angle);
             entry->angle_0C = (s32)(lbl_80348F88 * (f32)angle);
             angle = (s32)((f32)angle + step);
         }

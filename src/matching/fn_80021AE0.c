@@ -68,9 +68,9 @@ typedef struct BattleCharacterLoadRecordsCall {
     BattleCharacterLoadRecordsLookup *lookup;
 } BattleCharacterLoadRecordsCall;
 
-__declspec(section ".sdata2") extern const char lbl_80348320[];
-__declspec(section ".sdata2") extern const char lbl_80348328[];
-__declspec(section ".sdata2") extern const char lbl_8034832C[];
+__declspec(section ".sdata2") extern const char battle_character_name_suffix[];
+__declspec(section ".sdata2") extern const char battle_character_path_start[];
+__declspec(section ".sdata2") extern const char battle_character_path_suffix[];
 extern const char battle_character_records_format[];
 
 extern BattleCharacterLoadRecordsNode *battle_model_reference_fill(void *arg0, const char *arg1,
@@ -110,10 +110,10 @@ void battle_character_load_records(s8 *path, const char *suffix)
         battle_string_strip_extension(short_name);
 
         if (path[0] != '/') {
-            fn_8025F120(file_path, lbl_80348328);
+            fn_8025F120(file_path, battle_character_path_start);
             fn_8025F0B0(file_path, (const char *)path);
             fn_8025F0B0(file_path, short_name);
-            fn_8025F0B0(file_path, lbl_8034832C);
+            fn_8025F0B0(file_path, battle_character_path_suffix);
         } else {
             fn_8025CB24(file_path, battle_character_records_format, path, short_name);
         }
@@ -137,7 +137,7 @@ void battle_character_load_records(s8 *path, const char *suffix)
         battle_resource_attach_dispatch_pair(&call.node, record);
         battle_record_dispatch_unless_negative(record);
         call.node->record_30 = record;
-        fn_8025F0B0(short_name, lbl_80348320);
+        fn_8025F0B0(short_name, battle_character_name_suffix);
         battle_std_table_load(path, short_name, &call.node->record_30);
     } else {
         battle_resource_attach_dispatch_pair(&call.node, call.node->record_30);

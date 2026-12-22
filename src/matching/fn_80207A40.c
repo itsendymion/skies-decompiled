@@ -37,8 +37,8 @@ typedef struct ScriptCmdCreateEventObjectGlobal {
 } ScriptCmdCreateEventObjectGlobal;
 
 __declspec(section ".sdata2") extern const f32 lbl_8034C1E0;
-extern char lbl_802D50D8[];
-extern char lbl_802D50FC[];
+extern char script_cmd_create_event_object_message1[];
+extern char script_cmd_create_event_object_message2[];
 extern ScriptCmdCreateEventObjectGlobal field_script_state;
 
 extern f32 script_eval_expression(u8 **cursor);
@@ -89,14 +89,14 @@ s32 script_cmd_create_event_object(u32 flags, ScriptCmdCreateEventObjectState *s
                                               state->tagged_id, state->object_2C);
             state->retry_count++;
             if (state->retry_count == 5) {
-                debug_print_compiled_out(lbl_802D50D8, object->identifier);
+                debug_print_compiled_out(script_cmd_create_event_object_message1, object->identifier);
             }
         } else if (object->state == 2) {
             index = script_slot_find_by_id(object->identifier);
             if (index != -1) {
                 field_script_state.entries[index].active = 0;
             } else {
-                debug_print_compiled_out(lbl_802D50FC, object->identifier);
+                debug_print_compiled_out(script_cmd_create_event_object_message2, object->identifier);
             }
             return 0;
         }
@@ -108,7 +108,7 @@ s32 script_cmd_create_event_object(u32 flags, ScriptCmdCreateEventObjectState *s
         if (index != -1) {
             field_script_state.entries[index].active = 0;
         } else {
-            debug_print_compiled_out(lbl_802D50FC, cleanup_object->identifier);
+            debug_print_compiled_out(script_cmd_create_event_object_message2, cleanup_object->identifier);
         }
     }
     return 1;

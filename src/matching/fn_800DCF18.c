@@ -87,7 +87,7 @@ typedef struct FloatTemplate {
     f32 values[24];
 } FloatTemplate;
 
-extern const FloatTemplate lbl_802B16A0;
+extern const FloatTemplate fld_hakken2_box_corners;
 extern u32 event_flag_bits[];
 extern s32 discovery_box_inside_flags;
 extern s32 player_ship_placed;
@@ -138,7 +138,7 @@ void fld_hakken2_box_task(Task *task)
     switch (task->state_19) {
     case 0:
         /* 8 vertices of a +-1 cube: x/z scaled by width, y by height */
-        shape = lbl_802B16A0;
+        shape = fld_hakken2_box_corners;
         shape.values[0] *= params->width_30;
         shape.values[1] *= params->height_34;
         shape.values[2] *= params->width_30;

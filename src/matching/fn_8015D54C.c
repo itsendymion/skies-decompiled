@@ -38,7 +38,7 @@ extern void *actor_chain_chunk_first_word(ScriptCmdInstallTextureSlotSelf *self,
 extern void *actor_chain_chunk_payload(void *inner, s32 index);
 extern void texture_cache_register_list(void *resource);
 extern void debug_print_compiled_out(const char *format, ...);
-extern const char lbl_802B42C8[];
+extern const char script_cmd_install_texture_slot_message[];
 
 s32 script_cmd_install_texture_slot(ScriptCmdInstallTextureSlotSelf *self, ScriptCmdInstallTextureSlotArgs *args)
 {
@@ -47,7 +47,7 @@ s32 script_cmd_install_texture_slot(ScriptCmdInstallTextureSlotSelf *self, Scrip
     void *request = actor_chain_chunk_first_word(self, args->index_020);
 
     if (request == 0) {
-        debug_print_compiled_out(lbl_802B42C8, self->id_17A);
+        debug_print_compiled_out(script_cmd_install_texture_slot_message, self->id_17A);
         return 0;
     }
 

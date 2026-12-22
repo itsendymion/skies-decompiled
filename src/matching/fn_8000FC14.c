@@ -95,9 +95,9 @@ typedef struct {
   u32 words[10];
 } Context;
 extern ActorInfo *battle_members[];
-extern Selected *lbl_80347394;
+extern Selected *battle_debug_root;
 extern int battle_attachment_saved_mode;
-extern u32 lbl_80347204;
+extern u32 attachment_model_loading;
 extern char ninja_tree_primary_colors[];
 extern const float lbl_8034816C, lbl_80348170, lbl_80348174, lbl_80348178;
 extern void battle_model_apply_palette_colour(void *, s8), battle_motion_matrix_push(void *, void *, u16, int),
@@ -128,8 +128,8 @@ static inline int enabled(State *state, Actor *actor) {
   return 1;
 }
 static inline s8 color(s8 index) {
-  if (lbl_80347394)
-    return (s8)lbl_80347394->payload->color;
+  if (battle_debug_root)
+    return (s8)battle_debug_root->payload->color;
   return battle_members[index]->color;
 }
 void battle_attachment_model_task(Task *task) {
@@ -238,9 +238,9 @@ void battle_attachment_model_task(Task *task) {
       else
         fn_8025CB24(name, formats + 0xCC, owner_id);
       battle_parse_save_command_name(name, &resource);
-      lbl_80347204 = 1;
+      attachment_model_loading = 1;
       battle_model_reference_load_by_id(resource, &replacement);
-      lbl_80347204 = 0;
+      attachment_model_loading = 0;
       payload->model = replacement;
       battle_vector_copy(&state->position, &payload->model.position);
       payload->model.rotation[0] = (int)(lbl_8034816C * state->rotation.x);

@@ -10,7 +10,7 @@ typedef struct State {
     int duration,decay;
     Child *child;
 } State;
-extern u8 lbl_802B3214[],lbl_802B3238[];
+extern u8 discovery_step_knots_a[],discovery_step_knots_b[];
 extern const float lbl_8034A03C,lbl_8034A040,lbl_8034A044,lbl_8034A048;
 extern void bspline_value_1d(void *,int,int,float *,float);
 void discovery_step_position(State *state) {
@@ -20,10 +20,10 @@ void discovery_step_position(State *state) {
     float amplitude = lbl_8034A03C - (float)state->age / lbl_8034A040;
     Child *child = state->child;
     float horizontal,vertical;
-    bspline_value_1d(lbl_802B3214,9,3,&sample,progress);
+    bspline_value_1d(discovery_step_knots_a,9,3,&sample,progress);
     sample *= amplitude;
     horizontal = lbl_8034A044 * (lbl_8034A048 + sample);
-    bspline_value_1d(lbl_802B3238,9,3,&sample,progress);
+    bspline_value_1d(discovery_step_knots_b,9,3,&sample,progress);
     sample *= amplitude;
     vertical = lbl_8034A044 * (lbl_8034A048 + sample);
     child->x = horizontal;

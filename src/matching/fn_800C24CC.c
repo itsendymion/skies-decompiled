@@ -17,7 +17,7 @@ typedef struct EncounterFilesLoadFlags {
 
 extern EncounterFilesLoadState party_route;
 extern EncounterFilesLoadFlags event_flag_bits;
-extern char lbl_802B1300[];
+extern char encounter_file_strings[];
 extern char *field_directory;
 extern const float lbl_80348FF8;
 
@@ -40,7 +40,7 @@ extern void debug_print_compiled_out(const char *format, ...);
 void encounter_files_load(void) {
     char first[0x40];
     char second[0x40];
-    char *strings = lbl_802B1300;
+    char *strings = encounter_file_strings;
     EncounterFilesLoadState *state = &party_route;
 
     encounter_rates_block = 0;

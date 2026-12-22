@@ -1,25 +1,25 @@
 typedef unsigned short u16;
 
-extern u16 lbl_8030A2F4[18];
+extern u16 menu_repeat_timers[18];
 
 void menu_input_repeat_reset(void)
 {
-    lbl_8030A2F4[0] = 0;
-    lbl_8030A2F4[1] = 0;
-    lbl_8030A2F4[2] = 0;
-    lbl_8030A2F4[3] = 0;
-    lbl_8030A2F4[4] = 0;
-    lbl_8030A2F4[5] = 0;
-    lbl_8030A2F4[6] = 0;
-    lbl_8030A2F4[7] = 0;
-    lbl_8030A2F4[8] = 0;
-    lbl_8030A2F4[9] = 0;
-    lbl_8030A2F4[10] = 0;
-    lbl_8030A2F4[11] = 0;
-    lbl_8030A2F4[12] = 0;
-    lbl_8030A2F4[13] = 0;
-    lbl_8030A2F4[14] = 0;
-    lbl_8030A2F4[15] = 0;
-    lbl_8030A2F4[16] = 0;
-    lbl_8030A2F4[17] = 0;
+    menu_repeat_timers[0] = 0;
+    menu_repeat_timers[1] = 0;
+    menu_repeat_timers[2] = 0;
+    menu_repeat_timers[3] = 0;
+    menu_repeat_timers[4] = 0;
+    menu_repeat_timers[5] = 0;
+    menu_repeat_timers[6] = 0;
+    menu_repeat_timers[7] = 0;
+    menu_repeat_timers[8] = 0;
+    menu_repeat_timers[9] = 0;
+    menu_repeat_timers[10] = 0;
+    menu_repeat_timers[11] = 0;
+    menu_repeat_timers[12] = 0;
+    menu_repeat_timers[13] = 0;
+    menu_repeat_timers[14] = 0;
+    menu_repeat_timers[15] = 0;
+    menu_repeat_timers[16] = 0;
+    menu_repeat_timers[17] = 0;
 }

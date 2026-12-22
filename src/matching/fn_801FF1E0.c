@@ -1,4 +1,4 @@
-extern char lbl_802D4E18[];
+extern char script_cmd_kill_stub_message[];
 
 extern void debug_print_compiled_out(const char* format, ...);
 
@@ -7,6 +7,6 @@ extern void debug_print_compiled_out(const char* format, ...);
  * not consume the command word.
  */
 int script_cmd_kill_stub(void) {
-    debug_print_compiled_out(lbl_802D4E18);
+    debug_print_compiled_out(script_cmd_kill_stub_message);
     return 0;
 }

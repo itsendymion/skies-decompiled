@@ -29,10 +29,10 @@ typedef struct Packet {
     int mode;
     u16 flags;
 } Packet;
-extern Globals lbl_803082D0;
+extern Globals menu_resource_root;
 extern const Item0 weapon_records[];
 extern const Item5 ship_cannon_records[];
-extern const u16 lbl_802B6B00[],lbl_8034B808[4],lbl_802B6AF0[];
+extern const u16 weapon_icon_sprites[],cannon_icon_sprites[4],item_category_icon_sprites[];
 extern const float lbl_8034B9FC;
 extern int item_category(int);
 extern void *sprite_file_find_group(void *,int);
@@ -51,11 +51,11 @@ void menu_draw_item_icon(Context *context, float *xy, int id, int mode, int dx, 
     position[1] = xy[1] + (s16)dy;
     packet.alpha = alpha;
     packet.scale = context->scale;
-    packet.draw = lbl_803082D0.draw;
+    packet.draw = menu_resource_root.draw;
     packet.depth = lbl_8034B9FC + context->depth;
     packet.mode = mode;
     packet.flags = 13;
-    packet.resource = sprite_file_find_group(lbl_803082D0.resources,lbl_802B6B00[weapon_records[(s16)id].icon]);
+    packet.resource = sprite_file_find_group(menu_resource_root.resources,weapon_icon_sprites[weapon_records[(s16)id].icon]);
     menu_sprites_draw_list_at_state(&packet,position);
     break;
  case 5:
@@ -63,15 +63,15 @@ void menu_draw_item_icon(Context *context, float *xy, int id, int mode, int dx, 
     position[1] = xy[1] + (s16)dy;
     packet.alpha = alpha;
     packet.scale = context->scale;
-    packet.draw = lbl_803082D0.draw;
+    packet.draw = menu_resource_root.draw;
     packet.depth = lbl_8034B9FC + context->depth;
     packet.mode = mode;
     packet.flags = 13;
-    packet.resource = sprite_file_find_group(lbl_803082D0.resources,lbl_8034B808[ship_cannon_records[(s16)id-0x190].icon]);
+    packet.resource = sprite_file_find_group(menu_resource_root.resources,cannon_icon_sprites[ship_cannon_records[(s16)id-0x190].icon]);
     menu_sprites_draw_list_at_state(&packet,position);
     break;
  default:
-    menu_sprites_draw_list_state(sprite_file_find_group(lbl_803082D0.resources,lbl_802B6AF0[category]),lbl_803082D0.draw,1,xy[0] + (s16)dx,xy[1] + (s16)dy,lbl_8034B9FC + context->depth,alpha,context->scale);
+    menu_sprites_draw_list_state(sprite_file_find_group(menu_resource_root.resources,item_category_icon_sprites[category]),menu_resource_root.draw,1,xy[0] + (s16)dx,xy[1] + (s16)dy,lbl_8034B9FC + context->depth,alpha,context->scale);
     break;
  }
 }

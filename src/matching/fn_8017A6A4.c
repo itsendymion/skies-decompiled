@@ -16,7 +16,7 @@ typedef struct SettingsScreenRefreshOptionsState {
     u32 field_4C;
 } SettingsScreenRefreshOptionsState;
 
-extern Fn8017A6A4Callback lbl_802E9418[3];
+extern Fn8017A6A4Callback settings_option_available[3];
 extern SettingsScreenRefreshOptionsOwner *field_menu_root;
 extern void menu_record_set_five_flags(u32 *flags, s8 arg1, s8 arg2, s8 arg3, s8 arg4,
                         s8 arg5);
@@ -36,7 +36,7 @@ void settings_screen_refresh_options(void)
     i = 0;
     bit = 1;
     do {
-        if (lbl_802E9418[i]()) {
+        if (settings_option_available[i]()) {
             mask |= bit << i;
             if (index != -1) {
                 index = i;

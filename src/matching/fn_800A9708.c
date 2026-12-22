@@ -104,7 +104,7 @@ typedef struct ParticleBurstChildTaskTask {
     ParticleBurstChildTaskObject *object_24;
 } ParticleBurstChildTaskTask;
 
-extern Vec3 lbl_802B1018;
+extern Vec3 particle_burst_child_step_origin;
 extern const f32 lbl_80348DE0;
 extern const f32 lbl_80348DF0;
 extern const f32 lbl_80348E18;
@@ -215,7 +215,7 @@ void particle_burst_child_task(ParticleBurstChildTaskTask *task)
             }
         }
 
-        origin = lbl_802B1018;
+        origin = particle_burst_child_step_origin;
         work->offset_0C.y = work->velocity_24 * angle_cosine_16bit((s32)(lbl_80348E18 * (f32)work->phase_44)) + work->offset_0C.y;
         point_push_from_origin(&work->offset_0C, &origin, work->velocity_24 * angle_sine_16bit((s32)(lbl_80348E18 * (f32)work->phase_44)));
         work->velocity_24 += work->acceleration_2C;

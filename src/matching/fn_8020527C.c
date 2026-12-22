@@ -51,7 +51,7 @@ typedef struct ScalarInput {
 extern f32 lbl_8034C1E0;
 extern GlobalState field_script_state;
 extern ScalarInput script_camera_pull_back_vector;
-extern char lbl_802D5088[];
+extern char script_cmd_camera_pull_back_message[];
 
 extern f32 script_eval_expression(u8 **cursor);
 extern void *arena_allocate_counted_list0(s32 heap, u32 size);
@@ -89,7 +89,7 @@ s16 script_cmd_camera_pull_back(u32 flags, State *state)
         field_script_state.active_15CC = 1;
         interpolation = arena_allocate_counted_list0(1, 0x44);
         if (interpolation == 0) {
-            debug_print_compiled_out(lbl_802D5088);
+            debug_print_compiled_out(script_cmd_camera_pull_back_message);
         }
         state->interpolation_30 = interpolation;
         interpolation->field_00 = 0;

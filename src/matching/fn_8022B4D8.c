@@ -24,7 +24,7 @@ typedef enum StorageState2CardErrorText {
     FN8022B4D8_TEXT_INVALID = 0x7FFFFFFF
 } StorageState2CardErrorText;
 
-extern void *lbl_802F9238[];
+extern void *storage_messages[];
 extern StorageState2CardErrorController *pad_record_table[];
 
 extern s32 memory_card_poll_both_slots(void *arg0);
@@ -58,37 +58,37 @@ void storage_state2_card_error(StorageState2CardErrorDescriptor *descriptor) {
 
     switch (descriptor->input_state_0C) {
     case 3:
-        text_queue_at_position(0x18, 0xf8, lbl_802F9238[3 + descriptor->field_10]);
+        text_queue_at_position(0x18, 0xf8, storage_messages[3 + descriptor->field_10]);
         y = 0x140;
         break;
     case 4:
-        text_queue_at_position(0x18, 0xf8, lbl_802F9238[5 + descriptor->field_10]);
+        text_queue_at_position(0x18, 0xf8, storage_messages[5 + descriptor->field_10]);
         y = 0x140;
         break;
     case 5:
-        text_queue_at_position(0x18, 0xf8, lbl_802F9238[7 + descriptor->field_10]);
+        text_queue_at_position(0x18, 0xf8, storage_messages[7 + descriptor->field_10]);
         y = 0x140;
         break;
     case 6:
-        text_queue_at_position(0x18, 0x98, lbl_802F9238[9 + descriptor->field_10]);
+        text_queue_at_position(0x18, 0x98, storage_messages[9 + descriptor->field_10]);
         y = 0xe0;
         break;
     default:
-        text_queue_at_position(0x18, 0xf8, lbl_802F9238[2]);
+        text_queue_at_position(0x18, 0xf8, storage_messages[2]);
         y = 0x128;
         break;
     }
 
-    text_queue_at_position(0x18, y, lbl_802F9238[0xe]);
+    text_queue_at_position(0x18, y, storage_messages[0xe]);
     y += 0x48;
 
     if (descriptor->input_state_0C == 6) {
-        text_queue_at_position(0x18, y, lbl_802F9238[0xd]);
+        text_queue_at_position(0x18, y, storage_messages[0xd]);
         y += 0x48;
     }
 
     text_queue_at_position(0x18, y,
-                lbl_802F9238[descriptor->input_state_0C == 1
+                storage_messages[descriptor->input_state_0C == 1
                                  ? FN8022B4D8_TEXT_INPUT_1
                                  : FN8022B4D8_TEXT_DEFAULT]);
 }

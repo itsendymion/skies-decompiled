@@ -21,7 +21,7 @@ typedef struct CardScreenInputStepGlobal {
 
 extern CardScreenInputStepGlobal menu_screen_table;
 extern CardScreenInputStepOwner *field_menu_root;
-extern void *lbl_80347154;
+extern void *menu_pad_index;
 
 extern void *crew_member_description(s8 value);
 extern void field_menu_set_help_text(void *value);
@@ -48,14 +48,14 @@ int card_screen_input_step(void)
         member_window_page_task();
         break;
     default:
-        if (menu_input_fires(lbl_80347154, 5) != 0) {
+        if (menu_input_fires(menu_pad_index, 5) != 0) {
             *(s32 *)(state + 8) = *(s32 *)(state + 4);
             *(s32 *)(state + 4) = menu_mask_next_enabled(*(u32 *)(state + 0xC), 1, *(s32 *)(state + 4), 0, 0x18);
             if (*(s32 *)(state + 4) != *(s32 *)(state + 8)) {
                 goto redraw;
             }
             break;
-        } else if (menu_input_fires(lbl_80347154, 4) != 0) {
+        } else if (menu_input_fires(menu_pad_index, 4) != 0) {
             *(s32 *)(state + 8) = *(s32 *)(state + 4);
             *(s32 *)(state + 4) = menu_mask_next_enabled(*(u32 *)(state + 0xC), -1, *(s32 *)(state + 4), 0, 0x18);
             if (*(s32 *)(state + 4) != *(s32 *)(state + 8)) {
@@ -63,7 +63,7 @@ int card_screen_input_step(void)
             }
             break;
         } else {
-            if (menu_input_fires(lbl_80347154, 2) != 0) {
+            if (menu_input_fires(menu_pad_index, 2) != 0) {
                 record = *(u8 **)(menu_screen_table.entries[*(s32 *)(state + 4) + 0x85]->payload_24 + 0xBC);
                 if (flag_425_test((s8)*(s32 *)(record + 0x10)) != 0) {
                     break;
@@ -71,14 +71,14 @@ int card_screen_input_step(void)
                 field_menu_resolve_resource_slot(2);
                 return 1;
             }
-            if (menu_input_fires(lbl_80347154, 1) != 0) {
+            if (menu_input_fires(menu_pad_index, 1) != 0) {
                 field_menu_resolve_resource_slot(5);
                 return -1;
             }
-            if (menu_input_fires(lbl_80347154, 0x11) != 0) {
+            if (menu_input_fires(menu_pad_index, 0x11) != 0) {
                 *(s32 *)(state + 0x48) = *(s32 *)(state + 0x44);
                 *(s32 *)(state + 0x44) = menu_mask_next_enabled(*(u32 *)(state + 0x4C), -1, *(s32 *)(state + 0x44), 0, 0x18);
-            } else if (menu_input_fires(lbl_80347154, 0x10) != 0) {
+            } else if (menu_input_fires(menu_pad_index, 0x10) != 0) {
                 *(s32 *)(state + 0x48) = *(s32 *)(state + 0x44);
                 *(s32 *)(state + 0x44) = menu_mask_next_enabled(*(u32 *)(state + 0x4C), 1, *(s32 *)(state + 0x44), 0, 0x18);
             } else {

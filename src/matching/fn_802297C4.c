@@ -109,7 +109,7 @@ typedef struct TitleDrawCycleSceneRoot {
     TitleDrawCycleSceneEntryTable *table_358;
 } TitleDrawCycleSceneRoot;
 
-extern TitleDrawCycleSceneRoot *lbl_8034784C;
+extern TitleDrawCycleSceneRoot *title_screen_root;
 extern TitleDrawCycleSceneCamera camera_view;
 extern const f32 lbl_8034C640;
 
@@ -164,7 +164,7 @@ void title_draw_cycle_scene(void)
     s32 i;
     s32 offset;
 
-    title_day_night_cycle(lbl_8034784C);
+    title_day_night_cycle(title_screen_root);
     chunk_cpu_set_control_flags(0xB28);
     camera_view.origin_00.x = 0.0f;
     camera_view.origin_00.y = -15.63f;
@@ -178,17 +178,17 @@ void title_draw_cycle_scene(void)
         render_matrix_push();
         light_bank1_to_view_space();
         light_bank2_to_view_space();
-        entry = &lbl_8034784C->table_358->entries_04[lbl_8034784C->kinds_0F8[i]];
+        entry = &title_screen_root->table_358->entries_04[title_screen_root->kinds_0F8[i]];
         texture = entry->holder_14->model_04->texture_08;
         mesh_data = entry->holder_14->model_04->mesh_00->data_08;
         render_camera_clear_view_slot();
         render_matrix_translate(0, entry->position_44.x, entry->position_44.y, entry->position_44.z + lbl_8034C640);
         render_texture_select_list(texture);
-        if (i == lbl_8034784C->selected_0F6) {
+        if (i == title_screen_root->selected_0F6) {
             chunk_cpu_set_forced_strip_flags(-1, 0x900);
             render_set_blend_side(0, 10);
             render_set_blend_side(1, 10);
-            lit.r = lbl_8034784C->fade_100;
+            lit.r = title_screen_root->fade_100;
             chunk_cpu_set_four_values(&lit);
         } else {
             chunk_cpu_set_forced_strip_flags(-0x801, 0x100);
@@ -204,26 +204,26 @@ void title_draw_cycle_scene(void)
     chunk_cpu_set_four_values(&base);
     render_set_blend_side(0, 8);
     render_set_blend_side(1, 6);
-    lbl_8034784C->placements_040[0].position_0C.z += 1.0f;
-    lbl_8034784C->placements_040[1].position_0C.z += 1.0f;
-    lbl_8034784C->placements_040[2].position_0C.z += 1.0f;
+    title_screen_root->placements_040[0].position_0C.z += 1.0f;
+    title_screen_root->placements_040[1].position_0C.z += 1.0f;
+    title_screen_root->placements_040[2].position_0C.z += 1.0f;
     if (disc_error_read_latch() != 0) {
-        lbl_8034784C->placements_040[0].position_0C.z = -700.0f;
-        lbl_8034784C->placements_040[1].position_0C.z = -3100.0f;
-        lbl_8034784C->placements_040[2].position_0C.z = -5500.0f;
+        title_screen_root->placements_040[0].position_0C.z = -700.0f;
+        title_screen_root->placements_040[1].position_0C.z = -3100.0f;
+        title_screen_root->placements_040[2].position_0C.z = -5500.0f;
         disc_error_clear_latch();
     }
-    tweens = &lbl_8034784C->tweens_2B8;
+    tweens = &title_screen_root->tweens_2B8;
     stepped_values_advance_four(&tweens->vector);
-    lbl_8034784C->lift_0D8 = tweens->vector.current[0];
-    lbl_8034784C->target_0DC.x = tweens->vector.current[1];
-    lbl_8034784C->target_0DC.y = tweens->vector.current[2];
-    lbl_8034784C->target_0DC.z = tweens->vector.current[3];
+    title_screen_root->lift_0D8 = tweens->vector.current[0];
+    title_screen_root->target_0DC.x = tweens->vector.current[1];
+    title_screen_root->target_0DC.y = tweens->vector.current[2];
+    title_screen_root->target_0DC.z = tweens->vector.current[3];
     stepped_values_advance_four(&tweens->scalar);
-    lbl_8034784C->zoom_0D4 = tweens->scalar.current;
-    simple_light2_set_direction(lbl_8034784C->eye_0C8.x, lbl_8034784C->eye_0C8.y, lbl_8034784C->eye_0C8.z);
-    simple_light2_set_gains(lbl_8034784C->zoom_0D4, lbl_8034784C->lift_0D8);
-    simple_light2_set_colour(lbl_8034784C->target_0DC.x, lbl_8034784C->target_0DC.y, lbl_8034784C->target_0DC.z);
+    title_screen_root->zoom_0D4 = tweens->scalar.current;
+    simple_light2_set_direction(title_screen_root->eye_0C8.x, title_screen_root->eye_0C8.y, title_screen_root->eye_0C8.z);
+    simple_light2_set_gains(title_screen_root->zoom_0D4, title_screen_root->lift_0D8);
+    simple_light2_set_colour(title_screen_root->target_0DC.x, title_screen_root->target_0DC.y, title_screen_root->target_0DC.z);
     camera_view.origin_00.x = 0.0f;
     camera_view.origin_00.y = -113.63f;
     camera_view.origin_00.z = 376.51f;
@@ -237,13 +237,13 @@ void title_draw_cycle_scene(void)
     render_matrix_push();
     light_bank1_to_view_space();
     light_bank2_to_view_space();
-    entries = lbl_8034784C->table_358->entries_04;
+    entries = title_screen_root->table_358->entries_04;
     for (i = 0; i < 3; i++) {
         render_camera_clear_view_slot();
-        render_matrix_translate(0, lbl_8034784C->placements_040[i].position_0C.x, lbl_8034784C->placements_040[i].position_0C.y,
-                    lbl_8034784C->placements_040[i].position_0C.z);
-        render_matrix_rotate_zyx(0, (s32)lbl_8034784C->placements_040[i].rotation_00.x, (s32)lbl_8034784C->placements_040[i].rotation_00.y,
-                    (s32)lbl_8034784C->placements_040[i].rotation_00.z);
+        render_matrix_translate(0, title_screen_root->placements_040[i].position_0C.x, title_screen_root->placements_040[i].position_0C.y,
+                    title_screen_root->placements_040[i].position_0C.z);
+        render_matrix_rotate_zyx(0, (s32)title_screen_root->placements_040[i].rotation_00.x, (s32)title_screen_root->placements_040[i].rotation_00.y,
+                    (s32)title_screen_root->placements_040[i].rotation_00.z);
         render_matrix_scale(0, 1.0f, 1.0f, 1.0f);
         data = entries->holder_14->model_04->mesh_00->data_08;
         render_texture_select_list(entries->holder_14->model_04->texture_08);

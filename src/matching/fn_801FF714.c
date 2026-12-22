@@ -41,8 +41,8 @@ typedef struct ScriptCmdQueueType9Tag2FlaggedGlobal {
 } ScriptCmdQueueType9Tag2FlaggedGlobal;
 
 extern const f32 lbl_8034C1E0;
-extern char lbl_802D4E34[];
-extern char lbl_802D4E50[];
+extern char script_cmd_queue_type9_tag2_message1[];
+extern char script_cmd_queue_type9_tag2_message2[];
 extern ScriptCmdQueueType9Tag2FlaggedGlobal field_script_state;
 
 extern f32 script_eval_expression(u8 **cursor);
@@ -73,7 +73,7 @@ s32 script_cmd_queue_type9_tag2_flagged(u32 flags, ScriptCmdQueueType9Tag2Flagge
         while (index < count) {
             block = arena_allocate_counted_list0(1, 0x44);
             if (block == 0) {
-                debug_print_compiled_out(lbl_802D4E34, index);
+                debug_print_compiled_out(script_cmd_queue_type9_tag2_message1, index);
             }
             state->block = block;
             block->state = 0;
@@ -105,7 +105,7 @@ s32 script_cmd_queue_type9_tag2_flagged(u32 flags, ScriptCmdQueueType9Tag2Flagge
                                         state->handle_arg2, state->handle_arg3);
             state->retry_count++;
             if (state->retry_count == 5) {
-                debug_print_compiled_out(lbl_802D4E50);
+                debug_print_compiled_out(script_cmd_queue_type9_tag2_message2);
             }
         } else if (block->state == 2) {
             return 0;

@@ -47,8 +47,8 @@ typedef struct Screen {
     Text **texts_28;
 } Screen;
 
-extern void *lbl_80347628;
-extern f32 lbl_80302A00[7];
+extern void *battle_menu_sprites;
+extern f32 battle_wheel_angles[7];
 extern s32 battle_party_left_to_act;
 extern s32 current_battle_phase;
 extern s32 battle_wheel_title_state;
@@ -112,7 +112,7 @@ extern void render_matrix_set_identity(Mtx44 matrix);
 extern void render_matrix_rotate_about_axis(Mtx44 matrix, Vec3f *axis, s32 angle);
 extern void render_matrix_transform_point(Mtx44 matrix, Vec3f *input, Vec3f *output);
 
-#define LOAD_TEXT(id) sprite_copy_draw_context_head(sprite_file_find_group(lbl_80347628, (id)))
+#define LOAD_TEXT(id) sprite_copy_draw_context_head(sprite_file_find_group(battle_menu_sprites, (id)))
 #define MENU (*screen->menu_24)
 
 void battle_wheel_menu_task(Screen *screen)
@@ -163,7 +163,7 @@ void battle_wheel_menu_task(Screen *screen)
         screen->texts_28[19] = LOAD_TEXT(0x09);
         screen->texts_28[20] = LOAD_TEXT(0x1D);
         screen->texts_28[21] = LOAD_TEXT(0x1E);
-        title_text_radial_layout(screen->texts_28, MENU->count_04, lbl_80302A00);
+        title_text_radial_layout(screen->texts_28, MENU->count_04, battle_wheel_angles);
         battle_wheel_turn_direction = 0;
         battle_wheel_turn_frames = 0;
         battle_wheel_turn_from = 0;
@@ -199,7 +199,7 @@ void battle_wheel_menu_task(Screen *screen)
         }
         battle_wheel_rebuild_step++;
         title_text_rebuild_for_mode(screen->texts_28, MENU->count_04, battle_wheel_rebuild_step);
-        title_text_radial_layout(screen->texts_28, MENU->count_04, lbl_80302A00);
+        title_text_radial_layout(screen->texts_28, MENU->count_04, battle_wheel_angles);
         if (battle_wheel_rebuild_step == 2) {
             for (i = 0; i < 7; i++) {
                 sprite_arena_release(screen->texts_28[i]);
@@ -216,7 +216,7 @@ void battle_wheel_menu_task(Screen *screen)
             } else {
                 screen->texts_28[6] = LOAD_TEXT(0x10);
             }
-            title_text_radial_layout(screen->texts_28, MENU->count_04, lbl_80302A00);
+            title_text_radial_layout(screen->texts_28, MENU->count_04, battle_wheel_angles);
             screen->phase_19 = 4;
         }
         break;
@@ -247,13 +247,13 @@ void battle_wheel_menu_task(Screen *screen)
                     }
                 }
                 title_text_rebuild_for_mode(screen->texts_28, MENU->count_04, battle_wheel_rebuild_step);
-                title_text_radial_layout(screen->texts_28, MENU->count_04, lbl_80302A00);
+                title_text_radial_layout(screen->texts_28, MENU->count_04, battle_wheel_angles);
                 for (i = 0; i < 7; i++) {
                     text = screen->texts_28[i];
                     if (MENU->flags_00[i] == 0) {
-                        sprite_group_emit_battle_menu(text, 0, 0, lbl_803483D0 * (f32)i + lbl_803483B0, lbl_80302A00[i], lbl_80348368, lbl_80348360);
+                        sprite_group_emit_battle_menu(text, 0, 0, lbl_803483D0 * (f32)i + lbl_803483B0, battle_wheel_angles[i], lbl_80348368, lbl_80348360);
                     } else {
-                        sprite_group_emit_battle_menu(text, 0, 0, lbl_803483D0 * (f32)i + lbl_803483B0, lbl_80302A00[i], lbl_80348360, lbl_80348360);
+                        sprite_group_emit_battle_menu(text, 0, 0, lbl_803483D0 * (f32)i + lbl_803483B0, battle_wheel_angles[i], lbl_80348360, lbl_80348360);
                     }
                 }
                 sprite_group_emit_battle_menu(screen->texts_28[20], 0, 0, lbl_80348408, lbl_80348340, lbl_80348360, lbl_80348360);
@@ -296,13 +296,13 @@ void battle_wheel_menu_task(Screen *screen)
                 }
                 direction = battle_wheel_turn_direction;
                 angle = battle_wheel_angle += lbl_80348418 * (f32)direction;
-                lbl_80302A00[0] = (f32)(s32)(lbl_8034841C * (angle + lbl_80348420));
-                lbl_80302A00[1] = (f32)(s32)(lbl_8034841C * (angle + lbl_80348424));
-                lbl_80302A00[2] = (f32)(s32)(lbl_8034841C * (angle + lbl_80348428));
-                lbl_80302A00[3] = (f32)(s32)(lbl_8034841C * (angle + lbl_8034842C));
-                lbl_80302A00[4] = (f32)(s32)(lbl_8034841C * (angle + lbl_80348430));
-                lbl_80302A00[5] = (f32)(s32)(lbl_8034841C * (angle + lbl_80348434));
-                lbl_80302A00[6] = (f32)(s32)(lbl_8034841C * (angle + lbl_80348438));
+                battle_wheel_angles[0] = (f32)(s32)(lbl_8034841C * (angle + lbl_80348420));
+                battle_wheel_angles[1] = (f32)(s32)(lbl_8034841C * (angle + lbl_80348424));
+                battle_wheel_angles[2] = (f32)(s32)(lbl_8034841C * (angle + lbl_80348428));
+                battle_wheel_angles[3] = (f32)(s32)(lbl_8034841C * (angle + lbl_8034842C));
+                battle_wheel_angles[4] = (f32)(s32)(lbl_8034841C * (angle + lbl_80348430));
+                battle_wheel_angles[5] = (f32)(s32)(lbl_8034841C * (angle + lbl_80348434));
+                battle_wheel_angles[6] = (f32)(s32)(lbl_8034841C * (angle + lbl_80348438));
                 if (lbl_803483A4 + angle <= lbl_8034843C || lbl_80348340 <= angle - lbl_803483A4) {
                     if ((s32)angle == 0) {
                         battle_wheel_angle = lbl_80348340;
@@ -353,9 +353,9 @@ void battle_wheel_menu_task(Screen *screen)
             for (i = 0; i < 7; i++) {
                 text = screen->texts_28[i];
                 if (MENU->flags_00[i] == 0) {
-                    sprite_group_emit_battle_menu(text, 0, 0, lbl_803483D0 * (f32)i + lbl_803483B0, lbl_80302A00[i], lbl_80348368, lbl_80348360);
+                    sprite_group_emit_battle_menu(text, 0, 0, lbl_803483D0 * (f32)i + lbl_803483B0, battle_wheel_angles[i], lbl_80348368, lbl_80348360);
                 } else {
-                    sprite_group_emit_battle_menu(text, 0, 0, lbl_803483D0 * (f32)i + lbl_803483B0, lbl_80302A00[i], lbl_80348360, lbl_80348360);
+                    sprite_group_emit_battle_menu(text, 0, 0, lbl_803483D0 * (f32)i + lbl_803483B0, battle_wheel_angles[i], lbl_80348360, lbl_80348360);
                 }
             }
             text = screen->texts_28[20];

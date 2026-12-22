@@ -21,8 +21,8 @@ typedef struct FileRequestQueueReadWithCallbackNode {
     struct FileRequestQueueReadWithCallbackNode *next_30;
 } FileRequestQueueReadWithCallbackNode;
 
-extern const char lbl_802C4180[];
-extern const char lbl_802C41A8[];
+extern const char file_request_queue_read_message1[];
+extern const char file_request_queue_read_message2[];
 extern FileRequestQueueReadWithCallbackNode *file_request_queue;
 
 extern size_t strlen(const char *str);
@@ -43,7 +43,7 @@ FileRequestQueueReadWithCallbackOwner *file_request_queue_read_with_callback(con
 
     owner = arena_allocate_list2(strlen(path) + 9);
     if (owner == 0) {
-        debug_print_compiled_out(lbl_802C41A8, path);
+        debug_print_compiled_out(file_request_queue_read_message2, path);
     }
 
     owner->path_00 = (char *)(owner + 1);
@@ -52,7 +52,7 @@ FileRequestQueueReadWithCallbackOwner *file_request_queue_read_with_callback(con
 
     node = arena_allocate_list2(0x34);
     if (node == 0) {
-        debug_print_compiled_out(lbl_802C4180);
+        debug_print_compiled_out(file_request_queue_read_message1);
     }
 
     node->field_00 = 0;

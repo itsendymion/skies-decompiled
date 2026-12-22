@@ -66,7 +66,7 @@ extern s16 battle_menu_tab_frame_x;
 extern s16 battle_menu_cursor_y;
 extern s16 battle_menu_cursor_x;
 extern s32 battle_selected_slot;
-extern void *lbl_80347628;
+extern void *battle_menu_sprites;
 extern u8 game_progress[];
 
 
@@ -96,22 +96,22 @@ void battle_menu_draw_window(BattleMenuDrawWindowTask *task)
             task->icons_28[1] = 0;
             switch (battle_menu_row_count) {
             case 1:
-                task->icons_28[1] = sprite_copy_draw_context_head(sprite_file_find_group(lbl_80347628, 0x2D));
+                task->icons_28[1] = sprite_copy_draw_context_head(sprite_file_find_group(battle_menu_sprites, 0x2D));
                 break;
             case 2:
-                task->icons_28[1] = sprite_copy_draw_context_head(sprite_file_find_group(lbl_80347628, 0x2E));
+                task->icons_28[1] = sprite_copy_draw_context_head(sprite_file_find_group(battle_menu_sprites, 0x2E));
                 break;
             case 3:
-                task->icons_28[1] = sprite_copy_draw_context_head(sprite_file_find_group(lbl_80347628, 0x2F));
+                task->icons_28[1] = sprite_copy_draw_context_head(sprite_file_find_group(battle_menu_sprites, 0x2F));
                 break;
             case 4:
-                task->icons_28[1] = sprite_copy_draw_context_head(sprite_file_find_group(lbl_80347628, 0x30));
+                task->icons_28[1] = sprite_copy_draw_context_head(sprite_file_find_group(battle_menu_sprites, 0x30));
                 break;
             case 5:
-                task->icons_28[1] = sprite_copy_draw_context_head(sprite_file_find_group(lbl_80347628, 0x31));
+                task->icons_28[1] = sprite_copy_draw_context_head(sprite_file_find_group(battle_menu_sprites, 0x31));
                 break;
             default:
-                task->icons_28[1] = sprite_copy_draw_context_head(sprite_file_find_group(lbl_80347628, 0x31));
+                task->icons_28[1] = sprite_copy_draw_context_head(sprite_file_find_group(battle_menu_sprites, 0x31));
                 break;
             }
             sprite_group_emit_battle_menu(task->icons_28[1], 0, 0, 0.001f * (f32)battle_menu_loop_index + -1.199f,
@@ -131,8 +131,8 @@ void battle_menu_draw_window(BattleMenuDrawWindowTask *task)
     case 13:
     case 14:
     default:
-        frame = sprite_file_find_group(lbl_80347628, 0x22);
-        icon = sprite_file_find_group(lbl_80347628, 0x21);
+        frame = sprite_file_find_group(battle_menu_sprites, 0x22);
+        icon = sprite_file_find_group(battle_menu_sprites, 0x21);
         switch (task->work_24->page_00->kind_01) {
         case 4:
             icon->anim_04->color_14 = 0xC8400000;
@@ -215,26 +215,26 @@ void battle_menu_draw_window(BattleMenuDrawWindowTask *task)
             case 14:
                 switch ((s8)game_progress[battle_selected_slot + 0x328]) {
                 case 0:
-                    badge = sprite_file_find_group(lbl_80347628, 0x45);
+                    badge = sprite_file_find_group(battle_menu_sprites, 0x45);
                     break;
                 case 1:
-                    badge = sprite_file_find_group(lbl_80347628, 0x46);
+                    badge = sprite_file_find_group(battle_menu_sprites, 0x46);
                     break;
                 case 2:
-                    badge = sprite_file_find_group(lbl_80347628, 0x47);
+                    badge = sprite_file_find_group(battle_menu_sprites, 0x47);
                     break;
                 case 3:
-                    badge = sprite_file_find_group(lbl_80347628, 0x48);
+                    badge = sprite_file_find_group(battle_menu_sprites, 0x48);
                     break;
                 case 4:
-                    badge = sprite_file_find_group(lbl_80347628, 0x49);
+                    badge = sprite_file_find_group(battle_menu_sprites, 0x49);
                     break;
                 case 5:
-                    badge = sprite_file_find_group(lbl_80347628, 0x4A);
+                    badge = sprite_file_find_group(battle_menu_sprites, 0x4A);
                     break;
                 case -1:
                 case 6:
-                    badge = sprite_file_find_group(lbl_80347628, 0x45);
+                    badge = sprite_file_find_group(battle_menu_sprites, 0x45);
                     break;
                 }
                 sprite_arena_release(task->icons_28[2]);
@@ -262,11 +262,11 @@ void battle_menu_draw_window(BattleMenuDrawWindowTask *task)
         case 7:
         case 8:
             if (battle_menu_window_frames > 1) {
-                icon = sprite_file_find_group(lbl_80347628, 0x5C);
+                icon = sprite_file_find_group(battle_menu_sprites, 0x5C);
                 icon->x_14 = (f32)(battle_menu_tab_frame_x + battle_menu_tab_column * 0x30);
                 icon->y_18 = (f32)battle_menu_tab_frame_y;
                 sprite_group_emit_battle_menu(icon, 0, 0, -1.09f, 0.0f, 1.0f, 1.0f);
-                icon = sprite_file_find_group(lbl_80347628, 0x5D);
+                icon = sprite_file_find_group(battle_menu_sprites, 0x5D);
                 icon->x_14 = (f32)(battle_menu_tab_highlight_x + battle_menu_tab_column * 0x30);
                 icon->y_18 = (f32)battle_menu_tab_highlight_y;
                 sprite_group_emit_battle_menu(icon, 0, 1, -1.07f, 0.0f, 1.0f, battle_menu_highlight_blink);
@@ -279,11 +279,11 @@ void battle_menu_draw_window(BattleMenuDrawWindowTask *task)
         case 13:
         case 14:
             if (task->work_24->page_00->cursor_03 == -1) {
-                icon = sprite_file_find_group(lbl_80347628, 0x5C);
+                icon = sprite_file_find_group(battle_menu_sprites, 0x5C);
                 icon->x_14 = (f32)(battle_menu_tab_frame_x + battle_menu_tab_column * 0x30);
                 icon->y_18 = (f32)battle_menu_tab_frame_y;
                 sprite_group_emit_battle_menu(icon, 0, 0, -1.09f, 0.0f, 1.0f, 1.0f);
-                icon = sprite_file_find_group(lbl_80347628, 0x5D);
+                icon = sprite_file_find_group(battle_menu_sprites, 0x5D);
                 icon->x_14 = (f32)(battle_menu_tab_highlight_x + battle_menu_tab_column * 0x30);
                 icon->y_18 = (f32)battle_menu_tab_highlight_y;
                 sprite_group_emit_battle_menu(icon, 0, 1, -1.07f, 0.0f, 1.0f, battle_menu_highlight_blink);
@@ -298,16 +298,16 @@ void battle_menu_draw_window(BattleMenuDrawWindowTask *task)
     }
 
     if (task->work_24->page_00->cursor_03 != -1) {
-        icon = sprite_file_find_group(lbl_80347628, 0x5E);
+        icon = sprite_file_find_group(battle_menu_sprites, 0x5E);
         icon->x_14 = (f32)battle_menu_cursor_x;
         icon->y_18 = (f32)(battle_menu_cursor_y + task->work_24->page_00->cursor_03 * 0x18);
         sprite_group_emit_battle_menu(icon, 0, 1, -1.09f, 0.0f, 1.0f, 1.0f);
         if (task->work_24->page_00->page_count_05 > 1) {
-            icon = sprite_file_find_group(lbl_80347628, 0x3A);
+            icon = sprite_file_find_group(battle_menu_sprites, 0x3A);
             sprite_group_emit_battle_menu(icon, 0, 0, -1.09f, 0.0f, 1.0f, 1.0f);
-            icon = sprite_file_find_group(lbl_80347628, 0x3C);
+            icon = sprite_file_find_group(battle_menu_sprites, 0x3C);
             sprite_group_emit_battle_menu(icon, 0, 1, -1.08f, 0.0f, 1.0f, 1.0f);
-            icon = sprite_file_find_group(lbl_80347628, 0x3D);
+            icon = sprite_file_find_group(battle_menu_sprites, 0x3D);
             sprite_group_emit_battle_menu(icon, 0, 1, -1.07f, 0.0f, 1.0f, battle_menu_highlight_blink);
         }
     }
@@ -318,9 +318,9 @@ void battle_menu_draw_window(BattleMenuDrawWindowTask *task)
 
         cursor = task->icons_28[0];
         if (task->work_24->page_00->cursor_03 > 2) {
-            cursor->y_18 = -108.0f + ((BattleMenuDrawWindowIcon *)sprite_file_find_group(lbl_80347628, 0x3B))->y_18;
+            cursor->y_18 = -108.0f + ((BattleMenuDrawWindowIcon *)sprite_file_find_group(battle_menu_sprites, 0x3B))->y_18;
         } else {
-            cursor->y_18 = ((BattleMenuDrawWindowIcon *)sprite_file_find_group(lbl_80347628, 0x3B))->y_18;
+            cursor->y_18 = ((BattleMenuDrawWindowIcon *)sprite_file_find_group(battle_menu_sprites, 0x3B))->y_18;
         }
         sprite_group_emit_battle_menu(cursor, 0, 0, -1.0500001f, 0.0f, 1.0f, 1.0f);
         text_scale = text_style_get_depth();

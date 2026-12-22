@@ -22,7 +22,7 @@ typedef struct BattleCommandIsOfferedObj {
     BattleCommandIsOfferedState *state;
 } BattleCommandIsOfferedObj;
 
-extern void *lbl_80347394;
+extern void *battle_debug_root;
 extern s32 current_battle_phase;
 __declspec(section ".sdata2") extern const f32 lbl_80348070;
 
@@ -54,7 +54,7 @@ s32 battle_command_is_offered(s32 action, BattleCommandIsOfferedObj *obj) {
         case 0x30004:
             return 1;
         case 0x3000e:
-            if (lbl_80347394 != 0) {
+            if (battle_debug_root != 0) {
                 return 1;
             }
             if (battle_slot_status_bits(actor->player_id, 0x800) != 0) {

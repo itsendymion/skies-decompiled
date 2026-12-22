@@ -25,7 +25,7 @@ typedef struct RoutePageStepCursorGlobal {
 
 extern RoutePageStepCursorGlobal menu_screen_table;
 extern RoutePageStepCursorOwner *field_menu_root;
-extern void *lbl_80347154;
+extern void *menu_pad_index;
 
 extern int menu_input_fires(void *manager, int slot);
 extern int menu_mask_next_enabled(u32 mask, int step, int value, int minimum, int maximum);
@@ -38,26 +38,26 @@ int route_page_step_cursor(void)
     u8 *ui_record;
     RoutePageStepCursorRecord *record = field_menu_root->slot_24[0];
 
-    if (menu_input_fires(lbl_80347154, 5) != 0) {
+    if (menu_input_fires(menu_pad_index, 5) != 0) {
         record->field_08 = record->field_04;
         record->field_04 = menu_mask_next_enabled(record->field_0C, 1,
                                        record->field_04, 0, 7);
         goto dispatch;
     }
 
-    if (menu_input_fires(lbl_80347154, 4) != 0) {
+    if (menu_input_fires(menu_pad_index, 4) != 0) {
         record->field_08 = record->field_04;
         record->field_04 = menu_mask_next_enabled(record->field_0C, -1,
                                        record->field_04, 0, 7);
         goto dispatch;
     }
 
-    if (menu_input_fires(lbl_80347154, 2) != 0) {
+    if (menu_input_fires(menu_pad_index, 2) != 0) {
         field_menu_resolve_resource_slot(2);
         return 1;
     }
 
-    if (menu_input_fires(lbl_80347154, 1) != 0) {
+    if (menu_input_fires(menu_pad_index, 1) != 0) {
         field_menu_resolve_resource_slot(5);
         return -1;
     }

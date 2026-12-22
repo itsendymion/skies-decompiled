@@ -50,7 +50,7 @@ typedef struct BattleCharacterSwapTexturePlayer {
 } BattleCharacterSwapTexturePlayer;
 
 extern BattleCharacterSwapTexturePlayer *battle_members[];
-extern void *lbl_80347394;
+extern void *battle_debug_root;
 
 extern s8 battle_actor_classify_state_record(BattleCharacterSwapTextureState *state);
 extern void battle_texture_list_copy_entry(BattleCharacterSwapTextureTable *dst, u16 dst_index, BattleCharacterSwapTextureTable *src, u16 src_index);
@@ -115,7 +115,7 @@ void battle_character_swap_texture(BattleCharacterSwapTextureObject *object, s16
     } else {
         slot = value;
     }
-    if (lbl_80347394 == 0) {
+    if (battle_debug_root == 0) {
         if (state->id_00 < 12) {
             locked = battle_members[state->id_00]->flags_1C & 0x800;
         } else {

@@ -99,8 +99,8 @@ extern char lbl_802B14FC[];
 extern char lbl_802B1508[];
 extern char lbl_802B1514[];
 extern char lbl_802B1520[];
-extern char lbl_802B1550[];
-extern char lbl_802B1568[];
+extern char field_ship_actor_setup_message1[];
+extern char field_ship_actor_setup_message2[];
 
 static f32 ship_push_velocity[3] = { 0.0f, 0.0f, 0.0f };
 static f32 ship_collision_offset[3] = { 0.0f, 0.0f, 0.0f };
@@ -182,7 +182,7 @@ s32 field_ship_actor_setup(FieldShipActorSetupTask *task) {
 
     index = script_byte_variables[6];
     if ((u32)index >= 17) {
-        debug_print_compiled_out(lbl_802B1550, index);
+        debug_print_compiled_out(field_ship_actor_setup_message1, index);
         return 0;
     }
     ship = &bridge_ship_records[index];
@@ -235,7 +235,7 @@ s32 field_ship_actor_setup(FieldShipActorSetupTask *task) {
     ship_barrier_distance = -1.0f;
     actor_entry_table_build(route);
     if (route->player_model_25C == 0) {
-        debug_print_compiled_out(lbl_802B1568);
+        debug_print_compiled_out(field_ship_actor_setup_message2);
     }
     route->field_248 = 0;
     worldmap_camera_view = 0;

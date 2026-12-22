@@ -47,8 +47,8 @@ extern const f32 lbl_8034B6B4;
 extern const f32 lbl_8034B710;
 extern const f32 lbl_8034B714;
 extern const f32 lbl_8034B750;
-extern char lbl_803082D0[];
-extern char lbl_802B4A28[];
+extern char menu_resource_root[];
+extern char save_three_item_box_sprites[];
 
 extern void panel_record_step(SaveDisplayDrawThreeItemBoxPayload28 *payload);
 extern void menu_sprites_draw_run(
@@ -82,8 +82,8 @@ void save_display_draw_three_item_box(SaveDisplayDrawThreeItemBoxObject *self) {
         panel_record_step(self->payload_28);
         payload = self->payload_28;
         menu_sprites_draw_run(
-            lbl_803082D0 + 8,
-            lbl_802B4A28,
+            menu_resource_root + 8,
+            save_three_item_box_sprites,
             (void *)3,
             payload->field_00,
             payload->field_34 * self->parent_08->payload_24->field_18,

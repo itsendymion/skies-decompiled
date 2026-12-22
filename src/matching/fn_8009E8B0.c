@@ -1,6 +1,6 @@
 typedef unsigned char u8;
 
-extern u8 lbl_802B0F0C[];
+extern u8 slot_list_allocate_message[];
 extern void *arena_allocate_counted_list0(int heap, unsigned int size);
 extern void debug_print_compiled_out(const char *format, ...);
 
@@ -14,7 +14,7 @@ void *slot_list_allocate(int count) {
         block = arena_allocate_counted_list0(1, count * 4 + 8);
         if (block == 0) {
             /* "Effect: Particle table get failed."; empty diagnostic. */
-            debug_print_compiled_out((const char *)lbl_802B0F0C);
+            debug_print_compiled_out((const char *)slot_list_allocate_message);
         }
         *(u8 **)block = block + 8;
     }

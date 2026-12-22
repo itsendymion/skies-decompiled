@@ -73,7 +73,7 @@ typedef struct ScriptCmdMoveKeyedPathHeightQuery {
 extern const f32 lbl_8034AA98;
 extern const f32 lbl_8034AA9C;
 extern const f32 lbl_8034AAA8;
-__declspec(section ".rodata") const Vec3i lbl_802B431C = {0, 0, 0};
+__declspec(section ".rodata") const Vec3i keyed_path_rotation_step = {0, 0, 0};
 
 extern s32 keyed_path_sample(void *resource, s16 frame, Vec3f *position);
 extern s32 ground_snap_point_surface_id(Vec3f *position);
@@ -215,7 +215,7 @@ s32 script_cmd_move_keyed_path(ScriptCmdMoveKeyedPathRoot *root, ScriptCmdMoveKe
             }
         }
 
-        rotation_step = lbl_802B431C;
+        rotation_step = keyed_path_rotation_step;
         duration = (s32)track->samples_20[sample_index].duration_18;
         if (duration == 0) {
             duration = 1;

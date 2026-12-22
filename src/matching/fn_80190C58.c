@@ -63,7 +63,7 @@ extern u8 menu_page_records[];
 extern void *field_menu_sprites3;
 extern const f32 lbl_8034B440;
 extern const f32 lbl_8034B444;
-extern char lbl_8034B448[2];
+extern char crew_stat_panel_draw_ship_part_preview_text[2];
 
 extern s32 equipment_page_selected_id(void);
 extern void field_menu_recompute_ship_stats(void);
@@ -173,25 +173,25 @@ void crew_stat_panel_draw_ship_part_preview(CrewStatPanelDrawShipPartPreviewPane
     if (color != 0xFF201008) {
         menu_draw_eight_digit_number(x + 139, y + 10, depth, values->first_04, color, 0);
     } else {
-        text_queue_at_position((f32)(x + 139), (f32)(y + 10), lbl_8034B448);
+        text_queue_at_position((f32)(x + 139), (f32)(y + 10), crew_stat_panel_draw_ship_part_preview_text);
     }
     color = field_menu_stat_comparison_colour(values->second_06, old.second);
     if (color != 0xFF201008) {
         menu_draw_eight_digit_number(x + 269, y + 10, depth, values->second_06, color, 0);
     } else {
-        text_queue_at_position((f32)(x + 269), (f32)(y + 10), lbl_8034B448);
+        text_queue_at_position((f32)(x + 269), (f32)(y + 10), crew_stat_panel_draw_ship_part_preview_text);
     }
     color = field_menu_stat_comparison_colour(values->third_1A, old.third);
     if (color != 0xFF201008) {
         menu_draw_eight_digit_number(x + 139, y + 34, depth, values->third_1A, color, 0);
     } else {
-        text_queue_at_position((f32)(x + 139), (f32)(y + 34), lbl_8034B448);
+        text_queue_at_position((f32)(x + 139), (f32)(y + 34), crew_stat_panel_draw_ship_part_preview_text);
     }
     color = field_menu_stat_comparison_colour(values->fourth_08, old.fourth);
     if (color != 0xFF201008) {
         menu_draw_eight_digit_number(x + 269, y + 34, depth, values->fourth_08, color, 0);
     } else {
-        text_queue_at_position((f32)(x + 269), (f32)(y + 34), lbl_8034B448);
+        text_queue_at_position((f32)(x + 269), (f32)(y + 34), crew_stat_panel_draw_ship_part_preview_text);
     }
     text_colour_stack_pop(1);
     text_style_set_depth(saved);

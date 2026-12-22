@@ -94,7 +94,7 @@ struct Object {
 
 /*
  * Initial values for this function's local vectors. The compiler addresses
- * them from the unit's shared .rodata base (lbl_802B0FD0), so the images of
+ * them from the unit's shared .rodata base (particle_vector_constants), so the images of
  * the unit's other functions precede them.
  */
 typedef struct ModelEffectPlaceParticleConstants {
@@ -108,7 +108,7 @@ typedef struct ModelEffectPlaceParticleConstants {
     Vec3 forward_E4;
 } ModelEffectPlaceParticleConstants;
 
-extern ModelEffectPlaceParticleConstants lbl_802B0FD0;
+extern ModelEffectPlaceParticleConstants particle_vector_constants;
 extern f32 camera_view[3];
 
 extern void point_push_from_origin(Vec3 *point, Vec3 *origin, f32 distance);
@@ -132,7 +132,7 @@ static inline s32 UsesDirectPath(Object *object, Work *work)
 
 void model_effect_place_particle(Object *object, Work *work)
 {
-    ModelEffectPlaceParticleConstants *constants = &lbl_802B0FD0;
+    ModelEffectPlaceParticleConstants *constants = &particle_vector_constants;
     f32 matrix[0x10];
     Vec3 motion = constants->motion_9C;
     Vec3 origin;

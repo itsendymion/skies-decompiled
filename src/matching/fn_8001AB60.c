@@ -121,7 +121,7 @@ typedef struct BattleEnemyCharacterTaskGlobal {
 
 extern BattleEnemyCharacterTaskGlobal battle_state;
 extern BattleEnemyCharacterTaskBoard battle_setup;
-extern u32 lbl_80347394;
+extern u32 battle_debug_root;
 extern const f32 lbl_80348288;
 extern const f32 lbl_80348294;
 extern const f32 lbl_803482C4;
@@ -271,7 +271,7 @@ void battle_enemy_character_task(BattleEnemyCharacterTaskObject *object)
         }
         battle_status_window_clear_activity(state->id_00.signed_value);
         state->flags_F0 |= 0x10000000;
-        if (lbl_80347394 != 0) {
+        if (battle_debug_root != 0) {
             state->state_12 = 6;
             break;
         }

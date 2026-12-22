@@ -38,8 +38,8 @@ extern const f32 lbl_8034B740;
 extern const f32 lbl_8034B750;
 extern const f32 lbl_8034B780;
 extern const f32 lbl_8034B79C;
-__declspec(section ".sdata") extern const char lbl_803467E8[];
-__declspec(section ".sdata") extern const char lbl_803467F0[];
+__declspec(section ".sdata") extern const char save_box_help_text0[];
+__declspec(section ".sdata") extern const char save_box_help_text1[];
 
 extern void save_display_draw_three_item_box(SaveDisplayCreateThreeItemTaskObject *object);
 extern SaveDisplayCreateThreeItemTaskObject *task_create_after_parent(
@@ -66,9 +66,9 @@ SaveDisplayCreateThreeItemTaskObject *save_display_create_three_item_task(void *
     object->payload_28->field_54 = selector;
 
     if (selector == 0) {
-        object->payload_28->field_4c = lbl_803467E8;
+        object->payload_28->field_4c = save_box_help_text0;
     } else {
-        object->payload_28->field_4c = lbl_803467F0;
+        object->payload_28->field_4c = save_box_help_text1;
     }
 
     return object;

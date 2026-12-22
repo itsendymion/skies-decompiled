@@ -55,9 +55,9 @@ typedef struct {
 typedef struct {
   u32 words[5];
 } CardInfo;
-extern int lbl_80347184[2], card_write_in_progress;
-extern void *lbl_8034718C[2];
-extern char lbl_80308178[], lbl_802B4978[], lbl_802EBDD0[], lbl_8034B6A0[6];
+extern int card_mounted[2], card_write_in_progress;
+extern void *card_work_areas[2];
+extern char save_file_name[], save_file_name_base[], save_image_signature[], memory_card_has_skies_save_format[6];
 extern int memory_card_mount_and_check(int, int *), memory_card_map_status(int),
     fn_80245990(int, int *, int *), memory_card_find_skies_save(int, char *, int *);
 extern int fn_80249B18(int, char *, CardInfo *),
@@ -80,13 +80,13 @@ static inline u32 checksum(const void *buffer, u32 bytes) {
   return sum;
 }
 static inline void unmount_channel(int channel) {
-  if (lbl_8034718C[channel]) {
+  if (card_work_areas[channel]) {
     int status;
     reset_button_track();
     status = fn_80249008(channel);
     if (status == 0 || status == -3) {
-      arena_free_list0_clone(lbl_8034718C[channel]);
-      lbl_8034718C[channel] = 0;
+      arena_free_list0_clone(card_work_areas[channel]);
+      card_work_areas[channel] = 0;
     }
   }
 }
@@ -99,7 +99,7 @@ void memory_card_scan_slot(Task *task) {
   int error, exists, files, bytes;
   char suffix[8];
   CardInfo info;
-  if (task->phase > 254 && lbl_80347184[task->state->channel] == 0) {
+  if (task->phase > 254 && card_mounted[task->state->channel] == 0) {
     *result = 1;
     task->phase = 4;
   }
@@ -137,10 +137,10 @@ void memory_card_scan_slot(Task *task) {
     break;
   }
   case 1:
-    fn_8025CB24(suffix, lbl_8034B6A0, task->state->slot);
-    fn_8025F120(lbl_80308178, lbl_802B4978);
-    fn_8025F0B0(lbl_80308178, suffix);
-    error = memory_card_find_skies_save(task->state->channel, lbl_80308178, &exists);
+    fn_8025CB24(suffix, memory_card_has_skies_save_format, task->state->slot);
+    fn_8025F120(save_file_name, save_file_name_base);
+    fn_8025F0B0(save_file_name, suffix);
+    error = memory_card_find_skies_save(task->state->channel, save_file_name, &exists);
     if (error == 0) {
       if (exists) {
         owner->state->slots[task->state->slot].status = 2;
@@ -178,7 +178,7 @@ void memory_card_scan_slot(Task *task) {
     owner->state->slots[task->state->slot].status = 1;
     task->buffer = arena_allocate_tracked(24576);
     do {
-      error = fn_80249B18(task->state->channel, lbl_80308178, &info);
+      error = fn_80249B18(task->state->channel, save_file_name, &info);
     } while (error == -1);
     if (error == 0) {
       do {
@@ -198,7 +198,7 @@ void memory_card_scan_slot(Task *task) {
     data = (SaveHeader *)(task->buffer + 0x1440);
     if (data->checksum != checksum((u32 *)data, 0x31FC)) {
       owner->state->slots[task->state->slot].status = 2;
-    } else if (fn_8025EF88(data, lbl_802EBDD0) != 0) {
+    } else if (fn_8025EF88(data, save_image_signature) != 0) {
       owner->state->slots[task->state->slot].status = 4;
     } else {
       owner->state->slots[task->state->slot].status = 1;

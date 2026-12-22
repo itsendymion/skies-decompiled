@@ -27,7 +27,7 @@ extern BattleDrawSlotPanelsObject *battle_status_windows[];
 extern BattleDrawSlotPanelsRecord *battle_members[];
 extern u32 battle_slot_panel_texts[];
 extern u32 battle_slot_panel_colors[][2];
-extern void *lbl_80346BB0;
+extern void *status_window_textures;
 
 extern const float lbl_803484CC;
 extern const float lbl_803484D4;
@@ -127,7 +127,7 @@ void battle_draw_slot_panels(int alternate)
             vertices[5] = lbl_803484D0;
             vertices[6] = lbl_80348508;
             vertices[7] = lbl_80348508;
-            selected = battle_texture_find_by_prefix(lbl_80346BB0, (signed char *)text[3]);
+            selected = battle_texture_find_by_prefix(status_window_textures, (signed char *)text[3]);
         } else {
             draw[2] = lbl_80348524;
             draw[1] = lbl_803484CC + draw[0];
@@ -146,19 +146,19 @@ void battle_draw_slot_panels(int alternate)
             vertices[5] = lbl_803484D0;
             vertices[6] = lbl_80348534;
             vertices[7] = lbl_8034852C;
-            selected = battle_texture_find_by_prefix(lbl_80346BB0, (signed char *)text[4]);
+            selected = battle_texture_find_by_prefix(status_window_textures, (signed char *)text[4]);
         }
 
         draw[3] = lbl_80348538;
         if (*kind_ptr == -2) {
-            render_texture_select_list(lbl_80346BB0);
-            battle_texture_list_select_clamped(lbl_80346BB0,
-                        battle_texture_find_by_prefix(lbl_80346BB0, (signed char *)text[2]));
+            render_texture_select_list(status_window_textures);
+            battle_texture_list_select_clamped(status_window_textures,
+                        battle_texture_find_by_prefix(status_window_textures, (signed char *)text[2]));
             battle_draw_textured_quad(draw, vertices, 0xFEFFFFFF, screen_depth_map_range(lbl_8034853C));
         }
 
-        render_texture_select_list(lbl_80346BB0);
-        battle_texture_list_select_clamped(lbl_80346BB0, selected);
+        render_texture_select_list(status_window_textures);
+        battle_texture_list_select_clamped(status_window_textures, selected);
 
         if (alternate == 0) {
             color_index = *(s8 *)&(*record_ptr)->color0;

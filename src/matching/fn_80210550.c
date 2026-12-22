@@ -18,7 +18,7 @@ typedef struct ScriptEntrySelectNumberGlobal {
 } ScriptEntrySelectNumberGlobal;
 
 extern ScriptEntrySelectNumberGlobal field_script_state;
-__declspec(section ".sdata2") extern const char lbl_8034C2D4[];
+__declspec(section ".sdata2") extern const char script_entry_select_number_format[];
 extern s32 fn_8025CB24(char *destination, const char *format, ...);
 extern s32 strlen(const char *text);
 extern s32 fn_8025EF88(const char *left, const char *right);
@@ -64,7 +64,7 @@ void *script_entry_select_number(u32 value)
         return 0;
     }
 
-    fn_8025CB24(name, lbl_8034C2D4, value);
+    fn_8025CB24(name, script_entry_select_number_format, value);
     field_script_state.initialized = 1;
     result = FindEntry(name);
     if (result == 0) {

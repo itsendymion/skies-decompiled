@@ -16,13 +16,13 @@ typedef struct BootstrapTask {
     BootstrapResult* result;
 } BootstrapTask;
 
-extern char lbl_8034BE48;
+extern char startup_disc_directory;
 extern f32 lbl_8034BE50;
 extern s32 screen_fading;
 extern s32 card_menu_result;
 extern void* task_layer4;
-extern BootstrapResult* lbl_80347650;
-extern BootstrapTask* lbl_80347654;
+extern BootstrapResult* startup_state;
+extern BootstrapTask* startup_task;
 
 extern void card_menu_open_to_load(void* owner, s32 value);
 extern void fade_set_black_now(void);
@@ -36,13 +36,13 @@ extern void capture_find_or_setup_texture(s32 value);
 void startup_sequence_step(void) {
     BootstrapTask* task;
 
-    task = lbl_80347654;
+    task = startup_task;
     switch (task->state) {
     case 0:
     case 0xFE:
-        disc_change_directory(&lbl_8034BE48);
+        disc_change_directory(&startup_disc_directory);
         capture_find_or_setup_texture(0);
-        lbl_80347650->state = 0;
+        startup_state->state = 0;
         fade_set_black_now();
         task->state = 3;
         break;

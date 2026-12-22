@@ -71,7 +71,7 @@ typedef struct ScriptCmdJumpToActorGlobal {
     s16 next_id;
 } ScriptCmdJumpToActorGlobal;
 
-extern char lbl_802D4838[];
+extern char script_transition_messages[];
 extern const f32 lbl_8034C1A0;
 extern ScriptCmdJumpToActorGlobal field_script_state;
 
@@ -93,7 +93,7 @@ s32 script_cmd_jump_to_actor(u32 flags, ScriptCmdJumpToActorState *state) {
     s32 value;
     char *message_base;
 
-    message_base = lbl_802D4838;
+    message_base = script_transition_messages;
     flag_bits = (u16)flags;
 
     if (flags & 1) {

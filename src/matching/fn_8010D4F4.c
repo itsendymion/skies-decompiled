@@ -53,7 +53,7 @@ extern const f32 lbl_80349C8C;
 extern const f32 lbl_80349C90;
 extern const f32 lbl_80349CE8;
 extern const f32 lbl_80349D00;
-extern const char lbl_802B30B8[];
+extern const char message_window_task_step_text[];
 extern MessageWindowTaskStepState *message_window_to_draw;
 extern s16 dialog_window_state;
 extern MessageWindowTaskStepState *field_record_find_lowest(s32 kind, s32 id);
@@ -196,7 +196,7 @@ void message_window_task_step(MessageWindowTaskStepObject *object)
             s16 x = state->field_10;
             s16 y = state->field_12;
 
-            text_queue_at_position(x, y, lbl_802B30B8);
+            text_queue_at_position(x, y, message_window_task_step_text);
         }
         text_style_set_scales(lbl_80349C8C, lbl_80349C8C);
         object->state_19 = 8;

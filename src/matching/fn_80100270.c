@@ -8,7 +8,7 @@ typedef struct ModeStateArray {
     s32 mode6_state_18;
 } ModeStateArray;
 
-extern char lbl_802B2348[];
+extern char warp_request_by_name_message[];
 extern char warp_name[];
 extern ModeStateArray main_mode_states;
 
@@ -19,7 +19,7 @@ void warp_request_by_name(const char* route_name) {
     ModeStateArray* task_state;
 
     if (route_name == 0) {
-        debug_print_compiled_out(lbl_802B2348, route_name);
+        debug_print_compiled_out(warp_request_by_name_message, route_name);
     }
 
     fn_8025F120(warp_name, route_name);

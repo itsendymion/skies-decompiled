@@ -6,8 +6,8 @@ typedef struct {
   void *slot[2];
 } MemoryCardMountAndCheckResourceTable;
 
-extern MemoryCardMountAndCheckResourceTable lbl_8034718C;
-extern s32 lbl_80347184[2];
+extern MemoryCardMountAndCheckResourceTable card_work_areas;
+extern s32 card_mounted[2];
 
 extern void *arena_allocate_tracked(s32 size);
 extern void memory_card_slot1_detached(void);
@@ -21,13 +21,13 @@ extern s32 fn_80249008(s32 index);
 extern void arena_free_list0_clone(void *resource);
 
 static inline void unmount_channel(s32 index) {
-  if (lbl_8034718C.slot[index]) {
+  if (card_work_areas.slot[index]) {
     s32 unmount_status;
     reset_button_track();
     unmount_status = fn_80249008(index);
     if (unmount_status == 0 || unmount_status == -3) {
-      arena_free_list0_clone(lbl_8034718C.slot[index]);
-      lbl_8034718C.slot[index] = 0;
+      arena_free_list0_clone(card_work_areas.slot[index]);
+      card_work_areas.slot[index] = 0;
     }
   }
 }
@@ -41,9 +41,9 @@ static inline s32 wait_status(s32 index) {
 }
 s32 memory_card_mount_and_check(s32 index, s32 *out) {
   s32 stack_result, status, result;
-  if (!lbl_8034718C.slot[index])
-    lbl_8034718C.slot[index] = arena_allocate_tracked(0xA000);
-  fn_80248DCC(index, lbl_8034718C.slot[index],
+  if (!card_work_areas.slot[index])
+    card_work_areas.slot[index] = arena_allocate_tracked(0xA000);
+  fn_80248DCC(index, card_work_areas.slot[index],
               index == 0 ? memory_card_slot0_detached : memory_card_slot1_detached, 0);
   status = wait_status(index);
   switch (status) {
@@ -54,7 +54,7 @@ s32 memory_card_mount_and_check(s32 index, s32 *out) {
       unmount_channel(index);
       result = 0;
     } else {
-      lbl_80347184[index] = 1;
+      card_mounted[index] = 1;
       result = 1;
     }
     break;

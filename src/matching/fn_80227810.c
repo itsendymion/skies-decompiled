@@ -45,11 +45,11 @@ extern TextureCacheRegisterListNode *loaded_texture_list;
 extern s32 loaded_texture_count;
 extern s32 texture_serial;
 extern int text_heap;
-extern const char lbl_8034C5E0[5];
-extern const char lbl_8034C5E8[5];
-extern const char lbl_8034C5F0[5];
-extern const char lbl_802D966C[];
-extern const char lbl_802D9678[];
+extern const char texture_name_suffix[5];
+extern const char texture_file_magic[5];
+extern const char texture_file_inner_magic[5];
+extern const char texture_list_skip_name[];
+extern const char texture_list_replacement_name[];
 
 extern s32 string_compare_no_case(void *lhs, void *rhs);
 extern void file_path_join_or_split(char *path, char *parent, s8 *basename);
@@ -110,8 +110,8 @@ static inline s32 fn_80227810_load_entry(TextureCacheRegisterListEntry *entry, T
     size = owner->size_54;
     buffer = arena_allocate_tracked(size);
     file_load_into_buffer_waiting(owner, buffer, size);
-    if (fn_8025EF48((char *)buffer, lbl_8034C5E8, 4) == 0) {
-        if (fn_8025EF48((char *)buffer + 0x10, lbl_8034C5F0, 4) == 0) {
+    if (fn_8025EF48((char *)buffer, texture_file_magic, 4) == 0) {
+        if (fn_8025EF48((char *)buffer + 0x10, texture_file_inner_magic, 4) == 0) {
             data = buffer + 0x10;
         } else {
             data = buffer + 0x0C;
@@ -158,14 +158,14 @@ s32 texture_cache_register_list(TextureCacheRegisterListTable *table)
             if (node == 0) {
                 file_path_join_or_split(entry->name_00, 0, image.name_00);
                 string_to_lower(image.name_00);
-                tail = fn_8025ED74(image.name_00, lbl_8034C5E0);
+                tail = fn_8025ED74(image.name_00, texture_name_suffix);
                 if (tail == 0) {
                     for (tail = image.name_00; *tail != '\0'; tail++) {
                     }
-                    fn_8025F120(tail, lbl_8034C5E0);
+                    fn_8025F120(tail, texture_name_suffix);
                 }
-                if (fn_8025ED74(image.name_00, lbl_802D966C) != 0) {
-                    fn_8025F120(image.name_00, lbl_802D9678);
+                if (fn_8025ED74(image.name_00, texture_list_skip_name) != 0) {
+                    fn_8025F120(image.name_00, texture_list_replacement_name);
                 }
                 owner = file_open_forward(image.name_00);
                 if (entry->field_04 != 0) {

@@ -35,8 +35,8 @@ extern const f32 lbl_8034B780;
 extern const f32 lbl_8034B784;
 extern const f32 lbl_8034B788;
 extern const f32 lbl_8034B78C;
-__declspec(section ".sdata") extern const char lbl_803467F8[];
-__declspec(section ".sdata") extern const char lbl_80346800[];
+__declspec(section ".sdata") extern const char save_choice_text_upper[];
+__declspec(section ".sdata") extern const char save_choice_text_lower[];
 
 extern void save_display_draw_choice_box(SaveDisplayCreateChoiceBoxTaskObject *object);
 extern SaveDisplayCreateChoiceBoxTaskObject *task_create_after_parent(
@@ -61,14 +61,14 @@ SaveDisplayCreateChoiceBoxTaskObject *save_display_create_choice_box_task(void *
         object->payload_28->field_0c = lbl_8034B780;
         object->payload_28->field_08 = lbl_8034B784;
         object->payload_28->field_10 = lbl_8034B784;
-        object->payload_28->field_4c = lbl_803467F8;
+        object->payload_28->field_4c = save_choice_text_upper;
     } else {
         object->payload_28->field_00 = lbl_8034B788;
         object->payload_28->field_04 = lbl_8034B780;
         object->payload_28->field_0c = lbl_8034B780;
         object->payload_28->field_08 = lbl_8034B78C;
         object->payload_28->field_10 = lbl_8034B78C;
-        object->payload_28->field_4c = lbl_80346800;
+        object->payload_28->field_4c = save_choice_text_lower;
     }
 
     object->payload_28->field_34 = lbl_8034B6B4;

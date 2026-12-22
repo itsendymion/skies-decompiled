@@ -1,10 +1,10 @@
 typedef unsigned char u8;
 
 extern void *field_menu_sprites0;
-extern void *lbl_803470EC;
+extern void *field_menu_sprites;
 extern void *field_menu_sprites2;
 extern void *field_menu_sprites3;
-extern void *lbl_803470F8;
+extern void *field_menu_archive;
 extern u8 *field_menu_status_model;
 
 extern void sprite_file_release_table(void *resource);
@@ -19,10 +19,10 @@ void field_menu_release_archive(void)
         field_menu_sprites0 = 0;
     }
 
-    if (lbl_803470EC != 0) {
-        sprite_file_release_table(lbl_803470EC);
-        arena_free_list0_clone(lbl_803470EC);
-        lbl_803470EC = 0;
+    if (field_menu_sprites != 0) {
+        sprite_file_release_table(field_menu_sprites);
+        arena_free_list0_clone(field_menu_sprites);
+        field_menu_sprites = 0;
     }
 
     if (field_menu_sprites2 != 0) {
@@ -43,8 +43,8 @@ void field_menu_release_archive(void)
         field_menu_status_model = 0;
     }
 
-    if (lbl_803470F8 != 0) {
-        arena_free_list0_clone(lbl_803470F8);
-        lbl_803470F8 = 0;
+    if (field_menu_archive != 0) {
+        arena_free_list0_clone(field_menu_archive);
+        field_menu_archive = 0;
     }
 }

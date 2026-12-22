@@ -44,7 +44,7 @@ extern ShipPartDrawStatColumnsState menu_screen_table;
 extern ShipPartDrawStatColumnsConfig menu_page_records;
 extern ShipPartDrawStatColumnsEquipment ship_cannon_records[];
 extern const f32 lbl_8034B444;
-extern char lbl_8034B448[2];
+extern char crew_stat_panel_draw_ship_part_preview_text[2];
 
 extern void menu_draw_eight_digit_number(f32 x, f32 y, f32 depth, s32 value, u32 color, s32 flag);
 extern void text_queue_at_position(s32 x, s32 y, char *text);
@@ -88,7 +88,7 @@ static inline u32 fn_801900F8_color_low(s32 value, s32 other)
 static inline void fn_801900F8_number(ShipPartDrawStatColumnsPanel *panel, f32 x, f32 y, s32 value, u32 color)
 {
     if (color == 0xFF201008) {
-        text_queue_at_position((s32)x, (s32)y, lbl_8034B448);
+        text_queue_at_position((s32)x, (s32)y, crew_stat_panel_draw_ship_part_preview_text);
     } else {
         menu_draw_eight_digit_number(x, y, lbl_8034B444 + panel->layer_74, value, color, 0);
     }

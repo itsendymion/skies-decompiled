@@ -55,18 +55,18 @@ typedef struct TitleMovieStateFadeListScene {
 extern u32 __OSBusClock : 0x800000F8;
 #define OS_TIMER_CLOCK (__OSBusClock / 4)
 
-extern TitleMovieStateFadeListRoot *lbl_8034784C;
+extern TitleMovieStateFadeListRoot *title_screen_root;
 extern TitleMovieStateFadeListController *pad_record_table[];
 extern TitleMovieStateFadeListScreen title_sprite_data;
 extern TitleMovieStateFadeListScene main_mode_states;
-extern u32 lbl_80347840;
+extern u32 title_stream_milliseconds;
 extern u32 title_stream_handle;
-extern s32 lbl_80347820;
-extern s32 lbl_80347824;
-extern s32 lbl_80347838;
+extern s32 title_fade_mode;
+extern s32 title_fade_tick;
+extern s32 title_start_sound_handle;
 extern u32 title_stream_start_tick;
-extern s32 lbl_8034783C;
-extern const char lbl_802D96D8[];
+extern s32 title_music_failed;
+extern const char title_music_path[];
 extern const f32 lbl_8034C640;
 extern const f32 lbl_8034C644;
 extern const f32 lbl_8034C648;
@@ -92,7 +92,7 @@ extern void audio_stream_start_by_handle(u32 handle);
 
 static inline s32 fn_80229124_stream_active(void)
 {
-    if (lbl_80347840 > 0x1686B) {
+    if (title_stream_milliseconds > 0x1686B) {
         return sound_handle_is_playing(title_stream_handle);
     }
     return 1;
@@ -103,7 +103,7 @@ static inline void update_items(void)
     s32 i;
 
     for (i = 0; i < 5; i++) {
-        stepped_values_advance_four(&lbl_8034784C->slots_128[i]);
+        stepped_values_advance_four(&title_screen_root->slots_128[i]);
     }
 }
 
@@ -113,17 +113,17 @@ static inline void draw_panels(void)
     TitleMovieStateFadeListSlot *slots;
 
     title_draw_cycle_scene();
-    slots = lbl_8034784C->slots_128;
+    slots = title_screen_root->slots_128;
     update_items();
     sprite_group_emit_to_ring_logo(&screen->list_138, lbl_8034C640, lbl_8034C640, lbl_8034C644, lbl_8034C648, 0, 0,
                 lbl_8034C640, slots[0].value_34,
-                lbl_8034784C->holder_35C->resource_04->field_20);
+                title_screen_root->holder_35C->resource_04->field_20);
     sprite_group_emit_to_ring_logo(&screen->list_228, lbl_8034C640, lbl_8034C640, lbl_8034C64C, lbl_8034C648, 0, 0,
                 lbl_8034C640, slots[4].value_34,
-                lbl_8034784C->holder_35C->resource_04->field_20);
+                title_screen_root->holder_35C->resource_04->field_20);
     sprite_group_emit_to_ring_logo(&screen->list_4F8, lbl_8034C640, lbl_8034C640, lbl_8034C650, lbl_8034C648, 0, 0,
                 lbl_8034C640, slots[4].value_34,
-                lbl_8034784C->holder_35C->resource_04->field_20);
+                title_screen_root->holder_35C->resource_04->field_20);
 }
 
 void title_movie_state_fade_list(void)
@@ -138,30 +138,30 @@ void title_movie_state_fade_list(void)
         main_mode_states.mode_0C = 0xD;
         fade_clear_now();
         fade_start_to_black(lbl_8034C654);
-        lbl_80347820 = 3;
-        lbl_80347824 = 0;
+        title_fade_mode = 3;
+        title_fade_tick = 0;
         task_run_scheduler_pass();
         if (fn_80229124_stream_active() != 0) {
             sound_handle_stop_fading(title_stream_handle, 0x1A);
         }
-        lbl_8034784C->state_18 = 0x77;
+        title_screen_root->state_18 = 0x77;
     } else if (pad_record_table[0]->flags_08 & 0x1000) {
         main_mode_states.mode_0C = 0xC;
         title_menu_make_task();
-        lbl_80347838 = sound_effect_play(0xE, 5, 1);
+        title_start_sound_handle = sound_effect_play(0xE, 5, 1);
     }
 
     elapsed = (OSGetTick() - title_stream_start_tick) / (OS_TIMER_CLOCK / 1000);
-    lbl_80347840 = elapsed;
+    title_stream_milliseconds = elapsed;
     if (elapsed < 0x1686B && elapsed > 1000 && sound_handle_is_playing(title_stream_handle) == 0) {
         title_stream_start_tick = OSGetTick();
-        lbl_80347840 = 0;
-        handle = audio_stream_request_mode1(1, 0xAC44, 2, 0, 0, 0, lbl_802D96D8, 0x3C000);
+        title_stream_milliseconds = 0;
+        handle = audio_stream_request_mode1(1, 0xAC44, 2, 0, 0, 0, title_music_path, 0x3C000);
         title_stream_handle = handle;
         if (handle != 0) {
             audio_stream_start_by_handle(handle);
         } else {
-            lbl_8034783C = -1;
+            title_music_failed = -1;
         }
     }
     task_run_scheduler_pass();

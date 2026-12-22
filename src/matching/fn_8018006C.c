@@ -1,7 +1,7 @@
 typedef unsigned char u8;
 typedef signed char s8;
 extern void *field_menu_root;
-extern void *lbl_80347154;
+extern void *menu_pad_index;
 extern void moonberry_screen_slide_count_records(s8 unused, s8 selector);
 extern int field_menu_any_node_box_busy(void);
 extern void field_menu_release_node_boxes(void);
@@ -17,7 +17,7 @@ void moonberry_screen_step_count_slide(s8 mode)
     case 1:
         if (field_menu_any_node_box_busy() == 0) {
             (*(int *)(state + 0x70))++;
-        } else if (menu_input_fires(lbl_80347154, 17) || menu_input_fires(lbl_80347154, 16)) {
+        } else if (menu_input_fires(menu_pad_index, 17) || menu_input_fires(menu_pad_index, 16)) {
             field_menu_release_node_boxes();
             (*(int *)(state + 0x70))++;
         }

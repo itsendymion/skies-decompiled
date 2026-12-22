@@ -5,10 +5,10 @@ typedef struct {
     unsigned char pad_14[0x3C];
 } MemoryCardClearTransferCountersRecord;
 
-extern MemoryCardClearTransferCountersRecord lbl_803081CC[];
+extern MemoryCardClearTransferCountersRecord card_channel_records[];
 
 void memory_card_clear_transfer_counters(int index) {
-    MemoryCardClearTransferCountersRecord *record = &lbl_803081CC[index];
+    MemoryCardClearTransferCountersRecord *record = &card_channel_records[index];
 
     record->field_C = 0;
     record->field_10 = 0;

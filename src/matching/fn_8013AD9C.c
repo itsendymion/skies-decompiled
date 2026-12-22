@@ -72,7 +72,7 @@ typedef struct Controller {
 } Controller;
 
 extern Controller *pad_record_table[];
-extern Input lbl_8030A6D4[];
+extern Input pad_inputs[];
 extern s32 active_pad_index;
 extern s8 ship_command_window[];
 extern char ship_menu_strings[];
@@ -548,7 +548,7 @@ static inline s32 total_cost(Menu *menu)
 static inline s32 input_direction(void)
 {
     s32 direction = 0;
-    u32 flags = lbl_8030A6D4[active_pad_index].directionFlags;
+    u32 flags = pad_inputs[active_pad_index].directionFlags;
     if ((flags & 8) != 0) {
         direction = -1;
     }

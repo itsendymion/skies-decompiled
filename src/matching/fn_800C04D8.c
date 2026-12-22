@@ -84,7 +84,7 @@ typedef struct Selector {
 } Selector;
 
 extern Selector scene_lights[];
-extern const char lbl_802B12E0[];
+extern const char light_track_resource_build_message[];
 extern void *arena_allocate_counted_list0(s32 heap, u32 size);
 extern void debug_print_compiled_out(const char *format, ...);
 extern u8 unit_float_to_alpha(f32 value);
@@ -103,7 +103,7 @@ void light_track_resource_build(Owner *owner) {
     count = parameters->header.count;
     resource = arena_allocate_counted_list0(1, sizeof(Resource));
     if (resource == 0) {
-        debug_print_compiled_out(lbl_802B12E0);
+        debug_print_compiled_out(light_track_resource_build_message);
     }
     if (count <= 0) {
         count = -count;

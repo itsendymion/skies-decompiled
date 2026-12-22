@@ -22,8 +22,8 @@ typedef struct ShopEquipmentDetailWindowTaskTask {
 
 extern const f32 lbl_8034B878;
 extern const f32 lbl_8034B8B4;
-extern char lbl_803082D0[];
-extern char lbl_802B6DD0[];
+extern char menu_resource_root[];
+extern char shop_text_window_sprites[];
 
 extern void panel_record_step(ShopEquipmentDetailWindowTaskPayload28 *payload);
 extern void menu_sprites_draw_run(
@@ -54,8 +54,8 @@ void shop_equipment_detail_window_task(ShopEquipmentDetailWindowTaskTask *self) 
 
         panel_record_step(self->payload28);
         menu_sprites_draw_run(
-            lbl_803082D0 + 8,
-            lbl_802B6DD0,
+            menu_resource_root + 8,
+            shop_text_window_sprites,
             (void *)2,
             self->payload28->field_00,
             lbl_8034B878,

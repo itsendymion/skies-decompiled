@@ -9,7 +9,7 @@ typedef struct Vec3 {
     f32 z;
 } Vec3;
 
-extern const Vec3 lbl_802F6694;
+extern const Vec3 rotation_turn_axis;
 extern const Vec3 rotation_turn_up_axis;
 
 extern void render_matrix_set_identity(void *matrix);
@@ -22,7 +22,7 @@ void rotation_turn_fixed_pair_reversed(Vec3 *destination_a, Vec3 *destination_b,
 
     render_matrix_set_identity(matrix);
     render_matrix_rotate_yxz(matrix, rotation[0], rotation[1], rotation[2]);
-    render_matrix_transform_direction(matrix, &lbl_802F6694, destination_a);
+    render_matrix_transform_direction(matrix, &rotation_turn_axis, destination_a);
     render_matrix_transform_direction(matrix, &rotation_turn_up_axis, destination_b);
     destination_a->x = -destination_a->x;
     destination_a->y = -destination_a->y;

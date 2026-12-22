@@ -25,7 +25,7 @@ typedef struct ScriptCmdGrantPickupVec {
     f32 z;
 } ScriptCmdGrantPickupVec;
 
-extern char lbl_802D5648[];
+extern char script_messages_constants[];
 extern u8 game_progress[];
 extern ScriptCmdGrantPickupGlobal field_script_state;
 extern u32 event_flag_bits[];
@@ -35,9 +35,9 @@ extern const f32 lbl_8034C248;
 extern const f32 lbl_8034C250;
 extern const f32 lbl_8034C284;
 extern const f32 lbl_8034C288;
-__declspec(section ".sdata2") extern const char lbl_8034C260[];
-__declspec(section ".sdata2") extern const char lbl_8034C278[];
-__declspec(section ".sdata2") extern const char lbl_8034C27C[];
+__declspec(section ".sdata2") extern const char script_cmd_grant_pickup_format[];
+__declspec(section ".sdata2") extern const char pickup_item_amount_format[];
+__declspec(section ".sdata2") extern const char pickup_other_amount_format[];
 
 extern f32 script_eval_expression(u8 **cursor);
 extern s8 inventory_owned_count(s16 item);
@@ -76,7 +76,7 @@ s32 script_cmd_grant_pickup(u32 flags, ScriptCmdGrantPickupState *state)
     s32 i;
     f32 height;
 
-    message_base = lbl_802D5648;
+    message_base = script_messages_constants;
     if (flags & 1) {
         cursor = (u8 *)state->cursor_1C;
         cursor += 4;
@@ -99,11 +99,11 @@ s32 script_cmd_grant_pickup(u32 flags, ScriptCmdGrantPickupState *state)
 
         if (first < 0x200) {
             count = inventory_owned_count((s16)first);
-            fn_8025CB24(amount, lbl_8034C260, 1);
-            fn_8025CB24(text, lbl_8034C278, amount);
+            fn_8025CB24(amount, script_cmd_grant_pickup_format, 1);
+            fn_8025CB24(text, pickup_item_amount_format, amount);
         } else {
-            fn_8025CB24(amount, lbl_8034C260, 1);
-            fn_8025CB24(text, lbl_8034C27C, amount);
+            fn_8025CB24(amount, script_cmd_grant_pickup_format, 1);
+            fn_8025CB24(text, pickup_other_amount_format, amount);
             count = *(u32 *)(game_progress + 0x34C);
         }
 

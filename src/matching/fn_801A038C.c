@@ -69,8 +69,8 @@ typedef struct CardMenuProbeThenSlotChoiceDisplayLoopState {
 } CardMenuProbeThenSlotChoiceDisplayLoopState;
 
 extern Controller *pad_record_table[];
-extern SavedSelection lbl_80308198;
-extern const u8 lbl_802B494C[7][6];
+extern SavedSelection save_header_selection;
+extern const u8 card_menu_slot_row_moves[7][6];
 extern const f32 lbl_8034B644;
 extern const f32 lbl_8034B650;
 extern const f32 lbl_8034B654;
@@ -109,7 +109,7 @@ extern int play_time_read(void);
         CardMenuProbeThenSlotChoiceDisplayLoopState display; \
         const u8 (*table)[6]; \
         display.index = 0; \
-        table = lbl_802B494C; \
+        table = card_menu_slot_row_moves; \
         for (; display.index < 7; display.index++) { \
             if (!(skip_selected) || \
                 display.index != object->payload->record.selected) { \
@@ -203,14 +203,14 @@ void card_menu_probe_then_slot_choice(Object *object)
             } else {
                 int kind;
                 int selection_resource;
-                date_stamp_now(&lbl_80308198);
-                object->payload->saved.first = lbl_80308198.first;
-                object->payload->saved.values[0] = lbl_80308198.values[0];
-                object->payload->saved.values[1] = lbl_80308198.values[1];
-                object->payload->saved.values[2] = lbl_80308198.values[2];
-                object->payload->saved.values[3] = lbl_80308198.values[3];
-                object->payload->saved.values[4] = lbl_80308198.values[4];
-                object->payload->saved.values[5] = lbl_80308198.values[5];
+                date_stamp_now(&save_header_selection);
+                object->payload->saved.first = save_header_selection.first;
+                object->payload->saved.values[0] = save_header_selection.values[0];
+                object->payload->saved.values[1] = save_header_selection.values[1];
+                object->payload->saved.values[2] = save_header_selection.values[2];
+                object->payload->saved.values[3] = save_header_selection.values[3];
+                object->payload->saved.values[4] = save_header_selection.values[4];
+                object->payload->saved.values[5] = save_header_selection.values[5];
                 selection_resource = play_time_read();
                 object->payload->selection_resource = selection_resource;
                 object->owner->selection_resource = selection_resource;

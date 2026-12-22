@@ -92,10 +92,10 @@ typedef struct EndingTask {
 
 extern EndingTask main_mode_states;
 extern s32 reset_in_progress;
-extern s32 lbl_80347830;
-extern void *lbl_803471DC;
-extern void *lbl_803471E0;
-extern EndingObject *lbl_803471E4;
+extern s32 title_after_ending;
+extern void *ending_title_archive;
+extern void *ending_picture_archive;
+extern EndingObject *ending_credits_task;
 extern void *task_layer4;
 extern f32 fog_near;
 extern f32 fog_far;
@@ -131,7 +131,7 @@ extern void main_mode_enter(s32 index);
 extern void arena_free_list0_clone(void *resource);
 extern void texture_cache_release_list(void *model, s32 mode);
 
-static const EndingRect lbl_802C3C20[18] = {
+static const EndingRect ending_layer_rects[18] = {
     {0, {0.0f, 0.0f, 256.0f, 512.0f, 0.0f, 0.0f, 0.5f, 1.0f}},
     {0, {0.0f, 0.0f, 256.0f, 512.0f, 0.5f, 0.0f, 1.0f, 1.0f}},
     {1, {0.0f, 0.0f, 256.0f, 512.0f, 0.0f, 0.0f, 0.5f, 1.0f}},
@@ -152,12 +152,12 @@ static const EndingRect lbl_802C3C20[18] = {
     {9, {0.0f, 0.0f, 128.0f, 128.0f, 0.0f, 0.0f, 1.0f, 1.0f}},
 };
 
-static const s32 lbl_802C3EA8[22] = {
+static const s32 ending_credit_entry_kinds[22] = {
     0x08, 0x13, 0x09, 0x14, 0x0A, 0x15, 0x0B, 0x16, 0x17, 0x0C, 0x0D,
     0x19, 0x0E, 0x18, 0x1A, 0x0F, 0x12, 0x11, 0x10, 0x1B, 0x1D, 0x1C,
 };
 
-static const EndingPanel lbl_802C3F00[34] = {
+static const EndingPanel ending_panel_pictures[34] = {
     {0x00, {0, 1, 3, 4}, 0, {2, 5}},
     {0x01, {0, 1, 2, 3}, 0, {2, 5}},
     {0x02, {0, 1, 2, 3}, 0, {2, 5}},
@@ -194,15 +194,15 @@ static const EndingPanel lbl_802C3F00[34] = {
     {0x21, {0, 1, 3, 4}, 0x21, {2, 5}},
 };
 
-static const EndingSize lbl_802C4120[3] = {
+static const EndingSize ending_quad_corners[3] = {
     {256.0f, 256.0f},
     {128.0f, 128.0f},
     {64.0f, 64.0f},
 };
 
-static EndingRenderRecord lbl_803084E8;
+static EndingRenderRecord ending_draw_context;
 static EndingViewState lbl_80308510;
-static EndingTexture lbl_80308530[0x24];
+static EndingTexture ending_pictures[0x24];
 
 static inline void *CopyArchiveEntry(void *archive, s32 index)
 {
@@ -235,12 +235,12 @@ static inline void ReleaseResource(EndingResource **resource)
 void *fn_801C8DF0_state(u32 which)
 {
     if (which == 0) {
-        return &lbl_803084E8;
+        return &ending_draw_context;
     }
     if (which == 1) {
         return &lbl_80308510;
     }
-    return lbl_80308530;
+    return ending_pictures;
 }
 
 void ending_task_step(void)
@@ -267,32 +267,32 @@ void ending_task_step(void)
         camera_reset_view_from_eye(&lbl_80308510);
         simple_light2_set_direction(0.0f, 0.0f, 1.0f);
         simple_light2_set_gains(1.0f, 0.5f);
-        draw_context_fill_defaults(1, &lbl_803084E8);
-        lbl_803084E8.value_08 |= 0x100;
-        lbl_803471E0 = archive_load_whole("/ending/sr.mll");
-        lbl_803471DC = archive_load_whole("/ending/srok.mll");
+        draw_context_fill_defaults(1, &ending_draw_context);
+        ending_draw_context.value_08 |= 0x100;
+        ending_picture_archive = archive_load_whole("/ending/sr.mll");
+        ending_title_archive = archive_load_whole("/ending/srok.mll");
         {
         s32 i;
         for (i = 0; i < 0x22; i++) {
-            lbl_80308530[i].resource = model_load_register_textures(CopyArchiveEntry(lbl_803471E0, i));
-            texture_cache_register_list(lbl_80308530[i].resource->header->model);
-            lbl_80308530[i].table = lbl_80308530[i].resource->header->model;
+            ending_pictures[i].resource = model_load_register_textures(CopyArchiveEntry(ending_picture_archive, i));
+            texture_cache_register_list(ending_pictures[i].resource->header->model);
+            ending_pictures[i].table = ending_pictures[i].resource->header->model;
         }
         }
-        lbl_80308530[0x22].resource =
-            model_load_register_textures(CopyArchiveEntry(lbl_803471DC, party_work_out_vyse_title() & 0x1F));
-        texture_cache_register_list(lbl_80308530[0x22].resource->header->model);
-        lbl_80308530[0x22].table = lbl_80308530[0x22].resource->header->model;
-        lbl_80308530[0x23].resource = menu_load_model_with_textures("/ending/staff.mld");
-        texture_cache_register_list(lbl_80308530[0x23].resource->header->model);
-        lbl_80308530[0x23].table = lbl_80308530[0x23].resource->header->model;
+        ending_pictures[0x22].resource =
+            model_load_register_textures(CopyArchiveEntry(ending_title_archive, party_work_out_vyse_title() & 0x1F));
+        texture_cache_register_list(ending_pictures[0x22].resource->header->model);
+        ending_pictures[0x22].table = ending_pictures[0x22].resource->header->model;
+        ending_pictures[0x23].resource = menu_load_model_with_textures("/ending/staff.mld");
+        texture_cache_register_list(ending_pictures[0x23].resource->header->model);
+        ending_pictures[0x23].table = ending_pictures[0x23].resource->header->model;
         text_reset_display_state();
         main_mode_states.phase = 1;
-        lbl_803471E4 = task_set_task(task_layer4, ending_credits);
-        lbl_803471E4->work = arena_allocate_tracked(sizeof(EndingWork));
+        ending_credits_task = task_set_task(task_layer4, ending_credits);
+        ending_credits_task->work = arena_allocate_tracked(sizeof(EndingWork));
         break;
     case 1:
-        if (lbl_803471E4->state == 0xFF) {
+        if (ending_credits_task->state == 0xFF) {
             main_mode_states.phase = 2;
         }
         task_run_scheduler_pass();
@@ -300,7 +300,7 @@ void ending_task_step(void)
     case 2:
         main_mode_enter(3);
         main_mode_states.phase = 2;
-        lbl_80347830 = 1;
+        title_after_ending = 1;
     case 3:
         task_run_scheduler_pass();
         task_run_scheduler_pass();
@@ -308,18 +308,18 @@ void ending_task_step(void)
         {
         s32 i;
         for (i = 0; i < 0x22; i++) {
-            ReleaseModel(&lbl_80308530[i].table);
-            ReleaseResource(&lbl_80308530[i].resource);
+            ReleaseModel(&ending_pictures[i].table);
+            ReleaseResource(&ending_pictures[i].resource);
         }
         }
-        ReleaseModel(&lbl_80308530[0x23].table);
-        ReleaseResource(&lbl_80308530[0x23].resource);
-        ReleaseModel(&lbl_80308530[0x22].table);
-        ReleaseResource(&lbl_80308530[0x22].resource);
-        arena_free_list0_clone(lbl_803471E0);
-        lbl_803471E0 = 0;
-        arena_free_list0_clone(lbl_803471DC);
-        lbl_803471DC = 0;
+        ReleaseModel(&ending_pictures[0x23].table);
+        ReleaseResource(&ending_pictures[0x23].resource);
+        ReleaseModel(&ending_pictures[0x22].table);
+        ReleaseResource(&ending_pictures[0x22].resource);
+        arena_free_list0_clone(ending_picture_archive);
+        ending_picture_archive = 0;
+        arena_free_list0_clone(ending_title_archive);
+        ending_title_archive = 0;
         arena_free_all_list0_clone();
         break;
     }

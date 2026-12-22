@@ -12,7 +12,7 @@ typedef struct {
   u32 field_38;
 } FileHeader;
 
-extern FileHeader lbl_803080F8;
+extern FileHeader save_card_status;
 
 extern void reset_button_track(void);
 extern s32 fn_8024AB94(s32 arg0, s32 arg1, FileHeader *arg2);
@@ -30,7 +30,7 @@ s32 memory_card_find_skies_save(s32 arg0, char *arg1, s32 *arg2) {
 
     do {
       reset_button_track();
-      status = fn_8024AB94(arg0, index, &lbl_803080F8);
+      status = fn_8024AB94(arg0, index, &save_card_status);
     } while (status == -1);
 
     switch (status) {
@@ -38,12 +38,12 @@ s32 memory_card_find_skies_save(s32 arg0, char *arg1, s32 *arg2) {
     case -10:
       break;
     case 0:
-      if (lbl_803080F8.magic == 0x47454145 && lbl_803080F8.product == 0x3850) {
-        if (fn_8025ED74(&lbl_803080F8, arg1) != 0) {
+      if (save_card_status.magic == 0x47454145 && save_card_status.product == 0x3850) {
+        if (fn_8025ED74(&save_card_status, arg1) != 0) {
           if (arg2 != 0) {
             s32 invalid = 0;
 
-            if (lbl_803080F8.field_30 == -1 || lbl_803080F8.field_38 == -1) {
+            if (save_card_status.field_30 == -1 || save_card_status.field_38 == -1) {
               invalid = 1;
             }
             *arg2 = invalid != 0;

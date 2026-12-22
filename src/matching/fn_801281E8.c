@@ -11,11 +11,11 @@ typedef struct ShipSelectorDescriptorInitType20ATemp {
     u8 value_33A;
 } ShipSelectorDescriptorInitType20ATemp;
 
-extern u16 lbl_8034A338;
-extern u8 lbl_8034A33A;
-extern u32 lbl_8034A33C;
-extern u32 lbl_8034A340;
-extern u32 lbl_8034A344;
+extern u16 ship_selector_type20_a_kinds;
+extern u8 ship_selector_type20_a_kinds_rest;
+extern u32 ship_selector_type20_a_row0;
+extern u32 ship_selector_type20_a_row1;
+extern u32 ship_selector_type20_a_row2;
 extern const f32 lbl_8034A35C;
 extern const f32 lbl_8034A360;
 extern const f32 lbl_8034A364;
@@ -26,11 +26,11 @@ int ship_selector_descriptor_init_type20_a(void *object)
     ShipSelectorDescriptorInitType20ATemp value;
     u8 *bytes = (u8 *)object;
 
-    value.value_338 = lbl_8034A338;
-    value.value_33A = lbl_8034A33A;
-    value.value_33C = lbl_8034A33C;
-    value.value_340 = lbl_8034A340;
-    value.value_344 = lbl_8034A344;
+    value.value_338 = ship_selector_type20_a_kinds;
+    value.value_33A = ship_selector_type20_a_kinds_rest;
+    value.value_33C = ship_selector_type20_a_row0;
+    value.value_340 = ship_selector_type20_a_row1;
+    value.value_344 = ship_selector_type20_a_row2;
 
     bytes[0x00] = ((u8 *)&value.value_338)[0];
     bytes[0x0E] = ((u8 *)&value.value_338)[1];

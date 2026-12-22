@@ -2,7 +2,7 @@ typedef signed int s32;
 typedef unsigned char u8;
 typedef unsigned int u32;
 
-extern u8 lbl_803473BE;
+extern u8 discovery_price_stage;
 extern const u8 lbl_8034BAC0[];
 extern void shop_screen_create_task(void *owner, s32 first, s32 value, s32 third);
 
@@ -11,9 +11,9 @@ extern void shop_screen_create_task(void *owner, s32 first, s32 value, s32 third
  */
 void menu_root_create_mode1(void *owner, s32 value, u8 mode) {
     if (mode <= 0x17) {
-        lbl_803473BE = mode;
+        discovery_price_stage = mode;
     } else {
-        lbl_803473BE = 0;
+        discovery_price_stage = 0;
     }
 
     /* lbl_8034BAC0 = 4; unsigned compare, negatives also become 0 */

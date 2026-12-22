@@ -11,11 +11,11 @@ typedef struct ShipSelectorDescriptorInitMode3BTemp {
     u8 value_252;
 } ShipSelectorDescriptorInitMode3BTemp;
 
-extern u16 lbl_8034A250;
-extern u8 lbl_8034A252;
-extern u32 lbl_8034A254;
-extern u32 lbl_8034A258;
-extern u32 lbl_8034A25C;
+extern u16 ship_selector_mode3_b_kinds;
+extern u8 ship_selector_mode3_b_kinds_rest;
+extern u32 ship_selector_mode3_b_row0;
+extern u32 ship_selector_mode3_b_row1;
+extern u32 ship_selector_mode3_b_row2;
 extern const f32 lbl_8034A35C;
 extern const f32 lbl_8034A360;
 extern const f32 lbl_8034A364;
@@ -26,11 +26,11 @@ int ship_selector_descriptor_init_mode3_b(void *object)
     ShipSelectorDescriptorInitMode3BTemp value;
     u8 *bytes = (u8 *)object;
 
-    value.value_250 = lbl_8034A250;
-    value.value_252 = lbl_8034A252;
-    value.value_254 = lbl_8034A254;
-    value.value_258 = lbl_8034A258;
-    value.value_25C = lbl_8034A25C;
+    value.value_250 = ship_selector_mode3_b_kinds;
+    value.value_252 = ship_selector_mode3_b_kinds_rest;
+    value.value_254 = ship_selector_mode3_b_row0;
+    value.value_258 = ship_selector_mode3_b_row1;
+    value.value_25C = ship_selector_mode3_b_row2;
 
     bytes[0x00] = ((u8 *)&value.value_250)[0];
     bytes[0x0E] = ((u8 *)&value.value_250)[1];

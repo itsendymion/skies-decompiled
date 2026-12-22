@@ -32,7 +32,7 @@ typedef struct {
 
 extern f32 lbl_8034B7B0;
 extern f32 lbl_8034B7B4;
-__declspec(section ".sdata2") extern char lbl_8034B7B8[];
+__declspec(section ".sdata2") extern char shop_quantity_label_text[];
 extern f32 lbl_8034B7BC;
 
 extern f32 text_style_get_depth(void);
@@ -64,7 +64,7 @@ void list_window_draw_quantity_label(ListWindowDrawQuantityLabelObj *arg0, u32 a
     text_queue_at_position(
         (s32)(lbl_8034B7B4 + (coords->y + coords->add_y)),
         (s32)(arg2 + (coords->z - coords->sub_z)),
-        lbl_8034B7B8);
+        shop_quantity_label_text);
 
     coords = arg0->state->nodes[arg1]->coords;
     text_queue_number(

@@ -58,7 +58,7 @@ extern BattleStatusWindowCreateOrResetObj *battle_status_windows[];
 extern BattleStatusWindowCreateOrResetRecord *battle_members[];
 extern s16 battle_slot_characters[];
 extern void *task_layer4;
-extern void *lbl_80347394;
+extern void *battle_debug_root;
 
 extern BattleStatusWindowCreateOrResetOwner *task_set_task(void *pool, void (*callback)(void *));
 extern void arena_allocate_filled(void *out, s32 size, s32 arg2);
@@ -106,7 +106,7 @@ void battle_status_window_create_or_reset(s16 index) {
     obj->value6E = 0xFF;
     obj->flags &= ~0x40000000;
 
-    if (lbl_80347394 == 0) {
+    if (battle_debug_root == 0) {
         obj->value2C = battle_members[index]->value18;
         obj->value28 = battle_members[index]->value14;
         obj->value20 = (float)battle_members[index]->value14;

@@ -33,7 +33,7 @@ typedef struct ScriptCmdParseRouteObjectGlobal {
     s16 next_id;
 } ScriptCmdParseRouteObjectGlobal;
 
-extern char lbl_802D4838[];
+extern char script_transition_messages[];
 extern const f32 lbl_8034C1A0;
 extern const f32 lbl_8034C1B0;
 extern const f32 lbl_8034C1DC;
@@ -59,7 +59,7 @@ s32 script_cmd_parse_route_object(u32 flags, ScriptCmdParseRouteObjectState *sta
     s32 value;
 
     flag_bits = (u16)flags;
-    messages = lbl_802D4838;
+    messages = script_transition_messages;
 
     if (flags & 1) {
         cursor = (u8 *)state->cursor;

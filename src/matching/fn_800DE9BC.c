@@ -77,8 +77,8 @@ typedef struct NameContext {
 extern NameContext party_route;
 extern char *field_directory;
 extern s32 main_frame_count;
-extern s8 lbl_802B1730[];
-extern char lbl_802B174C[];
+extern s8 route_file_suffix_letters[];
+extern char route_file_name_format[];
 
 extern s32 route_parameter_count_at_least(Route *route, u32 threshold);
 extern Record *field_record_find_matching(int (*predicate)(const Record *, const Record *), void *key);
@@ -236,7 +236,7 @@ static inline s32 filename_suffix(u32 id) {
     if ((s32)id < 0 || id >= 27) {
         return 0;
     }
-    return lbl_802B1730[id];
+    return route_file_suffix_letters[id];
 }
 
 static inline char *format_name(char *buffer, u32 id, s32 number, s32 letter) {
@@ -247,7 +247,7 @@ static inline char *format_name(char *buffer, u32 id, s32 number, s32 letter) {
         if (!suffix) {
             name = NULL;
         } else {
-            fn_8025CB24(buffer, lbl_802B174C, field_directory, number, letter, suffix);
+            fn_8025CB24(buffer, route_file_name_format, field_directory, number, letter, suffix);
         }
     }
     return name;

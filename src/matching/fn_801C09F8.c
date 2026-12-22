@@ -9,8 +9,8 @@ typedef struct MenuInputFiresController {
 } MenuInputFiresController;
 
 extern MenuInputFiresController *pad_record_table[];
-extern u32 lbl_802C3A68[18];
-extern u16 lbl_8030A2F4[18];
+extern u32 menu_input_buttons[18];
+extern u16 menu_repeat_timers[18];
 
 int menu_input_fires(int controller, int input) {
     switch (input) {
@@ -32,21 +32,21 @@ int menu_input_fires(int controller, int input) {
     case 15:
     case 16:
     case 17:
-        if ((pad_record_table[controller]->pressed & lbl_802C3A68[input]) != 0) {
-            if ((pad_record_table[controller]->held & lbl_802C3A68[input]) != 0) {
-                lbl_8030A2F4[input] = 10;
+        if ((pad_record_table[controller]->pressed & menu_input_buttons[input]) != 0) {
+            if ((pad_record_table[controller]->held & menu_input_buttons[input]) != 0) {
+                menu_repeat_timers[input] = 10;
                 return 1;
             } else {
-                if (lbl_8030A2F4[input] != 0) {
-                    lbl_8030A2F4[input]--;
+                if (menu_repeat_timers[input] != 0) {
+                    menu_repeat_timers[input]--;
                     return 0;
                 }
 
-                lbl_8030A2F4[input] = 2;
+                menu_repeat_timers[input] = 2;
                 return 1;
             }
         } else {
-            lbl_8030A2F4[input] = 0;
+            menu_repeat_timers[input] = 0;
         }
         break;
     default:

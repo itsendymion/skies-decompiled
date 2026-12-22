@@ -113,7 +113,7 @@ typedef struct RewardEntry {
     u32 count;
 } RewardEntry;
 
-/* scpteve.c .rodata pool (retail lbl_802D5648 + 0x000..0xE70): the code
+/* scpteve.c .rodata pool (retail script_messages_constants + 0x000..0xE70): the code
  * addresses these objects as offsets from one pool base, so they are defined
  * in retail order; contents are extracted game data generated from the local
  * retail image by the data-header generator.  The embedded script is two

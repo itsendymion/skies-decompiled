@@ -20,12 +20,12 @@ typedef struct SequencePanelDrawCountersAltStatus {
     u32 value_28;
 } SequencePanelDrawCountersAltStatus;
 
-extern s16 lbl_802EBCC0[];
-extern const char *lbl_802EBCB0[];
+extern s16 sequence_counter_offsets[];
+extern const char *sequence_counter_labels[];
 extern SequencePanelDrawCountersAltStatus lbl_8030741C;
 extern f32 lbl_8034B578;
-__declspec(section ".sdata2") extern char lbl_8034B588[];
-__declspec(section ".sdata2") extern char lbl_8034B598[];
+__declspec(section ".sdata2") extern char sequence_panel_draw_counters_number_format[];
+__declspec(section ".sdata2") extern char sequence_counter_format[];
 
 extern f32 text_style_get_depth(void);
 extern void text_style_set_depth(f32 value);
@@ -56,19 +56,19 @@ void sequence_panel_draw_counters_alt(SequencePanelDrawCountersAltObject *self) 
     x = pos_x;
     y = pos_y;
 
-    text_queue_at_position(x + lbl_802EBCC0[0],
-                y + lbl_802EBCC0[1], lbl_802EBCB0[0]);
-    text_add_debug_line(x + lbl_802EBCC0[0] + 0xA8,
-                y + lbl_802EBCC0[1], lbl_8034B598,
+    text_queue_at_position(x + sequence_counter_offsets[0],
+                y + sequence_counter_offsets[1], sequence_counter_labels[0]);
+    text_add_debug_line(x + sequence_counter_offsets[0] + 0xA8,
+                y + sequence_counter_offsets[1], sequence_counter_format,
                 lbl_8030741C.count_25);
-    text_queue_at_position(x + lbl_802EBCC0[2],
-                y + lbl_802EBCC0[3], lbl_802EBCB0[1]);
-    text_add_debug_line(x + lbl_802EBCC0[2] + 0x90,
-                y + lbl_802EBCC0[3], lbl_8034B588, unset);
-    text_queue_at_position(x + lbl_802EBCC0[4],
-                y + lbl_802EBCC0[5], lbl_802EBCB0[2]);
-    text_add_debug_line(x + lbl_802EBCC0[4] + 0x90,
-                y + lbl_802EBCC0[5], lbl_8034B588,
+    text_queue_at_position(x + sequence_counter_offsets[2],
+                y + sequence_counter_offsets[3], sequence_counter_labels[1]);
+    text_add_debug_line(x + sequence_counter_offsets[2] + 0x90,
+                y + sequence_counter_offsets[3], sequence_panel_draw_counters_number_format, unset);
+    text_queue_at_position(x + sequence_counter_offsets[4],
+                y + sequence_counter_offsets[5], sequence_counter_labels[2]);
+    text_add_debug_line(x + sequence_counter_offsets[4] + 0x90,
+                y + sequence_counter_offsets[5], sequence_panel_draw_counters_number_format,
                 (s32)lbl_8030741C.value_28);
 
     text_colour_stack_pop(1);

@@ -5,9 +5,9 @@ typedef unsigned int u32;
 typedef float f32;
 extern const f32 lbl_8034B3C0, lbl_8034B3C4, lbl_8034B3C8, lbl_8034B3CC;
 extern const f32 lbl_8034B3D0, lbl_8034B3D4;
-extern const char lbl_8034B3D8[4];
-extern const char lbl_802EBB20[], lbl_802B45CC[];
-extern const char *lbl_803467C0[2];
+extern const char status_detail_blank_text[4];
+extern const char menu_empty_name[], level_max_next_text[];
+extern const char *status_detail_labels[2];
 extern void status_panel_fill_member_record(void *, u8, u8, u8, u8);
 extern f32 text_style_get_depth(void);
 extern void text_colour_stack_push(void);
@@ -56,13 +56,13 @@ void status_panel_detail(u8 *payload)
             NUMBER(0x38, 0x8B, 0x22);
             break;
         case 3:
-            TEXT(lbl_803467C0[0], 0x1C, 6);
-            TEXT(lbl_803467C0[1], 0x1C, 0x1E);
+            TEXT(status_detail_labels[0], 0x1C, 6);
+            TEXT(status_detail_labels[1], 0x1C, 0x1E);
             NUMBER(0x58, 0x110, 10);
             if ((s8)detail[4] != 99) {
                 NUMBER(0x5C, 0x110, 0x22);
             } else {
-                TEXT(lbl_802B45CC, 0xBC, 0x22);
+                TEXT(level_max_next_text, 0xBC, 0x22);
             }
             break;
         }
@@ -73,19 +73,19 @@ void status_panel_detail(u8 *payload)
             if (*(char **)(detail + 0x4C) != 0) {
                 TEXT(*(char **)(detail + 0x4C), 0x32, 6);
             } else {
-                TEXT(lbl_802EBB20, 0x32, 6);
+                TEXT(menu_empty_name, 0x32, 6);
             }
             if (*(char **)(detail + 0x50) != 0) {
                 TEXT(*(char **)(detail + 0x50), 0x32, 30);
             } else {
-                TEXT(lbl_802EBB20, 0x32, 30);
+                TEXT(menu_empty_name, 0x32, 30);
             }
             break;
         case 1:
             if (*(char **)(detail + 0x54) != 0) {
                 TEXT(*(char **)(detail + 0x54), 0x32, 6);
             } else {
-                TEXT(lbl_802EBB20, 0x32, 6);
+                TEXT(menu_empty_name, 0x32, 6);
             }
             break;
         case 2:
@@ -100,13 +100,13 @@ void status_panel_detail(u8 *payload)
             NUMBER(0x38, 0x8B, 0x22);
             break;
         case 4:
-            TEXT(lbl_803467C0[0], 0x1C, 6);
-            TEXT(lbl_803467C0[1], 0x1C, 0x1E);
+            TEXT(status_detail_labels[0], 0x1C, 6);
+            TEXT(status_detail_labels[1], 0x1C, 0x1E);
             NUMBER(0x58, 0x110, 10);
             if ((s8)detail[4] != 99) {
                 NUMBER(0x5C, 0x110, 0x22);
             } else {
-                TEXT(lbl_802B45CC, 0xBC, 0x22);
+                TEXT(level_max_next_text, 0xBC, 0x22);
             }
             break;
         }
@@ -118,7 +118,7 @@ void status_panel_detail(u8 *payload)
             if (VALUE(0x98) > 0) {
                 NUMBER(0x98, 0x104, 0x22);
             } else {
-                TEXT(lbl_8034B3D8, 0xE0, 0x22);
+                TEXT(status_detail_blank_text, 0xE0, 0x22);
             }
             break;
         case 1:
@@ -126,7 +126,7 @@ void status_panel_detail(u8 *payload)
             if (VALUE(0x9C) > 0) {
                 NUMBER(0x9C, 0x104, 0x22);
             } else {
-                TEXT(lbl_8034B3D8, 0xE0, 0x22);
+                TEXT(status_detail_blank_text, 0xE0, 0x22);
             }
             break;
         case 2:
@@ -134,7 +134,7 @@ void status_panel_detail(u8 *payload)
             if (VALUE(0xA0) > 0) {
                 NUMBER(0xA0, 0x104, 0x22);
             } else {
-                TEXT(lbl_8034B3D8, 0xE0, 0x22);
+                TEXT(status_detail_blank_text, 0xE0, 0x22);
             }
             break;
         case 3:
@@ -142,7 +142,7 @@ void status_panel_detail(u8 *payload)
             if (VALUE(0xA4) > 0) {
                 NUMBER(0xA4, 0x104, 0x22);
             } else {
-                TEXT(lbl_8034B3D8, 0xE0, 0x22);
+                TEXT(status_detail_blank_text, 0xE0, 0x22);
             }
             break;
         case 4:
@@ -150,7 +150,7 @@ void status_panel_detail(u8 *payload)
             if (VALUE(0xA8) > 0) {
                 NUMBER(0xA8, 0x104, 0x22);
             } else {
-                TEXT(lbl_8034B3D8, 0xE0, 0x22);
+                TEXT(status_detail_blank_text, 0xE0, 0x22);
             }
             break;
         case 5:
@@ -158,7 +158,7 @@ void status_panel_detail(u8 *payload)
             if (VALUE(0xAC) > 0) {
                 NUMBER(0xAC, 0x104, 0x22);
             } else {
-                TEXT(lbl_8034B3D8, 0xE0, 0x22);
+                TEXT(status_detail_blank_text, 0xE0, 0x22);
             }
             break;
         }

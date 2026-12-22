@@ -34,8 +34,8 @@ typedef struct ScriptCmdChangePartsGlobal {
 } ScriptCmdChangePartsGlobal;
 
 __declspec(section ".sdata2") extern const f32 lbl_8034C1E0;
-extern char lbl_802D52E8[];
-extern char lbl_802D5308[];
+extern char script_cmd_change_parts_message1[];
+extern char script_cmd_change_parts_message2[];
 extern ScriptCmdChangePartsGlobal field_script_state;
 
 extern f32 script_eval_expression(u8 **cursor);
@@ -68,7 +68,7 @@ s32 script_cmd_change_parts(u32 flags, ScriptCmdChangePartsState *state)
 
         object = arena_allocate_counted_list0(1, 0x44);
         if (object == 0) {
-            debug_print_compiled_out(lbl_802D52E8);
+            debug_print_compiled_out(script_cmd_change_parts_message1);
         }
         state->object = object;
 
@@ -110,7 +110,7 @@ s32 script_cmd_change_parts(u32 flags, ScriptCmdChangePartsState *state)
                                         state->handle_arg2, state->handle_arg3);
             state->retry_count++;
             if (state->retry_count == 5) { /* logs once at the fifth failed post, keeps retrying */
-                debug_print_compiled_out(lbl_802D5308);
+                debug_print_compiled_out(script_cmd_change_parts_message2);
             }
         } else if (object->state == 2) { /* receiver finished: record is removed */
             return 0;

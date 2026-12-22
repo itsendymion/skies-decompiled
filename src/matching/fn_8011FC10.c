@@ -55,7 +55,7 @@ typedef struct DiscoveryParticlesSeedState {
 } DiscoveryParticlesSeedState;
 
 extern s32 game_rand(void);
-extern u32 lbl_8034A030;
+extern u32 discovery_particle_color;
 static const f32 lbl_8034A038 = 0.0f;
 static const f32 lbl_8034A068 = 3.0517578125e-05f;
 static const f32 lbl_8034A070 = 2.0f;
@@ -83,7 +83,7 @@ void discovery_particles_seed(DiscoveryParticlesSeedState *state)
     f32 z;
     f32 spread;
 
-    color = lbl_8034A030;
+    color = discovery_particle_color;
     colorBytes = (u8 *)&color;
     colorBytes[0] = 0;
     i = state->count;

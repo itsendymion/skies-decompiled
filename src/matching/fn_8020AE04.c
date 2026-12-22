@@ -31,8 +31,8 @@ typedef struct ScriptCmdSenninGlobal {
     s32 field_15C8;
 } ScriptCmdSenninGlobal;
 
-extern char lbl_802D6320[];
-extern char lbl_802D6364[];
+extern char script_cmd_sennin_message1[];
+extern char script_cmd_sennin_message2[];
 extern ScriptCmdSenninGlobal field_script_state;
 
 extern void debug_print_compiled_out(char *format, ...);
@@ -64,7 +64,7 @@ s32 script_cmd_sennin(u32 flags, ScriptCmdSenninState *state) {
         field_script_state.field_15C8 = 1;
         block = arena_allocate_counted_list0(1, 0xC);
         if (block == 0) {
-            debug_print_compiled_out(lbl_802D6320);
+            debug_print_compiled_out(script_cmd_sennin_message1);
         }
 
         state->block_30 = block;
@@ -81,7 +81,7 @@ s32 script_cmd_sennin(u32 flags, ScriptCmdSenninState *state) {
             state->field_08 = field_message_post(state->field_20, state->field_24, state->field_28, state->field_2C);
             state->count_10++;
             if (state->count_10 == 5) {
-                debug_print_compiled_out(lbl_802D6364);
+                debug_print_compiled_out(script_cmd_sennin_message2);
             }
         } else if (block->field_00 == 2) {
             field_script_state.field_15C8 = 0;

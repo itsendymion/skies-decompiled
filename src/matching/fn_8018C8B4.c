@@ -38,9 +38,9 @@ typedef struct StatusPanelSevenSlotValuesSprite {
     f32 y_18;
 } StatusPanelSevenSlotValuesSprite;
 
-extern s32 lbl_80347128;
+extern s32 equipment_changes_shown;
 extern void *field_menu_sprites3;
-extern char lbl_8034B3F4[2]; /* "-" */
+extern char status_panel_seven_slot_values_text[2]; /* "-" */
 
 extern void status_panel_fill_member_record(StatusPanelSevenSlotValuesRecord *record, u8 flag, s8 level, s8 mode, u8 kind);
 extern void status_panel_preview_equipment(StatusPanelSevenSlotValuesRecord *record);
@@ -71,7 +71,7 @@ void status_panel_seven_slot_values(StatusPanelSevenSlotValuesPanel *panel)
     status_panel_fill_member_record(record, record->flag_03, 0, 0, record->kind_00);
     switch ((s8)record->kind_00) {
     case 2:
-        if (lbl_80347128 == 1) {
+        if (equipment_changes_shown == 1) {
             status_panel_preview_equipment(record);
             if (record->slots_08[0].state_04 == 1) {
                 record->slots_08[0].state_04 = 0;
@@ -113,7 +113,7 @@ void status_panel_seven_slot_values(StatusPanelSevenSlotValuesPanel *panel)
     sprite_group_emit_menu_fourth(sprite, 10.0f + panel->depth_74, panel->left_78, panel->flags_80, panel->flags_7C,
                 1.0f, 1.0f);
     if (record->slots_08[0].state_04 == 1) {
-        text_queue_at_position(x + 0x3F, y + 10, lbl_8034B3F4);
+        text_queue_at_position(x + 0x3F, y + 10, status_panel_seven_slot_values_text);
     } else {
         switch (record->slots_08[0].state_04) {
         case 2:
@@ -134,7 +134,7 @@ void status_panel_seven_slot_values(StatusPanelSevenSlotValuesPanel *panel)
     sprite_group_emit_menu_fourth(sprite, 10.0f + panel->depth_74, panel->left_78, panel->flags_80, panel->flags_7C,
                 1.0f, 1.0f);
     if (record->slots_08[1].state_04 == 1) {
-        text_queue_at_position(x + 0x87, y + 10, lbl_8034B3F4);
+        text_queue_at_position(x + 0x87, y + 10, status_panel_seven_slot_values_text);
     } else {
         switch (record->slots_08[1].state_04) {
         case 2:
@@ -155,7 +155,7 @@ void status_panel_seven_slot_values(StatusPanelSevenSlotValuesPanel *panel)
     sprite_group_emit_menu_fourth(sprite, 10.0f + panel->depth_74, panel->left_78, panel->flags_80, panel->flags_7C,
                 1.0f, 1.0f);
     if (record->slots_08[2].state_04 == 1) {
-        text_queue_at_position(x + 0xCF, y + 10, lbl_8034B3F4);
+        text_queue_at_position(x + 0xCF, y + 10, status_panel_seven_slot_values_text);
     } else {
         switch (record->slots_08[2].state_04) {
         case 2:
@@ -176,7 +176,7 @@ void status_panel_seven_slot_values(StatusPanelSevenSlotValuesPanel *panel)
     sprite_group_emit_menu_fourth(sprite, 10.0f + panel->depth_74, panel->left_78, panel->flags_80, panel->flags_7C,
                 1.0f, 1.0f);
     if (record->slots_08[3].state_04 == 1) {
-        text_queue_at_position(x + 0x117, y + 10, lbl_8034B3F4);
+        text_queue_at_position(x + 0x117, y + 10, status_panel_seven_slot_values_text);
     } else {
         switch (record->slots_08[3].state_04) {
         case 2:
@@ -197,7 +197,7 @@ void status_panel_seven_slot_values(StatusPanelSevenSlotValuesPanel *panel)
     sprite_group_emit_menu_fourth(sprite, 10.0f + panel->depth_74, panel->left_78, panel->flags_80, panel->flags_7C,
                 1.0f, 1.0f);
     if (record->slots_08[4].state_04 == 1) {
-        text_queue_at_position(x + 0x3F, y + 0x22, lbl_8034B3F4);
+        text_queue_at_position(x + 0x3F, y + 0x22, status_panel_seven_slot_values_text);
     } else {
         switch (record->slots_08[4].state_04) {
         case 2:
@@ -218,7 +218,7 @@ void status_panel_seven_slot_values(StatusPanelSevenSlotValuesPanel *panel)
     sprite_group_emit_menu_fourth(sprite, 10.0f + panel->depth_74, panel->left_78, panel->flags_80, panel->flags_7C,
                 1.0f, 1.0f);
     if (record->slots_08[5].state_04 == 1) {
-        text_queue_at_position(x + 0x87, y + 0x22, lbl_8034B3F4);
+        text_queue_at_position(x + 0x87, y + 0x22, status_panel_seven_slot_values_text);
     } else {
         switch (record->slots_08[5].state_04) {
         case 2:
@@ -239,7 +239,7 @@ void status_panel_seven_slot_values(StatusPanelSevenSlotValuesPanel *panel)
     sprite_group_emit_menu_fourth(sprite, 10.0f + panel->depth_74, panel->left_78, panel->flags_80, panel->flags_7C,
                 1.0f, 1.0f);
     if (record->slots_08[6].state_04 == 1) {
-        text_queue_at_position(x + 0xCF, y + 0x22, lbl_8034B3F4);
+        text_queue_at_position(x + 0xCF, y + 0x22, status_panel_seven_slot_values_text);
     } else {
         switch (record->slots_08[6].state_04) {
         case 2:

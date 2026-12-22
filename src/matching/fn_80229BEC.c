@@ -51,7 +51,7 @@ typedef struct CycleState {
     TweenPair tweens;
 } CycleState;
 
-extern const f32 lbl_802F915C[4][5];
+extern const f32 title_day_night_keys[4][5];
 extern const f32 lbl_8034C648;
 extern const f32 lbl_8034C688;
 extern const f32 lbl_8034C68C;
@@ -85,10 +85,10 @@ void title_day_night_cycle(CycleState *state)
             stepped_values_start_four(&pair->vector, 200, 10,
                        pair->vector.current[0], pair->vector.current[1],
                        pair->vector.current[2], pair->vector.current[3],
-                       lbl_802F915C[index][0], lbl_802F915C[index][1],
-                       lbl_802F915C[index][2], lbl_802F915C[index][3]);
+                       title_day_night_keys[index][0], title_day_night_keys[index][1],
+                       title_day_night_keys[index][2], title_day_night_keys[index][3]);
             stepped_values_start_one(&pair->scalar, 260, 30,
-                       pair->scalar.current, lbl_802F915C[index][4]);
+                       pair->scalar.current, title_day_night_keys[index][4]);
         }
         break;
     case 1:

@@ -27,10 +27,10 @@ extern SonarMapModeDispatchState *sonar_map_data;
 extern SonarMapModeDispatchOwner *sonar_map_task;
 extern SonarMapModeDispatchSelection sonar_map_grid;
 extern u8 event_flag_bits[];
-extern const char lbl_80349884[6];
-extern const char lbl_8034988C[6];
-extern const char lbl_80349894[6];
-extern const char lbl_8034989C[7];
+extern const char sonar_map_entry_name1[6];
+extern const char sonar_map_entry_name2[6];
+extern const char sonar_map_entry_name3[6];
+extern const char sonar_map_entry_name4[7];
 
 extern void *script_entry_select_name(const char *name);
 
@@ -50,7 +50,7 @@ void sonar_map_mode_dispatch(void)
         ((*(u32 *)(event_flag_bits + 0xCC)) & 0x80000000U) == 0) {
         switch (sonar_map_data->mode_0C) {
         case 0:
-            script_entry_select_name(lbl_80349884);
+            script_entry_select_name(sonar_map_entry_name1);
             if (sonar_map_data != 0 && sonar_map_grid.active_00 != 0) {
                 sonar_map_grid.saved_74 = sonar_map_data->active_0A;
                 sonar_map_task->state_19 = 3;
@@ -60,17 +60,17 @@ void sonar_map_mode_dispatch(void)
             MarkSelection();
             break;
         case 1:
-            script_entry_select_name(lbl_8034988C);
+            script_entry_select_name(sonar_map_entry_name2);
             sonar_map_data->mode_0C = -1;
             MarkSelection();
             break;
         case 2:
-            script_entry_select_name(lbl_80349894);
+            script_entry_select_name(sonar_map_entry_name3);
             sonar_map_data->mode_0C = -1;
             MarkSelection();
             break;
         case 3:
-            script_entry_select_name(lbl_8034989C);
+            script_entry_select_name(sonar_map_entry_name4);
             if (sonar_map_data != 0 && sonar_map_grid.active_00 != 0) {
                 sonar_map_grid.saved_74 = sonar_map_data->active_0A;
                 sonar_map_task->state_19 = 3;

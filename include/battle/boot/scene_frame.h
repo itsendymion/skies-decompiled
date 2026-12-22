@@ -5,8 +5,8 @@ typedef unsigned char u8;
 typedef signed int s32;
 typedef unsigned int u32;
 
-extern const char lbl_802C4644[0x24];
-extern const char lbl_802C4668[0x9];
+extern const char shut_down_message[0x24];
+extern const char shut_down_mode_idle[0x9];
 extern void* heap_current_index;
 extern s32 devkit_report_enabled;
 extern u32 frame_rate_measured;
@@ -30,8 +30,8 @@ extern void* video_next_framebuffer;
 extern void* framebuffer_1;
 extern void* framebuffer_0;
 extern s32 session_loop_running;
-extern const char lbl_8034BEC0[0x7];
-extern const char lbl_8034BED0[0x8];
+extern const char boot_source_name[0x7];
+extern const char shut_down_mode_running[0x8];
 
 extern u32 OSGetTick(void);
 extern void OSReport(const char* format, ...);

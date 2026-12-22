@@ -27,8 +27,8 @@ typedef struct BattleLoaderFetchCharacterFilesTaskTask {
 } BattleLoaderFetchCharacterFilesTaskTask;
 
 extern char battle_character_loader_prefix[];
-extern const char lbl_803489E8;
-extern const char lbl_803489F0;
+extern const char battle_loader_prefix_format;
+extern const char battle_character_loader_format;
 extern u8 battle_state[];
 
 extern int battle_resource_id_format_name(s32 arg0, const char *arg1);
@@ -91,15 +91,15 @@ void battle_loader_fetch_character_files_task(BattleLoaderFetchCharacterFilesTas
                 fn_8025CB24(part, battle_character_loader_prefix);
                 break;
             use_small:
-                fn_8025CB24(part, &lbl_803489E8);
+                fn_8025CB24(part, &battle_loader_prefix_format);
                 break;
             case 2:
             case 3:
-                fn_8025CB24(part, &lbl_803489E8);
+                fn_8025CB24(part, &battle_loader_prefix_format);
                 break;
             }
 
-            fn_8025CB24(path, &lbl_803489F0, part, work->path_0C);
+            fn_8025CB24(path, &battle_character_loader_format, part, work->path_0C);
             work->owner_08 = file_request_queue_read(path);
             work->index_8C++;
             task->state_19 = 2;

@@ -1,4 +1,4 @@
-extern char lbl_802D4DFC[];
+extern char script_cmd_insert_bg_stub_message[];
 extern void debug_print_compiled_out(const char* format, ...);
 
 /*
@@ -6,6 +6,6 @@ extern void debug_print_compiled_out(const char* format, ...);
  * not consume the command word.
  */
 int script_cmd_insert_bg_stub(void) {
-    debug_print_compiled_out(lbl_802D4DFC);
+    debug_print_compiled_out(script_cmd_insert_bg_stub_message);
     return 0;
 }

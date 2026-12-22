@@ -6,7 +6,7 @@ typedef struct EndingFillCreditEntriesState {
 } EndingFillCreditEntriesState;
 
 extern int flag_40f_test(s8 selector);
-extern int lbl_802C3EA8[];
+extern int ending_credit_entry_kinds[];
 
 void ending_fill_credit_entries(EndingFillCreditEntriesState *state)
 {
@@ -24,7 +24,7 @@ void ending_fill_credit_entries(EndingFillCreditEntriesState *state)
     offset = 0x20;
     for (; j < 0x16; offset += 4, j++) {
         if (flag_40f_test((s8)j) != 0) {
-            *(int *)((char *)state->values + offset + 0x20) = lbl_802C3EA8[j];
+            *(int *)((char *)state->values + offset + 0x20) = ending_credit_entry_kinds[j];
         } else {
             *(int *)((char *)state->values + offset + 0x20) = 0;
         }

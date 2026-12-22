@@ -36,7 +36,7 @@ extern const f32 lbl_8034B878;
 extern const f32 lbl_8034B994;
 extern const f32 lbl_8034B9C8;
 extern const f32 lbl_8034B9CC;
-extern void *lbl_802EC04C[];
+extern void *shop_panel_texts[];
 
 extern ShopPricePanelCreateTask *task_create_after_parent(
     ShopPricePanelCreateTask *parent,
@@ -63,9 +63,9 @@ ShopPricePanelCreateTask *shop_price_panel_create(ShopPricePanelCreateTask *pare
     task->payload28->field_08 = lbl_8034B9CC;
     task->payload28->field_10 = lbl_8034B9CC;
     if (selector == 0) {
-        task->payload28->field_4c = lbl_802EC04C[3];
+        task->payload28->field_4c = shop_panel_texts[3];
     } else {
-        task->payload28->field_4c = lbl_802EC04C[4];
+        task->payload28->field_4c = shop_panel_texts[4];
     }
     panel_record_reset_to_lower(task->payload28);
     return task;

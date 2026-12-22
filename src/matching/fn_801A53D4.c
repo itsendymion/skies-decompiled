@@ -36,7 +36,7 @@ typedef struct SaveDisplaySlotRowCreateEntry {
     f32 field_14;
 } SaveDisplaySlotRowCreateEntry;
 
-extern const SaveDisplaySlotRowCreateEntry lbl_802B690C[];
+extern const SaveDisplaySlotRowCreateEntry save_slot_row_layouts[];
 
 extern void save_display_draw_six_item_row(SaveDisplaySlotRowCreateTask *task);
 extern SaveDisplaySlotRowCreateTask *task_create_after_parent(void *owner, void (*callback)(SaveDisplaySlotRowCreateTask *task));
@@ -50,9 +50,9 @@ SaveDisplaySlotRowCreateTask *save_display_slot_row_create(void *owner, u16 valu
     task->payload_24->field_00 = 0;
     task->payload_28->field_40 = 0;
     task->payload_28->field_54 = value;
-    task->payload_28->field_00 = lbl_802B690C[value].field_10;
-    task->payload_28->field_0c = task->payload_28->field_04 = lbl_802B690C[value].field_00;
-    task->payload_28->field_10 = task->payload_28->field_08 = lbl_802B690C[value].field_04;
-    task->payload_28->field_34 = lbl_802B690C[value].field_14;
+    task->payload_28->field_00 = save_slot_row_layouts[value].field_10;
+    task->payload_28->field_0c = task->payload_28->field_04 = save_slot_row_layouts[value].field_00;
+    task->payload_28->field_10 = task->payload_28->field_08 = save_slot_row_layouts[value].field_04;
+    task->payload_28->field_34 = save_slot_row_layouts[value].field_14;
     return task;
 }

@@ -21,8 +21,8 @@ typedef union ModelAnimSplineF32KeysScale {
 } ModelAnimSplineF32KeysScale;
 
 extern ModelAnimSplineF32KeysState anim_track_state;
-extern u32 lbl_8034BFA8;
-extern u32 lbl_8034BFAC;
+extern u32 model_spline_f32_scale_a;
+extern u32 model_spline_f32_scale_b;
 extern const f32 lbl_8034BFD4;
 extern const f32 lbl_8034BFD8;
 extern const f32 lbl_8034BFDC;
@@ -44,8 +44,8 @@ void model_anim_spline_f32_keys(ModelAnimSplineF32KeysKey *keys, u32 index, u32 
     f32 next_weight;
     f32 following_weight;
 
-    scales[0].word = lbl_8034BFA8;
-    scales[1].word = lbl_8034BFAC;
+    scales[0].word = model_spline_f32_scale_a;
+    scales[1].word = model_spline_f32_scale_b;
     previous = &keys[(index + count - 1) % count];
     next = &keys[(index + 1) % count];
     current = &keys[index];

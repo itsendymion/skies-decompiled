@@ -48,9 +48,9 @@ typedef struct ShopGoldWindowTaskVector {
 } ShopGoldWindowTaskVector;
 
 extern s32 reset_in_progress;
-extern char lbl_803082D0[];
-extern char lbl_802B6B5C[];
-extern void *lbl_802EC04C[];
+extern char menu_resource_root[];
+extern char shop_gold_window_sprites[];
+extern void *shop_panel_texts[];
 extern u8 game_progress[];
 extern const f32 lbl_8034B878;
 extern const f32 lbl_8034B898;
@@ -90,8 +90,8 @@ void shop_gold_window_task(ShopGoldWindowTaskRecord *self) {
 
         panel_record_step(self->payload28);
         menu_sprites_draw_run(
-            lbl_803082D0 + 8,
-            lbl_802B6B5C,
+            menu_resource_root + 8,
+            shop_gold_window_sprites,
             (void *)4,
             self->payload28->field_00,
             lbl_8034B878,
@@ -105,7 +105,7 @@ void shop_gold_window_task(ShopGoldWindowTaskRecord *self) {
         text_queue_at_position(
             (s32)(lbl_8034B898 + self->payload28->field_04),
             (s32)(lbl_8034B920 + self->payload28->field_08),
-            lbl_802EC04C[9]);
+            shop_panel_texts[9]);
         text_colour_stack_pop(1);
         text_style_set_depth(saved);
 

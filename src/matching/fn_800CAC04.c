@@ -10,8 +10,8 @@ typedef struct NumberPopupDrawContext {
     u32 other_24;
 } NumberPopupDrawContext;
 
-extern const f32 lbl_802B1458[11];
-extern const f32 lbl_802B1484[11];
+extern const f32 map_glyph_texture_u[11];
+extern const f32 map_glyph_texture_v[11];
 
 extern s32 decimal_digit_count(s32 value);
 extern s32 decimal_digit_at(s32 value, s32 digits);
@@ -30,7 +30,7 @@ static inline void draw_glyph(void *resource, u32 color, f32 x, f32 y, f32 depth
         break;
     default:
         textured_rect_draw_2d(resource, color, x, y, depth, 12.0f * size, 16.0f * size,
-                    lbl_802B1458[glyph], lbl_802B1484[glyph], 0.1875f, 0.25f);
+                    map_glyph_texture_u[glyph], map_glyph_texture_v[glyph], 0.1875f, 0.25f);
         break;
     }
 }

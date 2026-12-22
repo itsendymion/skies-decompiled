@@ -70,7 +70,7 @@ extern void render_matrix_transform_point(void *matrix, Vec3 *input, Vec3 *outpu
 
 /*
  * Initial values for this function's local vectors. The compiler addresses
- * them from the unit's shared .rodata base (lbl_802B0FD0); the images of the
+ * them from the unit's shared .rodata base (particle_vector_constants); the images of the
  * unit's later functions precede them, so pad_00 is a matching-only layout
  * declaration, as in the accepted twin model_effect_place_particle
  * (+0x9C) and putmodel_ex_step_pose. This unit does not own that data.
@@ -81,7 +81,7 @@ typedef struct GeometryEffectPlaceParticleConstants {
     Angles rotation_84;
     Vec3 translated_90;
 } GeometryEffectPlaceParticleConstants;
-extern GeometryEffectPlaceParticleConstants lbl_802B0FD0;
+extern GeometryEffectPlaceParticleConstants particle_vector_constants;
 
 /*
  * Per-frame update of a geometry effect object that follows its source task's
@@ -90,7 +90,7 @@ extern GeometryEffectPlaceParticleConstants lbl_802B0FD0;
  * frame animation and transforms the movement into world space.
  */
 void geometry_effect_place_particle(Object *object, State *state) {
-    GeometryEffectPlaceParticleConstants *constants = &lbl_802B0FD0;
+    GeometryEffectPlaceParticleConstants *constants = &particle_vector_constants;
     Vec3 movement = constants->movement_78;
     Vec3 origin;
     Vec3 difference;

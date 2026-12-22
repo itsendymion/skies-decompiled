@@ -8,7 +8,7 @@ typedef struct StorageState4FormattingDescriptor {
     s32 field_10;
 } StorageState4FormattingDescriptor;
 
-extern void* lbl_802F9238[];
+extern void* storage_messages[];
 extern s32 card_write_in_progress;
 
 extern s32 memory_card_format_step(s32 arg0, s32* arg1);
@@ -20,8 +20,8 @@ extern void text_queue_at_position(s32 arg0, s32 arg1, void* arg2);
 void storage_state4_formatting(StorageState4FormattingDescriptor* descriptor) {
     s32 status;
 
-    text_queue_at_position(0x18, 0xF8, lbl_802F9238[0x14 + descriptor->field_10]);
-    text_queue_at_position(0x18, 0x128, lbl_802F9238[0x16]);
+    text_queue_at_position(0x18, 0xF8, storage_messages[0x14 + descriptor->field_10]);
+    text_queue_at_position(0x18, 0x128, storage_messages[0x16]);
 
     if (memory_card_format_step(descriptor->field_10, &status) != 0) {
         if (status == 0) {

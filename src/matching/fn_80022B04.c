@@ -24,7 +24,7 @@ typedef struct BattleMenuIconTaskState {
     BattleMenuIconTaskSprite **sprites;
 } BattleMenuIconTaskState;
 
-extern void *lbl_80347628;
+extern void *battle_menu_sprites;
 extern f32 battle_menu_icon_blink;
 extern s8 battle_menu_icon_blink_direction;
 
@@ -49,33 +49,33 @@ void battle_menu_icon_task(BattleMenuIconTaskState *state) {
         battle_menu_icon_blink = 0.0f;
         state->sprites = arena_allocate_tracked(0x38);
 
-        resource = sprite_file_find_group(lbl_80347628, 0x5F);
+        resource = sprite_file_find_group(battle_menu_sprites, 0x5F);
         state->sprites[0] = sprite_copy_draw_context_head(resource);
-        resource = sprite_file_find_group(lbl_80347628, 0x60);
+        resource = sprite_file_find_group(battle_menu_sprites, 0x60);
         state->sprites[1] = sprite_copy_draw_context_head(resource);
-        resource = sprite_file_find_group(lbl_80347628, 0x62);
+        resource = sprite_file_find_group(battle_menu_sprites, 0x62);
         state->sprites[3] = sprite_copy_draw_context_head(resource);
-        resource = sprite_file_find_group(lbl_80347628, 0x63);
+        resource = sprite_file_find_group(battle_menu_sprites, 0x63);
         state->sprites[4] = sprite_copy_draw_context_head(resource);
-        resource = sprite_file_find_group(lbl_80347628, 0x61);
+        resource = sprite_file_find_group(battle_menu_sprites, 0x61);
         state->sprites[2] = sprite_copy_draw_context_head(resource);
-        resource = sprite_file_find_group(lbl_80347628, 0x64);
+        resource = sprite_file_find_group(battle_menu_sprites, 0x64);
         state->sprites[5] = sprite_copy_draw_context_head(resource);
-        resource = sprite_file_find_group(lbl_80347628, 0x65);
+        resource = sprite_file_find_group(battle_menu_sprites, 0x65);
         state->sprites[6] = sprite_copy_draw_context_head(resource);
-        resource = sprite_file_find_group(lbl_80347628, 0x60);
+        resource = sprite_file_find_group(battle_menu_sprites, 0x60);
         state->sprites[7] = sprite_copy_draw_context_head(resource);
-        resource = sprite_file_find_group(lbl_80347628, 0x62);
+        resource = sprite_file_find_group(battle_menu_sprites, 0x62);
         state->sprites[9] = sprite_copy_draw_context_head(resource);
-        resource = sprite_file_find_group(lbl_80347628, 0x63);
+        resource = sprite_file_find_group(battle_menu_sprites, 0x63);
         state->sprites[10] = sprite_copy_draw_context_head(resource);
-        resource = sprite_file_find_group(lbl_80347628, 0x61);
+        resource = sprite_file_find_group(battle_menu_sprites, 0x61);
         state->sprites[8] = sprite_copy_draw_context_head(resource);
-        resource = sprite_file_find_group(lbl_80347628, 0x64);
+        resource = sprite_file_find_group(battle_menu_sprites, 0x64);
         state->sprites[11] = sprite_copy_draw_context_head(resource);
-        resource = sprite_file_find_group(lbl_80347628, 0x65);
+        resource = sprite_file_find_group(battle_menu_sprites, 0x65);
         state->sprites[12] = sprite_copy_draw_context_head(resource);
-        resource = sprite_file_find_group(lbl_80347628, 0x66);
+        resource = sprite_file_find_group(battle_menu_sprites, 0x66);
         state->sprites[13] = sprite_copy_draw_context_head(resource);
 
         state->state = 1;
@@ -107,7 +107,7 @@ void battle_menu_icon_task(BattleMenuIconTaskState *state) {
         }
 
         y += 0.0001f;
-        state->sprites[13]->x_14 = (f32)(state->menu_24[0]->selected_01 * 0x18) + sprite_file_find_group(lbl_80347628, 0x66)->x_14;
+        state->sprites[13]->x_14 = (f32)(state->menu_24[0]->selected_01 * 0x18) + sprite_file_find_group(battle_menu_sprites, 0x66)->x_14;
         sprite_group_emit_battle_menu(state->sprites[13], 0, 1, y, 0.0f, 1.0f, battle_menu_icon_blink);
         break;
     case 2:

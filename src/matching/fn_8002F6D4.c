@@ -32,7 +32,7 @@ typedef struct BattleFrameEndGlobal {
 } BattleFrameEndGlobal;
 
 extern BattleFrameEndEntry *battle_character_tasks[12];
-extern BattleFrameEndRecord lbl_8030A6D4[];
+extern BattleFrameEndRecord pad_inputs[];
 extern BattleFrameEndGlobal battle_state;
 extern s32 current_battle_phase;
 extern s32 active_pad_index;
@@ -73,7 +73,7 @@ void battle_frame_end(void)
         break;
     }
     battle_actors_mark_by_model_kind();
-    resource = lbl_8030A6D4[active_pad_index].resource_08;
+    resource = pad_inputs[active_pad_index].resource_08;
     if (resource != 0) {
         battle_state.history_194[battle_state.count_1C0] = resource;
         battle_state.count_1C0++;

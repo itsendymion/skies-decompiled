@@ -72,7 +72,7 @@ typedef struct Globals {
 extern Globals battle_state;
 extern s32 *battle_resource_registry;
 extern char battle_sample_bank_strings[];
-__declspec(section ".sdata2") extern const char lbl_80348A58[];
+__declspec(section ".sdata2") extern const char battle_command_crew_waza_format[];
 
 extern s32 sound_effect_play(s32, s32, s32);
 extern void sound_request_stop_by_id(s32);
@@ -143,7 +143,7 @@ void battle_command_crew_waza_task(Task *task) {
             if (ready != 0) {
                 char name[0x0C];
                 void *resource;
-                fn_8025CB24(name, lbl_80348A58,
+                fn_8025CB24(name, battle_command_crew_waza_format,
                             payload->entries_08[payload->selection_07] + 1);
                 battle_character_attach_records(strings + 0x64, name);
                 fn_8025CB24(name, strings + 0x4C,

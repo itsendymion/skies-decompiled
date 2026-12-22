@@ -27,8 +27,8 @@ typedef struct GroundLinksWireGroundSpec {
     u16 links_04[16];
 } GroundLinksWireGroundSpec;
 
-extern char lbl_802D95D4[]; /* "False GrdLink (%d:%d)" */
-extern char lbl_802D9608[]; /* "Ground(%d) Link Max 16" */
+extern char ground_links_wire_message1[]; /* "False GrdLink (%d:%d)" */
+extern char ground_links_wire_message2[]; /* "Ground(%d) Link Max 16" */
 
 extern s16 ground_pool_register(s32 pool, GroundLinksWireGroundBlock *block);
 extern void *ground_resource_set_links(s32 pool, GroundLinksWireGroundSpec *spec);
@@ -82,7 +82,7 @@ s16 ground_links_wire(s32 pool, GroundLinksWireGroundBlock *block)
             spec.number_00 = record->number_04;
             spec.link_count_02 = links[0];
             if (spec.link_count_02 > 16) {
-                debug_print_compiled_out(lbl_802D9608, (u16)record->number_04);
+                debug_print_compiled_out(ground_links_wire_message2, (u16)record->number_04);
             }
             ids = &links[1];
             j = 0;
@@ -94,7 +94,7 @@ s16 ground_links_wire(s32 pool, GroundLinksWireGroundBlock *block)
                 if (target != 0) {
                     spec.links_04[j] = target->number_04;
                 } else {
-                    debug_print_compiled_out(lbl_802D95D4, spec.number_00, id & 0x7FFFFFFF);
+                    debug_print_compiled_out(ground_links_wire_message1, spec.number_00, id & 0x7FFFFFFF);
                     spec.link_count_02 = j;
                     break;
                 }

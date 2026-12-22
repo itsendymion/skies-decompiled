@@ -63,7 +63,7 @@ extern int ship_route_mode;
 extern RouteConfig *ship_route_entry;
 extern ShipRouteModeSelectAndUpdateOuter *player_task;
 extern ShipRouteModeSelectAndUpdateInner *player_actor;
-extern int lbl_8034728C, lbl_80347290, lbl_80347288;
+extern int ship_orders_pending, ship_party_menu_active, ship_round_running;
 extern void ship_subsystem_update_two_stages(void);
 extern void ship_cut_in_update_dispatch(void);
 extern void ship_owners_reset_work_blocks(void);
@@ -92,10 +92,10 @@ void ship_route_mode_select_and_update(void) {
         player_task = found->field_0;
         player_actor = found->field_0->field_24;
     }
-    if (lbl_8034728C == 1 && lbl_80347290 == 0) {
+    if (ship_orders_pending == 1 && ship_party_menu_active == 0) {
         ship_subsystem_update_two_stages();
-        lbl_8034728C = 0;
-        lbl_80347288 = 1;
+        ship_orders_pending = 0;
+        ship_round_running = 1;
     }
     ship_cut_in_update_dispatch();
     ship_owners_reset_work_blocks();

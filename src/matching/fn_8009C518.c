@@ -69,7 +69,7 @@ extern u16 world_ambience_frame_count;
 extern u16 floor_encounter_zone;
 extern s16 lbl_80346CDC;
 extern void (*world_ambience_handler)(void);
-extern const s8 lbl_80348D28[8];
+extern const s8 field_ambience_sequences[8];
 extern const f32 lbl_80348D30;
 extern const f32 lbl_80348D34;
 extern const f32 lbl_80348D38;
@@ -261,7 +261,7 @@ void field_ambience_task(AmbientTask *task)
             sound_category_distances[i - 2] = MIN(80, 80 - sound_category_distances[i - 2] / 2);
             if (sound_category_distances[i - 2] > -30) {
                 if (state->handle[i] == 0) {
-                    state->handle[i] = sound_effect_play(8, 5, lbl_80348D28[i - 2]);
+                    state->handle[i] = sound_effect_play(8, 5, field_ambience_sequences[i - 2]);
                 }
                 if (state->handle[i] != 0) {
                     sound_handle_fade_volume(state->handle[i], sound_category_distances[i - 2], 0);

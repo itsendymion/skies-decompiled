@@ -36,7 +36,7 @@ typedef struct CollisionGuard {
     s32 ok;
 } CollisionGuard;
 
-extern const Vec3 lbl_802B2228;
+extern const Vec3 route_actor_probe_search;
 extern const f32 lbl_80349A28;
 extern const f32 lbl_80349A3C;
 
@@ -55,7 +55,7 @@ s32 route_actor_probe_move(RouteOwner *owner, Vec3 *position, Vec3 *direction) {
     Vec3 candidate;
     Vec3 transformed;
     Vec3 offset;
-    Vec3 search = lbl_802B2228;
+    Vec3 search = route_actor_probe_search;
     f32 saved_x;
     f32 saved_y;
     f32 saved_z;

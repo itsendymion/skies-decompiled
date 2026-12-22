@@ -30,8 +30,8 @@ typedef struct ScriptCmdParticleRequestState {
     ScriptCmdParticleRequestObj *obj;
 } ScriptCmdParticleRequestState;
 
-extern char lbl_802D46A0[];
-extern s32 lbl_8034A034;
+extern char particle_request_messages[];
+extern s32 discovery_particle_count;
 extern const f32 lbl_8034C160;
 extern s16 field_script_state[];
 
@@ -53,7 +53,7 @@ s32 script_cmd_particle_request(u32 flags, ScriptCmdParticleRequestState *state)
     void *alloc;
 
     local_flags = flags & 0xffff;
-    strings = lbl_802D46A0;
+    strings = particle_request_messages;
     obj = state->obj;
 
     if (local_flags & 1) {
@@ -84,12 +84,12 @@ s32 script_cmd_particle_request(u32 flags, ScriptCmdParticleRequestState *state)
         if (sub == 0) {
             debug_print_compiled_out(strings + 0x44, strings + 0x5C, 0x7C);
         }
-        alloc = arena_allocate_counted_list0(1, lbl_8034A034 * 0x58);
+        alloc = arena_allocate_counted_list0(1, discovery_particle_count * 0x58);
         sub->field_20 = alloc;
         if (alloc == 0) {
             debug_print_compiled_out(strings + 0x44, strings + 0x5C, 0x7F);
         }
-        alloc = arena_allocate_counted_list0(1, lbl_8034A034 << 6);
+        alloc = arena_allocate_counted_list0(1, discovery_particle_count << 6);
         sub->field_1C = alloc;
         if (alloc == 0) {
             debug_print_compiled_out(strings + 0x44, strings + 0x5C, 0x82);

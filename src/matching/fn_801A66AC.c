@@ -30,7 +30,7 @@ typedef struct SaveDisplayDrawBlinkingCursorObject {
     SaveDisplayDrawBlinkingCursorPosition *position_28;
 } SaveDisplayDrawBlinkingCursorObject;
 
-extern const SaveDisplayDrawBlinkingCursorTriangle lbl_802B68DC;
+extern const SaveDisplayDrawBlinkingCursorTriangle save_cursor_triangle;
 extern const f32 lbl_8034B7A0;
 extern const f32 lbl_8034B710;
 extern const f32 lbl_8034B7A4;
@@ -42,7 +42,7 @@ extern void primitive_coloured_strip_2d(SaveDisplayDrawBlinkingCursorVertex *ver
 
 void save_display_draw_blinking_cursor(SaveDisplayDrawBlinkingCursorObject *object)
 {
-    SaveDisplayDrawBlinkingCursorTriangle triangle = lbl_802B68DC;
+    SaveDisplayDrawBlinkingCursorTriangle triangle = save_cursor_triangle;
 
     if (object != 0) {
         if ((++object->inner_24->ticks_44 & 8) == 0) {

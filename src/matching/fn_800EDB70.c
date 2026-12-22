@@ -51,7 +51,7 @@ extern const f32 lbl_80349920;
 extern const f32 lbl_80349924;
 extern const f32 lbl_80349928;
 extern const f32 lbl_8034992C;
-extern const char lbl_802B2188[];
+extern const char worldmap_screen_path[];
 
 extern void worldmap_screen_init(void);
 extern s32 worldmap_cursor_move_by_stick(void);
@@ -109,7 +109,7 @@ void worldmap_screen_task(void)
                     lbl_80349910, lbl_80349910);
         worldmap_screen_model = model_load_with_textures(worldmap_screen_state->resource_48);
         texture_cache_register_list(((ResourceOwner *)worldmap_screen_model)->holder_04->resource_20);
-        worldmap_screen_state->archive_0DEC = archive_load_whole(lbl_802B2188);
+        worldmap_screen_state->archive_0DEC = archive_load_whole(worldmap_screen_path);
         worldmap_screen_state->fade_data_0DF0 = arena_allocate_tracked(0x14);
         sprite_file_index(worldmap_screen_state->fade_data_0DF0,
                     archive_member_data(worldmap_screen_state->archive_0DEC, 0));

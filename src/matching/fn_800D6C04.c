@@ -70,7 +70,7 @@ extern const f32 lbl_80349500;
 extern const f32 lbl_80349504;
 extern const f32 lbl_80349510;
 extern const f32 lbl_80349514;
-extern const DoorMotionStartVec3 lbl_802B15A0;
+extern const DoorMotionStartVec3 door_motion_origin;
 
 extern void path_object_apply_frame(DoorMotionStartAttached *attached);
 extern void actor_switch_motion(s32 target, DoorMotionStartState *state, f32 phase);
@@ -133,7 +133,7 @@ void door_motion_start(DoorMotionStartState *state)
     render_matrix_set_identity(&rotation);
     render_matrix_rotate_zyx(&rotation, state->rotation_044[0], state->rotation_044[1], state->rotation_044[2]);
     render_matrix_transform_direction(&rotation, &position, &state->direction_05C);
-    origin = lbl_802B15A0;
+    origin = door_motion_origin;
     render_matrix_set_identity(&world);
     render_matrix_translate(&world, state->position_038.x, state->position_038.y, state->position_038.z);
     render_matrix_rotate_zyx(&world, state->rotation_044[0], state->rotation_044[1], state->rotation_044[2]);

@@ -3,7 +3,7 @@ typedef unsigned int u32;
 
 extern volatile u32 reset_button_state;
 extern s32 devkit_report_enabled;
-extern char lbl_802C4628[];
+extern char reset_button_message[];
 
 extern s32 fn_802368A8(void);
 extern void OSReport(const char *format, ...);
@@ -21,7 +21,7 @@ void reset_button_track_copy(void) {
     } else if (reset != 0) {
         reset_button_state = state | 1;
         if (devkit_report_enabled != 0) {
-            OSReport(lbl_802C4628);
+            OSReport(reset_button_message);
         }
     }
 }

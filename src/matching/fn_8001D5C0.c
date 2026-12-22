@@ -28,15 +28,15 @@ typedef struct SelectionRoot {
     SelectionLink *link;
 } SelectionRoot;
 
-extern SelectionRoot *lbl_80347394;
+extern SelectionRoot *battle_debug_root;
 extern s32 battle_turn_slot;
 extern s32 battle_previous_selected_slot;
 
 void battle_selection_pair(s16 *primary, s16 *secondary)
 {
-    if (lbl_80347394 != 0) {
+    if (battle_debug_root != 0) {
         SelectionBytes *values =
-            lbl_80347394->link->branch->leaf->values;
+            battle_debug_root->link->branch->leaf->values;
         *primary = values->primary;
         *secondary = values->secondary;
         return;

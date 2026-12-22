@@ -19,7 +19,7 @@ typedef struct BattleSharedModelLoadState {
 } BattleSharedModelLoadState;
 
 extern BattleSharedModelLoadState battle_stage_files;
-extern void *lbl_80346BB0;
+extern void *status_window_textures;
 extern void *battle_status_windows[12];
 extern char battle_shared_model_directory[];
 extern char battle_shared_model_name[];
@@ -47,7 +47,7 @@ void battle_shared_model_load(void) {
     }
 
     model = resource->owner_08->model_04->model_20;
-    lbl_80346BB0 = model;
+    status_window_textures = model;
     texture_cache_register_list(model);
     for (index = 0; index < 12; index++) {
         battle_status_windows[index] = 0;

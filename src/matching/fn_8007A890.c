@@ -59,10 +59,10 @@ typedef struct PlayerObject {
     s16 field_104;
 } PlayerObject;
 
-extern InputState lbl_8030A6D4[];
+extern InputState pad_inputs[];
 extern PlayerRecord battle_command_records[];
 extern PlayerObject *battle_members[];
-extern s32 lbl_80346C10;
+extern s32 battle_menu_display_open;
 extern s32 active_pad_index;
 extern s32 battle_turn_slot;
 extern MenuTask *command_ring_task;
@@ -102,18 +102,18 @@ void battle_menu_task_choose_category_entry(MenuTask *task) {
         break;
 
     case 1:
-        if (lbl_80346C10 != 0) {
+        if (battle_menu_display_open != 0) {
             break;
         }
         battle_menu_display_create_task(task->data);
         task->state = 2;
-        lbl_80346C10 = 1;
+        battle_menu_display_open = 1;
         task->data->page = 0;
         break;
 
     case 2:
         data = task->data;
-        flags = lbl_8030A6D4[active_pad_index].repeat;
+        flags = pad_inputs[active_pad_index].repeat;
         if ((flags & 1) != 0) {
             old_value = data->category;
             value = old_value;
@@ -132,7 +132,7 @@ void battle_menu_task_choose_category_entry(MenuTask *task) {
                 sound_effect_play(0, 1, 0);
             }
         }
-        flags = lbl_8030A6D4[active_pad_index].repeat;
+        flags = pad_inputs[active_pad_index].repeat;
         if ((flags & 2) != 0) {
             old_value = data->category;
             value = old_value;
@@ -152,7 +152,7 @@ void battle_menu_task_choose_category_entry(MenuTask *task) {
             }
         }
 
-        flags = lbl_8030A6D4[active_pad_index].pressed;
+        flags = pad_inputs[active_pad_index].pressed;
         if ((flags & 0x100) != 0) {
             data->selected = 0;
             task->state = 3;
@@ -165,13 +165,13 @@ void battle_menu_task_choose_category_entry(MenuTask *task) {
             sound_effect_play(0, 1, 7);
             break;
         }
-        flags = lbl_8030A6D4[active_pad_index].repeat;
+        flags = pad_inputs[active_pad_index].repeat;
         if ((flags & 8) != 0) {
             data->selected = data->count - 1;
             task->state = 3;
             sound_effect_play(0, 1, 0);
         }
-        flags = lbl_8030A6D4[active_pad_index].repeat;
+        flags = pad_inputs[active_pad_index].repeat;
         if ((flags & 4) != 0) {
             data->selected = 0;
             task->state = 3;
@@ -182,7 +182,7 @@ void battle_menu_task_choose_category_entry(MenuTask *task) {
     case 3:
         data = task->data;
         data->transition = 0;
-        flags = lbl_8030A6D4[active_pad_index].pressed;
+        flags = pad_inputs[active_pad_index].pressed;
         if ((flags & 0x200) != 0) {
             task->state = 2;
             data->selected = -1;
@@ -192,7 +192,7 @@ void battle_menu_task_choose_category_entry(MenuTask *task) {
             break;
         }
 
-        flags = lbl_8030A6D4[active_pad_index].repeat;
+        flags = pad_inputs[active_pad_index].repeat;
         if ((flags & 8) != 0) {
             sound_effect_play(0, 1, 0);
             data->transition = 1;
@@ -240,7 +240,7 @@ void battle_menu_task_choose_category_entry(MenuTask *task) {
                 data->flags |= 1;
                 break;
             }
-        flags = lbl_8030A6D4[active_pad_index].pressed;
+        flags = pad_inputs[active_pad_index].pressed;
         if ((flags & 0x100) != 0) {
             current = battle_turn_slot;
             entry = &data->entries[data->selected];
@@ -307,7 +307,7 @@ void battle_menu_task_choose_category_entry(MenuTask *task) {
         break;
 
     case 6:
-        if (lbl_8030A6D4[active_pad_index].pressed != 0) {
+        if (pad_inputs[active_pad_index].pressed != 0) {
             task->state = 3;
             task->data->flags &= ~2;
             sound_effect_play(0, 1, 7);
@@ -318,7 +318,7 @@ void battle_menu_task_choose_category_entry(MenuTask *task) {
         task->flags |= 0x40;
         battle_category_menu = 0;
         battle_menu_display_request_release(task->data);
-        lbl_80346C10 = 0;
+        battle_menu_display_open = 0;
         break;
     }
 }

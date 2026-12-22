@@ -156,7 +156,7 @@ typedef struct RouteTask {
     RouteOwner *owner_24;
 } RouteTask;
 
-extern RouteConstants lbl_802B1168;
+extern RouteConstants effect_children_vector_constants;
 extern RouteRuntime field_script_state;
 extern SelectorBank scene_lights;
 extern const f32 lbl_80348F70;
@@ -211,7 +211,7 @@ void light_track_effect_task(RouteTask *task)
     Attached *attached;
 
     owner = task->owner_24;
-    constants = &lbl_802B1168;
+    constants = &effect_children_vector_constants;
     is_route = 0;
     settings = &owner->context_1C8->parameters_10->settings_04;
     if (task->flags_18 & 0x20) {

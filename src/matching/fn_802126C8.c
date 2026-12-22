@@ -59,7 +59,7 @@ typedef struct ScriptGlobal {
 extern ScriptGlobal field_script_state;
 extern u8 script_byte_variables[];
 extern s32 active_pad_index;
-extern const char lbl_8034C324[5];
+extern const char script_start_entry_name[5];
 
 extern void actor_pose_cache_clear(void);
 extern void screen_transition_reset(void);
@@ -72,8 +72,8 @@ extern s32 script_command_parse(u32 **cursor, s32 continue_parsing);
 extern s32 strlen(const char *string);
 extern void *memset(void *destination, s32 value, u32 size);
 extern void debug_print_compiled_out(const char *format, ...);
-extern const char lbl_802D6704[];
-extern const char lbl_8034C31C[5];
+extern const char field_script_runtime_reset_message[];
+extern const char script_loop_entry_name[5];
 
 static inline void *FindEntry(const char *name)
 {
@@ -173,9 +173,9 @@ void field_script_runtime_reset(void)
     field_script_state.field_15D0 = 0xFFFE;
     script_byte_variables[0x11] = 0;
 
-    resource = FindEntry(lbl_8034C324);
+    resource = FindEntry(script_start_entry_name);
     if (resource == 0) {
-        debug_print_compiled_out(lbl_802D6704);
+        debug_print_compiled_out(field_script_runtime_reset_message);
     }
 
     for (i = 0; i < 0x100; i++) {
@@ -186,7 +186,7 @@ void field_script_runtime_reset(void)
     field_script_state.selected = resource;
 
     resource = SkipToMarker((u32 **)&field_script_state.selected);
-    field_script_state.selected = FindEntry(lbl_8034C31C) == 0
+    field_script_state.selected = FindEntry(script_loop_entry_name) == 0
                                 ? (void *)&field_script_state.fallback
                                 : resource;
 }

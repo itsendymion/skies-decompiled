@@ -44,8 +44,8 @@ typedef struct {
     BattleCharacterDrawSecondPassInner *inner;
 } BattleCharacterDrawSecondPassObj;
 
-extern u8 lbl_80346ABC;
-extern u8 lbl_80346ABD;
+extern u8 character_pass_blend_low;
+extern u8 character_pass_blend_high;
 
 extern void draw_context_init_default(BattleCharacterDrawSecondPassContext *context);
 extern void battle_state_set_bit_800(void *unused, u32 *state);
@@ -90,7 +90,7 @@ void battle_character_draw_second_pass(BattleCharacterDrawSecondPassObj *obj, f3
         context.flags_00 = flags;
 
         /* packed selector for material_set_blend_override: bits 11..13 and 8..10 */
-        switch (lbl_80346ABD) {
+        switch (character_pass_blend_high) {
         default:
         case 0:
             high = 0;
@@ -118,7 +118,7 @@ void battle_character_draw_second_pass(BattleCharacterDrawSecondPassObj *obj, f3
             break;
         }
 
-        switch (lbl_80346ABC) {
+        switch (character_pass_blend_low) {
         default:
         case 0:
             low = 0;

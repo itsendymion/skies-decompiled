@@ -29,8 +29,8 @@ extern void fn_80252530(u32 performance_0, u32 performance_1);
 extern volatile PPCWGPipe GXWGFifo : 0xCC008000;
 
 extern int devkit_report_enabled;
-extern const char lbl_802C442C[];
-extern const char lbl_802C4454[];
+extern const char video_watchdog_message1[];
+extern const char video_watchdog_message2[];
 extern void OSReport(const char *format, ...);
 
 void video_install_watchdog(void) {
@@ -47,8 +47,8 @@ void video_install_watchdog(void) {
     GXWGFifo.u32 = 0x00084400;
 
     if (devkit_report_enabled != 0) {
-        OSReport(lbl_802C442C);
-        OSReport(lbl_802C4454);
-        OSReport(lbl_802C442C);
+        OSReport(video_watchdog_message1);
+        OSReport(video_watchdog_message2);
+        OSReport(video_watchdog_message1);
     }
 }

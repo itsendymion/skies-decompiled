@@ -29,9 +29,9 @@ extern s32 world_map_warp_pending;
 extern char *field_directory;
 extern u8 saved_pose_coords[];
 extern u8 world_map_warp_position[];
-__declspec(section ".sdata2") extern const char lbl_803491AC[];
-extern const char lbl_802B1410[];
-extern const char lbl_802B141C[];
+__declspec(section ".sdata2") extern const char map_cell_loader_format[];
+extern const char world_cell_path_suffix[];
+extern const char map_cell_grid_format[];
 extern void *world_cell_file_requests[6][7];
 extern char world_cell_file_names[6][7][0x10];
 extern WorldCellFilesRequestRule world_cell_variant_rules[];
@@ -72,7 +72,7 @@ void world_cell_files_request(void)
 
     world_base_files_pending = 0;
     if (player_footprint_points == 1 && party_route[1] == 99) {
-        fn_8025CB24(first_path, lbl_803491AC, field_directory, lbl_802B1410);
+        fn_8025CB24(first_path, map_cell_loader_format, field_directory, world_cell_path_suffix);
         world_base_file_data[0] = field_data_request(first_path, 0x7FFF);
         world_base_files_pending++;
     }
@@ -90,13 +90,13 @@ void world_cell_files_request(void)
             for (column = 0; column < 7; column++) {
                 char *name = world_cell_file_names[row][column];
 
-                fn_8025CB24(name, lbl_802B141C, 5 - row, column);
+                fn_8025CB24(name, map_cell_grid_format, 5 - row, column);
                 select_variant(name);
                 step.x_00 = column;
                 step.y_04 = 0;
                 step.z_08 = row;
                 if (map_cell_offset_classify(origin, &step) != 'N') {
-                    fn_8025CB24(tile_path, lbl_803491AC, field_directory, name);
+                    fn_8025CB24(tile_path, map_cell_loader_format, field_directory, name);
                     world_cell_file_requests[row][column] = file_request_queue_read_with_callback(tile_path, board_tile_load_callback, 0);
                 } else {
                     world_cell_file_requests[row][column] = 0;

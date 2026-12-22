@@ -76,9 +76,9 @@ extern const f32 lbl_8034B758;
 extern const f32 lbl_8034B75C;
 extern const f32 lbl_8034B760;
 
-extern u16 lbl_802B69B4[];
-extern void *lbl_802B9428[];
-extern u8 lbl_803082D0[];
+extern u16 save_slot_status_sprites[];
+extern void *save_place_names[];
+extern u8 menu_resource_root[];
 
 extern void menu_draw_number_sprites_at(void *resource, s32 group, s32 value,
                         f32 x, f32 y, f32 z, f32 scale);
@@ -97,14 +97,14 @@ void save_display_draw_slot_status(SaveDisplayDrawSlotStatusObject *object, Save
     text_queue_at_position(
         (s32)(lbl_8034B724 + object->payload_28->field_04),
         (s32)(lbl_8034B728 + object->payload_28->field_08),
-        lbl_802B9428[status->icon_index]);
+        save_place_names[status->icon_index]);
 
     payload = object->payload_28;
 
     menu_sprites_draw_models_at(
-        sprite_file_find_group(*(void **)(lbl_803082D0 + 0x20),
+        sprite_file_find_group(*(void **)(menu_resource_root + 0x20),
                     (status->resource_mode & 1) + 0x1e),
-        *(void **)(lbl_803082D0 + 8),
+        *(void **)(menu_resource_root + 8),
         1,
         lbl_8034B72C + payload->field_04,
         lbl_8034B730 + payload->field_08,
@@ -164,7 +164,7 @@ void save_display_draw_slot_status(SaveDisplayDrawSlotStatusObject *object, Save
     event.alpha = lbl_8034B6B4;
     event.z = lbl_8034B6FC + payload->field_00;
     {
-        u8 *context = lbl_803082D0;
+        u8 *context = menu_resource_root;
         event.resource = *(void **)(context + 0xc);
         event.flags = 5;
         event.color = -1;
@@ -173,7 +173,7 @@ void save_display_draw_slot_status(SaveDisplayDrawSlotStatusObject *object, Save
             if (marker != -1) {
                 event.list = sprite_file_find_group(
                     *(void **)(context + 0x14),
-                    lbl_802B69B4[marker]);
+                    save_slot_status_sprites[marker]);
                 menu_sprites_draw_list_at(&event, position);
 
                 event.z -= lbl_8034B6D8;

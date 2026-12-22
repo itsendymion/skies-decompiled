@@ -83,11 +83,11 @@ typedef struct Task {
     u8 reserved[10];
     Context *state;
 } Task;
-extern int lbl_80346F90;
+extern int player_ship_spawned;
 extern Context *player_actor;
 extern const float lbl_8034A760, lbl_8034A7D0[2];
 extern Vec camera_view;
-extern const char lbl_8034A740[4];
+extern const char ship_leader_object_name[4];
 extern void ship_route_reset_callback(void *);
 extern void ship_route_callback(Context *);
 extern void script_handler_install(Context *, int, void (*)(Context *));
@@ -152,10 +152,10 @@ void ship_shp_task(Task *task) {
         state->aux = arena_allocate_counted_flagged_list0(1, 0x88);
         actor_script_state_create(task);
         script_handler_install(state, 1, ship_route_callback);
-        if (lbl_80346F90 == 0 && state->id == 0) {
+        if (player_ship_spawned == 0 && state->id == 0) {
             player_actor = state;
             task->phase = 1;
-            lbl_80346F90 = 1;
+            player_ship_spawned = 1;
         } else {
             state->pose.position.x -= 100.0f;
             task->phase = 2;
@@ -167,7 +167,7 @@ void ship_shp_task(Task *task) {
         w->owner = state;
         ship_route_owner_register(route, state, &w->events, ship_route_reset_callback);
         ship_owner_bind_matrices(route, w->primary, w->secondary);
-        fn_8025F120(w->name, lbl_8034A740);
+        fn_8025F120(w->name, ship_leader_object_name);
         w->route = route;
         if (state->model->params->count >= 23) {
             w->steering = 1;
@@ -351,7 +351,7 @@ void ship_shp_task(Task *task) {
         arena_free_list0_clone(state->aux);
         if (!state->id) {
             camera_task_request_shutdown();
-            lbl_80346F90 = 0;
+            player_ship_spawned = 0;
         }
         actor_script_state_free(task->state);
         if (state->resource)

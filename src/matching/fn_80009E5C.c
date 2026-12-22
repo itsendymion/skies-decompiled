@@ -6,7 +6,7 @@ extern const float lbl_80348098;
 extern const float lbl_803480B4;
 extern const float lbl_803480B8;
 extern void screen_depth_map_range();
-extern int lbl_80346A80;
+extern int game_over_choice;
 extern const float lbl_803480BC;
 extern const float lbl_803480C8;
 extern const double lbl_803480D0;
@@ -61,7 +61,7 @@ L_80009EC0:
 L_80009EF4:
     fmr f1, f29
     bl screen_depth_map_range
-    lwz r4, lbl_80346A80
+    lwz r4, game_over_choice
     lis r0, 0x4330
     lfs f6, lbl_803480BC
     addi r3, r1, 0x10

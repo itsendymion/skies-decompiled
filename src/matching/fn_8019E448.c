@@ -33,7 +33,7 @@ extern const f32 lbl_8034B63C;
 extern const f32 lbl_8034B640;
 extern const f32 lbl_8034B644;
 extern const f32 lbl_8034B648;
-extern const u8 lbl_802B494C[7][6];
+extern const u8 card_menu_slot_row_moves[7][6];
 
 extern int card_menu_any_display_animating(CardMenuStartDisplayMovesObject *object);
 extern void panel_record_set_animation_state(void *target, u16 value, s16 arg2);
@@ -54,7 +54,7 @@ void card_menu_start_display_moves(CardMenuStartDisplayMovesObject *object) {
         panel_record_set_animation_state(object->payload_24->resources[0]->value_28, 0x0F, 0);
 
         display.index = 0;
-        table = lbl_802B494C;
+        table = card_menu_slot_row_moves;
         for (; display.index < 7; display.index++) {
             if (object->payload_24->resources[table[display.index][0]] != 0 &&
                 panel_record_start_if_target_changed(

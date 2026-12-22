@@ -81,10 +81,10 @@ typedef struct MemoryCardWriteSaveObject {
 #define CARDSetIconAddress(stat, addr) ((stat)->iconAddr = (u32)(addr))
 #define CARDSetCommentAddress(stat, addr) ((stat)->commentAddr = (u32)(addr))
 
-extern void *lbl_8034718C[2];
+extern void *card_work_areas[2];
 extern void *memory_card_banner_tpl;
 extern void *memory_card_icon_tpl;
-extern const char lbl_802B4984[];
+extern const char save_comment_text[];
 
 extern s32 memory_card_mount_and_check(s32 channel, s32 *status);
 extern s32 fn_8024A88C(s32 channel, const char *name, void *callback);
@@ -109,12 +109,12 @@ extern void *memcpy(void *destination, const void *source, u32 size);
 /* The memory-card module's private state (owned by the memory_card_private_state unit);
  * addressing it from one section base needs the objects to be
  * translation-unit-local here as in retail. */
-static MemoryCardWriteSaveStat lbl_803080F8;
+static MemoryCardWriteSaveStat save_card_status;
 static MemoryCardWriteSaveFileInfo lbl_80308164;
-static u8 lbl_80308178[0x20];
-static u16 lbl_80308198[6];
+static u8 save_file_name[0x20];
+static u16 save_header_selection[6];
 static u32 card_transfer_descriptor[10];
-static MemoryCardWriteSaveProgress lbl_803081CC[2];
+static MemoryCardWriteSaveProgress card_channel_records[2];
 
 /* Matching-only emission-order aid: the unit's earlier functions touch these
  * objects in address order; the function selector drops this helper's text. */
@@ -122,30 +122,30 @@ void *fn_801A3B30_state(s32 which)
 {
     switch (which) {
     case 0:
-        return &lbl_803080F8;
+        return &save_card_status;
     case 1:
         return &lbl_80308164;
     case 2:
-        return lbl_80308178;
+        return save_file_name;
     case 3:
-        return lbl_80308198;
+        return save_header_selection;
     case 4:
         return card_transfer_descriptor;
     default:
-        return lbl_803081CC;
+        return card_channel_records;
     }
 }
 
 static inline void unmount_channel(s32 channel)
 {
-    if (lbl_8034718C[channel]) {
+    if (card_work_areas[channel]) {
         s32 status;
 
         reset_button_track();
         status = fn_80249008(channel);
         if (status == 0 || status == -3) {
-            arena_free_list0_clone(lbl_8034718C[channel]);
-            lbl_8034718C[channel] = 0;
+            arena_free_list0_clone(card_work_areas[channel]);
+            card_work_areas[channel] = 0;
         }
     }
 }
@@ -168,7 +168,7 @@ static inline s32 fetch_status(s32 channel)
 
     do {
         reset_button_track();
-        result = fn_8024AB94(channel, file_number, &lbl_803080F8);
+        result = fn_8024AB94(channel, file_number, &save_card_status);
     } while (result == -1);
     return result;
 }
@@ -178,7 +178,7 @@ static inline s32 finish_transfer(s32 channel, MemoryCardWriteSaveObject *object
 {
     s32 result;
     s32 status;
-    MemoryCardWriteSaveProgress *entry = &lbl_803081CC[channel];
+    MemoryCardWriteSaveProgress *entry = &card_channel_records[channel];
 
     entry->total_10 = 0x6000;
     if (!object->state_24->existing_01) {
@@ -189,16 +189,16 @@ static inline s32 finish_transfer(s32 channel, MemoryCardWriteSaveObject *object
     if (result == 0) {
         if (!object->state_24->existing_01) {
             do {
-                result = fn_8024AE34(channel, lbl_80308164.file_number, &lbl_803080F8);
+                result = fn_8024AE34(channel, lbl_80308164.file_number, &save_card_status);
             } while (result == -1);
         }
         fn_80249C90(&lbl_80308164);
-        if (lbl_8034718C[channel]) {
+        if (card_work_areas[channel]) {
             reset_button_track();
             status = fn_80249008(channel);
             if (status == 0 || status == -3) {
-                arena_free_list0_clone(lbl_8034718C[channel]);
-                lbl_8034718C[channel] = 0;
+                arena_free_list0_clone(card_work_areas[channel]);
+                card_work_areas[channel] = 0;
             }
         }
     }
@@ -288,7 +288,7 @@ s32 memory_card_write_save(MemoryCardWriteSaveObject *object, s32 *output)
     case 6: {
         MemoryCardWriteSavePalette *palette;
 
-        fn_8025F120(buffer, lbl_802B4984);
+        fn_8025F120(buffer, save_comment_text);
         memory_card_format_slot_label(object->state_24->slot_07 + 1, *(u16 *)(buffer + 0x4628), buffer + 0x20, 0x20);
         if (memory_card_banner_tpl) {
             palette = tpl_get_image(memory_card_banner_tpl, 0);
@@ -299,7 +299,7 @@ s32 memory_card_write_save(MemoryCardWriteSaveObject *object, s32 *output)
             palette = tpl_get_image(memory_card_icon_tpl, 0);
             memcpy(buffer + 0xE40, palette->texture_00->data_08, 0x400);
             memcpy(buffer + 0x1240, palette->palette_04->data_08, 0x200);
-            set_metadata(&lbl_803080F8);
+            set_metadata(&save_card_status);
         }
         object->state_24->phase_268 = 7;
         break;
@@ -319,7 +319,7 @@ s32 memory_card_write_save(MemoryCardWriteSaveObject *object, s32 *output)
     case 8:
         status = finish_transfer(channel, object);
         object->state_24->progress_1C =
-            (f32)lbl_803081CC[channel].transferred_0C / (f32)lbl_803081CC[channel].total_10;
+            (f32)card_channel_records[channel].transferred_0C / (f32)card_channel_records[channel].total_10;
         if (status == 0) {
             object->state_24->phase_268 = 9;
             done = 1;

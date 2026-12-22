@@ -77,7 +77,7 @@ extern s16 collision_pool_count;
 extern GroundPoolRegisterPoolEntry *collision_pool_table;
 extern const f32 lbl_8034C5A8;
 extern const f32 lbl_8034C5AC;
-extern const char lbl_802D95EC[];
+extern const char ground_pool_register_message[];
 
 extern void *model_file_chunk_word4(GroundPoolRegisterCollisionObject *object);
 extern s32 model_file_chunk_kind(GroundPoolRegisterCollisionObject *object);
@@ -239,7 +239,7 @@ s16 ground_pool_register(u32 selector, GroundPoolRegisterInput *input)
                         unique_count++;
                         type = model_file_chunk_kind(*object);
                         if (type != 5 && type != 7) {
-                            debug_print_compiled_out(lbl_802D95EC, base->selector_04, j);
+                            debug_print_compiled_out(ground_pool_register_message, base->selector_04, j);
                         } else {
                             special_count++;
                             (*object)->index_04 = 0xFFFFFFFF;

@@ -42,21 +42,21 @@ typedef struct Resource {
   u8 pad_00[4];
   Inner *inner_04;
 } Resource;
-extern MenuState lbl_803167F0;
+extern MenuState storage_screen_state;
 extern Screen projection_state;
-extern Resource *lbl_80347854;
-extern void (*lbl_802F929C[])(MenuState *state);
-extern void (*lbl_802F92BC[])(MenuState *state);
+extern Resource *boot_screen_model;
+extern void (*storage_states[])(MenuState *state);
+extern void (*storage_phases[])(MenuState *state);
 extern void plain_sprite_set_placement(FloatRecord *, f32, f32, f32, f32, f32, f32, f32);
 extern void sprite_draw_textured_quad(void *, FloatRecord *);
 extern void text_style_set_colour(s32);
 extern f32 text_style_get_depth(void);
 extern void text_style_set_depth(f32);
 /* One frame of the memory-card (storage) screen: background quad, state
- * handler (lbl_802F929C) and fade-phase handler (lbl_802F92BC). Returns 2
+ * handler (storage_states) and fade-phase handler (storage_phases). Returns 2
  * while running, else the result (0 = continue, 1 = back to boot screens). */
 s32 storage_screen_run_frame(void) {
-  MenuState *state = &lbl_803167F0;
+  MenuState *state = &storage_screen_state;
   f32 saved_depth;
   if (state->state_00 != 0 && state->state_00 != 7) { /* not first poll / exit */
     FloatRecord rectangle;
@@ -66,15 +66,15 @@ s32 storage_screen_run_frame(void) {
     rectangle.field_28 = 0xFF808080;
     rectangle.field_2c = 0xFF808080;
     rectangle.field_30 = 0xFF000000;
-    sprite_draw_textured_quad(lbl_80347854->inner_04->resource_20, &rectangle);
+    sprite_draw_textured_quad(boot_screen_model->inner_04->resource_20, &rectangle);
   }
   text_style_set_colour(-1); /* text colour white */
   saved_depth = text_style_get_depth();
   text_style_set_depth(-100.0f);
-  lbl_802F929C[state->state_00](state);
+  storage_states[state->state_00](state);
   text_style_set_depth(saved_depth);
   if (state->active_18 != 0) {
-    lbl_802F92BC[state->phase_1C](state);
+    storage_phases[state->phase_1C](state);
     if (state->phase_1C != 5) /* phase 5 = fade-out finished */
       return 2;
     else

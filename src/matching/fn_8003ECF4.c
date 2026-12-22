@@ -28,9 +28,9 @@ typedef struct BattleSoundFormatFileNameObject {
 } BattleSoundFormatFileNameObject;
 
 extern char battle_stv_strings[];
-__declspec(section ".sdata2") extern const char lbl_80348618[];
-__declspec(section ".sdata2") extern const char lbl_80348620[];
-__declspec(section ".sdata2") extern const char lbl_80348628[];
+__declspec(section ".sdata2") extern const char battle_sound_path_start[];
+__declspec(section ".sdata2") extern const char battle_sound_format_file_name_format1[];
+__declspec(section ".sdata2") extern const char battle_sound_format_file_name_format2[];
 extern void *battle_character_tasks[12];
 
 extern int battle_match_list_predicate(void *value, s16 first, s16 second,
@@ -133,7 +133,7 @@ int battle_sound_format_file_name(char *dst, s16 first, s16 second,
     BattleSoundFormatFileNamePayload *payload = object->inner_24->payload_4C;
     char path[8];
 
-    fn_8025F120(path, lbl_80348618);
+    fn_8025F120(path, battle_sound_path_start);
 
     switch (variant) {
     case 0:
@@ -152,7 +152,7 @@ int battle_sound_format_file_name(char *dst, s16 first, s16 second,
             if (second == 0x3D) {
                 s8 mode = resource_mode();
 
-                fn_8025CB24(dst, lbl_80348620,
+                fn_8025CB24(dst, battle_sound_format_file_name_format1,
                             mode * 100 + 0x1CD, path);
             } else {
                 fn_8025CB24(dst, base + 0xAC, second, path);
@@ -192,7 +192,7 @@ int battle_sound_format_file_name(char *dst, s16 first, s16 second,
                 if (value < 0) {
                     return 0;
                 }
-                fn_8025CB24(dst, lbl_80348628, value, path);
+                fn_8025CB24(dst, battle_sound_format_file_name_format2, value, path);
             }
             return 1;
 
@@ -209,7 +209,7 @@ int battle_sound_format_file_name(char *dst, s16 first, s16 second,
                 if (value >= 0x1388) {
                     fn_8025CB24(dst, base + 0xC4, value, path);
                 } else {
-                    fn_8025CB24(dst, lbl_80348628, value, path);
+                    fn_8025CB24(dst, battle_sound_format_file_name_format2, value, path);
                 }
             }
             return 1;
@@ -228,7 +228,7 @@ int battle_sound_format_file_name(char *dst, s16 first, s16 second,
             if (value < 0) {
                 return 0;
             }
-            fn_8025CB24(dst, lbl_80348628, value, path);
+            fn_8025CB24(dst, battle_sound_format_file_name_format2, value, path);
         }
         return 1;
 
@@ -238,7 +238,7 @@ int battle_sound_format_file_name(char *dst, s16 first, s16 second,
             if (value < 0) {
                 return 0;
             }
-            fn_8025CB24(dst, lbl_80348628, value, path);
+            fn_8025CB24(dst, battle_sound_format_file_name_format2, value, path);
         }
         return 1;
 
@@ -248,7 +248,7 @@ int battle_sound_format_file_name(char *dst, s16 first, s16 second,
             if (value < 0) {
                 return 0;
             }
-            fn_8025CB24(dst, lbl_80348628, value, path);
+            fn_8025CB24(dst, battle_sound_format_file_name_format2, value, path);
         }
         return 1;
 

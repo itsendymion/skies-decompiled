@@ -20,8 +20,8 @@ typedef struct TexturePalette {
     TexturePaletteRecord *records;
 } TexturePalette;
 
-extern const char lbl_802B49C4[];
-extern const char lbl_802B49D0[];
+extern const char save_menu_source_name[];
+extern const char save_menu_tpl_message[];
 extern void boot_report_fatal_error(const char *file, int line, const char *format, ...);
 
 /* Relocates a loaded texture/palette file in place: turns the record table
@@ -32,7 +32,7 @@ void save_menu_relocate_tpl(TexturePalette *texture_palette) {
 
     /* bad version is only reported; relocation continues */
     if (texture_palette->version != 0x20AF30) {
-        boot_report_fatal_error(lbl_802B49C4, 353, lbl_802B49D0);
+        boot_report_fatal_error(save_menu_source_name, 353, save_menu_tpl_message);
     }
 
     texture_palette->records =

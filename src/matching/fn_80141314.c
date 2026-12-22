@@ -13,7 +13,7 @@ typedef struct ShipListCursorStepInput {
     u32 triggerRight;
 } ShipListCursorStepInput;
 
-extern ShipListCursorStepInput lbl_8030A6D4[];
+extern ShipListCursorStepInput pad_inputs[];
 extern s32 active_pad_index;
 extern s32 ship_command_list_clamp_cursor(s32 first, s32 second);
 
@@ -26,7 +26,7 @@ s32 ship_list_cursor_step(s32 value) {
     s32 direction;
     u32 flags;
 
-    inputs = lbl_8030A6D4;
+    inputs = pad_inputs;
     direction = 0;
     flags = inputs[active_pad_index].directionFlags;
     /* up */

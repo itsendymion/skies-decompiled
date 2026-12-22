@@ -24,8 +24,8 @@ typedef struct ShopDetailWindowTaskRecord {
 } ShopDetailWindowTaskRecord;
 
 extern s32 reset_in_progress;
-extern char lbl_803082D0[];
-extern char lbl_802B6B0C[];
+extern char menu_resource_root[];
+extern char shop_label_window_sprites[];
 extern const f32 lbl_8034B878;
 extern const f32 lbl_8034B890;
 extern const f32 lbl_8034B898;
@@ -65,8 +65,8 @@ void shop_detail_window_task(ShopDetailWindowTaskRecord *self) {
 
         panel_record_step(self->payload28);
         menu_sprites_draw_run(
-            lbl_803082D0 + 8,
-            lbl_802B6B0C,
+            menu_resource_root + 8,
+            shop_label_window_sprites,
             (void *)4,
             self->payload28->field_00,
             lbl_8034B878,

@@ -1,4 +1,4 @@
-__declspec(section ".sdata2") extern char lbl_803489B0[];
+__declspec(section ".sdata2") extern char battle_cupil_name[];
 
 extern void battle_cupil_model_name(char *name);
 extern int fn_8025EF88(const char *left, const char *right);
@@ -10,7 +10,7 @@ int battle_target_is_special_model(void *target)
     char name[0x28];
 
     battle_cupil_model_name(name);
-    if (fn_8025EF88(name, lbl_803489B0) != 0) {
+    if (fn_8025EF88(name, battle_cupil_name) != 0) {
         battle_parse_save_command_name(name, &resolved);
         return target == resolved;
     }

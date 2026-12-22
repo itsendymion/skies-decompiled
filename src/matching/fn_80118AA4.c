@@ -87,7 +87,7 @@ extern s32 follower_stage_class;
 extern FollowerPlaceBesideShipActor *player_actor;
 extern s32 player_footprint_points;
 extern u32 player_change_id;
-extern s32 lbl_8034753C;
+extern s32 route_fog_draw_unlit;
 extern FollowerPlaceBesideShipSystem event_flag_bits;
 extern FollowerPlaceBesideShipMap party_route;
 extern FollowerPlaceBesideShipCamera scene_lights;
@@ -210,7 +210,7 @@ void follower_place_beside_ship(FollowerPlaceBesideShipActor *actor)
     actor->flag_16C = 1;
     actor->flag_16E = 0;
     if (follower_stage_class == 1) {
-        lbl_8034753C = 1;
+        route_fog_draw_unlit = 1;
     }
     {
         FollowerPlaceBesideShipVec placed;

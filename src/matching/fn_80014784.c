@@ -10,7 +10,7 @@ typedef struct BattleCameraCreateTargetTaskNode {
     BattleCameraCreateTargetTaskPayload *payload_24;
 } BattleCameraCreateTargetTaskNode;
 
-extern void *lbl_80347394;
+extern void *battle_debug_root;
 extern void *task_layer4;
 extern void battle_camera_target_task(void);
 extern BattleCameraCreateTargetTaskNode *task_set_task(void *pool, void (*callback)(void));
@@ -21,7 +21,7 @@ extern void battle_camera_install_body(int index, void *payload);
 
 void battle_camera_create_target_task(void)
 {
-    if (lbl_80347394 == 0) {
+    if (battle_debug_root == 0) {
         BattleCameraCreateTargetTaskNode *node = task_set_task(task_layer4, battle_camera_target_task);
 
         if (node != 0) {

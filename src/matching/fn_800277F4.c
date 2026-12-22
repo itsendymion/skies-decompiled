@@ -20,7 +20,7 @@ typedef struct TitleTextRadialLayoutReference {
     f32 y_18;
 } TitleTextRadialLayoutReference;
 
-extern void *lbl_80347628;
+extern void *battle_menu_sprites;
 
 extern void render_matrix_set_identity(Mtx44 matrix);
 extern void render_matrix_rotate_about_axis(Mtx44 matrix, Vec3f *axis, s32 angle);
@@ -59,8 +59,8 @@ void title_text_radial_layout(TitleTextRadialLayoutEntry **entries, s32 count, f
         render_matrix_set_identity(matrix);
         render_matrix_rotate_about_axis(matrix, &axis, (s32)ANGLE(-30.0f * (f32)i));
         render_matrix_transform_point(matrix, &source, &result);
-        entries[i]->x_14 = (result.x - source.x) + sprite_file_find_group(lbl_80347628, 0xB)->x_14;
-        entries[i]->y_18 = (result.y - source.y) + sprite_file_find_group(lbl_80347628, 0xB)->y_18;
+        entries[i]->x_14 = (result.x - source.x) + sprite_file_find_group(battle_menu_sprites, 0xB)->x_14;
+        entries[i]->y_18 = (result.y - source.y) + sprite_file_find_group(battle_menu_sprites, 0xB)->y_18;
     }
 
     STORE_ANGLE(0, 0.0f);

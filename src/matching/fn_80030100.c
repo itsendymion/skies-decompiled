@@ -37,9 +37,9 @@ extern BattleFieldStateResetVec3 lbl_80309168;
 extern s32 lbl_80309118[20];
 extern s32 battle_workspace_snapshot;
 extern s32 lbl_803472F0;
-extern s32 lbl_803472F4;
+extern s32 battle_debug_flags;
 extern s32 lbl_803472F8;
-extern s32 lbl_80347394;
+extern s32 battle_debug_root;
 extern const f32 lbl_80348560;
 extern const f32 lbl_80348564;
 
@@ -73,9 +73,9 @@ void battle_field_state_reset(void)
             battle_state.grid_14[i][(s16)(index + 2)] = -1;
         }
     }
-    lbl_80347394 = 0;
+    battle_debug_root = 0;
     lbl_803472F8 = 0;
-    lbl_803472F4 = 0;
+    battle_debug_flags = 0;
     lbl_803472F0 = 0;
     lbl_80309168.x = lbl_80348564;
     lbl_80309168.y = lbl_80348564;

@@ -4,7 +4,7 @@ typedef unsigned char u8;
 extern s32 scene_light_save_depth;
 extern u8 scene_lights[];
 extern u8 scene_light_set_stack[];
-extern const char lbl_802C4490[];
+extern const char scene_light_restore_set_message[];
 
 extern void debug_print_compiled_out(const char *format, ...);
 extern void scene_light_give_record(void *record, s32 index, s32 active);
@@ -15,7 +15,7 @@ void scene_light_restore_set(void)
     s32 index;
 
     if (scene_light_save_depth == 0) {
-        debug_print_compiled_out(lbl_802C4490);
+        debug_print_compiled_out(scene_light_restore_set_message);
     }
 
     scene_light_save_depth--;

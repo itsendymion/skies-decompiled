@@ -27,7 +27,7 @@ typedef struct TitleTextStepScreen {
     TitleTextStepText **texts_28;
 } TitleTextStepScreen;
 
-extern void *lbl_80347628;
+extern void *battle_menu_sprites;
 extern s32 battle_title_text_frames;
 extern f32 battle_title_text_fade;
 extern f32 battle_title_text_layout[7];
@@ -58,25 +58,25 @@ s32 title_text_step(TitleTextStepScreen *screen, s32 *state)
         for (i = 0; i < 7; i++) {
             sprite_arena_release(screen->texts_28[i]);
         }
-        screen->texts_28[0] = sprite_copy_draw_context_head(sprite_file_find_group(lbl_80347628, 0x0D));
-        screen->texts_28[1] = sprite_copy_draw_context_head(sprite_file_find_group(lbl_80347628, 0x0F));
-        screen->texts_28[2] = sprite_copy_draw_context_head(sprite_file_find_group(lbl_80347628, 0x11));
-        screen->texts_28[3] = sprite_copy_draw_context_head(sprite_file_find_group(lbl_80347628, 0x0B));
-        screen->texts_28[4] = sprite_copy_draw_context_head(sprite_file_find_group(lbl_80347628, 0x0C));
-        screen->texts_28[5] = sprite_copy_draw_context_head(sprite_file_find_group(lbl_80347628, 0x0E));
-        screen->texts_28[6] = sprite_copy_draw_context_head(sprite_file_find_group(lbl_80347628, 0x10));
+        screen->texts_28[0] = sprite_copy_draw_context_head(sprite_file_find_group(battle_menu_sprites, 0x0D));
+        screen->texts_28[1] = sprite_copy_draw_context_head(sprite_file_find_group(battle_menu_sprites, 0x0F));
+        screen->texts_28[2] = sprite_copy_draw_context_head(sprite_file_find_group(battle_menu_sprites, 0x11));
+        screen->texts_28[3] = sprite_copy_draw_context_head(sprite_file_find_group(battle_menu_sprites, 0x0B));
+        screen->texts_28[4] = sprite_copy_draw_context_head(sprite_file_find_group(battle_menu_sprites, 0x0C));
+        screen->texts_28[5] = sprite_copy_draw_context_head(sprite_file_find_group(battle_menu_sprites, 0x0E));
+        screen->texts_28[6] = sprite_copy_draw_context_head(sprite_file_find_group(battle_menu_sprites, 0x10));
         battle_title_text_fade = lbl_80348340;
         *state = 1;
         break;
     case 1:
         sprite_arena_release(screen->texts_28[6]);
-        screen->texts_28[6] = sprite_copy_draw_context_head(sprite_file_find_group(lbl_80347628, 0x13));
+        screen->texts_28[6] = sprite_copy_draw_context_head(sprite_file_find_group(battle_menu_sprites, 0x13));
         *state = 2;
         battle_title_text_fade += lbl_8034844C;
         break;
     case 2:
         sprite_arena_release(screen->texts_28[6]);
-        screen->texts_28[6] = sprite_copy_draw_context_head(sprite_file_find_group(lbl_80347628, 0x14));
+        screen->texts_28[6] = sprite_copy_draw_context_head(sprite_file_find_group(battle_menu_sprites, 0x14));
         battle_title_text_frames++;
         if (battle_title_text_frames > 10) {
             *state = 4;
@@ -87,18 +87,18 @@ s32 title_text_step(TitleTextStepScreen *screen, s32 *state)
         break;
     case 3:
         sprite_arena_release(screen->texts_28[6]);
-        screen->texts_28[6] = sprite_copy_draw_context_head(sprite_file_find_group(lbl_80347628, 0x08));
-        screen->texts_28[6]->value_14 = sprite_file_find_group(lbl_80347628, 0x10)->value_14;
-        screen->texts_28[6]->value_18 = sprite_file_find_group(lbl_80347628, 0x10)->value_18;
+        screen->texts_28[6] = sprite_copy_draw_context_head(sprite_file_find_group(battle_menu_sprites, 0x08));
+        screen->texts_28[6]->value_14 = sprite_file_find_group(battle_menu_sprites, 0x10)->value_14;
+        screen->texts_28[6]->value_18 = sprite_file_find_group(battle_menu_sprites, 0x10)->value_18;
         *state = 1;
         battle_title_text_fade += lbl_8034844C;
         break;
     case 4:
         sound_effect_play(0, 7, 0x35);
         sprite_arena_release(screen->texts_28[6]);
-        screen->texts_28[6] = sprite_copy_draw_context_head(sprite_file_find_group(lbl_80347628, 0x12));
+        screen->texts_28[6] = sprite_copy_draw_context_head(sprite_file_find_group(battle_menu_sprites, 0x12));
         sprite_arena_release(screen->texts_28[13]);
-        screen->texts_28[13] = sprite_copy_draw_context_head(sprite_file_find_group(lbl_80347628, 0x39));
+        screen->texts_28[13] = sprite_copy_draw_context_head(sprite_file_find_group(battle_menu_sprites, 0x39));
         result = 1;
         battle_title_text_fade += lbl_8034844C;
         break;

@@ -39,7 +39,7 @@ typedef struct ShopDrawSelectionPanelTableEntry {
     void *field_04;
 } ShopDrawSelectionPanelTableEntry;
 
-extern char lbl_803082D0[];
+extern char menu_resource_root[];
 extern const f32 lbl_8034B878;
 
 extern void panel_record_step(ShopDrawSelectionPanelPayload28 *payload);
@@ -58,14 +58,14 @@ extern void text_style_set_depth(f32 value);
 extern void text_colour_stack_pop(s32 amount);
 extern void text_colour_stack_push(void);
 
-extern char lbl_802B6A18[];
+extern char shop_panel_constants[];
 extern void menu_sprites_draw_placed_list(void *arg0, void *arg1, s32 arg2, f32 arg3, f32 arg4, f32 arg5,
                         void *arg6, u16 arg7);
 
 void shop_draw_selection_panel(ShopDrawSelectionPanelTask *self) {
     void (*callback)(ShopDrawSelectionPanelTask *);
     f32 saved;
-    char *resources = lbl_802B6A18;
+    char *resources = shop_panel_constants;
     ShopDrawSelectionPanelTableEntry *entries;
     ShopDrawSelectionPanelPayload24 *menu;
     ShopDrawSelectionPanelPayload28 *panel;
@@ -80,7 +80,7 @@ void shop_draw_selection_panel(ShopDrawSelectionPanelTask *self) {
         panel_record_step(self->payload28);
         panel_record_update_corners(self->payload28);
 
-        menu_sprites_draw_placed_list(lbl_803082D0 + 8, resources + 0xDE4, 1,
+        menu_sprites_draw_placed_list(menu_resource_root + 8, resources + 0xDE4, 1,
             self->payload28->field_00, self->payload28->field_34, lbl_8034B878,
             &self->payload28->field_24, self->payload24->selection);
 
@@ -88,7 +88,7 @@ void shop_draw_selection_panel(ShopDrawSelectionPanelTask *self) {
         menu = self->payload24;
         panel = self->payload28;
         menu_sprites_draw_run(
-            lbl_803082D0 + 8,
+            menu_resource_root + 8,
             entries[menu->selection].field_00,
             entries[menu->selection].field_04,
             panel->field_00,
@@ -97,7 +97,7 @@ void shop_draw_selection_panel(ShopDrawSelectionPanelTask *self) {
             &panel->field_24);
 
         menu_sprites_draw_run(
-            lbl_803082D0 + 8,
+            menu_resource_root + 8,
             resources + 0xD94,
             (void *)1,
             self->payload28->field_00,

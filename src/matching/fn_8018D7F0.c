@@ -41,7 +41,7 @@ typedef struct StatusPanelPreviewEquipmentState {
 
 extern StatusPanelPreviewEquipmentEquipment game_progress[];
 extern StatusPanelPreviewEquipmentStats party_derived_stats[];
-extern u8 lbl_803072E8[];
+extern u8 item_stat_rows[];
 
 extern s32 item_category(s16 id);
 extern void party_member_derive_numbers(s32 member);
@@ -94,7 +94,7 @@ void status_panel_preview_equipment(StatusPanelPreviewEquipmentState *state) {
     state->weapon_40 = equipment->weapon_10;
     state->armor_44 = equipment->armor_12;
     state->accessory_48 = equipment->accessory_14;
-    item = *(s32 *)(lbl_803072E8 + 0xB4);
+    item = *(s32 *)(item_stat_rows + 0xB4);
     category = item_category((s16)item);
     switch (category) {
     case 0:

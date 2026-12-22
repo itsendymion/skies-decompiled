@@ -25,8 +25,8 @@ typedef struct FormationScreenInputGlobal {
 
 extern FormationScreenInputGlobal menu_screen_table;
 extern FormationScreenInputOwner *field_menu_root;
-extern void *lbl_80347154;
-extern int lbl_803470C8;
+extern void *menu_pad_index;
+extern int formation_mode_changed;
 
 extern void formation_screen_follow_mode_change(void);
 extern int field_menu_any_node_box_busy(void);
@@ -42,38 +42,38 @@ int formation_screen_input(void)
     FormationScreenInputRecord *record = field_menu_root->slot_24[0];
 
     formation_screen_follow_mode_change();
-    if (lbl_803470C8 == 1) {
+    if (formation_mode_changed == 1) {
         if (field_menu_any_node_box_busy() == 0) {
-            lbl_803470C8 = 0;
+            formation_mode_changed = 0;
         }
         goto done;
     }
 
-    if (menu_input_fires(lbl_80347154, 5) != 0) {
+    if (menu_input_fires(menu_pad_index, 5) != 0) {
         record->field_08 = record->field_04;
         record->field_04 = menu_mask_next_enabled(record->field_0C, 1,
                                        record->field_04, 0, 7);
         goto dispatch;
     }
 
-    if (menu_input_fires(lbl_80347154, 4) != 0) {
+    if (menu_input_fires(menu_pad_index, 4) != 0) {
         record->field_08 = record->field_04;
         record->field_04 = menu_mask_next_enabled(record->field_0C, -1,
                                        record->field_04, 0, 7);
         goto dispatch;
     }
 
-    if (menu_input_fires(lbl_80347154, 2) != 0) {
+    if (menu_input_fires(menu_pad_index, 2) != 0) {
         field_menu_resolve_resource_slot(2);
         return 1;
     }
 
-    if (menu_input_fires(lbl_80347154, 1) != 0) {
+    if (menu_input_fires(menu_pad_index, 1) != 0) {
         return -1;
     }
 
-    if (menu_input_fires(lbl_80347154, 0x11) == 0 &&
-        menu_input_fires(lbl_80347154, 0x10) == 0) {
+    if (menu_input_fires(menu_pad_index, 0x11) == 0 &&
+        menu_input_fires(menu_pad_index, 0x10) == 0) {
         goto done;
     }
 

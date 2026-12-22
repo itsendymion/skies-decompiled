@@ -18,7 +18,7 @@ typedef struct TwoTabListInputGlobal {
 extern TwoTabListInputGlobal menu_screen_table;
 extern u8 menu_page_records[];
 extern u8 *field_menu_root;
-extern void *lbl_80347154;
+extern void *menu_pad_index;
 
 extern const float lbl_8034B0C0;
 extern const float lbl_8034B0C4;
@@ -75,30 +75,30 @@ int two_tab_list_input(void)
         field_menu_set_help_text(0);
     }
 
-    if (menu_input_fires(lbl_80347154, 5)) {
+    if (menu_input_fires(menu_pad_index, 5)) {
         *(int *)(state + 8) = *(int *)(state + 4);
         *(int *)(state + 4) = menu_mask_next_enabled(*(u32 *)(state + 0xC), 1, *(int *)(state + 4), 0, 7);
         goto row_changed;
-    } else if (menu_input_fires(lbl_80347154, 4)) {
+    } else if (menu_input_fires(menu_pad_index, 4)) {
         *(int *)(state + 8) = *(int *)(state + 4);
         *(int *)(state + 4) = menu_mask_next_enabled(*(u32 *)(state + 0xC), -1, *(int *)(state + 4), 0, 7);
         goto row_changed;
-    } else if (menu_input_fires(lbl_80347154, 7)) {
+    } else if (menu_input_fires(menu_pad_index, 7)) {
         *(int *)(state + 0x28) = *(int *)(state + 0x24);
         *(int *)(state + 0x24) = menu_mask_next_enabled(*(u32 *)(state + 0x2C), 1, *(int *)(state + 0x24), 0, 7);
         *(int *)(config + 0x208) = *(int *)(state + 0x28);
         *(int *)(config + 0x204) = *(int *)(state + 0x24);
         goto tab_changed;
-    } else if (menu_input_fires(lbl_80347154, 6)) {
+    } else if (menu_input_fires(menu_pad_index, 6)) {
         *(int *)(state + 0x28) = *(int *)(state + 0x24);
         *(int *)(state + 0x24) = menu_mask_next_enabled(*(u32 *)(state + 0x2C), -1, *(int *)(state + 0x24), 0, 7);
         *(int *)(config + 0x208) = *(int *)(state + 0x28);
         *(int *)(config + 0x204) = *(int *)(state + 0x24);
         goto tab_changed;
-    } else if (menu_input_fires(lbl_80347154, 2)) {
+    } else if (menu_input_fires(menu_pad_index, 2)) {
         field_menu_resolve_resource_slot(2);
         return 1;
-    } else if (menu_input_fires(lbl_80347154, 1)) {
+    } else if (menu_input_fires(menu_pad_index, 1)) {
         return -1;
     }
     goto done;

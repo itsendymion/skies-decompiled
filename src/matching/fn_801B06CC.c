@@ -67,7 +67,7 @@ typedef struct ShopCreateMemberStatusPanelAlphaPlacement {
 } ShopCreateMemberStatusPanelAlphaPlacement;
 
 extern ShopCreateMemberStatusPanelAlphaRoot *shop_screen_task;
-extern const ShopCreateMemberStatusPanelAlphaPlacement lbl_802B8F20[];
+extern const ShopCreateMemberStatusPanelAlphaPlacement shop_mode_box_positions[];
 extern const f32 lbl_8034B878;
 extern const f32 lbl_8034B8C4;
 
@@ -94,9 +94,9 @@ ShopCreateMemberStatusPanelAlphaTask *shop_create_member_status_panel_alpha(void
     task->payload24->field_00 = 0;
     task->payload28->field_04 = lbl_8034B8C4;
     task->payload28->field_0c = lbl_8034B8C4;
-    task->payload28->field_08 = lbl_802B8F20[kind].x;
-    task->payload28->field_10 = lbl_802B8F20[kind].x;
-    task->payload28->field_00 = lbl_802B8F20[kind].y;
+    task->payload28->field_08 = shop_mode_box_positions[kind].x;
+    task->payload28->field_10 = shop_mode_box_positions[kind].x;
+    task->payload28->field_00 = shop_mode_box_positions[kind].y;
     task->payload28->field_52 = 1;
     task->payload28->name_4c = shop_screen_task->field_24->members_38[member].name_00;
     panel_record_reset_to_lower(task->payload28);

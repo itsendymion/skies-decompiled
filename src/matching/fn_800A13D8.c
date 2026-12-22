@@ -10,8 +10,8 @@ typedef struct Vec6 {
 extern const f32 lbl_80348D70;
 extern const double lbl_80348DC0;
 extern const f32 lbl_80348DC8;
-extern const f32 lbl_802B0E30[];
-extern const f32 lbl_802B0E88[];
+extern const f32 actor_pose_constants[];
+extern const f32 rotation_yxz_basis[];
 extern f32 rotation_yxz_axes[6];
 extern f32 *rotation_yxz_second_axis;
 extern f32 *rotation_yxz_first_axis;
@@ -47,7 +47,7 @@ void matrix_rotation_angles_yxz(void *matrix, s32 rotation[3])
         render_matrix_copy_current_out(state);
     }
     render_matrix_clear_translation(state);
-    render_matrix_transform_directions(state, lbl_802B0E88, rotation_yxz_axes, 2);
+    render_matrix_transform_directions(state, rotation_yxz_basis, rotation_yxz_axes, 2);
 
     x = rotation_yxz_second_axis[0];
     if (__fabs(x) < lbl_80348DC0) {
@@ -72,7 +72,7 @@ void matrix_rotation_angles_yxz(void *matrix, s32 rotation[3])
         rotation[1] = result;
     }
 
-    block_copy_bytes(scratch, lbl_802B0E30, 0x40);
+    block_copy_bytes(scratch, actor_pose_constants, 0x40);
     render_matrix_rotate_y(scratch, rotation[1]);
     render_matrix_transform_points(scratch, rotation_yxz_axes, transformed, 2);
     *(Vec6 *)rotation_yxz_axes = *(Vec6 *)transformed;
@@ -81,7 +81,7 @@ void matrix_rotation_angles_yxz(void *matrix, s32 rotation[3])
     scaled = lbl_80348DC8 * scaled;
     rotation[0] = (s32)scaled;
 
-    block_copy_bytes(scratch, lbl_802B0E30, 0x40);
+    block_copy_bytes(scratch, actor_pose_constants, 0x40);
     render_matrix_rotate_x(scratch, rotation[0]);
     render_matrix_transform_points(scratch, rotation_yxz_axes, transformed, 2);
     *(Vec6 *)rotation_yxz_axes = *(Vec6 *)transformed;

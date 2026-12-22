@@ -29,7 +29,7 @@ typedef struct BattleCharactersOnOppositeSidesObject {
 } BattleCharactersOnOppositeSidesObject;
 
 extern BattleCharactersOnOppositeSidesObject *battle_character_tasks[];
-extern BattleCharactersOnOppositeSidesObject *lbl_80347394;
+extern BattleCharactersOnOppositeSidesObject *battle_debug_root;
 extern s8 battle_name_classify_six_pairs(char *name);
 extern s32 battle_slot_status_bits(u8 id, u32 mask);
 
@@ -74,7 +74,7 @@ s32 battle_characters_on_opposite_sides(s8 id, BattleCharactersOnOppositeSidesOb
         } else {
             result = 1;
         }
-        if (lbl_80347394->body_24->flags_3C & 0x4000) {
+        if (battle_debug_root->body_24->flags_3C & 0x4000) {
             if (result == 1) {
                 result = 0;
             } else {
@@ -89,7 +89,7 @@ s32 battle_characters_on_opposite_sides(s8 id, BattleCharactersOnOppositeSidesOb
         if (kind >= 4 && id < 4) {
             result = 1;
         }
-        if (lbl_80347394 == 0 && battle_slot_status_bits(kind, 0x400000) != 0) {
+        if (battle_debug_root == 0 && battle_slot_status_bits(kind, 0x400000) != 0) {
             if (result == 1) {
                 result = 0;
             } else {

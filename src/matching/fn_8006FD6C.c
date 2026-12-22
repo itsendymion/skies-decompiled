@@ -134,7 +134,7 @@ extern s32 battle_turn_slot;
 extern s32 battle_initiative;
 extern RuntimeObject* battle_helper_task;
 extern s16 battle_turn_wait_bits;
-extern s16 lbl_80347376;
+extern s16 battle_step_wait_bits;
 extern s16 battle_slot_wait_bits;
 extern SharedTotals* party_spirit;
 extern s32 battle_upkeep_timer;
@@ -316,7 +316,7 @@ void battle_phase_upkeep(void)
     case 1: {
         s32 active_groups;
 
-        if (lbl_80347376 != 0) {
+        if (battle_step_wait_bits != 0) {
             break;
         }
         index = 0;

@@ -20,7 +20,7 @@ typedef struct BeamQuadBuildPalette {
     u32 colors[4];
 } BeamQuadBuildPalette;
 
-extern const BeamQuadBuildPalette lbl_802B325C;
+extern const BeamQuadBuildPalette beam_quad_colors;
 
 extern f32 math_signed_sqrt(double value);
 extern u32 fn_8025A1A4(f32 value);
@@ -50,7 +50,7 @@ void beam_quad_build(f32 alpha, const BeamQuadBuildVec3 *start, const BeamQuadBu
         colors.colors[3] = palette->colors[0];
     } else {
         palette_colors = &colors.colors[3];
-        colors = lbl_802B325C;
+        colors = beam_quad_colors;
     }
     if (alpha < 0.0f) {
         alpha = 0.0f;

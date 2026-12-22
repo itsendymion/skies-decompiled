@@ -33,7 +33,7 @@ typedef struct VertexStreamBlendAttributeChunkResource {
 
 extern VertexStreamBlendAttributeChunkState *vertex_stream_active;
 extern VertexStreamBlendAttributeChunkBlend *vertex_stream_work_area;
-extern VertexStreamBlendAttributeChunkResource **lbl_80347E80;
+extern VertexStreamBlendAttributeChunkResource **vertex_blend_resource;
 
 extern void vertex_stream_blend_between_keys(u8 *dst, u8 *src0, u8 *src1, f32 weight, s32 format_count);
 
@@ -46,8 +46,8 @@ void vertex_stream_blend_attribute_chunk(void *destination, u8 format)
     VertexStreamBlendAttributeChunkBlend *blend = &vertex_stream_work_area[vertex_stream_active->index];
     s32 sourceFormat;
     u32 stream = vertex_stream_active->track->stream;
-    u16 *first = (*lbl_80347E80)[blend->first].streams[stream];
-    u16 *second = (*lbl_80347E80)[blend->second].streams[stream];
+    u16 *first = (*vertex_blend_resource)[blend->first].streams[stream];
+    u16 *second = (*vertex_blend_resource)[blend->second].streams[stream];
 
     switch (format) {
     case 0x22: flags = 1; break;

@@ -58,7 +58,7 @@ typedef struct BattleCommandCharaBreakTaskGlobal {
 } BattleCommandCharaBreakTaskGlobal;
 
 extern BattleCommandCharaBreakTaskGlobal battle_state;
-extern void *lbl_80347394;
+extern void *battle_debug_root;
 extern const float lbl_80348748;
 extern const float lbl_80348784;
 extern void *battle_character_record_history_value(void *arg0);
@@ -126,7 +126,7 @@ void battle_command_chara_break_task(BattleCommandCharaBreakTaskTask *task) {
     case 0xFA:
         if (battle_character_id_exists(work->index_10)) {
             BattleCommandCharaBreakTaskEntity *owner = work->target_04->middle_24->entity_4C;
-            if (lbl_80347394 != 0) {
+            if (battle_debug_root != 0) {
                 owner->value_164 = lbl_80348748;
                 owner->flags_EC &= ~0x20000000;
             }

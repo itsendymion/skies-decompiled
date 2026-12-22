@@ -10,7 +10,7 @@ typedef struct LookupNode {
 
 extern LookupNode *field_data_registry;
 extern char *field_directory;
-extern const char lbl_802B24C8[];
+extern const char lookup_block_path_format[];
 extern void *field_data_register(int, u16, void *, void *);
 extern int file_exists_on_disc(char *);
 extern int fn_8025CB24(char *, const char *, ...);
@@ -43,7 +43,7 @@ static inline void *load_lookup_block(char *path, int value)
 
     field_data_register(0, (u16)value, 0, path);
     if (file_exists_on_disc(path) == 0) {
-        fn_8025CB24(resolved_path, lbl_802B24C8, field_directory);
+        fn_8025CB24(resolved_path, lookup_block_path_format, field_directory);
     } else {
         fn_8025F120(resolved_path, path);
     }

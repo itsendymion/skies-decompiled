@@ -52,13 +52,13 @@ extern FieldMenuDrawBackdropState menu_screen_table;
 extern FieldMenuDrawBackdropGame game_progress;
 extern FieldMenuDrawBackdropParty party_derived_stats;
 extern void *field_menu_sprites0;
-extern void *lbl_803470EC;
+extern void *field_menu_sprites;
 extern void *field_menu_sprites2;
 extern void *field_menu_sprites3;
 extern FieldMenuDrawBackdropScene *field_menu_root;
-extern f32 lbl_80347118;
-extern s8 lbl_803467C8;
-extern s8 lbl_803467C9;
+extern f32 field_menu_pulse;
+extern s8 menu_page_pulse_direction;
+extern s8 field_menu_pulse_direction;
 
 extern FieldMenuDrawBackdropResource *sprite_file_find_group(void *table, u32 index);
 extern void sprite_group_draw_quads_state2_default(FieldMenuDrawBackdropResource *resource, f32 depth, f32 z, f32 scale_x, f32 scale_y,
@@ -90,55 +90,55 @@ void field_menu_draw_backdrop(void)
         }
     }
     sprite_group_draw_quads_state2_default(sprite_file_find_group(field_menu_sprites2, 0), -10399.95f, 0.0f, 1.0f, 1.0f, 0, (void *)1, 1);
-    sprite_group_emit_menu_fourth(sprite_file_find_group(lbl_803470EC, 0), -10399.9f, 0.0f, 1.0f, 1.0f, 0, 0);
-    sprite_group_emit_menu_fourth(sprite_file_find_group(lbl_803470EC, 1), -10399.9f, 0.0f, 1.0f, 1.0f, 0, 0);
-    sprite_group_emit_menu_fourth(sprite_file_find_group(lbl_803470EC, 2), -10399.9f, 0.0f, 1.0f, 1.0f, 0, 0);
-    sprite_group_emit_menu_fourth(sprite_file_find_group(lbl_803470EC, 3), -10300.0f, 0.0f, 1.0f, 1.0f, 0, 0);
+    sprite_group_emit_menu_fourth(sprite_file_find_group(field_menu_sprites, 0), -10399.9f, 0.0f, 1.0f, 1.0f, 0, 0);
+    sprite_group_emit_menu_fourth(sprite_file_find_group(field_menu_sprites, 1), -10399.9f, 0.0f, 1.0f, 1.0f, 0, 0);
+    sprite_group_emit_menu_fourth(sprite_file_find_group(field_menu_sprites, 2), -10399.9f, 0.0f, 1.0f, 1.0f, 0, 0);
+    sprite_group_emit_menu_fourth(sprite_file_find_group(field_menu_sprites, 3), -10300.0f, 0.0f, 1.0f, 1.0f, 0, 0);
     sprite_group_emit_menu_fourth(sprite_file_find_group(field_menu_sprites3, 0xF), -10199.9f, 0.0f, 1.0f, 1.0f, 0, 0);
 
-    sprite_file_find_group(lbl_803470EC, 0xE)->colors_04->color_14 = 0xFF201008;
-    sprite_group_emit_menu_fourth(sprite_file_find_group(lbl_803470EC, 0xE), -10199.85f, 0.0f, 1.0f, 1.0f, 0, 0);
-    sprite_file_find_group(lbl_803470EC, 0xE)->colors_04->color_14 = 0xFFC8C8C8;
-    sprite_file_find_group(lbl_803470EC, 0xE)->x_14 += 1.0f;
-    sprite_file_find_group(lbl_803470EC, 0xE)->y_18 += 1.0f;
-    sprite_group_emit_menu_fourth(sprite_file_find_group(lbl_803470EC, 0xE), -10199.8f, 0.0f, 1.0f, 1.0f, 0, 0);
-    sprite_file_find_group(lbl_803470EC, 0xE)->x_14 -= 1.0f;
-    sprite_file_find_group(lbl_803470EC, 0xE)->y_18 -= 1.0f;
+    sprite_file_find_group(field_menu_sprites, 0xE)->colors_04->color_14 = 0xFF201008;
+    sprite_group_emit_menu_fourth(sprite_file_find_group(field_menu_sprites, 0xE), -10199.85f, 0.0f, 1.0f, 1.0f, 0, 0);
+    sprite_file_find_group(field_menu_sprites, 0xE)->colors_04->color_14 = 0xFFC8C8C8;
+    sprite_file_find_group(field_menu_sprites, 0xE)->x_14 += 1.0f;
+    sprite_file_find_group(field_menu_sprites, 0xE)->y_18 += 1.0f;
+    sprite_group_emit_menu_fourth(sprite_file_find_group(field_menu_sprites, 0xE), -10199.8f, 0.0f, 1.0f, 1.0f, 0, 0);
+    sprite_file_find_group(field_menu_sprites, 0xE)->x_14 -= 1.0f;
+    sprite_file_find_group(field_menu_sprites, 0xE)->y_18 -= 1.0f;
 
-    sprite_file_find_group(lbl_803470EC, 0x11)->colors_04->color_14 = 0xFF201008;
-    sprite_group_emit_menu_fourth(sprite_file_find_group(lbl_803470EC, 0x11), -10199.85f, 0.0f, 1.0f, 1.0f, 0, 0);
-    sprite_file_find_group(lbl_803470EC, 0x11)->colors_04->color_14 = 0xFFC8C8C8;
-    sprite_file_find_group(lbl_803470EC, 0x11)->x_14 += 1.0f;
-    sprite_file_find_group(lbl_803470EC, 0x11)->y_18 += 1.0f;
-    sprite_group_emit_menu_fourth(sprite_file_find_group(lbl_803470EC, 0x11), -10199.8f, 0.0f, 1.0f, 1.0f, 0, 0);
-    sprite_file_find_group(lbl_803470EC, 0x11)->x_14 -= 1.0f;
-    sprite_file_find_group(lbl_803470EC, 0x11)->y_18 -= 1.0f;
+    sprite_file_find_group(field_menu_sprites, 0x11)->colors_04->color_14 = 0xFF201008;
+    sprite_group_emit_menu_fourth(sprite_file_find_group(field_menu_sprites, 0x11), -10199.85f, 0.0f, 1.0f, 1.0f, 0, 0);
+    sprite_file_find_group(field_menu_sprites, 0x11)->colors_04->color_14 = 0xFFC8C8C8;
+    sprite_file_find_group(field_menu_sprites, 0x11)->x_14 += 1.0f;
+    sprite_file_find_group(field_menu_sprites, 0x11)->y_18 += 1.0f;
+    sprite_group_emit_menu_fourth(sprite_file_find_group(field_menu_sprites, 0x11), -10199.8f, 0.0f, 1.0f, 1.0f, 0, 0);
+    sprite_file_find_group(field_menu_sprites, 0x11)->x_14 -= 1.0f;
+    sprite_file_find_group(field_menu_sprites, 0x11)->y_18 -= 1.0f;
 
-    lbl_80347118 += 0.06666667f * (f32)lbl_803467C9;
-    if (lbl_80347118 < 0.0f || 1.0f < lbl_80347118) {
-        lbl_803467C9 *= -1;
-        lbl_80347118 += 0.06666667f * (f32)lbl_803467C9;
+    field_menu_pulse += 0.06666667f * (f32)field_menu_pulse_direction;
+    if (field_menu_pulse < 0.0f || 1.0f < field_menu_pulse) {
+        field_menu_pulse_direction *= -1;
+        field_menu_pulse += 0.06666667f * (f32)field_menu_pulse_direction;
     }
 
-    sprite_file_find_group(lbl_803470EC, 0x10)->colors_04->color_14 = 0xFF201008;
-    sprite_group_emit_menu_fourth(sprite_file_find_group(lbl_803470EC, 0x10), -10199.85f, 0.0f, 1.0f, lbl_80347118, 0, 0);
-    sprite_file_find_group(lbl_803470EC, 0x10)->colors_04->color_14 = 0xFFC8C8C8;
-    sprite_file_find_group(lbl_803470EC, 0x10)->x_14 += 1.0f;
-    sprite_file_find_group(lbl_803470EC, 0x10)->y_18 += 1.0f;
-    sprite_group_emit_menu_fourth(sprite_file_find_group(lbl_803470EC, 0x10), -10199.8f, 0.0f, 1.0f, lbl_80347118, 0, 0);
-    sprite_file_find_group(lbl_803470EC, 0x10)->x_14 -= 1.0f;
-    sprite_file_find_group(lbl_803470EC, 0x10)->y_18 -= 1.0f;
+    sprite_file_find_group(field_menu_sprites, 0x10)->colors_04->color_14 = 0xFF201008;
+    sprite_group_emit_menu_fourth(sprite_file_find_group(field_menu_sprites, 0x10), -10199.85f, 0.0f, 1.0f, field_menu_pulse, 0, 0);
+    sprite_file_find_group(field_menu_sprites, 0x10)->colors_04->color_14 = 0xFFC8C8C8;
+    sprite_file_find_group(field_menu_sprites, 0x10)->x_14 += 1.0f;
+    sprite_file_find_group(field_menu_sprites, 0x10)->y_18 += 1.0f;
+    sprite_group_emit_menu_fourth(sprite_file_find_group(field_menu_sprites, 0x10), -10199.8f, 0.0f, 1.0f, field_menu_pulse, 0, 0);
+    sprite_file_find_group(field_menu_sprites, 0x10)->x_14 -= 1.0f;
+    sprite_file_find_group(field_menu_sprites, 0x10)->y_18 -= 1.0f;
 
-    sprite_file_find_group(lbl_803470EC, 0xF)->colors_04->color_14 = 0xFF201008;
-    sprite_file_find_group(lbl_803470EC, 0xF)->colors_04->color_48 = 0xFF201008;
-    sprite_group_emit_menu_fourth(sprite_file_find_group(lbl_803470EC, 0xF), -10199.85f, 0.0f, 1.0f, 1.0f, 0, 0);
-    sprite_file_find_group(lbl_803470EC, 0xF)->colors_04->color_14 = 0xFFC8C8C8;
-    sprite_file_find_group(lbl_803470EC, 0xF)->colors_04->color_48 = 0xFFC8C8C8;
-    sprite_file_find_group(lbl_803470EC, 0xF)->x_14 += 1.0f;
-    sprite_file_find_group(lbl_803470EC, 0xF)->y_18 += 1.0f;
-    sprite_group_emit_menu_fourth(sprite_file_find_group(lbl_803470EC, 0xF), -10199.8f, 0.0f, 1.0f, 1.0f, 0, 0);
-    sprite_file_find_group(lbl_803470EC, 0xF)->x_14 -= 1.0f;
-    sprite_file_find_group(lbl_803470EC, 0xF)->y_18 -= 1.0f;
+    sprite_file_find_group(field_menu_sprites, 0xF)->colors_04->color_14 = 0xFF201008;
+    sprite_file_find_group(field_menu_sprites, 0xF)->colors_04->color_48 = 0xFF201008;
+    sprite_group_emit_menu_fourth(sprite_file_find_group(field_menu_sprites, 0xF), -10199.85f, 0.0f, 1.0f, 1.0f, 0, 0);
+    sprite_file_find_group(field_menu_sprites, 0xF)->colors_04->color_14 = 0xFFC8C8C8;
+    sprite_file_find_group(field_menu_sprites, 0xF)->colors_04->color_48 = 0xFFC8C8C8;
+    sprite_file_find_group(field_menu_sprites, 0xF)->x_14 += 1.0f;
+    sprite_file_find_group(field_menu_sprites, 0xF)->y_18 += 1.0f;
+    sprite_group_emit_menu_fourth(sprite_file_find_group(field_menu_sprites, 0xF), -10199.8f, 0.0f, 1.0f, 1.0f, 0, 0);
+    sprite_file_find_group(field_menu_sprites, 0xF)->x_14 -= 1.0f;
+    sprite_file_find_group(field_menu_sprites, 0xF)->y_18 -= 1.0f;
 
     value = game->value_34C;
     time = play_time_read();
@@ -161,11 +161,11 @@ void field_menu_draw_backdrop(void)
     menu_draw_eight_digit_number((s32)(s16)party->value_2D0, 0xFF201008, 1, 589.0f, 411.0f, -10199.85f);
     menu_draw_eight_digit_number((s32)(s16)party->value_2D0, 0xFFC8C8C8, 1, 588.0f, 410.0f, -10199.8f);
 
-    (*field_menu_root->models_24)->alpha_74 += (f32)lbl_803467C8 / 15.0f;
+    (*field_menu_root->models_24)->alpha_74 += (f32)menu_page_pulse_direction / 15.0f;
     if ((*field_menu_root->models_24)->alpha_74 < 0.0f ||
         1.0f < (*field_menu_root->models_24)->alpha_74) {
-        lbl_803467C8 *= -1;
-        (*field_menu_root->models_24)->alpha_74 += (f32)lbl_803467C8 / 15.0f;
+        menu_page_pulse_direction *= -1;
+        (*field_menu_root->models_24)->alpha_74 += (f32)menu_page_pulse_direction / 15.0f;
     }
 
     menu_screen_table.fade_34C = menu_screen_table.fade_350 = menu_screen_table.fade_354 =

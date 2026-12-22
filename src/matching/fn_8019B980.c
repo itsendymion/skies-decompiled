@@ -10,14 +10,14 @@ typedef struct SequencePanelDrawCountersObject {
     f32 scale;
 } SequencePanelDrawCountersObject;
 
-extern s16 lbl_802EBCC0[];
-extern void *lbl_802EBCB0[];
-extern void *lbl_803073F0[];
+extern s16 sequence_counter_offsets[];
+extern void *sequence_counter_labels[];
+extern void *sequence_counter_values[];
 extern f32 lbl_8034B578;
 extern f32 lbl_8034B580;
 extern f32 lbl_8034B584;
-__declspec(section ".sdata2") extern char lbl_8034B588[];
-__declspec(section ".sdata2") extern char lbl_8034B598[];
+__declspec(section ".sdata2") extern char sequence_panel_draw_counters_number_format[];
+__declspec(section ".sdata2") extern char sequence_counter_format[];
 
 extern f32 text_style_get_depth(void);
 extern void text_style_set_depth(f32 value);
@@ -42,21 +42,21 @@ void sequence_panel_draw_counters(SequencePanelDrawCountersObject *self) {
     x = (s16)x;
     y = (s16)y;
 
-    text_queue_at_position((s16)(x + lbl_802EBCC0[0]),
-                (s16)(y + lbl_802EBCC0[1]), lbl_802EBCB0[0]);
-    text_add_debug_line((s16)(x + lbl_802EBCC0[0] + 0xA8),
-                (s16)(y + lbl_802EBCC0[1]), lbl_8034B598,
-                lbl_803073F0[0]);
-    text_queue_at_position((s16)(x + lbl_802EBCC0[2]),
-                (s16)(y + lbl_802EBCC0[3]), lbl_802EBCB0[1]);
-    text_add_debug_line((s16)(x + lbl_802EBCC0[2] + 0x90),
-                (s16)(y + lbl_802EBCC0[3]), lbl_8034B588,
-                lbl_803073F0[1]);
-    text_queue_at_position((s16)(x + lbl_802EBCC0[6]),
-                (s16)(y + lbl_802EBCC0[7]), lbl_802EBCB0[3]);
-    text_add_debug_line((s16)(x + lbl_802EBCC0[6] + 0xA8),
-                (s16)(y + lbl_802EBCC0[7]), lbl_8034B588,
-                lbl_803073F0[2]);
+    text_queue_at_position((s16)(x + sequence_counter_offsets[0]),
+                (s16)(y + sequence_counter_offsets[1]), sequence_counter_labels[0]);
+    text_add_debug_line((s16)(x + sequence_counter_offsets[0] + 0xA8),
+                (s16)(y + sequence_counter_offsets[1]), sequence_counter_format,
+                sequence_counter_values[0]);
+    text_queue_at_position((s16)(x + sequence_counter_offsets[2]),
+                (s16)(y + sequence_counter_offsets[3]), sequence_counter_labels[1]);
+    text_add_debug_line((s16)(x + sequence_counter_offsets[2] + 0x90),
+                (s16)(y + sequence_counter_offsets[3]), sequence_panel_draw_counters_number_format,
+                sequence_counter_values[1]);
+    text_queue_at_position((s16)(x + sequence_counter_offsets[6]),
+                (s16)(y + sequence_counter_offsets[7]), sequence_counter_labels[3]);
+    text_add_debug_line((s16)(x + sequence_counter_offsets[6] + 0xA8),
+                (s16)(y + sequence_counter_offsets[7]), sequence_panel_draw_counters_number_format,
+                sequence_counter_values[2]);
 
     text_colour_stack_pop(1);
     text_style_set_depth(saved);

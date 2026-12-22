@@ -17,13 +17,13 @@ extern HeapCheckHeap* heap_descriptors;
 extern s32 heap_descriptor_count;
 extern u32 heap_arena_start_retail;
 extern u32 heap_arena_end_retail;
-extern char lbl_802AC820[];
+extern char heap_check_messages[];
 extern void OSReport(const char*, ...);
 
 s32 heap_check(s32 heap) {
     HeapCheckHeap* handle;
     HeapCheckCell* cell;
-    char* error = lbl_802AC820;
+    char* error = heap_check_messages;
     s32 total = 0;
     s32 payload = 0;
 

@@ -34,8 +34,8 @@ typedef struct DiscoveryListBuildSortedStageOwner {
 
 extern DiscoveryListBuildSortedStageEntry discovery_entries[];
 extern u32 event_flag_bits[];
-extern u8 lbl_803473BE;
-extern u16 lbl_803473BC;
+extern u8 discovery_price_stage;
+extern u16 shop_number;
 
 extern void *arena_allocate_counted_flagged_list0(s32 heap, s32 size);
 extern void arena_free_list0_clone(void *block);
@@ -55,7 +55,7 @@ static inline s8 fn_801BDAC8_stage(s16 index)
     u8 level;
     s32 stage;
 
-    level = lbl_803473BE;
+    level = discovery_price_stage;
     if (index == -1) {
         return -1;
     }
@@ -89,7 +89,7 @@ void discovery_list_build_sorted_stage(DiscoveryListBuildSortedStageOwner *owner
         list[i].flag_01 = owner->buffer_2C->items_08[i].flag_01 = 0;
         list[i].order_04 = owner->buffer_2C->items_08[i].order_04 = 0;
     }
-    owner->buffer_2C->level_00 = lbl_803473BC;
+    owner->buffer_2C->level_00 = shop_number;
     total = 0;
     count = 0;
     owner->buffer_2C->count_06 = owner->buffer_2C->rows_04 = i = 0;

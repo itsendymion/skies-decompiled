@@ -2,9 +2,9 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef float f32;
 
-extern u16 lbl_8034A320;
-extern u16 lbl_8034A324;
-extern u8 lbl_8034D46C;
+extern u16 ship_selector_mode2_a_kinds;
+extern u16 ship_selector_mode2_a_row1;
+extern u8 ship_selector_mode2_a_row0;
 extern const f32 lbl_8034A35C;
 extern const f32 lbl_8034A360;
 extern const f32 lbl_8034A364;
@@ -16,9 +16,9 @@ int ship_selector_descriptor_init_mode2_a(void *object)
     u8 value[16];
     u8 *bytes = (u8 *)object;
 
-    *(u16 *)(value + 8) = lbl_8034A320;
-    value[0] = lbl_8034D46C;
-    *(u16 *)(value + 4) = lbl_8034A324;
+    *(u16 *)(value + 8) = ship_selector_mode2_a_kinds;
+    value[0] = ship_selector_mode2_a_row0;
+    *(u16 *)(value + 4) = ship_selector_mode2_a_row1;
 
     bytes[0x00] = value[8];
     bytes[0x0E] = value[9];

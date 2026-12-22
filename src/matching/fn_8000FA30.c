@@ -18,13 +18,13 @@ typedef struct BattleActiveByteValueNormalisedFallback {
     s16 value_B6;
 } BattleActiveByteValueNormalisedFallback;
 
-extern BattleActiveByteValueNormalisedRoot *lbl_80347394;
+extern BattleActiveByteValueNormalisedRoot *battle_debug_root;
 extern BattleActiveByteValueNormalisedFallback *battle_members[];
 
 s8 battle_active_byte_value_normalised(s8 index) {
     s8 value;
 
-    if (lbl_80347394 == 0) {
+    if (battle_debug_root == 0) {
     value = battle_members[index]->value_B6;
     if (value < 0 || value >= 0x10) {
         if (value >= 0x10 && value < 0x20) {
@@ -55,6 +55,6 @@ s8 battle_active_byte_value_normalised(s8 index) {
     return value;
     }
 
-    value = lbl_80347394->data_24->value_5A;
+    value = battle_debug_root->data_24->value_5A;
     return value;
 }

@@ -34,8 +34,8 @@ extern const f32 lbl_8034B768;
 extern const f32 lbl_8034B76C;
 extern const f32 lbl_8034B770;
 extern const f32 lbl_8034B774;
-__declspec(section ".sdata") extern const char lbl_80346808[];
-__declspec(section ".sdata") extern const char lbl_8034680C[];
+__declspec(section ".sdata") extern const char save_title_text_upper[];
+__declspec(section ".sdata") extern const char save_title_text_lower[];
 
 extern void save_display_draw_titled_box(SaveDisplayCreateTitledBoxTaskObject *object);
 extern SaveDisplayCreateTitledBoxTaskObject *task_create_after_parent(
@@ -59,14 +59,14 @@ SaveDisplayCreateTitledBoxTaskObject *save_display_create_titled_box_task(void *
         object->payload_28->field_0c = lbl_8034B768;
         object->payload_28->field_08 = lbl_8034B76C;
         object->payload_28->field_10 = lbl_8034B76C;
-        object->payload_28->field_4c = lbl_80346808;
+        object->payload_28->field_4c = save_title_text_upper;
     } else {
         object->payload_28->field_00 = lbl_8034B770;
         object->payload_28->field_04 = lbl_8034B768;
         object->payload_28->field_0c = lbl_8034B768;
         object->payload_28->field_08 = lbl_8034B774;
         object->payload_28->field_10 = lbl_8034B774;
-        object->payload_28->field_4c = lbl_8034680C;
+        object->payload_28->field_4c = save_title_text_lower;
     }
 
     object->payload_28->field_34 = lbl_8034B6B4;

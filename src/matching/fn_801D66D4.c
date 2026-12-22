@@ -18,7 +18,7 @@ typedef struct MenuSpriteModelLoadOwner {
     MenuSpriteModelLoadHolder *holder_04;
 } MenuSpriteModelLoadOwner;
 
-extern MenuSpriteModelLoadInitData lbl_802C4478;
+extern MenuSpriteModelLoadInitData menu_sprite_model_path;
 extern MenuSpriteModelLoadOwner *model_load_with_textures(MenuSpriteModelLoadInitData *init);
 extern MenuSpriteModelLoadOwner *menu_sprite_model;
 extern void texture_cache_register_list(void *resource);
@@ -27,7 +27,7 @@ void menu_sprite_model_load(void) {
     MenuSpriteModelLoadInitData init;
     MenuSpriteModelLoadInitData *init_ptr = &init;
 
-    *init_ptr = lbl_802C4478;
+    *init_ptr = menu_sprite_model_path;
     menu_sprite_model = model_load_with_textures(init_ptr);
     texture_cache_register_list(menu_sprite_model->holder_04->resource_20);
 }

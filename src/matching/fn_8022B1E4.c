@@ -14,14 +14,14 @@ typedef struct StorageState5FormatCompletedDescriptor {
     s32 field_1C;
 } StorageState5FormatCompletedDescriptor;
 
-extern void* lbl_802F9238[];
+extern void* storage_messages[];
 extern StorageState5FormatCompletedController* pad_record_table[];
 
 extern void text_queue_at_position(s32 arg0, s32 arg1, void* arg2);
 
 /* Storage state 5: "Formatting completed"; on A, fade out with result 0. */
 void storage_state5_format_completed(StorageState5FormatCompletedDescriptor* descriptor) {
-    text_queue_at_position(0x18, 0xF8, lbl_802F9238[0x17]);
+    text_queue_at_position(0x18, 0xF8, storage_messages[0x17]);
 
     if (descriptor->field_1C == 0) {
         if ((pad_record_table[0]->flags_08 & 0x100) != 0) { /* A pressed */

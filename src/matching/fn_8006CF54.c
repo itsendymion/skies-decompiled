@@ -28,9 +28,9 @@ typedef struct BattleModelSkipChunkHeadersRoot {
 } BattleModelSkipChunkHeadersRoot;
 
 /* "NJCM" */
-extern const u8 lbl_803489F8;
+extern const u8 chunk_header_magic_a;
 /* "NJBM" */
-extern const u8 lbl_80348A00;
+extern const u8 chunk_header_magic_b;
 
 extern s32 fn_8025EF48(const u8 *left, const u8 *right, u32 count);
 extern void ninja_tree_apply_mask_forward(u8 *arg0, u32 arg1, u8 arg2);
@@ -52,11 +52,11 @@ void battle_model_skip_chunk_headers(BattleModelSkipChunkHeadersRoot *root) {
 
         cursor = records[i].child->cursor;
         if (cursor != 0) {
-            if (fn_8025EF48(cursor->ptr, &lbl_803489F8, 4) == 0) {
+            if (fn_8025EF48(cursor->ptr, &chunk_header_magic_a, 4) == 0) {
                 cursor->ptr += 8;
                 /* Operation 0 = OR the mask into each object's word 0. */
                 ninja_tree_apply_mask_forward(cursor->ptr, 0x80000000, 0);
-            } else if (fn_8025EF48(cursor->ptr, &lbl_80348A00, 4) == 0) {
+            } else if (fn_8025EF48(cursor->ptr, &chunk_header_magic_b, 4) == 0) {
                 cursor->ptr += 8;
             }
         }

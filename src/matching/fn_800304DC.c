@@ -31,7 +31,7 @@ extern s32 battle_mode_state;
 extern s32 active_pad_index;
 extern s16 battle_setup[];
 extern s32 battle_two_pass_state[];
-extern BattleIntroTaskRecord lbl_8030A6D4[];
+extern BattleIntroTaskRecord pad_inputs[];
 extern const f32 lbl_80348568;
 extern void *jumptable_802DBF90[];
 
@@ -165,7 +165,7 @@ void battle_intro_task(BattleIntroTaskTask *task) {
         }
         if (payload[0] != 0) {
             payload[0]--;
-            if ((lbl_8030A6D4[active_pad_index].flags_00 & 0x00000100) == 0) {
+            if ((pad_inputs[active_pad_index].flags_00 & 0x00000100) == 0) {
                 break;
             }
             payload[0] = 0;

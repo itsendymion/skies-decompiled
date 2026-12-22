@@ -55,8 +55,8 @@ extern void message_window_highlight_line(MessageWindowTakePostedNode *node, s32
 extern void debug_print_compiled_out(const char *format, ...);
 extern const f32 lbl_80349C88;
 extern const f32 lbl_80349C8C;
-extern const char lbl_802B3088[];
-extern const char lbl_802B30A0[];
+extern const char message_window_take_posted_message1[];
+extern const char message_window_take_posted_message2[];
 
 s32 message_window_take_posted(MessageWindowTakePostedState *state, MessageWindowTakePostedEvent *event) {
     MessageWindowTakePostedNode *node;
@@ -104,10 +104,10 @@ s32 message_window_take_posted(MessageWindowTakePostedState *state, MessageWindo
                 }
                 result = 3;
             } else {
-                debug_print_compiled_out(lbl_802B3088, (void *)payload->field_08);
+                debug_print_compiled_out(message_window_take_posted_message1, (void *)payload->field_08);
             }
         } else {
-            debug_print_compiled_out(lbl_802B30A0, (void *)payload->field_08);
+            debug_print_compiled_out(message_window_take_posted_message2, (void *)payload->field_08);
         }
         break;
 
@@ -147,10 +147,10 @@ s32 message_window_take_posted(MessageWindowTakePostedState *state, MessageWindo
                 state->flags_00 &= (u16)~8;
                 result = 6;
             } else {
-                debug_print_compiled_out(lbl_802B3088, (void *)payload->field_08);
+                debug_print_compiled_out(message_window_take_posted_message1, (void *)payload->field_08);
             }
         } else {
-            debug_print_compiled_out(lbl_802B30A0, (void *)payload->field_08);
+            debug_print_compiled_out(message_window_take_posted_message2, (void *)payload->field_08);
         }
         break;
 

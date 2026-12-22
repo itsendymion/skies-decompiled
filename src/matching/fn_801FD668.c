@@ -25,7 +25,7 @@ typedef struct ScriptCmdSpawnOnActorRecord {
     void *actor_24;
 } ScriptCmdSpawnOnActorRecord;
 
-extern char lbl_802D4DA0[];
+extern char script_cmd_spawn_on_actor_message[];
 extern const f32 lbl_8034C1E0;
 extern const f32 lbl_8034C1F0;
 
@@ -81,7 +81,7 @@ s32 script_cmd_spawn_on_actor(u32 flags, ScriptCmdSpawnOnActorState *state)
 
         record = field_index_spawned_object(params.kind);
         if (record == 0) {
-            debug_print_compiled_out(lbl_802D4DA0, params.kind);
+            debug_print_compiled_out(script_cmd_spawn_on_actor_message, params.kind);
         }
         pose_link_start(record->actor_24, params.id, params.value, params.position, scaled);
         return 0;

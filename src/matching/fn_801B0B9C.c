@@ -75,7 +75,7 @@ typedef struct Position {
     f32 y;
 } Position;
 
-/* Menu TU .rodata pool (retail lbl_802B6A18..0x802B8EF0): item layouts, item
+/* Menu TU .rodata pool (retail shop_panel_constants..0x802B8EF0): item layouts, item
  * lists, id tables, texts, stat positions and columns.  The code addresses the
  * tables as offsets from the pool base (r31 + 0xFDC/0x1108/0x1138), so every
  * object is defined here in retail order; the contents are extracted game data
@@ -199,8 +199,8 @@ static const s16 stat_columns_24A4[2][4] = STAT_COLUMNS_24A4;
 static const s16 stat_columns_24B4[2][4] = STAT_COLUMNS_24B4;
 static const f32 menu_depths_24C4[5] = MENU_DEPTHS_24C4;
 
-extern char lbl_803082D0[];
-extern void *lbl_802EC04C[];
+extern char menu_resource_root[];
+extern void *shop_panel_texts[];
 
 extern void panel_record_step(ShopDrawOptionListPanelPayload28 *payload);
 extern void panel_record_update_corners(ShopDrawOptionListPanelPayload28 *payload);
@@ -244,7 +244,7 @@ void shop_draw_option_list_panel(ShopDrawOptionListPanelTask *self) {
         saved = text_style_get_depth();
         text_colour_stack_push();
         text_style_set_colour(0xff201008);
-        menu_sprites_draw_run(lbl_803082D0 + 8, menu_items_0FDC, 2, &self->payload_28->field_24,
+        menu_sprites_draw_run(menu_resource_root + 8, menu_items_0FDC, 2, &self->payload_28->field_24,
                     self->payload_28->field_00, self->payload_28->field_34, 1.0f);
 
         mask = moon_stones_owned_mask();
@@ -254,7 +254,7 @@ void shop_draw_option_list_panel(ShopDrawOptionListPanelTask *self) {
         entry += index;
         do {
             if (mask & (1 << index)) {
-                menu_sprites_draw_run(lbl_803082D0 + 8, entry->items, entry->count,
+                menu_sprites_draw_run(menu_resource_root + 8, entry->items, entry->count,
                             &self->payload_28->field_24, self->payload_28->field_00,
                             entry_row(self, self->payload_28, index),
                             self->payload_28->field_38);
@@ -266,7 +266,7 @@ void shop_draw_option_list_panel(ShopDrawOptionListPanelTask *self) {
         if (count == 0) {
             text_queue_at_position((s32)(24.0f + (8.0f + self->payload_28->field_24)),
                         (s32)(17.0f + self->payload_28->field_28),
-                        lbl_802EC04C[8]);
+                        shop_panel_texts[8]);
         } else if (count >= 2) {
             self->payload_38->field_08 = 3;
             self->payload_38->field_00 =
@@ -275,7 +275,7 @@ void shop_draw_option_list_panel(ShopDrawOptionListPanelTask *self) {
             menu_panel_draw_anchor_marker(self);
         }
 
-        menu_sprites_draw_run(lbl_803082D0 + 8, menu_items_1138, 1, &self->payload_28->field_2c,
+        menu_sprites_draw_run(menu_resource_root + 8, menu_items_1138, 1, &self->payload_28->field_2c,
                     self->payload_28->field_00, 1.0f, 1.0f);
         text_colour_stack_pop(1);
         text_style_set_depth(saved);

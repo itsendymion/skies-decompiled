@@ -3,7 +3,7 @@ typedef signed char s8;
 typedef signed short s16;
 extern u8 game_progress[], party_route[], character_records[], ship_presets[],
     field_persistent_state[], event_flag_bits[], script_byte_variables[];
-extern const char lbl_8034B6A8[1];
+extern const char restored_name_text[1];
 extern float saved_pose_coords[6];
 extern int saved_pose_values[6], saved_pose_valid[2], field_stage_requested;
 extern s16 saved_pose_floors[2];
@@ -22,7 +22,7 @@ void save_restore_game_from_image(u8 *state) {
     if (*(s8 *)(game_progress + 0x1568) >= 0)
         fn_8025F120(game_progress + 0x156A,
                     ship_presets + *(s8 *)(game_progress + 0x1568) * 0x64);
-    fn_8025F120(game_progress + 0x331, lbl_8034B6A8);
+    fn_8025F120(game_progress + 0x331, restored_name_text);
     *(float *)(field_persistent_state + 0x38) = *(float *)(state + 0x16E8);
     *(float *)(field_persistent_state + 0x3C) = *(float *)(state + 0x16EC);
     *(float *)(field_persistent_state + 0x40) = *(float *)(state + 0x16F0);

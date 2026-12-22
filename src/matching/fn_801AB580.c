@@ -19,7 +19,7 @@ typedef struct ShopBuildBuyListRecord {
 
 extern ShopBuildBuyListTableEntry shop_records[];
 extern u8 game_progress[];
-extern u16 lbl_803473BC;
+extern u16 shop_number;
 extern s32 item_category(s16 value);
 extern s32 item_base_price(s32 value);
 extern s32 inventory_owned_count(s32 value);
@@ -34,7 +34,7 @@ void shop_build_buy_list(ShopBuildBuyListRecord *self) {
     s32 invalid;
     u32 page_count;
 
-    table = (s16 *)&shop_records[lbl_803473BC];
+    table = (s16 *)&shop_records[shop_number];
     i = 0;
     entry_count = 0;
     offset = 0;

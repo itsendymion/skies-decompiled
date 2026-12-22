@@ -26,7 +26,7 @@ typedef struct ItemCategory {
     u8 tail[0x11];
 } ItemCategory;
 extern ItemCategory item_records[];
-extern void *lbl_802F7208[];
+extern void *item_category4_help_texts[];
 
 extern u8 *field_menu_build_current_query(QueryEntry *entry);
 extern void inventory_query_run(QueryEntry *entry, s8 arg1, int arg2, int arg3, int mode);
@@ -117,7 +117,7 @@ dispatch:
         if (*(int *)(state + 0x04) == 4) {
             value =
                 ((QueryItem *)((u8 *)&query2 + 0x16))[*(int *)(config_entry + 4)].value;
-            field_menu_set_help_text(lbl_802F7208[value]);
+            field_menu_set_help_text(item_category4_help_texts[value]);
         } else {
             field_menu_set_help_text(
                 ((QueryResource *)((u8 *)&query2 + 0x20))[*(int *)(config_entry + 4)]

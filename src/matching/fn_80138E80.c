@@ -51,8 +51,8 @@ typedef struct Item {
 
 extern SkillMenuController *pad_record_table[];
 extern SkillDef magic_records[];
-extern char *lbl_802F7208[];
-extern char lbl_8034A690[2];
+extern char *item_category4_help_texts[];
+extern char ship_blank_name_text[2];
 
 extern void ship_status_gauge_set_target(s32 value);
 extern void ship_battle_list_set_header_cursor(s32 value);
@@ -303,11 +303,11 @@ static inline void show_skill_name(SkillMenu *menu)
         if (has_selection(menu)) {
             s32 skill = selected_skill(menu);
             if (valid_skill(skill)) {
-                text = lbl_802F7208[skill];
+                text = item_category4_help_texts[skill];
             }
         }
         if (text == 0) {
-            text = lbl_8034A690;
+            text = ship_blank_name_text;
         }
         ship_name_caption_set_side(flag);
         ship_name_caption_set_text(text);

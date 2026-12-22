@@ -56,7 +56,7 @@ struct RouteRecord {
 };
 
 extern const f32 lbl_80349A6C;
-extern s32 lbl_80347544;
+extern s32 npc_route_input_blocked;
 extern s32 stick_input_locked;
 
 extern s32 script_actor_step(RouteRecord *record);
@@ -107,7 +107,7 @@ void field_npc_route_driver(RouteTask *task) {
         s32 advance = 0; /* never set in retail: the entry scan below is unreachable */
 
         if (stick_input_locked == 0) {
-            if (lbl_80347544 == 0) {
+            if (npc_route_input_blocked == 0) {
                 enabled = 1;
             }
         }

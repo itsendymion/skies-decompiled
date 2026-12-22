@@ -2,13 +2,13 @@ typedef signed int s32;
 typedef unsigned int u32;
 
 extern s32 current_battle_phase;
-extern u32 lbl_80347394;
+extern u32 battle_debug_root;
 
 /* Maps the battle mode current_battle_phase to a result code (callers compare
-   against 5, i.e. mode 7); -1 while lbl_80347394 is set or for modes 0/2
+   against 5, i.e. mode 7); -1 while battle_debug_root is set or for modes 0/2
    and unknown values. The switch owns jumptable_802DAFE0. */
 s32 battle_mode_result_code(void) {
-    if (lbl_80347394 != 0) {
+    if (battle_debug_root != 0) {
         return -1;
     }
 

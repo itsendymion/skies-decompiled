@@ -54,7 +54,7 @@ typedef struct ShipGateDrawProbePoseActor {
     ShipGateDrawProbePoseOwner *owner_1C8;
 } ShipGateDrawProbePoseActor;
 
-extern s32 lbl_8034753C;
+extern s32 route_fog_draw_unlit;
 extern const f32 lbl_8034A1A0;
 extern const f32 lbl_8034A1A4;
 extern const f32 lbl_8034A1A8;
@@ -147,11 +147,11 @@ void ship_gate_draw_probe_pose(ShipGateDrawProbePoseActor *actor, void *event, s
     actor->step_16E = 0;
     scale = actor->scale_1C;
     actor->scale_1C = lbl_8034A1AC;
-    flag = lbl_8034753C;
-    lbl_8034753C = 1;
+    flag = route_fog_draw_unlit;
+    route_fog_draw_unlit = 1;
     route_object_draw_deferred_fog(actor);
     actor->scale_1C = scale;
-    lbl_8034753C = flag;
+    route_fog_draw_unlit = flag;
     actor->frame_16C = frame;
     actor->step_16E = step;
     r_z = offset_view->z;

@@ -43,10 +43,10 @@ extern const f32 lbl_8034BB78;
 extern const f32 lbl_8034BB7C;
 extern const f32 lbl_8034BB80;
 extern s32 screen_fading;
-extern u8 lbl_803473BF;
+extern u8 shop_kind;
 extern u32 shop_screen_task;
 extern u32 shop_screen_open;
-extern char lbl_802C39B8[];
+extern char shop_screen_task_step_path[];
 
 extern void menu_input_repeat_reset(void);
 extern void fade_start_to_black(f32 value);
@@ -100,7 +100,7 @@ void shop_screen_task_step(ShopScreenTaskStepRecord *self) {
         self->state19 = 3;
         break;
     case 3:
-        menu_resource_root_load(lbl_802C39B8);
+        menu_resource_root_load(shop_screen_task_step_path);
         menu_texture_table_set();
         self->field_1c = 0;
         ((ShopScreenTaskStepData *)self->field_24)->field_12c = 0;
@@ -115,7 +115,7 @@ void shop_screen_task_step(ShopScreenTaskStepRecord *self) {
         if (screen_fading != 0) {
             break;
         }
-        switch (lbl_803473BF) {
+        switch (shop_kind) {
         case 0:
             self->state19 = 5;
             ((ShopScreenTaskStepData *)self->field_24)->field_1f8 = shop_create_detail_window(self);
@@ -146,9 +146,9 @@ void shop_screen_task_step(ShopScreenTaskStepRecord *self) {
         }
         break;
     case 5:
-        if (lbl_803473BF == 0) {
+        if (shop_kind == 0) {
             shop_screen_three_choice_menu(self);
-        } else if (lbl_803473BF == 1) {
+        } else if (shop_kind == 1) {
             shop_screen_four_choice_menu(self);
         }
         break;

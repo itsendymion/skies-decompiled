@@ -27,7 +27,7 @@ extern void *field_menu_sprites2;
 extern void *field_menu_sprites3;
 typedef struct Equipment { char name[18]; s8 kind; u8 pad[17]; } Equipment;
 extern Equipment ship_cannon_records[];
-extern char lbl_802EBB20[];
+extern char menu_empty_name[];
 extern const f32 lbl_8034B444;
 
 typedef struct Sprite { u8 pad[0x14]; f32 x; f32 y; } Sprite;
@@ -86,12 +86,12 @@ void ship_part_draw_row(ShipPartDrawRowObject *self, s32 index)
         case -1:
         default:
             resource = 0;
-            text = lbl_802EBB20;
+            text = menu_empty_name;
             break;
         }
     } else {
         resource = 0;
-        text = lbl_802EBB20;
+        text = menu_empty_name;
     }
 
     if (resource != 0) {

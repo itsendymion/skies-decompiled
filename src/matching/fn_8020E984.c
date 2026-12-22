@@ -7,7 +7,7 @@ typedef struct UnlockChoice {
     u32 bit;
 } UnlockChoice;
 
-extern UnlockChoice lbl_802D5940[];
+extern UnlockChoice script_unlock_choices[];
 extern u32 event_flag_bits[];
 
 static inline u8 bit_is_set(u32 bit)
@@ -22,10 +22,10 @@ s32 script_unlock_choice_highest(void)
     u32 bit;
 
     for (index = 19; index >= 0; index--) {
-        bit = lbl_802D5940[index].bit;
+        bit = script_unlock_choices[index].bit;
         is_set = bit_is_set(bit);
         if (is_set == 1 && index >= 0) {
-            return lbl_802D5940[index].result;
+            return script_unlock_choices[index].result;
         }
     }
     return 0;

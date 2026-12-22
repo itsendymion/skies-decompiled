@@ -21,7 +21,7 @@ typedef struct Object {
   u8 padc[12];
   u8 flags, phase;
 } Object;
-extern Resources lbl_803082D0;
+extern Resources menu_resource_root;
 extern int reset_in_progress;
 extern const float lbl_8034B874, lbl_8034B878, lbl_8034B87C;
 extern List *sprite_file_find_group(void *, int);
@@ -39,10 +39,10 @@ void shop_backdrop_task(Object *object) {
     float depth = lbl_8034B874;
     Draw draw;
     int y, x;
-    draw.list = sprite_file_find_group(lbl_803082D0.slots[6], 0);
+    draw.list = sprite_file_find_group(menu_resource_root.slots[6], 0);
     draw.z = lbl_8034B874;
     draw.rgb = draw.alpha = lbl_8034B878;
-    draw.resource = lbl_803082D0.slots[3];
+    draw.resource = menu_resource_root.slots[3];
     draw.flags = 1;
     draw.color_source = 0;
     for (y = 0; y < 8; y++) {
@@ -55,32 +55,32 @@ void shop_backdrop_task(Object *object) {
         depth += lbl_8034B87C;
       }
     }
-    draw.list = sprite_file_find_group(lbl_803082D0.slots[5], 0);
+    draw.list = sprite_file_find_group(menu_resource_root.slots[5], 0);
     depth += lbl_8034B87C;
     draw.z = depth;
     draw.flags = 3;
-    draw.resource = lbl_803082D0.slots[3];
+    draw.resource = menu_resource_root.slots[3];
     menu_sprites_draw_list_at_origin(&draw);
     draw.flags = 1;
-    draw.resource = lbl_803082D0.slots[2];
-    draw.list = sprite_file_find_group(lbl_803082D0.slots[7], 0);
+    draw.resource = menu_resource_root.slots[2];
+    draw.list = sprite_file_find_group(menu_resource_root.slots[7], 0);
     depth += lbl_8034B87C;
     draw.z = depth;
     menu_sprites_draw_list_at_origin(&draw);
-    depth += lbl_8034B87C * (float)sprite_file_find_group(lbl_803082D0.slots[7], 0)->count;
+    depth += lbl_8034B87C * (float)sprite_file_find_group(menu_resource_root.slots[7], 0)->count;
     draw.z = depth;
-    draw.list = sprite_file_find_group(lbl_803082D0.slots[7], 3);
+    draw.list = sprite_file_find_group(menu_resource_root.slots[7], 3);
     menu_sprites_draw_list_at_origin(&draw);
-    depth += lbl_8034B87C * (float)sprite_file_find_group(lbl_803082D0.slots[7], 3)->count;
+    depth += lbl_8034B87C * (float)sprite_file_find_group(menu_resource_root.slots[7], 3)->count;
     draw.z = depth;
-    draw.list = sprite_file_find_group(lbl_803082D0.slots[7], 1);
+    draw.list = sprite_file_find_group(menu_resource_root.slots[7], 1);
     menu_sprites_draw_list_at_origin(&draw);
     draw.z = depth +
-             lbl_8034B87C * (float)sprite_file_find_group(lbl_803082D0.slots[7], 1)->count;
-    draw.list = sprite_file_find_group(lbl_803082D0.slots[7], 2);
+             lbl_8034B87C * (float)sprite_file_find_group(menu_resource_root.slots[7], 1)->count;
+    draw.list = sprite_file_find_group(menu_resource_root.slots[7], 2);
     menu_sprites_draw_list_at_origin(&draw);
-    draw.resource = lbl_803082D0.slots[2];
-    draw.list = sprite_file_find_group(lbl_803082D0.slots[8], 13);
+    draw.resource = menu_resource_root.slots[2];
+    draw.list = sprite_file_find_group(menu_resource_root.slots[8], 13);
     menu_sprites_draw_list_at_origin(&draw);
     if (object->parent->flags & 0x40)
       object->flags |= 0x40;

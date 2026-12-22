@@ -5,8 +5,8 @@ typedef unsigned int u32;
 
 extern s8 script_byte_variables[];
 extern u32 event_flag_bits[];
-extern char lbl_802B4378[];
-extern char lbl_802B4390[];
+extern char world_map_set_explored_grid_message1[];
+extern char world_map_set_explored_grid_message2[];
 
 extern void debug_print_compiled_out(char *format, ...);
 extern void world_map_transfer_explored_cells(u32 index, s32 current, u32 *words);
@@ -28,11 +28,11 @@ void world_map_set_explored_grid(u32 index)
         return;
     }
     if ((u32)current >= index) {
-        debug_print_compiled_out(lbl_802B4378, current, index);
+        debug_print_compiled_out(world_map_set_explored_grid_message1, current, index);
         return;
     }
     if (index >= 3) {
-        debug_print_compiled_out(lbl_802B4390, index);
+        debug_print_compiled_out(world_map_set_explored_grid_message2, index);
         return;
     }
     i = 0;

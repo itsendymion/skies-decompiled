@@ -5,8 +5,8 @@ typedef struct CrewRoleNameRecordEntry {
     u8 bytes[9];
 } CrewRoleNameRecordEntry;
 
-extern CrewRoleNameRecordEntry lbl_802E98A0[];
+extern CrewRoleNameRecordEntry crew_role_names[];
 
 CrewRoleNameRecordEntry* crew_role_name_record(int index) {
-    return &lbl_802E98A0[(s8)index];
+    return &crew_role_names[(s8)index];
 }

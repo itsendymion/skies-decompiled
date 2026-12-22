@@ -15,7 +15,7 @@ typedef struct BattleRegisterCharacterModelsObject {
 } BattleRegisterCharacterModelsObject;
 
 /* Matching-only emission-order aid (as in battle_queue_character_models): the translation-unit
- * pool `lbl_802AD0F8` opens with battle_state_flags_all_set_for_row's 0x78-byte mask table, so this
+ * pool `battle_row_flag_masks` opens with battle_state_flags_all_set_for_row's 0x78-byte mask table, so this
  * copy places the format strings below at their retail pool offsets. The
  * function selector drops the unit's .rodata; it owns no literal bytes. */
 static const u32 pool_head[30] = { 0x00000002, 0x00000002, 0x00000001, 0x00000001, 0x00000008, 0x00000004, 0x00000008, 0x00000004, 0x00000002, 0x00000001, 0x00000008, 0x00000001, 0x00000008, 0x00000002, 0x00000004, 0x00000004, 0x00000008, 0x00000004, 0x00000001, 0x00000002, 0x00000008, 0x00000008, 0x00000004, 0x00000004, 0x00000002, 0x00000001, 0x00000002, 0x00000001, 0x00000004, 0x00000008 };
@@ -30,8 +30,8 @@ static const char default_model[] = "E1800000.MLD";
 extern void *battle_resource_registry;
 extern BattleRegisterCharacterModelsObject *battle_piece_tasks[];
 
-__declspec(section ".sdata2") extern const char lbl_80348550[];
-__declspec(section ".sdata2") extern const char lbl_80348558[];
+__declspec(section ".sdata2") extern const char battle_queue_character_models_format[];
+__declspec(section ".sdata2") extern const char battle_register_character_models_format[];
 
 extern void battle_resource_entries_clear(void);
 extern void battle_parse_save_command_name(const char *name, s32 *result);
@@ -151,13 +151,13 @@ int battle_register_character_models(s8 group, int register_default, BattleRegis
             if (group < 5) {
                 battle_resource_register_id(battle_resource_registry, resource, resource);
                 object->state_24->resources[resources_added] = resource;
-                fn_8025CB24(name, lbl_80348558, base_name);
+                fn_8025CB24(name, battle_register_character_models_format, base_name);
                 battle_registry_register_name(battle_resource_registry, name, resource);
                 object->state_24->resources[(s16)(resources_added + 1)] = resource;
                 resources_added += 2;
 
                 if (group < 3) {
-                    fn_8025CB24(name, lbl_80348550, base_name);
+                    fn_8025CB24(name, battle_queue_character_models_format, base_name);
                     battle_registry_register_name(battle_resource_registry, name, resource);
                     object->state_24->resources[resources_added] = resource;
                     resources_added++;

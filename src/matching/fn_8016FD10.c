@@ -35,7 +35,7 @@ typedef struct CharacterScreenInputStepState {
 
 extern CharacterScreenInputStepGlobal menu_screen_table;
 extern u8 *field_menu_root;
-extern void *lbl_80347154;
+extern void *menu_pad_index;
 extern s8 game_progress[];
 extern const f32 lbl_8034ADA4;
 extern const f32 lbl_8034ADA8;
@@ -71,33 +71,33 @@ int character_screen_input_step(void)
         character_screen_switch_character();
         break;
     default:
-        if (menu_input_fires(lbl_80347154, 5)) {
+        if (menu_input_fires(menu_pad_index, 5)) {
             state->previous_08 = state->selected_04;
             state->selected_04 = menu_mask_next_enabled(state->selected_mask_0C, 1, state->selected_04, 0, 7);
             goto selection_changed;
-        } else if (menu_input_fires(lbl_80347154, 4)) {
+        } else if (menu_input_fires(menu_pad_index, 4)) {
             state->previous_08 = state->selected_04;
             state->selected_04 = menu_mask_next_enabled(state->selected_mask_0C, -1, state->selected_04, 0, 7);
             goto selection_changed;
-        } else if (menu_input_fires(lbl_80347154, 7)) {
+        } else if (menu_input_fires(menu_pad_index, 7)) {
             state->previous_category_48 = state->category_44;
             state->category_44 = menu_mask_next_enabled(state->category_mask_4C, 1, state->category_44, 0, 7);
             goto category_changed;
-        } else if (menu_input_fires(lbl_80347154, 6)) {
+        } else if (menu_input_fires(menu_pad_index, 6)) {
             state->previous_category_48 = state->category_44;
             state->category_44 = menu_mask_next_enabled(state->category_mask_4C, -1, state->category_44, 0, 7);
             goto category_changed;
-        } else if (menu_input_fires(lbl_80347154, 2)) {
+        } else if (menu_input_fires(menu_pad_index, 2)) {
             field_menu_resolve_resource_slot(2);
             return 1;
-        } else if (menu_input_fires(lbl_80347154, 1)) {
+        } else if (menu_input_fires(menu_pad_index, 1)) {
             field_menu_resolve_resource_slot(5);
             return -1;
-        } else if (menu_input_fires(lbl_80347154, 0x11)) {
+        } else if (menu_input_fires(menu_pad_index, 0x11)) {
             state->previous_character_28 = state->character_24;
             state->character_24 = menu_mask_next_enabled(state->character_mask_2C, -1, state->character_24, 0, 7);
             goto character_changed;
-        } else if (menu_input_fires(lbl_80347154, 0x10)) {
+        } else if (menu_input_fires(menu_pad_index, 0x10)) {
             state->previous_character_28 = state->character_24;
             state->character_24 = menu_mask_next_enabled(state->character_mask_2C, 1, state->character_24, 0, 7);
             goto character_changed;

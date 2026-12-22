@@ -1,4 +1,4 @@
-extern unsigned char lbl_803482C8;
+extern unsigned char battle_action_archive_directory;
 extern void battle_character_action_archive_name(void* first, void* second, void* third, void* output);
 extern void battle_path_join_and_validate(void* state, void* value);
 
@@ -8,6 +8,6 @@ extern void battle_path_join_and_validate(void* state, void* value);
 void battle_character_action_archive_exists(void* first, void* second, void* third) {
     unsigned int value[4];
     battle_character_action_archive_name(first, second, third, value);
-    /* lbl_803482C8: "/BEFF/" */
-    battle_path_join_and_validate(&lbl_803482C8, value);
+    /* battle_action_archive_directory: "/BEFF/" */
+    battle_path_join_and_validate(&battle_action_archive_directory, value);
 }

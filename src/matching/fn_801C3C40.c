@@ -32,8 +32,8 @@ typedef struct MenuDrawNumberSpritesGlyph {
     u16 index;
 } MenuDrawNumberSpritesGlyph;
 
-extern MenuDrawNumberSpritesResources lbl_803082D0;
-extern const MenuDrawNumberSpritesGlyph lbl_802C39E4[];
+extern MenuDrawNumberSpritesResources menu_resource_root;
+extern const MenuDrawNumberSpritesGlyph number_sprite_glyphs[];
 
 extern MenuDrawNumberSpritesList *sprite_file_find_group(void *resource, s32 index);
 extern void menu_sprites_draw_list_at(MenuDrawNumberSpritesDraw *draw, f32 *position);
@@ -56,7 +56,7 @@ void menu_draw_number_sprites(f32 rgb, f32 *origin, u32 flags, u16 count, u32 va
     draw.rgb = rgb;
     draw.alpha = 1.0f;
     visible = (flags & 0x8000) == 0x8000;
-    draw.resource = lbl_803082D0.resource_08;
+    draw.resource = menu_resource_root.resource_08;
     draw.z = origin[2];
     draw.color_source = 0;
     position[1] = origin[1];
@@ -84,13 +84,13 @@ void menu_draw_number_sprites(f32 rgb, f32 *origin, u32 flags, u16 count, u32 va
         }
         position[0] = origin[0] - (f32)step;
         if (visible) {
-            glyph = &lbl_802C39E4[*digit + column];
-            draw.list = sprite_file_find_group(lbl_803082D0.tables_14[glyph->slot], glyph->index);
+            glyph = &number_sprite_glyphs[*digit + column];
+            draw.list = sprite_file_find_group(menu_resource_root.tables_14[glyph->slot], glyph->index);
             menu_sprites_draw_list_at(&draw, position);
             draw.z += 0.05f;
         }
     }
     position[0] = origin[0];
-    draw.list = sprite_file_find_group(lbl_803082D0.tables_14[lbl_802C39E4[digits[0] + column].slot], lbl_802C39E4[digits[0] + column].index);
+    draw.list = sprite_file_find_group(menu_resource_root.tables_14[number_sprite_glyphs[digits[0] + column].slot], number_sprite_glyphs[digits[0] + column].index);
     menu_sprites_draw_list_at(&draw, position);
 }

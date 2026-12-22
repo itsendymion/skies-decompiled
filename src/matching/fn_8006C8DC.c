@@ -4,7 +4,7 @@ typedef unsigned char u8;
 /* "/BCHARA/" */
 extern char battle_character_loader_prefix[];
 /* "/BEFF/" */
-extern const char lbl_803489E8;
+extern const char battle_loader_prefix_format;
 
 extern u8 battle_parse_save_command_name(void *arg0, s32 *out);
 extern void fn_8025CB24(void *arg0, const char *fmt, ...);
@@ -33,11 +33,11 @@ void battle_resource_directory_prefix(void *arg0, void *arg1) {
         fn_8025CB24(arg0, battle_character_loader_prefix);
         break;
     case_one_small:
-        fn_8025CB24(arg0, &lbl_803489E8);
+        fn_8025CB24(arg0, &battle_loader_prefix_format);
         break;
     case 2:
     case 3:
-        fn_8025CB24(arg0, &lbl_803489E8);
+        fn_8025CB24(arg0, &battle_loader_prefix_format);
         break;
     }
 }

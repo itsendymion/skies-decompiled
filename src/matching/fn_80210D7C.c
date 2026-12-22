@@ -22,7 +22,7 @@ typedef struct ScriptTaskDestructByIdGlobal {
 } ScriptTaskDestructByIdGlobal;
 
 extern ScriptTaskDestructByIdGlobal field_script_state;
-extern char lbl_802D66B0[];
+extern char script_record_free_message[];
 extern void *actor_find_by_id(u32 id);
 extern int field_record_remove(u32 kind, u32 id, u32 value);
 extern void arena_free_list0(void *object);
@@ -48,7 +48,7 @@ static inline void DestructRecord(u16 index)
             field_script_state.activeCount--;
         }
     } else {
-        debug_print_compiled_out(lbl_802D66B0, index);
+        debug_print_compiled_out(script_record_free_message, index);
     }
 }
 

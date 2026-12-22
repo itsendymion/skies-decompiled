@@ -1,4 +1,4 @@
-extern int lbl_80347144;
+extern int sound_mode_setting;
 
 extern void fn_8026DEB8(int);
 extern void fn_802373A8(int);
@@ -8,6 +8,6 @@ extern void fn_802373A8(int);
  * setting (OSSetSoundMode): 0 selects stereo, non-zero mono.
  */
 void field_menu_apply_sound_mode(void) {
-    fn_8026DEB8(lbl_80347144 == 0);
-    fn_802373A8(lbl_80347144 == 0);
+    fn_8026DEB8(sound_mode_setting == 0);
+    fn_802373A8(sound_mode_setting == 0);
 }

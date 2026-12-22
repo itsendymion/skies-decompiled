@@ -1,6 +1,6 @@
 typedef int s32;
 
-extern char lbl_802C4790[];
+extern char font_file_path[];
 extern char font_file_info[];
 extern void *font_file;
 extern s32 font_loader_state;
@@ -16,7 +16,7 @@ extern void font_read_callback(void);
  */
 void font_loader_open(void) {
     disc_change_to_saved_directory();
-    if (fn_8023A818(lbl_802C4790, font_file_info) != 0) {
+    if (fn_8023A818(font_file_path, font_file_info) != 0) {
         /* DVDReadAsyncPrio(file, buffer, length, offset 0, callback, prio 2). */
         fn_8023AB88(font_file_info, font_file, 0x13020, 0, font_read_callback, 2);
         font_loader_state = 1;

@@ -43,7 +43,7 @@ typedef struct RenderContext {
     u32 words[10];
 } RenderContext;
 
-extern const MarkerTable21 lbl_802B1E2C;
+extern const MarkerTable21 worldmap_marker_sprite_indices;
 extern const f32 lbl_803499EC;
 extern const f32 lbl_8034998C;
 extern CameraManager *worldmap_screen_model;
@@ -54,13 +54,13 @@ extern s32 draw_context_push(RenderContext *context);
 extern int sprite_select_loaded_texture_list(void *resource, int mode);
 extern MarkerObject *sprite_file_find_group(void *table, u32 index);
 extern void sprite_group_draw_marker(MarkerObject *object, f32 depth, f32 scale, f32 alpha);
-extern void sprite_forward_to_80291424(void);
+extern void sprite_rect_empty_forward(void);
 extern void draw_context_pop(void *destination);
 extern void draw_context_reapply_full(void);
 
 s32 route_camera_marker_grid_draw(void) {
     RenderContext context;
-    MarkerTable21 marker_indices = lbl_802B1E2C;
+    MarkerTable21 marker_indices = worldmap_marker_sprite_indices;
     s32 last;
     f32 depth = lbl_803499EC;
     int row;
@@ -108,7 +108,7 @@ s32 route_camera_marker_grid_draw(void) {
                 }
             }
         }
-        sprite_forward_to_80291424();
+        sprite_rect_empty_forward();
     }
     draw_context_pop(0);
     draw_context_reapply_full();

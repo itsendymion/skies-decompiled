@@ -87,7 +87,7 @@ typedef struct FloatTemplate {
     f32 values[24];
 } FloatTemplate;
 
-extern const FloatTemplate lbl_802B1640;
+extern const FloatTemplate discovery_box_corners;
 extern u32 event_flag_bits[];
 extern s32 discovery_box_inside_flags;
 extern s32 player_ship_placed;
@@ -158,7 +158,7 @@ void discovery_box_grid_task(Task *task)
     switch (task->state_19) {
     case 0:
         *((s8 *)route + 0x1EC) = 1;
-        shape = lbl_802B1640;
+        shape = discovery_box_corners;
         shape.values[0] *= params->width_30;
         shape.values[1] *= params->height_34;
         shape.values[2] *= params->width_30;

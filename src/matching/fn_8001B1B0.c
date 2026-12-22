@@ -85,7 +85,7 @@ typedef struct BattlePartyCharacterActingTaskGlobal {
 
 extern u8 battle_state[];
 extern s32 battle_win_music;
-extern u32 lbl_80347394;
+extern u32 battle_debug_root;
 extern f32 lbl_80348294;
 extern f32 lbl_803482C0;
 
@@ -197,7 +197,7 @@ void battle_party_character_acting_task(BattlePartyCharacterActingTaskObject *ob
             state->state_12 = 2;
         }
 
-        if (lbl_80347394 != 0) {
+        if (battle_debug_root != 0) {
             can_advance = 0;
         } else {
             switch (state->mode_06) {

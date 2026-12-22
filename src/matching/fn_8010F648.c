@@ -68,7 +68,7 @@ struct CarriedObjectRouteTaskResource {
     void *rotation_24;
 };
 
-extern const char lbl_802B30FC[];
+extern const char carried_object_route_message[];
 extern u32 event_flag_bits[];
 extern const f32 lbl_80349DA8;
 
@@ -104,7 +104,7 @@ void carried_object_route_task(CarriedObjectRouteTaskOwner *owner)
     }
     ship = field_record_spawned_object(id);
     if (ship == 0) {
-        debug_print_compiled_out(lbl_802B30FC);
+        debug_print_compiled_out(carried_object_route_message);
     }
     route = ship->route_24;
 

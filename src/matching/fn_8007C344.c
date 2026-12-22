@@ -44,9 +44,9 @@ typedef struct PlayerRecord {
     u8 pad_04[0x1C];
 } PlayerRecord;
 
-extern InputState lbl_8030A6D4[];
+extern InputState pad_inputs[];
 extern PlayerRecord battle_command_records[];
-extern s32 lbl_80346C10;
+extern s32 battle_menu_display_open;
 extern s32 battle_special_menu_running;
 extern s32 active_pad_index;
 extern s32 battle_turn_slot;
@@ -77,10 +77,10 @@ void battle_special_menu_task(MenuTask *task)
         data->page_count = 1;
         data->flags |= 1;
     case 1:
-        if (lbl_80346C10 == 0) {
+        if (battle_menu_display_open == 0) {
             battle_menu_display_create_task(task->data);
             task->state = 2;
-            lbl_80346C10 = 1;
+            battle_menu_display_open = 1;
         }
         break;
 
@@ -92,7 +92,7 @@ void battle_special_menu_task(MenuTask *task)
             break;
         }
         if (data->count > 1) {
-            flags = lbl_8030A6D4[active_pad_index].repeat;
+            flags = pad_inputs[active_pad_index].repeat;
             if ((flags & 8) != 0) {
                 data->transition = 1;
                 sound_effect_play(0, 1, 0);
@@ -104,7 +104,7 @@ void battle_special_menu_task(MenuTask *task)
                 break;
             }
         }
-        flags = lbl_8030A6D4[active_pad_index].pressed;
+        flags = pad_inputs[active_pad_index].pressed;
         if ((flags & 0x100) != 0) {
             entry = &data->entries[selected];
             if (entry->active != 0) {
@@ -132,7 +132,7 @@ void battle_special_menu_task(MenuTask *task)
         break;
 
     case 6:
-        if (lbl_8030A6D4[active_pad_index].pressed != 0) {
+        if (pad_inputs[active_pad_index].pressed != 0) {
             task->state = 2;
             task->data->flags &= ~2;
             sound_effect_play(0, 1, 7);
@@ -143,7 +143,7 @@ void battle_special_menu_task(MenuTask *task)
         task->flags |= 0x40;
         battle_special_menu_running = 0;
         battle_menu_display_request_release(task->data);
-        lbl_80346C10 = 0;
+        battle_menu_display_open = 0;
         break;
     }
 }

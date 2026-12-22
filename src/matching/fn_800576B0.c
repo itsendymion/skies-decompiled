@@ -61,7 +61,7 @@ typedef struct BattleCommandIconControllTaskGlobalRoot {
 } BattleCommandIconControllTaskGlobalRoot;
 
 extern BattleCommandIconControllTaskGlobals battle_state;
-extern BattleCommandIconControllTaskGlobalRoot *lbl_80347394;
+extern BattleCommandIconControllTaskGlobalRoot *battle_debug_root;
 extern s16 battle_slot_wait_bits;
 extern BattleCommandIconControllTaskActor *battle_character_tasks[];
 
@@ -100,7 +100,7 @@ void battle_command_icon_controll_task(BattleCommandIconControllTaskTask *task) 
 
     resource = payload->owner_04->middle_24->resource_4C;
 
-    if (lbl_80347394 != 0 && (lbl_80347394->inner_24->flags_3C & 0x10) == 0) {
+    if (battle_debug_root != 0 && (battle_debug_root->inner_24->flags_3C & 0x10) == 0) {
         task->state_19 = 0xFA;
         return;
     }

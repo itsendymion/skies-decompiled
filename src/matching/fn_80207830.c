@@ -40,8 +40,8 @@ typedef struct ScriptCmdCreateObjectsTag0fGlobal {
 } ScriptCmdCreateObjectsTag0fGlobal;
 
 __declspec(section ".sdata2") extern const f32 lbl_8034C1E0;
-extern char lbl_802D50A0[];
-extern char lbl_802D50B8[];
+extern char script_cmd_create_objects_tag0f_message1[];
+extern char script_cmd_create_objects_tag0f_message2[];
 extern ScriptCmdCreateObjectsTag0fGlobal field_script_state;
 
 extern f32 script_eval_expression(u8 **cursor);
@@ -94,7 +94,7 @@ s32 script_cmd_create_objects_tag0f(u32 flags, ScriptCmdCreateObjectsTag0fState 
         for (index = 0; index < count; index++) {
             object = arena_allocate_counted_list0(1, 0x44);
             if (object == 0) {
-                debug_print_compiled_out(lbl_802D50A0, index);
+                debug_print_compiled_out(script_cmd_create_objects_tag0f_message1, index);
             }
             state->object = object;
             object->state = 0;
@@ -128,7 +128,7 @@ s32 script_cmd_create_objects_tag0f(u32 flags, ScriptCmdCreateObjectsTag0fState 
                                         (void *)state->handle_arg3);
             state->retry_count++;
             if (state->retry_count == 5) {
-                debug_print_compiled_out(lbl_802D50B8);
+                debug_print_compiled_out(script_cmd_create_objects_tag0f_message2);
             }
         } else if (object->state == 2) {
             return 0;

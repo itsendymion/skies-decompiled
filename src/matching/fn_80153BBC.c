@@ -18,7 +18,7 @@ extern s8 *ship_hit_cells;
 __declspec(section ".sdata") extern ShipResourceSlotsRefreshOwner *route_owners[];
 extern s32 ship_rule_turn;
 extern s32 ship_round_counter;
-extern s32 lbl_803472B8;
+extern s32 ship_view_side;
 
 s32 ship_resource_slots_refresh(void)
 {
@@ -32,7 +32,7 @@ s32 ship_resource_slots_refresh(void)
     }
     a = ship_rule_turn;
     b = ship_round_counter;
-    c = lbl_803472B8;
+    c = ship_view_side;
     if (ship_hit_cells[1] == a && ship_hit_cells[2] == b && ship_hit_cells[3] == c) {
         return 0;
     }
@@ -43,6 +43,6 @@ s32 ship_resource_slots_refresh(void)
     }
     ship_hit_cells[1] = ship_rule_turn;
     ship_hit_cells[2] = ship_round_counter;
-    ship_hit_cells[3] = lbl_803472B8;
+    ship_hit_cells[3] = ship_view_side;
     return 1;
 }

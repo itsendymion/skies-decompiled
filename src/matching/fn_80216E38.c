@@ -2,7 +2,7 @@ typedef unsigned int u32;
 typedef unsigned char u8;
 
 extern u32 audio_stream_current_handle;
-__declspec(section ".sdata2") extern const u8 lbl_8034C3A8[];
+__declspec(section ".sdata2") extern const u8 audio_stream_path_start[];
 
 extern u8 *fn_8025F120(u8 *dst, const u8 *src);
 extern u8 *fn_8025F0B0(u8 *dst, const u8 *src);
@@ -13,7 +13,7 @@ extern u32 audio_stream_request(u32 arg0, u32 arg1, u32 arg2, u32 arg3, u32 arg4
 void audio_stream_request_by_name(u32 mode, u8 *suffix) {
     u8 path[0x48];
 
-    fn_8025F120(path, lbl_8034C3A8);
+    fn_8025F120(path, audio_stream_path_start);
     /* Unbounded strcat into the 0x48-byte buffer (retail). */
     fn_8025F0B0(path, suffix);
 

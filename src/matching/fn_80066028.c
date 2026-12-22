@@ -64,7 +64,7 @@ typedef struct BattleCutPartnerTaskShared {
 } BattleCutPartnerTaskShared;
 
 extern BattleCutPartnerTaskShared *battle_cut_record;
-extern void *lbl_80347394;
+extern void *battle_debug_root;
 extern s32 battle_setup[];
 
 extern BattleCutPartnerTaskObject *battle_character_find_by_id_or_first(s8 index);
@@ -102,7 +102,7 @@ void battle_cut_partner_task(BattleCutPartnerTaskObject *object)
         battle_match_dispatch_entry_table(object, object->field_24->field_10->field_30);
         result = battle_match_dispatch_temporary_selectors(object, 0x1E, 0, object->field_24->field_10->field_30);
         battle_character_seed_motion_scalars(object);
-        if (lbl_80347394 != 0) {
+        if (battle_debug_root != 0) {
             payload->state_12 = 2;
             break;
         }

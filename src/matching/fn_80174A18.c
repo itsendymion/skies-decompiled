@@ -23,7 +23,7 @@ extern ThreeSlotPageInputGlobal menu_screen_table;
 extern u8 menu_page_records[];
 extern s8 game_progress[];
 extern ThreeSlotPageInputOwner *field_menu_root;
-extern void *lbl_80347154;
+extern void *menu_pad_index;
 
 extern void field_menu_set_status_panel_selection(s8 value);
 extern void *item_description_text(s16 value);
@@ -70,31 +70,31 @@ int three_slot_page_input(void)
         three_slot_page_member_window_transition();
         break;
     default:
-        if (menu_input_fires(lbl_80347154, 5) != 0) {
+        if (menu_input_fires(menu_pad_index, 5) != 0) {
             *(s32 *)(state + 8) = *(s32 *)(state + 4);
             *(s32 *)(state + 4) += 1;
             if (*(s32 *)(state + 4) >= 3) {
                 *(s32 *)(state + 4) = 0;
             }
-        } else if (menu_input_fires(lbl_80347154, 4) != 0) {
+        } else if (menu_input_fires(menu_pad_index, 4) != 0) {
             *(s32 *)(state + 8) = *(s32 *)(state + 4);
             *(s32 *)(state + 4) -= 1;
             if (*(s32 *)(state + 4) < 0) {
                 *(s32 *)(state + 4) = 2;
             }
         } else {
-            if (menu_input_fires(lbl_80347154, 2) != 0) {
+            if (menu_input_fires(menu_pad_index, 2) != 0) {
                 field_menu_resolve_resource_slot(2);
                 return 1;
             }
-            if (menu_input_fires(lbl_80347154, 1) != 0) {
+            if (menu_input_fires(menu_pad_index, 1) != 0) {
                 field_menu_resolve_resource_slot(5);
                 return -1;
             }
-            if (menu_input_fires(lbl_80347154, 0x11) != 0) {
+            if (menu_input_fires(menu_pad_index, 0x11) != 0) {
                 *(s32 *)(state + 0x28) = *(s32 *)(state + 0x24);
                 *(s32 *)(state + 0x24) = menu_mask_next_enabled(*(u32 *)(state + 0x2C), -1, *(s32 *)(state + 0x24), 0, 7);
-            } else if (menu_input_fires(lbl_80347154, 0x10) != 0) {
+            } else if (menu_input_fires(menu_pad_index, 0x10) != 0) {
                 *(s32 *)(state + 0x28) = *(s32 *)(state + 0x24);
                 *(s32 *)(state + 0x24) = menu_mask_next_enabled(*(u32 *)(state + 0x2C), 1, *(s32 *)(state + 0x24), 0, 7);
             } else {

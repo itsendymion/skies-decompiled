@@ -155,8 +155,8 @@ typedef struct ModeGlobal {
 
 extern FrameGlobal party_route;
 extern ModeGlobal main_mode_states;
-extern const Vec3 lbl_802B11BC;
-extern char lbl_802B12BC[];
+extern const Vec3 burst_emitter_circle_centre;
+extern char burst_emitter_message[];
 
 extern f64 __fabs(f64 value);
 extern u32 game_rand(void);
@@ -245,7 +245,7 @@ void burst_emitter_task(Task *task)
         effect_chunk_select(owner, 1);
         owner->resource_100 = object_texture_list(owner);
         if (owner->resource_100 != 0 && texture_cache_register_list(owner->resource_100) == -1)
-            debug_print_compiled_out(lbl_802B12BC);
+            debug_print_compiled_out(burst_emitter_message);
         payload = arena_allocate_counted_list0(1, 0x108);
         emitter_rebuild_state(owner, payload);
         owner->parent_payload_260 = payload;
@@ -393,18 +393,18 @@ void burst_emitter_task(Task *task)
             if (spread) {
                 if (direction_mode != 0) {
                     f32 angle = slots->random_14 * (0.000030517578f * (f32)(s32)game_rand());
-                    point_on_horizontal_circle(&slot->position_00, &lbl_802B11BC, spread, (s32)angle);
+                    point_on_horizontal_circle(&slot->position_00, &burst_emitter_circle_centre, spread, (s32)angle);
                     child_payload->direction_10 = (s32)(182.04445f * (-angle - 90.0f));
                 } else {
                     child_payload->direction_10 = (s32)(0xFFFFC000u - (u32)slot->angle_0c);
                 }
                 child->owner_24->position_38 = slot->position_00;
-                point_push_from_centre(&child->owner_24->position_38, &lbl_802B11BC,
+                point_push_from_centre(&child->owner_24->position_38, &burst_emitter_circle_centre,
                             owner->scale_258 * (0.000030517578f * (f32)(s32)game_rand()), 1);
             } else {
                 if (direction_mode == 0)
                     child_payload->direction_10 = (s32)(0xFFFFC000u - (u32)slot->angle_0c);
-                child->owner_24->position_38 = lbl_802B11BC;
+                child->owner_24->position_38 = burst_emitter_circle_centre;
             }
             slot->countdown_10 =
                 (s16)settings->countdown_min_b8 + (s32)((f32)countdown_range * (0.000030517578f * (f32)(s32)game_rand()));

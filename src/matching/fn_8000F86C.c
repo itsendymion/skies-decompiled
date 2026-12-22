@@ -18,14 +18,14 @@ typedef struct BattleActiveStatusValueFallback {
     u8 value_100;
 } BattleActiveStatusValueFallback;
 
-extern BattleActiveStatusValueRoot *lbl_80347394;
+extern BattleActiveStatusValueRoot *battle_debug_root;
 extern BattleActiveStatusValueFallback *battle_members[];
 
 s32 battle_active_status_value(s8 index) {
     s8 value;
 
-    if (lbl_80347394 != 0) {
-        value = lbl_80347394->data_24->value_5C;
+    if (battle_debug_root != 0) {
+        value = battle_debug_root->data_24->value_5C;
         return value;
     }
     return battle_members[index]->value_100;

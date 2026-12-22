@@ -16,8 +16,8 @@ extern int devkit_report_enabled;
 extern u32 gpu_stall_retrace_count;
 extern u32 video_retrace_last_token;
 extern u32 video_end_wait_retraces;
-extern CallbackState lbl_802C41E0;
-extern char lbl_802C428C[];
+extern CallbackState video_constants;
+extern char video_retrace_message[];
 
 extern void video_report_hang(void);
 extern void fn_8024C980(u8* active, u8* bp, u8* cp, u8* xf, u8* vcache);
@@ -30,13 +30,13 @@ void video_retrace_callback(void) {
     CallbackState state;
     u32 token;
 
-    state.word0 = lbl_802C41E0.word0;
-    state.word1 = lbl_802C41E0.word1;
-    state.word2 = lbl_802C41E0.word2;
-    state.word3 = lbl_802C41E0.word3;
-    state.word4 = lbl_802C41E0.word4;
-    state.half5 = lbl_802C41E0.half5;
-    state.byte6 = lbl_802C41E0.byte6;
+    state.word0 = video_constants.word0;
+    state.word1 = video_constants.word1;
+    state.word2 = video_constants.word2;
+    state.word3 = video_constants.word3;
+    state.word4 = video_constants.word4;
+    state.half5 = video_constants.half5;
+    state.byte6 = video_constants.byte6;
     video_end_wait_retraces++;
 
     fn_8024C980(&active, &bp, &bp, &bp, &bp);
@@ -46,7 +46,7 @@ void video_retrace_callback(void) {
         gpu_stall_retrace_count++;
         if (gpu_stall_retrace_count >= 2) {
             if (devkit_report_enabled != 0) {
-                OSReport(lbl_802C428C, &state);
+                OSReport(video_retrace_message, &state);
             }
             video_report_hang();
             for (;;) {}

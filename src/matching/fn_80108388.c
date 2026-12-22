@@ -30,8 +30,8 @@ typedef struct OneMotionActorSetupObject {
     f32 rate_24C;
 } OneMotionActorSetupObject;
 
-extern char lbl_802B2478[];
-extern char lbl_802B2490[];
+extern char one_motion_actor_setup_message1[];
+extern char one_motion_actor_setup_message2[];
 extern const f32 lbl_80349BB8;
 extern const f32 lbl_80349BBC;
 
@@ -63,7 +63,7 @@ s8 one_motion_actor_setup(OneMotionActorSetupObject *object)
                     object->target_20C = id;
                     result = 1;
                 } else {
-                    debug_print_compiled_out(lbl_802B2478, id);
+                    debug_print_compiled_out(one_motion_actor_setup_message1, id);
                 }
                 value = count > 9 ? data->value_28 : 100;
                 object->rate_24C = (f32)value / lbl_80349BBC;
@@ -93,7 +93,7 @@ s8 one_motion_actor_setup(OneMotionActorSetupObject *object)
             object->turn_190 = lbl_80349BB8;
         }
     } else {
-        debug_print_compiled_out(lbl_802B2490, object->id_17A);
+        debug_print_compiled_out(one_motion_actor_setup_message2, object->id_17A);
     }
     return result;
 }

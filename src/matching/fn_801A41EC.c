@@ -17,7 +17,7 @@ typedef struct SavedSelection {
   u8 values[6];
   u8 trailing[4];
 } SavedSelection;
-extern SavedSelection lbl_80308198;
+extern SavedSelection save_header_selection;
 extern SaveBufferPrepareWriteState card_transfer_descriptor;
 
 extern void fn_8025F120(void *destination, const void *source);
@@ -43,18 +43,18 @@ void *save_buffer_prepare_write(void *data, int channel, const char *path) {
 
   state = &card_transfer_descriptor;
 
-  state->header_halfword = lbl_80308198.first;
-  state->header_bytes[0] = lbl_80308198.values[0];
-  state->header_bytes[1] = lbl_80308198.values[1];
-  state->header_bytes[2] = lbl_80308198.values[2];
-  state->header_bytes[3] = lbl_80308198.values[3];
-  state->header_bytes[4] = lbl_80308198.values[4];
-  state->header_bytes[5] = lbl_80308198.values[5];
+  state->header_halfword = save_header_selection.first;
+  state->header_bytes[0] = save_header_selection.values[0];
+  state->header_bytes[1] = save_header_selection.values[1];
+  state->header_bytes[2] = save_header_selection.values[2];
+  state->header_bytes[3] = save_header_selection.values[3];
+  state->header_bytes[4] = save_header_selection.values[4];
+  state->header_bytes[5] = save_header_selection.values[5];
   fn_8025F120(state->name, path);
 
   state->channel = channel;
   state->reserved = 0;
-  memcpy((u8 *)data + 0x31F2, &lbl_80308198, 10);
+  memcpy((u8 *)data + 0x31F2, &save_header_selection, 10);
 
   checksum = checksum_words(data, 0x31FC);
   *(u32 *)((u8 *)data + 0x31FC) = checksum;

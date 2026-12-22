@@ -14,7 +14,7 @@ extern u8 script_byte_variables[];
 extern u8 field_stage_path[];
 extern u8 stage_file_path[];
 extern u8 lbl_8030A3D4[];
-extern char lbl_802B2364[];
+extern char field_stage_path_format[];
 
 extern void *field_message_window_task;
 extern s32 player_control_locked;
@@ -71,7 +71,7 @@ void field_mode_setup(void) {
 
     fn_8025CB24(
         (char *)field_stage_path,
-        lbl_802B2364,
+        field_stage_path_format,
         field_directory,
         party_route.route_id_04,
         party_route.route_letter_08);

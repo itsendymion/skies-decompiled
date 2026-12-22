@@ -116,7 +116,7 @@ extern const f32 lbl_803495A0;
 extern const f32 lbl_803495A4;
 extern s32 player_ship_placed;
 extern u32 event_flag_bits[];
-extern char lbl_802B15E0[];
+extern char faded_sorted_scripted_actor_message[];
 
 extern void texcoord_scroll_tree(void *, s32, s32);
 extern void grid_cell_centre(const Vec3f *, Vec3f *);
@@ -188,7 +188,7 @@ void faded_sorted_scripted_actor_task(FadedSortedScriptedActorTaskTask *task) {
     case 0:
         route->state_1EC = 1;
         if (((FadedSortedScriptedActorTaskMotion *)route->motion_1C8)->resource_10->state_00 != 0x11) {
-            debug_print_compiled_out(lbl_802B15E0);
+            debug_print_compiled_out(faded_sorted_scripted_actor_message);
         }
         if (route->resource_100 != 0) {
             texture_cache_register_list(route->resource_100);

@@ -25,8 +25,8 @@ extern const f32 lbl_8034B878;
 extern const f32 lbl_8034B8AC;
 extern const f32 lbl_8034B8B0;
 extern const f32 lbl_8034B8B4;
-extern char lbl_803082D0[];
-extern char lbl_802B7C14[];
+extern char menu_resource_root[];
+extern char shop_icon_window_sprites[];
 
 extern void panel_record_step(ShopIconWindowTaskPayload28 *payload);
 extern void menu_sprites_draw_run(
@@ -57,8 +57,8 @@ void shop_icon_window_task(ShopIconWindowTaskTask *self) {
 
         panel_record_step(self->payload_28);
         menu_sprites_draw_run(
-            lbl_803082D0 + 8,
-            lbl_802B7C14,
+            menu_resource_root + 8,
+            shop_icon_window_sprites,
             (void *)4,
             self->payload_28->field_00,
             lbl_8034B878,

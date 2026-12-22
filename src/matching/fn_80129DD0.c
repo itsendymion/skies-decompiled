@@ -51,7 +51,7 @@ extern u8 script_byte_variables[];
 extern u8 party_route[];
 extern s32 ship_route_timeline_idle;
 extern f32 ship_battle_previous_clock;
-extern s32 lbl_80347288;
+extern s32 ship_round_running;
 extern s32 ship_party_menu_handle;
 extern s32 ship_crew_entry_count;
 extern ShipRouteTimelineFrameRow *ship_route_entry;
@@ -64,7 +64,7 @@ extern s32 ship_rounds_per_turn;
 extern s32 ship_turn_counter;
 extern f32 ship_battle_clock_rate;
 extern f32 ship_battle_clock;
-extern s32 lbl_803473AC;
+extern s32 ship_route_finished;
 extern s32 field_menu_allowed;
 extern s32 player_control_locked;
 extern const f32 lbl_8034A398;
@@ -166,14 +166,14 @@ void ship_route_timeline_frame(void)
             ship_battle_clock_rate = 0.0f;
             if (ship_route_timeline_idle == 0) {
                 ship_battle_end_round();
-                lbl_80347288 = 0;
+                ship_round_running = 0;
             }
         } else {
             script_byte_variables[0x101] = 1;
         }
         ship_owner_update_frame(flag);
         ship_route_timeline_idle = 1;
-        lbl_803473AC = 1;
+        ship_route_finished = 1;
     } else {
         if (ship_battle_clock == (f32)(ship_route_entry->start_08 + ship_route_entry->duration_04) - lbl_8034A398) {
             script_byte_variables[0x101] = 3;

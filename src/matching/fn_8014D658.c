@@ -78,7 +78,7 @@ typedef struct ShipActorFollowLeaderSwingTaskObject {
 extern char ship_missing_resource_message[];
 extern char ship_leader_mismatch_message[];
 extern u8 ship_swing_name_pairs[];
-__declspec(section ".sdata2") extern const char lbl_8034A740[];
+__declspec(section ".sdata2") extern const char ship_leader_object_name[];
 extern const f32 lbl_8034A778;
 extern const f32 lbl_8034A77C;
 
@@ -138,7 +138,7 @@ void ship_actor_follow_leader_swing_task(ShipActorFollowLeaderSwingTaskSelf *sel
         memset(work, 0, 0x3c);
         work->object_004 = context->resource_1e8->data->object_23c;
         if (work->object_004 == 0 ||
-            (work->object_004 != 0 && fn_8025EF88(work->object_004, lbl_8034A740) != 0)) {
+            (work->object_004 != 0 && fn_8025EF88(work->object_004, ship_leader_object_name) != 0)) {
             debug_print_compiled_out(ship_leader_mismatch_message, context->id_17a, context->resource_1e8->data->id);
         }
 

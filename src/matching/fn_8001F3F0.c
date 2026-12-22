@@ -43,7 +43,7 @@ typedef struct BattleActorFindOrFreeEntryObject {
 } BattleActorFindOrFreeEntryObject;
 
 extern BattleActorFindOrFreeEntryObject *battle_character_tasks[];
-extern BattleActorFindOrFreeEntryRecord lbl_8030A6D4[];
+extern BattleActorFindOrFreeEntryRecord pad_inputs[];
 extern const f32 lbl_803482D4;
 extern const f32 lbl_80348300;
 extern const f32 lbl_80348304;
@@ -95,7 +95,7 @@ s32 battle_actor_find_or_free_entry(BattleActorFindOrFreeEntryObject *object, Ba
     case 6:
     case 0x13:
         if (state->x_F8 == inner->position_1C.x && state->z_100 == inner->position_1C.z) {
-            if (lbl_8030A6D4[2].flags_00 & 0x40) {
+            if (pad_inputs[2].flags_00 & 0x40) {
                 vector_z_rotate_by_mode(&offset, 0, lbl_80348300, lbl_80348304, lbl_803482D4);
             } else {
                 vector_z_rotate_by_mode(&offset, 0, lbl_80348300, lbl_80348308, lbl_8034830C);
@@ -115,7 +115,7 @@ s32 battle_actor_find_or_free_entry(BattleActorFindOrFreeEntryObject *object, Ba
         }
         break;
     case 2:
-        if (lbl_8030A6D4[2].flags_00 & 0x40) {
+        if (pad_inputs[2].flags_00 & 0x40) {
             found = fn_8001F3F0_find(battle_character_tasks, state->target_04);
             battle_vector_copy(&found->inner_24->position_1C, out);
         } else {

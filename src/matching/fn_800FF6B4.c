@@ -2,7 +2,7 @@ typedef signed int s32;
 typedef unsigned int u32;
 
 extern u32 event_flag_bits[];
-extern char lbl_802B2308[];
+extern char party_member_join_message[];
 
 extern void debug_print_compiled_out(const char *format, ...);
 extern void party_add_member_with_defaults(s32 index);
@@ -18,7 +18,7 @@ void party_member_join(s32 index)
     u32 slot;
 
     if (index < 0 || index >= 6) {
-        debug_print_compiled_out(lbl_802B2308);
+        debug_print_compiled_out(party_member_join_message);
     }
     slot = index + 0x408;
     joined_word = slot >> 5;

@@ -43,7 +43,7 @@ typedef struct ScriptCmdCameraPathBuildGlobal {
     s32 pathIndex;
 } ScriptCmdCameraPathBuildGlobal;
 
-extern char lbl_802D5038[];
+extern char script_cmd_camera_path_build_message[];
 extern ScriptCmdCameraPathBuildGlobal field_script_state;
 extern ScriptCmdCameraPathBuildReference live_camera;
 extern const f32 lbl_8034C1E0;
@@ -85,7 +85,7 @@ s32 script_cmd_camera_path_build(u32 flags, ScriptCmdCameraPathBuildParser *pars
         path = arena_allocate_counted_list0(1, sizeof(ScriptCmdCameraPathBuildPath));
         field_script_state.path = path;
         if (path == 0) {
-            debug_print_compiled_out(lbl_802D5038);
+            debug_print_compiled_out(script_cmd_camera_path_build_message);
         }
         parser->path = path;
 

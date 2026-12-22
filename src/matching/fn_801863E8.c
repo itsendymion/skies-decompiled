@@ -18,16 +18,16 @@ typedef struct MuralScreenDrawHeaderOwner {
     MuralScreenDrawHeaderTexture *texture_04;
 } MuralScreenDrawHeaderOwner;
 
-extern MuralScreenDrawHeaderOwner *lbl_803470D0;
-extern void *lbl_803470DC;
-extern MuralScreenDrawHeaderOwner *lbl_803470E4;
+extern MuralScreenDrawHeaderOwner *mural_picture;
+extern void *mural_sprites;
+extern MuralScreenDrawHeaderOwner *mural_sprite_model;
 extern const f32 lbl_8034B270;
 extern const f32 lbl_8034B274;
 extern const f32 lbl_8034B27C;
 extern const f32 lbl_8034B280;
 
-extern const s32 lbl_802B4450[11];
-extern const s32 lbl_802B447C[6];
+extern const s32 mural_header_textured_flags[11];
+extern const s32 mural_header_sprite_ids[6];
 
 extern f32 text_style_get_depth(void);
 extern void text_colour_stack_push(void);
@@ -58,23 +58,23 @@ void mural_screen_draw_header(s16 x_offset, s32 member, s32 mode)
     s32 i;
 
     offset = x_offset;
-    textured[0] = lbl_802B4450[0];
-    textured[1] = lbl_802B4450[1];
-    textured[2] = lbl_802B4450[2];
-    textured[3] = lbl_802B4450[3];
-    textured[4] = lbl_802B4450[4];
-    textured[5] = lbl_802B4450[5];
-    textured[6] = lbl_802B4450[6];
-    textured[7] = lbl_802B4450[7];
-    textured[8] = lbl_802B4450[8];
-    textured[9] = lbl_802B4450[9];
-    textured[10] = lbl_802B4450[10];
-    ids[0] = lbl_802B447C[0];
-    ids[1] = lbl_802B447C[1];
-    ids[2] = lbl_802B447C[2];
-    ids[3] = lbl_802B447C[3];
-    ids[4] = lbl_802B447C[4];
-    ids[5] = lbl_802B447C[5];
+    textured[0] = mural_header_textured_flags[0];
+    textured[1] = mural_header_textured_flags[1];
+    textured[2] = mural_header_textured_flags[2];
+    textured[3] = mural_header_textured_flags[3];
+    textured[4] = mural_header_textured_flags[4];
+    textured[5] = mural_header_textured_flags[5];
+    textured[6] = mural_header_textured_flags[6];
+    textured[7] = mural_header_textured_flags[7];
+    textured[8] = mural_header_textured_flags[8];
+    textured[9] = mural_header_textured_flags[9];
+    textured[10] = mural_header_textured_flags[10];
+    ids[0] = mural_header_sprite_ids[0];
+    ids[1] = mural_header_sprite_ids[1];
+    ids[2] = mural_header_sprite_ids[2];
+    ids[3] = mural_header_sprite_ids[3];
+    ids[4] = mural_header_sprite_ids[4];
+    ids[5] = mural_header_sprite_ids[5];
 
     depth = lbl_8034B270;
     saved = text_style_get_depth();
@@ -82,7 +82,7 @@ void mural_screen_draw_header(s16 x_offset, s32 member, s32 mode)
     text_style_set_colour(0xFF201008);
 
     for (i = 0; i < 6; i++) {
-        record = (MuralScreenDrawHeaderRecord *)sprite_file_find_group(lbl_803470DC, ids[i]);
+        record = (MuralScreenDrawHeaderRecord *)sprite_file_find_group(mural_sprites, ids[i]);
         record->x_14 = (f32)((s32)record->x_14 + offset);
         if (textured[ids[i]] == 0) {
             if (mode > 1 || (mode <= 1 && ids[i] != 9 && ids[i] != 10)) {
@@ -91,7 +91,7 @@ void mural_screen_draw_header(s16 x_offset, s32 member, s32 mode)
         } else {
             shop_set_entry_texture_record(record, 0x5D);
             sprite_group_emit_to_ring_state2(record, 0, 0, 1.0f, 1.0f, depth, lbl_8034B274, 1.0f, 1.0f,
-                        lbl_803470E4->texture_04->data_20);
+                        mural_sprite_model->texture_04->data_20);
         }
         record->x_14 = (f32)((s32)record->x_14 - offset);
         depth += lbl_8034B27C;
@@ -99,7 +99,7 @@ void mural_screen_draw_header(s16 x_offset, s32 member, s32 mode)
 
     shop_panel_draw_indexed_variant((s16)(offset + 0x134), 0xC1, (s16)member);
     wanted_list_draw_poster_text((s16)(offset + 0x14E), 0x8A, (s16)(offset + 0x203), 0xA9, (s16)member);
-    screen_rectangle_draw_textured((s16)(offset + 0x2A), 0xA1, (s16)(offset + 0x12A), 0x1A1, lbl_803470D0->texture_04->data_20, 0,
+    screen_rectangle_draw_textured((s16)(offset + 0x2A), 0xA1, (s16)(offset + 0x12A), 0x1A1, mural_picture->texture_04->data_20, 0,
                 1.0f, depth);
     text_style_set_depth(lbl_8034B280);
     text_colour_stack_pop(1);

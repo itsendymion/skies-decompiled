@@ -26,7 +26,7 @@ typedef struct ShipItemMenuCursorStepMenu {
     s8 slots_10[6];
 } ShipItemMenuCursorStepMenu;
 
-extern ShipItemMenuCursorStepInput lbl_8030A6D4[];
+extern ShipItemMenuCursorStepInput pad_inputs[];
 extern s32 active_pad_index;
 
 extern void ship_battle_list_set_highlighted_row(s8 cursor);
@@ -82,7 +82,7 @@ void ship_item_menu_cursor_step(ShipItemMenuCursorStepMenu *menu)
     if (menu == 0) {
         return;
     }
-    flags = lbl_8030A6D4[active_pad_index].directionFlags;
+    flags = pad_inputs[active_pad_index].directionFlags;
     base = menu->cursor_07;
     direction = 0;
     if ((flags & 8) != 0) {

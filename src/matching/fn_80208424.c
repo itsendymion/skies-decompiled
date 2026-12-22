@@ -33,8 +33,8 @@ typedef struct ScriptCmdPostObjectTag2dGlobal {
 } ScriptCmdPostObjectTag2dGlobal;
 
 __declspec(section ".sdata2") extern const f32 lbl_8034C1E0;
-extern char lbl_802D5200[];
-extern char lbl_802D5220[];
+extern char script_cmd_post_object_tag2d_message1[];
+extern char script_cmd_post_object_tag2d_message2[];
 extern ScriptCmdPostObjectTag2dGlobal field_script_state;
 
 extern f32 script_eval_expression(u8 **cursor);
@@ -59,7 +59,7 @@ s32 script_cmd_post_object_tag2d(u32 flags, ScriptCmdPostObjectTag2dState *state
         cursor += 4;
         object = arena_allocate_counted_list0(1, 0x44);
         if (object == 0) {
-            debug_print_compiled_out(lbl_802D5200);
+            debug_print_compiled_out(script_cmd_post_object_tag2d_message1);
         }
         state->object = object;
 
@@ -92,7 +92,7 @@ s32 script_cmd_post_object_tag2d(u32 flags, ScriptCmdPostObjectTag2dState *state
                                         state->handle_arg2, state->handle_arg3);
             state->retry_count++;
             if (state->retry_count == 5) {
-                debug_print_compiled_out(lbl_802D5220);
+                debug_print_compiled_out(script_cmd_post_object_tag2d_message2);
             }
         } else if (object->state == 2) {
             return 0;

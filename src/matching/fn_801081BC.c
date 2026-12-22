@@ -41,7 +41,7 @@ extern void fade_layer_object_shown(RouteObject* route);
 extern void texcoord_translate_tree(void* field, s32 first, s32 second, s32 mode);
 extern void route_object_draw_with_textures(RouteObject* route);
 extern s32 route_motion_sequence_step(RouteObject* route);
-extern const char lbl_802B2460[];
+extern const char motion_sequence_message[];
 extern void debug_print_compiled_out(const char* text, ...);
 extern void* stage_block_find_or_allocate(u32 entry_id, u32 size);
 extern void route_task_release_models(RouteTask* task);
@@ -99,7 +99,7 @@ void motion_sequence_task(RouteTask* task) {
         motion_sequence_poll_sync(task);
         break;
     case 5:
-        debug_print_compiled_out(lbl_802B2460, route->field_17A);
+        debug_print_compiled_out(motion_sequence_message, route->field_17A);
         break;
     default:
         {

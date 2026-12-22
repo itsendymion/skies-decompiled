@@ -71,8 +71,8 @@ typedef struct SaveDisplayFrameTaskRoot {
     void *resource_20;
 } SaveDisplayFrameTaskRoot;
 
-extern SaveDisplayFrameTaskRoot lbl_803082D0;
-extern SaveDisplayFrameTaskResourceEntry lbl_802B4DB8[];
+extern SaveDisplayFrameTaskRoot menu_resource_root;
+extern SaveDisplayFrameTaskResourceEntry save_frame_sprite_lists[];
 static const f32 lbl_8034B6B4 = 1.0f;
 static const f32 lbl_8034B6F0 = 30.0f;
 static const f32 lbl_8034B6F4 = 52.0f;
@@ -106,9 +106,9 @@ void save_display_frame_task(SaveDisplayFrameTaskObject *self) {
 
         panel_record_step(self->payload_28);
         menu_sprites_draw_run(
-            &lbl_803082D0.field_08,
-            lbl_802B4DB8[self->payload_28->field_54].field_00,
-            lbl_802B4DB8[self->payload_28->field_54].field_04,
+            &menu_resource_root.field_08,
+            save_frame_sprite_lists[self->payload_28->field_54].field_00,
+            save_frame_sprite_lists[self->payload_28->field_54].field_04,
             self->payload_28->field_00,
             self->payload_28->field_34,
             lbl_8034B6B4,
@@ -121,8 +121,8 @@ void save_display_frame_task(SaveDisplayFrameTaskObject *self) {
             event.field_08 = 0;
             event.field_28 = 1;
         }
-        event.resource = sprite_file_find_group(lbl_803082D0.resource_20, 0x1d);
-        event.owner = lbl_803082D0.field_08;
+        event.resource = sprite_file_find_group(menu_resource_root.resource_20, 0x1d);
+        event.owner = menu_resource_root.field_08;
         event.field_0c = lbl_8034B6F4 + self->payload_28->field_04;
         event.field_10 = lbl_8034B6F8 + self->payload_28->field_08;
         event.field_14 = lbl_8034B6FC + self->payload_28->field_00;

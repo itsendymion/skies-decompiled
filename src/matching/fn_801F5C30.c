@@ -13,7 +13,7 @@ typedef struct BattleRouteState {
 } BattleRouteState;
 
 extern BattleRouteState field_script_state;
-extern const char lbl_802D4740[];
+extern const char script_cmd_call_message[];
 extern void debug_print_compiled_out(const char* format, ...);
 
 int script_cmd_call(void* unused, ParserState* state)
@@ -22,7 +22,7 @@ int script_cmd_call(void* unused, ParserState* state)
 
     cursor = state->cursor_1C;
     if (field_script_state.return_depth_187A >= 0x20) {
-        debug_print_compiled_out(lbl_802D4740);
+        debug_print_compiled_out(script_cmd_call_message);
     }
 
     field_script_state.return_cursors_187C[++field_script_state.return_depth_187A] =

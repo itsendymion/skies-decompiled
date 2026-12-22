@@ -27,7 +27,7 @@ typedef struct MemoryCardPrivateStateObject {
     MemoryCardPrivateStateData *data_24;
 } MemoryCardPrivateStateObject;
 
-extern void *lbl_8034718C[2];
+extern void *card_work_areas[2];
 
 extern s32 fn_802470A8(s32 channel);
 extern s32 fn_80245960(s32 channel);
@@ -41,12 +41,12 @@ extern void arena_free_list0_clone(void *payload);
  * (0x6C), the open file info, three further records of the unit and the two
  * per-channel entries, addressed from one section base in retail
  * (translation-unit-local objects). */
-static u8 lbl_803080F8[0x6C];
+static u8 save_card_status[0x6C];
 static MemoryCardPrivateStateFileInfo lbl_80308164;
-static u8 lbl_80308178[0x20];
-static u8 lbl_80308198[0x0C];
+static u8 save_file_name[0x20];
+static u8 save_header_selection[0x0C];
 static u8 card_transfer_descriptor[0x28];
-static MemoryCardPrivateStateEntry lbl_803081CC[2];
+static MemoryCardPrivateStateEntry card_channel_records[2];
 
 /* Matching-only emission-order aid: the unit's earlier functions touch these
  * objects in address order before the entries this function uses first; the
@@ -55,17 +55,17 @@ void *fn_801A3A10_state(s32 which)
 {
     switch (which) {
     case 0:
-        return lbl_803080F8;
+        return save_card_status;
     case 1:
         return &lbl_80308164;
     case 2:
-        return lbl_80308178;
+        return save_file_name;
     case 3:
-        return lbl_80308198;
+        return save_header_selection;
     case 4:
         return card_transfer_descriptor;
     default:
-        return lbl_803081CC;
+        return card_channel_records;
     }
 }
 
@@ -73,7 +73,7 @@ s32 memory_card_private_state(s32 channel, MemoryCardPrivateStateObject *object)
 {
     s32 result;
     s32 status;
-    MemoryCardPrivateStateEntry *entry = &lbl_803081CC[channel];
+    MemoryCardPrivateStateEntry *entry = &card_channel_records[channel];
 
     entry->flags_10 = 0x6000;
     if (object->data_24->mode_01 == 0) {
@@ -84,16 +84,16 @@ s32 memory_card_private_state(s32 channel, MemoryCardPrivateStateObject *object)
     if (result == 0) {
         if (object->data_24->mode_01 == 0) {
             do {
-                result = fn_8024AE34(channel, lbl_80308164.file_number, lbl_803080F8);
+                result = fn_8024AE34(channel, lbl_80308164.file_number, save_card_status);
             } while (result == -1);
         }
         fn_80249C90(&lbl_80308164);
-        if (lbl_8034718C[channel] != 0) {
+        if (card_work_areas[channel] != 0) {
             reset_button_track();
             status = fn_80249008(channel);
             if (status == 0 || status == -3) {
-                arena_free_list0_clone(lbl_8034718C[channel]);
-                lbl_8034718C[channel] = 0;
+                arena_free_list0_clone(card_work_areas[channel]);
+                card_work_areas[channel] = 0;
             }
         }
     }

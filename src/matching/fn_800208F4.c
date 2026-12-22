@@ -54,7 +54,7 @@ extern u32 battle_route_key_classify(s16 selector, s16 value);
 extern int battle_item_mapped_value(s16 value);
 extern int battle_character_action_motion_id(void* object, s16 mode, s16 value);
 extern BattleActorSubstituteActionRecord battle_command_records[];
-extern BattleActorSubstituteActionFallbackRoot* lbl_80347394;
+extern BattleActorSubstituteActionFallbackRoot* battle_debug_root;
 
 /* Shared target predicate also recovered in battle_actor_route_state_eligible. */
 static inline int same_target(BattleActorSubstituteActionOwner *owner, BattleActorSubstituteActionState *state, s16 first, s16 second) {
@@ -76,7 +76,7 @@ comparison_failed:
 /* Preserve the full-width lookup result; the caller performs the 16-bit store. */
 static inline int resolve_value(BattleActorSubstituteActionOwner *owner, s16 value) {
     if (owner->inner_24->state_4C->field_1DC != 0) return battle_item_mapped_value(value);
-    if (lbl_80347394 != 0) return lbl_80347394->inner_24->value_6E;
+    if (battle_debug_root != 0) return battle_debug_root->inner_24->value_6E;
     return 0;
 }
 void battle_actor_substitute_action(s16 *first, s16 *second, BattleActorSubstituteActionOwner *owner) {

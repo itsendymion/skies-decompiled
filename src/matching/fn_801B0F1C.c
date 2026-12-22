@@ -37,9 +37,9 @@ typedef struct ShopItemCountLineTaskTask {
     ShopItemCountLineTaskPayload28 *payload_28;
 } ShopItemCountLineTaskTask;
 
-extern char lbl_803082D0[];
-extern char lbl_802B7720[];
-__declspec(section ".sdata2") extern char lbl_8034B984[];
+extern char menu_resource_root[];
+extern char shop_item_count_sprites[];
+__declspec(section ".sdata2") extern char shop_draw_item_list_page_text[];
 extern const f32 lbl_8034B878;
 extern const f32 lbl_8034B8B4;
 extern const f32 lbl_8034B898;
@@ -78,8 +78,8 @@ void shop_item_count_line_task(ShopItemCountLineTaskTask *self) {
         text_colour_stack_push();
         text_style_set_colour(0xff201008);
         menu_sprites_draw_run(
-            lbl_803082D0 + 8,
-            lbl_802B7720,
+            menu_resource_root + 8,
+            shop_item_count_sprites,
             (void *)4,
             self->payload_28->field_00,
             lbl_8034B878,
@@ -104,7 +104,7 @@ void shop_item_count_line_task(ShopItemCountLineTaskTask *self) {
         text_queue_at_position(
             (s32)(lbl_8034B980 + payload->field_04),
             (s32)(lbl_8034B898 + payload->field_08),
-            lbl_8034B984);
+            shop_draw_item_list_page_text);
         text_queue_number(
             (s32)(lbl_8034B8E0 + self->payload_28->field_04),
             (s32)(lbl_8034B898 + self->payload_28->field_08),

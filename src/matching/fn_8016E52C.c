@@ -17,8 +17,8 @@ typedef struct LabelNodeDrawSelectionRowObject {
 } LabelNodeDrawSelectionRowObject;
 
 typedef struct Selection { u8 pad0[0x10]; s32 index; } Selection;
-extern u8 *lbl_802E8F74[];
-extern u8 lbl_802E8F60[][9];
+extern u8 *crew_portrait_groups[];
+extern u8 crew_duty_labels[][9];
 extern void sprite_group_emit_shared_textures(void *, void *, void *, f32, f32, f32, f32);
 extern void *crew_member_record(signed char);
 extern s32 crew_member_role(signed char);
@@ -52,14 +52,14 @@ void label_node_draw_selection_row(LabelNodeDrawSelectionRowObject *object)
     text_style_set_colour(0xFF201008);
 
     if (selection->index != -1) {
-        resource = lbl_802E8F74[selection->index];
+        resource = crew_portrait_groups[selection->index];
         *(f32 *)(resource + 0x14) = (f32)(x + 16);
         *(f32 *)(resource + 0x18) = (f32)(y - 2);
         sprite_group_emit_shared_textures(resource, 0, 0, lbl_8034ACA4 + object->depth,
                     lbl_8034ACA8, value, lbl_8034ACAC);
         text_queue_at_position((s16)(x + 0x60), (s16)(y + 0x1E), crew_member_record((signed char)selection->index));
         text_queue_at_position((s16)(x + 0x54), (s16)(y + 6), crew_role_name_record(crew_member_role((signed char)selection->index)));
-        text_queue_at_position((s16)(x + 0xC0), (s16)(y + 6), lbl_802E8F60[crew_member_is_on_duty(selection->index)]);
+        text_queue_at_position((s16)(x + 0xC0), (s16)(y + 6), crew_duty_labels[crew_member_is_on_duty(selection->index)]);
     }
 
     text_colour_stack_pop(1);

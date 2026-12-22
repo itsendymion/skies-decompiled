@@ -25,7 +25,7 @@ extern void inventory_take_category0(s16 value);
 extern void inventory_add_category0(s16 value);
 
 typedef struct Row { s8 need; s8 up; s8 pad; s8 down; } Row;
-extern Row lbl_802C9628[];
+extern Row cupil_form_rows[];
 
 static inline void select_next(s32 command)
 {
@@ -40,7 +40,7 @@ static inline void select_next(s32 command)
         game_progress.mode_B4F = 2;
         next = 0x2F;
     } else if (command == 0x103) {
-        row = &lbl_802C9628[current - 0x20];
+        row = &cupil_form_rows[current - 0x20];
         if (row->need <= game_progress.count_330) {
             candidate = row->up;
             if (candidate != -1) {
@@ -49,7 +49,7 @@ static inline void select_next(s32 command)
             }
         }
     } else {
-        row = &lbl_802C9628[current - 0x20];
+        row = &cupil_form_rows[current - 0x20];
         candidate = row->down;
         if (candidate != -1) {
             next = candidate + 0x20;
@@ -63,7 +63,7 @@ static inline void select_next(s32 command)
         game_progress.members_000[2].weapon_10 = next;
     }
     game_progress.flags_B50 &= ~0x40;
-    if (lbl_802C9628[next - 0x20].up != lbl_802C9628[next - 0x20].down) {
+    if (cupil_form_rows[next - 0x20].up != cupil_form_rows[next - 0x20].down) {
         game_progress.flags_B50 |= 0x40;
     }
 }

@@ -72,7 +72,7 @@ extern u8 bridge_ship_records[];
 extern u32 event_flag_bits[];
 extern const float lbl_80349310;
 extern const float lbl_80349338;
-extern char lbl_802B1538[];
+extern char actor_entry_table_build_message[];
 extern char uv_manager;
 
 extern void *arena_allocate_tracked(s32 size);
@@ -207,7 +207,7 @@ void actor_entry_table_build(ActorEntryTableBuildOwner *owner) {
                     }
                     type_cursor++;
                 } else {
-                    debug_print_compiled_out(lbl_802B1538, i);
+                    debug_print_compiled_out(actor_entry_table_build_message, i);
                     break;
                 }
 

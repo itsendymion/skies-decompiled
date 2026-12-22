@@ -2,7 +2,7 @@ extern char menu_page_records[];
 extern char event_flag_bits[];
 
 /*
- * Option-apply handler, lbl_802E9428 entry 1: chosen value 0 clears game
+ * Option-apply handler, settings_option_apply entry 1: chosen value 0 clears game
  * flag 0x443 (word 0x22 bit 3), anything else sets it.
  */
 void settings_apply_option1(void) {

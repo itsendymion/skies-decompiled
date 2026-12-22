@@ -16,7 +16,7 @@ typedef struct StageClassFromTableRoutePair {
 
 extern StageClassFromTableRouteState party_route;
 extern StageClassFromTableRoutePair follower_excluded_route;
-extern StageClassFromTableRoutePair lbl_802E4FB8[];
+extern StageClassFromTableRoutePair follower_stages[];
 extern s32 follower_stage_class;
 
 void stage_class_from_table(void) {
@@ -39,8 +39,8 @@ void stage_class_from_table(void) {
     }
 
     for (i = 0; i < 24; i++) {
-        if ((route_id == lbl_802E4FB8[i].route_id) &&
-            (route_letter == lbl_802E4FB8[i].route_letter)) {
+        if ((route_id == follower_stages[i].route_id) &&
+            (route_letter == follower_stages[i].route_letter)) {
             follower_stage_class = 1;
             return;
         }

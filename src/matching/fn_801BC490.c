@@ -50,12 +50,12 @@ extern s32 reset_in_progress;
 extern ShopWantedPosterViewController *pad_record_table[];
 extern s8 script_byte_variables[];
 extern u32 event_flag_bits[];
-extern char lbl_802C398C[];
-extern char lbl_8034BB30;
-extern char lbl_8034BB38;
-extern ShopWantedPosterViewLoaded *lbl_803471A0;
-extern s16 lbl_803471A4;
-extern s16 lbl_803471A6;
+extern char shop_wanted_list_choice_format[];
+extern char wanted_poster_early_suffix;
+extern char wanted_poster_full_suffix;
+extern ShopWantedPosterViewLoaded *wanted_poster_picture;
+extern s16 wanted_poster_y;
+extern s16 wanted_poster_x;
 extern const f32 lbl_8034BB18;
 extern const f32 lbl_8034BB28;
 extern const f32 lbl_8034BB2C;
@@ -98,21 +98,21 @@ void shop_wanted_poster_view(ShopWantedPosterViewRoot *root)
     case 0:
         root->state_24->field_36 = 0;
         root->state_24->mode_03 = 1;
-        lbl_803471A6 = 0x280;
-        lbl_803471A4 = -0x280;
+        wanted_poster_x = 0x280;
+        wanted_poster_y = -0x280;
         sound_effect_play(2, 1, 4);
         break;
     case 1:
-        shop_draw_command_list_panel(lbl_803471A6, lbl_803471A4, lbl_8034BB28, root->state_24->choice_04, 0);
-        lbl_803471A6 -= 0x60;
-        lbl_803471A4 += 0x60;
-        if (lbl_803471A6 <= 0) {
-            lbl_803471A6 = 0;
+        shop_draw_command_list_panel(wanted_poster_x, wanted_poster_y, lbl_8034BB28, root->state_24->choice_04, 0);
+        wanted_poster_x -= 0x60;
+        wanted_poster_y += 0x60;
+        if (wanted_poster_x <= 0) {
+            wanted_poster_x = 0;
         }
-        if (lbl_803471A4 >= 0) {
-            lbl_803471A4 = 0;
+        if (wanted_poster_y >= 0) {
+            wanted_poster_y = 0;
         }
-        if (lbl_803471A6 == 0 && lbl_803471A4 == 0) {
+        if (wanted_poster_x == 0 && wanted_poster_y == 0) {
             root->state_24->mode_03 = 2;
         }
         break;
@@ -123,11 +123,11 @@ void shop_wanted_poster_view(ShopWantedPosterViewRoot *root)
         buttons = pad_record_table[0]->flags_08;
         if ((buttons & 0x40) && count > 1) {
             root->state_24->mode_03 = 3;
-            lbl_803471A6 = 0;
+            wanted_poster_x = 0;
             sound_effect_play(2, 1, 4);
         } else if ((buttons & 0x20) && count > 1) {
             root->state_24->mode_03 = 4;
-            lbl_803471A6 = 0;
+            wanted_poster_x = 0;
             sound_effect_play(2, 1, 4);
         } else if (buttons & 0x200) {
             root->state_24->mode_03 = 9;
@@ -135,16 +135,16 @@ void shop_wanted_poster_view(ShopWantedPosterViewRoot *root)
         }
         break;
     case 9:
-        shop_draw_command_list_panel(lbl_803471A6, lbl_803471A4, lbl_8034BB28, root->state_24->choice_04, 0);
-        lbl_803471A6 += 0x60;
-        lbl_803471A4 -= 0x60;
-        if (lbl_803471A6 >= 0x280) {
-            lbl_803471A6 = 0x280;
+        shop_draw_command_list_panel(wanted_poster_x, wanted_poster_y, lbl_8034BB28, root->state_24->choice_04, 0);
+        wanted_poster_x += 0x60;
+        wanted_poster_y -= 0x60;
+        if (wanted_poster_x >= 0x280) {
+            wanted_poster_x = 0x280;
         }
-        if (lbl_803471A4 <= -0x280) {
-            lbl_803471A4 = -0x280;
+        if (wanted_poster_y <= -0x280) {
+            wanted_poster_y = -0x280;
         }
-        if (lbl_803471A6 == 0x280 && lbl_803471A4 == -0x280) {
+        if (wanted_poster_x == 0x280 && wanted_poster_y == -0x280) {
             root->state_24->mode_03 = 10;
         }
         break;
@@ -155,22 +155,22 @@ void shop_wanted_poster_view(ShopWantedPosterViewRoot *root)
         panel_record_set_animation_state(root->state_24->object_1F8->field_28, 15, 0);
         panel_record_start_y_move(root->state_24->object_20C->field_28, 6, lbl_8034BB2C, -1);
         panel_record_set_animation_state(root->state_24->object_20C->field_28, 15, 1);
-        texture_cache_release_list(lbl_803471A0->inner_04->handle_20, 1);
-        arena_free_list0_clone(lbl_803471A0);
-        lbl_803471A0 = 0;
+        texture_cache_release_list(wanted_poster_picture->inner_04->handle_20, 1);
+        arena_free_list0_clone(wanted_poster_picture);
+        wanted_poster_picture = 0;
         wanted_list_release_resources();
         break;
     case 3:
-        x = lbl_803471A6 + 0x60;
-        y = lbl_803471A4 - 0x60;
-        lbl_803471A6 = x;
-        lbl_803471A4 = y;
+        x = wanted_poster_x + 0x60;
+        y = wanted_poster_y - 0x60;
+        wanted_poster_x = x;
+        wanted_poster_y = y;
         shop_draw_command_list_panel(x, y, lbl_8034BB28, root->state_24->choice_04, 0);
-        if (lbl_803471A4 <= -0x280) {
-            lbl_803471A4 = -0x280;
+        if (wanted_poster_y <= -0x280) {
+            wanted_poster_y = -0x280;
         }
-        if (lbl_803471A6 >= 0x2E0) {
-            lbl_803471A6 = 0x280;
+        if (wanted_poster_x >= 0x2E0) {
+            wanted_poster_x = 0x280;
             do {
                 root->state_24->choice_04--;
                 if (root->state_24->choice_04 < 0) {
@@ -181,16 +181,16 @@ void shop_wanted_poster_view(ShopWantedPosterViewRoot *root)
         }
         break;
     case 4:
-        x = lbl_803471A6 + 0x60;
-        y = lbl_803471A4 - 0x60;
-        lbl_803471A6 = x;
-        lbl_803471A4 = y;
+        x = wanted_poster_x + 0x60;
+        y = wanted_poster_y - 0x60;
+        wanted_poster_x = x;
+        wanted_poster_y = y;
         shop_draw_command_list_panel(x, y, lbl_8034BB28, root->state_24->choice_04, 0);
-        if (lbl_803471A4 <= -0x280) {
-            lbl_803471A4 = -0x280;
+        if (wanted_poster_y <= -0x280) {
+            wanted_poster_y = -0x280;
         }
-        if (lbl_803471A6 >= 0x2E0) {
-            lbl_803471A6 = 0x280;
+        if (wanted_poster_x >= 0x2E0) {
+            wanted_poster_x = 0x280;
             do {
                 root->state_24->choice_04++;
                 if (root->state_24->choice_04 > 7) {
@@ -201,29 +201,29 @@ void shop_wanted_poster_view(ShopWantedPosterViewRoot *root)
         }
         break;
     case 5:
-        texture_cache_release_list(lbl_803471A0->inner_04->handle_20, 1);
-        arena_free_list0_clone(lbl_803471A0);
-        lbl_803471A0 = 0;
-        fn_8025CB24(path, lbl_802C398C, root->state_24->choice_04 + 1);
+        texture_cache_release_list(wanted_poster_picture->inner_04->handle_20, 1);
+        arena_free_list0_clone(wanted_poster_picture);
+        wanted_poster_picture = 0;
+        fn_8025CB24(path, shop_wanted_list_choice_format, root->state_24->choice_04 + 1);
         if (script_byte_variables[root->state_24->choice_04 + 0x64] < 3) {
-            fn_8025F0B0(path, &lbl_8034BB30);
+            fn_8025F0B0(path, &wanted_poster_early_suffix);
         } else {
-            fn_8025F0B0(path, &lbl_8034BB38);
+            fn_8025F0B0(path, &wanted_poster_full_suffix);
         }
-        lbl_803471A0 = model_load_with_textures(path);
-        texture_cache_register_list(lbl_803471A0->inner_04->handle_20);
-        lbl_803471A6 = 0x280;
+        wanted_poster_picture = model_load_with_textures(path);
+        texture_cache_register_list(wanted_poster_picture->inner_04->handle_20);
+        wanted_poster_x = 0x280;
         root->state_24->mode_03 = 6;
         sound_effect_play(2, 1, 4);
     case 6:
-        shop_draw_command_list_panel(lbl_803471A6, lbl_803471A4, lbl_8034BB28, root->state_24->choice_04, 0);
-        lbl_803471A6 -= 0x60;
-        lbl_803471A4 += 0x60;
-        if (lbl_803471A4 >= 0) {
-            lbl_803471A4 = 0;
+        shop_draw_command_list_panel(wanted_poster_x, wanted_poster_y, lbl_8034BB28, root->state_24->choice_04, 0);
+        wanted_poster_x -= 0x60;
+        wanted_poster_y += 0x60;
+        if (wanted_poster_y >= 0) {
+            wanted_poster_y = 0;
         }
-        if (lbl_803471A6 <= 0) {
-            lbl_803471A6 = 0;
+        if (wanted_poster_x <= 0) {
+            wanted_poster_x = 0;
             root->state_24->mode_03 = 2;
         }
         break;

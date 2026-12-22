@@ -26,29 +26,29 @@ typedef struct FieldMenuOpenerTaskMenu {
     f32 scale_358;
 } FieldMenuOpenerTaskMenu;
 
-extern FieldMenuOpenerTaskTask *lbl_803470FC;
-extern s32 lbl_80347154;
+extern FieldMenuOpenerTaskTask *field_menu_screen_controller;
+extern s32 menu_pad_index;
 extern s32 player_control_locked;
 extern u8 event_flag_bits[];
 extern s32 screen_fading;
 extern s32 field_menu_allowed;
-extern s32 lbl_803473E0;
+extern s32 field_menu_open_enabled;
 extern s32 field_menu_open;
 extern FieldMenuOpenerTaskController *pad_record_table[];
 extern const f32 lbl_8034B470;
 extern const f32 lbl_8034B474;
 extern s32 lbl_80347130;
 extern s32 lbl_8034712C;
-extern u32 lbl_80308088[27];
-extern u32 lbl_8034714C[2];
+extern u32 menu_sound_handles[27];
+extern u32 field_menu_sound_handles[2];
 extern s8 script_byte_variables[];
 extern s8 game_progress[];
-extern s32 lbl_8034713C;
-extern void *lbl_80347100;
+extern s32 rumble_sample_frames;
+extern void *field_menu_archive_request;
 extern FieldMenuOpenerTaskMenu menu_screen_table;
-extern s32 lbl_80347128;
+extern s32 equipment_changes_shown;
 extern s32 field_fog_enabled;
-extern const char lbl_802B45F0[];
+extern const char field_menu_opener_path[];
 
 extern s32 camera_kind_current(void);
 extern void fade_start_to_black(f32 value);
@@ -99,9 +99,9 @@ void field_menu_opener_task(FieldMenuOpenerTaskTask *task)
     switch (task->state_19) {
     case 0:
     case 0xFE:
-        lbl_803470FC = 0;
+        field_menu_screen_controller = 0;
         task->state_19 = 1;
-        lbl_80347154 = 0;
+        menu_pad_index = 0;
         break;
     case 1:
         if (player_control_locked == 1) {
@@ -119,7 +119,7 @@ void field_menu_opener_task(FieldMenuOpenerTaskTask *task)
         if (field_menu_allowed != 1) {
             break;
         }
-        if (!(pad_record_table[lbl_80347154]->flags_08 & 0x400)) {
+        if (!(pad_record_table[menu_pad_index]->flags_08 & 0x400)) {
             break;
         }
         fade_start_to_black(lbl_8034B470);
@@ -137,10 +137,10 @@ void field_menu_opener_task(FieldMenuOpenerTaskTask *task)
         }
         sound_sequences_scale_master(-0x1F);
         for (i = 0; i < 27; i++) {
-            lbl_80308088[i] = 0;
+            menu_sound_handles[i] = 0;
         }
-        lbl_8034714C[0] = 0;
-        lbl_8034714C[1] = 0;
+        field_menu_sound_handles[0] = 0;
+        field_menu_sound_handles[1] = 0;
         camera_save_view();
         camera_capture_target();
         if ((script_byte_variables[6] == 0x0C || (script_byte_variables[6] >= 0 && script_byte_variables[6] <= 4)) &&
@@ -149,9 +149,9 @@ void field_menu_opener_task(FieldMenuOpenerTaskTask *task)
         }
         task_set_index_limit(task->payload_14);
         field_menu_open = 1;
-        lbl_8034713C = 0;
+        rumble_sample_frames = 0;
         route_manager_create();
-        lbl_80347100 = archive_queue_read(lbl_802B45F0);
+        field_menu_archive_request = archive_queue_read(field_menu_opener_path);
         play_time_pause();
         if (field_menu_ship_target_available() != 0) {
             field_menu_recompute_ship_stats();
@@ -159,19 +159,19 @@ void field_menu_opener_task(FieldMenuOpenerTaskTask *task)
         task->state_19 = 3;
         break;
     case 3:
-        if (screen_fading != 1 && archive_read_completed(lbl_80347100) == 1) {
+        if (screen_fading != 1 && archive_read_completed(field_menu_archive_request) == 1) {
             fade_start_from_black(lbl_8034B470);
             field_menu_load_archive();
             menu_sprite_model_load();
-            lbl_803470FC = task_create_after_parent(task, field_menu_screen_task);
-            lbl_803470FC->inner_24 = arena_allocate_tracked(4);
-            *(FieldMenuOpenerTaskMenu **)lbl_803470FC->inner_24 = &menu_screen_table;
+            field_menu_screen_controller = task_create_after_parent(task, field_menu_screen_task);
+            field_menu_screen_controller->inner_24 = arena_allocate_tracked(4);
+            *(FieldMenuOpenerTaskMenu **)field_menu_screen_controller->inner_24 = &menu_screen_table;
             memset(&menu_screen_table, 0, 0x35C);
             menu_screen_table.scale_34C = lbl_8034B474;
             menu_screen_table.scale_350 = lbl_8034B474;
             menu_screen_table.scale_354 = lbl_8034B474;
             menu_screen_table.scale_358 = lbl_8034B474;
-            lbl_80347128 = 0;
+            equipment_changes_shown = 0;
             rumble_stop_and_clear(0);
             field_menu_seed_sound_mode();
             settings_refresh_option_bytes();
@@ -189,7 +189,7 @@ void field_menu_opener_task(FieldMenuOpenerTaskTask *task)
         camera_capture_target();
         break;
     case 5:
-        if ((player_control_locked == 1 || (pad_record_table[lbl_80347154]->flags_08 & 0x400)) && lbl_803473E0 == 1) {
+        if ((player_control_locked == 1 || (pad_record_table[menu_pad_index]->flags_08 & 0x400)) && field_menu_open_enabled == 1) {
             fade_start_to_black(lbl_8034B470);
             task->state_19 = 6;
         }
@@ -197,8 +197,8 @@ void field_menu_opener_task(FieldMenuOpenerTaskTask *task)
         break;
     case 6:
         if (screen_fading != 1) {
-            lbl_803470FC->state_19 = 3;
-            lbl_803470FC = 0;
+            field_menu_screen_controller->state_19 = 3;
+            field_menu_screen_controller = 0;
             fade_start_from_black(lbl_8034B470);
             task->state_19 = 7;
             camera_restore_view();
@@ -210,15 +210,15 @@ void field_menu_opener_task(FieldMenuOpenerTaskTask *task)
     case 7:
         task_set_index_limit((void *)0x7FFFFFFF);
         for (i = 0; i < 27; i++) {
-            if (lbl_80308088[i] != 0) {
-                sound_request_stop_by_id(lbl_80308088[i]);
-                lbl_80308088[i] = 0;
+            if (menu_sound_handles[i] != 0) {
+                sound_request_stop_by_id(menu_sound_handles[i]);
+                menu_sound_handles[i] = 0;
             }
         }
         for (i = 0; i < 2; i++) {
-            if (lbl_8034714C[i] != 0) {
-                sound_request_stop_by_id(lbl_8034714C[i]);
-                lbl_8034714C[i] = 0;
+            if (field_menu_sound_handles[i] != 0) {
+                sound_request_stop_by_id(field_menu_sound_handles[i]);
+                field_menu_sound_handles[i] = 0;
             }
         }
         sound_sequences_apply_levels();
@@ -239,8 +239,8 @@ void field_menu_opener_task(FieldMenuOpenerTaskTask *task)
         task->state_19 = 1;
         break;
     case 0xFF:
-        if (lbl_803470FC != 0) {
-            task_release(lbl_803470FC);
+        if (field_menu_screen_controller != 0) {
+            task_release(field_menu_screen_controller);
         }
         task->flags_18 |= 0x40;
         break;

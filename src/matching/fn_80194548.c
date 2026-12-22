@@ -26,8 +26,8 @@ typedef struct FieldMenuFormatListSelectionGridIterator {
 
 extern u8 menu_page_records[];
 extern FieldMenuFormatListSelectionOwner *field_menu_root;
-extern char lbl_802B4870[];
-extern char lbl_802B4880[];
+extern char field_menu_format_list_selection_format1[];
+extern char field_menu_format_list_selection_format2[];
 extern FieldMenuFormatListSelectionGridEntry discovery_entries[];
 extern s32 fn_8025CB24(void *dst, char *format, ...);
 
@@ -46,7 +46,7 @@ s32 field_menu_format_list_selection(void *dst, s32 arg1, s32 fallback) {
         selected_result = fallback;
     } else {
         selected_result = (s8)fn_8025CB24(
-            dst, lbl_802B4870,
+            dst, field_menu_format_list_selection_format1,
             child->field_04 + child->field_44 * 6);
     }
     goto done;
@@ -72,7 +72,7 @@ state_1:
 
 format_state_1:
         selected_result = (s8)fn_8025CB24(
-            dst, lbl_802B4880, selected_result);
+            dst, field_menu_format_list_selection_format2, selected_result);
         goto done;
     }
 

@@ -38,11 +38,11 @@ typedef struct Slot {
 
 extern s32 reset_in_progress;
 extern Slot *menu_screen_table[];
-extern char lbl_802EBB34[];
-extern char lbl_802EBB48[];
-extern char lbl_802EBB54[];
-extern char lbl_802EBB68[];
-extern char lbl_802EBB7C[];
+extern char command_list_help_text1[];
+extern char command_list_help_text2[];
+extern char command_list_help_text3[];
+extern char command_list_help_text4[];
+extern char command_list_help_text5[];
 extern void node_panel_record_step(Payload *payload);
 extern void panel_record_update_corners(Payload *payload);
 struct Fn80199BC4Menu;
@@ -87,23 +87,23 @@ void command_list_node_callback(Node *arg0) {
                 switch (child->kind_00) {
                 case 1:
                     slot = 0x3a;
-                    text = lbl_802EBB54;
+                    text = command_list_help_text3;
                     break;
                 case 0:
                     slot = 0x33;
-                    text = lbl_802EBB48;
+                    text = command_list_help_text2;
                     break;
                 case 3:
                     slot = 0x41;
-                    text = lbl_802EBB34;
+                    text = command_list_help_text1;
                     break;
                 case 2:
                     slot = 0x48;
-                    text = lbl_802EBB68;
+                    text = command_list_help_text4;
                     break;
                 case 4:
                     slot = 0x4f;
-                    text = lbl_802EBB7C;
+                    text = command_list_help_text5;
                     break;
                 }
                 if (slot != ((Payload *)self->payload_24)->slot_04) {

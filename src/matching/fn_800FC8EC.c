@@ -147,8 +147,8 @@ extern void route_task_release(Task *task);
 extern s32 actor_poll_sync_record(State *state);
 extern void *memcpy(void *destination, const void *source, u32 size);
 
-extern const char lbl_802B22E8[];
-extern const char lbl_802B22C8[];
+extern const char six_state_ship_route_message[];
+extern const char restarting_ship_route_message[];
 
 #define MAX_VALUE(first, second) ((first) > (second) ? (first) : (second))
 
@@ -234,7 +234,7 @@ void restarting_ship_route_task(Task *task)
             cursor_value = cursor[0];
             upper_bound = state->table_index_218 + cursor_value + 3;
             if (table_word < upper_bound) {
-                debug_print_compiled_out(lbl_802B22C8);
+                debug_print_compiled_out(restarting_ship_route_message);
             }
             task->state_19 = 4;
             state->saved_state_21C = 4;

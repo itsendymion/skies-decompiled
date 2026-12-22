@@ -59,8 +59,8 @@ static AudioStreamRequestPool audio_stream_pool;
 
 extern u32 audio_stream_channel_next;
 extern u32 audio_stream_channel_handles[2];
-__declspec(section ".sdata2") extern const char lbl_8034C398[];
-__declspec(section ".sdata2") extern const char lbl_8034C3A0[];
+__declspec(section ".sdata2") extern const char audio_left_channel_suffix[];
+__declspec(section ".sdata2") extern const char audio_right_channel_suffix[];
 
 extern void fn_8026FED4(u32 handle, u8 volume, u8 pan, u8 surround, u8 aux_a, u8 aux_b);
 extern void fn_802717C4(u32 handle);
@@ -225,7 +225,7 @@ u32 audio_stream_request(u32 mode, u32 arg1, u32 arg2, u32 arg3, u32 arg4, u32 a
     }
     lbl_80314900[index][count - 1] = 0;
     audio_stream_right_names[index][count - 1] = 0;
-    fn_8025F0B0(lbl_80314900[index], lbl_8034C398);
-    fn_8025F0B0(audio_stream_right_names[index], lbl_8034C3A0);
+    fn_8025F0B0(lbl_80314900[index], audio_left_channel_suffix);
+    fn_8025F0B0(audio_stream_right_names[index], audio_right_channel_suffix);
     return load_streams(index);
 }

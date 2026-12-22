@@ -37,22 +37,22 @@ typedef struct TitleMovieStateRunMenuState {
 } TitleMovieStateRunMenuState;
 
 extern u8 title_sprite_data[];
-extern u8 lbl_802D96D8[];
+extern u8 title_music_path[];
 extern const f32 lbl_8034C640;
 extern const f32 lbl_8034C644;
 extern const f32 lbl_8034C648;
 extern const f32 lbl_8034C64C;
 extern const f32 lbl_8034C650;
 extern const f32 lbl_8034C654;
-extern TitleMovieStateRunMenuRoot *lbl_8034784C;
+extern TitleMovieStateRunMenuRoot *title_screen_root;
 extern TitleMovieStateRunMenuState main_mode_states;
 extern void *title_stream_handle;
-extern u32 lbl_80347838;
-extern s32 lbl_8034783C;
-extern u32 lbl_80347840;
+extern u32 title_start_sound_handle;
+extern s32 title_music_failed;
+extern u32 title_stream_milliseconds;
 extern u32 title_stream_start_tick;
-extern s32 lbl_80347820;
-extern u32 lbl_80347824;
+extern s32 title_fade_mode;
+extern u32 title_fade_tick;
 
 extern u32 OSGetTick(void);
 extern void fade_start_to_black(f32 value);
@@ -74,7 +74,7 @@ static inline void update_items(void) {
     s32 i;
 
     for (i = 0; i < 5; i++) {
-        stepped_values_advance_four(&lbl_8034784C->slots_128[i]);
+        stepped_values_advance_four(&title_screen_root->slots_128[i]);
     }
 }
 
@@ -84,18 +84,18 @@ static inline void draw_panels(void) {
 
     base = title_sprite_data;
     title_draw_cycle_scene();
-    slots = lbl_8034784C->slots_128;
+    slots = title_screen_root->slots_128;
     update_items();
 
     sprite_group_emit_to_ring_logo(base + 0x138, lbl_8034C640, lbl_8034C640, lbl_8034C644, lbl_8034C648,
                 0, 0, lbl_8034C640, slots[0].value_34,
-                lbl_8034784C->holder->resource->field_20);
+                title_screen_root->holder->resource->field_20);
     sprite_group_emit_to_ring_logo(base + 0x228, lbl_8034C640, lbl_8034C640, lbl_8034C64C, lbl_8034C648,
                 0, 0, lbl_8034C640, slots[4].value_34,
-                lbl_8034784C->holder->resource->field_20);
+                title_screen_root->holder->resource->field_20);
     sprite_group_emit_to_ring_logo(base + 0x4F8, lbl_8034C640, lbl_8034C640, lbl_8034C650, lbl_8034C648,
                 0, 0, lbl_8034C640, slots[4].value_34,
-                lbl_8034784C->holder->resource->field_20);
+                title_screen_root->holder->resource->field_20);
 
 }
 
@@ -107,16 +107,16 @@ void title_movie_state_run_menu(void) {
 
     draw_panels();
     task_run_scheduler_pass();
-    ready = (lbl_80347840 > 0x1686B) ? sound_handle_is_playing(title_stream_handle) : 1;
+    ready = (title_stream_milliseconds > 0x1686B) ? sound_handle_is_playing(title_stream_handle) : 1;
     if (ready == 0) {
         main_mode_states.state_0C = 0xD;
         fade_clear_now();
         fade_start_to_black(lbl_8034C654);
-        lbl_80347820 = 3;
-        lbl_80347824 = 0;
+        title_fade_mode = 3;
+        title_fade_tick = 0;
         task_run_scheduler_pass();
 
-        ready = (lbl_80347840 > 0x1686B) ? sound_handle_is_playing(title_stream_handle) : 1;
+        ready = (title_stream_milliseconds > 0x1686B) ? sound_handle_is_playing(title_stream_handle) : 1;
         if (ready != 0) {
             sound_handle_stop_fading((u32)title_stream_handle, 0x1A);
         }
@@ -124,42 +124,42 @@ void title_movie_state_run_menu(void) {
         task_run_scheduler_pass();
         task_run_scheduler_pass();
         task_run_scheduler_pass();
-        lbl_8034784C->result_18 = 0x77;
+        title_screen_root->result_18 = 0x77;
         return;
     }
 
     now = OSGetTick();
     bus_clock = (*(u32 *)0x800000F8 >> 2) / 1000;
-    lbl_80347840 = (now - title_stream_start_tick) / bus_clock;
-    if (lbl_80347840 < 0x1686B && lbl_80347840 > 1000) {
+    title_stream_milliseconds = (now - title_stream_start_tick) / bus_clock;
+    if (title_stream_milliseconds < 0x1686B && title_stream_milliseconds > 1000) {
         if (sound_handle_is_playing(title_stream_handle) == 0) {
             title_stream_start_tick = OSGetTick();
-            lbl_80347840 = 0;
+            title_stream_milliseconds = 0;
             title_stream_handle = audio_stream_request_mode1(1, 0xAC44, 2, 0, 0, 0,
-                                       (u32)lbl_802D96D8, 0x3C000);
+                                       (u32)title_music_path, 0x3C000);
             if (title_stream_handle != 0) {
                 audio_stream_start_by_handle((u32)title_stream_handle);
             } else {
-                lbl_8034783C = -1;
+                title_music_failed = -1;
             }
         }
     }
 
     result = (s8)title_menu_choice();
-    lbl_8034784C->result_18 = result;
+    title_screen_root->result_18 = result;
     if (result >= 0) {
         main_mode_states.state_0C = 0xD;
         fade_clear_now();
         fade_start_to_black(lbl_8034C654);
-        lbl_80347820 = 3;
-        lbl_80347824 = 0;
+        title_fade_mode = 3;
+        title_fade_tick = 0;
         task_run_scheduler_pass();
 
-        ready = (lbl_80347840 > 0x1686B) ? sound_handle_is_playing(title_stream_handle) : 1;
+        ready = (title_stream_milliseconds > 0x1686B) ? sound_handle_is_playing(title_stream_handle) : 1;
         if (ready != 0) {
             sound_handle_stop_fading((u32)title_stream_handle, 0x1A);
         }
-    } else if (lbl_8034784C->result_18 == -2) {
-        lbl_8034784C->field_10C = 0;
+    } else if (title_screen_root->result_18 == -2) {
+        title_screen_root->field_10C = 0;
     }
 }

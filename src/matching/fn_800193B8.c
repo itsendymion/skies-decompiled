@@ -53,7 +53,7 @@ typedef struct BattleActorDeparturePhasesObject {
 typedef struct GridState { u8 header[0x14]; s8 cells[9][9]; } GridState;
 extern GridState battle_state;
 extern s16 battle_slot_wait_bits;
-extern void *lbl_80347394;
+extern void *battle_debug_root;
 
 extern int battle_name_classify_six_pairs(const char *path);
 extern s8 battle_actor_request_voice_for_mode(BattleActorDeparturePhasesObject *, s16, s16, s16, s16);
@@ -153,7 +153,7 @@ void battle_actor_departure_phases(BattleActorDeparturePhasesObject *object) {
         break;
     case 9:
         if ((s8)battle_name_classify_six_pairs((const char *)inner->path_10 + 0x0c) < 0 &&
-            lbl_80347394 == 0) {
+            battle_debug_root == 0) {
             state->state_12 = 0x0b;
             state->field_1f8 = 3;
         } else {

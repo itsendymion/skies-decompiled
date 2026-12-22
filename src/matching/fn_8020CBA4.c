@@ -44,7 +44,7 @@ extern u32 event_flag_bits[];
 extern RuntimeState live_camera;
 extern RouteData award_item_script_template;
 extern RuntimeGlobal field_script_state;
-extern char lbl_802D64B8[];
+extern char fixed_item_award_format[];
 extern char script_award_message_text[];
 
 extern f32 script_eval_expression(u8 **cursor);
@@ -139,7 +139,7 @@ s32 script_cmd_award_fixed_item(u32 flags, ParserState *state)
         award_item_script_template.field_88 = *(u32 *)&converted;
         converted = 0.005493164f * (f32)object->field_4C;
         award_item_script_template.field_94 = *(u32 *)&converted;
-        fn_8025CB24(script_award_message_text, lbl_802D64B8, item_data_row(object_id));
+        fn_8025CB24(script_award_message_text, fixed_item_award_format, item_data_row(object_id));
         script_message_show_text(script_award_message_text);
         inventory_add_item(object_id);
         field_script_state.return_cursors[++field_script_state.depth_187A] = (u32)state->cursor_1C;

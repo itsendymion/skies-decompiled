@@ -1,6 +1,6 @@
 extern int save_requested;
 extern int save_at_world_map;
-extern void* lbl_80346EC0;
+extern void* ship_transition_task;
 extern void* task_layer0;
 
 void ship_field_to_battle_transition_task(void);
@@ -17,6 +17,6 @@ typedef struct ShipRouteTransitionTaskCreateObj {
 void ship_route_transition_task_create(void) {
     save_requested = 0;
     save_at_world_map = 0;
-    lbl_80346EC0 = task_create_after_parent(task_layer0, ship_field_to_battle_transition_task);
-    ((ShipRouteTransitionTaskCreateObj*)lbl_80346EC0)->field_24 = arena_allocate_tracked(0x20);
+    ship_transition_task = task_create_after_parent(task_layer0, ship_field_to_battle_transition_task);
+    ((ShipRouteTransitionTaskCreateObj*)ship_transition_task)->field_24 = arena_allocate_tracked(0x20);
 }

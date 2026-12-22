@@ -30,7 +30,7 @@ typedef struct ShipCrewEntryRegisterEntry {
 
 extern char ship_crew_entries_full_message[];
 extern char ship_crew_prefix[];
-extern char lbl_8034A39C[8];
+extern char ship_crew_prefix_b[8];
 extern ShipCrewEntryRegisterEntry ship_crew_entries[];
 extern int ship_crew_entry_count;
 
@@ -45,7 +45,7 @@ void ship_crew_entry_register(ShipCrewEntryRegisterObject *object)
     if (ship_crew_entry_count >= 8) {
         debug_print_compiled_out(ship_crew_entries_full_message);
     }
-    if (fn_8025EF48(object->child_24->record_1C8->name_24, lbl_8034A39C, 7) == 0
+    if (fn_8025EF48(object->child_24->record_1C8->name_24, ship_crew_prefix_b, 7) == 0
         || fn_8025EF48(object->child_24->record_1C8->name_24, ship_crew_prefix, 7) == 0) {
         entry = &ship_crew_entries[ship_crew_entry_count];
         entry->object_00 = object;

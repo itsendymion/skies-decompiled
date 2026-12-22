@@ -10,7 +10,7 @@ extern u8 *encounter_enemies_file;
 extern u8 *encounter_rates_file;
 extern u8 *encounter_data;
 extern u8 *encounter_rates_block;
-extern char lbl_802B130C[];
+extern char encounter_pick_entry_message[];
 
 extern void debug_print_compiled_out(const char *format, ...);
 
@@ -51,7 +51,7 @@ s32 encounter_pick_entry(void)
         } else if ((value >= 8 && value <= 0xB) || (value >= 0xE && value <= 0x10)) {
             kind = 7;
         } else {
-            debug_print_compiled_out(lbl_802B130C);
+            debug_print_compiled_out(encounter_pick_entry_message);
         }
         kind = worldmap_encounter_area + kind * 0xF - 1;
         entry = encounter_rates_file + ((s32 *)(encounter_rates_file + 0x1C))[kind * 8];

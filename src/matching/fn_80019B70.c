@@ -42,7 +42,7 @@ typedef struct BattleCharacterMotionSequenceTaskTask {
     BattleCharacterMotionSequenceTaskPayload *payload_24;
 } BattleCharacterMotionSequenceTaskTask;
 
-extern void *lbl_80347394;
+extern void *battle_debug_root;
 extern s32 current_battle_phase;
 
 void battle_character_motion_sequence_task(BattleCharacterMotionSequenceTaskTask *task) {
@@ -112,7 +112,7 @@ void battle_character_motion_sequence_task(BattleCharacterMotionSequenceTaskTask
         if (state->field_134 == 0) {
             return;
         }
-        if (lbl_80347394 == 0) {
+        if (battle_debug_root == 0) {
             if (current_battle_phase != 5) {
                 return;
             }

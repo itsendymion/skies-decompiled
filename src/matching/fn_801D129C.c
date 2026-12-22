@@ -25,7 +25,7 @@ extern DeferredResetArenaEntry *deferred_list_heads[10];
 extern const float lbl_8034BD18;
 extern const float lbl_8034BD4C;
 extern const float lbl_8034BD50;
-extern char lbl_8034BD54;
+extern char deferred_debug_text;
 
 extern void *memset(void *dest, int value, unsigned int size);
 extern void deferred_forget_model_lists(void);
@@ -65,5 +65,5 @@ void deferred_reset_arena(void) {
     deferred_depth_key_mode = 0;
     deferred_list_recorded = 0;
     deferred_forget_model_lists();
-    debug_text_print_formatted(0x2D, &lbl_8034BD54);
+    debug_text_print_formatted(0x2D, &deferred_debug_text);
 }

@@ -45,7 +45,7 @@ typedef struct CardMenuChooseChannelGlobal {
 } CardMenuChooseChannelGlobal;
 
 extern CardMenuChooseChannelController *pad_record_table[];
-extern CardMenuChooseChannelGlobal lbl_803081CC;
+extern CardMenuChooseChannelGlobal card_channel_records;
 extern const f32 lbl_8034B658;
 extern const f32 lbl_8034B648;
 
@@ -80,7 +80,7 @@ void card_menu_choose_channel(CardMenuChooseChannelObject *object)
     if (card_menu_any_display_animating(object) != 0) {
         return;
     }
-    if (lbl_803081CC.field_14 == 0 && lbl_803081CC.field_64 == 0) {
+    if (card_channel_records.field_14 == 0 && card_channel_records.field_64 == 0) {
         object->inner_24->resource_a = memory_card_probe_status(0);
         object->inner_24->resource_b = memory_card_probe_status(1);
         object->inner_24->previous_state = object->inner_24->state;

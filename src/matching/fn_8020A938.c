@@ -31,8 +31,8 @@ typedef struct ScriptCmdPrintTextGlobal {
     s32 field_15C8;
 } ScriptCmdPrintTextGlobal;
 
-extern char lbl_802D55A0[];
-extern char lbl_802D5628[];
+extern char script_cmd_message_offset_message2[];
+extern char script_cmd_print_text_message[];
 extern ScriptCmdPrintTextGlobal field_script_state;
 
 extern void debug_print_compiled_out(char *format, ...);
@@ -63,7 +63,7 @@ s32 script_cmd_print_text(u32 flags, ScriptCmdPrintTextState *state) {
         field_script_state.field_15C8 = 1;
         block = arena_allocate_counted_list0(1, 0xC);
         if (block == 0) {
-            debug_print_compiled_out(lbl_802D5628);
+            debug_print_compiled_out(script_cmd_print_text_message);
         }
 
         state->block_30 = block;
@@ -81,7 +81,7 @@ s32 script_cmd_print_text(u32 flags, ScriptCmdPrintTextState *state) {
             state->count_10++;
             /* Logged once on the fifth failed post; retries continue. */
             if (state->count_10 == 5) {
-                debug_print_compiled_out(lbl_802D55A0);
+                debug_print_compiled_out(script_cmd_message_offset_message2);
             }
         } else if (block->field_00 == 2) {
             field_script_state.field_15C8 = 0;

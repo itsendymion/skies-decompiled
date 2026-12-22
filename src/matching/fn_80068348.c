@@ -7,7 +7,7 @@ typedef struct BattleCupilModelIndexRecord {
 
 extern BattleCupilModelIndexRecord *battle_members[];
 extern char battle_cut_texture_prefixes[];
-extern char lbl_803489B0;
+extern char battle_cupil_name;
 
 extern int fn_8025CB24(char *destination, const char *format, ...);
 extern void debug_error_screen_stub(const char *message, const char *detail,
@@ -26,7 +26,7 @@ int battle_cupil_model_index(s16 object_index)
         model_index = 10;
         fn_8025CB24(detail, strings + 0x160, source_model);
         debug_error_screen_stub(strings + 0x174, detail,
-                    strings + 0x188, &lbl_803489B0);
+                    strings + 0x188, &battle_cupil_name);
     }
 
     return model_index;

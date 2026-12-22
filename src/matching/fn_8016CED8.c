@@ -5,11 +5,11 @@ extern u8 *sailing_panel_node;
 extern int sailing_panel_step(void);
 extern void *arena_allocate_tracked(unsigned int size);
 
-extern u8 lbl_802E7D5C[];
+extern u8 sailing_panel_group0[];
 extern u8 sailing_panel_speed_gauge[];
-extern u8 lbl_802E83E0[];
-extern u8 lbl_802E8464[];
-extern u8 lbl_802E84E8[];
+extern u8 sailing_panel_group2[];
+extern u8 sailing_panel_group3[];
+extern u8 sailing_panel_group4[];
 
 void sailing_panel_task(u8 *self) {
     switch (self[0x19]) {
@@ -21,11 +21,11 @@ void sailing_panel_task(u8 *self) {
         case 0:
             break;
         case 1:
-            *(void **)(*(u8 **)(sailing_panel_node + 0x28) + 0x00) = lbl_802E7D5C;
+            *(void **)(*(u8 **)(sailing_panel_node + 0x28) + 0x00) = sailing_panel_group0;
             *(void **)(*(u8 **)(sailing_panel_node + 0x28) + 0x04) = sailing_panel_speed_gauge;
-            *(void **)(*(u8 **)(sailing_panel_node + 0x28) + 0x08) = lbl_802E83E0;
-            *(void **)(*(u8 **)(sailing_panel_node + 0x28) + 0x0C) = lbl_802E8464;
-            *(void **)(*(u8 **)(sailing_panel_node + 0x28) + 0x10) = lbl_802E84E8;
+            *(void **)(*(u8 **)(sailing_panel_node + 0x28) + 0x08) = sailing_panel_group2;
+            *(void **)(*(u8 **)(sailing_panel_node + 0x28) + 0x0C) = sailing_panel_group3;
+            *(void **)(*(u8 **)(sailing_panel_node + 0x28) + 0x10) = sailing_panel_group4;
             break;
         case 2:
             break;

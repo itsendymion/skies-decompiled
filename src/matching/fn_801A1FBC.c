@@ -44,7 +44,7 @@ typedef struct CardMenuDrawModeSpritesEvent {
     u16 field_2A;
 } CardMenuDrawModeSpritesEvent;
 
-extern CardMenuDrawModeSpritesRoot lbl_803082D0;
+extern CardMenuDrawModeSpritesRoot menu_resource_root;
 extern const f32 lbl_8034B640;
 extern const f32 lbl_8034B658;
 extern const f32 lbl_8034B67C;
@@ -60,7 +60,7 @@ void card_menu_draw_mode_sprites(CardMenuDrawModeSpritesObject *object) {
     f32 zero;
 
     zero = lbl_8034B658;
-    event.owner = lbl_803082D0.field_0C;
+    event.owner = menu_resource_root.field_0C;
     event.field_18 = zero;
     event.field_1C = object->inner_24->field_18;
     event.field_20 = zero;
@@ -68,7 +68,7 @@ void card_menu_draw_mode_sprites(CardMenuDrawModeSpritesObject *object) {
     event.field_28 = 1;
 
     if (object->inner_24->mode != 0) {
-        event.resource = sprite_file_find_group(lbl_803082D0.resources_14, 0x0F);
+        event.resource = sprite_file_find_group(menu_resource_root.resources_14, 0x0F);
         event.field_0C = lbl_8034B640;
         event.field_10 = lbl_8034B67C;
         event.field_14 = lbl_8034B680;
@@ -77,7 +77,7 @@ void card_menu_draw_mode_sprites(CardMenuDrawModeSpritesObject *object) {
     }
 
     if (object->inner_24->mode != 4) {
-        event.resource = sprite_file_find_group(lbl_803082D0.resources_14, 0x10);
+        event.resource = sprite_file_find_group(menu_resource_root.resources_14, 0x10);
         event.field_0C = lbl_8034B640;
         event.field_10 = lbl_8034B684;
         event.field_14 = lbl_8034B688;

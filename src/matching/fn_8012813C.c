@@ -3,8 +3,8 @@ typedef unsigned short u16;
 typedef unsigned int u32;
 typedef float f32;
 
-extern u8 lbl_8034D470;
-extern u8 lbl_8034D474;
+extern u8 ship_selector_first_kinds;
+extern u8 ship_selector_first_row0;
 extern u32 lbl_8034A348;
 extern u16 lbl_8034A34C;
 extern const f32 lbl_8034A35C;
@@ -17,8 +17,8 @@ int ship_selector_init_first(void *object)
     u8 value[16];
     u8 *bytes = (u8 *)object;
 
-    value[4] = lbl_8034D470;
-    value[0] = lbl_8034D474;
+    value[4] = ship_selector_first_kinds;
+    value[0] = ship_selector_first_row0;
     *(u32 *)(value + 8) = lbl_8034A348;
     *(u16 *)(value + 12) = lbl_8034A34C;
 

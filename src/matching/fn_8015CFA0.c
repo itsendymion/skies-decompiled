@@ -42,7 +42,7 @@ typedef struct ScriptCmdMovePartTimedArg {
 } ScriptCmdMovePartTimedArg;
 
 extern const f32 lbl_8034AA40;
-extern char lbl_802B42B0[];
+extern char script_cmd_move_part_timed_message[];
 
 extern ScriptCmdMovePartTimedParts *actor_node_pose_sample_at(ScriptCmdMovePartTimedInner *inner, s32 mode, void *first,
                                     s32 first_mode, void *second, void *second_mode,
@@ -69,7 +69,7 @@ s32 script_cmd_move_part_timed(ScriptCmdMovePartTimedSelf *self, ScriptCmdMovePa
         parts = actor_node_pose_sample_at(inner, arg->part_1A, 0, 0, 0, 0, 1);
         arg->parts_2C = parts;
         if (parts == 0) {
-            debug_print_compiled_out(lbl_802B42B0, self->id_17A);
+            debug_print_compiled_out(script_cmd_move_part_timed_message, self->id_17A);
             return 0;
         }
         /* setup reuses the case-1 locals: x/vz hold the target's y/z */

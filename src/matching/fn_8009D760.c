@@ -61,7 +61,7 @@ typedef struct EffectChildSpawnContext {
     EffectChildSpawnTask *field_038;
 } EffectChildSpawnContext;
 
-extern char lbl_802B0EE8[];
+extern char effect_child_spawn_message[];
 
 extern void debug_print_compiled_out(char *format, ...);
 extern EffectChildSpawnTask *task_create_payload_after_parent(void *allocator, void *kind, s32 size);
@@ -80,7 +80,7 @@ EffectChildSpawnTask *effect_child_spawn(EffectChildSpawnOwner *owner, void *kin
     if (task == 0) {
         /* "Effect: Particle task make failed."; empty diagnostic, the task is
          * dereferenced below before the null test. */
-        debug_print_compiled_out(lbl_802B0EE8);
+        debug_print_compiled_out(effect_child_spawn_message);
     }
 
     task->flags_018 |= 1;

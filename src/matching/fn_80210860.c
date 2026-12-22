@@ -36,8 +36,8 @@ typedef struct ScriptSlotObjectPostGlobal {
 } ScriptSlotObjectPostGlobal;
 
 extern ScriptSlotObjectPostGlobal field_script_state;
-extern char lbl_802D6670[];
-extern char lbl_802D6694[];
+extern char script_slot_object_post_message1[];
+extern char script_slot_object_post_message2[];
 extern ScriptSlotObjectPostObject *arena_allocate_counted_list0(u32 count, u32 size);
 extern s16 script_slot_reserve(u32 identifier);
 extern s16 script_slot_find_by_id(u32 identifier);
@@ -60,7 +60,7 @@ ScriptSlotObjectPostObject *script_slot_object_post(ScriptSlotObjectPostDestinat
         slot = script_slot_reserve(identifier);
         if (slot != -1) {
             if (slot > 0x100) {
-                debug_print_compiled_out(lbl_802D6670, identifier);
+                debug_print_compiled_out(script_slot_object_post_message1, identifier);
             }
             object->slot = (u16)slot;
             taggedId = (u16)field_script_state.nextId | 0x00020000;
@@ -92,7 +92,7 @@ ScriptSlotObjectPostObject *script_slot_object_post(ScriptSlotObjectPostDestinat
                 destination->object_0C = object;
                 field_script_state.nextId++;
             } else {
-                debug_print_compiled_out(lbl_802D6694);
+                debug_print_compiled_out(script_slot_object_post_message2);
             }
         }
     }

@@ -13,7 +13,7 @@ typedef struct FontRelocateRelocHeader {
     u32 entry_count;
 } FontRelocateRelocHeader;
 
-extern u32 lbl_8034BF80;
+extern u32 font_file_magic;
 
 /*
  * Relocates a loaded "AFNT" font image in place: turns the entry-table,
@@ -24,8 +24,8 @@ void font_relocate(FontRelocateRelocHeader *header) {
     int matched;
     u8 *magic_bytes;
 
-    /* lbl_8034BF80 holds the bytes "AFNT". */
-    magic = lbl_8034BF80;
+    /* font_file_magic holds the bytes "AFNT". */
+    magic = font_file_magic;
     magic_bytes = (u8 *)&magic;
     if (header->magic[0] != magic_bytes[0]) {
         matched = 0;

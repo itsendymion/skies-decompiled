@@ -9,8 +9,8 @@ typedef struct SelectionEditorRunPhasesOwner {
 extern u8 *menu_screen_table[];
 extern u8 menu_page_records[];
 extern SelectionEditorRunPhasesOwner *field_menu_root;
-extern void *lbl_80347154;
-extern u32 lbl_80347110;
+extern void *menu_pad_index;
+extern u32 field_menu_screen;
 
 extern const float lbl_8034AF20;
 extern const float lbl_8034AF24;
@@ -87,8 +87,8 @@ int selection_editor_run_phases(void)
     case 2:
         if (field_menu_any_node_box_busy() == 0) {
             *(u32 *)((u8 *)global + 0x310) = 3;
-        } else if (menu_input_fires(lbl_80347154, 2) != 0 ||
-                   menu_input_fires(lbl_80347154, 1) != 0) {
+        } else if (menu_input_fires(menu_pad_index, 2) != 0 ||
+                   menu_input_fires(menu_pad_index, 1) != 0) {
             field_menu_release_node_boxes();
             *(u32 *)((u8 *)global + 0x310) = 3;
         }
@@ -134,13 +134,13 @@ int selection_editor_run_phases(void)
     case 18:
         if (field_menu_any_node_box_busy() == 0) {
             *(u32 *)((u8 *)menu_screen_table + 0x30C) = 0;
-            lbl_80347110 = 6;
+            field_menu_screen = 6;
             field_menu_select_screen_record(6);
-        } else if (menu_input_fires(lbl_80347154, 2) != 0 ||
-                   menu_input_fires(lbl_80347154, 1) != 0) {
+        } else if (menu_input_fires(menu_pad_index, 2) != 0 ||
+                   menu_input_fires(menu_pad_index, 1) != 0) {
             field_menu_release_node_boxes();
             *(u32 *)((u8 *)menu_screen_table + 0x30C) = 0;
-            lbl_80347110 = 6;
+            field_menu_screen = 6;
             field_menu_select_screen_record(6);
         }
         break;
@@ -153,13 +153,13 @@ int selection_editor_run_phases(void)
     case 19:
         if (field_menu_any_node_box_busy() == 0) {
             *(u32 *)((u8 *)menu_screen_table + 0x300) = 0;
-            lbl_80347110 = 3;
+            field_menu_screen = 3;
             field_menu_select_screen_record(3);
-        } else if (menu_input_fires(lbl_80347154, 2) != 0 ||
-                   menu_input_fires(lbl_80347154, 1) != 0) {
+        } else if (menu_input_fires(menu_pad_index, 2) != 0 ||
+                   menu_input_fires(menu_pad_index, 1) != 0) {
             field_menu_release_node_boxes();
             *(u32 *)((u8 *)menu_screen_table + 0x300) = 0;
-            lbl_80347110 = 3;
+            field_menu_screen = 3;
             field_menu_select_screen_record(3);
         }
         break;

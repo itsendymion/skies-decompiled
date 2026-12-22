@@ -71,7 +71,7 @@ extern void model_draw_install_default_config();
 extern void render_set_clear_colour();
 extern void render_camera_clear_view_slot();
 extern void heap_check();
-extern unsigned char lbl_802C4674[];
+extern unsigned char game_boot_message[];
 extern void debug_print_compiled_out();
 extern int boot_heap_check_result;
 extern int lbl_80347554;
@@ -367,8 +367,8 @@ L_801DC92C:
     mr r31, r3
     cmpwi r31, -0x1
     bne L_801DCA60
-    lis r4, lbl_802C4674@ha
-    addi r3, r4, lbl_802C4674@l
+    lis r4, game_boot_message@ha
+    addi r3, r4, game_boot_message@l
     crclr 6
     bl debug_print_compiled_out
 L_801DCA60:

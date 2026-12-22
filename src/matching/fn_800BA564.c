@@ -68,7 +68,7 @@ typedef struct PutmodelExDrawModelContext {
     f32 scale_120;
 } PutmodelExDrawModelContext;
 
-extern char lbl_802B1294[];
+extern char putmodel_ex_draw_model_message[];
 
 extern void camera_angles_copy_masked(PutmodelExDrawModelVec *position, PutmodelExDrawModelVec *rotation, s32 mode);
 extern void render_matrix_push(void);
@@ -129,7 +129,7 @@ void putmodel_ex_draw_model(PutmodelExDrawModelOwner *owner, PutmodelExDrawModel
             if (context->wait_114 == 0) {
                 node = arena_allocate_counted_list0(1, 0x38);
                 if (node == 0) {
-                    debug_print_compiled_out(lbl_802B1294);
+                    debug_print_compiled_out(putmodel_ex_draw_model_message);
                 }
                 node->position_00 = owner->position_38;
                 node->rotation_0C = owner->rotation_44;

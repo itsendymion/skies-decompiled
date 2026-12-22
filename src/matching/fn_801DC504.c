@@ -43,7 +43,7 @@ void game_shut_down(void) {
     heap_destroy(deferred_heap);
 
     if (devkit_report_enabled != 0) {
-        mode = session_loop_running != 0 ? lbl_8034BED0 : lbl_802C4668;
-        OSReport(lbl_802C4644, mode, lbl_8034BEC0, 0x4BA);
+        mode = session_loop_running != 0 ? shut_down_mode_running : shut_down_mode_idle;
+        OSReport(shut_down_message, mode, boot_source_name, 0x4BA);
     }
 }

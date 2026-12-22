@@ -10,36 +10,36 @@ typedef struct MuralScreenReleaseResourcesOuter {
     MuralScreenReleaseResourcesInner *field_4;
 } MuralScreenReleaseResourcesOuter;
 
-extern void *lbl_803470D8;
-extern void *lbl_803470DC;
-extern void *lbl_803470E0;
-extern MuralScreenReleaseResourcesOuter *lbl_803470E4;
+extern void *mural_sprites2;
+extern void *mural_sprites;
+extern void *mural_archive;
+extern MuralScreenReleaseResourcesOuter *mural_sprite_model;
 
 void sprite_file_release_table(void *arg0);
 void arena_free_list0_clone(void *arg0);
 void texture_cache_release_list(void *arg0, s32 arg1);
 
 void mural_screen_release_resources(void) {
-    if (lbl_803470DC != 0) {
-        sprite_file_release_table(lbl_803470DC);
-        arena_free_list0_clone(lbl_803470DC);
-        lbl_803470DC = 0;
+    if (mural_sprites != 0) {
+        sprite_file_release_table(mural_sprites);
+        arena_free_list0_clone(mural_sprites);
+        mural_sprites = 0;
     }
 
-    if (lbl_803470D8 != 0) {
-        sprite_file_release_table(lbl_803470D8);
-        arena_free_list0_clone(lbl_803470D8);
-        lbl_803470D8 = 0;
+    if (mural_sprites2 != 0) {
+        sprite_file_release_table(mural_sprites2);
+        arena_free_list0_clone(mural_sprites2);
+        mural_sprites2 = 0;
     }
 
-    if (lbl_803470E4 != 0) {
-        texture_cache_release_list(lbl_803470E4->field_4->field_20, 0);
-        arena_free_list0_clone(lbl_803470E4);
-        lbl_803470E4 = 0;
+    if (mural_sprite_model != 0) {
+        texture_cache_release_list(mural_sprite_model->field_4->field_20, 0);
+        arena_free_list0_clone(mural_sprite_model);
+        mural_sprite_model = 0;
     }
 
-    if (lbl_803470E0 != 0) {
-        arena_free_list0_clone(lbl_803470E0);
-        lbl_803470E0 = 0;
+    if (mural_archive != 0) {
+        arena_free_list0_clone(mural_archive);
+        mural_archive = 0;
     }
 }

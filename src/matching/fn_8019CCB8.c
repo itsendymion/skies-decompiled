@@ -99,7 +99,7 @@ extern PlayerWakeSpritesEntity *player_actor;
 extern const f32 lbl_8034B5E0;
 extern const f32 lbl_8034B5E4;
 extern const f32 lbl_8034B5E8;
-extern const char lbl_802B48E8[];
+extern const char player_wake_sprites_message[];
 
 extern void texture_cache_register_list(void *resource);
 extern void debug_print_compiled_out(const char *format, ...);
@@ -144,7 +144,7 @@ void player_wake_sprites(PlayerWakeSpritesTask *task)
             texture_cache_register_list(route->resource_100);
         }
         if (route->controller_1C8->parameters_10->option_count_00 < 12) {
-            debug_print_compiled_out(lbl_802B48E8);
+            debug_print_compiled_out(player_wake_sprites_message);
         }
         task->state_19++;
         /* fall through */

@@ -36,7 +36,7 @@ typedef struct BattleStatusWindowSetStateObjData {
 
 extern BattleStatusWindowSettersObj *battle_status_windows[];
 extern BattleStatusWindowSetStateObjData *battle_members[];
-extern void *lbl_80347394;
+extern void *battle_debug_root;
 
 /*
  * Sets `mask` in an actor slot's +0x3E and +0x3C (and flag 0x20000000 in
@@ -122,7 +122,7 @@ void battle_status_window_set_state(s16 index, s16 state) {
     obj->state = state;
     switch (state) {
     case 2:
-        if (lbl_80347394 == 0) {
+        if (battle_debug_root == 0) {
             s32 value = battle_members[index]->value14;
             obj = battle_status_windows[index];
             if (obj->value28 != value) {

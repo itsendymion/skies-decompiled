@@ -10,8 +10,8 @@ typedef struct EntryStateSnapshot {
     s32 initial;
 } EntryStateSnapshot;
 
-__declspec(section ".sdata2") extern const char lbl_8034BC14[];
-extern const char lbl_802C3B70[];
+__declspec(section ".sdata2") extern const char loader_source_name[];
+extern const char loader_state_message[];
 extern LoaderStartSteppedEntry *loader_list;
 extern void boot_report_fatal_error(const char *file, s32 line, const char *message, ...);
 
@@ -27,7 +27,7 @@ s32 loader_start_stepped(LoaderStartSteppedEntry *entry) {
 
     if (entry->state == 1) {
         entry->state = 0;
-        boot_report_fatal_error(lbl_8034BC14, 0x285, lbl_802C3B70);
+        boot_report_fatal_error(loader_source_name, 0x285, loader_state_message);
     }
 
     if (entry->state == 2) {

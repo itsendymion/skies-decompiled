@@ -28,7 +28,7 @@ typedef struct BattleCharacterPushDrawContextArg {
     int flag_30;
 } BattleCharacterPushDrawContextArg;
 
-extern void *lbl_80347394;
+extern void *battle_debug_root;
 extern f32 lbl_80348294;
 
 extern void draw_context_copy_current(BattleCharacterPushDrawContextContext *context);
@@ -51,7 +51,7 @@ int battle_character_push_draw_context(BattleCharacterPushDrawContextArg *arg0) 
     context.field_18 = arg0->field_0C;
 
     /* both branches are identical in retail */
-    if (lbl_80347394 != 0) {
+    if (battle_debug_root != 0) {
         context.mask_04 &= ~0x700;
     } else {
         context.mask_04 &= ~0x700;

@@ -14,8 +14,8 @@ typedef struct ArenaFindOrAllocateStageBlockNode {
 
 extern ArenaFindOrAllocateStageBlockNode *arena_list_heads[3];
 extern s32 stage_block_found;
-extern char lbl_802C4754[];
-extern char lbl_802C4774[];
+extern char stage_block_key_message[];
+extern char arena_find_or_allocate_stage_block_message[];
 
 extern void debug_print_compiled_out(char *format, ...);
 extern void *arena_allocate_node(ArenaFindOrAllocateStageBlockNode **slot, u32 key, s32 flags, s32 size);
@@ -25,7 +25,7 @@ static inline ArenaFindOrAllocateStageBlockNode *find_node(ArenaFindOrAllocateSt
     ArenaFindOrAllocateStageBlockNode *node = head;
 
     if (key + 0x10000 == 0xFFFF) {
-        debug_print_compiled_out(lbl_802C4754);
+        debug_print_compiled_out(stage_block_key_message);
     }
     if (node != 0) {
         do {
@@ -54,7 +54,7 @@ void *arena_find_or_allocate_stage_block(u16 kind, s8 letter, u16 index, s32 siz
     if (node != 0) {
         data = node->data_00;
         if (((size + 0x1F) & ~0x1F) != node->size_04) {
-            debug_print_compiled_out(lbl_802C4774, (u32)kind, letter, index);
+            debug_print_compiled_out(arena_find_or_allocate_stage_block_message, (u32)kind, letter, index);
             data = 0;
         }
         stage_block_found = 1;

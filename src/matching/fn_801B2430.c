@@ -50,9 +50,9 @@ typedef struct ShopDrawPricePanelRoot {
 } ShopDrawPricePanelRoot;
 
 extern int reset_in_progress;
-extern char lbl_803082D0[];
-extern char lbl_802B6DF8[];
-extern void *lbl_802EC04C[];
+extern char menu_resource_root[];
+extern char shop_price_panel_sprites[];
+extern void *shop_panel_texts[];
 extern ShopDrawPricePanelRoot *shop_screen_task;
 static const f32 lbl_8034B878 = 1.0f;
 static const f32 lbl_8034B8BC = 84.0f;
@@ -96,8 +96,8 @@ void shop_draw_price_panel(ShopDrawPricePanelTask *self) {
 
         panel_record_step(self->payload28);
         menu_sprites_draw_run(
-            lbl_803082D0 + 8,
-            lbl_802B6DF8,
+            menu_resource_root + 8,
+            shop_price_panel_sprites,
             (void *)4,
             self->payload28->field_00,
             lbl_8034B878,
@@ -115,7 +115,7 @@ void shop_draw_price_panel(ShopDrawPricePanelTask *self) {
         text_queue_at_position(
             (s32)(lbl_8034B898 + self->payload28->field_04),
             (s32)(lbl_8034B9B0 + self->payload28->field_08),
-            lbl_802EC04C[5]);
+            shop_panel_texts[5]);
         text_colour_stack_pop(1);
 
         vector.x = self->payload28->field_04 + self->payload28->field_1c +

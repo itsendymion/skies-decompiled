@@ -34,8 +34,8 @@ typedef struct ScriptCmdQueueType6Tag27Global {
 } ScriptCmdQueueType6Tag27Global;
 
 __declspec(section ".sdata2") extern const f32 lbl_8034C1E0;
-extern char lbl_802D4E70[];
-extern char lbl_802D4E84[];
+extern char script_cmd_queue_type6_tag27_message1[];
+extern char script_cmd_queue_type6_tag27_message2[];
 extern ScriptCmdQueueType6Tag27Global field_script_state;
 
 extern f32 script_eval_expression(u8 **cursor);
@@ -58,7 +58,7 @@ s32 script_cmd_queue_type6_tag27(u16 flags, ScriptCmdQueueType6Tag27State *state
         cursor = state->cursor + 4;
         object = arena_allocate_counted_list0(1, sizeof(ScriptCmdQueueType6Tag27Object));
         if (object == 0) {
-            debug_print_compiled_out(lbl_802D4E70);
+            debug_print_compiled_out(script_cmd_queue_type6_tag27_message1);
         }
         state->object = object;
         object->state = 0;
@@ -91,7 +91,7 @@ s32 script_cmd_queue_type6_tag27(u16 flags, ScriptCmdQueueType6Tag27State *state
                                         state->handle_arg2, state->handle_arg3);
             state->retry_count++;
             if (state->retry_count == 5) {
-                debug_print_compiled_out(lbl_802D4E84);
+                debug_print_compiled_out(script_cmd_queue_type6_tag27_message2);
             }
         } else if (object->state == 2) {
             return 0;

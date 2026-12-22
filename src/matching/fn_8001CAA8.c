@@ -52,7 +52,7 @@ typedef struct BattleActorRouteDispatchGlobal {
 } BattleActorRouteDispatchGlobal;
 
 extern void *battle_state[];
-extern BattleActorRouteDispatchGlobal *lbl_80347394;
+extern BattleActorRouteDispatchGlobal *battle_debug_root;
 extern s32 battle_actor_state_allows_mode(BattleActorRouteDispatchOwner *owner);
 extern s16 battle_match_dispatch_list_nodes(BattleActorRouteDispatchOwner *owner, s32 arg1, s32 arg2, s32 arg3,
                        void *arg4);
@@ -176,8 +176,8 @@ void battle_actor_route_dispatch(BattleActorRouteDispatchOwner *owner)
     goto first_final;
 
 global_check:
-    if (lbl_80347394 != 0) {
-        if ((lbl_80347394->state_24->flags_3C & 0x40000u) != 0) {
+    if (battle_debug_root != 0) {
+        if ((battle_debug_root->state_24->flags_3C & 0x40000u) != 0) {
             valid = 1;
         } else {
             goto invalid_global;

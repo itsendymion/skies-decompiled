@@ -38,8 +38,8 @@ typedef struct ScriptCmdPostTag25Global {
 
 __declspec(section ".sdata2") extern const f32 lbl_8034C1A0;
 __declspec(section ".sdata2") extern const f32 lbl_8034C1B0;
-extern char lbl_802D488C[];
-extern char lbl_802D48A8[];
+extern char script_cmd_post_tag25_message1[];
+extern char script_cmd_post_tag25_message2[];
 extern ScriptCmdPostTag25Global field_script_state;
 
 extern f32 script_eval_expression(u8 **cursor);
@@ -64,7 +64,7 @@ s32 script_cmd_post_tag25(u32 flags, ScriptCmdPostTag25State *state)
         cursor = state->cursor;
         object = arena_allocate_counted_list0(1, 0x44);
         if (object == 0) {
-            debug_print_compiled_out(lbl_802D488C);
+            debug_print_compiled_out(script_cmd_post_tag25_message1);
         }
         state->object = object;
         cursor += 4;
@@ -134,7 +134,7 @@ s32 script_cmd_post_tag25(u32 flags, ScriptCmdPostTag25State *state)
                                         state->handle_arg2, state->handle_arg3);
             state->retry_count++;
             if (state->retry_count == 5) {
-                debug_print_compiled_out(lbl_802D48A8);
+                debug_print_compiled_out(script_cmd_post_tag25_message2);
             }
         } else if (object->state == 2) {
             return 0;

@@ -59,10 +59,10 @@ typedef struct ShopWantedListChoiceController {
 extern s32 reset_in_progress;
 extern ShopWantedListChoiceController *pad_record_table[];
 extern s8 script_byte_variables[];
-extern char lbl_802C398C[];
-extern char lbl_8034BB30;
-extern char lbl_8034BB38;
-extern void *lbl_803471A0;
+extern char shop_wanted_list_choice_format[];
+extern char wanted_poster_early_suffix;
+extern char wanted_poster_full_suffix;
+extern void *wanted_poster_picture;
 extern const float lbl_8034BAF8;
 extern const float lbl_8034BAFC;
 extern const float lbl_8034BB00;
@@ -193,14 +193,14 @@ void shop_wanted_list_choice(ShopWantedListChoiceRoot *root) {
         shop_release_child_task_slot(root, 8);
         root->state_19 = 11;
         root->state_24->mode_03 = 0;
-        fn_8025CB24(path, lbl_802C398C, root->state_24->choice_04 + 1);
+        fn_8025CB24(path, shop_wanted_list_choice_format, root->state_24->choice_04 + 1);
         if (script_byte_variables[root->state_24->choice_04 + 0x64] < 3) {
-            fn_8025F0B0(path, &lbl_8034BB30);
+            fn_8025F0B0(path, &wanted_poster_early_suffix);
         } else {
-            fn_8025F0B0(path, &lbl_8034BB38);
+            fn_8025F0B0(path, &wanted_poster_full_suffix);
         }
-        lbl_803471A0 = model_load_with_textures(path);
-        texture_cache_register_list(*(void **)((char *)(*(void **)((char *)lbl_803471A0 + 4)) + 0x20));
+        wanted_poster_picture = model_load_with_textures(path);
+        texture_cache_register_list(*(void **)((char *)(*(void **)((char *)wanted_poster_picture + 4)) + 0x20));
         wanted_list_load_archive();
         break;
     default:

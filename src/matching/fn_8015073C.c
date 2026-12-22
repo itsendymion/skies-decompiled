@@ -29,7 +29,7 @@ typedef struct ShipCameraInitCurrentEntryObject {
 } ShipCameraInitCurrentEntryObject;
 
 extern s32 ship_round_phase;
-extern s32 lbl_803472B8;
+extern s32 ship_view_side;
 extern s32 ship_rule_turn;
 extern void *ship_auto_camera_command_value(ShipCameraInitCurrentEntryObject *object, s32 value,
                          void *entry_data);
@@ -44,7 +44,7 @@ void ship_camera_init_current_entry(ShipCameraInitCurrentEntryState *state, void
     value = *(s16 *)((u8 *)table
         + ship_rule_turn * 0xC80
         + ship_round_phase * 0x320
-        + lbl_803472B8 * 0x190
+        + ship_view_side * 0x190
         + entry->field_04 * 0x32
         + state->field_00 * 2);
     if (value == -1) {

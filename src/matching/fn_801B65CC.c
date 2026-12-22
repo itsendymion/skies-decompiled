@@ -46,7 +46,7 @@ extern const f32 lbl_8034B878;
 extern const f32 lbl_8034B89C;
 extern const f32 lbl_8034B8A4;
 extern const f32 lbl_802B8EDC[];
-extern ShopDescriptionWindowCreatePair lbl_802EC01C[];
+extern ShopDescriptionWindowCreatePair shop_mode_buttons[];
 
 extern ShopDescriptionWindowCreateRecord *task_create_after_parent(
     void *owner,
@@ -75,7 +75,7 @@ ShopDescriptionWindowCreateRecord *shop_description_window_create(void *owner, u
     self->payload28->field_1c = lbl_8034B8A4;
     self->payload28->field_20 = lbl_8034B8A4;
     self->payload28->field_34 = lbl_8034B878;
-    self->payload28->field_4c = lbl_802EC01C[index].data;
+    self->payload28->field_4c = shop_mode_buttons[index].data;
     self->payload28->field_56 = index;
     panel_record_reset_to_lower(self->payload28);
 

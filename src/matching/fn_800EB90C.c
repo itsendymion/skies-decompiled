@@ -69,13 +69,13 @@ extern SonarMapLockModeSelection sonar_map_grid;
 extern SonarMapLockModeHud script_byte_variables;
 extern SonarMapLockModeController *pad_record_table[];
 extern void *sonar_pulse_sound;
-extern void *lbl_80346DE4;
+extern void *sonar_lock_sound_handle;
 extern SonarMapLockModeState *sonar_map_data;
 extern SonarMapLockModeOwner *sonar_map_task;
 extern SonarMapLockModeCamera *player_actor;
 extern s32 reset_in_progress;
-__declspec(section ".sdata2") extern const char lbl_80349834[];
-__declspec(section ".sdata2") extern const char lbl_8034983C[];
+__declspec(section ".sdata2") extern const char sonar_map_lock_entry_name[];
+__declspec(section ".sdata2") extern const char sonar_map_commit_entry_name[];
 
 extern s16 sonar_map_cursor_from_position(SonarMapLockModeCamera *camera);
 extern s16 sonar_map_cursor_explore(void);
@@ -126,7 +126,7 @@ static inline void commit_mode(s16 selected)
 {
     sonar_map_data->active_0A = 1;
     sonar_map_task->state_19 = 2;
-    script_entry_select_name(lbl_8034983C);
+    script_entry_select_name(sonar_map_commit_entry_name);
     if (selected == -1) {
         sonar_map_data->mode_0C = 3;
     } else {
@@ -160,7 +160,7 @@ s32 sonar_map_lock_mode(void)
                     stepped_values_start_one(1.0f, 0.0f,
                                 &sonar_map_data->items_1D38[sonar_map_grid.count_14], 0xF, 0);
                     sonar_map_mark_around_cursor();
-                    script_entry_select_name(lbl_80349834);
+                    script_entry_select_name(sonar_map_lock_entry_name);
                 }
             }
         } else if (pad_record_table[0]->buttons_08 & 0x100) {
@@ -203,7 +203,7 @@ s32 sonar_map_lock_mode(void)
     if (sonar_map_data->timer_1C96 >= 0) {
         if (sonar_map_data->timer_1C96 == 0) {
             sonar_map_data->timer_1C96 = -1;
-            lbl_80346DE4 = sound_effect_play(0xE, 5, 3);
+            sonar_lock_sound_handle = sound_effect_play(0xE, 5, 3);
         } else {
             sonar_map_data->timer_1C96--;
         }

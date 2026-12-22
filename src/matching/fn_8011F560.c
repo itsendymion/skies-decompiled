@@ -28,7 +28,7 @@ typedef struct DiscoveryParticlesAngleWalkOwner {
     s32 count_24;
 } DiscoveryParticlesAngleWalkOwner;
 
-extern const f32 lbl_802B3278[3];
+extern const f32 discovery_particle_axis[3];
 
 extern s32 game_rand(void);
 extern f32 angle_cosine_16bit(s32 angle);
@@ -43,7 +43,7 @@ void discovery_particles_angle_walk(DiscoveryParticlesAngleWalkOwner *owner)
     s32 count = owner->count_24;
     DiscoveryParticlesAngleWalkNode *node = owner->nodes_20;
     s32 *values;
-    const f32 *axis = lbl_802B3278;
+    const f32 *axis = discovery_particle_axis;
     s32 *value;
     s32 *sum;
     s32 j;

@@ -5,7 +5,7 @@ typedef struct ShipCardKindResultCodeEntry {
     s32 field_20;
 } ShipCardKindResultCodeEntry;
 
-extern s32 lbl_80347290;
+extern s32 ship_party_menu_active;
 extern s32 ship_card_kind_results[];
 extern ShipCardKindResultCodeEntry *ship_route_entry;
 extern s32 ship_route_entry_index;
@@ -15,13 +15,13 @@ extern s32 ship_match_row_byte_3a_or_52(s32 arg0, s32 arg1);
 
 /*
  * Maps the kind of slot ship_route_entry_index's card on the given side to the
- * result code ship_view_figures stores; 0 while lbl_80347290 is set.
+ * result code ship_view_figures stores; 0 while ship_party_menu_active is set.
  */
 s32 ship_card_kind_result_code(s32 arg0, s32 arg1) {
     s32 mode;
     s32 result;
 
-    if (lbl_80347290 == 1) {
+    if (ship_party_menu_active == 1) {
         return 0;
     }
 

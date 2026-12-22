@@ -57,9 +57,9 @@ extern int sound_heap;
 extern u32 music_sequence_handle;
 extern s32 sound_effect_bank_swap;
 extern SoundTrackLoadStreamTrack *sound_track_loading;
-__declspec(section ".sdata2") extern const char lbl_8034C3B0[];
-__declspec(section ".sdata2") extern const char lbl_8034C3B8[];
-__declspec(section ".sdata2") extern const char lbl_8034C3C0[];
+__declspec(section ".sdata2") extern const char sound_track_load_stream_format[];
+__declspec(section ".sdata2") extern const char sound_track_suffix_a[];
+__declspec(section ".sdata2") extern const char sound_track_suffix_b[];
 
 extern s32 sound_track_index_from_name(char *name);
 extern s32 sound_bank_complete_load(void);
@@ -225,7 +225,7 @@ void sound_track_load_stream(const char *name, void *buffer)
     track->flags_34 = (buffer != 0) ? 2 : 0;
     file = &lbl_803150E4;
     table = 0;
-    fn_8025CB24(path_a, lbl_8034C3B0, local, lbl_8034C3B8);
+    fn_8025CB24(path_a, sound_track_load_stream_format, local, sound_track_suffix_a);
     if (fn_8023A818(path_a, file) != 0 && file->length_34 != 0) {
         size = (file->length_34 + 0x1F) & ~0x1F;
         table = heap_allocate_zeroed(sound_heap, size);
@@ -239,7 +239,7 @@ void sound_track_load_stream(const char *name, void *buffer)
     } else {
         info = &lbl_803150A8;
         samples = 0;
-        fn_8025CB24(path_b, lbl_8034C3B0, local, lbl_8034C3C0);
+        fn_8025CB24(path_b, sound_track_load_stream_format, local, sound_track_suffix_b);
         if (fn_8023A818(path_b, info) != 0 && info->length_34 != 0) {
             size2 = (info->length_34 + 0x1F) & ~0x1F;
             samples = arena_allocate_tracked(size2);

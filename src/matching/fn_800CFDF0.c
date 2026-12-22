@@ -1,4 +1,4 @@
-extern unsigned char lbl_802B152C[];
+extern unsigned char field_ship_steering_base[];
 extern void controller_stick_magnitude();
 extern void controller_stick_angle();
 extern const float lbl_80349310;
@@ -39,9 +39,9 @@ asm void field_ship_steering_step(void *ship) {
     stw r30, 0x38(r1)
     stw r29, 0x34(r1)
     stw r28, 0x30(r1)
-    lis r4, lbl_802B152C@ha
+    lis r4, field_ship_steering_base@ha
     mr r28, r3
-    addi r7, r4, lbl_802B152C@l
+    addi r7, r4, field_ship_steering_base@l
     li r3, 0x5
     lwz r6, 0x0(r7)
     li r4, 0x0

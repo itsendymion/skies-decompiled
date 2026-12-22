@@ -25,7 +25,7 @@ typedef struct MotionStartRecordState {
     u32 word30;
 } MotionStartRecordState;
 
-extern MotionStartRecordInput lbl_802DAD38;
+extern MotionStartRecordInput default_motion_header;
 extern MotionStartRecordState *motion_dispatch;
 extern u32 motion_vector_interpolators[2];
 extern u32 motion_s32_angle_interpolators[2];
@@ -52,7 +52,7 @@ void motion_start_record(MotionStartRecordInput *input, f32 value)
     u32 selector;
 
     if (input == 0) {
-        input = &lbl_802DAD38;
+        input = &default_motion_header;
     }
     selector = (input->halfA & 0xC0) > 0;
 

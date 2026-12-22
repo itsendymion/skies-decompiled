@@ -64,7 +64,7 @@ typedef struct BattleActorArrivalDeparturePhasesGlobal {
 
 extern BattleActorArrivalDeparturePhasesGlobal battle_state;
 extern s16 battle_slot_wait_bits;
-extern void *lbl_80347394;
+extern void *battle_debug_root;
 
 extern s32 battle_character_is_acting(s32 id, BattleActorArrivalDeparturePhasesObject *object);
 extern s8 battle_voice_is_ready(BattleActorArrivalDeparturePhasesObject *object);
@@ -208,7 +208,7 @@ void battle_actor_arrival_departure_phases(BattleActorArrivalDeparturePhasesObje
             battle_character_record_history_value(state);
         }
         state->field_134 = 1;
-        if (battle_name_classify_six_pairs(inner->model_10->field_0C) >= 0 && lbl_80347394 == 0 &&
+        if (battle_name_classify_six_pairs(inner->model_10->field_0C) >= 0 && battle_debug_root == 0 &&
             battle_status_window_test_mask(state->field_00, 2) == 0) {
             battle_status_window_set_mask_gated(state->field_00, 2);
             battle_slot_wait_bits |= 1 << state->field_00;
@@ -216,7 +216,7 @@ void battle_actor_arrival_departure_phases(BattleActorArrivalDeparturePhasesObje
         state->field_12 = 7;
         break;
     case 7:
-        if (battle_name_classify_six_pairs(inner->model_10->field_0C) < 0 && lbl_80347394 == 0) {
+        if (battle_name_classify_six_pairs(inner->model_10->field_0C) < 0 && battle_debug_root == 0) {
             state->field_1F8 = 3;
             if (battle_actor_animation_in_six_groups(object) != 0) {
                 state->field_12 = 0xC;
@@ -224,7 +224,7 @@ void battle_actor_arrival_departure_phases(BattleActorArrivalDeparturePhasesObje
                 state->field_12 = 0xA;
                 return;
             }
-        } else if (lbl_80347394 == 0) {
+        } else if (battle_debug_root == 0) {
             if (battle_slot_activity_mode(state->field_00) != 3) {
                 battle_availability_bit_clear_if_inactive(state->field_00);
             }

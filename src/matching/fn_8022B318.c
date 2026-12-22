@@ -18,7 +18,7 @@ typedef struct StorageState3FormatPromptDescriptor {
     s32 field_1C;
 } StorageState3FormatPromptDescriptor;
 
-extern void* lbl_802F9238[];
+extern void* storage_messages[];
 extern StorageState3FormatPromptController* pad_record_table[];
 extern s32 card_write_in_progress;
 
@@ -35,9 +35,9 @@ void storage_state3_format_prompt(StorageState3FormatPromptDescriptor* descripto
     s32 color;
     u32 flags;
 
-    text_queue_at_position(0x18, 0xB0, lbl_802F9238[0xB + descriptor->field_10]);
-    text_queue_at_position(0x18, 0xF8, lbl_802F9238[0xF]);
-    text_queue_at_position(0x18, 0x140, lbl_802F9238[0x13]);
+    text_queue_at_position(0x18, 0xB0, storage_messages[0xB + descriptor->field_10]);
+    text_queue_at_position(0x18, 0xF8, storage_messages[0xF]);
+    text_queue_at_position(0x18, 0x140, storage_messages[0x13]);
 
     /* selected answer white, the other grey */
     color = 0xFF808080;
@@ -46,7 +46,7 @@ void storage_state3_format_prompt(StorageState3FormatPromptDescriptor* descripto
     }
     text_style_set_colour(color);
 
-    text_queue_at_position(0xE0, 0x188, lbl_802F9238[0]);
+    text_queue_at_position(0xE0, 0x188, storage_messages[0]);
 
     color = 0xFF808080;
     if (descriptor->field_14 == 1) {
@@ -54,7 +54,7 @@ void storage_state3_format_prompt(StorageState3FormatPromptDescriptor* descripto
     }
     text_style_set_colour(color);
 
-    text_queue_at_position(0x158, 0x188, lbl_802F9238[1]);
+    text_queue_at_position(0x158, 0x188, storage_messages[1]);
 
     if (descriptor->field_1C == 0) {
         descriptor->input_state_0C = memory_card_poll_both_slots(&descriptor->field_10);

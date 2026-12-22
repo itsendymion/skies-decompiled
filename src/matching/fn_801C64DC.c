@@ -32,7 +32,7 @@ typedef struct LoaderOpenSyncHeader {
     s32 size;
 } LoaderOpenSyncHeader;
 
-__declspec(section ".sdata2") extern const char lbl_8034BC14[];
+__declspec(section ".sdata2") extern const char loader_source_name[];
 extern const f32 lbl_8034BC1C;
 
 extern void *arena_allocate_tracked(u32 size);
@@ -53,7 +53,7 @@ LoaderOpenSyncLoader *loader_open_sync(char *path) {
 
     loader = arena_allocate_tracked(0xA0);
     if (loader == 0) {
-        boot_report_fatal_error(lbl_8034BC14, 0x399, 0);
+        boot_report_fatal_error(loader_source_name, 0x399, 0);
     }
     entry = fn_8023A4B0(path);
     if (entry == -1) {
@@ -96,11 +96,11 @@ LoaderOpenSyncLoader *loader_open_sync(char *path) {
             loader->address_70 = arena_allocate_tracked(0x20000);
         }
         if (loader->address_70 == 0) {
-            boot_report_fatal_error(lbl_8034BC14, 0x3EE, 0);
+            boot_report_fatal_error(loader_source_name, 0x3EE, 0);
         }
         loader->buffer_78 = arena_allocate_tracked(0x1000);
         if (loader->buffer_78 == 0) {
-            boot_report_fatal_error(lbl_8034BC14, 0x3F9, 0);
+            boot_report_fatal_error(loader_source_name, 0x3F9, 0);
         }
     }
     loader->field_44 = 0;

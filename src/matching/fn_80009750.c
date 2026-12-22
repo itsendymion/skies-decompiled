@@ -1,5 +1,5 @@
-__declspec(section ".sdata2") extern const char lbl_80348074[];
-__declspec(section ".sdata2") extern const char lbl_80348078[];
+__declspec(section ".sdata2") extern const char battle_std_path_start[];
+__declspec(section ".sdata2") extern const char battle_std_path_suffix[];
 extern const char battle_std_path_format[];
 
 typedef signed char s8;
@@ -21,11 +21,11 @@ void battle_std_table_load(s8 *path_part, const char *suffix_src, void *arg2) {
     battle_string_strip_extension(suffix);
 
     if (path_part[0] != '/') {
-        /* lbl_80348074 = "/", lbl_80348078 = ".STD". */
-        fn_8025F120(path, lbl_80348074);
+        /* battle_std_path_start = "/", battle_std_path_suffix = ".STD". */
+        fn_8025F120(path, battle_std_path_start);
         fn_8025F0B0(path, (const char *)path_part);
         fn_8025F0B0(path, suffix);
-        fn_8025F0B0(path, lbl_80348078);
+        fn_8025F0B0(path, battle_std_path_suffix);
     } else {
         /* "%s%s.STD" */
         fn_8025CB24(path, battle_std_path_format, path_part, suffix);

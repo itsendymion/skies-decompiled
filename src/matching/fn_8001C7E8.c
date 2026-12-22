@@ -45,7 +45,7 @@ typedef struct BattleActorRouteResultFlagsGlobal {
     BattleActorRouteResultFlagsGlobalState* state_24;
 } BattleActorRouteResultFlagsGlobal;
 
-extern BattleActorRouteResultFlagsGlobal* lbl_80347394;
+extern BattleActorRouteResultFlagsGlobal* battle_debug_root;
 extern u32 battle_route_key_classify(s16 selector, s16 value);
 extern int battle_character_action_motion_id(void* object, s16 mode, s16 value);
 extern int battle_slot_status_bits(u8 value, u32 mask);
@@ -160,8 +160,8 @@ int battle_actor_route_result_flags(BattleActorRouteResultFlagsOwner* owner) {
     goto final_checks;
 
 global_check:
-    if (lbl_80347394 != 0) {
-        if ((lbl_80347394->state_24->flags_3C & 0x40000u) != 0) {
+    if (battle_debug_root != 0) {
+        if ((battle_debug_root->state_24->flags_3C & 0x40000u) != 0) {
             valid = 1;
         } else {
             goto invalid_result;

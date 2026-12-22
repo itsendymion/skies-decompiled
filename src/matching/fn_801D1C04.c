@@ -17,7 +17,7 @@ typedef struct GXRenderModeObj {
     unsigned char v_filter[7];
 } GXRenderModeObj;
 
-extern const char lbl_802C41E0[];
+extern const char video_constants[];
 extern GXRenderModeObj pal_render_mode;
 extern GXRenderModeObj ntsc_render_mode;
 extern GXRenderModeObj mpal_render_mode;
@@ -37,7 +37,7 @@ void video_pick_render_mode(void) {
     const char *formats[6];
     s32 format;
 
-    base = lbl_802C41E0;
+    base = video_constants;
     formats[0] = *(const char **)(base + 0x24);
     formats[1] = *(const char **)(base + 0x28);
     formats[2] = *(const char **)(base + 0x2C);

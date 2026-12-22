@@ -77,8 +77,8 @@ extern char lbl_802B14FC[];
 extern char lbl_802B1508[];
 extern char lbl_802B1514[];
 extern char lbl_802B1520[];
-extern char lbl_802B1550[];
-extern char lbl_802B1568[];
+extern char field_ship_actor_setup_message1[];
+extern char field_ship_actor_setup_message2[];
 
 static f32 ship_push_velocity[3] = { 0.0f, 0.0f, 0.0f };
 static f32 ship_collision_offset[3] = { 0.0f, 0.0f, 0.0f };

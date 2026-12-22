@@ -38,9 +38,9 @@ typedef struct DiscoveryCardStartParticlesGlobal {
     s16 next_id;
 } DiscoveryCardStartParticlesGlobal;
 
-extern char lbl_802D65D8[];
-extern char lbl_802D65F0[];
-extern s32 lbl_8034A034;
+extern char discovery_card_assert_format[];
+extern char discovery_card_source_name[];
+extern s32 discovery_particle_count;
 extern DiscoveryCardStartParticlesGlobal field_script_state;
 
 extern void *arena_allocate_counted_list0(s32 heap, u32 size);
@@ -59,25 +59,25 @@ void discovery_card_start_particles(u32 identifier)
 
     object = arena_allocate_counted_list0(1, 0x44);
     if (object == 0) {
-        debug_print_compiled_out(lbl_802D65D8, lbl_802D65F0, 0x404);
+        debug_print_compiled_out(discovery_card_assert_format, discovery_card_source_name, 0x404);
     }
     record.object_30 = object;
 
     sub = arena_allocate_counted_list0(1, 0x88);
     if (sub == 0) {
-        debug_print_compiled_out(lbl_802D65D8, lbl_802D65F0, 0x40C);
+        debug_print_compiled_out(discovery_card_assert_format, discovery_card_source_name, 0x40C);
     }
 
-    alloc = arena_allocate_counted_list0(1, lbl_8034A034 * 0x58);
+    alloc = arena_allocate_counted_list0(1, discovery_particle_count * 0x58);
     sub->field_20 = alloc;
     if (alloc == 0) {
-        debug_print_compiled_out(lbl_802D65D8, lbl_802D65F0, 0x40F);
+        debug_print_compiled_out(discovery_card_assert_format, discovery_card_source_name, 0x40F);
     }
 
-    alloc = arena_allocate_counted_list0(1, lbl_8034A034 << 6);
+    alloc = arena_allocate_counted_list0(1, discovery_particle_count << 6);
     sub->field_1C = alloc;
     if (alloc == 0) {
-        debug_print_compiled_out(lbl_802D65D8, lbl_802D65F0, 0x412);
+        debug_print_compiled_out(discovery_card_assert_format, discovery_card_source_name, 0x412);
     }
 
     object->sub = sub;

@@ -34,7 +34,7 @@ typedef struct MenuSpritesDrawRunRoot {
     void *tables_14[1];
 } MenuSpritesDrawRunRoot;
 
-extern MenuSpritesDrawRunRoot lbl_803082D0;
+extern MenuSpritesDrawRunRoot menu_resource_root;
 
 extern void draw_context_init_default(MenuSpritesDrawRunContext *context);
 extern void draw_context_push(MenuSpritesDrawRunContext *context);
@@ -61,7 +61,7 @@ s32 menu_sprites_draw_run(void **entries, MenuSpritesDrawRunItem *items, s32 cou
     items += count;
     for (i = 0; i < (u32)count; i++) {
         items--;
-        text = sprite_file_find_group(lbl_803082D0.tables_14[items->table_00], items->index_02);
+        text = sprite_file_find_group(menu_resource_root.tables_14[items->table_00], items->index_02);
         depth = items->z_0C + z;
         kind = items->kind_12;
         entry = entries[items->slot_10];

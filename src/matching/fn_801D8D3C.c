@@ -5,10 +5,10 @@ typedef struct BootstrapTask {
     u8 state;
 } BootstrapTask;
 
-extern BootstrapTask* lbl_80347660;
+extern BootstrapTask* title_menu_task;
 
 void title_menu_request_end(void) {
-    if (lbl_80347660 != 0) {
-        lbl_80347660->state = 10;
+    if (title_menu_task != 0) {
+        title_menu_task->state = 10;
     }
 }

@@ -45,7 +45,7 @@ extern s32 player_ship_placed;
 extern s32 world_cell_preload_active;
 extern s32 world_cell_object_count;
 extern char *field_directory;
-__declspec(section ".sdata2") extern const char lbl_803491AC[];
+__declspec(section ".sdata2") extern const char map_cell_loader_format[];
 
 extern s8 map_cell_offset_classify(void *position, MapCellLoaderTaskPosition *state);
 extern void *arena_allocate_counted_flagged_list0(s32 value, u32 size);
@@ -117,7 +117,7 @@ void map_cell_loader_task(MapCellLoaderTaskTask *task)
             }
         } else {
             if (result != 'N') {
-                fn_8025CB24(name, lbl_803491AC, field_directory,
+                fn_8025CB24(name, map_cell_loader_format, field_directory,
                             world_cell_file_names[payload->z_0C][payload->x_04]);
                 payload->resource_10 = model_load_with_textures(name);
                 payload->word_20 = 0;
@@ -152,7 +152,7 @@ void map_cell_loader_task(MapCellLoaderTaskTask *task)
         if (model_load_background_flag() != 0) {
             break;
         }
-        fn_8025CB24(name, lbl_803491AC, field_directory,
+        fn_8025CB24(name, map_cell_loader_format, field_directory,
                     world_cell_file_names[payload->z_0C][payload->x_04]);
         payload->handle_14 = model_load_start_background(task, name);
         payload->resource_10 = 0;

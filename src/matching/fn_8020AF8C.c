@@ -10,10 +10,10 @@ extern u8 field_script_state[];
 extern u8 script_byte_variables[];
 extern u32 event_flag_bits[];
 extern const char *statistics_message_formats[];
-extern const char *lbl_80346850;
+extern const char *statistics_kind100_format;
 extern const f32 lbl_8034C264;
 extern const f32 lbl_8034C268;
-__declspec(section ".sdata2") extern const char lbl_8034C260[];
+__declspec(section ".sdata2") extern const char script_cmd_grant_pickup_format[];
 
 typedef struct ScriptStatisticsTextBuildBuffers {
     char first[17];
@@ -50,59 +50,59 @@ char *script_statistics_text_build(s32 kind)
     text = arena_allocate_counted_list0(1, 0x96);
     switch (kind) {
     case 0:
-        fn_8025CB24(buffers.first, lbl_8034C260, *(s16 *)(game_progress + 0x344));
+        fn_8025CB24(buffers.first, script_cmd_grant_pickup_format, *(s16 *)(game_progress + 0x344));
         fn_8025CB24(text, statistics_message_formats[0], buffers.first);
         break;
     case 1:
-        fn_8025CB24(buffers.first, lbl_8034C260, *(s16 *)(game_progress + 0x344));
+        fn_8025CB24(buffers.first, script_cmd_grant_pickup_format, *(s16 *)(game_progress + 0x344));
         fn_8025CB24(text, statistics_message_formats[1], buffers.first);
         break;
     case 2:
-        fn_8025CB24(buffers.first, lbl_8034C260, *(u32 *)(game_progress + 0x350));
+        fn_8025CB24(buffers.first, script_cmd_grant_pickup_format, *(u32 *)(game_progress + 0x350));
         fn_8025CB24(text, statistics_message_formats[2], buffers.first);
         break;
     case 3:
-        fn_8025CB24(buffers.first, lbl_8034C260, *(s16 *)(game_progress + 0x346));
+        fn_8025CB24(buffers.first, script_cmd_grant_pickup_format, *(s16 *)(game_progress + 0x346));
         fn_8025CB24(text, statistics_message_formats[3], buffers.first);
         break;
     case 4:
-        fn_8025CB24(buffers.first, lbl_8034C260, *(s16 *)(game_progress + 0x346));
+        fn_8025CB24(buffers.first, script_cmd_grant_pickup_format, *(s16 *)(game_progress + 0x346));
         fn_8025CB24(text, statistics_message_formats[4], buffers.first);
         break;
     case 5:
-        fn_8025CB24(buffers.first, lbl_8034C260, game_progress[0xC]);
-        fn_8025CB24(buffers.second, lbl_8034C260, game_progress[0x68]);
-        fn_8025CB24(buffers.third, lbl_8034C260, game_progress[0xC4]);
+        fn_8025CB24(buffers.first, script_cmd_grant_pickup_format, game_progress[0xC]);
+        fn_8025CB24(buffers.second, script_cmd_grant_pickup_format, game_progress[0x68]);
+        fn_8025CB24(buffers.third, script_cmd_grant_pickup_format, game_progress[0xC4]);
         fn_8025CB24(text, statistics_message_formats[5], buffers.first, buffers.second, buffers.third);
         break;
     case 6:
-        fn_8025CB24(buffers.first, lbl_8034C260, game_progress[0x120]);
-        fn_8025CB24(buffers.second, lbl_8034C260, game_progress[0x17C]);
-        fn_8025CB24(buffers.third, lbl_8034C260, game_progress[0x1D8]);
+        fn_8025CB24(buffers.first, script_cmd_grant_pickup_format, game_progress[0x120]);
+        fn_8025CB24(buffers.second, script_cmd_grant_pickup_format, game_progress[0x17C]);
+        fn_8025CB24(buffers.third, script_cmd_grant_pickup_format, game_progress[0x1D8]);
         fn_8025CB24(text, statistics_message_formats[6], buffers.first, buffers.second, buffers.third);
         break;
     case 7:
-        fn_8025CB24(buffers.first, lbl_8034C260,
+        fn_8025CB24(buffers.first, script_cmd_grant_pickup_format,
                     fn_8025A1A4(lbl_8034C264 * ((f32)count_flags() / lbl_8034C268)));
         fn_8025CB24(text, statistics_message_formats[7], buffers.first);
         break;
     case 8:
-        fn_8025CB24(buffers.first, lbl_8034C260,
+        fn_8025CB24(buffers.first, script_cmd_grant_pickup_format,
                     fn_8025A1A4(lbl_8034C264 * ((f32)count_flags() / lbl_8034C268)));
         fn_8025CB24(text, statistics_message_formats[8], buffers.first);
         break;
     case 9:
-        fn_8025CB24(buffers.first, lbl_8034C260, *(u32 *)(field_script_state + 0x17A0));
-        fn_8025CB24(buffers.second, lbl_8034C260, *(u32 *)(field_script_state + 0x17A4));
+        fn_8025CB24(buffers.first, script_cmd_grant_pickup_format, *(u32 *)(field_script_state + 0x17A0));
+        fn_8025CB24(buffers.second, script_cmd_grant_pickup_format, *(u32 *)(field_script_state + 0x17A4));
         fn_8025CB24(text, statistics_message_formats[9], buffers.first, buffers.second);
         break;
     case 10:
-        fn_8025CB24(buffers.first, lbl_8034C260, *(s16 *)(game_progress + 0x344));
+        fn_8025CB24(buffers.first, script_cmd_grant_pickup_format, *(s16 *)(game_progress + 0x344));
         fn_8025CB24(text, statistics_message_formats[10], buffers.first);
         break;
     case 100:
-        fn_8025CB24(buffers.first, lbl_8034C260, *(s8 *)(script_byte_variables + 0x33));
-        fn_8025CB24(text, lbl_80346850, buffers.first);
+        fn_8025CB24(buffers.first, script_cmd_grant_pickup_format, *(s8 *)(script_byte_variables + 0x33));
+        fn_8025CB24(text, statistics_kind100_format, buffers.first);
         break;
     }
     return text;

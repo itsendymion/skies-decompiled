@@ -16,7 +16,7 @@ extern u32 material_blend_override;
 extern u32 chunk_draw_flags;
 extern float scene_diffuse_offset[4];
 extern MaterialApplyMaterialChunkState render_state_current;
-extern u32 lbl_802DAD78[12];
+extern u32 blend_factor_table[12];
 
 extern void colour_pack_argb_to_rgba(void *arg0, void *arg1);
 extern void colour_unpack_rgba_to_argb(void *arg0, void *arg1);
@@ -78,18 +78,18 @@ void material_apply_material_chunk(u32 flags, s16 *values, u8 *out0, u8 *out1, u
         }
     }
 
-    table[0] = lbl_802DAD78[0];
-    table[1] = lbl_802DAD78[1];
-    table[2] = lbl_802DAD78[2];
-    table[3] = lbl_802DAD78[3];
-    table[4] = lbl_802DAD78[4];
-    table[5] = lbl_802DAD78[5];
-    table[6] = lbl_802DAD78[6];
-    table[7] = lbl_802DAD78[7];
-    table[8] = lbl_802DAD78[8];
-    table[9] = lbl_802DAD78[9];
-    table[10] = lbl_802DAD78[10];
-    table[11] = lbl_802DAD78[11];
+    table[0] = blend_factor_table[0];
+    table[1] = blend_factor_table[1];
+    table[2] = blend_factor_table[2];
+    table[3] = blend_factor_table[3];
+    table[4] = blend_factor_table[4];
+    table[5] = blend_factor_table[5];
+    table[6] = blend_factor_table[6];
+    table[7] = blend_factor_table[7];
+    table[8] = blend_factor_table[8];
+    table[9] = blend_factor_table[9];
+    table[10] = blend_factor_table[10];
+    table[11] = blend_factor_table[11];
     selector = flags;
     if (chunk_draw_flags & 0x8000) {
         selector = material_blend_override;

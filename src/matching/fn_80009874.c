@@ -21,7 +21,7 @@ typedef struct BattleGameOverPromptTask {
 
 extern s32 game_over_prompt_state;
 extern s32 battle_game_over_timer;
-extern s32 lbl_80346A80;
+extern s32 game_over_choice;
 extern f32 battle_game_over_pulse_step;
 extern f32 battle_game_over_pulse;
 extern f32 fade_level;
@@ -34,7 +34,7 @@ extern s32 battle_bank_is_boss;
 extern s32 boss_music_m0462_layout;
 extern s32 active_pad_index;
 extern BattleGameOverPromptTask *battle_task;
-extern BattleGameOverPromptPad lbl_8030A6D4[4];
+extern BattleGameOverPromptPad pad_inputs[4];
 extern u8 script_byte_variables[];
 
 extern const f32 lbl_80348080;
@@ -134,7 +134,7 @@ void battle_game_over_prompt(void)
         music_queue_request(0, 3, 0);
         game_over_prompt_state = 2;
         battle_game_over_pulse_step = lbl_80348088;
-        lbl_80346A80 = 0;
+        game_over_choice = 0;
     case 2:
         fade_level = lbl_80348080;
         text_style_set_colour(-1);
@@ -144,15 +144,15 @@ void battle_game_over_prompt(void)
         text_add_debug_line(0xA0, 0x168, "I never give up!");
         text_add_debug_line(0xA0, 0x180, "I quit.");
         text_style_set_depth(saved);
-        if (lbl_8030A6D4[active_pad_index].pressed_0C & 4) {
-            lbl_80346A80++;
+        if (pad_inputs[active_pad_index].pressed_0C & 4) {
+            game_over_choice++;
         }
-        if (lbl_8030A6D4[active_pad_index].pressed_0C & 8) {
-            lbl_80346A80--;
+        if (pad_inputs[active_pad_index].pressed_0C & 8) {
+            game_over_choice--;
         }
-        lbl_80346A80 &= 1;
-        if (lbl_8030A6D4[active_pad_index].held_08 & 0x100) {
-            game_over_prompt_state = lbl_80346A80 + 3;
+        game_over_choice &= 1;
+        if (pad_inputs[active_pad_index].held_08 & 0x100) {
+            game_over_prompt_state = game_over_choice + 3;
             break;
         }
         battle_game_over_pulse += battle_game_over_pulse_step;

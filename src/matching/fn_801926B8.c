@@ -10,10 +10,10 @@ typedef struct FieldMenuLoadArchiveResource {
     FieldMenuLoadArchiveResourceOwner *owner_04;
 } FieldMenuLoadArchiveResource;
 
-extern void *lbl_80347100;
-extern void *lbl_803470F8;
+extern void *field_menu_archive_request;
+extern void *field_menu_archive;
 extern void *field_menu_sprites0;
-extern void *lbl_803470EC;
+extern void *field_menu_sprites;
 extern void *field_menu_sprites2;
 extern void *field_menu_sprites3;
 extern FieldMenuLoadArchiveResource *field_menu_status_model;
@@ -37,34 +37,34 @@ void field_menu_load_archive(void) {
     s32 first;
     s32 end;
 
-    archive = file_request_take_result(lbl_80347100);
-    lbl_803470F8 = archive;
+    archive = file_request_take_result(field_menu_archive_request);
+    field_menu_archive = archive;
 
     first = archive_member_size(archive, 4);
-    end = archive_total_size(lbl_803470F8);
+    end = archive_total_size(field_menu_archive);
 
     copy = arena_allocate_tracked(first);
-    entry = archive_member_data(lbl_803470F8, 4);
+    entry = archive_member_data(field_menu_archive, 4);
     words_copy_block(copy, entry, first);
 
-    lbl_803470F8 = arena_allocate_or_move_list0(lbl_803470F8, end - first);
+    field_menu_archive = arena_allocate_or_move_list0(field_menu_archive, end - first);
 
     field_menu_status_model = model_load_register_textures(copy);
     texture_cache_register_list(field_menu_status_model->owner_04->model_20);
 
     field_menu_sprites0 = arena_allocate_tracked(0x14);
-    first_entry = (s32)archive_member_data(lbl_803470F8, 0);
+    first_entry = (s32)archive_member_data(field_menu_archive, 0);
     sprite_file_index(field_menu_sprites0, (void *)first_entry);
 
-    lbl_803470EC = arena_allocate_tracked(0x14);
-    entry = archive_member_data(lbl_803470F8, 1);
-    sprite_file_index(lbl_803470EC, entry);
+    field_menu_sprites = arena_allocate_tracked(0x14);
+    entry = archive_member_data(field_menu_archive, 1);
+    sprite_file_index(field_menu_sprites, entry);
 
     field_menu_sprites2 = arena_allocate_tracked(0x14);
-    entry = archive_member_data(lbl_803470F8, 2);
+    entry = archive_member_data(field_menu_archive, 2);
     sprite_file_index(field_menu_sprites2, entry);
 
     field_menu_sprites3 = arena_allocate_tracked(0x14);
-    entry = archive_member_data(lbl_803470F8, 3);
+    entry = archive_member_data(field_menu_archive, 3);
     sprite_file_index(field_menu_sprites3, entry);
 }

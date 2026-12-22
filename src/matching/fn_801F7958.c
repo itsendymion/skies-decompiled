@@ -27,7 +27,7 @@ typedef struct FieldScriptRuntimeInitGlobal {
 } FieldScriptRuntimeInitGlobal;
 
 extern FieldScriptRuntimeInitGlobal field_script_state;
-extern char lbl_802D4720[];
+extern char field_script_runtime_init_message[];
 extern void debug_print_compiled_out(const char *format, ...);
 extern void *arena_allocate_counted_list0(s32 heap, u32 size);
 extern void *memset(void *destination, s32 value, u32 size);
@@ -36,7 +36,7 @@ s32 field_script_runtime_init(void)
 {
     s32 index;
     FieldScriptRuntimeInitGlobal *state;
-    char *strings = lbl_802D4720;
+    char *strings = field_script_runtime_init_message;
 
     field_script_state.field_818 = 0xC;
     field_script_state.field_00 = 0;

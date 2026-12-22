@@ -5,7 +5,7 @@ typedef struct {
     void *slot1;
 } ResourceSlots;
 
-extern ResourceSlots lbl_8034718C;
+extern ResourceSlots card_work_areas;
 extern void *memory_card_banner_tpl;
 extern void *memory_card_icon_tpl;
 
@@ -16,7 +16,7 @@ extern void tpl_release_palette(void *record);
  * unmounting) and releases the two resident files loaded by save_menu_load_resident_files.
  */
 void save_menu_teardown(void) {
-    void **slot = &lbl_8034718C.slot0;
+    void **slot = &card_work_areas.slot0;
     s32 i;
 
     for (i = 0; i < 2; i++, slot++) {

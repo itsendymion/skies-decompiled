@@ -174,9 +174,9 @@ extern void sound_effect_play(s32 first, s32 second, s32 third);
 extern f64 fn_802629B0(f32 first, f32 second);
 extern void *memcpy(void *destination, const void *source, u32 size);
 
-extern const char lbl_802B22E8[];
-extern const char lbl_802B22A8[];
-extern const char lbl_802B2290[];
+extern const char six_state_ship_route_message[];
+extern const char pursuer_ship_message2[];
+extern const char pursuer_ship_message1[];
 
 #define MAX_VALUE(first, second) ((first) > (second) ? (first) : (second))
 #define ABS_VALUE(value) ((value) < 0.0f ? -(value) : (value))
@@ -311,7 +311,7 @@ void pursuer_ship_task(Task *task)
                         route_ship_contact_active = 1;
                         script_entry_select_number(state->owner_1C8->resource_04);
                     } else {
-                        debug_print_compiled_out(lbl_802B2290);
+                        debug_print_compiled_out(pursuer_ship_message1);
                     }
                 }
 
@@ -415,7 +415,7 @@ void pursuer_ship_task(Task *task)
                 cursor_value = cursor[0];
                 upper_bound = state->table_index_218 + cursor_value + 7;
                 if (table_word != upper_bound) {
-                    debug_print_compiled_out(lbl_802B22A8);
+                    debug_print_compiled_out(pursuer_ship_message2);
                 }
                 state->velocity_24C.x = (f32)(lbl_80349AA0 *
                     (f64)angle_cosine_16bit(state->angles_044[1] - 0x4000));

@@ -43,8 +43,8 @@ typedef struct BattleResultsDrawItemRowItem {
 } BattleResultsDrawItemRowItem;
 
 extern BattleResultsDrawItemRowScreen *battle_results_state;
-extern const u32 lbl_802B1A70[6];
-extern const char lbl_802B1B34[];
+extern const u32 battle_results_item_icons[6];
+extern const char battle_results_magic_suffix[];
 extern const BattleResultsDrawItemRowItem magic_records[];
 extern const f32 lbl_803497B0;
 
@@ -85,12 +85,12 @@ void battle_results_draw_item_row(s16 row, s32 first_item, s32 second_item, s32 
     s16 i;
     s32 item;
 
-    icons[0] = lbl_802B1A70[0];
-    icons[1] = lbl_802B1A70[1];
-    icons[2] = lbl_802B1A70[2];
-    icons[3] = lbl_802B1A70[3];
-    icons[4] = lbl_802B1A70[4];
-    icons[5] = lbl_802B1A70[5];
+    icons[0] = battle_results_item_icons[0];
+    icons[1] = battle_results_item_icons[1];
+    icons[2] = battle_results_item_icons[2];
+    icons[3] = battle_results_item_icons[3];
+    icons[4] = battle_results_item_icons[4];
+    icons[5] = battle_results_item_icons[5];
     saved = text_style_get_depth();
     text_colour_stack_push();
     text_style_set_colour(0xFF160800);
@@ -115,7 +115,7 @@ void battle_results_draw_item_row(s16 row, s32 first_item, s32 second_item, s32 
         depth = fn_800E88FC_draw(icons[magic_records[item].icon_11], x + 0x158, y + (row * 64 + i * 0x18 + 0x5E), depth);
         text_style_set_depth(depth);
         fn_8025F120(text, magic_records[item].name_00);
-        fn_8025F0B0(text, lbl_802B1B34);
+        fn_8025F0B0(text, battle_results_magic_suffix);
         text_queue_at_position(x + 0x170, y + (row * 64 + i * 0x18 + 0x5E), text);
         depth += lbl_803497B0;
     }

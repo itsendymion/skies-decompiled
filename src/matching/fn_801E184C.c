@@ -20,7 +20,7 @@ extern u32 arena_tracked_live_count;
 extern int arena_fallback_heap_active;
 extern int arena_fallback_taken;
 extern u32 arena_byte_total;
-__declspec(section ".sdata2") extern const char lbl_8034BF60[];
+__declspec(section ".sdata2") extern const char arena_allocated_mark[];
 
 extern void *heap_allocate_zeroed(int allocator, u32 size);
 extern void fn_8025F0DC(void *destination, const void *source, u32 count);
@@ -72,7 +72,7 @@ void *arena_allocate_node(ArenaAllocateNodeArenaNode **head, int tag, u32 count,
     }
 
     node->tag_0C = tag;
-    fn_8025F0DC(node->state_1D, lbl_8034BF60, 2);
+    fn_8025F0DC(node->state_1D, arena_allocated_mark, 2);
     node->value_00 = (char *)node + 0x20;
 
     if (count != 0) {

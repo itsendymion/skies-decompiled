@@ -17,7 +17,7 @@ typedef struct StorageState7ReleaseAndApplyResource {
     StorageState7ReleaseAndApplyModelOwner* owner_04;
 } StorageState7ReleaseAndApplyResource;
 
-extern StorageState7ReleaseAndApplyResource* lbl_80347854;
+extern StorageState7ReleaseAndApplyResource* boot_screen_model;
 
 extern void fade_request_step_flag(void);
 extern void arena_free_list0_clone(void* resource);
@@ -27,12 +27,12 @@ extern void texture_cache_release_list(void* model, s32 value);
 /* Storage state 7 (card fine on the first poll): release the storage
  * model, retire the fade task, and apply the result override (+0x04). */
 void storage_state7_release_and_apply(StorageState7ReleaseAndApplyDescriptor* descriptor) {
-    StorageState7ReleaseAndApplyResource* resource = lbl_80347854;
+    StorageState7ReleaseAndApplyResource* resource = boot_screen_model;
 
     if (resource != 0) {
         texture_cache_release_list(resource->owner_04->model_20, 1);
-        arena_free_list0_clone(lbl_80347854);
-        lbl_80347854 = 0;
+        arena_free_list0_clone(boot_screen_model);
+        boot_screen_model = 0;
     }
 
     fade_request_step_flag();

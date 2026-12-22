@@ -50,7 +50,7 @@ typedef struct BattleEffectCharacterCreateObject {
 } BattleEffectCharacterCreateObject;
 
 extern void *task_layer4;
-extern void *lbl_80347394;
+extern void *battle_debug_root;
 extern BattleEffectCharacterCreateObject *battle_character_tasks[12];
 extern void (*effect_character_kind_callbacks[])(void *);
 
@@ -82,7 +82,7 @@ void battle_effect_character_create(BattleEffectCharacterCreateContext *context)
     state->records_DC = records;
     state->value_128 = records[index].value_14;
     state->value_12C = records[index].value_10;
-    if (lbl_80347394 == 0) {
+    if (battle_debug_root == 0) {
         battle_character_tasks[12] = object;
         state->slot_00 = 12;
         state->counter_02 = 0;

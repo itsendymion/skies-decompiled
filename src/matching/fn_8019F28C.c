@@ -43,7 +43,7 @@ extern CardMenuReturnFromSlotListInput *pad_record_table[];
 extern const f32 lbl_8034B644;
 extern const f32 lbl_8034B648;
 extern const f32 lbl_8034B650;
-extern const u8 lbl_802B494C[7][6];
+extern const u8 card_menu_slot_row_moves[7][6];
 
 extern int card_menu_any_display_animating(CardMenuReturnFromSlotListObject *object);
 extern void save_display_fade_create(CardMenuReturnFromSlotListObject *object, u32 mode);
@@ -76,7 +76,7 @@ void card_menu_return_from_slot_list(CardMenuReturnFromSlotListObject *object) {
     panel_record_set_animation_state(object->payload_24->parts[1]->value_28, 0x0F, 0);
 
     display.index = 0;
-    table = lbl_802B494C;
+    table = card_menu_slot_row_moves;
     for (; display.index < 7; display.index++) {
         if (display.index != object->payload_24->index_07) {
             if (object->payload_24->parts[table[display.index][0]] != 0 &&

@@ -16,7 +16,7 @@ typedef struct CalendarTime {
 } CalendarTime;
 
 extern int devkit_report_enabled;
-extern const char lbl_802C41E0[];
+extern const char video_constants[];
 extern u64 OSGetTime(void);
 extern void fn_8023877C(u64 time, CalendarTime *calendar);
 extern void fn_80252D88(u32 *transform_wait_input, u32 *transform_wait_output,
@@ -45,7 +45,7 @@ void video_report_hang(void) {
     u32 clock_diff;
     u32 rasterizer_diff;
 
-    base = lbl_802C41E0;
+    base = video_constants;
     fn_80252D88(&transform_wait_input, &transform_wait_output,
                 &rasterizer_busy, &clock_count);
     fn_80252D88(&old_transform_wait_input, &old_transform_wait_output,

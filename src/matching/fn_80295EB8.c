@@ -14,7 +14,7 @@ typedef struct StateRecord {
     u32 field18;
 } StateRecord;
 
-extern u8 **lbl_80347E80;
+extern u8 **vertex_blend_resource;
 extern u8 *vertex_stream_work_area;
 extern StateRecord *vertex_stream_active;
 
@@ -37,7 +37,7 @@ void vertex_stream_blend_chunks(void *arg0) {
 
         table_offset = *(u32 *)(*(u8 **)state->word10 + 4);
         table_offset <<= 3;
-        value = *(u16 *)(*lbl_80347E80 + table_offset + 4);
+        value = *(u16 *)(*vertex_blend_resource + table_offset + 4);
         state->field18 = value;
         offset = value << 4;
 

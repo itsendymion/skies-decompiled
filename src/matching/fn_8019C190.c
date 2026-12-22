@@ -49,7 +49,7 @@ typedef struct Controller {
 extern GlobalView *player_actor;
 extern int player_ship_placed;
 extern u32 event_flag_bits[];
-extern const char lbl_802B48D8[];
+extern const char ground_trigger_message[];
 extern const float lbl_8034B5A8;
 extern void ground_trigger_setup(Controller *self, InnerState *inner);
 extern int ground_floor_position(Vec3 *position, void *resource);
@@ -154,7 +154,7 @@ state4_result:
     }
 
     case 5:
-        debug_print_compiled_out(lbl_802B48D8, inner->message_17A);
+        debug_print_compiled_out(ground_trigger_message, inner->message_17A);
         return;
 
     default:

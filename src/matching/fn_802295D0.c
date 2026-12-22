@@ -37,9 +37,9 @@ typedef struct TitleStartFadeListList {
     f32 limit_14;
 } TitleStartFadeListList;
 
-extern TitleStartFadeListRoot *lbl_8034784C;
+extern TitleStartFadeListRoot *title_screen_root;
 extern TitleStartFadeListController *pad_record_table[];
-extern TitleStartFadeListList lbl_802F8C50;
+extern TitleStartFadeListList title_start_group;
 extern const f32 lbl_8034C640;
 extern const f32 lbl_8034C644;
 extern const f32 lbl_8034C648;
@@ -55,20 +55,20 @@ s32 title_start_fade_list(void)
     s32 count;
     s32 i;
 
-    lbl_802F8C50.limit_14 = lbl_8034C658;
-    sprite_group_emit_to_ring_logo(&lbl_802F8C50, lbl_8034C640, lbl_8034C640, lbl_8034C644, lbl_8034C648, 0, 0,
-                lbl_8034C640, lbl_8034784C->slots_128[2].value_34,
-                lbl_8034784C->holder_35C->resource_04->field_20);
+    title_start_group.limit_14 = lbl_8034C658;
+    sprite_group_emit_to_ring_logo(&title_start_group, lbl_8034C640, lbl_8034C640, lbl_8034C644, lbl_8034C648, 0, 0,
+                lbl_8034C640, title_screen_root->slots_128[2].value_34,
+                title_screen_root->holder_35C->resource_04->field_20);
 
     if ((pad_record_table[0]->flags_08 & 0x1000) != 0) {
         for (i = 0; i < 5; i++) {
-            if ((lbl_8034784C->slots_128[i].flags_00 & 1) != 0) {
-                lbl_8034784C->slots_128[i].flags_00 |= 0x80;
+            if ((title_screen_root->slots_128[i].flags_00 & 1) != 0) {
+                title_screen_root->slots_128[i].flags_00 |= 0x80;
             }
         }
     }
 
-    root = lbl_8034784C;
+    root = title_screen_root;
     count = 0;
     for (i = 0; i < 5; i++) {
         if ((root->slots_128[i].flags_00 & 1) != 0) {
@@ -79,7 +79,7 @@ s32 title_start_fade_list(void)
     if (count == 0) {
         stepped_values_start_one(&root->slots_128[2], 30, 20, lbl_8034C640, lbl_8034C648);
         started = 1;
-        lbl_8034784C->slots_128[2].flags_00 |= 6;
+        title_screen_root->slots_128[2].flags_00 |= 6;
     }
 
     return started;

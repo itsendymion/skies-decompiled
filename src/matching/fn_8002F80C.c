@@ -1,4 +1,4 @@
-__declspec(section ".sdata2") extern const char lbl_80348550[];
+__declspec(section ".sdata2") extern const char battle_queue_character_models_format[];
 
 typedef signed char s8;
 typedef signed short s16;
@@ -34,7 +34,7 @@ extern void battle_string_strip_extension(char *name);
 extern void battle_parse_save_command_name(char *name, s32 *result);
 extern void battle_registry_register_name(void *entries, const char *name, s32 owner);
 
-/* Matching-only emission-order aid: the translation-unit pool `lbl_802AD0F8`
+/* Matching-only emission-order aid: the translation-unit pool `battle_row_flag_masks`
  * opens with battle_state_flags_all_set_for_row's 0x78-byte mask table; the function selector drops
  * this copy and the unit owns no literal bytes. */
 static const u32 pool_head[30] = { 0x00000002, 0x00000002, 0x00000001, 0x00000001, 0x00000008, 0x00000004, 0x00000008, 0x00000004, 0x00000002, 0x00000001, 0x00000008, 0x00000001, 0x00000008, 0x00000002, 0x00000004, 0x00000004, 0x00000008, 0x00000004, 0x00000001, 0x00000002, 0x00000008, 0x00000008, 0x00000004, 0x00000004, 0x00000002, 0x00000001, 0x00000002, 0x00000001, 0x00000004, 0x00000008 };
@@ -114,7 +114,7 @@ s32 battle_queue_character_models(s8 kind, BattleQueueCharacterModelsOwner *owne
             battle_string_strip_extension(temp);
             battle_parse_save_command_name(name, &resolved);
             if (needs_load(owner->list_24, resolved)) {
-                fn_8025CB24(name, lbl_80348550, temp);
+                fn_8025CB24(name, battle_queue_character_models_format, temp);
                 battle_registry_register_name(battle_resource_registry, name, resolved);
                 count++;
             }

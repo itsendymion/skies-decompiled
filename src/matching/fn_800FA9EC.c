@@ -141,7 +141,7 @@ extern void route_task_release(Task *task);
 extern s32 actor_poll_sync_record(State *state);
 extern void *memcpy(void *destination, const void *source, u32 size);
 
-extern const char lbl_802B22E8[];
+extern const char six_state_ship_route_message[];
 
 #define MAX_VALUE(first, second) ((first) > (second) ? (first) : (second))
 

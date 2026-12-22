@@ -88,7 +88,7 @@ typedef struct Position {
 } Position;
 
 extern s32 reset_in_progress;
-/* Menu TU .rodata pool (retail lbl_802B6A18..0x802B8EF0): item layouts, item
+/* Menu TU .rodata pool (retail shop_panel_constants..0x802B8EF0): item layouts, item
  * lists, id tables, texts, stat positions and columns.  The code addresses the
  * tables as offsets from the pool base (r31 + 0xCE8/0x2434/0x24A4/0x24B4), so
  * every object is defined here in retail order; the contents are extracted
@@ -213,9 +213,9 @@ static const s16 stat_columns_24A4[2][4] = STAT_COLUMNS_24A4;
 static const s16 stat_columns_24B4[2][4] = STAT_COLUMNS_24B4;
 static const f32 menu_depths_24C4[5] = MENU_DEPTHS_24C4;
 
-extern u8 lbl_803082D0[];
+extern u8 menu_resource_root[];
 extern void *shop_screen_task;
-__declspec(section ".sdata2") extern char lbl_8034B984[];
+__declspec(section ".sdata2") extern char shop_draw_item_list_page_text[];
 extern const f32 lbl_8034B898;
 extern const f32 lbl_8034B8B4;
 extern const f32 lbl_8034B910;
@@ -262,7 +262,7 @@ static inline void draw_header(Task *task, s16 id)
     if (id != -1) {
         put_text(item_data_row(id), task->payload_28, lbl_8034B98C, lbl_8034B93C);
     }
-    put_text(lbl_8034B984, task->payload_28, lbl_8034B95C, lbl_8034B93C);
+    put_text(shop_draw_item_list_page_text, task->payload_28, lbl_8034B95C, lbl_8034B93C);
     text_queue_number((s32)(lbl_8034B898 + (lbl_8034B95C + task->payload_28->x_04)),
                 (s32)(lbl_8034B93C + task->payload_28->y_08),
                 (s8)inventory_owned_count(id), 0xC002);
@@ -299,7 +299,7 @@ void shop_item_detail_panel(Task *task)
         saved = text_style_get_depth();
         text_colour_stack_push();
         text_style_set_colour(0xFF201008);
-        menu_sprites_draw_run(lbl_803082D0 + 8,
+        menu_sprites_draw_run(menu_resource_root + 8,
                     menu_lists_0CE8[task->payload_28->display_mode_52].items,
                     menu_lists_0CE8[task->payload_28->display_mode_52].count,
                     &task->payload_28->x_04, task->payload_28->scale_00,

@@ -41,7 +41,7 @@ typedef struct ShipStatusDrawPanelGlobal {
 extern ShipStatusDrawPanelGlobal menu_screen_table;
 extern void *field_menu_sprites3;
 extern const f32 lbl_8034B428;
-__declspec(section ".sdata2") extern const char lbl_8034B42C[];
+__declspec(section ".sdata2") extern const char ship_status_draw_panel_text[];
 
 extern s32 ship_stats_active_selectors(s8 *output);
 extern s32 ship_stats_value_1a_capped_99(void *party, s8 *selection);
@@ -109,7 +109,7 @@ void ship_status_draw_panel(ShipStatusDrawPanelMenu *menu)
     text_style_set_depth(depth);
     text_colour_stack_push();
     text_style_set_colour(0xFF201008);
-    text_queue_at_position((s16)text_x, (s16)(y + 6), lbl_8034B42C);
+    text_queue_at_position((s16)text_x, (s16)(y + 6), ship_status_draw_panel_text);
     menu_draw_eight_digit_number((f32)(x + 0xE3), (f32)(y + 0xB), depth, record->value_20, 0xFF201008, 0);
 
     text = sprite_file_find_group(field_menu_sprites3, 0x56);

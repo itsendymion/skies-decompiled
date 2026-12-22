@@ -40,11 +40,11 @@ typedef struct PartyPanelDrawMemberPayload {
 
 extern u8 game_progress[];
 extern const f32 lbl_8034AD08;
-__declspec(section ".sdata2") extern const char lbl_8034AD0C[];
-__declspec(section ".sdata2") extern const char lbl_8034AD10[];
-__declspec(section ".sdata2") extern const char lbl_8034AD14[];
-__declspec(section ".sdata2") extern const char lbl_8034AD1C[];
-__declspec(section ".sdata2") extern const char lbl_8034AD20[];
+__declspec(section ".sdata2") extern const char party_panel_draw_member_text1[];
+__declspec(section ".sdata2") extern const char party_panel_draw_member_number_format1[];
+__declspec(section ".sdata2") extern const char party_panel_draw_member_text2[];
+__declspec(section ".sdata2") extern const char party_panel_draw_member_number_format2[];
+__declspec(section ".sdata2") extern const char party_panel_draw_member_text3[];
 
 /* Retail passes the record and its raw index byte (r3/r4 live into this call,
  * `lbz r4 / extsb r3, r4` at 0x8016EF38); text_style_get_depth never reads them.
@@ -83,14 +83,14 @@ void party_panel_draw_member(PartyPanelDrawMemberPayload *arg0)
     text_style_set_depth(lbl_8034AD08 + arg0->offset_74);
 
     text_queue_at_position((s16)(x + 0x56), (s16)(y + 6), child->entry_08);
-    text_queue_at_position((s16)(x + 0xE0), (s16)(y + 6), lbl_8034AD0C);
-    text_add_debug_line((s16)(x + 0xF8), (s16)(y + 6), lbl_8034AD10, child->value_0C);
-    text_queue_at_position((s16)(x + 0x56), (s16)(y + 0x1E), lbl_8034AD14);
-    text_add_debug_line((s16)(x + 0x6E), (s16)(y + 0x1E), lbl_8034AD1C, child->value_10);
-    text_add_debug_line((s16)(x + 0xAC), (s16)(y + 0x1E), lbl_8034AD1C, child->value_14);
-    text_queue_at_position((s16)(x + 0xE0), (s16)(y + 0x1E), lbl_8034AD20);
-    text_add_debug_line((s16)(x + 0xF8), (s16)(y + 0x1E), lbl_8034AD10, child->value_18);
-    text_add_debug_line((s16)(x + 0x11C), (s16)(y + 0x1E), lbl_8034AD10, child->value_1C);
+    text_queue_at_position((s16)(x + 0xE0), (s16)(y + 6), party_panel_draw_member_text1);
+    text_add_debug_line((s16)(x + 0xF8), (s16)(y + 6), party_panel_draw_member_number_format1, child->value_0C);
+    text_queue_at_position((s16)(x + 0x56), (s16)(y + 0x1E), party_panel_draw_member_text2);
+    text_add_debug_line((s16)(x + 0x6E), (s16)(y + 0x1E), party_panel_draw_member_number_format2, child->value_10);
+    text_add_debug_line((s16)(x + 0xAC), (s16)(y + 0x1E), party_panel_draw_member_number_format2, child->value_14);
+    text_queue_at_position((s16)(x + 0xE0), (s16)(y + 0x1E), party_panel_draw_member_text3);
+    text_add_debug_line((s16)(x + 0xF8), (s16)(y + 0x1E), party_panel_draw_member_number_format1, child->value_18);
+    text_add_debug_line((s16)(x + 0x11C), (s16)(y + 0x1E), party_panel_draw_member_number_format1, child->value_1C);
 
     text_colour_stack_pop(1);
     text_style_set_depth(saved);

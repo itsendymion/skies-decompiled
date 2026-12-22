@@ -26,7 +26,7 @@ typedef struct PanelRecordStepRecord {
     s16 field_48;
 } PanelRecordStepRecord;
 
-extern ResourcePair lbl_802C3AB0[];
+extern ResourcePair panel_slide_sounds[];
 extern const f32 lbl_8034BBA8;
 extern int panel_record_step_size_and_brightness(PanelRecordStepRecord *record, u8 direction);
 extern int panel_record_step_size(PanelRecordStepRecord *record, u8 direction);
@@ -58,8 +58,8 @@ void panel_record_step(PanelRecordStepRecord *record) {
         break;
     case 6:
         if (record->field_48 < 27 && record->field_48 != -1) {
-            sound_effect_play(lbl_802C3AB0[record->field_48].first, 1,
-                        (s8)lbl_802C3AB0[record->field_48].second);
+            sound_effect_play(panel_slide_sounds[record->field_48].first, 1,
+                        (s8)panel_slide_sounds[record->field_48].second);
         }
         record->field_46 += 1;
         /* fall through */
@@ -94,8 +94,8 @@ void panel_record_step(PanelRecordStepRecord *record) {
         break;
     case 11:
         if (record->field_48 < 27 && record->field_48 != -1) {
-            sound_effect_play(lbl_802C3AB0[record->field_48].first, 1,
-                        (s8)lbl_802C3AB0[record->field_48].second);
+            sound_effect_play(panel_slide_sounds[record->field_48].first, 1,
+                        (s8)panel_slide_sounds[record->field_48].second);
         }
         record->field_46 += 1;
         /* fall through */
@@ -125,8 +125,8 @@ void panel_record_step(PanelRecordStepRecord *record) {
         break;
     case 15:
         if (record->field_48 < 27 && record->field_48 != -1) {
-            sound_effect_play(lbl_802C3AB0[record->field_48].first, 1,
-                        (s8)lbl_802C3AB0[record->field_48].second);
+            sound_effect_play(panel_slide_sounds[record->field_48].first, 1,
+                        (s8)panel_slide_sounds[record->field_48].second);
         }
         record->field_46 += 1;
         /* fall through */

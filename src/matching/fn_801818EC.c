@@ -79,7 +79,7 @@ extern ItemUseScreenInputConfig menu_page_records;
 extern ItemUseScreenInputActor *menu_screen_table[];
 extern s8 game_progress[];
 extern ItemUseScreenInputRoot *field_menu_root;
-extern void *lbl_80347154;
+extern void *menu_pad_index;
 extern ItemUseScreenInputCategory item_records[];
 extern const f32 lbl_8034B1C8;
 extern const f32 lbl_8034B1CC;
@@ -127,38 +127,38 @@ s32 item_use_screen_input(void)
     entry = field_menu_build_current_query(&query);
     switch (QUERY_KINDS(&query)[entry->index_04].value_00) {
     case 1:
-        if (menu_input_fires(lbl_80347154, 5) != 0) {
+        if (menu_input_fires(menu_pad_index, 5) != 0) {
             state->previous_08 = state->cursor_04;
             state->cursor_04 = menu_mask_next_enabled(state->mask_0C, 1, state->cursor_04, 0, 7);
             break;
         }
-        if (menu_input_fires(lbl_80347154, 4) != 0) {
+        if (menu_input_fires(menu_pad_index, 4) != 0) {
             state->previous_08 = state->cursor_04;
             state->cursor_04 = menu_mask_next_enabled(state->mask_0C, -1, state->cursor_04, 0, 7);
             break;
         }
-        if (menu_input_fires(lbl_80347154, 2) != 0) {
+        if (menu_input_fires(menu_pad_index, 2) != 0) {
             goto select;
         }
-        if (menu_input_fires(lbl_80347154, 1) != 0) {
+        if (menu_input_fires(menu_pad_index, 1) != 0) {
             field_menu_resolve_resource_slot(5);
             return -1;
         }
         goto done;
     case 2:
-        if (menu_input_fires(lbl_80347154, 2) != 0) {
+        if (menu_input_fires(menu_pad_index, 2) != 0) {
             goto select;
         }
-        if (menu_input_fires(lbl_80347154, 1) != 0) {
+        if (menu_input_fires(menu_pad_index, 1) != 0) {
             return -1;
         }
         goto done;
     case 0:
     case 0xF0:
-        if (menu_input_fires(lbl_80347154, 2) != 0) {
+        if (menu_input_fires(menu_pad_index, 2) != 0) {
             goto select;
         }
-        if (menu_input_fires(lbl_80347154, 1) != 0) {
+        if (menu_input_fires(menu_pad_index, 1) != 0) {
             return -1;
         }
         goto done;

@@ -45,7 +45,7 @@ extern u16 battle_menu_row_text_x;
 extern u16 battle_menu_cursor_y;
 extern u16 battle_menu_cursor_x;
 extern s32 battle_party_left_to_act;
-extern void *lbl_80347628;
+extern void *battle_menu_sprites;
 
 extern void *sprite_file_find_group(void *resource, s32 index);
 extern void *sprite_copy_draw_context_head(void *resource);
@@ -96,7 +96,7 @@ initialize:
 type0:
             battle_menu_resource_count = 2;
             task->resources_28 = arena_allocate_tracked(8);
-            task->resources_28[1] = sprite_copy_draw_context_head(sprite_file_find_group(lbl_80347628, 0x2F));
+            task->resources_28[1] = sprite_copy_draw_context_head(sprite_file_find_group(battle_menu_sprites, 0x2F));
             battle_menu_cursor_x = 0x115;
             battle_menu_cursor_y = 0x12A;
             battle_menu_row_text_x = 0x144;
@@ -107,7 +107,7 @@ type0:
 type1:
             battle_menu_resource_count = 2;
             task->resources_28 = arena_allocate_tracked(8);
-            task->resources_28[1] = sprite_copy_draw_context_head(sprite_file_find_group(lbl_80347628, 0x2F));
+            task->resources_28[1] = sprite_copy_draw_context_head(sprite_file_find_group(battle_menu_sprites, 0x2F));
             battle_menu_cursor_x = 0x115;
             battle_menu_cursor_y = 0x12A;
             battle_menu_row_text_x = 0x144;
@@ -118,7 +118,7 @@ type1:
 type2:
             battle_menu_resource_count = 2;
             task->resources_28 = arena_allocate_tracked(8);
-            task->resources_28[1] = sprite_copy_draw_context_head(sprite_file_find_group(lbl_80347628, 0x2E));
+            task->resources_28[1] = sprite_copy_draw_context_head(sprite_file_find_group(battle_menu_sprites, 0x2E));
             battle_menu_cursor_x = 0x115;
             battle_menu_cursor_y = 0x12A;
             battle_menu_row_text_x = 0x144;
@@ -129,12 +129,12 @@ type2:
 type7:
                 battle_menu_resource_count = 7;
                 task->resources_28 = arena_allocate_tracked(0x1C);
-                task->resources_28[1] = sprite_copy_draw_context_head(sprite_file_find_group(lbl_80347628, 0x3E));
-                task->resources_28[2] = sprite_copy_draw_context_head(sprite_file_find_group(lbl_80347628, 0x3F));
-                task->resources_28[3] = sprite_copy_draw_context_head(sprite_file_find_group(lbl_80347628, 0x40));
-                task->resources_28[4] = sprite_copy_draw_context_head(sprite_file_find_group(lbl_80347628, 0x41));
-                task->resources_28[5] = sprite_copy_draw_context_head(sprite_file_find_group(lbl_80347628, 0x42));
-                task->resources_28[6] = sprite_copy_draw_context_head(sprite_file_find_group(lbl_80347628, 0x43));
+                task->resources_28[1] = sprite_copy_draw_context_head(sprite_file_find_group(battle_menu_sprites, 0x3E));
+                task->resources_28[2] = sprite_copy_draw_context_head(sprite_file_find_group(battle_menu_sprites, 0x3F));
+                task->resources_28[3] = sprite_copy_draw_context_head(sprite_file_find_group(battle_menu_sprites, 0x40));
+                task->resources_28[4] = sprite_copy_draw_context_head(sprite_file_find_group(battle_menu_sprites, 0x41));
+                task->resources_28[5] = sprite_copy_draw_context_head(sprite_file_find_group(battle_menu_sprites, 0x42));
+                task->resources_28[6] = sprite_copy_draw_context_head(sprite_file_find_group(battle_menu_sprites, 0x43));
                 battle_menu_cursor_x = 0x115;
                 battle_menu_cursor_y = 0x12A;
                 battle_menu_row_text_x = 0x144;
@@ -149,10 +149,10 @@ type7:
 type5:
                 battle_menu_resource_count = 5;
                 task->resources_28 = arena_allocate_tracked(0x14);
-                task->resources_28[1] = sprite_copy_draw_context_head(sprite_file_find_group(lbl_80347628, 0x44));
-                task->resources_28[2] = sprite_copy_draw_context_head(sprite_file_find_group(lbl_80347628, 0x45));
-                task->resources_28[3] = sprite_copy_draw_context_head(sprite_file_find_group(lbl_80347628, 0x4B));
-                task->resources_28[4] = sprite_copy_draw_context_head(sprite_file_find_group(lbl_80347628, 0x4C));
+                task->resources_28[1] = sprite_copy_draw_context_head(sprite_file_find_group(battle_menu_sprites, 0x44));
+                task->resources_28[2] = sprite_copy_draw_context_head(sprite_file_find_group(battle_menu_sprites, 0x45));
+                task->resources_28[3] = sprite_copy_draw_context_head(sprite_file_find_group(battle_menu_sprites, 0x4B));
+                task->resources_28[4] = sprite_copy_draw_context_head(sprite_file_find_group(battle_menu_sprites, 0x4C));
                 battle_menu_cursor_x = 0x115;
                 battle_menu_cursor_y = 0x12A;
                 battle_menu_row_text_x = 0x144;
@@ -166,7 +166,7 @@ type5:
 common_type:
         battle_menu_highlight_blink_direction = 1;
         battle_menu_highlight_blink = 0.0f;
-        task->resources_28[0] = sprite_copy_draw_context_head(sprite_file_find_group(lbl_80347628, 0x3B));
+        task->resources_28[0] = sprite_copy_draw_context_head(sprite_file_find_group(battle_menu_sprites, 0x3B));
         battle_menu_help_x = 0x20;
         battle_menu_help_y = 0x18D;
         battle_menu_scroll_direction = 0;

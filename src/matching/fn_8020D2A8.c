@@ -35,8 +35,8 @@ typedef struct ScriptCmdCreateType8Tag3Global {
 
 extern f32 lbl_8034C248;
 extern ScriptCmdCreateType8Tag3Global field_script_state;
-extern char lbl_802D64D8[];
-extern char lbl_802D64F4[];
+extern char script_cmd_create_type8_tag3_message1[];
+extern char script_cmd_create_type8_tag3_message2[];
 extern void *arena_allocate_counted_list0(s32 heap, u32 size);
 extern f32 script_eval_expression(u8 **cursor);
 extern void debug_print_compiled_out(char *message, ...);
@@ -80,7 +80,7 @@ s32 script_cmd_create_type8_tag3(u16 flags, ScriptCmdCreateType8Tag3State *state
         for (index = 0; index < count; index++) {
             object = arena_allocate_counted_list0(1, 0x44);
             if (object == 0) {
-                debug_print_compiled_out(lbl_802D64D8);
+                debug_print_compiled_out(script_cmd_create_type8_tag3_message1);
             }
             state->object_30 = object;
             object->state = 0;
@@ -112,7 +112,7 @@ s32 script_cmd_create_type8_tag3(u16 flags, ScriptCmdCreateType8Tag3State *state
                                         state->field_28, state->field_2C);
             state->field_10++;
             if (state->field_10 == 5) {
-                debug_print_compiled_out(lbl_802D64F4);
+                debug_print_compiled_out(script_cmd_create_type8_tag3_message2);
             }
         } else if (completion_object->state == 2) {
             return 0;

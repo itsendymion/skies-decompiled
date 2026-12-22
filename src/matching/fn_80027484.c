@@ -10,7 +10,7 @@ typedef struct TitleTextRebuildForModeText {
     f32 value_18;
 } TitleTextRebuildForModeText;
 
-extern void *lbl_80347628;
+extern void *battle_menu_sprites;
 extern const f32 lbl_80348340;
 extern const f32 lbl_80348360;
 extern const f32 lbl_803483B0;
@@ -35,7 +35,7 @@ void title_text_rebuild_for_mode(TitleTextRebuildForModeText **texts, s32 count,
         for (i = 0; i < count; i++) {
             sprite_arena_release(texts[i]);
             texts[i] = 0;
-            texts[i] = sprite_copy_draw_context_head(sprite_file_find_group(lbl_80347628, 0x13));
+            texts[i] = sprite_copy_draw_context_head(sprite_file_find_group(battle_menu_sprites, 0x13));
         }
         title_text_radial_layout(texts, count, offsets);
         for (i = 0; i < 7; i++) {
@@ -50,7 +50,7 @@ void title_text_rebuild_for_mode(TitleTextRebuildForModeText **texts, s32 count,
         for (i = 0; i < count; i++) {
             sprite_arena_release(texts[i]);
             texts[i] = 0;
-            texts[i] = sprite_copy_draw_context_head(sprite_file_find_group(lbl_80347628, 0x14));
+            texts[i] = sprite_copy_draw_context_head(sprite_file_find_group(battle_menu_sprites, 0x14));
         }
         title_text_radial_layout(texts, count, offsets);
         for (i = 0; i < 7; i++) {

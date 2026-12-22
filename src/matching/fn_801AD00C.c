@@ -32,8 +32,8 @@ typedef struct ShopEquipmentComparisonCreateTask {
     ShopEquipmentComparisonCreatePayload28 *payload_2c;
 } ShopEquipmentComparisonCreateTask;
 
-extern const f32 lbl_802B8F40[];
-extern const f32 lbl_802B8F58[];
+extern const f32 equipment_comparison_first_rows[];
+extern const f32 equipment_comparison_second_rows[];
 extern const f32 lbl_8034B878;
 extern const f32 lbl_8034B8E4;
 extern const f32 lbl_8034B8F0;
@@ -59,8 +59,8 @@ ShopEquipmentComparisonCreateTask *shop_equipment_comparison_create(void *owner,
     task->payload_28->field_40 = 0;
     task->payload_28->field_04 = lbl_8034B8E4;
     task->payload_28->field_0c = lbl_8034B8E4;
-    task->payload_28->field_08 = lbl_802B8F40[index];
-    task->payload_28->field_10 = lbl_802B8F40[index];
+    task->payload_28->field_08 = equipment_comparison_first_rows[index];
+    task->payload_28->field_10 = equipment_comparison_first_rows[index];
     panel_record_reset_to_lower(task->payload_28);
 
     task->payload_28->field_00 = (mode == 0)
@@ -78,8 +78,8 @@ ShopEquipmentComparisonCreateTask *shop_equipment_comparison_create(void *owner,
     task->payload_2c->field_40 = 0;
     task->payload_2c->field_04 = lbl_8034B8E4;
     task->payload_2c->field_0c = lbl_8034B8E4;
-    task->payload_2c->field_08 = lbl_802B8F58[index];
-    task->payload_2c->field_10 = lbl_802B8F58[index];
+    task->payload_2c->field_08 = equipment_comparison_second_rows[index];
+    task->payload_2c->field_10 = equipment_comparison_second_rows[index];
     panel_record_reset_to_lower(task->payload_2c);
 
     task->payload_2c->field_00 = (mode == 0)

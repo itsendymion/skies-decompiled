@@ -47,7 +47,7 @@ typedef struct Context {
     u8 unknown[0x10];
     u32 mode,operation,other;
 } Context;
-extern u8 lbl_80308270[];
+extern u8 menu_sprite_output[];
 extern const f32 lbl_8034BBD4;
 extern void draw_context_init_default(Context *),draw_context_push(Context *);
 extern void draw_context_pop(int),draw_context_reapply_full(void);
@@ -69,7 +69,7 @@ void menu_sprites_draw_list_at(Event *event, const f32 *position) {
     f32 z;
     if(event->list==0)return;
     render_texture_select_list(event->resource);
-    output=lbl_80308270;
+    output=menu_sprite_output;
     for(i=0;(u32)i<event->list->count;i++) {
     z=lbl_8034BBD4*(f32)i+event->z;
     model=&event->list->models[i];

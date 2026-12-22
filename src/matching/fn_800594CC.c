@@ -41,7 +41,7 @@ typedef struct BattleCharacterReadFilesAheadTableObject {
 extern BattleCharacterReadFilesAheadTableObject *battle_piece_tasks[];
 extern BattleCharacterReadFilesAheadGlobal battle_state;
 extern const char battle_chara_file_format[];
-__declspec(section ".sdata2") extern const char lbl_8034884C[];
+__declspec(section ".sdata2") extern const char battle_character_read_files_ahead_format[];
 
 extern void battle_resource_directory_prefix(char *out, BattleCharacterReadFilesAheadPayload *payload);
 extern int file_request_is_complete(void *operation);
@@ -66,7 +66,7 @@ void battle_character_read_files_ahead(BattleCharacterReadFilesAheadTask *task) 
     case 0:
         if (battle_piece_tasks[payload->index_10] != 0) {
             battle_resource_directory_prefix(scratch, payload);
-            fn_8025CB24(name, lbl_8034884C, scratch, payload);
+            fn_8025CB24(name, battle_character_read_files_ahead_format, scratch, payload);
             payload->operation_14 = file_request_queue_read(name);
             task->state_19 = 1;
         } else {

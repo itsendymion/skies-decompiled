@@ -4,9 +4,9 @@ typedef unsigned char u8;
 
 extern s32 reset_in_progress;
 extern u8 *field_menu_root;
-extern void *lbl_80347114;
+extern void *field_menu_opener;
 extern void *task_layer2;
-extern s32 lbl_80347110;
+extern s32 field_menu_screen;
 extern u8 game_progress[];
 
 extern void *task_create_after_parent(void *arg0, void (*arg1)(u8 *));
@@ -34,7 +34,7 @@ void field_menu_screen_task(u8 *task) {
         u8 *entry;
         s32 i;
 
-        field_menu_root = task_create_after_parent(lbl_80347114, field_menu_root_task);
+        field_menu_root = task_create_after_parent(field_menu_opener, field_menu_root_task);
         *(void **)(field_menu_root + 0x24) = arena_allocate_tracked(4);
         task[0x19] = 1;
 
@@ -48,7 +48,7 @@ void field_menu_screen_task(u8 *task) {
         break;
     }
     case 1:
-        lbl_80347110 = 1;
+        field_menu_screen = 1;
         field_menu_select_screen_record(1);
         field_menu_fill_party_descriptor();
         field_menu_clear_page_records();

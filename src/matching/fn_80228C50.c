@@ -41,10 +41,10 @@ extern const f32 lbl_8034C644;
 extern const f32 lbl_8034C648;
 extern const f32 lbl_8034C64C;
 extern const f32 lbl_8034C650;
-extern TitleMovieStateAdvanceOrLeaveMainState *lbl_8034784C;
+extern TitleMovieStateAdvanceOrLeaveMainState *title_screen_root;
 extern TitleMovieStateAdvanceOrLeaveGlobal main_mode_states;
-extern s32 lbl_80347820;
-extern u32 lbl_80347824;
+extern s32 title_fade_mode;
+extern u32 title_fade_tick;
 extern void *title_stream_handle;
 
 extern void title_draw_cycle_scene(void);
@@ -61,7 +61,7 @@ static inline void update_items(void)
     s32 i;
 
     for (i = 0; i < 5; i++) {
-        stepped_values_advance_four(&lbl_8034784C->slots_128[i]);
+        stepped_values_advance_four(&title_screen_root->slots_128[i]);
     }
 }
 
@@ -71,24 +71,24 @@ static inline void draw_panels(void)
     TitleMovieStateAdvanceOrLeaveSlot *slots;
 
     title_draw_cycle_scene();
-    slots = lbl_8034784C->slots_128;
+    slots = title_screen_root->slots_128;
     update_items();
     sprite_group_emit_to_ring_logo(table + 0x138, lbl_8034C640, lbl_8034C640, lbl_8034C644, lbl_8034C648, 0, 0,
-                lbl_8034C640, slots[0].value_34, lbl_8034784C->owner_35C->holder_04->resource_20);
+                lbl_8034C640, slots[0].value_34, title_screen_root->owner_35C->holder_04->resource_20);
     sprite_group_emit_to_ring_logo(table + 0x228, lbl_8034C640, lbl_8034C640, lbl_8034C64C, lbl_8034C648, 0, 0,
-                lbl_8034C640, slots[4].value_34, lbl_8034784C->owner_35C->holder_04->resource_20);
+                lbl_8034C640, slots[4].value_34, title_screen_root->owner_35C->holder_04->resource_20);
     sprite_group_emit_to_ring_logo(table + 0x4F8, lbl_8034C640, lbl_8034C640, lbl_8034C650, lbl_8034C648, 0, 0,
-                lbl_8034C640, slots[4].value_34, lbl_8034784C->owner_35C->holder_04->resource_20);
+                lbl_8034C640, slots[4].value_34, title_screen_root->owner_35C->holder_04->resource_20);
 }
 
 void title_movie_state_advance_or_leave(void)
 {
 
     draw_panels();
-    if (title_front_fade_screen(&lbl_80347820, &lbl_80347824, 0) != 0) {
+    if (title_front_fade_screen(&title_fade_mode, &title_fade_tick, 0) != 0) {
         sound_request_stop_by_id(title_stream_handle);
         title_screen_teardown();
-        switch (lbl_8034784C->kind_18) {
+        switch (title_screen_root->kind_18) {
         case 'w':
             main_mode_states.mode_0C = 2;
             break;

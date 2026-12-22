@@ -37,8 +37,8 @@ typedef struct SearchSlotScreenStepNavigationOwner {
 
 extern SearchSlotScreenStepNavigationGlobal menu_screen_table;
 extern SearchSlotScreenStepNavigationOwner *field_menu_root;
-extern void *lbl_80347154;
-extern int lbl_803470C0;
+extern void *menu_pad_index;
+extern int search_slot_step_direction;
 
 extern const float lbl_8034AE4C;
 extern const float lbl_8034AE50;
@@ -66,7 +66,7 @@ int search_slot_screen_step_navigation(void) {
         if (field_menu_any_node_box_busy() == 0) {
             record->field_48 = record->field_44;
             record->field_44 = menu_mask_next_enabled(record->field_4C,
-                                           lbl_803470C0,
+                                           search_slot_step_direction,
                                            record->field_44, 0, 0x10);
             {
                 void *ui_record =
@@ -75,12 +75,12 @@ int search_slot_screen_step_navigation(void) {
                 panel_record_set_animation_state(ui_record, 0xF, 0);
             }
             record->field_6C = 4;
-        } else if (menu_input_fires(lbl_80347154, 7) != 0 ||
-                   menu_input_fires(lbl_80347154, 6) != 0) {
+        } else if (menu_input_fires(menu_pad_index, 7) != 0 ||
+                   menu_input_fires(menu_pad_index, 6) != 0) {
             field_menu_release_node_boxes();
             record->field_48 = record->field_44;
             record->field_44 = menu_mask_next_enabled(record->field_4C,
-                                           lbl_803470C0,
+                                           search_slot_step_direction,
                                            record->field_44, 0, 0x10);
             {
                 void *ui_record =
@@ -95,8 +95,8 @@ int search_slot_screen_step_navigation(void) {
     case 4:
         if (field_menu_any_node_box_busy() == 0) {
             record->field_6C = 6;
-        } else if (menu_input_fires(lbl_80347154, 7) != 0 ||
-                   menu_input_fires(lbl_80347154, 6) != 0) {
+        } else if (menu_input_fires(menu_pad_index, 7) != 0 ||
+                   menu_input_fires(menu_pad_index, 6) != 0) {
             field_menu_release_node_boxes();
             record->field_6C = 6;
         }
@@ -105,23 +105,23 @@ int search_slot_screen_step_navigation(void) {
     case 6:
         *menu_screen_table.task_1AC->state_24 = 1;
 
-        if (menu_input_fires(lbl_80347154, 5) != 0) {
+        if (menu_input_fires(menu_pad_index, 5) != 0) {
             record->field_08 = record->field_04;
             record->field_04 = menu_mask_next_enabled(record->field_0C, 1,
                                            record->field_04, 0, 0x10);
             goto dispatch_zero;
         }
 
-        if (menu_input_fires(lbl_80347154, 4) != 0) {
+        if (menu_input_fires(menu_pad_index, 4) != 0) {
             record->field_08 = record->field_04;
             record->field_04 = menu_mask_next_enabled(record->field_0C, -1,
                                            record->field_04, 0, 0x10);
             goto dispatch_zero;
         }
 
-        if (menu_input_fires(lbl_80347154, 7) != 0) {
+        if (menu_input_fires(menu_pad_index, 7) != 0) {
             if ((record->field_44 & 1) == 1 || record->field_44 == 10) {
-                lbl_803470C0 = 1;
+                search_slot_step_direction = 1;
                 record->field_6C = 3;
                 record = (SearchSlotScreenStepNavigationRecord *)
                     (menu_screen_table.entries[field_menu_list_node_8d_or_8f()]->payload_24 + 8);
@@ -139,9 +139,9 @@ int search_slot_screen_step_navigation(void) {
             break;
         }
 
-        if (menu_input_fires(lbl_80347154, 6) != 0) {
+        if (menu_input_fires(menu_pad_index, 6) != 0) {
             if ((record->field_44 & 1) == 0) {
-                lbl_803470C0 = -1;
+                search_slot_step_direction = -1;
                 record->field_6C = 3;
                 record = (SearchSlotScreenStepNavigationRecord *)
                     (menu_screen_table.entries[field_menu_list_node_8d_or_8f()]->payload_24 + 8);
@@ -159,14 +159,14 @@ int search_slot_screen_step_navigation(void) {
             break;
         }
 
-        if (menu_input_fires(lbl_80347154, 2) != 0) {
+        if (menu_input_fires(menu_pad_index, 2) != 0) {
             if (field_menu_list_entry_found(record->field_44, record->field_04,
                             field_menu_list_columns()) != 0) {
                 field_menu_resolve_resource_slot(2);
                 return 1;
             }
             field_menu_resolve_resource_slot(3);
-        } else if (menu_input_fires(lbl_80347154, 1) != 0) {
+        } else if (menu_input_fires(menu_pad_index, 1) != 0) {
             return -1;
         }
         break;

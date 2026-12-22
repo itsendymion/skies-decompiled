@@ -13,7 +13,7 @@ typedef struct ShipItemPageStepInput {
     u32 triggerRight;
 } ShipItemPageStepInput;
 
-extern ShipItemPageStepInput lbl_8030A6D4[];
+extern ShipItemPageStepInput pad_inputs[];
 extern s32 active_pad_index;
 extern s32 ship_item_page_wrap(s32 first, s32 second, s32 direction);
 
@@ -24,7 +24,7 @@ s32 ship_item_page_step(s32 first, s32 value) {
     u32 flags;
     ShipItemPageStepInput *inputs;
 
-    inputs = lbl_8030A6D4;
+    inputs = pad_inputs;
     flags = inputs[active_pad_index].directionFlags;
     direction = 0;
     if ((flags & 1) != 0) {

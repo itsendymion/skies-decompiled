@@ -22,7 +22,7 @@ typedef struct SettingsScreenStepCursorEntry {
 } SettingsScreenStepCursorEntry;
 
 extern SettingsScreenStepCursorOwner *field_menu_root;
-extern void *lbl_80347154;
+extern void *menu_pad_index;
 extern SettingsScreenStepCursorEntry settings_options[];
 
 extern int menu_input_fires(void *manager, int input);
@@ -36,36 +36,36 @@ int settings_screen_step_cursor(void)
 
     record = field_menu_root->slot_24[0];
 
-    if (menu_input_fires(lbl_80347154, 5) != 0) {
+    if (menu_input_fires(menu_pad_index, 5) != 0) {
         record->field_08 = record->field_04;
         record->field_04 = menu_mask_next_enabled(record->field_0C, 1,
                                        record->field_04, 0, 7);
         goto dispatch_zero;
     }
 
-    if (menu_input_fires(lbl_80347154, 4) != 0) {
+    if (menu_input_fires(menu_pad_index, 4) != 0) {
         record->field_08 = record->field_04;
         record->field_04 = menu_mask_next_enabled(record->field_0C, -1,
                                        record->field_04, 0, 7);
         goto dispatch_zero;
     }
 
-    if (menu_input_fires(lbl_80347154, 7) != 0) {
+    if (menu_input_fires(menu_pad_index, 7) != 0) {
         record->field_48 = record->field_44;
         record->field_44 = 1;
         if (record->field_48 != record->field_44) {
             goto notify_zero;
         }
-    } else if (menu_input_fires(lbl_80347154, 6) != 0) {
+    } else if (menu_input_fires(menu_pad_index, 6) != 0) {
         record->field_48 = record->field_44;
         record->field_44 = 0;
         if (record->field_48 != record->field_44) {
             goto notify_zero;
         }
-    } else if (menu_input_fires(lbl_80347154, 2) != 0) {
+    } else if (menu_input_fires(menu_pad_index, 2) != 0) {
         field_menu_resolve_resource_slot(2);
         return 1;
-    } else if (menu_input_fires(lbl_80347154, 1) != 0) {
+    } else if (menu_input_fires(menu_pad_index, 1) != 0) {
         field_menu_resolve_resource_slot(5);
         return -1;
     }

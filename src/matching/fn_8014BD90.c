@@ -148,7 +148,7 @@ typedef char WorkSize[(sizeof(Work) == 0x184) ? 1 : -1];
 typedef char ModelSize[(sizeof(Model) == 0xa00) ? 1 : -1];
 
 __declspec(section ".sdata") extern Side *route_owners[2];
-__declspec(section ".sdata2") extern const char lbl_8034A740[];
+__declspec(section ".sdata2") extern const char ship_leader_object_name[];
 extern char ship_actor_messages[];
 extern void texture_cache_register_list(void *);
 extern void actor_script_state_create(Self *);
@@ -230,7 +230,7 @@ void ship_gun_turret_task(Self *self)
         memset(work, 0, sizeof(Work));
         work->alternate = ship_resource_name_prefix_class(context->leader->data);
         if (!work->alternate) {
-            if (!context->leader->data->object || (context->leader->data->object && fn_8025EF88(context->leader->data->object, lbl_8034A740)))
+            if (!context->leader->data->object || (context->leader->data->object && fn_8025EF88(context->leader->data->object, ship_leader_object_name)))
                 debug_print_compiled_out(messages + 0x40, context->id, context->leader->data->id);
             if (context->leader->data->id == 0) work->side = 0;
             else work->side = 1;

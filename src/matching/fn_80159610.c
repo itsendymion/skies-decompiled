@@ -44,7 +44,7 @@ typedef struct ShipGaugeWindowDrawPortraitsPacket {
     u32 color_5C;
 } ShipGaugeWindowDrawPortraitsPacket;
 
-extern void *lbl_80347034;
+extern void *ship_gauge_textures;
 extern void *ship_gauge_texture_names[];
 extern double lbl_8034A938;
 extern const f32 lbl_8034A948;
@@ -104,9 +104,9 @@ void ship_gauge_window_draw_portraits(ShipGaugeWindowDrawPortraitsPayload *paylo
         render_texture_select_list(payload->resource_74);
         status_window_select_texture(payload->resource_74, payload->field_72);
     } else {
-        render_texture_select_list(lbl_80347034);
-        name_index = (s16)status_window_find_texture_by_prefix(lbl_80347034, (const signed char *)ship_gauge_texture_names[2]);
-        status_window_select_texture(lbl_80347034, name_index);
+        render_texture_select_list(ship_gauge_textures);
+        name_index = (s16)status_window_find_texture_by_prefix(ship_gauge_textures, (const signed char *)ship_gauge_texture_names[2]);
+        status_window_select_texture(ship_gauge_textures, name_index);
     }
 
     alpha = screen_depth_map_range(lbl_8034A95C);
@@ -139,9 +139,9 @@ void ship_gauge_window_draw_portraits(ShipGaugeWindowDrawPortraitsPayload *paylo
     packet.color_5C = color;
     primitive_textured_strip_2d(&packet, 4, 1);
 
-    render_texture_select_list(lbl_80347034);
-    name_index8 = (u8)status_window_find_texture_by_prefix(lbl_80347034, (const signed char *)ship_gauge_texture_names[3]);
-    status_window_select_texture(lbl_80347034, (s16)name_index8);
+    render_texture_select_list(ship_gauge_textures);
+    name_index8 = (u8)status_window_find_texture_by_prefix(ship_gauge_textures, (const signed char *)ship_gauge_texture_names[3]);
+    status_window_select_texture(ship_gauge_textures, (s16)name_index8);
     alpha = screen_depth_map_range(lbl_8034A97C);
     color = (u32)payload->alpha_1f0 | 0xDCDCDC00;
     packet.field_08 = alpha;

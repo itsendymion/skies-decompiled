@@ -49,8 +49,8 @@ extern const f32 lbl_8034B6B4;
 extern const f32 lbl_8034B718;
 extern const f32 lbl_8034B71C;
 extern const f32 lbl_8034B720;
-extern char lbl_803082D0[];
-extern char lbl_802B4B9C[];
+extern char menu_resource_root[];
+extern char save_slot_row_sprites[];
 
 extern void panel_record_step(SaveDisplayDrawSixItemRowPayload28 *payload);
 extern int panel_record_is_animating(SaveDisplayDrawSixItemRowPayload28 *payload);
@@ -90,8 +90,8 @@ void save_display_draw_six_item_row(SaveDisplayDrawSixItemRowObject *self) {
             }
 
             menu_sprites_draw_run(
-                lbl_803082D0 + 8,
-                lbl_802B4B9C,
+                menu_resource_root + 8,
+                save_slot_row_sprites,
                 (void *)6,
                 self->payload_28->field_00,
                 self->payload_28->field_34 * self->parent->payload_24->field_18,

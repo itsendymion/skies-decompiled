@@ -24,8 +24,8 @@ typedef struct LoaderLoadSyncLoader {
     s32 count_80;
 } LoaderLoadSyncLoader;
 
-__declspec(section ".sdata2") extern const char lbl_8034BC14[];
-extern char lbl_802C3BC0[];
+__declspec(section ".sdata2") extern const char loader_source_name[];
+extern char loader_load_message[];
 
 extern void boot_report_fatal_error(const char *file, s32 line, const char *format, ...);
 extern void fn_8023AB88(void *file, void *address, u32 length, u32 offset, void (*callback)(void), s32 priority);
@@ -41,7 +41,7 @@ s32 loader_load_sync(LoaderLoadSyncLoader *loader)
 
     if (loader->state_00 == 2) {
         loader->state_00 = 0;
-        boot_report_fatal_error(lbl_8034BC14, 0x1DB, lbl_802C3BC0);
+        boot_report_fatal_error(loader_source_name, 0x1DB, loader_load_message);
         return loader->state_00;
     }
     if (loader->loaded_40 == 0) {

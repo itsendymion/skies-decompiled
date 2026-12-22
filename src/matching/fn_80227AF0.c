@@ -38,8 +38,8 @@ extern TextureCacheRegisterArchiveTextureNode *loaded_texture_list;
 extern s32 loaded_texture_count;
 extern s32 texture_serial;
 extern void *text_heap;
-extern const s8 lbl_8034C5E8[5];
-extern const s8 lbl_8034C5F0[5];
+extern const s8 texture_file_magic[5];
+extern const s8 texture_file_inner_magic[5];
 
 extern s32 string_compare_no_case(TextureCacheRegisterArchiveTextureNode *node, s8 *name);
 extern s32 fn_8025EF48(const s8 *left, const s8 *right, u32 count);
@@ -107,8 +107,8 @@ s32 texture_cache_register_archive_texture(s32 index, TextureCacheRegisterArchiv
     }
     data = (s8 *)(offset + (u32)name);
     size = entries[i].size_28;
-    if (fn_8025EF48(data, lbl_8034C5E8, 4) == 0) {
-        if (fn_8025EF48(data + 0x10, lbl_8034C5F0, 4) == 0) {
+    if (fn_8025EF48(data, texture_file_magic, 4) == 0) {
+        if (fn_8025EF48(data + 0x10, texture_file_inner_magic, 4) == 0) {
             data += 0x10;
         } else {
             data += 0xC;

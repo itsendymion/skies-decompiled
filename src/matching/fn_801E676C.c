@@ -46,7 +46,7 @@ typedef struct RouteObjectDrawThreeWaysState {
 
 extern f32 lbl_8034C000;
 extern f32 lbl_8034BFF0;
-extern s32 lbl_8034753C;
+extern s32 route_fog_draw_unlit;
 extern s32 actor_draw_state;
 extern s32 model_draw_current_handle;
 
@@ -188,7 +188,7 @@ void route_object_draw_three_ways(s32 mode, RouteObjectDrawThreeWaysState *state
             f32 vector[4];
 
             draw_context_copy_current(&context);
-            if (lbl_8034753C != 0) {
+            if (route_fog_draw_unlit != 0) {
                 context.words[0] |= 0x2000;
             }
             draw_context_push(&context);

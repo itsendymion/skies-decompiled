@@ -28,8 +28,8 @@ typedef struct MapScreenIconColumnDrawState {
     void *fade_data_DF8;
 } MapScreenIconColumnDrawState;
 
-extern const MapScreenIconColumnDrawTable lbl_802B1E58;
-extern const MapScreenIconColumnDrawTable lbl_802B1E7C;
+extern const MapScreenIconColumnDrawTable worldmap_icon_rows;
+extern const MapScreenIconColumnDrawTable worldmap_icon_columns;
 
 extern MapScreenIconColumnDrawState *worldmap_screen_state;
 
@@ -44,8 +44,8 @@ s32 map_screen_icon_column_draw(void)
     void *object;
     f32 left;
 
-    rows = lbl_802B1E58;
-    columns = lbl_802B1E7C;
+    rows = worldmap_icon_rows;
+    columns = worldmap_icon_columns;
     object = sprite_file_find_group(worldmap_screen_state->fade_data_DF8, 2);
     left = text_object_draw(0.0f, 0.0f, -3000.0f, 1.0f, 1.0f, 2, object, 0, -1);
     object = sprite_file_find_group(worldmap_screen_state->fade_data_DF8, 0x10);

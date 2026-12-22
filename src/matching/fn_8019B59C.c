@@ -15,10 +15,10 @@ extern void *field_menu_sprites3;
 extern f32 lbl_8034B578;
 extern f32 lbl_8034B580;
 extern f32 lbl_8034B584;
-extern char lbl_802B48C0[];
-extern char lbl_802B48CC[];
-__declspec(section ".sdata2") extern char lbl_8034B57C[];
-__declspec(section ".sdata2") extern char lbl_8034B588[];
+extern char sequence_panel_draw_item_page_text1[];
+extern char sequence_panel_draw_item_page_text2[];
+__declspec(section ".sdata2") extern char sequence_panel_draw_item_page_number_format[];
+__declspec(section ".sdata2") extern char sequence_panel_draw_counters_number_format[];
 extern f32 text_style_get_depth(void);
 extern void text_style_set_depth(f32);
 extern void text_colour_stack_push(void);
@@ -68,24 +68,24 @@ void sequence_panel_draw_item_page(Object *self) {
             if (i >= count) break;
             if (i == count - 1) {
                 row = y + 12 + (i - start) * 24;
-                text_queue_at_position(x + 2, row, lbl_802B48C0);
-                text_add_debug_line(x + 0xB4, row, lbl_8034B57C, field_menu_gold_found());
+                text_queue_at_position(x + 2, row, sequence_panel_draw_item_page_text1);
+                text_add_debug_line(x + 0xB4, row, sequence_panel_draw_item_page_number_format, field_menu_gold_found());
                 draw_icon(self, x + 0xFE, row);
             } else {
                 s16 code = sequence->items_02[i].code_02;
                 void *name = item_data_row(sequence->items_02[i].id_00);
                 row = y + 12 + (i - start) * 24;
                 text_queue_at_position(x + 2, row, name);
-                text_add_debug_line(x + 0xA8, row, lbl_8034B588, code);
+                text_add_debug_line(x + 0xA8, row, sequence_panel_draw_counters_number_format, code);
             }
         }
     } else {
-        text_queue_at_position(x + 2, y + 12, lbl_802B48CC);
-        text_queue_at_position(x + 2, y + 36, lbl_802B48C0);
-        text_add_debug_line(x + 0xB4, y + 36, lbl_8034B57C, field_menu_gold_found());
+        text_queue_at_position(x + 2, y + 12, sequence_panel_draw_item_page_text2);
+        text_queue_at_position(x + 2, y + 36, sequence_panel_draw_item_page_text1);
+        text_add_debug_line(x + 0xB4, y + 36, sequence_panel_draw_item_page_number_format, field_menu_gold_found());
         draw_icon(self, x + 0xFE, y + 36);
     }
-    text_add_debug_line(x + 0x90, y + 0x12D, lbl_8034B588, vm_exploration_count_stub(sequence));
+    text_add_debug_line(x + 0x90, y + 0x12D, sequence_panel_draw_counters_number_format, vm_exploration_count_stub(sequence));
     draw_icon(self, x + 0xFE, y + 0x12D);
     text_colour_stack_pop(1);
     text_style_set_depth(saved);

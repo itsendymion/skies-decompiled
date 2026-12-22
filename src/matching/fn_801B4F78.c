@@ -11,8 +11,8 @@ typedef struct ShopDrawShipPartDeltasStats {
     s16 tail_16;
 } ShopDrawShipPartDeltasStats;
 
-__declspec(section ".sdata2") extern const char lbl_8034B914[];
-__declspec(section ".sdata2") extern const char lbl_8034B918[];
+__declspec(section ".sdata2") extern const char stat_decrease_mark[];
+__declspec(section ".sdata2") extern const char stat_increase_mark[];
 
 extern s32 shop_fill_ship_part_stats(ShopDrawShipPartDeltasStats *stats, s32 id);
 extern void text_colour_stack_push(void);
@@ -27,11 +27,11 @@ static inline void draw_delta(s16 x, s32 offset, s32 y, s16 delta, s32 format)
     if (delta != 0) {
         if (delta < 0) {
             text_style_set_colour(0xFFA00000);
-            text_queue_at_position(x + offset, y, lbl_8034B914);
+            text_queue_at_position(x + offset, y, stat_decrease_mark);
             text_queue_number(x + offset, y, (u16)-delta, format);
         } else {
             text_style_set_colour(0xFF00A000);
-            text_queue_at_position(x + offset, y, lbl_8034B918);
+            text_queue_at_position(x + offset, y, stat_increase_mark);
             text_queue_number(x + offset, y, delta, format);
         }
     }

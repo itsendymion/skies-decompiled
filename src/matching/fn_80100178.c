@@ -16,7 +16,7 @@ typedef struct ModeStateArray {
     s32 mode6_state_18;
 } ModeStateArray;
 
-extern char lbl_802B2348[];
+extern char warp_request_by_name_message[];
 extern char warp_name[];
 extern RouteWarpMenuState party_route;
 extern ModeStateArray main_mode_states;
@@ -42,7 +42,7 @@ void warp_request_stage(char* route_name) {
 
     if (route_name == 0) {
         /* "Warp Name Is Illegal!! %s"; the logger is an empty stub. */
-        debug_print_compiled_out(lbl_802B2348, route_name);
+        debug_print_compiled_out(warp_request_by_name_message, route_name);
     }
 
     fn_8025F120(warp_name, route_name);

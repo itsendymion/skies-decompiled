@@ -5,8 +5,8 @@ typedef unsigned short u16;
 typedef unsigned int u32;
 typedef float f32;
 
-extern u32 lbl_8034C76C;
-extern u32 lbl_8034D480;
+extern u32 draw_stream_first_color;
+extern u32 draw_stream_second_color;
 extern f32 chunk_draw_view_axis[4];
 
 extern void render_matrix_push(void);
@@ -37,8 +37,8 @@ void draw_command_stream_run(s16 *stream, char kind, void *context, s32 mode)
     s32 value;
     s32 selector;
 
-    first = lbl_8034C76C;
-    second = lbl_8034D480;
+    first = draw_stream_first_color;
+    second = draw_stream_second_color;
     render_matrix_push();
     light_bank1_to_view_space();
     light_bank2_to_view_space();

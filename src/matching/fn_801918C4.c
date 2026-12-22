@@ -13,9 +13,9 @@ typedef struct ShipStatusDrawLinePayload {
 
 extern u8 menu_screen_table[];
 extern const f32 lbl_8034B444;
-__declspec(section ".sdata2") extern const char lbl_8034B44C[];
-__declspec(section ".sdata2") extern const char lbl_8034B450[];
-__declspec(section ".sdata2") extern const char lbl_8034B454[];
+__declspec(section ".sdata2") extern const char ship_status_draw_line_number_format1[];
+__declspec(section ".sdata2") extern const char ship_status_draw_line_number_format2[];
+__declspec(section ".sdata2") extern const char ship_status_draw_line_number_format3[];
 
 extern f32 text_style_get_depth(void);
 extern void text_style_set_depth(f32 value);
@@ -38,13 +38,13 @@ void ship_status_draw_line(ShipStatusDrawLinePayload *arg0)
     text_style_set_colour(0xFF201008);
 
     text_queue_at_position((s16)(x + 0x56), (s16)(y + 6), (const char *)(context + 2));
-    text_add_debug_line((s16)(x + 0x56), (s16)(y + 0x1E), lbl_8034B44C);
-    text_add_debug_line((s16)(x + 0x6E), (s16)(y + 0x1E), lbl_8034B450,
+    text_add_debug_line((s16)(x + 0x56), (s16)(y + 0x1E), ship_status_draw_line_number_format1);
+    text_add_debug_line((s16)(x + 0x6E), (s16)(y + 0x1E), ship_status_draw_line_number_format2,
                 *(s32 *)(context + 0x14));
-    text_add_debug_line((s16)(x + 0xB6), (s16)(y + 0x1E), lbl_8034B454);
+    text_add_debug_line((s16)(x + 0xB6), (s16)(y + 0x1E), ship_status_draw_line_number_format3);
     /* Ship maximum HP: field_menu_ship_max_hp is defined void but leaves
        ship_stats_maximum_hp's result in r3. */
-    text_add_debug_line((s16)(x + 0xC2), (s16)(y + 0x1E), lbl_8034B450, field_menu_ship_max_hp());
+    text_add_debug_line((s16)(x + 0xC2), (s16)(y + 0x1E), ship_status_draw_line_number_format2, field_menu_ship_max_hp());
 
     text_colour_stack_pop(1);
     text_style_set_depth(saved);

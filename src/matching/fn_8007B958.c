@@ -18,9 +18,9 @@ typedef struct BattleCommandStoreAndOpenCursorObject {
 
 extern BattleCommandStoreAndOpenCursorState battle_command_records[];
 extern s32 current_battle_phase_step;
-extern BattleCommandStoreAndOpenCursorObject *lbl_8034730C;
+extern BattleCommandStoreAndOpenCursorObject *battle_item_menu;
 extern BattleCommandStoreAndOpenCursorObject *battle_refund_task;
-extern BattleCommandStoreAndOpenCursorObject *lbl_80347314;
+extern BattleCommandStoreAndOpenCursorObject *battle_skill_category_menu;
 extern BattleCommandStoreAndOpenCursorObject *battle_skill_menu;
 extern BattleCommandStoreAndOpenCursorObject *battle_category_menu;
 extern BattleCommandStoreAndOpenCursorObject *battle_special_menu_running;
@@ -69,8 +69,8 @@ void battle_command_store_and_open_cursor(BattleCommandStoreAndOpenCursorObject 
 
     switch ((u8)state) {
     case 1:
-        if (lbl_8034730C == 0) {
-            lbl_8034730C = task_set_task(target, battle_item_menu_task);
+        if (battle_item_menu == 0) {
+            battle_item_menu = task_set_task(target, battle_item_menu_task);
             target->field_19 = 4;
         }
         return;
@@ -88,7 +88,7 @@ void battle_command_store_and_open_cursor(BattleCommandStoreAndOpenCursorObject 
         *((u8 *)battle_command_records + offset + 4) = (u8)slot;
         switch (mode) {
         case 1:
-            battle_menu_task_finish(lbl_80347314);
+            battle_menu_task_finish(battle_skill_category_menu);
             break;
         case 2:
             if (battle_skill_menu != 0) {
@@ -119,7 +119,7 @@ void battle_command_store_and_open_cursor(BattleCommandStoreAndOpenCursorObject 
         current_battle_phase_step = 3;
         switch (mode) {
         case 1:
-            battle_menu_task_finish(lbl_80347314);
+            battle_menu_task_finish(battle_skill_category_menu);
             break;
         case 2:
             if (battle_skill_menu != 0) {
@@ -133,8 +133,8 @@ void battle_command_store_and_open_cursor(BattleCommandStoreAndOpenCursorObject 
     }
 
     if ((u8)state >= 0x60 && (u8)state < 0xC8) {
-        if (lbl_8034730C == 0) {
-            lbl_8034730C = task_set_task(target, battle_item_menu_task);
+        if (battle_item_menu == 0) {
+            battle_item_menu = task_set_task(target, battle_item_menu_task);
             target->field_19 = 4;
         }
     }
@@ -143,7 +143,7 @@ void battle_command_store_and_open_cursor(BattleCommandStoreAndOpenCursorObject 
         current_battle_phase_step = 3;
         switch (mode) {
         case 1:
-            battle_menu_task_finish(lbl_80347314);
+            battle_menu_task_finish(battle_skill_category_menu);
             break;
         case 2:
             if (battle_skill_menu != 0) {

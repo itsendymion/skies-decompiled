@@ -52,7 +52,7 @@ typedef struct SonarMapSetupHandle {
     SonarMapSetupResource *resource_04;
 } SonarMapSetupHandle;
 
-extern char lbl_802B1CC0[];
+extern char sonar_map_setup_path[];
 extern SonarMapSetupHandle *sonar_map_model;
 extern SonarMapSetupState *sonar_map_data;
 extern SonarMapSetupGrid sonar_map_grid;
@@ -89,7 +89,7 @@ void sonar_map_setup(void)
     s16 j;
     u32 story;
 
-    sonar_map_model = model_load_with_textures(lbl_802B1CC0);
+    sonar_map_model = model_load_with_textures(sonar_map_setup_path);
     texture_cache_register_list(sonar_map_model->resource_04->table_20);
     if (sonar_map_data->mode_00 == 0) {
         memset(&sonar_map_grid, 0, sizeof(SonarMapSetupGrid));

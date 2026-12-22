@@ -38,8 +38,8 @@ typedef struct ShopDrawComparisonSlotsOwner {
 } ShopDrawComparisonSlotsOwner;
 
 extern ShopDrawComparisonSlotsTask *shop_screen_task;
-extern void *lbl_802EC04C[];
-extern const s16 lbl_802B8ECC[];
+extern void *shop_panel_texts[];
+extern const s16 ship_item_stat_offsets[];
 extern const f32 lbl_8034B904;
 extern const f32 lbl_8034B9D8;
 extern const f32 lbl_8034B9E8;
@@ -66,10 +66,10 @@ static inline void draw_values(ShopDrawComparisonSlotsPayload *p, s32 i)
     x = p->x_24;
     y = (s32)(lbl_8034B9D8 + p->y_28 + (f32)(i * 24));
     row = (ShopDrawComparisonSlotsRow *)(shop_screen_task->rows_28 + i * 0xA8 + 0x2E8);
-    text_queue_number((s16)(x + lbl_802B8ECC[0]), y, row->value_08, 0xC004);
-    text_queue_number((s16)(x + lbl_802B8ECC[1]), y, row->value_0A, 0xC004);
-    text_queue_number((s16)(x + lbl_802B8ECC[2]), y, row->value_0E, 0xC004);
-    text_queue_number((s16)(x + lbl_802B8ECC[3]), y, row->value_14, 0xC004);
+    text_queue_number((s16)(x + ship_item_stat_offsets[0]), y, row->value_08, 0xC004);
+    text_queue_number((s16)(x + ship_item_stat_offsets[1]), y, row->value_0A, 0xC004);
+    text_queue_number((s16)(x + ship_item_stat_offsets[2]), y, row->value_0E, 0xC004);
+    text_queue_number((s16)(x + ship_item_stat_offsets[3]), y, row->value_14, 0xC004);
 }
 
 void shop_draw_comparison_slots(ShopDrawComparisonSlotsOwner *owner)
@@ -86,7 +86,7 @@ void shop_draw_comparison_slots(ShopDrawComparisonSlotsOwner *owner)
         if (id != -1) {
             if (id == p->selector_56) {
                 text_style_set_colour(0x40201008);
-                text_queue_at_position((s32)(lbl_8034B9E8 + p->x_24), (s32)(lbl_8034B9D8 + p->y_28 + (f32)(i * 25)), lbl_802EC04C[2]);
+                text_queue_at_position((s32)(lbl_8034B9E8 + p->x_24), (s32)(lbl_8034B9D8 + p->y_28 + (f32)(i * 25)), shop_panel_texts[2]);
             } else {
                 text_style_set_colour(0xFF201008);
                 draw_values(p, i);
@@ -96,7 +96,7 @@ void shop_draw_comparison_slots(ShopDrawComparisonSlotsOwner *owner)
             menu_draw_item_icon(p, &p->x_24, get_id(i + 0x85), -1, 16, (s16)(60 + i * 25), p->alpha_34);
         } else {
             text_style_set_colour(0xFF201008);
-            text_queue_at_position((s32)(lbl_8034B904 + p->x_24), (s32)(lbl_8034B9D8 + p->y_28 + (f32)(i * 25)), lbl_802EC04C[0]);
+            text_queue_at_position((s32)(lbl_8034B904 + p->x_24), (s32)(lbl_8034B9D8 + p->y_28 + (f32)(i * 25)), shop_panel_texts[0]);
             draw_values(p, i);
         }
     }

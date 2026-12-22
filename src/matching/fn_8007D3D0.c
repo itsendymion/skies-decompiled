@@ -7,9 +7,9 @@ typedef struct {
 
 extern void *task_layer4;
 extern ByteFlagRecord *command_ring_task;
-extern ByteFlagRecord *lbl_80347314;
+extern ByteFlagRecord *battle_skill_category_menu;
 extern ByteFlagRecord *battle_refund_task;
-extern ByteFlagRecord *lbl_8034730C;
+extern ByteFlagRecord *battle_item_menu;
 extern ByteFlagRecord *battle_category_menu;
 extern ByteFlagRecord *battle_skill_menu;
 extern ByteFlagRecord *battle_special_menu_running;
@@ -28,11 +28,11 @@ void battle_command_menu_open(void) {
         }
     }
 
-    lbl_80347314 = 0;
+    battle_skill_category_menu = 0;
     battle_category_menu = 0;
     battle_skill_menu = 0;
     battle_category_menu_task = 0;
     battle_refund_task = 0;
-    lbl_8034730C = 0;
+    battle_item_menu = 0;
     battle_special_menu_running = 0;
 }

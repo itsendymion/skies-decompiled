@@ -34,9 +34,9 @@ typedef struct ShopEquipmentComparisonTaskTableEntry {
     void *field_04;
 } ShopEquipmentComparisonTaskTableEntry;
 
-extern char lbl_803082D0[];
-extern ShopEquipmentComparisonTaskTableEntry lbl_802B7B64[];
-extern ShopEquipmentComparisonTaskTableEntry lbl_802B7B94[];
+extern char menu_resource_root[];
+extern ShopEquipmentComparisonTaskTableEntry equipment_comparison_sprites_a[];
+extern ShopEquipmentComparisonTaskTableEntry equipment_comparison_sprites_b[];
 extern const f32 lbl_8034B878;
 
 extern void panel_record_step(ShopEquipmentComparisonTaskPayload28 *payload);
@@ -76,9 +76,9 @@ void shop_equipment_comparison_task(ShopEquipmentComparisonTaskObject *self) {
 
         payload = self->payload_28;
         menu_sprites_draw_run(
-            lbl_803082D0 + 8,
-            lbl_802B7B64[payload->field_54].field_00,
-            lbl_802B7B64[payload->field_54].field_04,
+            menu_resource_root + 8,
+            equipment_comparison_sprites_a[payload->field_54].field_00,
+            equipment_comparison_sprites_a[payload->field_54].field_04,
             payload->field_00,
             payload->field_34,
             lbl_8034B878,
@@ -86,9 +86,9 @@ void shop_equipment_comparison_task(ShopEquipmentComparisonTaskObject *self) {
 
         payload = self->payload_2c;
         menu_sprites_draw_run(
-            lbl_803082D0 + 8,
-            lbl_802B7B94[payload->field_54].field_00,
-            lbl_802B7B94[payload->field_54].field_04,
+            menu_resource_root + 8,
+            equipment_comparison_sprites_b[payload->field_54].field_00,
+            equipment_comparison_sprites_b[payload->field_54].field_04,
             payload->field_00,
             payload->field_34,
             lbl_8034B878,

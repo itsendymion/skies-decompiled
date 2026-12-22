@@ -89,8 +89,8 @@ typedef struct GroupInfo {
 } GroupInfo;
 
 extern Camera *battle_cut_record;
-extern void *lbl_80347394;
-extern u32 lbl_803472F4;
+extern void *battle_debug_root;
+extern u32 battle_debug_flags;
 extern GroupInfo battle_slots[];
 extern struct { u8 pad_00[0x68]; u32 busy_68; } battle_state;
 
@@ -177,7 +177,7 @@ void battle_cut_lead_task(Object *object)
                 in_range = 0;
                 break;
             }
-            if (in_range && lbl_80347394 == 0) {
+            if (in_range && battle_debug_root == 0) {
                 if (battle_slots[other_state->group_04].flag_8) {
                     battle_cut_record->flags_7C |= 0x80000000;
                 } else {
@@ -632,7 +632,7 @@ void battle_cut_lead_task(Object *object)
         break;
     }
 
-    if ((lbl_803472F4 & 0x10000000) && eligible) {
+    if ((battle_debug_flags & 0x10000000) && eligible) {
         battle_resources_ready();
     }
 }

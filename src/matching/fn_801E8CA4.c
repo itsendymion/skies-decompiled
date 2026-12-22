@@ -168,7 +168,7 @@ static Vec3 s_camera_previous;
 static Vec3 s_camera_current;
 extern Vec3 camera_view[2];
 extern FieldPuzzleControllerTaskGlobal *pad_record_table[];
-extern FieldPuzzleControllerTaskRect lbl_802C47A0;
+extern FieldPuzzleControllerTaskRect puzzle_gauge_rect;
 extern FieldPuzzleControllerTaskState *player_actor;
 extern s32 player_script_held;
 extern s32 encounter_gate;
@@ -236,7 +236,7 @@ static inline void fn_801E8CA4_draw_gauge(FieldPuzzleControllerTaskState *state,
     s32 hidden;
 
     depth = 0.0f / (f32)limit;
-    rect = lbl_802C47A0;
+    rect = puzzle_gauge_rect;
     if (field_puzzle_miss_timer == 0) {
         sprite.index = state->frame_210 += 0x16C;
     } else {

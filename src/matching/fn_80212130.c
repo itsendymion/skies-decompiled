@@ -78,8 +78,8 @@ extern struct {
     f32 value;
 } live_camera;
 extern const f32 lbl_8034C2DC, lbl_8034C2F8, lbl_8034C2FC;
-__declspec(section ".sdata2") extern const char lbl_8034C31C[];
-extern const char lbl_802D66B0[];
+__declspec(section ".sdata2") extern const char script_loop_entry_name[];
+extern const char script_record_free_message[];
 extern s32 strlen(const char *);
 extern s32 fn_8025EF88(const char *, const char *);
 extern void script_camera_path_advance(void);
@@ -132,7 +132,7 @@ static inline void RemoveRecord(u16 index)
         if (field_script_state.count >= 1)
             field_script_state.count--;
     } else
-        debug_print_compiled_out(lbl_802D66B0, index);
+        debug_print_compiled_out(script_record_free_message, index);
 }
 static inline void AdvanceIfReady(u32 **cursor)
 {
@@ -190,7 +190,7 @@ void field_script_runtime_tick(void)
         return;
     script_camera_path_advance();
     if (*field_script_state.cursor == 12 && field_script_state.wait == 0) {
-        entry = FindEntry(lbl_8034C31C);
+        entry = FindEntry(script_loop_entry_name);
         if (entry != 0)
             field_script_state.cursor = entry;
     }

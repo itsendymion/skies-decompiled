@@ -5,7 +5,7 @@ typedef float f32;
 typedef int (*Fn8017A8A8Callback)(void);
 
 extern u8 *menu_screen_table[];
-extern Fn8017A8A8Callback lbl_802E9418[3];
+extern Fn8017A8A8Callback settings_option_available[3];
 
 extern const f32 lbl_8034B01C;
 extern const f32 lbl_8034B02C;
@@ -30,7 +30,7 @@ void settings_screen_publish_reverse_endpoints(void)
         record = *(u8 **)(menu_screen_table[0x95 + i] + 0x24) + 8;
         value = (f32)((i + 1) * 0x40 + 0x3D);
         panel_record_start_two_axis(record, 6, -1, lbl_8034B02C, value);
-        if (lbl_802E9418[i]() == 1) {
+        if (settings_option_available[i]() == 1) {
             panel_record_set_animation_state(record, 0x0A, 0);
         } else {
             panel_record_set_animation_state(record, 0x0F, 0);

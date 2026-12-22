@@ -68,9 +68,9 @@ typedef struct DiscoveryListWindowTaskRoot {
     DiscoveryListWindowTaskState *state_2c;
 } DiscoveryListWindowTaskRoot;
 
-extern char lbl_803082D0[];
-extern char lbl_802B6E48[];
-extern char lbl_802B6A64[];
+extern char menu_resource_root[];
+extern char discovery_list_window_sprites[];
+extern char shop_list_cursor_sprite[];
 extern const f32 lbl_8034B878;
 extern const f32 lbl_8034B8A4;
 extern const f32 lbl_8034B8B4;
@@ -107,10 +107,10 @@ void discovery_list_window_task(DiscoveryListWindowTaskTask *self) {
         }
 
         panel_record_step(self->payload_28);
-        renderer = lbl_803082D0 + 8;
+        renderer = menu_resource_root + 8;
         menu_sprites_draw_run(
             renderer,
-            lbl_802B6E48,
+            discovery_list_window_sprites,
             (void *)4,
             self->payload_28->field_00,
             lbl_8034B878,
@@ -135,7 +135,7 @@ void discovery_list_window_task(DiscoveryListWindowTaskTask *self) {
 
                 menu_sprites_draw_placed_list(
                     renderer,
-                    lbl_802B6A64,
+                    shop_list_cursor_sprite,
                     1,
                     payload->field_00,
                     sine,

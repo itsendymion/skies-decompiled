@@ -1,6 +1,6 @@
 typedef unsigned long size_t;
 
-__declspec(section ".sdata2") extern char lbl_8034BD10[];
+__declspec(section ".sdata2") extern char file_path_separator[];
 
 extern size_t strlen(const char *str);
 extern char *fn_8025ED74(char *str, const char *substr);
@@ -19,7 +19,7 @@ void file_path_join_or_split(char *path, char *parent, char *basename) {
     }
 
     do {
-        slash = fn_8025ED74(path, lbl_8034BD10);
+        slash = fn_8025ED74(path, file_path_separator);
         if (slash == 0) {
             replacing = 0;
         } else {

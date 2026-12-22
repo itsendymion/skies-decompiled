@@ -38,7 +38,7 @@ extern ScriptSettings game_progress;
 extern ScriptVariables field_script_state;
 extern u32 event_flag_bits[];
 extern u8 script_byte_variables[];
-extern char lbl_802D4770[];
+extern char script_stack_message[];
 extern const f32 lbl_8034C168;
 extern const f32 lbl_8034C170;
 extern const f32 lbl_8034C174;
@@ -49,7 +49,7 @@ extern void debug_print_compiled_out(char *format, ...);
 static inline int check_stack(int depth)
 {
     if ((u32)depth >= 31) {
-        debug_print_compiled_out(lbl_802D4770);
+        debug_print_compiled_out(script_stack_message);
     }
     return depth;
 }

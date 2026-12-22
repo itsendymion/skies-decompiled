@@ -25,8 +25,8 @@ typedef struct ShopScreenCreateTaskObject {
 } ShopScreenCreateTaskObject;
 
 extern s32 shop_screen_open;
-extern u16 lbl_803473BC;
-extern u8 lbl_803473BF;
+extern u16 shop_number;
+extern u8 shop_kind;
 extern ShopScreenCreateTaskObject *shop_screen_task;
 
 extern ShopScreenCreateTaskObject *task_create_after_parent(
@@ -54,7 +54,7 @@ ShopScreenCreateTaskObject *shop_screen_create_task(void *owner, s32 first, s32 
     }
 
     shop_screen_task->payload_24->field_128 = (u8)third;
-    lbl_803473BF = (u8)first;
-    lbl_803473BC = (u16)value;
+    shop_kind = (u8)first;
+    shop_number = (u16)value;
     return shop_screen_task;
 }

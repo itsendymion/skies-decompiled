@@ -22,8 +22,8 @@ typedef struct StorageScreenSetupState {
     s32 flag_1C;
 } StorageScreenSetupState;
 
-extern char lbl_802D9F9C[];
-extern StorageScreenSetupResource* lbl_80347854;
+extern char storage_screen_setup_path[];
+extern StorageScreenSetupResource* boot_screen_model;
 
 extern void memory_card_reset_poll_state(void);
 extern s32 memory_card_poll_both_slots(void* value);
@@ -41,8 +41,8 @@ void storage_screen_setup(StorageScreenSetupState* state) {
         state->state_00 = 7;
     } else {
         state->mode_08 = 2;
-        lbl_80347854 = model_load_with_textures(lbl_802D9F9C);
-        texture_cache_register_list(lbl_80347854->inner_04->value_20);
+        boot_screen_model = model_load_with_textures(storage_screen_setup_path);
+        texture_cache_register_list(boot_screen_model->inner_04->value_20);
         fade_restart_with_idle_dimmer();
         fade_set_black_now();
         state->flag_18 = 1;

@@ -72,7 +72,7 @@ typedef struct BattleCommandHoldAtAttachmentTaskGlobalRoot {
 } BattleCommandHoldAtAttachmentTaskGlobalRoot;
 
 extern BattleCommandHoldAtAttachmentTaskGlobals battle_state;
-extern BattleCommandHoldAtAttachmentTaskGlobalRoot *lbl_80347394;
+extern BattleCommandHoldAtAttachmentTaskGlobalRoot *battle_debug_root;
 extern u32 battle_attachment_hold_initial[3];
 
 extern BattleCommandHoldAtAttachmentTaskObject *battle_character_resolve_partner(BattleCommandHoldAtAttachmentTaskObject *object);
@@ -125,8 +125,8 @@ void battle_command_hold_at_attachment_task(BattleCommandHoldAtAttachmentTaskTas
             resource->handle_1FC = 0;
             task->state_19 = 0xFA;
         }
-        if (lbl_80347394 != 0 &&
-            (lbl_80347394->inner_24->flags_3C & 0x40) != 0 &&
+        if (battle_debug_root != 0 &&
+            (battle_debug_root->inner_24->flags_3C & 0x40) != 0 &&
             payload->handle_08 != 0) {
             u32 output[3];
             u32 initial[3];

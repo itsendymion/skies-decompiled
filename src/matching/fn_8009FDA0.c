@@ -26,11 +26,11 @@ typedef struct ActorNodePoseSampleAtObject {
     void *resource_1c8;
 } ActorNodePoseSampleAtObject;
 
-extern const char lbl_802B0E30[];
+extern const char actor_pose_constants[];
 extern const f32 lbl_80348D70;
-__declspec(section ".sdata2") extern const char lbl_80348D98[];
-__declspec(section ".sdata2") extern const char lbl_80348DA0[];
-__declspec(section ".sdata2") extern const char lbl_80348DA8[];
+__declspec(section ".sdata2") extern const char special_model_name_a[];
+__declspec(section ".sdata2") extern const char special_model_name_b[];
+__declspec(section ".sdata2") extern const char special_model_name_c[];
 extern u32 party_route[];
 extern int actor_model_class;
 
@@ -42,7 +42,7 @@ void *actor_node_pose_sample_at(ActorNodePoseSampleAtObject *object, s32 mode, f
                   s32 first_mode, f32 *second, s32 *second_mode,
                   u32 final_mode)
 {
-    const char *table = lbl_802B0E30;
+    const char *table = actor_pose_constants;
 
     if (fn_8025EF88(table + 0x100,
                     (const char *)object->resource_1c8 + 0x24) == 0) {
@@ -62,14 +62,14 @@ void *actor_node_pose_sample_at(ActorNodePoseSampleAtObject *object, s32 mode, f
             if (fn_8025EF88(table + 0x120,
                             (const char *)object->resource_1c8 + 0x24) == 0) {
                 actor_model_class = 2;
-            } else if (fn_8025EF88(lbl_80348D98,
+            } else if (fn_8025EF88(special_model_name_a,
                                    (const char *)object->resource_1c8 + 0x24) == 0 ||
-                       fn_8025EF88(lbl_80348DA0,
+                       fn_8025EF88(special_model_name_b,
                                    (const char *)object->resource_1c8 + 0x24) == 0 ||
                        fn_8025EF88(table + 0x130,
                                    (const char *)object->resource_1c8 + 0x24) == 0) {
                 actor_model_class = 1;
-            } else if (fn_8025EF88(lbl_80348DA8,
+            } else if (fn_8025EF88(special_model_name_c,
                                    (const char *)object->resource_1c8 + 0x24) == 0) {
                 actor_model_class = 5;
             } else {

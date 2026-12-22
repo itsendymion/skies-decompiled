@@ -16,16 +16,16 @@ typedef struct ShipSelectorDescriptorInitMode4BTemp {
     u16 value_268;
 } ShipSelectorDescriptorInitMode4BTemp;
 
-extern u32 lbl_8034A260;
-extern u32 lbl_8034A264;
-extern u16 lbl_8034A268;
-extern u32 lbl_8034A26C;
-extern u16 lbl_8034A270;
-extern u8 lbl_8034A272;
-extern u32 lbl_8034A274;
-extern u16 lbl_8034A278;
-extern u32 lbl_8034A27C;
-extern u16 lbl_8034A280;
+extern u32 ship_selector_mode4_b_kinds;
+extern u32 ship_selector_mode4_b_row0;
+extern u16 ship_selector_mode4_b_row0_rest;
+extern u32 ship_selector_mode4_b_row1;
+extern u16 ship_selector_mode4_b_row1_rest;
+extern u8 ship_selector_mode4_b_row1_rest2;
+extern u32 ship_selector_mode4_b_row2;
+extern u16 ship_selector_mode4_b_row2_rest;
+extern u32 ship_selector_mode4_b_row3;
+extern u16 ship_selector_mode4_b_row3_rest;
 extern const f32 lbl_8034A35C;
 extern const f32 lbl_8034A360;
 extern const f32 lbl_8034A364;
@@ -36,16 +36,16 @@ int ship_selector_descriptor_init_mode4_b(void *object)
     ShipSelectorDescriptorInitMode4BTemp value;
     u8 *bytes = (u8 *)object;
 
-    value.value_260 = lbl_8034A260;
-    value.value_264 = lbl_8034A264;
-    value.value_268 = lbl_8034A268;
-    value.value_26C = lbl_8034A26C;
-    value.value_270 = lbl_8034A270;
-    value.value_272 = lbl_8034A272;
-    value.value_274 = lbl_8034A274;
-    value.value_278 = lbl_8034A278;
-    value.value_27C = lbl_8034A27C;
-    value.value_280 = lbl_8034A280;
+    value.value_260 = ship_selector_mode4_b_kinds;
+    value.value_264 = ship_selector_mode4_b_row0;
+    value.value_268 = ship_selector_mode4_b_row0_rest;
+    value.value_26C = ship_selector_mode4_b_row1;
+    value.value_270 = ship_selector_mode4_b_row1_rest;
+    value.value_272 = ship_selector_mode4_b_row1_rest2;
+    value.value_274 = ship_selector_mode4_b_row2;
+    value.value_278 = ship_selector_mode4_b_row2_rest;
+    value.value_27C = ship_selector_mode4_b_row3;
+    value.value_280 = ship_selector_mode4_b_row3_rest;
 
     bytes[0x00] = ((u8 *)&value.value_260)[0];
     bytes[0x0E] = ((u8 *)&value.value_260)[1];

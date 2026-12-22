@@ -12,7 +12,7 @@ typedef struct BattleStateFlagsAllSetForRowState {
     u32 flags_194[10];
 } BattleStateFlagsAllSetForRowState;
 
-extern const BattleStateFlagsAllSetForRowMasks lbl_802AD0F8;
+extern const BattleStateFlagsAllSetForRowMasks battle_row_flag_masks;
 extern BattleStateFlagsAllSetForRowState battle_state;
 
 static inline s32 fn_8002F598_scan(BattleStateFlagsAllSetForRowMasks masks, s8 index) {
@@ -29,5 +29,5 @@ static inline s32 fn_8002F598_scan(BattleStateFlagsAllSetForRowMasks masks, s8 i
 }
 
 s32 battle_state_flags_all_set_for_row(s8 index) {
-    return fn_8002F598_scan(lbl_802AD0F8, index);
+    return fn_8002F598_scan(battle_row_flag_masks, index);
 }

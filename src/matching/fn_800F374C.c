@@ -99,7 +99,7 @@ extern const f32 lbl_80349A50;
 extern const f32 lbl_80349A5C;
 extern Vec3 route_actor_offset_vector;
 extern Vec3 route_actor_move_probe_step;
-extern Vec3 lbl_802B221C;
+extern Vec3 route_actor_probe_offset;
 
 extern s32 controller_table_nonempty(Owner *);
 extern s32 route_parameter_count_at_least(Owner *, u32);
@@ -404,7 +404,7 @@ static inline void step(Owner *o, s32 *moved)
     o->position.y += o->velocity.y;
     o->position.z += o->velocity.z;
     actor_publish_collision_transform(o);
-    *moved = route_actor_probe_move(o, &o->rotation, &lbl_802B221C);
+    *moved = route_actor_probe_move(o, &o->rotation, &route_actor_probe_offset);
     if (!*moved) {
         o->position.x = x;
         o->position.y = y;

@@ -116,7 +116,7 @@ typedef struct SmokeEmitterSetupRecord {
     f32 value_78;
 } SmokeEmitterSetupRecord;
 
-extern SmokeEmitterSetupVec3 lbl_802B0FF4;
+extern SmokeEmitterSetupVec3 smoke_emitter_setup_base;
 
 extern void *arena_allocate_counted_list0(s32 heap, s32 size);
 extern void *effect_param_pairs_count(SmokeEmitterSetupOwner *owner, s32 type);
@@ -180,7 +180,7 @@ void smoke_emitter_setup(SmokeEmitterSetupOwner *owner, SmokeEmitterSetupRecord 
     owner->active_1FB = 0;
     owner->pending_1FA = 0;
     for (i = 0, angle = 0; i < owner->count_22C; entry++, i++) {
-        SmokeEmitterSetupVec3 base = lbl_802B0FF4;
+        SmokeEmitterSetupVec3 base = smoke_emitter_setup_base;
         if (i == 0) {
             entry->value_10 = 0;
         } else {

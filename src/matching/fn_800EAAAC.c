@@ -68,7 +68,7 @@ struct EsahaitiTaskConfig {
     EsahaitiTaskTable table2;
 };
 
-extern EsahaitiTaskConfig lbl_802B1B50;
+extern EsahaitiTaskConfig esahaiti_tables;
 extern EsahaitiTaskOwner *player_actor;
 extern s32 player_script_held;
 extern u8 event_flag_bits[];
@@ -118,9 +118,9 @@ void esahaiti_task(EsahaitiTaskTask *task) {
     state = task->state_19;
     /* Tables at +0x14C/+0x158/+0x164 lie in lbl_802B1B70: rumble duration steps {1,2,3,3,0},
        period {10,30,40,40,0}, level {5,3,2,1,0}. */
-    table0 = lbl_802B1B50.table0;
-    table1 = lbl_802B1B50.table1;
-    table2 = lbl_802B1B50.table2;
+    table0 = esahaiti_tables.table0;
+    table1 = esahaiti_tables.table1;
+    table2 = esahaiti_tables.table2;
     owner = task->owner_24;
 
     switch (state) {

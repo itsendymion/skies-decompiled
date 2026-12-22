@@ -66,7 +66,7 @@ typedef struct FieldRippleTaskTask {
 extern FieldRippleTaskEntity *player_actor;
 extern const f32 lbl_8034B5E4;
 extern const f32 lbl_8034B5F8;
-extern const char lbl_802B4904[];
+extern const char field_ripple_message[];
 
 extern void texture_cache_register_list(void *resource);
 extern void debug_print_compiled_out(const char *format, ...);
@@ -106,7 +106,7 @@ void field_ripple_task(FieldRippleTaskTask *task)
             texture_cache_register_list(controller->resource_20);
         }
         if (route->controller_1C8->spec_10->option_count_00 < 4) {
-            debug_print_compiled_out(lbl_802B4904);
+            debug_print_compiled_out(field_ripple_message);
         }
         task->state_19++;
         /* fall through */

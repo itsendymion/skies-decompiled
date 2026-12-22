@@ -55,7 +55,7 @@ typedef struct DiscoveryListDrawPageEntry {
 } DiscoveryListDrawPageEntry;
 
 extern DiscoveryListDrawPageRoot *shop_screen_task;
-extern void *lbl_802EC04C[];
+extern void *shop_panel_texts[];
 extern DiscoveryListDrawPageEntry discovery_entries[];
 extern const f32 lbl_8034B8D4;
 extern const f32 lbl_8034B8D8;
@@ -77,7 +77,7 @@ void discovery_list_draw_page(DiscoveryListDrawPageTask *self)
         if (shop_screen_task->state_2c->count_06 == 0) {
             text_style_set_colour(0xff201008);
             text_queue_at_position((s32)(lbl_8034B8D4 + self->payload_28->x_04),
-                        (s32)(lbl_8034B8D8 + self->payload_28->y_08), lbl_802EC04C[11]);
+                        (s32)(lbl_8034B8D8 + self->payload_28->y_08), shop_panel_texts[11]);
         } else {
             for (i = 0; i < 6; i++) {
                 index = shop_screen_task->state_2c->slots_08[i + self->payload_30->page_18 * 6].index_02;
@@ -101,7 +101,7 @@ void discovery_list_draw_page(DiscoveryListDrawPageTask *self)
         if (shop_screen_task->state_2c->count_06 == 0) {
             text_style_set_colour(0xff201008);
             text_queue_at_position((s32)(lbl_8034B8D4 + self->payload_28->x_04),
-                        (s32)(lbl_8034B8D8 + self->payload_28->y_08), lbl_802EC04C[12]);
+                        (s32)(lbl_8034B8D8 + self->payload_28->y_08), shop_panel_texts[12]);
         } else {
             text_style_set_colour(0xff201008);
             for (i = 0; i < 6; i++) {

@@ -26,11 +26,11 @@ typedef struct ShopDrawEquipmentDetailTextTables {
 } ShopDrawEquipmentDetailTextTables;
 
 extern s8 script_byte_variables[];
-extern u32 lbl_80347198;
-extern ShopDrawEquipmentDetailTextTables lbl_802EBF60;
-extern char lbl_802B8F70[];
-extern char lbl_8034BA24[7];
-extern char lbl_8034B86C[5];
+extern u32 shop_detail_item;
+extern ShopDrawEquipmentDetailTextTables selection_panel_record;
+extern char wanted_unnamed_text[];
+extern char equipment_detail_label2[7];
+extern char equipment_detail_label1[5];
 
 extern const f32 lbl_8034B8C8;
 extern const f32 lbl_8034B8D8;
@@ -71,8 +71,8 @@ void shop_draw_equipment_detail_text(ShopDrawEquipmentDetailTextTask *task) {
     char data[0x20];
     ShopDrawEquipmentDetailTextTables *table;
 
-    table = &lbl_802EBF60;
-    task->payload28->field_56 = lbl_80347198;
+    table = &selection_panel_record;
+    task->payload28->field_56 = shop_detail_item;
 
     switch (script_byte_variables[task->payload28->field_56 + 0x64]) {
     case 0:
@@ -96,7 +96,7 @@ void shop_draw_equipment_detail_text(ShopDrawEquipmentDetailTextTask *task) {
         text_queue_at_position(
             (s32)(lbl_8034BA20 + (lbl_8034B8DC + task->payload28->field_04)),
             (s32)(lbl_8034B8D8 + task->payload28->field_08),
-            lbl_8034BA24);
+            equipment_detail_label2);
 
         text_queue_number(
             (s32)(lbl_8034BA2C + (lbl_8034B894 + task->payload28->field_04)),
@@ -107,7 +107,7 @@ void shop_draw_equipment_detail_text(ShopDrawEquipmentDetailTextTask *task) {
         text_queue_at_position(
             (s32)(lbl_8034BA30 + (lbl_8034B974 + task->payload28->field_04)),
             (s32)(lbl_8034B8D8 + task->payload28->field_08),
-            lbl_8034B86C);
+            equipment_detail_label1);
         break;
     case 3:
         if (task->payload28->field_56 != 5) {
@@ -115,7 +115,7 @@ void shop_draw_equipment_detail_text(ShopDrawEquipmentDetailTextTask *task) {
                 data,
                 table_string(table, (u16)task->payload28->field_56));
         } else {
-            fn_8025F120(data, lbl_802B8F70);
+            fn_8025F120(data, wanted_unnamed_text);
         }
 
         text_queue_at_position(
@@ -131,7 +131,7 @@ void shop_draw_equipment_detail_text(ShopDrawEquipmentDetailTextTask *task) {
         text_queue_at_position(
             (s32)(lbl_8034BA20 + (lbl_8034B8DC + task->payload28->field_04)),
             (s32)(lbl_8034B8D8 + task->payload28->field_08),
-            lbl_8034BA24);
+            equipment_detail_label2);
 
         text_queue_number(
             (s32)(lbl_8034BA2C + (lbl_8034B894 + task->payload28->field_04)),
@@ -142,7 +142,7 @@ void shop_draw_equipment_detail_text(ShopDrawEquipmentDetailTextTask *task) {
         text_queue_at_position(
             (s32)(lbl_8034BA30 + (lbl_8034B974 + task->payload28->field_04)),
             (s32)(lbl_8034B8D8 + task->payload28->field_08),
-            lbl_8034B86C);
+            equipment_detail_label1);
         break;
     }
 }

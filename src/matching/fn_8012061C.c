@@ -27,8 +27,8 @@ typedef struct DiscoveryParticlesSpawnState {
     DiscoveryParticlesSpawnInput *input_40;
 } DiscoveryParticlesSpawnState;
 
-extern const f32 lbl_802B326C[3];
-extern const f32 lbl_802B3290[3];
+extern const f32 discovery_particle_acceleration[3];
+extern const f32 discovery_particle_base[3];
 extern f32 math_signed_sqrt(double value);
 extern int game_rand(void);
 
@@ -38,14 +38,14 @@ void discovery_particles_spawn(DiscoveryParticlesSpawnState *state)
 {
     s32 count = state->count_24;
     f32 *position = state->input_40->position_38;
-    const f32 *acceleration = lbl_802B326C;
+    const f32 *acceleration = discovery_particle_acceleration;
     DiscoveryParticlesSpawnOutput *output = state->output_20;
     f32 max = 5.0f;
     f32 inverse;
     f32 x, y, z;
-    f32 base_x = lbl_802B3290[0];
-    f32 base_y = lbl_802B3290[1];
-    f32 base_z = lbl_802B3290[2];
+    f32 base_x = discovery_particle_base[0];
+    f32 base_y = discovery_particle_base[1];
+    f32 base_z = discovery_particle_base[2];
     f32 spread = (f32)(0.5 * max);
     f32 length, magnitude;
     f32 *dst;

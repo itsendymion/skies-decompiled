@@ -159,7 +159,7 @@ __declspec(section ".sdata2") extern const f64 lbl_8034A750;
 __declspec(section ".sdata2") extern const f32 lbl_8034A758;
 __declspec(section ".sdata2") extern const f32 lbl_8034A75C;
 __declspec(section ".sdata2") extern const f32 lbl_8034A760;
-__declspec(section ".sdata2") extern const char lbl_8034A740[];
+__declspec(section ".sdata2") extern const char ship_leader_object_name[];
 
 extern char ship_missing_resource_message[], ship_leader_mismatch_message[];
 
@@ -235,7 +235,7 @@ void ship_two_cannon_attack_task(ShipTwoCannonAttackTaskSelf *self) {
         memset(work, 0, 0x110);
         work->leader = context->resource_1e8->data->leader_23c;
         if (work->leader == 0 ||
-            (work->leader != 0 && fn_8025EF88((char *)work->leader, lbl_8034A740) != 0)) {
+            (work->leader != 0 && fn_8025EF88((char *)work->leader, ship_leader_object_name) != 0)) {
             debug_print_compiled_out(ship_leader_mismatch_message, context->id_17a, context->resource_1e8->data->id);
         }
         ship_record_set_value_48(work->leader->script_214, 2, 0x46);

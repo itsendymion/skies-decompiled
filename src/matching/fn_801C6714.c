@@ -39,10 +39,10 @@ typedef struct LoaderStepAklzReader {
     s32 field_80;
 } LoaderStepAklzReader;
 
-__declspec(section ".sdata2") extern const char lbl_8034BC14[];
+__declspec(section ".sdata2") extern const char loader_source_name[];
 extern f32 lbl_8034BC1C;
-extern char lbl_802C3B70[];
-extern char lbl_802C3B98[];
+extern char loader_state_message[];
+extern char loader_step_message[];
 extern s32 loader_drive_status;
 
 extern void boot_report_fatal_error(const char *file, s32 line, const char *format, ...);
@@ -78,12 +78,12 @@ s32 loader_step_aklz(LoaderStepAklzReader *reader)
     }
     if (reader->state_00 == 1) {
         reader->state_00 = 0;
-        boot_report_fatal_error(lbl_8034BC14, 0x2D0, lbl_802C3B70);
+        boot_report_fatal_error(loader_source_name, 0x2D0, loader_state_message);
         return reader->state_00;
     }
     if (reader->result_4C == 0) {
         reader->state_00 = 0;
-        boot_report_fatal_error(lbl_8034BC14, 0x2D8, lbl_802C3B98);
+        boot_report_fatal_error(loader_source_name, 0x2D8, loader_step_message);
         return reader->state_00;
     }
     if (reader->mode_44 == 1) {
@@ -139,7 +139,7 @@ s32 loader_step_aklz(LoaderStepAklzReader *reader)
                     reader->chunk_70 = arena_allocate_tracked(0x20000);
                 }
                 if (reader->chunk_70 == 0) {
-                    boot_report_fatal_error(lbl_8034BC14, 0x31A, 0);
+                    boot_report_fatal_error(loader_source_name, 0x31A, 0);
                 }
             }
             if (*reader->result_4C == 0) {

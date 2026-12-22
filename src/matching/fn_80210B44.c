@@ -55,8 +55,8 @@ typedef struct ScriptTaskDestructLookup {
 extern ScriptTaskDestructGlobal field_script_state;
 extern ScriptTaskDestructCallbackEntry script_opcode_table[];
 extern ScriptTaskDestructEntity *player_actor;
-extern char lbl_802D66B0[];
-extern char lbl_802D66E4[];
+extern char script_record_free_message[];
+extern char script_task_destruct_message[];
 
 extern ScriptTaskDestructLookup *field_index_spawned_object(u32 identifier);
 extern int field_record_remove(u32 kind, u32 id, u32 value);
@@ -83,7 +83,7 @@ static inline void DestructRecord(u16 index)
             field_script_state.activeCount--;
         }
     } else {
-        debug_print_compiled_out(lbl_802D66B0, index);
+        debug_print_compiled_out(script_record_free_message, index);
     }
 }
 
@@ -105,7 +105,7 @@ void script_task_destruct(s32 index)
             if (lookup != 0) {
                 entity = lookup->entity;
             } else {
-                debug_print_compiled_out(lbl_802D66E4,
+                debug_print_compiled_out(script_task_destruct_message,
                             field_script_state.records[index].identifier);
             }
         }

@@ -11,8 +11,8 @@ typedef struct ResourceOffsetTable {
 } ResourceOffsetTable;
 
 extern ResourceOffsetTable *field_menu_sprites2;
-extern s16 lbl_8034711C;
-extern s16 lbl_8034711E;
+extern s16 menu_marker_offset;
+extern s16 menu_marker_tick;
 
 extern const f32 lbl_8034B478;
 extern const f32 lbl_8034B47C;
@@ -39,20 +39,20 @@ void field_menu_draw_selection_marker(void *arg0)
         *(f32 *)(object + 0x30) - lbl_8034B47C;
     field_sprite_group_queue(effect, 0, lbl_8034B480, lbl_8034B484, lbl_8034B484);
 
-    lbl_8034711E++;
-    if (lbl_8034711E >= 0x3C) {
-        lbl_8034711E = 0;
+    menu_marker_tick++;
+    if (menu_marker_tick >= 0x3C) {
+        menu_marker_tick = 0;
     }
 
-    lbl_8034711C = lbl_8034711E / 4;
-    if (lbl_8034711C <= 0xC) {
+    menu_marker_offset = menu_marker_tick / 4;
+    if (menu_marker_offset <= 0xC) {
         f32 y;
 
         effect = sprite_file_find_group(field_menu_sprites2, 0x5F);
         *(f32 *)((u8 *)effect + 0x14) =
             lbl_8034B478 + *(f32 *)(object + 0x2C);
         y = *(f32 *)(object + 0x30) - lbl_8034B47C;
-        *(f32 *)((u8 *)effect + 0x18) = y + lbl_8034711C;
+        *(f32 *)((u8 *)effect + 0x18) = y + menu_marker_offset;
         field_sprite_group_queue(effect, 0, lbl_8034B488, lbl_8034B484, lbl_8034B484);
     }
 

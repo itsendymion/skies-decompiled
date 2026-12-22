@@ -1,7 +1,7 @@
 typedef float f32;
 
-extern unsigned char lbl_802ACBC0[];
-extern unsigned char lbl_802ACBD0[];
+extern unsigned char polygon_corner_order_a[];
+extern unsigned char polygon_corner_order_b[];
 extern const float lbl_8034800C;
 extern void math_signed_sqrt();
 extern float sprite_vertices[];
@@ -23,11 +23,11 @@ asm void sprite_draw_polygon(void *polygon, int count, int textured, f32 depth) 
     stfd f30, 0x50(r1)
     psq_st f30, 0x58(r1), 0, 0
     stmw r26, 0x38(r1)
-    lis r7, lbl_802ACBC0@ha
-    lis r6, lbl_802ACBD0@ha
-    addi r8, r7, lbl_802ACBC0@l
+    lis r7, polygon_corner_order_a@ha
+    lis r6, polygon_corner_order_b@ha
+    addi r8, r7, polygon_corner_order_a@l
     mr r31, r4
-    addi r7, r6, lbl_802ACBD0@l
+    addi r7, r6, polygon_corner_order_b@l
     lwz r11, 0x0(r8)
     lwz r10, 0x4(r8)
     fmr f31, f1

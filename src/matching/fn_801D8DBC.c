@@ -16,15 +16,15 @@ typedef struct BootstrapTask {
     BootstrapResult* result;
 } BootstrapTask;
 
-extern BootstrapTask* lbl_80347660;
-extern BootstrapResult* lbl_8034765C;
+extern BootstrapTask* title_menu_task;
+extern BootstrapResult* title_menu_state;
 
 extern void title_menu_setup(void);
 extern s32 title_menu_input(void);
 extern void title_menu_draw_entries(void);
 
 void title_menu_step(void) {
-    BootstrapTask* task = lbl_80347660;
+    BootstrapTask* task = title_menu_task;
     u16 run_cleanup = 1;
 
     switch (task->state_19) {
@@ -55,7 +55,7 @@ void title_menu_step(void) {
     case 11:
     case 0xff:
         task->flags_18 |= 0x40;
-        lbl_80347660 = 0;
+        title_menu_task = 0;
         run_cleanup = 0;
         break;
     default:
@@ -66,5 +66,5 @@ void title_menu_step(void) {
     if (run_cleanup == 1) {
         title_menu_draw_entries();
     }
-    lbl_8034765C->tick_count++;
+    title_menu_state->tick_count++;
 }

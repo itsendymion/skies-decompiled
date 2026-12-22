@@ -57,8 +57,8 @@ typedef struct Globals {
     u8 unknown0[0x1C4];
     int active;
 } Globals;
-extern ActorObject *lbl_80347394;
-extern u32 lbl_803472F4;
+extern ActorObject *battle_debug_root;
+extern u32 battle_debug_flags;
 extern Globals battle_state;
 extern const float lbl_80348748, lbl_8034874C, lbl_80348754;
 extern void battle_character_resolve_partner(ActorObject *);
@@ -97,13 +97,13 @@ void battle_command_system_camera_task(Task *task) {
     switch (task->state) {
     case 0:
         /* Debug controls cancel the task (state 3). */
-        if ((lbl_80347394 && (lbl_80347394->body->flags3C & 0x80)) ||
-            (lbl_803472F4 & 0x40000000U)) {
+        if ((battle_debug_root && (battle_debug_root->body->flags3C & 0x80)) ||
+            (battle_debug_flags & 0x40000000U)) {
             task->state = 3;
             return;
         }
         battle_camera_action_setup(body);
-        if ((body->action->flags & 0x80000000U) && !lbl_80347394)
+        if ((body->action->flags & 0x80000000U) && !battle_debug_root)
             battle_mld_add_reference(1);
         task->state = 1;
         /* fall through */
@@ -123,7 +123,7 @@ void battle_command_system_camera_task(Task *task) {
             switch (body->action->mode) {
             case 0:
                 /* Mode 0 becomes mode 14 half the time. */
-                if (game_rand() % 2 == 0 && !lbl_80347394)
+                if (game_rand() % 2 == 0 && !battle_debug_root)
                     body->action->mode = 14;
                 body->previous = 0;
                 break;
@@ -212,7 +212,7 @@ void battle_command_system_camera_task(Task *task) {
         /* Teardown: restore the command record's mode. */
         body->action->mode = body->previous;
         battle_camera_release_body(1, body);
-        if ((body->action->flags & 0x80000000U) && !lbl_80347394)
+        if ((body->action->flags & 0x80000000U) && !battle_debug_root)
             battle_mld_file_id_release(1);
         switch (body->action->mode) {
         case 17:

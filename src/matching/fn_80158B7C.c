@@ -10,9 +10,9 @@ typedef struct Resource {
 
 extern char ship_shared_model_file[];
 extern Resource *ship_gauge_texture_file;
-extern Resource *lbl_8034702C;
+extern Resource *ship_battle_model;
 extern void *ship_gauge_texture_list;
-extern void *lbl_80347034;
+extern void *ship_gauge_textures;
 extern void *ship_display_slots[8];
 
 extern Resource *model_load_with_textures(char *name);
@@ -23,11 +23,11 @@ void ship_shared_model_load(void) {
     void *model;
 
     ship_gauge_texture_file = resource;
-    lbl_8034702C = resource;
+    ship_battle_model = resource;
 
     model = resource->owner_04->model_20;
     ship_gauge_texture_list = model;
-    lbl_80347034 = model;
+    ship_gauge_textures = model;
     texture_cache_register_list(model);
 
     ship_display_slots[0] = 0;

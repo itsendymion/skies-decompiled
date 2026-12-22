@@ -50,7 +50,7 @@ typedef struct ScriptCmdMessagePanelSlideGlobal {
     s32 field_15C8;
 } ScriptCmdMessagePanelSlideGlobal;
 
-extern char lbl_802D5648[];
+extern char script_messages_constants[];
 extern s16 quest_log_entries[];
 extern const f32 lbl_8034C248;
 extern const f32 lbl_8034C24C;
@@ -59,7 +59,7 @@ extern const f32 lbl_8034C254;
 extern const f32 lbl_8034C258;
 extern const f32 lbl_8034C25C;
 extern ScriptCmdMessagePanelSlideGlobal field_script_state;
-extern s32 lbl_803477B0;
+extern s32 message_panel_table_index;
 extern ScriptCmdMessagePanelSlidePayload *message_panel_slide_payload;
 
 extern f32 script_eval_expression(u8 **cursor);
@@ -86,7 +86,7 @@ s32 script_cmd_message_panel_slide(u32 flags, ScriptCmdMessagePanelSlideState *s
     f32 dx;
     f32 dy;
     s32 second;
-    message_base = lbl_802D5648;
+    message_base = script_messages_constants;
     flag_bits = (u16)flags;
 
     if (flags & 1) {
@@ -98,7 +98,7 @@ s32 script_cmd_message_panel_slide(u32 flags, ScriptCmdMessagePanelSlideState *s
         } else {
             first = (s32)script_eval_expression(&cursor);
         }
-        field_script_state.table_1544[lbl_803477B0] = first;
+        field_script_state.table_1544[message_panel_table_index] = first;
 
         payload = cursor;
         cursor += 4;
@@ -135,7 +135,7 @@ s32 script_cmd_message_panel_slide(u32 flags, ScriptCmdMessagePanelSlideState *s
         block->field_12 = quest_log_entries[0x10];
         block->field_10 = 0;
         block->field_14 = 0;
-        block->field_16 = field_script_state.table_1544[lbl_803477B0];
+        block->field_16 = field_script_state.table_1544[message_panel_table_index];
         block->field_18 = 0;
         block->payload_0C = message_panel_slide_payload;
         state->block_30 = block;

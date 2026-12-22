@@ -17,13 +17,13 @@ typedef struct TitleState2LoadBootModelsState {
     s32 field_0C;
 } TitleState2LoadBootModelsState;
 
-extern char lbl_802D973C[];
-extern char lbl_802D9750[];
+extern char title_state2_load_boot_models_path1[];
+extern char title_state2_load_boot_models_path2[];
 extern TitleState2LoadBootModelsState main_mode_states;
-extern s32 lbl_80347820;
-extern s32 lbl_80347824;
-extern TitleState2LoadBootModelsResource* lbl_80347850;
-extern TitleState2LoadBootModelsResource* lbl_80347854;
+extern s32 title_fade_mode;
+extern s32 title_fade_tick;
+extern TitleState2LoadBootModelsResource* warning_screen_model;
+extern TitleState2LoadBootModelsResource* boot_screen_model;
 
 extern void fade_clear_now(void);
 extern void fade_restart_with_idle_dimmer(void);
@@ -39,12 +39,12 @@ void title_state2_load_boot_models(void) {
     TitleState2LoadBootModelsState* state;
     s32 zero;
 
-    resource = model_load_with_textures(lbl_802D973C);
-    lbl_80347854 = resource;
+    resource = model_load_with_textures(title_state2_load_boot_models_path1);
+    boot_screen_model = resource;
     texture_cache_register_list(resource->owner_04->model_20);
 
-    resource = model_load_with_textures(lbl_802D9750);
-    lbl_80347850 = resource;
+    resource = model_load_with_textures(title_state2_load_boot_models_path2);
+    warning_screen_model = resource;
     texture_cache_register_list(resource->owner_04->model_20);
 
     boot_store_three_words(0xFF000000, 0xFF000000, 0xFF000000);
@@ -54,6 +54,6 @@ void title_state2_load_boot_models(void) {
     state = &main_mode_states;
     zero = 0;
     state->field_0C = 3; /* state 3: title_boot_screen_wait_timer */
-    lbl_80347820 = zero;
-    lbl_80347824 = zero;
+    title_fade_mode = zero;
+    title_fade_tick = zero;
 }

@@ -63,7 +63,7 @@ typedef struct RouteObjectDrawAnimatedState {
 
 extern const f32 lbl_8034C000;
 extern const f32 lbl_8034BFF0;
-extern s32 lbl_8034753C;
+extern s32 route_fog_draw_unlit;
 extern s32 actor_draw_state;
 extern s32 model_draw_current_handle;
 

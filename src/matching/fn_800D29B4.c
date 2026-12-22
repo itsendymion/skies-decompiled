@@ -15,7 +15,7 @@ typedef struct LightAreaMarkTargetsNode {
 
 extern s32 field_data_registry_count;
 extern LightAreaMarkTargetsNode *field_data_registry;
-extern char lbl_802B1578[];
+extern char light_area_mark_targets_message[];
 
 extern LightAreaMarkTargetsObject *field_record_find_id(LightAreaMarkTargetsObject *object, u16 index);
 extern LightAreaMarkTargetsObject *field_record_find_key(LightAreaMarkTargetsObject *object, u16 index);
@@ -43,7 +43,7 @@ void light_area_mark_targets(void *target, LightAreaMarkTargetsObject *self, s32
                 if (object != 0) {
                     object->target_34 = target;
                 } else {
-                    debug_print_compiled_out(lbl_802B1578, index);
+                    debug_print_compiled_out(light_area_mark_targets_message, index);
                 }
             } else {
                 if (found != 0) {

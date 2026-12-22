@@ -84,8 +84,8 @@ extern void *battle_record_table_find_named_payload(const char *path);
 extern void *memcpy(void *dst, const void *src, u32 size);
 extern void arena_free_list0_clone(void *p);
 extern void battle_resource_load_character_table(char *name, void *out);
-__declspec(section ".sdata2") extern const char lbl_80348318[];
-__declspec(section ".sdata2") extern const char lbl_80348320[];
+__declspec(section ".sdata2") extern const char battle_character_attach_records_format[];
+__declspec(section ".sdata2") extern const char battle_character_name_suffix[];
 
 extern char battle_state[];
 
@@ -112,7 +112,7 @@ void battle_character_attach_records(s8 *path, const char *suffix)
         fn_8025F120(short_name, suffix);
         battle_string_strip_extension(short_name);
 
-        fn_8025CB24(file_path, lbl_80348318, short_name);
+        fn_8025CB24(file_path, battle_character_attach_records_format, short_name);
         cached = *(void **)(battle_state + 0xFC);
         if (cached != 0) {
             object = cached;
@@ -139,7 +139,7 @@ void battle_character_attach_records(s8 *path, const char *suffix)
         battle_resource_attach_dispatch_pair(&call.node, record);
         battle_record_dispatch_unless_negative(record);
         call.node->record_30 = record;
-        fn_8025F0B0(short_name, lbl_80348320);
+        fn_8025F0B0(short_name, battle_character_name_suffix);
         battle_resource_load_character_table(short_name, &call.node->record_30);
     } else {
         battle_resource_attach_dispatch_pair(&call.node, call.node->record_30);

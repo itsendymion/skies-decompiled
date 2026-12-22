@@ -10,7 +10,7 @@ extern s32 field_after_ship_battle;
 extern s32 ship_route_warp_pending;
 extern s32 player_ship_placed;
 extern s32 player_footprint_points;
-extern void *lbl_80347468;
+extern void *manship_records;
 extern char *field_directory;
 extern s32 deferred_callback;
 extern s32 field_route_task;
@@ -20,7 +20,7 @@ extern char field_draw_context[];
 extern char field_persistent_state[];
 extern char event_flag_bits[];
 extern char party_route[];
-__declspec(section ".sdata2") extern char lbl_80349B1C[];
+__declspec(section ".sdata2") extern char field_directory_path[];
 extern f32 lbl_80349B24;
 extern f32 lbl_80349B28;
 
@@ -54,7 +54,7 @@ void field_mode_init(void) {
     field_queued_sprite_groups = arena_allocate_tracked(0x1B8);
     player_footprint_points = stage_is_open_sky();
     /* "/field/". */
-    field_directory = lbl_80349B1C;
+    field_directory = field_directory_path;
     arena_free_all_list0();
     task_reset_scheduler();
     model_load_reset_task_table();
@@ -87,5 +87,5 @@ void field_mode_init(void) {
     *(u32 *)(event_flag_bits + 0x88) &= 0xFFFEFFFF;
     player_ship_placed = 0;
     ship_route_warp_pending = 0;
-    lbl_80347468 = field_persistent_state + 0xA0;
+    manship_records = field_persistent_state + 0xA0;
 }

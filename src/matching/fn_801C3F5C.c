@@ -12,8 +12,8 @@ typedef struct EventDescriptor {
     u32 *callback_template;
 } EventDescriptor;
 
-extern u32 lbl_802C39D0[5];
-extern u8 lbl_803082D0[];
+extern u32 textured_sprite_template[5];
+extern u8 menu_resource_root[];
 extern float lbl_8034BBB8;
 
 extern float screen_depth_map_range(float value);
@@ -25,12 +25,12 @@ void menu_draw_sprite_with_texture_table(float first, float second, float value)
     u32 callback_template[5];
     void *callback;
 
-    callback_template[0] = lbl_802C39D0[0];
-    callback_template[1] = lbl_802C39D0[1];
-    callback_template[2] = lbl_802C39D0[2];
-    callback_template[3] = lbl_802C39D0[3];
-    callback_template[4] = lbl_802C39D0[4];
-    callback = *(void **)(lbl_803082D0 + 0x10);
+    callback_template[0] = textured_sprite_template[0];
+    callback_template[1] = textured_sprite_template[1];
+    callback_template[2] = textured_sprite_template[2];
+    callback_template[3] = textured_sprite_template[3];
+    callback_template[4] = textured_sprite_template[4];
+    callback = *(void **)(menu_resource_root + 0x10);
 
     if (callback != 0) {
         descriptor.first = first;

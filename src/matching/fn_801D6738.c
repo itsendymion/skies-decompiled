@@ -12,8 +12,8 @@ typedef struct BattleSpritesReleaseOwner {
 
 extern BattleSpritesReleaseOwner *battle_menu_sprite_model;
 extern BattleSpritesReleaseOwner *party_window_sprite_model;
-extern void *lbl_80347628;
-extern void *lbl_8034762C;
+extern void *battle_menu_sprites;
+extern void *party_window_sprites;
 
 extern void texture_cache_release_list(void *resource, int mode);
 extern void arena_free_list0_clone(void *resource);
@@ -25,13 +25,13 @@ void battle_sprites_release(void) {
         arena_free_list0_clone(battle_menu_sprite_model);
         battle_menu_sprite_model = 0;
     }
-    if (lbl_80347628 != 0) {
-        sprite_file_release(lbl_80347628);
-        lbl_80347628 = 0;
+    if (battle_menu_sprites != 0) {
+        sprite_file_release(battle_menu_sprites);
+        battle_menu_sprites = 0;
     }
-    if (lbl_8034762C != 0) {
-        sprite_file_release(lbl_8034762C);
-        lbl_8034762C = 0;
+    if (party_window_sprites != 0) {
+        sprite_file_release(party_window_sprites);
+        party_window_sprites = 0;
     }
     if (party_window_sprite_model != 0) {
         texture_cache_release_list(party_window_sprite_model->nested_04->resource_20, 1);

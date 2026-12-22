@@ -21,8 +21,8 @@ typedef union MotionKeysLinearS32Scale {
 } MotionKeysLinearS32Scale;
 
 extern MotionKeysLinearS32State motion_sampler_state;
-extern u32 lbl_80348018;
-extern u32 lbl_8034801C;
+extern u32 linear_s32_key_scale_a;
+extern u32 linear_s32_key_scale_b;
 extern const f32 lbl_80348038;
 
 void motion_keys_linear_s32(MotionKeysLinearS32Key *keys, u32 index, u32 count, s32 *out) {
@@ -35,8 +35,8 @@ void motion_keys_linear_s32(MotionKeysLinearS32Key *keys, u32 index, u32 count, 
     f32 t;
     f32 inverse;
 
-    scales[0].word = lbl_80348018;
-    scales[1].word = lbl_8034801C;
+    scales[0].word = linear_s32_key_scale_a;
+    scales[1].word = linear_s32_key_scale_b;
     next_index = index + 1;
     current_offset = index << 4;
     current = (MotionKeysLinearS32Key *)((char *)keys + current_offset);

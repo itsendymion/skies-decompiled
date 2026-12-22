@@ -13,8 +13,8 @@ typedef struct BootstrapTask {
 } BootstrapTask;
 
 extern void* task_layer4;
-extern BootstrapTask* lbl_80347660;
-extern BootstrapResult* lbl_8034765C;
+extern BootstrapTask* title_menu_task;
+extern BootstrapResult* title_menu_state;
 
 extern void title_menu_step(void);
 extern BootstrapTask* task_set_task(void* owner, void (*callback)(void));
@@ -24,10 +24,10 @@ extern void* memset(void* dest, s32 value, u32 size);
 void title_menu_make_task(void) {
     BootstrapResult* result;
 
-    lbl_80347660 = task_set_task(task_layer4, title_menu_step);
-    lbl_80347660->result = arena_allocate_tracked(sizeof(BootstrapResult));
-    lbl_80347660->result->state = 0;
-    result = lbl_80347660->result;
-    lbl_8034765C = result;
+    title_menu_task = task_set_task(task_layer4, title_menu_step);
+    title_menu_task->result = arena_allocate_tracked(sizeof(BootstrapResult));
+    title_menu_task->result->state = 0;
+    result = title_menu_task->result;
+    title_menu_state = result;
     memset(result, 0, sizeof(BootstrapResult));
 }

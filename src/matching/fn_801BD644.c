@@ -16,11 +16,11 @@ typedef struct WantedListLoadArchiveResource {
     WantedListLoadArchiveResourceOwner *owner_04;
 } WantedListLoadArchiveResource;
 
-extern char lbl_802C39A0[];
-extern void *lbl_803471A8;
-extern void *lbl_803471AC;
-extern WantedListLoadArchiveArchive *lbl_803471B0;
-extern WantedListLoadArchiveResource *lbl_803471B4;
+extern char wanted_list_load_archive_path[];
+extern void *wanted_list_sprites2;
+extern void *wanted_list_sprites;
+extern WantedListLoadArchiveArchive *wanted_list_archive;
+extern WantedListLoadArchiveResource *wanted_list_sprite_model;
 
 extern WantedListLoadArchiveArchive *archive_load_whole(char *path);
 extern s32 archive_member_size(WantedListLoadArchiveArchive *archive, s32 index);
@@ -44,27 +44,27 @@ void wanted_list_load_archive(void) {
     s32 first;
     s32 end;
 
-    archive = archive_load_whole(lbl_802C39A0);
-    lbl_803471B0 = archive;
+    archive = archive_load_whole(wanted_list_load_archive_path);
+    wanted_list_archive = archive;
 
     /* size of entry 2 */
     first = archive_member_size(archive, 2);
-    end = archive_total_size(lbl_803471B0);
+    end = archive_total_size(wanted_list_archive);
 
     copy = arena_allocate_tracked(first);
-    entry = archive_member_data(lbl_803471B0, 2);
+    entry = archive_member_data(wanted_list_archive, 2);
     words_copy_block(copy, entry, first);
 
-    lbl_803471B0 = arena_allocate_or_move_list0(lbl_803471B0, end - first);
+    wanted_list_archive = arena_allocate_or_move_list0(wanted_list_archive, end - first);
 
-    lbl_803471B4 = model_load_register_textures(copy);
-    texture_cache_register_list(lbl_803471B4->owner_04->model_20);
+    wanted_list_sprite_model = model_load_register_textures(copy);
+    texture_cache_register_list(wanted_list_sprite_model->owner_04->model_20);
 
-    lbl_803471AC = arena_allocate_tracked(0x14);
-    first_entry = (s32)archive_member_data(lbl_803471B0, 0);
-    sprite_file_index(lbl_803471AC, (void *)first_entry);
+    wanted_list_sprites = arena_allocate_tracked(0x14);
+    first_entry = (s32)archive_member_data(wanted_list_archive, 0);
+    sprite_file_index(wanted_list_sprites, (void *)first_entry);
 
-    lbl_803471A8 = arena_allocate_tracked(0x14);
-    entry = archive_member_data(lbl_803471B0, 1);
-    sprite_file_index(lbl_803471A8, entry);
+    wanted_list_sprites2 = arena_allocate_tracked(0x14);
+    entry = archive_member_data(wanted_list_archive, 1);
+    sprite_file_index(wanted_list_sprites2, entry);
 }

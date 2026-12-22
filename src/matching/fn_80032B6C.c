@@ -11,12 +11,12 @@ typedef struct State {
     Inner *inner_24;
 } State;
 
-extern State *lbl_80347394;
+extern State *battle_debug_root;
 extern void battle_status_window_set_state(s8 value, int state);
 
 void battle_status_window_set_step_gated(int value, int state)
 {
-    State *owner = lbl_80347394;
+    State *owner = battle_debug_root;
 
     if ((owner != 0 && (owner->inner_24->flags_3C & 0x10) != 0) ||
         (owner == 0 && (s8)value >= 0)) {

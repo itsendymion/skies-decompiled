@@ -59,7 +59,7 @@ typedef struct GlobalState {
 } GlobalState;
 
 extern GlobalState *battle_cut_record;
-extern void *lbl_80347394;
+extern void *battle_debug_root;
 extern const char battle_cut_message[];
 
 extern Source *battle_character_find_by_id_or_first(s8 index);
@@ -272,7 +272,7 @@ transition_type_selected:
         return 0;
     }
 
-    if (lbl_80347394 == 0) {
+    if (battle_debug_root == 0) {
         switch (current->type_006) {
         case 0x1A:
         case 0x1B:

@@ -34,8 +34,8 @@ typedef struct ScriptCmdStatisticsMessageGlobal {
 
 extern f32 lbl_8034C248;
 extern ScriptCmdStatisticsMessageGlobal field_script_state;
-extern char lbl_802D6320[];
-extern char lbl_802D6364[];
+extern char script_cmd_sennin_message1[];
+extern char script_cmd_sennin_message2[];
 
 extern f32 script_eval_expression(u8 **cursor);
 extern void debug_print_compiled_out(char *format, ...);
@@ -76,7 +76,7 @@ s32 script_cmd_statistics_message(u32 flags, ScriptCmdStatisticsMessageState *st
         field_script_state.active = 1;
         object = arena_allocate_counted_list0(1, 0xC);
         if (object == 0) {
-            debug_print_compiled_out(lbl_802D6320);
+            debug_print_compiled_out(script_cmd_sennin_message1);
         }
         state->object = object;
         object->state = 0;
@@ -93,7 +93,7 @@ s32 script_cmd_statistics_message(u32 flags, ScriptCmdStatisticsMessageState *st
                                         state->handle_arg2, state->handle_arg3);
             state->retry_count++;
             if (state->retry_count == 5) {
-                debug_print_compiled_out(lbl_802D6364);
+                debug_print_compiled_out(script_cmd_sennin_message2);
             }
         } else if (object->state == 2) {
             field_script_state.active = 0;

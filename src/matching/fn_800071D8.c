@@ -19,7 +19,7 @@ typedef struct AnimState {
 } AnimState;
 
 extern AnimState motion_sampler_state;
-extern u16 lbl_80347898;
+extern u16 motion_alternate_keys;
 extern u16 motion_channel_mask;
 extern u16 motion_cursor_kind;
 
@@ -31,14 +31,14 @@ void motion_sampler_select(Anim *anim, f32 frame) {
         motion_cursor_kind = anim->flags_0A & ~0xC0;
         {
             u32 active_flags = anim->flags_0A & 0xC0;
-            lbl_80347898 = ((-active_flags) & ~active_flags) >> 31;
+            motion_alternate_keys = ((-active_flags) & ~active_flags) >> 31;
         }
         motion_channel_mask = anim->channel_mask_08;
         motion_sampler_state.tracks_00 = anim->tracks_00;
         motion_sampler_state.frame_count_10 = anim->frame_count_04;
     } else {
         motion_cursor_kind = 0;
-        lbl_80347898 = 0;
+        motion_alternate_keys = 0;
         motion_channel_mask = 0;
     }
     motion_sampler_state.frame_0C = frame;

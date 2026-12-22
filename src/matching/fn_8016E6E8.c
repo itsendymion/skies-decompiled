@@ -36,7 +36,7 @@ typedef struct LabelNodeDrawTwoLineEntryGlobal {
 extern LabelNodeDrawTwoLineEntryGlobal *field_menu_root;
 extern const f32 lbl_8034ACA0;
 extern const f32 lbl_8034ACB8;
-__declspec(section ".sdata2") extern const char lbl_8034ACBC[];
+__declspec(section ".sdata2") extern const char label_node_draw_two_line_entry_number_format[];
 
 extern f32 text_style_get_depth(void);
 extern void text_style_set_depth(f32 value);
@@ -73,12 +73,12 @@ void label_node_draw_two_line_entry(LabelNodeDrawTwoLineEntryObject *self)
     right = x + 0x110;
 
     text_queue_at_position((s16)left, (s16)top, entry->name_00);
-    text_add_debug_line((s16)right, (s16)top, lbl_8034ACBC, entry->value_04);
+    text_add_debug_line((s16)right, (s16)top, label_node_draw_two_line_entry_number_format, entry->value_04);
 
     if (entry->locked_14 == 0 && context->selected_04 == moonberry_screen_next_special_art()) {
         entry->value_0C = field_menu_selected_member_query_byte();
         text_queue_at_position((s16)left, (s16)(top + 0x18), entry->name_08);
-        text_add_debug_line((s16)right, (s16)(top + 0x18), lbl_8034ACBC, entry->value_0C);
+        text_add_debug_line((s16)right, (s16)(top + 0x18), label_node_draw_two_line_entry_number_format, entry->value_0C);
     }
 
     text_colour_stack_pop(1);

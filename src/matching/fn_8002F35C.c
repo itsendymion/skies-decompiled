@@ -30,7 +30,7 @@ typedef struct BattleMusicStepQueueAdvanceQueue {
     BattleMusicStepQueueAdvanceTrack tracks_0C[1];
 } BattleMusicStepQueueAdvanceQueue;
 
-extern BattleMusicStepQueueAdvanceEntry lbl_8030A6D4[];
+extern BattleMusicStepQueueAdvanceEntry pad_inputs[];
 extern BattleMusicStepQueueAdvanceQueue battle_music_step_queue;
 extern s32 active_pad_index;
 extern s32 battle_mode_state;
@@ -44,12 +44,12 @@ void battle_music_step_queue_advance(void)
     s16 countdown;
     u16 id;
 
-    if (lbl_8030A6D4[active_pad_index].flags_00 & 0x1000) {
+    if (pad_inputs[active_pad_index].flags_00 & 0x1000) {
         battle_mode_state = 8;
     }
-    lbl_8030A6D4[active_pad_index].flags_00 = 0;
-    lbl_8030A6D4[active_pad_index].first_08 = 0;
-    lbl_8030A6D4[active_pad_index].second_0C = 0;
+    pad_inputs[active_pad_index].flags_00 = 0;
+    pad_inputs[active_pad_index].first_08 = 0;
+    pad_inputs[active_pad_index].second_0C = 0;
     if (current_battle_phase != 1) {
         return;
     }
@@ -67,7 +67,7 @@ void battle_music_step_queue_advance(void)
         id = step->id_00;
     }
     battle_music_step_queue.countdown_04 = step->delay_02;
-    lbl_8030A6D4[active_pad_index].flags_00 = id;
-    lbl_8030A6D4[active_pad_index].first_08 = id;
-    lbl_8030A6D4[active_pad_index].second_0C = id;
+    pad_inputs[active_pad_index].flags_00 = id;
+    pad_inputs[active_pad_index].first_08 = id;
+    pad_inputs[active_pad_index].second_0C = id;
 }

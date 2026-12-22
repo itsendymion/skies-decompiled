@@ -112,7 +112,7 @@ __declspec(section ".sdata2") extern const f64 lbl_8034A770;
 __declspec(section ".sdata2") extern const f64 lbl_8034A788;
 __declspec(section ".sdata2") extern const f64 lbl_8034A790;
 __declspec(section ".sdata2") extern const f32 lbl_8034A780;
-__declspec(section ".sdata2") extern const char lbl_8034A740[];
+__declspec(section ".sdata2") extern const char ship_leader_object_name[];
 
 typedef struct ShipActorFollowSlotAnimatedTaskMessages {
     u8 pad_000[0x18];
@@ -180,7 +180,7 @@ void ship_actor_follow_slot_animated_task(ShipActorFollowSlotAnimatedTaskSelf *s
         work->object = context->resource_1e8->data->object_23c;
         if (work->object == 0 ||
             (work->object != 0 &&
-             fn_8025EF88((char *)work->object, lbl_8034A740) != 0)) {
+             fn_8025EF88((char *)work->object, ship_leader_object_name) != 0)) {
             debug_print_compiled_out((char *)messages + 0x40, context->id_17a,
                         context->resource_1e8->data->id);
         }

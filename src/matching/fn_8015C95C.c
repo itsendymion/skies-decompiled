@@ -63,7 +63,7 @@ typedef struct ScriptTargetFacePlayerGlobal {
 } ScriptTargetFacePlayerGlobal;
 
 extern ScriptTargetFacePlayerGlobal *player_actor;
-extern char lbl_802B4290[];
+extern char script_target_face_player_message[];
 extern const f32 lbl_8034AA20;
 
 extern void actor_switch_motion(s32 motion, ScriptTargetFacePlayerInner *inner, f32 rate);
@@ -122,7 +122,7 @@ s32 script_target_face_player(ScriptTargetFacePlayerSelf *self)
             delta.z = goal.z - mine.z;
             direction_to_rotation(&delta, &direction);
             if (actor_look_angles_clamp(self, &direction) == 0) {
-                debug_print_compiled_out(lbl_802B4290, self->id_17A);
+                debug_print_compiled_out(script_target_face_player_message, self->id_17A);
             }
             script_object_queue_tag22(self->id_17A, 0, 3, 0xA, lbl_8034AA20 * (f32)inner->goal_110, lbl_8034AA20 * (f32)inner->goal_114, lbl_8034AA20 * (f32)inner->goal_118);
             return 0;

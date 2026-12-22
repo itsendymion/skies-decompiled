@@ -31,9 +31,9 @@ typedef struct DiscoveryDetailWindowTaskTask {
     s32 field_2c;
 } DiscoveryDetailWindowTaskTask;
 
-extern char lbl_803082D0[];
-extern char lbl_802B7BC4[];
-extern char lbl_802B7C00[];
+extern char menu_resource_root[];
+extern char discovery_detail_sprites[];
+extern char discovery_detail_second_sprite[];
 extern const f32 lbl_8034B878;
 extern const f32 lbl_8034B894;
 extern const f32 lbl_8034B898;
@@ -75,8 +75,8 @@ void discovery_detail_window_task(DiscoveryDetailWindowTaskTask *self) {
 
         payload = self->payload_28;
         menu_sprites_draw_run(
-            lbl_803082D0 + 8,
-            lbl_802B7BC4,
+            menu_resource_root + 8,
+            discovery_detail_sprites,
             (void *)3,
             payload->field_00,
             lbl_8034B878,
@@ -85,8 +85,8 @@ void discovery_detail_window_task(DiscoveryDetailWindowTaskTask *self) {
 
         payload = self->payload_28;
         menu_sprites_draw_run(
-            lbl_803082D0 + 8,
-            lbl_802B7C00,
+            menu_resource_root + 8,
+            discovery_detail_second_sprite,
             (void *)1,
             payload->field_00,
             lbl_8034B878,

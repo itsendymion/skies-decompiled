@@ -98,7 +98,7 @@ typedef struct Fn6782CEntry {
 } Fn6782CEntry;
 
 extern Fn6782CGlobal *battle_cut_record;
-extern void *lbl_80347394;
+extern void *battle_debug_root;
 extern Fn6782CEntry *battle_members[];
 typedef struct NameTable { const char *names[16]; } NameTable;
 extern NameTable battle_cut_character_names;
@@ -177,7 +177,7 @@ void battle_cut_character_task(Fn6782CArg *task) {
     case 1: {
         int index = 0;
         s16 kind;
-        if (lbl_80347394 == 0) {
+        if (battle_debug_root == 0) {
             for (;;) {
                 if (battle_slot_characters[index] == 2) {
                     kind = battle_members[index]->kind;
@@ -209,7 +209,7 @@ void battle_cut_character_task(Fn6782CArg *task) {
         Fn6782COuter *source_outer;
         Fn6782CRecord *source_record;
         void (*callback)(Fn6782CArg *);
-        if (lbl_80347394 == 0) {
+        if (battle_debug_root == 0) {
             battle_target_classify_record_flags();
             battle_cut_copy_texture_entry(battle_members[battle_cut_record->index_90]->kind);
         }

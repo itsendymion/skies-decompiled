@@ -26,7 +26,7 @@ typedef struct ShipOptionMenuNavigateQuery {
     s32 enabled;
 } ShipOptionMenuNavigateQuery;
 
-extern ShipOptionMenuNavigateRecord lbl_8030A6D4[];
+extern ShipOptionMenuNavigateRecord pad_inputs[];
 extern s32 active_pad_index;
 
 extern void ship_battle_list_set_highlighted_row(s8 cursor);
@@ -87,10 +87,10 @@ static inline s32 next_cursor(ShipOptionMenuNavigateMenu *menu)
 
     direction = 0;
     cursor = menu->cursor_07;
-    if ((lbl_8030A6D4[active_pad_index].buttons_0C & 8) != 0) {
+    if ((pad_inputs[active_pad_index].buttons_0C & 8) != 0) {
         direction = -1;
     }
-    if ((lbl_8030A6D4[active_pad_index].buttons_0C & 4) != 0) {
+    if ((pad_inputs[active_pad_index].buttons_0C & 4) != 0) {
         direction++;
     }
     cursor = wrap_slot(cursor + direction);
@@ -114,10 +114,10 @@ static inline s32 next_page(ShipOptionMenuNavigateMenu *menu)
 
     direction = 0;
     current = menu->page_06;
-    if ((lbl_8030A6D4[active_pad_index].buttons_0C & 1) != 0) {
+    if ((pad_inputs[active_pad_index].buttons_0C & 1) != 0) {
         direction = -1;
     }
-    if ((lbl_8030A6D4[active_pad_index].buttons_0C & 2) != 0) {
+    if ((pad_inputs[active_pad_index].buttons_0C & 2) != 0) {
         direction++;
     }
     count = 0;

@@ -27,8 +27,8 @@ extern const f32 lbl_8034B878;
 extern const f32 lbl_8034B8B4;
 extern const f32 lbl_8034B8D8;
 extern const f32 lbl_8034BA00;
-extern char lbl_803082D0[];
-extern char lbl_802B6DD0[];
+extern char menu_resource_root[];
+extern char shop_text_window_sprites[];
 
 extern void panel_record_step(ShopTextWindowTaskPayload28 *payload);
 extern void menu_sprites_draw_run(
@@ -62,8 +62,8 @@ void shop_text_window_task(ShopTextWindowTaskTask *self) {
         text_colour_stack_push();
         text_style_set_colour(0xff201008);
         menu_sprites_draw_run(
-            lbl_803082D0 + 8,
-            lbl_802B6DD0,
+            menu_resource_root + 8,
+            shop_text_window_sprites,
             (void *)2,
             self->payload28->field_00,
             lbl_8034B878,

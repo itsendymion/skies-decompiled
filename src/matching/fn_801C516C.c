@@ -25,7 +25,7 @@ typedef struct MenuResourceRootReleaseRoot {
     void *resource_24;
 } MenuResourceRootReleaseRoot;
 
-extern MenuResourceRootReleaseRoot lbl_803082D0;
+extern MenuResourceRootReleaseRoot menu_resource_root;
 
 extern void sprite_file_release_table(void *resource);
 extern void texture_cache_release_list(void *resource, int mode);
@@ -35,16 +35,16 @@ void menu_resource_root_release(void *object) {
     int index;
 
     for (index = 0; index < 4; index++) {
-        if (lbl_803082D0.slots_14[index] != 0) {
-            sprite_file_release_table(lbl_803082D0.slots_14[index]);
-            arena_free_list0_clone(lbl_803082D0.slots_14[index]);
-            lbl_803082D0.slots_14[index] = 0;
+        if (menu_resource_root.slots_14[index] != 0) {
+            sprite_file_release_table(menu_resource_root.slots_14[index]);
+            arena_free_list0_clone(menu_resource_root.slots_14[index]);
+            menu_resource_root.slots_14[index] = 0;
         }
     }
 
-    texture_cache_release_list(lbl_803082D0.child_00->leaf_04->field_20, 1);
-    arena_free_list0_clone(lbl_803082D0.child_00);
-    lbl_803082D0.child_00 = 0;
-    arena_free_list0_clone(lbl_803082D0.resource_24);
-    lbl_803082D0.resource_24 = 0;
+    texture_cache_release_list(menu_resource_root.child_00->leaf_04->field_20, 1);
+    arena_free_list0_clone(menu_resource_root.child_00);
+    menu_resource_root.child_00 = 0;
+    arena_free_list0_clone(menu_resource_root.resource_24);
+    menu_resource_root.resource_24 = 0;
 }

@@ -24,7 +24,7 @@ typedef struct BattleLogMessageStepMessage {
 extern BattleLogMessageStepMessage *battle_log_message;
 extern s8 acting_battle_slot;
 extern s32 current_battle_phase;
-extern s16 lbl_80347376;
+extern s16 battle_step_wait_bits;
 extern BattleLogMessageStepSlot battle_slots[];
 
 extern void battle_message_banner_text(char *message);
@@ -42,7 +42,7 @@ BattleLogMessageStepMessage *battle_log_message_step(void)
         return 0;
     }
     index = acting_battle_slot;
-    if (lbl_80347376 & 0x2000) {
+    if (battle_step_wait_bits & 0x2000) {
         battle_log_message->action_04 = battle_slots[index].action_00;
         battle_log_message->target_06 = battle_slots[index].target_06;
         battle_log_message->flag_0A = 0;

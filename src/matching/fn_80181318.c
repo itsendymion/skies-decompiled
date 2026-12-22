@@ -72,11 +72,11 @@ typedef struct ItemUseScreenRunOwner {
 extern ItemUseScreenRunRow menu_page_records[];
 extern ItemUseScreenRunGlobal menu_screen_table;
 extern ItemUseScreenRunOwner *field_menu_root;
-extern void *lbl_80347154;
-extern s32 lbl_80347110;
+extern void *menu_pad_index;
+extern s32 field_menu_screen;
 extern s8 game_progress[];
 extern ItemUseScreenRunCategory item_records[];
-extern void *lbl_802F7208[];
+extern void *item_category4_help_texts[];
 extern const f32 lbl_8034B1B8;
 
 extern void inventory_query_run(ItemUseScreenRunQuery *query, s32 selector, s32 value, s32 flags, s32 mode);
@@ -190,7 +190,7 @@ s32 item_use_screen_run(void) {
         inventory_query_run(&query, (s8)game_progress[config[1].value_04 + 0x328], record->field_14,
                     record->field_44, 1);
         if (record->status_04 == 4) {
-            field_menu_set_help_text(lbl_802F7208[query.slots_10[row->value_04].item_06]);
+            field_menu_set_help_text(item_category4_help_texts[query.slots_10[row->value_04].item_06]);
         } else {
             field_menu_set_help_text(query.slots_10[row->value_04].handle_10);
         }
@@ -216,7 +216,7 @@ s32 item_use_screen_run(void) {
     case 2:
         if (field_menu_any_node_box_busy() == 0) {
             menu_screen_table.state_30C = 3;
-        } else if (menu_input_fires(lbl_80347154, 2) != 0 || menu_input_fires(lbl_80347154, 1) != 0) {
+        } else if (menu_input_fires(menu_pad_index, 2) != 0 || menu_input_fires(menu_pad_index, 1) != 0) {
             field_menu_release_node_boxes();
             menu_screen_table.state_30C = 3;
         }
@@ -264,10 +264,10 @@ s32 item_use_screen_run(void) {
                 count = 8;
                 break;
             }
-            lbl_80347110 = count;
+            field_menu_screen = count;
             menu_screen_table.flags_2F4[count] = 1;
             field_menu_select_screen_record(count);
-        } else if (menu_input_fires(lbl_80347154, 2) != 0 || menu_input_fires(lbl_80347154, 1) != 0) {
+        } else if (menu_input_fires(menu_pad_index, 2) != 0 || menu_input_fires(menu_pad_index, 1) != 0) {
             field_menu_release_node_boxes();
             switch (config[3].value_04) {
             case 0:
@@ -283,7 +283,7 @@ s32 item_use_screen_run(void) {
                 count = 8;
                 break;
             }
-            lbl_80347110 = count;
+            field_menu_screen = count;
             menu_screen_table.flags_2F4[count] = 1;
             field_menu_select_screen_record(count);
         }

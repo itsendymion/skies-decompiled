@@ -32,7 +32,7 @@ typedef struct ScriptCmdPrintMesGlobal {
     s32 field_15C8;
 } ScriptCmdPrintMesGlobal;
 
-extern char lbl_802D4D40[];
+extern char script_print_command_template[];
 extern f32 lbl_8034C1E0;
 extern ScriptCmdPrintMesGlobal field_script_state;
 
@@ -55,7 +55,7 @@ s32 script_cmd_print_mes(u32 flags, ScriptCmdPrintMesState *state) {
     char *message_base;
     u16 flag_bits;
 
-    message_base = lbl_802D4D40;
+    message_base = script_print_command_template;
     flag_bits = (u16)flags;
 
     /* Message 1 (parse, from script_command_parse): read operands, build and post the message block. */

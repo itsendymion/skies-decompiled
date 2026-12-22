@@ -37,7 +37,7 @@ typedef struct ScriptCreateObjectsTag1eAllSlotsGlobal {
 } ScriptCreateObjectsTag1eAllSlotsGlobal;
 
 extern ScriptCreateObjectsTag1eAllSlotsGlobal field_script_state;
-extern ScriptCreateObjectsTag1eAllSlotsInput lbl_802D4D54;
+extern ScriptCreateObjectsTag1eAllSlotsInput script_create_command_template;
 extern s16 script_cmd_create_objects_tag1e(u32 flags, ScriptCreateObjectsTag1eAllSlotsRecord *record);
 extern int script_task_record_insert(ScriptCreateObjectsTag1eAllSlotsRecord *record);
 
@@ -49,7 +49,7 @@ void script_create_objects_tag1e_all_slots(u32 arg0, u32 arg1)
 
     for (index = 0; index < 0x100; index++) {
         if (field_script_state.entries[index].active != 0) {
-            input = lbl_802D4D54;
+            input = script_create_command_template;
             record.cursor_1C = &input;
             input.field_00 = arg0;
             input.field_04 = arg1 + 0x08000000;

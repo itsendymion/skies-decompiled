@@ -70,7 +70,7 @@ typedef struct CameraBasisRebuildState {
     f32 saved_d0;
 } CameraBasisRebuildState;
 
-extern char lbl_802B0D8C[];
+extern char camera_basis_rebuild_message[];
 
 extern void debug_print_compiled_out(char *fmt, ...);
 /* Rebuild the basis vectors +0x94/+0xA0 from the saved rotation words. */
@@ -85,7 +85,7 @@ void camera_basis_rebuild(CameraBasisRebuildState *state) {
 
     if ((s8)state->saved_kind >= 0xF) {
         /* "ERROR(retC): NO RETURN CAMERA MODE"; empty diagnostic, execution continues. */
-        debug_print_compiled_out(lbl_802B0D8C);
+        debug_print_compiled_out(camera_basis_rebuild_message);
     }
 
     state->kind = (s8)state->saved_kind;

@@ -63,9 +63,9 @@ typedef struct EndingController {
     u32 buttons;
 } EndingController;
 
-extern EndingTexture lbl_80308530[0x24];
+extern EndingTexture ending_pictures[0x24];
 extern EndingController *pad_record_table[];
-extern void *lbl_803471D8; /* m04s stream handle */
+extern void *ending_music_stream; /* m04s stream handle */
 
 extern void ending_draw_textured_quad(void *table, const EndingSize *size, u32 color,
                         u16 index, u32 flags, f32 x, f32 y, f32 z);
@@ -79,7 +79,7 @@ extern void audio_stream_start_by_handle(void *handle);
 extern int sound_handle_is_playing(void *handle);
 extern void sound_handle_stop_longest_fade(int mode);
 
-static const EndingRect lbl_802C3C20[18] = {
+static const EndingRect ending_layer_rects[18] = {
     {0, {0.0f, 0.0f, 256.0f, 512.0f, 0.0f, 0.0f, 0.5f, 1.0f}},
     {0, {0.0f, 0.0f, 256.0f, 512.0f, 0.5f, 0.0f, 1.0f, 1.0f}},
     {1, {0.0f, 0.0f, 256.0f, 512.0f, 0.0f, 0.0f, 0.5f, 1.0f}},
@@ -100,12 +100,12 @@ static const EndingRect lbl_802C3C20[18] = {
     {9, {0.0f, 0.0f, 128.0f, 128.0f, 0.0f, 0.0f, 1.0f, 1.0f}},
 };
 
-static const s32 lbl_802C3EA8[22] = {
+static const s32 ending_credit_entry_kinds[22] = {
     0x08, 0x13, 0x09, 0x14, 0x0A, 0x15, 0x0B, 0x16, 0x17, 0x0C, 0x0D,
     0x19, 0x0E, 0x18, 0x1A, 0x0F, 0x12, 0x11, 0x10, 0x1B, 0x1D, 0x1C,
 };
 
-static const EndingPanel lbl_802C3F00[34] = {
+static const EndingPanel ending_panel_pictures[34] = {
     {0x00, {0, 1, 3, 4}, 0, {2, 5}},
     {0x01, {0, 1, 2, 3}, 0, {2, 5}},
     {0x02, {0, 1, 2, 3}, 0, {2, 5}},
@@ -142,7 +142,7 @@ static const EndingPanel lbl_802C3F00[34] = {
     {0x21, {0, 1, 3, 4}, 0x21, {2, 5}},
 };
 
-static const EndingSize lbl_802C4120[3] = {
+static const EndingSize ending_quad_corners[3] = {
     {256.0f, 256.0f},
     {128.0f, 128.0f},
     {64.0f, 64.0f},
@@ -177,18 +177,18 @@ static inline void ending_draw_panel(EndingLayer *layer)
     color = ending_color(layer->alpha);
     id = layer->id;
 
-    ending_draw_textured_quad(lbl_80308530[lbl_802C3F00[id].tex].table, &lbl_802C4120[0], color,
-                lbl_802C3F00[id].quad[0], 1, 0.0f, 0.0f, z);
-    ending_draw_textured_quad(lbl_80308530[lbl_802C3F00[id].tex].table, &lbl_802C4120[0], color,
-                lbl_802C3F00[id].quad[1], 1, 256.0f, 0.0f, 0.0001f + z);
-    ending_draw_textured_quad(lbl_80308530[lbl_802C3F00[id].tex].table, &lbl_802C4120[0], color,
-                lbl_802C3F00[id].quad[2], 1, 0.0f, 256.0f, 0.0002f + z);
-    ending_draw_textured_quad(lbl_80308530[lbl_802C3F00[id].tex].table, &lbl_802C4120[0], color,
-                lbl_802C3F00[id].quad[3], 1, 256.0f, 256.0f, 0.0003f + z);
-    ending_draw_textured_quad(lbl_80308530[lbl_802C3F00[id].tex2].table, &lbl_802C4120[0], color,
-                lbl_802C3F00[id].quad2[0], 1, 512.0f, 0.0f, 0.0004f + z);
-    ending_draw_textured_quad(lbl_80308530[lbl_802C3F00[id].tex2].table, &lbl_802C4120[0], color,
-                lbl_802C3F00[id].quad2[1], 1, 512.0f, 256.0f, 0.0005f + z);
+    ending_draw_textured_quad(ending_pictures[ending_panel_pictures[id].tex].table, &ending_quad_corners[0], color,
+                ending_panel_pictures[id].quad[0], 1, 0.0f, 0.0f, z);
+    ending_draw_textured_quad(ending_pictures[ending_panel_pictures[id].tex].table, &ending_quad_corners[0], color,
+                ending_panel_pictures[id].quad[1], 1, 256.0f, 0.0f, 0.0001f + z);
+    ending_draw_textured_quad(ending_pictures[ending_panel_pictures[id].tex].table, &ending_quad_corners[0], color,
+                ending_panel_pictures[id].quad[2], 1, 0.0f, 256.0f, 0.0002f + z);
+    ending_draw_textured_quad(ending_pictures[ending_panel_pictures[id].tex].table, &ending_quad_corners[0], color,
+                ending_panel_pictures[id].quad[3], 1, 256.0f, 256.0f, 0.0003f + z);
+    ending_draw_textured_quad(ending_pictures[ending_panel_pictures[id].tex2].table, &ending_quad_corners[0], color,
+                ending_panel_pictures[id].quad2[0], 1, 512.0f, 0.0f, 0.0004f + z);
+    ending_draw_textured_quad(ending_pictures[ending_panel_pictures[id].tex2].table, &ending_quad_corners[0], color,
+                ending_panel_pictures[id].quad2[1], 1, 512.0f, 256.0f, 0.0005f + z);
 }
 
 void ending_credits(EndingObject *obj)
@@ -211,12 +211,12 @@ void ending_credits(EndingObject *obj)
     case 0:
     case 0xFE:
         sound_handle_stop_longest_fade(1);
-        lbl_803471D8 = audio_stream_request_mode1_large(1, 0xAC44, 2, 0, 0, 0, "/sound/m04s.p16");
+        ending_music_stream = audio_stream_request_mode1_large(1, 0xAC44, 2, 0, 0, 0, "/sound/m04s.p16");
         obj->state = 1;
         obj->work->frames = 0;
         break;
     case 1:
-        if (audio_stream_always_ready(lbl_803471D8) == 1) {
+        if (audio_stream_always_ready(ending_music_stream) == 1) {
             obj->state = 2;
             ending_fill_credit_entries(obj);
             obj->work->unk08 = 0;
@@ -273,7 +273,7 @@ void ending_credits(EndingObject *obj)
             obj->work->layers[5].alpha = 1.0f;
             obj->state = 3;
             obj->work->timer = 0xC5;
-            audio_stream_start_by_handle(lbl_803471D8);
+            audio_stream_start_by_handle(ending_music_stream);
         }
         break;
     case 3:
@@ -401,7 +401,7 @@ void ending_credits(EndingObject *obj)
         }
         break;
     case 12:
-        if (sound_handle_is_playing(lbl_803471D8) == 0 && obj->work->timer-- == 0) {
+        if (sound_handle_is_playing(ending_music_stream) == 0 && obj->work->timer-- == 0) {
             obj->state = 13;
             obj->work->active = 0;
         }
@@ -446,20 +446,20 @@ void ending_credits(EndingObject *obj)
         if (obj->work->layers[1].id == 1) {
             ending_draw_panel(&obj->work->layers[0]);
         }
-        rect = lbl_802C3C20;
+        rect = ending_layer_rects;
         y = 512.0f - obj->work->layers[5].y;
         color = ((u8)(255.0f * obj->work->layers[5].alpha) << 24) | 0xFFFFFF;
         z = obj->work->layers[5].z;
         x = obj->work->layers[5].x;
         for (i = 0; i < 15; i++) {
-            ending_draw_rect_quad(lbl_80308530[0x23].table, x, y, z, rect, color);
+            ending_draw_rect_quad(ending_pictures[0x23].table, x, y, z, rect, color);
             y += 512.0f;
             rect++;
         }
         if (obj->work->layers[6].id >= 0) {
-            ending_draw_rect_quad(lbl_80308530[0x23].table, obj->work->layers[6].x,
+            ending_draw_rect_quad(ending_pictures[0x23].table, obj->work->layers[6].x,
                         512.0f - obj->work->layers[6].y, obj->work->layers[6].z,
-                        &lbl_802C3C20[(u16)obj->work->layers[6].id],
+                        &ending_layer_rects[(u16)obj->work->layers[6].id],
                         ending_color(obj->work->layers[6].alpha));
         }
         break;
@@ -482,27 +482,27 @@ void ending_credits(EndingObject *obj)
         pz = obj->work->layers[0].z;
         pcolor = ending_color(obj->work->layers[0].alpha);
         id = obj->work->layers[0].id;
-        ending_draw_textured_quad(lbl_80308530[lbl_802C3F00[id].tex].table, &lbl_802C4120[0], pcolor,
-                    lbl_802C3F00[id].quad[0], 1, 0.0f, 0.0f, pz);
-        ending_draw_textured_quad(lbl_80308530[lbl_802C3F00[id].tex].table, &lbl_802C4120[0], pcolor,
-                    lbl_802C3F00[id].quad[1], 1, 256.0f, 0.0f, 0.0001f + pz);
-        ending_draw_textured_quad(lbl_80308530[lbl_802C3F00[id].tex].table, &lbl_802C4120[0], pcolor,
-                    lbl_802C3F00[id].quad[2], 1, 0.0f, 256.0f, 0.0002f + pz);
-        ending_draw_textured_quad(lbl_80308530[lbl_802C3F00[id].tex].table, &lbl_802C4120[0], pcolor,
-                    lbl_802C3F00[id].quad[3], 1, 256.0f, 256.0f, 0.0003f + pz);
-        ending_draw_textured_quad(lbl_80308530[lbl_802C3F00[id].tex2].table, &lbl_802C4120[0], pcolor,
-                    lbl_802C3F00[id].quad2[0], 1, 512.0f, 0.0f, 0.0004f + pz);
-        ending_draw_textured_quad(lbl_80308530[lbl_802C3F00[id].tex2].table, &lbl_802C4120[0], pcolor,
-                    lbl_802C3F00[id].quad2[1], 1, 512.0f, 256.0f, 0.0005f + pz);
+        ending_draw_textured_quad(ending_pictures[ending_panel_pictures[id].tex].table, &ending_quad_corners[0], pcolor,
+                    ending_panel_pictures[id].quad[0], 1, 0.0f, 0.0f, pz);
+        ending_draw_textured_quad(ending_pictures[ending_panel_pictures[id].tex].table, &ending_quad_corners[0], pcolor,
+                    ending_panel_pictures[id].quad[1], 1, 256.0f, 0.0f, 0.0001f + pz);
+        ending_draw_textured_quad(ending_pictures[ending_panel_pictures[id].tex].table, &ending_quad_corners[0], pcolor,
+                    ending_panel_pictures[id].quad[2], 1, 0.0f, 256.0f, 0.0002f + pz);
+        ending_draw_textured_quad(ending_pictures[ending_panel_pictures[id].tex].table, &ending_quad_corners[0], pcolor,
+                    ending_panel_pictures[id].quad[3], 1, 256.0f, 256.0f, 0.0003f + pz);
+        ending_draw_textured_quad(ending_pictures[ending_panel_pictures[id].tex2].table, &ending_quad_corners[0], pcolor,
+                    ending_panel_pictures[id].quad2[0], 1, 512.0f, 0.0f, 0.0004f + pz);
+        ending_draw_textured_quad(ending_pictures[ending_panel_pictures[id].tex2].table, &ending_quad_corners[0], pcolor,
+                    ending_panel_pictures[id].quad2[1], 1, 512.0f, 256.0f, 0.0005f + pz);
         qz = obj->work->layers[4].z;
         qcolor = ending_color(obj->work->layers[4].alpha);
-        ending_draw_textured_quad(lbl_80308530[0x22].table, &lbl_802C4120[2], qcolor, 0, 1,
+        ending_draw_textured_quad(ending_pictures[0x22].table, &ending_quad_corners[2], qcolor, 0, 1,
                     32.0f, 32.0f, qz);
-        ending_draw_textured_quad(lbl_80308530[0x22].table, &lbl_802C4120[2], qcolor, 1, 1,
+        ending_draw_textured_quad(ending_pictures[0x22].table, &ending_quad_corners[2], qcolor, 1, 1,
                     96.0f, 32.0f, 0.001f + qz);
-        ending_draw_textured_quad(lbl_80308530[0x22].table, &lbl_802C4120[2], qcolor, 2, 1,
+        ending_draw_textured_quad(ending_pictures[0x22].table, &ending_quad_corners[2], qcolor, 2, 1,
                     160.0f, 32.0f, 0.002f + qz);
-        ending_draw_textured_quad(lbl_80308530[0x22].table, &lbl_802C4120[2], qcolor, 3, 1,
+        ending_draw_textured_quad(ending_pictures[0x22].table, &ending_quad_corners[2], qcolor, 3, 1,
                     224.0f, 32.0f, 0.003f + qz);
         z1 = obj->work->layers[3].z;
         color = ending_color(obj->work->layers[3].alpha);
@@ -512,22 +512,22 @@ void ending_credits(EndingObject *obj)
         switch (id) {
         case 0: {
             f32 top = 20.0f + y;
-            ending_draw_textured_quad(lbl_80308530[0x21].table, &lbl_802C4120[0], color, 6, 1, x1, top, z1);
-            ending_draw_textured_quad(lbl_80308530[0x21].table, &lbl_802C4120[0], color, 7, 1,
+            ending_draw_textured_quad(ending_pictures[0x21].table, &ending_quad_corners[0], color, 6, 1, x1, top, z1);
+            ending_draw_textured_quad(ending_pictures[0x21].table, &ending_quad_corners[0], color, 7, 1,
                         256.0f + x1, top, 0.001f + z1);
             break;
         }
         case 1: {
             f32 top = 20.0f + y;
-            ending_draw_textured_quad(lbl_80308530[0x21].table, &lbl_802C4120[0], color, 8, 1, x1, top, z1);
-            ending_draw_textured_quad(lbl_80308530[0x21].table, &lbl_802C4120[0], color, 9, 1,
+            ending_draw_textured_quad(ending_pictures[0x21].table, &ending_quad_corners[0], color, 8, 1, x1, top, z1);
+            ending_draw_textured_quad(ending_pictures[0x21].table, &ending_quad_corners[0], color, 9, 1,
                         256.0f + x1, top, 0.001f + z1);
             break;
         }
         case 2: {
             f32 top = 20.0f + y;
-            ending_draw_textured_quad(lbl_80308530[0x21].table, &lbl_802C4120[0], color, 10, 1, x1, top, z1);
-            ending_draw_textured_quad(lbl_80308530[0x21].table, &lbl_802C4120[0], color, 11, 1,
+            ending_draw_textured_quad(ending_pictures[0x21].table, &ending_quad_corners[0], color, 10, 1, x1, top, z1);
+            ending_draw_textured_quad(ending_pictures[0x21].table, &ending_quad_corners[0], color, 11, 1,
                         256.0f + x1, top, 0.001f + z1);
             break;
         }
@@ -540,22 +540,22 @@ void ending_credits(EndingObject *obj)
         switch (id) {
         case 0: {
             f32 top = 20.0f + y;
-            ending_draw_textured_quad(lbl_80308530[0x21].table, &lbl_802C4120[0], color, 6, 1, x2, top, z2);
-            ending_draw_textured_quad(lbl_80308530[0x21].table, &lbl_802C4120[0], color, 7, 1,
+            ending_draw_textured_quad(ending_pictures[0x21].table, &ending_quad_corners[0], color, 6, 1, x2, top, z2);
+            ending_draw_textured_quad(ending_pictures[0x21].table, &ending_quad_corners[0], color, 7, 1,
                         256.0f + x2, top, 0.001f + z2);
             break;
         }
         case 1: {
             f32 top = 20.0f + y;
-            ending_draw_textured_quad(lbl_80308530[0x21].table, &lbl_802C4120[0], color, 8, 1, x2, top, z2);
-            ending_draw_textured_quad(lbl_80308530[0x21].table, &lbl_802C4120[0], color, 9, 1,
+            ending_draw_textured_quad(ending_pictures[0x21].table, &ending_quad_corners[0], color, 8, 1, x2, top, z2);
+            ending_draw_textured_quad(ending_pictures[0x21].table, &ending_quad_corners[0], color, 9, 1,
                         256.0f + x2, top, 0.001f + z2);
             break;
         }
         case 2: {
             f32 top = 20.0f + y;
-            ending_draw_textured_quad(lbl_80308530[0x21].table, &lbl_802C4120[0], color, 10, 1, x2, top, z2);
-            ending_draw_textured_quad(lbl_80308530[0x21].table, &lbl_802C4120[0], color, 11, 1,
+            ending_draw_textured_quad(ending_pictures[0x21].table, &ending_quad_corners[0], color, 10, 1, x2, top, z2);
+            ending_draw_textured_quad(ending_pictures[0x21].table, &ending_quad_corners[0], color, 11, 1,
                         256.0f + x2, top, 0.001f + z2);
             break;
         }
@@ -565,8 +565,8 @@ void ending_credits(EndingObject *obj)
     case 11:
     case 12:
     case 13:
-        ending_draw_rect_quad(lbl_80308530[0x23].table, obj->work->layers[1].x, obj->work->layers[1].y,
-                    obj->work->layers[1].z, &lbl_802C3C20[(u16)obj->work->layers[1].id],
+        ending_draw_rect_quad(ending_pictures[0x23].table, obj->work->layers[1].x, obj->work->layers[1].y,
+                    obj->work->layers[1].z, &ending_layer_rects[(u16)obj->work->layers[1].id],
                     ending_color(obj->work->layers[1].alpha));
         break;
     }

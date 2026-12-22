@@ -29,7 +29,7 @@ typedef struct CameraKind9UpdateState {
     u32 words[12];
 } CameraKind9UpdateState;
 
-extern Vec3f lbl_802B13D0;
+extern Vec3f camera_kind9_up;
 extern const f32 lbl_80349054;
 extern const f32 lbl_80349058;
 extern const f32 lbl_80349068;
@@ -55,7 +55,7 @@ void camera_kind9_update(CameraKind9UpdateCamera *camera)
     Vec3f target_delta;
     Vec3f normal;
     s32 rotation[3];
-    Vec3f up = lbl_802B13D0;
+    Vec3f up = camera_kind9_up;
     f32 eye_distance;
     f32 target_distance;
     f32 angle_span;

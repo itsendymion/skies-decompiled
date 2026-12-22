@@ -48,8 +48,8 @@ extern f32 script_eval_expression(u8 **cursor);
 extern s32 field_message_post(void *arg0, void *arg1, void *arg2, void *arg3);
 extern void script_command_post_object_unlinked(ScriptCmdMessageOffsetState *state, s32 arg1, s32 arg2, s32 arg3,
                         s16 arg4, ScriptCmdMessageOffsetBlock *block);
-extern char lbl_802D5584[];
-extern char lbl_802D55A0[];
+extern char script_cmd_message_offset_message1[];
+extern char script_cmd_message_offset_message2[];
 
 s32 script_cmd_message_offset(u32 flags, ScriptCmdMessageOffsetState *state) {
     u8 *cursor;
@@ -78,7 +78,7 @@ s32 script_cmd_message_offset(u32 flags, ScriptCmdMessageOffsetState *state) {
         field_script_state.busy_15C8 = 1;
         block = arena_allocate_counted_list0(1, 0x10);
         if (block == 0) {
-            debug_print_compiled_out(lbl_802D5584);
+            debug_print_compiled_out(script_cmd_message_offset_message1);
         }
 
         state->block_30 = block;
@@ -95,7 +95,7 @@ s32 script_cmd_message_offset(u32 flags, ScriptCmdMessageOffsetState *state) {
                                           state->field_28, state->field_2C);
             state->count_10++;
             if (state->count_10 == 5) {
-                debug_print_compiled_out(lbl_802D55A0);
+                debug_print_compiled_out(script_cmd_message_offset_message2);
             }
         } else if (block->state_00 == 2) {
             field_script_state.busy_15C8 = 0;

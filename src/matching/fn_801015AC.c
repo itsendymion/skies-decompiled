@@ -33,8 +33,8 @@ extern StageHandlerFindFlags event_flag_bits;
 extern StageHandlerFindOptions script_byte_variables;
 extern StageHandlerFindScript lbl_802E2888[];
 extern s8 stage_file_path[0x100];
-extern const char lbl_802B2440[];
-extern const char lbl_802B2374[];
+extern const char stage_handler_find_format2[];
+extern const char stage_handler_find_format1[];
 extern s32 field_after_battle;
 extern s32 field_after_ship_battle;
 extern s32 player_footprint_points;
@@ -127,13 +127,13 @@ s32 stage_handler_find(void)
     }
     field_route_handler = field_route_default_handler;
     if (stage_file_path[0] == 0) {
-        fn_8025CB24(name, lbl_802B2440, party_route.number_04);
+        fn_8025CB24(name, stage_handler_find_format2, party_route.number_04);
         field_route_task = route_actor_task_spawn(task_layer2, select_handler(name));
         if (party_route.number_04 == 99) {
             party_route.variant_08 = script_byte_variables.slot_06 + 'a';
             map_cell_clear_last_row();
         }
-        fn_8025CB24(stage_file_path, lbl_802B2374, field_directory, party_route.number_04, party_route.variant_08);
+        fn_8025CB24(stage_file_path, stage_handler_find_format1, field_directory, party_route.number_04, party_route.variant_08);
         stage_file_request = field_data_request(stage_file_path, 0);
     } else {
         stage_file_request = 0;

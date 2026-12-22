@@ -164,7 +164,7 @@ typedef struct ChildParticleTaskCulledView {
 
 typedef f32 Fn800B8CB8Matrix[4][4];
 
-extern ChildParticleTaskCulledVec3 lbl_802B1288;
+extern ChildParticleTaskCulledVec3 culled_child_particle_pivot;
 extern ChildParticleTaskCulledView camera_projection;
 
 extern u32 game_rand(void);
@@ -334,7 +334,7 @@ void child_particle_task_culled(ChildParticleTaskCulledTask *task)
             }
         }
         {
-            ChildParticleTaskCulledVec3 pivot = lbl_802B1288;
+            ChildParticleTaskCulledVec3 pivot = culled_child_particle_pivot;
             /* Unset when the radial step is below 0.001 (retail bug). */
             int result;
             f32 step;

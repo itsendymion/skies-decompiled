@@ -14,7 +14,7 @@ typedef struct ScriptCmdParentOffObj {
 } ScriptCmdParentOffObj;
 
 extern f32 lbl_8034C1E0;
-extern char lbl_802D4D7C[];
+extern char script_cmd_parent_off_message[];
 
 extern f32 script_eval_expression(u8 **cursor);
 extern ScriptCmdParentOffObj *field_index_spawned_object(s32 id);
@@ -50,7 +50,7 @@ s32 script_cmd_parent_off(u32 flags, ScriptCmdParentOffState *state) {
         state->cursor = (u32)cursor;
         obj = field_index_spawned_object(id);
         if (obj == 0) {
-            debug_print_compiled_out(lbl_802D4D7C, id); /* "task nothing #%d"; no-op sink, obj stays null */
+            debug_print_compiled_out(script_cmd_parent_off_message, id); /* "task nothing #%d"; no-op sink, obj stays null */
         }
         pose_link_end(obj->field_24);
         return 0;

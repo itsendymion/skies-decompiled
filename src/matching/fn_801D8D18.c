@@ -13,11 +13,11 @@ typedef struct BootstrapTask {
     BootstrapResult* result;
 } BootstrapTask;
 
-extern BootstrapTask* lbl_80347654;
+extern BootstrapTask* startup_task;
 
 s32 startup_sequence_result(void) {
-    if (lbl_80347654->state == 7) {
-        return lbl_80347654->result->value;
+    if (startup_task->state == 7) {
+        return startup_task->result->value;
     }
     return -1;
 }

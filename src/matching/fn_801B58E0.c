@@ -69,9 +69,9 @@ typedef struct ShopPagedItemListTaskRoot {
 } ShopPagedItemListTaskRoot;
 
 extern int reset_in_progress;
-extern char lbl_803082D0[];
-extern char lbl_802B6E48[];
-extern char lbl_802B6A64[];
+extern char menu_resource_root[];
+extern char discovery_list_window_sprites[];
+extern char shop_list_cursor_sprite[];
 extern ShopPagedItemListTaskRoot *shop_screen_task;
 
 extern void panel_record_step(ShopPagedItemListTaskWindow *window);
@@ -97,8 +97,8 @@ static inline void draw_window_cursor(ShopPagedItemListTaskTask *self)
     ShopPagedItemListTaskWindow *window;
     ShopPagedItemListTaskCursor *cursor;
         panel_record_step(self->window_28);
-        frame = lbl_803082D0 + 8;
-        menu_sprites_draw_run(frame, lbl_802B6E48, 4, &self->window_28->x_04,
+        frame = menu_resource_root + 8;
+        menu_sprites_draw_run(frame, discovery_list_window_sprites, 4, &self->window_28->x_04,
                     self->window_28->depth_00, 1.0f, 1.0f);
         cursor = self->cursor_30;
         window = self->window_28;
@@ -112,7 +112,7 @@ static inline void draw_window_cursor(ShopPagedItemListTaskTask *self)
                 cursor->phase_14 += 0x800;
                 scale = cursor->scale_10;
             }
-            menu_sprites_draw_placed_list(frame, lbl_802B6A64, 1, window->depth_00, scale, 1.0f,
+            menu_sprites_draw_placed_list(frame, shop_list_cursor_sprite, 1, window->depth_00, scale, 1.0f,
                         cursor, cursor->frame_1E);
         }
 }

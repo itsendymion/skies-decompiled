@@ -51,8 +51,8 @@ typedef struct ShopDrawItemListPageTask {
 } ShopDrawItemListPageTask;
 
 extern ShopDrawItemListPageOwner *shop_screen_task;
-extern void *lbl_802EC04C[];
-__declspec(section ".sdata2") extern char lbl_8034B984[];
+extern void *shop_panel_texts[];
+__declspec(section ".sdata2") extern char shop_draw_item_list_page_text[];
 
 extern f32 text_style_get_depth(void);
 extern void text_colour_stack_push(void);
@@ -155,7 +155,7 @@ void shop_draw_item_list_page(ShopDrawItemListPageTask *task)
                 }
                 layout = task->layout_28;
                 if (layout->hide_56 == 0) {
-                    text_queue_at_position((s32)(336.0f + layout->x_04), (s32)(12.0f + layout->y_08 + (f32)offset), lbl_8034B984);
+                    text_queue_at_position((s32)(336.0f + layout->x_04), (s32)(12.0f + layout->y_08 + (f32)offset), shop_draw_item_list_page_text);
                     text_queue_number((s32)(360.0f + task->layout_28->x_04),
                                 (s32)(12.0f + task->layout_28->y_08 + (f32)offset), remaining, 0xC002);
                 }
@@ -164,7 +164,7 @@ void shop_draw_item_list_page(ShopDrawItemListPageTask *task)
     } else {
         layout = task->layout_28;
         text_queue_at_position((s32)(42.0f + (layout->x_04 + layout->offset_x_1C)),
-                    (s32)(12.0f + (layout->y_08 - layout->offset_y_20)), lbl_802EC04C[7]);
+                    (s32)(12.0f + (layout->y_08 - layout->offset_y_20)), shop_panel_texts[7]);
     }
     text_colour_stack_pop(1);
     text_style_set_depth(saved);

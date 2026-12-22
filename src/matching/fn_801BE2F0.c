@@ -22,7 +22,7 @@ typedef struct DiscoveryItemFillRankItem {
 
 extern u32 event_flag_bits[];
 extern DiscoveryItemFillRankEntry discovery_entries[];
-extern u8 lbl_803473BE;
+extern u8 discovery_price_stage;
 extern u8 game_progress[];
 
 static inline s32 fn_801BE2F0_flag(u32 bit)
@@ -33,7 +33,7 @@ static inline s32 fn_801BE2F0_flag(u32 bit)
 
 static inline s32 fn_801BE2F0_rank(s16 id)
 {
-    u8 level = lbl_803473BE;
+    u8 level = discovery_price_stage;
     s8 result;
 
     if (id == -1) {

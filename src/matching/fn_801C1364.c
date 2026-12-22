@@ -41,7 +41,7 @@ typedef struct ShopCopyPartyMemberOwner {
 extern ShopCopyPartyMemberOwner *shop_screen_task;
 extern u8 game_progress[];
 extern u8 party_derived_stats[];
-extern char lbl_802C3AE8[];
+extern char shop_copy_party_member_message[];
 
 extern void debug_print_compiled_out(const char *format, ...);
 
@@ -52,7 +52,7 @@ void shop_copy_party_member(u8 index)
     u8 *growth;
 
     if (index >= 4) {
-        debug_print_compiled_out(lbl_802C3AE8, index);
+        debug_print_compiled_out(shop_copy_party_member_message, index);
     }
     member = game_progress[0x328 + index];
     shop_screen_task->table_24->slots_38[index].member_04 = member;

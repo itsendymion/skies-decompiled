@@ -156,11 +156,11 @@ extern ShopSave game_progress;
 extern u8 party_derived_stats[];
 extern ShopConfig script_byte_variables;
 extern Party *shop_screen_task;
-extern const ShopSlot lbl_802B69E8[4];
+extern const ShopSlot shop_member_panel_slots[4];
 
 extern const f32 lbl_8034B7B0;
 extern const f32 lbl_8034B7B4;
-extern const char lbl_8034B7B8[4];
+extern const char shop_quantity_label_text[4];
 extern const f32 lbl_8034B7BC;
 extern const f32 lbl_8034B7C0;
 extern const f32 lbl_8034B7C4;
@@ -578,7 +578,7 @@ void shop_buy_and_equip_menu(ShopTask *task)
             ShopFrame *frame = task->data_24->widgets_1F8[8]->frame_28;
 
             text_queue_at_position(lbl_8034B7B4 + (frame->x_04 + frame->width_1C),
-                        y + (frame->y_08 - frame->height_20), lbl_8034B7B8);
+                        y + (frame->y_08 - frame->height_20), shop_quantity_label_text);
         }
         {
             ShopFrame *frame = task->data_24->widgets_1F8[8]->frame_28;
@@ -744,9 +744,9 @@ void shop_buy_and_equip_menu(ShopTask *task)
                     value = lbl_8034B7F8;
                 }
                 shop_preview_member_equipment(task->data_24->item_06, task->data_24->members_10[i]);
-                task->data_24->widgets_1F8[lbl_802B69E8[i].widget_00] = shop_create_member_status_panel_alpha(task, i, task->data_24->members_10[i], value);
-                panel_record_start_transition(task->data_24->widgets_1F8[lbl_802B69E8[i].widget_00]->frame_28, 6, 4, lbl_802B69E8[i].open_x_04);
-                panel_record_set_animation_state(task->data_24->widgets_1F8[lbl_802B69E8[i].widget_00]->frame_28, 15, i * 2 + 2);
+                task->data_24->widgets_1F8[shop_member_panel_slots[i].widget_00] = shop_create_member_status_panel_alpha(task, i, task->data_24->members_10[i], value);
+                panel_record_start_transition(task->data_24->widgets_1F8[shop_member_panel_slots[i].widget_00]->frame_28, 6, 4, shop_member_panel_slots[i].open_x_04);
+                panel_record_set_animation_state(task->data_24->widgets_1F8[shop_member_panel_slots[i].widget_00]->frame_28, 15, i * 2 + 2);
             }
             if (usable == task->data_24->member_count_0B) {
                 i = 0;
@@ -792,9 +792,9 @@ void shop_buy_and_equip_menu(ShopTask *task)
                 } else {
                     value = lbl_8034B7F8;
                 }
-                task->data_24->widgets_1F8[lbl_802B69E8[i].widget_00] = shop_titled_mode_box_create(task, i, 0, value);
-                panel_record_start_transition(task->data_24->widgets_1F8[lbl_802B69E8[i].widget_00]->frame_28, 6, 4, lbl_802B69E8[i].open_x_04);
-                panel_record_set_animation_state(task->data_24->widgets_1F8[lbl_802B69E8[i].widget_00]->frame_28, 15, i * 2 + 2);
+                task->data_24->widgets_1F8[shop_member_panel_slots[i].widget_00] = shop_titled_mode_box_create(task, i, 0, value);
+                panel_record_start_transition(task->data_24->widgets_1F8[shop_member_panel_slots[i].widget_00]->frame_28, 6, 4, shop_member_panel_slots[i].open_x_04);
+                panel_record_set_animation_state(task->data_24->widgets_1F8[shop_member_panel_slots[i].widget_00]->frame_28, 15, i * 2 + 2);
             }
             goto open_ship;
         case 6:
@@ -816,9 +816,9 @@ void shop_buy_and_equip_menu(ShopTask *task)
                 } else {
                     value = lbl_8034B7F8;
                 }
-                task->data_24->widgets_1F8[lbl_802B69E8[i].widget_00] = shop_titled_mode_box_create(task, i, 1, value);
-                panel_record_start_transition(task->data_24->widgets_1F8[lbl_802B69E8[i].widget_00]->frame_28, 6, 4, lbl_802B69E8[i].open_x_04);
-                panel_record_set_animation_state(task->data_24->widgets_1F8[lbl_802B69E8[i].widget_00]->frame_28, 15, i * 2 + 2);
+                task->data_24->widgets_1F8[shop_member_panel_slots[i].widget_00] = shop_titled_mode_box_create(task, i, 1, value);
+                panel_record_start_transition(task->data_24->widgets_1F8[shop_member_panel_slots[i].widget_00]->frame_28, 6, 4, shop_member_panel_slots[i].open_x_04);
+                panel_record_set_animation_state(task->data_24->widgets_1F8[shop_member_panel_slots[i].widget_00]->frame_28, 15, i * 2 + 2);
             }
         open_ship:
             shop_show_windows(task);
@@ -1056,8 +1056,8 @@ void shop_buy_and_equip_menu(ShopTask *task)
                 shop_check_party_members(task);
                 for (k = 0, subcode = task->data_24->member_count_0B * 2;
                      k < (count = task->data_24->member_count_0B); k++, subcode -= 2) {
-                    panel_record_start_transition(task->data_24->widgets_1F8[lbl_802B69E8[k].widget_00]->frame_28, 6, 5, lbl_802B69E8[k].close_x_08);
-                    panel_record_set_animation_state(task->data_24->widgets_1F8[lbl_802B69E8[k].widget_00]->frame_28, 15, subcode);
+                    panel_record_start_transition(task->data_24->widgets_1F8[shop_member_panel_slots[k].widget_00]->frame_28, 6, 5, shop_member_panel_slots[k].close_x_08);
+                    panel_record_set_animation_state(task->data_24->widgets_1F8[shop_member_panel_slots[k].widget_00]->frame_28, 15, subcode);
                 }
                 panel_record_start_transition(task->data_24->widgets_1F8[12]->frame_28, 6, 5, lbl_8034B7FC);
                 panel_record_set_animation_state(task->data_24->widgets_1F8[12]->frame_28, 15, (u8)(count * 2 + 2));
@@ -1189,8 +1189,8 @@ void shop_buy_and_equip_menu(ShopTask *task)
             case 4:
                 if (task->data_24->ship_37 == 0) {
                     for (subcode = 0, k = 8; subcode < 4; subcode++, k -= 2) {
-                        panel_record_start_transition(task->data_24->widgets_1F8[lbl_802B69E8[subcode].widget_00]->frame_28, 6, 4, lbl_802B69E8[subcode].close_x_08);
-                        panel_record_set_animation_state(task->data_24->widgets_1F8[lbl_802B69E8[subcode].widget_00]->frame_28, 15, k + 2);
+                        panel_record_start_transition(task->data_24->widgets_1F8[shop_member_panel_slots[subcode].widget_00]->frame_28, 6, 4, shop_member_panel_slots[subcode].close_x_08);
+                        panel_record_set_animation_state(task->data_24->widgets_1F8[shop_member_panel_slots[subcode].widget_00]->frame_28, 15, k + 2);
                     }
                     panel_record_start_transition(task->data_24->widgets_1F8[12]->frame_28, 6, 5, lbl_8034B7FC);
                     panel_record_set_animation_state(task->data_24->widgets_1F8[12]->frame_28, 15, 12);
@@ -1199,8 +1199,8 @@ void shop_buy_and_equip_menu(ShopTask *task)
                     shop_close_compare(task);
                 } else {
                     for (subcode = 0, k = 6; subcode < 3; subcode++, k -= 2) {
-                        panel_record_start_transition(task->data_24->widgets_1F8[lbl_802B69E8[subcode].widget_00]->frame_28, 6, 4, lbl_802B69E8[subcode].close_x_08);
-                        panel_record_set_animation_state(task->data_24->widgets_1F8[lbl_802B69E8[subcode].widget_00]->frame_28, 15, k + 2);
+                        panel_record_start_transition(task->data_24->widgets_1F8[shop_member_panel_slots[subcode].widget_00]->frame_28, 6, 4, shop_member_panel_slots[subcode].close_x_08);
+                        panel_record_set_animation_state(task->data_24->widgets_1F8[shop_member_panel_slots[subcode].widget_00]->frame_28, 15, k + 2);
                     }
                     panel_record_start_transition(task->data_24->widgets_1F8[12]->frame_28, 6, 5, lbl_8034B7FC);
                     panel_record_set_animation_state(task->data_24->widgets_1F8[12]->frame_28, 15, 10);

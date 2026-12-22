@@ -33,7 +33,7 @@ typedef struct BattleVoiceOpenStreamGlobal {
 } BattleVoiceOpenStreamGlobal;
 
 extern BattleVoiceOpenStreamGlobal battle_state;
-__declspec(section ".sdata2") extern const char lbl_80348630[];
+__declspec(section ".sdata2") extern const char battle_voice_path_start[];
 
 extern int battle_sound_format_file_name(char *name, s16 first, s16 second,
                        BattleVoiceOpenStreamObject *object, s8 variant);
@@ -75,7 +75,7 @@ int battle_voice_open_stream(s16 first, s16 second, s8 variant,
             char path[16];
 
             if (battle_sound_format_file_name(path, first, second, object, variant) != 0) {
-                fn_8025F120(name, lbl_80348630);
+                fn_8025F120(name, battle_voice_path_start);
                 fn_8025F0B0(name, path);
 
                 battle_state.slots[empty_index].resource_00 =

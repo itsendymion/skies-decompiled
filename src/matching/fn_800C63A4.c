@@ -23,8 +23,8 @@ typedef struct FloorFlagTriggerSetupObject {
     u32 value_23C;
 } FloorFlagTriggerSetupObject;
 
-extern char lbl_802B13E0[];
-extern char lbl_802B13F8[];
+extern char floor_flag_trigger_setup_message1[];
+extern char floor_flag_trigger_setup_message2[];
 
 extern void *ground_probe_state_new(int arg0, int arg1, int arg2);
 extern void debug_print_compiled_out(const char *format, ...);
@@ -48,10 +48,10 @@ int floor_flag_trigger_setup(FloorFlagTriggerSetupObject *object)
                         result = 1;
                     }
                 } else {
-                    debug_print_compiled_out(lbl_802B13E0, item->id_04, value);
+                    debug_print_compiled_out(floor_flag_trigger_setup_message1, item->id_04, value);
                 }
             } else {
-                debug_print_compiled_out(lbl_802B13F8, item->id_04);
+                debug_print_compiled_out(floor_flag_trigger_setup_message2, item->id_04);
             }
         }
     }

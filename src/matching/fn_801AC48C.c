@@ -50,15 +50,15 @@ typedef struct ShopWantedListWindowTaskTask {
     ShopWantedListWindowTaskPayload30 *payload_30;
 } ShopWantedListWindowTaskTask;
 
-extern char lbl_803082D0[];
-extern char lbl_802B6EE8[];
-extern char lbl_802B6A64[];
+extern char menu_resource_root[];
+extern char wanted_list_window_sprites[];
+extern char shop_list_cursor_sprite[];
 extern const f32 lbl_8034B878;
 extern const double lbl_8034B880;
 extern const f32 lbl_8034B8A4;
 extern const f32 lbl_8034B8B4;
 extern const f32 lbl_8034B8D0;
-extern u32 lbl_80347198;
+extern u32 shop_detail_item;
 
 extern void panel_record_step(ShopWantedListWindowTaskPayload28 *payload);
 extern void menu_sprites_draw_run(void *arg0, void *arg1, void *arg2,
@@ -90,17 +90,17 @@ void shop_wanted_list_window_task(ShopWantedListWindowTaskTask *self) {
         }
 
         panel_record_step(self->payload_28);
-        renderer = lbl_803082D0 + 8;
+        renderer = menu_resource_root + 8;
         menu_sprites_draw_run(
             renderer,
-            lbl_802B6EE8,
+            wanted_list_window_sprites,
             (void *)4,
             self->payload_28->field_00,
             lbl_8034B878,
             lbl_8034B878,
             &self->payload_28->field_04);
 
-        lbl_80347198 = self->payload_30->field_1a;
+        shop_detail_item = self->payload_30->field_1a;
         self->payload_30->field_0c = (f32)(self->payload_30->field_1a * 0x18);
 
         payload = self->payload_28;
@@ -119,7 +119,7 @@ void shop_wanted_list_window_task(ShopWantedListWindowTaskTask *self) {
 
                 menu_sprites_draw_placed_list(
                     renderer,
-                    lbl_802B6A64,
+                    shop_list_cursor_sprite,
                     1,
                     payload->field_00,
                     sine,

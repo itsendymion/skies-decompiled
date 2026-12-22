@@ -25,7 +25,7 @@ typedef struct Task {
     Payload *payload;
 } Task;
 extern Task *shop_screen_task;
-extern void *lbl_802EC04C[];
+extern void *shop_panel_texts[];
 extern const float lbl_8034B904,lbl_8034B9D8,lbl_8034B8F8,lbl_8034B9A0;
 extern s16 ship_slot_part_status(s16,s16);
 extern void text_style_set_colour(u32);
@@ -38,16 +38,16 @@ static inline s16 get_id(int index)
     return ((s16 *)shop_screen_task->data)[index];
 }
 
-extern const s16 lbl_802B8EBC[2][4];
+extern const s16 ship_part_stat_offsets[2][4];
 extern void shop_preview_ship_part(s16 selector, u16 row);
 extern void text_queue_number(s16 x, int y, int value, int format);
 
 static inline void draw_stats(Stats *stats, s16 x, int y)
 {
-    text_queue_number(x + lbl_802B8EBC[0][0], y, stats->values[0], 0xC004);
-    text_queue_number(x + lbl_802B8EBC[0][1], y, stats->values[3], 0xC004);
-    text_queue_number(x + lbl_802B8EBC[0][2], y, stats->values[5], 0xC004);
-    text_queue_number(x + lbl_802B8EBC[0][3], y, stats->values[6], 0xC001);
+    text_queue_number(x + ship_part_stat_offsets[0][0], y, stats->values[0], 0xC004);
+    text_queue_number(x + ship_part_stat_offsets[0][1], y, stats->values[3], 0xC004);
+    text_queue_number(x + ship_part_stat_offsets[0][2], y, stats->values[5], 0xC004);
+    text_queue_number(x + ship_part_stat_offsets[0][3], y, stats->values[6], 0xC001);
 }
 
 void shop_draw_ship_cannon_stat_rows(Task *task)
@@ -91,7 +91,7 @@ void shop_draw_ship_cannon_stat_rows(Task *task)
         if (label != -1) {
             text_queue_at_position((int)(lbl_8034B9A0 + p->x),
                         (int)(lbl_8034B9D8 + p->y + (float)(i * 25)),
-                        lbl_802EC04C[label]);
+                        shop_panel_texts[label]);
         }
     }
 }

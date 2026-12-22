@@ -34,7 +34,7 @@ typedef struct CardMenuWaitMessageUntilADisplayLoopState {
 } CardMenuWaitMessageUntilADisplayLoopState;
 
 extern CardMenuWaitMessageUntilAController *pad_record_table[];
-extern const u8 lbl_802B494C[7][6];
+extern const u8 card_menu_slot_row_moves[7][6];
 extern const f32 lbl_8034B644;
 extern const f32 lbl_8034B64C;
 extern const f32 lbl_8034B658;
@@ -90,7 +90,7 @@ void card_menu_wait_message_until_a(CardMenuWaitMessageUntilAObject *object) {
 
             if (object->payload_24->resources[7] != 0) {
                 display.index = 0;
-                table = lbl_802B494C;
+                table = card_menu_slot_row_moves;
                 for (; display.index < 7; display.index++) {
                     if (object->payload_24->resources[table[display.index][0]] != 0 &&
                         panel_record_start_if_target_changed(

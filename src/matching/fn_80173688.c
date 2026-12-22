@@ -29,7 +29,7 @@ typedef struct ConfirmScreenStepSelectionGlobal {
 
 extern ConfirmScreenStepSelectionGlobal menu_screen_table;
 extern ConfirmScreenStepSelectionOwner *field_menu_root;
-extern void *lbl_80347154;
+extern void *menu_pad_index;
 
 extern int menu_input_fires(void *manager, int slot);
 extern int menu_mask_next_enabled(u32 mask, int step, int value, int minimum, int maximum);
@@ -40,24 +40,24 @@ int confirm_screen_step_selection(void) {
 
     menu_screen_table.task_1A8->payload_24->state_00 = 1;
 
-    if (menu_input_fires(lbl_80347154, 5) != 0) {
+    if (menu_input_fires(menu_pad_index, 5) != 0) {
         record->field_08 = record->field_04;
         record->field_04 = menu_mask_next_enabled(record->field_0C, 1, record->field_04, 0, 0x18);
         goto dispatch_zero;
     }
 
-    if (menu_input_fires(lbl_80347154, 4) != 0) {
+    if (menu_input_fires(menu_pad_index, 4) != 0) {
         record->field_08 = record->field_04;
         record->field_04 = menu_mask_next_enabled(record->field_0C, -1, record->field_04, 0, 0x18);
         goto dispatch_zero;
     }
 
-    if (menu_input_fires(lbl_80347154, 2) != 0) {
+    if (menu_input_fires(menu_pad_index, 2) != 0) {
         field_menu_resolve_resource_slot(2);
         return 1;
     }
 
-    if (menu_input_fires(lbl_80347154, 1) != 0) {
+    if (menu_input_fires(menu_pad_index, 1) != 0) {
         field_menu_resolve_resource_slot(5);
         return -1;
     }

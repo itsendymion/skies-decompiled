@@ -4,8 +4,8 @@ typedef struct IndexTable {
     s16 values[8];
 } IndexTable;
 typedef int (*CompareFunction)(const void *, const void *);
-extern IndexTable lbl_802D4618;
-extern IndexTable lbl_802D4628;
+extern IndexTable inventory_list_lengths;
+extern IndexTable inventory_list_offsets;
 extern unsigned char game_progress[];
 extern int inventory_compare_first_key(s16 *, s16 *);
 extern int inventory_compare_second_key(s16 *, s16 *);
@@ -19,8 +19,8 @@ static inline void fn_801f4ea0_body(int index, u32 flags)
     int offset;
     int count;
     unsigned char *base;
-    counts = lbl_802D4618;
-    offsets = lbl_802D4628;
+    counts = inventory_list_lengths;
+    offsets = inventory_list_offsets;
     compare = (CompareFunction)inventory_compare_first_key;
     if (flags & 1) {
         compare = (CompareFunction)inventory_compare_second_key;

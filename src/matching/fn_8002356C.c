@@ -61,7 +61,7 @@ extern const f32 lbl_803483B0;
 extern const f32 lbl_803483B4;
 extern const f32 lbl_803483B8;
 
-extern void *lbl_8034762C;
+extern void *party_window_sprites;
 
 extern void battle_hud_draw_number4(s16 value, f32 x, f32 y);
 extern void sprite_group_emit_party_window(void *sprite, u32 arg1, u32 arg2, f32 arg3,
@@ -126,7 +126,7 @@ void battle_status_draw_member_row(u8 *records, Sprite **sprites, s8 row, s8 col
     battle_hud_draw_number4(get_record(records, row_base)->current_08,
                 lbl_80348394 + (f32)column_offset, lbl_8034837C);
     display_value = (f32)ratio_record->current_04 / (f32)record->maximum_06;
-    resource = sprite_file_find_group(lbl_8034762C, 0x21);
+    resource = sprite_file_find_group(party_window_sprites, 0x21);
     resource->part->y =
         resource->part->base_y + lbl_80348398 * display_value;
     packed_colour_scale_bytes(resource->part->color_14, color, lbl_80348360,
@@ -154,7 +154,7 @@ void battle_status_draw_member_row(u8 *records, Sprite **sprites, s8 row, s8 col
                 lbl_80348340, lbl_80348360, lbl_80348360);
     resource->x -= (f32)column_offset;
 
-    resource = sprite_file_find_group(lbl_8034762C, 0x28);
+    resource = sprite_file_find_group(party_window_sprites, 0x28);
     switch ((s8)records[row_base + 14]) {
     case 0:
         resource->part->color_14 = 0xFF20FF0A;
@@ -187,17 +187,17 @@ void battle_status_draw_member_row(u8 *records, Sprite **sprites, s8 row, s8 col
         s16 flags = ((StatusRecord *)(records + row_base))->status_0C;
         if (flags & (1 << i)) {
             switch (i) {
-            case 0: resource = sprite_file_find_group(lbl_8034762C, 0x15); break;
-            case 1: resource = sprite_file_find_group(lbl_8034762C, 0x16); break;
-            case 2: resource = sprite_file_find_group(lbl_8034762C, 0x1A); break;
-            case 3: resource = sprite_file_find_group(lbl_8034762C, 0x18); break;
-            case 4: resource = sprite_file_find_group(lbl_8034762C, 0x19); break;
-            case 5: resource = sprite_file_find_group(lbl_8034762C, 0x1B); break;
-            case 6: resource = sprite_file_find_group(lbl_8034762C, 0x17); break;
-            case 7: resource = sprite_file_find_group(lbl_8034762C, 0x1E); break;
-            case 8: resource = sprite_file_find_group(lbl_8034762C, 0x20); break;
-            case 9: resource = sprite_file_find_group(lbl_8034762C, 0x1C); break;
-            case 10: resource = sprite_file_find_group(lbl_8034762C, 0x1D); break;
+            case 0: resource = sprite_file_find_group(party_window_sprites, 0x15); break;
+            case 1: resource = sprite_file_find_group(party_window_sprites, 0x16); break;
+            case 2: resource = sprite_file_find_group(party_window_sprites, 0x1A); break;
+            case 3: resource = sprite_file_find_group(party_window_sprites, 0x18); break;
+            case 4: resource = sprite_file_find_group(party_window_sprites, 0x19); break;
+            case 5: resource = sprite_file_find_group(party_window_sprites, 0x1B); break;
+            case 6: resource = sprite_file_find_group(party_window_sprites, 0x17); break;
+            case 7: resource = sprite_file_find_group(party_window_sprites, 0x1E); break;
+            case 8: resource = sprite_file_find_group(party_window_sprites, 0x20); break;
+            case 9: resource = sprite_file_find_group(party_window_sprites, 0x1C); break;
+            case 10: resource = sprite_file_find_group(party_window_sprites, 0x1D); break;
             }
 
             {

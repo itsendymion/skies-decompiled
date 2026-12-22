@@ -45,7 +45,7 @@ extern s32 current_battle_phase;
 extern s8 acting_battle_slot;
 extern s8 battle_turn_index;
 extern s16 battle_turn_wait_bits;
-extern s16 lbl_80347376;
+extern s16 battle_step_wait_bits;
 extern s16 battle_slot_wait_bits;
 extern u8 battle_turn_order[];
 extern BattlePhaseAfterActionState battle_command_records[];
@@ -70,7 +70,7 @@ void battle_phase_after_action(void) {
     switch (current_battle_phase_step) {
     case 0:
         if (battle_slot_wait_bits != 0) return;
-        if (lbl_80347376 != 0) return;
+        if (battle_step_wait_bits != 0) return;
         if (battle_turn_wait_bits != 0) return;
         if (battle_resources_ready() != 1) return;
 

@@ -8,7 +8,7 @@ typedef struct ArenaResizeAnyListArenaNode {
 } ArenaResizeAnyListArenaNode;
 
 extern ArenaResizeAnyListArenaNode *arena_list_heads[];
-extern char lbl_802C46C0[];
+extern char arena_resize_any_list_message[];
 extern void debug_print_compiled_out(const char *format, ...);
 extern void *arena_resize_tracked(ArenaResizeAnyListArenaNode **arena, void *value, u32 size,
                          int mode);
@@ -50,7 +50,7 @@ void *arena_resize_any_list(void *value, u32 size) {
     }
 
     if (arena_index == -1) {
-        debug_print_compiled_out(lbl_802C46C0);
+        debug_print_compiled_out(arena_resize_any_list_message);
     }
 
     return arena_resize_tracked(&arena_list_heads[arena_index], value, size, 1);

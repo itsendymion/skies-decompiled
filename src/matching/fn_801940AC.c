@@ -1,6 +1,6 @@
 typedef signed int s32;
 
-extern s32 lbl_80307628[];
+extern s32 rumble_option_probe[];
 s32 rumble_channel_available(s32 value);
 
 s32 settings_rumble_option_available(void) {
@@ -12,7 +12,7 @@ s32 settings_rumble_option_available(void) {
     } else {
         is_ready = 0;
     }
-    lbl_80307628[2] = result;
+    rumble_option_probe[2] = result;
     if (is_ready == 1) {
         return 1;
     }

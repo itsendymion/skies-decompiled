@@ -12,7 +12,7 @@ extern float fog_near;
 extern float fog_far;
 extern s32 field_leave_to_title;
 extern char camera_view[];
-extern char lbl_803165A0[];
+extern char title_boot_draw_context[];
 extern TitleState0ResetSubsystemsState main_mode_states;
 
 extern void draw_context_fill_defaults(s32 arg0, char* arg1);
@@ -48,7 +48,7 @@ void title_state0_reset_subsystems(void) {
         view_set_near_far(temp_f1, temp_f2);
     }
 
-    draw_context_fill_defaults(1, lbl_803165A0);
+    draw_context_fill_defaults(1, title_boot_draw_context);
     text_reset_display_state();
 
     if (field_leave_to_title == 1) {

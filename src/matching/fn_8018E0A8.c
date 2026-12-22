@@ -27,7 +27,7 @@ typedef struct PanelLabelDrawEntry40 {
 
 extern const f32 lbl_8034B408;
 extern PanelLabelDrawEntry12 panel_labels[];
-extern void *lbl_802EB080[];
+extern void *panel_label_second_lines[];
 extern PanelLabelDrawEntry40 discovery_entries[];
 extern PanelLabelDrawEntry12 item_texts[];
 
@@ -80,7 +80,7 @@ void panel_label_draw(PanelLabelDrawPanel *panel, f32 scale)
         switch (field_menu_two_state_mode_word()) {
         case 0:
             first = panel_labels[(s32)field_menu_selected_grid_row()].text_08;
-            second = lbl_802EB080[(s32)field_menu_selected_grid_row()];
+            second = panel_label_second_lines[(s32)field_menu_selected_grid_row()];
             break;
         case 1:
             first = discovery_entries[discovery_index_for_grid_position((s32)field_menu_selected_grid_row())].text_00;
@@ -115,7 +115,7 @@ void panel_label_draw(PanelLabelDrawPanel *panel, f32 scale)
         switch (field_menu_two_state_mode_word()) {
         case 0:
             first = panel_labels[(s32)field_menu_selected_grid_row()].text_08;
-            second = lbl_802EB080[(s32)field_menu_selected_grid_row()];
+            second = panel_label_second_lines[(s32)field_menu_selected_grid_row()];
             break;
         case 1:
             first = discovery_entries[discovery_index_for_grid_position((s32)field_menu_selected_grid_row())].text_00;

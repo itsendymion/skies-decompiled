@@ -170,8 +170,8 @@ extern s32 sky_fish_catch_busy;
 extern f32 view_near;
 extern f32 fog_near;
 extern f32 fog_far;
-extern const char lbl_802B14B0[];
-extern const char lbl_802B14C8[];
+extern const char sky_fish_school_message1[];
+extern const char sky_fish_school_message2[];
 extern const f32 lbl_803491B8;
 extern const f32 lbl_803491BC;
 extern const f32 lbl_803491C0;
@@ -292,7 +292,7 @@ void sky_fish_school_task(Task *task)
                 : 0;
         sky_fish_catch_busy = 0;
         if (payload->controller_1C8->options_10->option_count_00 < 13) {
-            debug_print_compiled_out(lbl_802B14B0);
+            debug_print_compiled_out(sky_fish_school_message1);
         }
         payload->time_offset_20C = -30;
         task->state_19 = 1;
@@ -343,7 +343,7 @@ void sky_fish_school_task(Task *task)
                         payload->controller_1C8,
                         1));
                 if (child_task->payload_24->render_object_04 == 0) {
-                    debug_print_compiled_out(lbl_802B14C8);
+                    debug_print_compiled_out(sky_fish_school_message2);
                 }
                 child_task->payload_24->resource_08 = payload->resource_100;
                 child_task->payload_24->model_0C =

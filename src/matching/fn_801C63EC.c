@@ -23,7 +23,7 @@ typedef struct LoaderOpenSteppedOwner {
     s32 field_84;
 } LoaderOpenSteppedOwner;
 
-__declspec(section ".sdata2") extern const char lbl_8034BC14[];
+__declspec(section ".sdata2") extern const char loader_source_name[];
 
 extern void *arena_allocate_tracked(s32 size);
 extern void boot_report_fatal_error(const char *file, s32 line, const char *message, ...);
@@ -42,7 +42,7 @@ LoaderOpenSteppedOwner *loader_open_stepped(const char *path) {
 
     owner = arena_allocate_tracked(0xA0);
     if (owner == 0) {
-        boot_report_fatal_error(lbl_8034BC14, 0x425, 0);
+        boot_report_fatal_error(loader_source_name, 0x425, 0);
     }
 
     handle = fn_8023A4B0(path);
@@ -59,7 +59,7 @@ LoaderOpenSteppedOwner *loader_open_stepped(const char *path) {
     owner->field_70 = 0;
     owner->field_78 = arena_allocate_tracked(0x1000);
     if (owner->field_78 == 0) {
-        boot_report_fatal_error(lbl_8034BC14, 0x447, 0);
+        boot_report_fatal_error(loader_source_name, 0x447, 0);
     }
 
     owner->field_54 = 0;

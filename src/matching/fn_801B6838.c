@@ -51,10 +51,10 @@ typedef struct ShopCreateDetailWindowAlternateEntry {
     char unknown_04[0xc];
 } ShopCreateDetailWindowAlternateEntry;
 
-extern u16 lbl_803473BC;
-extern u8 lbl_803473BF;
+extern u16 shop_number;
+extern u8 shop_kind;
 extern ShopCreateDetailWindowEntry shop_records[];
-extern ShopCreateDetailWindowAlternateEntry lbl_802ED218[];
+extern ShopCreateDetailWindowAlternateEntry exchange_messages[];
 extern const f32 lbl_8034B878;
 extern const f32 lbl_8034B89C;
 extern const f32 lbl_8034B8A4;
@@ -86,10 +86,10 @@ ShopCreateDetailWindowRecord *shop_create_detail_window(void *owner) {
     self->payload28->field_20 = lbl_8034B8A4;
     self->payload28->field_34 = lbl_8034B878;
 
-    if (lbl_803473BF == 0) {
-        self->payload28->field_4c = shop_records[lbl_803473BC].field_04;
+    if (shop_kind == 0) {
+        self->payload28->field_4c = shop_records[shop_number].field_04;
     } else {
-        self->payload28->field_4c = lbl_802ED218[lbl_803473BC].field_00;
+        self->payload28->field_4c = exchange_messages[shop_number].field_00;
     }
 
     panel_record_reset_to_upper(self->payload28);

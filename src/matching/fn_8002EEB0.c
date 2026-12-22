@@ -20,7 +20,7 @@ typedef struct BattleActorReadActionFlagsRoot {
     BattleActorReadActionFlagsMiddle *middle24;
 } BattleActorReadActionFlagsRoot;
 
-extern BattleActorReadActionFlagsRoot *lbl_80347394;
+extern BattleActorReadActionFlagsRoot *battle_debug_root;
 extern int battle_id_in_listed_groups(s16 value);
 
 int battle_actor_read_action_flags(BattleActorReadActionFlagsRoot *root) {
@@ -29,5 +29,5 @@ int battle_actor_read_action_flags(BattleActorReadActionFlagsRoot *root) {
     if (inner->field1DC != 0) {
         return battle_id_in_listed_groups(inner->value32);
     }
-    return (lbl_80347394->middle24->flags3C >> 10) & 1;
+    return (battle_debug_root->middle24->flags3C >> 10) & 1;
 }

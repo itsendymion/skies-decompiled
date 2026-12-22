@@ -1,9 +1,9 @@
 typedef unsigned char u8;
 
 extern void *ship_gauge_texture_file;
-extern void *lbl_8034702C;
+extern void *ship_battle_model;
 extern void *ship_gauge_texture_list;
-extern void *lbl_80347034;
+extern void *ship_gauge_textures;
 extern void *ship_gauge_window_tasks[8];
 
 extern void ship_party_panel_request_shutdown(void);
@@ -14,8 +14,8 @@ extern void arena_free_list0_clone(void *resource);
 void ship_gauge_windows_shutdown(void) {
     int i;
 
-    lbl_8034702C = 0;
-    lbl_80347034 = 0;
+    ship_battle_model = 0;
+    ship_gauge_textures = 0;
     ship_party_panel_request_shutdown();
 
     for (i = 0; i < 8; i++) {

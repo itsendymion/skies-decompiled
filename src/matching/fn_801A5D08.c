@@ -39,9 +39,9 @@ typedef struct SaveDisplayDrawTitledBoxRecord {
     SaveDisplayDrawTitledBoxPayload28 *payload_28;
 } SaveDisplayDrawTitledBoxRecord;
 
-extern char lbl_802B4B4C[];
-extern char lbl_802B4B88[];
-extern char lbl_803082D0[];
+extern char save_titled_box_title_sprites[];
+extern char save_titled_box_frame_sprite[];
+extern char menu_resource_root[];
 extern const f32 lbl_8034B6B4;
 extern const f32 lbl_8034B6F8;
 extern const f32 lbl_8034B714;
@@ -82,8 +82,8 @@ void save_display_draw_titled_box(SaveDisplayDrawTitledBoxRecord *self) {
 
         payload = self->payload_28;
         menu_sprites_draw_run(
-            lbl_803082D0 + 8,
-            lbl_802B4B88,
+            menu_resource_root + 8,
+            save_titled_box_frame_sprite,
             (void *)1,
             payload->field_00,
             lbl_8034B6B4,
@@ -92,8 +92,8 @@ void save_display_draw_titled_box(SaveDisplayDrawTitledBoxRecord *self) {
 
         payload = self->payload_28;
         menu_sprites_draw_run(
-            lbl_803082D0 + 8,
-            lbl_802B4B4C,
+            menu_resource_root + 8,
+            save_titled_box_title_sprites,
             (void *)3,
             payload->field_00,
             payload->field_34 * self->parent_08->scale_24->field_18,

@@ -27,8 +27,8 @@ typedef struct Offsets {
     Vec3 first[4];
     Vec3 second[4];
 } Offsets;
-extern const Offsets lbl_802B21B0;
-extern const Vec3 lbl_802B2210;
+extern const Offsets route_actor_corner_offsets;
+extern const Vec3 route_actor_corner_default;
 extern const float lbl_80349A5C;
 extern int route_parameter_count_at_least(Owner *, u32);
 extern void actor_record_rotation_angles(Owner *, Angles *);
@@ -59,14 +59,14 @@ void route_actor_corner_point(Owner *owner, u8 index, Vec3 *output)
     switch (owner->controller->parameters->kind) {
     case 5:
     case 6:
-        offset = lbl_802B21B0.second[index];
+        offset = route_actor_corner_offsets.second[index];
         break;
     case 7:
     case 8:
-        offset = lbl_802B21B0.first[index];
+        offset = route_actor_corner_offsets.first[index];
         break;
     default:
-        offset = lbl_802B2210;
+        offset = route_actor_corner_default;
         break;
     }
     render_matrix_set_identity(matrix);

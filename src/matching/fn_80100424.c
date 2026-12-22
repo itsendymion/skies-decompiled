@@ -1,6 +1,6 @@
 typedef unsigned short u16;
 
-extern char lbl_802B23B8[];
+extern char named_file_none_name[];
 extern u16 field_file_request_id;
 extern char* field_directory;
 
@@ -21,7 +21,7 @@ void* named_file_request(char* route) {
     file_path_join_or_split(route, 0, basename);
     fn_8025F0B0(path, basename);
 
-    if (fn_8025EF88(basename, lbl_802B23B8) == 0) {
+    if (fn_8025EF88(basename, named_file_none_name) == 0) {
         return 0;
     }
 

@@ -62,7 +62,7 @@ typedef struct ShopPreviewShipPartParty {
 
 extern ShopPreviewShipPartRoot *shop_screen_task;
 extern ShopPreviewShipPartParty game_progress;
-extern char lbl_802C3B14[];
+extern char shop_preview_ship_part_message[];
 
 extern void debug_print_compiled_out(const char *format, ...);
 extern s32 item_category(s32 id);
@@ -136,7 +136,7 @@ void shop_preview_ship_part(s32 id, u16 slot)
     ShopPreviewShipPartWork *work;
 
     if (slot >= 4) {
-        debug_print_compiled_out(lbl_802C3B14, slot);
+        debug_print_compiled_out(shop_preview_ship_part_message, slot);
     }
     index = slot;
     work = &shop_screen_task->menu_28->works_270[index];

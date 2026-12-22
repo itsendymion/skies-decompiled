@@ -14,7 +14,7 @@ typedef struct {
     u32 values[12];
 } MaterialApplyBlendChunkTable;
 
-extern MaterialApplyBlendChunkTable lbl_802DAD78;
+extern MaterialApplyBlendChunkTable blend_factor_table;
 extern u32 material_blend_override;
 extern u32 chunk_draw_flags;
 extern MaterialApplyBlendChunkState render_state_current;
@@ -26,7 +26,7 @@ void material_apply_blend_chunk(u32 value) {
     u32 selected0;
     u32 selected1;
 
-    table = lbl_802DAD78;
+    table = blend_factor_table;
     if (chunk_draw_flags & 0x8000) {
         value = material_blend_override;
     }

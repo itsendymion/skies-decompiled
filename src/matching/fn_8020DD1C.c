@@ -126,7 +126,7 @@ typedef struct ActorModel {
 
 extern u32 event_flag_bits[];
 extern u16 discovery_event_object_ids[];
-/* scpteve.c .rodata pool (retail lbl_802D5648 + 0x000..0xFB4): discovery
+/* scpteve.c .rodata pool (retail script_messages_constants + 0x000..0xFB4): discovery
  * descriptions, the unlock and reward tables, the embedded discovery script
  * and message strings.  The code addresses these objects as offsets from one
  * pool base, so they are defined here in retail order (the function's own

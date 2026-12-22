@@ -1,5 +1,5 @@
-__declspec(section ".sdata2") extern const char lbl_80348998[];
-__declspec(section ".sdata2") extern const char lbl_803489A8[];
+__declspec(section ".sdata2") extern const char battle_character_load_records_from_registry_format[];
+__declspec(section ".sdata2") extern const char battle_cupil_models_register_format[];
 
 typedef signed short s16;
 typedef signed int s32;
@@ -35,11 +35,11 @@ s16 battle_cupil_models_register(BattleCupilModelsRegisterOwner *owner, s32 inde
     battle_resource_register_id(battle_resource_registry, resolved, resolved);
     owner->list_24[index + 1] = resolved;
     index++;
-    fn_8025CB24(name, lbl_80348998, base);
+    fn_8025CB24(name, battle_character_load_records_from_registry_format, base);
     battle_registry_register_name(battle_resource_registry, name, resolved);
     owner->list_24[index + 1] = resolved;
     index++;
-    fn_8025CB24(name, lbl_803489A8, base);
+    fn_8025CB24(name, battle_cupil_models_register_format, base);
     battle_registry_register_name(battle_resource_registry, name, resolved);
     owner->list_24[index + 1] = resolved;
     index++;

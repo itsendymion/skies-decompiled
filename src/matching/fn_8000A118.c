@@ -3,8 +3,8 @@ typedef signed int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-extern s16 lbl_80347368;
-extern s32 lbl_80346A94;
+extern s16 battle_music_queue_active;
+extern s32 battle_debug_bank_loaded;
 extern s32 battle_task;
 extern s32 portrait_task;
 extern s32 party_gauge_hud_task;
@@ -21,7 +21,7 @@ extern s32 reset_in_progress;
 extern s32 lbl_80347704;
 extern f32 lbl_80348098;
 extern f32 lbl_803480B0;
-extern char lbl_803480D8;
+extern char battle_disc_directory;
 extern void (*battle_phase_handlers[])(void);
 
 extern void battle_game_over_prompt(void);
@@ -66,18 +66,18 @@ void battle_mode_state_machine(void) {
 
     if (reset_in_progress == 1) {
         battle_mode_state = 8;
-        lbl_80346A94 = 0;
+        battle_debug_bank_loaded = 0;
     }
 
-    if (lbl_80347368 != 0) {
+    if (battle_music_queue_active != 0) {
         battle_music_step_queue_advance();
     }
 
     switch (battle_mode_state) {
     case 0:
         battle_task = 0;
-        if (lbl_80346A94 == 0 && debug_battle_mode != 0) {
-            lbl_80346A94 = 1;
+        if (battle_debug_bank_loaded == 0 && debug_battle_mode != 0) {
+            battle_debug_bank_loaded = 1;
             battle_stv_load_random_bank_sync();
         }
         boot_store_three_words(0, 0, 0);
@@ -125,7 +125,7 @@ void battle_mode_state_machine(void) {
         battle_field_bootstrap_state_reset();
         battle_two_pass_reset();
         /* "/battle" */
-        disc_change_directory(&lbl_803480D8);
+        disc_change_directory(&battle_disc_directory);
         battle_setup_members_and_formation();
         battle_start_reset_subsystems();
         battle_stage_load_and_init_states();

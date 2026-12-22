@@ -37,7 +37,7 @@ typedef struct ShipRouteAdvanceProgressRoot {
 extern float ship_battle_clock;
 extern s32 ship_round_start_clock;
 extern s16 *ship_camera_step_codes;
-extern s32 lbl_803472B8;
+extern s32 ship_view_side;
 extern ShipRouteAdvanceProgressRoot *route_owners[2];
 extern void ship_record_mark_pending(void *object);
 extern void ship_record_release_on_mode_change(void *object);
@@ -68,10 +68,10 @@ s32 ship_route_advance_progress(ShipRouteAdvanceProgressState *state)
     }
 
     if (next == 0) {
-        state->field_1C = lbl_803472B8;
+        state->field_1C = ship_view_side;
     }
     if (next == 11) {
-        state->field_1C = lbl_803472B8 ^ 1;
+        state->field_1C = ship_view_side ^ 1;
     }
 
     if (state->field_68 != 0) {

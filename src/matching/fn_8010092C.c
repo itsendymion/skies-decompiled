@@ -57,7 +57,7 @@ struct RouteObject {
     RouteNameBlock* name_block_1C8;
 };
 
-extern char lbl_802B2434[];
+extern char path_follower_record_name[];
 extern f32 lbl_80349AF8;
 extern f32 lbl_80349AFC;
 extern f64 lbl_80349B08;
@@ -95,7 +95,7 @@ done_fe:
 
 begin_route:
     object_textures_register(route);
-    if (fn_8025EF88(route->name_block_1C8->name_24, lbl_802B2434) == 0) {
+    if (fn_8025EF88(route->name_block_1C8->name_24, path_follower_record_name) == 0) {
         if (route->path_E8 != 0 && route->resource_1BC != 0) {
             zero = lbl_80349AF8;
             route->frame_18C = zero;

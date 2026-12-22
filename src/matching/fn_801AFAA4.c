@@ -37,9 +37,9 @@ typedef struct ShopDrawTitledModeBoxTableEntry {
     void *field_04;
 } ShopDrawTitledModeBoxTableEntry;
 
-extern char lbl_803082D0[];
-extern char lbl_802B77AC[];
-extern ShopDrawTitledModeBoxTableEntry lbl_802B79E4[];
+extern char menu_resource_root[];
+extern char shop_mode_box_title_sprite[];
+extern ShopDrawTitledModeBoxTableEntry shop_mode_box_sprite_lists[];
 extern const f32 lbl_8034B878;
 
 extern void panel_record_step(ShopDrawTitledModeBoxPayload28 *payload);
@@ -73,17 +73,17 @@ void shop_draw_titled_mode_box(ShopDrawTitledModeBoxTask *self) {
         panel_record_update_corners(self->payload28);
 
         menu_sprites_draw_run(
-            lbl_803082D0 + 8,
-            lbl_802B79E4[self->payload28->field_54].field_00,
-            lbl_802B79E4[self->payload28->field_54].field_04,
+            menu_resource_root + 8,
+            shop_mode_box_sprite_lists[self->payload28->field_54].field_00,
+            shop_mode_box_sprite_lists[self->payload28->field_54].field_04,
             self->payload28->field_00,
             self->payload28->field_34,
             lbl_8034B878,
             &self->payload28->field_24);
 
         menu_sprites_draw_run(
-            lbl_803082D0 + 8,
-            lbl_802B77AC,
+            menu_resource_root + 8,
+            shop_mode_box_title_sprite,
             (void *)1,
             self->payload28->field_00,
             lbl_8034B878,

@@ -28,8 +28,8 @@ typedef struct CardMenuShowSlotRowsObject {
     CardMenuShowSlotRowsPayload *payload_24;
 } CardMenuShowSlotRowsObject;
 
-extern const u8 lbl_802B494C[7][6];
-extern const f32 lbl_802B4920[];
+extern const u8 card_menu_slot_row_moves[7][6];
+extern const f32 card_menu_slot_row_positions[];
 extern const f32 lbl_8034B678;
 
 extern CardMenuShowSlotRowsPart *save_display_slot_row_create(CardMenuShowSlotRowsObject *object, u8 kind);
@@ -41,27 +41,27 @@ void card_menu_show_slot_rows(CardMenuShowSlotRowsObject *object, u8 mode)
     int offset = 4 - object->payload_24->count_06;
 
     if (mode == 0) {
-        const f32 *position = lbl_802B4920 + offset;
+        const f32 *position = card_menu_slot_row_positions + offset;
         int i;
         for (i = 0; i < 7; i++) {
-            if (object->payload_24->parts_20C[lbl_802B494C[i][0]] == 0) {
-                object->payload_24->parts_20C[lbl_802B494C[i][0]] = save_display_slot_row_create(object, lbl_802B494C[i][1]);
-                object->payload_24->parts_20C[lbl_802B494C[i][0]]->value_28->x_08 = object->payload_24->parts_20C[lbl_802B494C[i][0]]->value_28->y_10 = position[i];
+            if (object->payload_24->parts_20C[card_menu_slot_row_moves[i][0]] == 0) {
+                object->payload_24->parts_20C[card_menu_slot_row_moves[i][0]] = save_display_slot_row_create(object, card_menu_slot_row_moves[i][1]);
+                object->payload_24->parts_20C[card_menu_slot_row_moves[i][0]]->value_28->x_08 = object->payload_24->parts_20C[card_menu_slot_row_moves[i][0]]->value_28->y_10 = position[i];
             }
-            panel_record_start_transition(object->payload_24->parts_20C[lbl_802B494C[i][0]]->value_28, 6, 4, lbl_8034B678);
-            panel_record_set_animation_state(object->payload_24->parts_20C[lbl_802B494C[i][0]]->value_28, 15, lbl_802B494C[i][2]);
+            panel_record_start_transition(object->payload_24->parts_20C[card_menu_slot_row_moves[i][0]]->value_28, 6, 4, lbl_8034B678);
+            panel_record_set_animation_state(object->payload_24->parts_20C[card_menu_slot_row_moves[i][0]]->value_28, 15, card_menu_slot_row_moves[i][2]);
         }
     } else {
-        const f32 *position = lbl_802B4920 + offset;
+        const f32 *position = card_menu_slot_row_positions + offset;
         int i;
         for (i = 0; i < 7; i++) {
             if (i != object->payload_24->selected_07) {
-                if (object->payload_24->parts_20C[lbl_802B494C[i][0]] == 0) {
-                    object->payload_24->parts_20C[lbl_802B494C[i][0]] = save_display_slot_row_create(object, lbl_802B494C[i][1]);
-                    object->payload_24->parts_20C[lbl_802B494C[i][0]]->value_28->x_08 = object->payload_24->parts_20C[lbl_802B494C[i][0]]->value_28->y_10 = position[i];
+                if (object->payload_24->parts_20C[card_menu_slot_row_moves[i][0]] == 0) {
+                    object->payload_24->parts_20C[card_menu_slot_row_moves[i][0]] = save_display_slot_row_create(object, card_menu_slot_row_moves[i][1]);
+                    object->payload_24->parts_20C[card_menu_slot_row_moves[i][0]]->value_28->x_08 = object->payload_24->parts_20C[card_menu_slot_row_moves[i][0]]->value_28->y_10 = position[i];
                 }
-                panel_record_start_transition(object->payload_24->parts_20C[lbl_802B494C[i][0]]->value_28, 6, 4, lbl_8034B678);
-                panel_record_set_animation_state(object->payload_24->parts_20C[lbl_802B494C[i][0]]->value_28, 15, lbl_802B494C[i][4]);
+                panel_record_start_transition(object->payload_24->parts_20C[card_menu_slot_row_moves[i][0]]->value_28, 6, 4, lbl_8034B678);
+                panel_record_set_animation_state(object->payload_24->parts_20C[card_menu_slot_row_moves[i][0]]->value_28, 15, card_menu_slot_row_moves[i][4]);
             }
         }
     }

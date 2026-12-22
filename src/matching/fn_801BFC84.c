@@ -47,7 +47,7 @@ extern const f32 lbl_8034BB90;
 extern const f32 lbl_8034BB94;
 extern const f32 lbl_8034BB9C;
 extern const f32 lbl_8034BBA0;
-extern u8 lbl_803473BF;
+extern u8 shop_kind;
 extern ShopScreenThreeChoiceMenuInput *pad_record_table[];
 
 extern void panel_record_set_animation_state(ShopScreenThreeChoiceMenuResource *resource, s32 command,
@@ -203,7 +203,7 @@ confirm_selection:
         break;
 
     case 5:
-        if (lbl_803473BF == 0) {
+        if (shop_kind == 0) {
             owner->outer_state_19 = 6;
         } else {
             owner->outer_state_19 = 8;
@@ -220,7 +220,7 @@ confirm_selection:
         break;
 
     case 7:
-        if (lbl_803473BF == 0) {
+        if (shop_kind == 0) {
             owner->outer_state_19 = 7;
         } else {
             owner->outer_state_19 = 9;

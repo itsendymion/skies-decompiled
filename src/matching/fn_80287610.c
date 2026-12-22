@@ -6,15 +6,15 @@ typedef unsigned int u32;
 typedef float f32;
 
 extern s16 *define_chunk_strips[];
-extern s32 lbl_80347F24;
+extern s32 open_define_chunks;
 extern u32 chunk_draw_flags;
 extern u32 forced_strip_keep_mask;
 extern u32 forced_strip_set_mask;
-extern s32 lbl_80347EA0;
+extern s32 strip_environment_mapped;
 extern s32 chunk_draw_layer;
-extern u32 lbl_8034CF08;
-extern u32 lbl_8034D488;
-extern u32 lbl_8034D48C;
+extern u32 cpu_lit_bank1_first_color;
+extern u32 cpu_lit_bank1_second_color;
+extern u32 cpu_lit_bank1_third_color;
 extern s32 light_bank1[];
 
 extern void material_apply_blend_chunk(void);
@@ -65,9 +65,9 @@ void chunk_cpu_walk_strips_lit_bank1(s16 *stream, u32 kind, void *context)
     u32 third;
 
     selector = kind;
-    first = lbl_8034CF08;
-    second = lbl_8034D488;
-    third = lbl_8034D48C;
+    first = cpu_lit_bank1_first_color;
+    second = cpu_lit_bank1_second_color;
+    third = cpu_lit_bank1_third_color;
     while ((word = *stream++) != 0xFF) {
         op = word & 0xFF;
         code = op;
@@ -78,11 +78,11 @@ void chunk_cpu_walk_strips_lit_bank1(s16 *stream, u32 kind, void *context)
                 break;
             case 4:
                 define_chunk_strips[(s16)((word >> 8) & 0xFF)] = stream;
-                lbl_80347F24++;
+                open_define_chunks++;
                 return;
             case 5:
                 chunk_cpu_walk_strips_lit_bank1(define_chunk_strips[(s16)((word >> 8) & 0xFF)], kind, context);
-                lbl_80347F24--;
+                open_define_chunks--;
                 break;
             }
         } else if ((s16)code < 0x10) {
@@ -105,7 +105,7 @@ void chunk_cpu_walk_strips_lit_bank1(s16 *stream, u32 kind, void *context)
             bits = word;
             bits = (bits >> 8) & 0x2A;
             attr = bits;
-            lbl_80347EA0 = attr & 0x20;
+            strip_environment_mapped = attr & 0x20;
             alternate = attr & 2;
             /* Vertex-format update mode selected on the ignore-specular bit. Both arms
                choose mode 1 in this walker (the specular choice is made per strip below);

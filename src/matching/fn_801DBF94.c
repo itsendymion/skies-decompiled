@@ -3,7 +3,7 @@ typedef signed short s16;
 typedef unsigned int u32;
 typedef unsigned char u8;
 
-extern char lbl_802C4518[];
+extern char reset_poll_strings[];
 extern s32 default_warp_reset_request;
 extern s32 devkit_report_enabled;
 extern s32 card_write_in_progress;
@@ -16,8 +16,8 @@ extern u32 reset_combo_start_tick;
 extern volatile u32 reset_button_state;
 extern s32 frame_loop_running;
 extern s32 session_loop_running;
-extern const char lbl_8034BEBC[4];
-extern const char lbl_8034BEC0[7];
+extern const char reset_disc_ready_text[4];
+extern const char boot_source_name[7];
 extern void *pad_record_table[];
 
 extern s32 fn_8023D160(void);
@@ -30,7 +30,7 @@ extern void OSResetSystem(s32 reset, s32 reset_code, s32 force_menu);
 
 void system_poll_reset_and_disc(s32 reset)
 {
-    char *strings = lbl_802C4518;
+    char *strings = reset_poll_strings;
     s32 result = 0;
     s32 dvd_ready = fn_8023D160();
 
@@ -99,12 +99,12 @@ result_done:
         game_shut_down();
         if (devkit_report_enabled != 0) {
             const char *format = strings + 0x9C;
-            const char *message = lbl_8034BEBC;
+            const char *message = reset_disc_ready_text;
             if (dvd_ready == 0) {
                 message = strings + 0xB8;
             }
             OSReport(format, message);
-            OSReport(strings + 0xD4, lbl_8034BEC0, 0x6F8);
+            OSReport(strings + 0xD4, boot_source_name, 0x6F8);
         }
         OSResetSystem(1, 0, 0);
         for (;;) {

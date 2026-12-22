@@ -19,7 +19,7 @@ typedef struct ModelAnimBeginDescriptorDescriptor {
 } ModelAnimBeginDescriptorDescriptor;
 
 extern s32 anim_track_mode;
-extern s32 lbl_8034774C;
+extern s32 anim_track_alternate_keys;
 extern ModelAnimAdvanceTrackBaseState anim_track_state;
 extern s32 anim_node_cursor_kind;
 extern u32 *anim_kind4_node_cursor;
@@ -216,13 +216,13 @@ void model_anim_begin_descriptor(ModelAnimBeginDescriptorDescriptor *descriptor,
 
         anim_track_mode = (unsigned short)(descriptor->flags & ~0xC0);
         flags = descriptor->flags & 0xC0;
-        lbl_8034774C = ((-flags) & ~flags) >> 31;
+        anim_track_alternate_keys = ((-flags) & ~flags) >> 31;
         anim_track_selector = descriptor->selector;
         anim_track_state.base = descriptor->base;
         anim_track_state.count = descriptor->count;
     } else {
         anim_track_mode = 0;
-        lbl_8034774C = 0;
+        anim_track_alternate_keys = 0;
         anim_track_selector = 0;
     }
 

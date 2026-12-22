@@ -84,7 +84,7 @@ extern const f32 lbl_8034C564;
 extern const f32 lbl_8034C568;
 extern void *task_layer4;
 extern s32 main_mode;
-extern void *lbl_8034702C;
+extern void *ship_battle_model;
 extern u8 main_mode_states[];
 
 extern void window_effect_set_sprite_frame(WindowEffectDigitTaskInner *, const WindowEffectDigitTaskPair *,
@@ -244,7 +244,7 @@ void window_effect_digit_task(WindowEffectDigitTaskState *self)
         status_window_set_alpha_and_tint(&context, inner->field_40, inner->field_5E);
         phase = inner->field_48 - lbl_8034C568;
         if (main_mode == 6) {
-            if (lbl_8034702C != 0 && *(s32 *)(main_mode_states + 0x18) != 0x0f &&
+            if (ship_battle_model != 0 && *(s32 *)(main_mode_states + 0x18) != 0x0f &&
                 draw_context_push(&context) != 0) {
                 phase = screen_depth_map_range(phase);
                 sprite_draw_record(&inner->field_0C, 0, 0x22, phase);

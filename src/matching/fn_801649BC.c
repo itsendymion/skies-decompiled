@@ -71,7 +71,7 @@ typedef struct ScriptCmdAnimateVolumesEvent {
     f32 value_24;
 } ScriptCmdAnimateVolumesEvent;
 
-extern const Vec3 lbl_802B4310;
+extern const Vec3 script_picture_render_base;
 __declspec(section ".sdata2") extern const f32 lbl_8034AA80;
 __declspec(section ".sdata2") extern const f32 lbl_8034AA88;
 __declspec(section ".sdata2") extern const f32 lbl_8034AA98;
@@ -108,7 +108,7 @@ static inline void fn_801649BC_render(ScriptCmdAnimateVolumesOwner *owner, u16 f
     saved_rx = owner->rotation_44.x;
     saved_ry = owner->rotation_44.y;
     saved_rz = owner->rotation_44.z;
-    base = lbl_802B4310;
+    base = script_picture_render_base;
     render_matrix_push();
     light_bank1_to_view_space();
     light_bank2_to_view_space();

@@ -82,10 +82,10 @@ typedef struct GlobalState {
 extern Object *battle_piece_tasks[];
 extern SlotRecord battle_slots[];
 extern GlobalState battle_state;
-extern Task *lbl_80347394;
+extern Task *battle_debug_root;
 extern s16 battle_slot_wait_bits;
 extern const char battle_chara_file_format[];
-__declspec(section ".sdata2") extern const char lbl_8034884C[];
+__declspec(section ".sdata2") extern const char battle_character_read_files_ahead_format[];
 
 extern s32 battle_character_model_name_format(char *out, s16, s16);
 extern s32 battle_resource_node_name_exists(const char *);
@@ -131,7 +131,7 @@ void battle_command_call_chara_task(Task *task) {
             battle_character_model_name_format(payload->name_0A, payload->wait_20->value_18,
                         payload->wait_20->value_16);
         }
-        if (battle_resource_node_name_exists(payload->name_0A) != 0 || lbl_80347394 != 0) {
+        if (battle_resource_node_name_exists(payload->name_0A) != 0 || battle_debug_root != 0) {
             task->state_19 = 3;
         } else {
             task->state_19 = 12;
@@ -140,8 +140,8 @@ void battle_command_call_chara_task(Task *task) {
     }
     case 3:
         if (payload->progress_08 >= payload->wait_20->ready_14) {
-            if (lbl_80347394 != 0) {
-                ObjectState *state = ((Object *)lbl_80347394)->state_24;
+            if (battle_debug_root != 0) {
+                ObjectState *state = ((Object *)battle_debug_root)->state_24;
                 if (state->slot_22 < 8) {
                     battle_character_load_records(format + 0x54, payload->name_0A);
                     state->slot_22 = battle_table_first_null_slot();
@@ -170,7 +170,7 @@ void battle_command_call_chara_task(Task *task) {
         if (payload->progress_08 >= payload->wait_20->ready_14) {
             if (battle_piece_tasks[payload->slot_00] != 0) {
                 battle_resource_directory_prefix(scratch, payload->name_0A);
-                fn_8025CB24(name, lbl_8034884C, scratch, payload->name_0A);
+                fn_8025CB24(name, battle_character_read_files_ahead_format, scratch, payload->name_0A);
                 payload->operation_1C = file_request_queue_read(name);
                 task->state_19 = 7;
             } else {
@@ -253,7 +253,7 @@ void battle_command_call_chara_task(Task *task) {
             battle_match_dispatch_list_nodes(object, 0x1E, 0x28, battle_state.field_10,
                         battle_state.field_184);
         }
-        if (lbl_80347394 != 0) {
+        if (battle_debug_root != 0) {
             task->state_19 = 0xFA;
         } else {
             task->state_19 = 5;

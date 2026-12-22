@@ -24,9 +24,9 @@ typedef struct ShopLabelWindowTaskRecord {
     ShopLabelWindowTaskPayload28 *payload28;
 } ShopLabelWindowTaskRecord;
 
-extern char lbl_803082D0[];
-extern char lbl_802B6B0C[];
-__declspec(section ".sdata") extern void *lbl_80346810[];
+extern char menu_resource_root[];
+extern char shop_label_window_sprites[];
+__declspec(section ".sdata") extern void *shop_label_texts[];
 extern s32 reset_in_progress;
 extern const f32 lbl_8034B878;
 extern const f32 lbl_8034B890;
@@ -68,8 +68,8 @@ void shop_label_window_task(ShopLabelWindowTaskRecord *self) {
 
         panel_record_step(self->payload28);
         menu_sprites_draw_run(
-            lbl_803082D0 + 8,
-            lbl_802B6B0C,
+            menu_resource_root + 8,
+            shop_label_window_sprites,
             (void *)4,
             self->payload28->field_00,
             lbl_8034B878,
@@ -82,7 +82,7 @@ void shop_label_window_task(ShopLabelWindowTaskRecord *self) {
         text_style_set_colour(0xff201008);
         x = (s32)(lbl_8034B894 + self->payload28->field_04);
         y = (s32)(lbl_8034B898 + self->payload28->field_08);
-        text_queue_at_position(x, y, lbl_80346810[self->payload28->field_56]);
+        text_queue_at_position(x, y, shop_label_texts[self->payload28->field_56]);
         text_colour_stack_pop(1);
         text_style_set_depth(saved);
         break;

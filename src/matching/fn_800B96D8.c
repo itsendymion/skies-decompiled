@@ -143,7 +143,7 @@ typedef struct FrameGlobal {
 } FrameGlobal;
 
 extern FrameGlobal party_route;
-extern Vec3 lbl_802B127C;
+extern Vec3 countdown_emitter_circle_centre;
 extern f32 lbl_80348F70;
 extern f32 lbl_80348F78;
 extern f32 lbl_80348F88;
@@ -355,7 +355,7 @@ void countdown_child_emitter_task(Task *task)
                                 if (spread) {
                                     s32 random_angle = (s32)((s32)slots->random_14 *
                                         (lbl_80348F78 * (f32)(s32)game_rand()));
-                                    point_on_horizontal_circle(&slot->position_00, &lbl_802B127C,
+                                    point_on_horizontal_circle(&slot->position_00, &countdown_emitter_circle_centre,
                                                spread, random_angle);
                                     child_payload->direction_10 = (s32)(
                                         lbl_80348F88 * (-slots->random_14 -
@@ -367,7 +367,7 @@ void countdown_child_emitter_task(Task *task)
                             child->owner_24->position_38 = slot->position_00;
                             if (spread) {
                                 point_push_from_centre(&child->owner_24->position_38,
-                                           &lbl_802B127C,
+                                           &countdown_emitter_circle_centre,
                                            owner->scale_258 *
                                                (lbl_80348F78 * (f32)(s32)game_rand()),
                                            1);

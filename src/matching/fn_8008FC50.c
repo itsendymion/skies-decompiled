@@ -29,7 +29,7 @@ extern ManshipRecordLoadShip *manship_record_ships[0x40];
 extern s32 manship_record_new;
 extern s32 manship_record_count;
 extern ManshipRecordLoadField *player_actor;
-extern ManshipRecordLoadTable *lbl_80347468;
+extern ManshipRecordLoadTable *manship_records;
 
 extern s32 table_find_fixed_width(void *table, void *key, s32 count, s32 size);
 extern void fn_8025CB24(char *dst, const char *fmt, ...);
@@ -52,20 +52,20 @@ u8 *manship_record_load(ManshipRecordLoadShip *ship)
             break;
         }
     }
-    index = table_find_fixed_width(lbl_80347468, &ship->id_17A, 0x40, 2);
+    index = table_find_fixed_width(manship_records, &ship->id_17A, 0x40, 2);
     if (index == -1) {
         empty = 0;
-        index = table_find_fixed_width(lbl_80347468, &empty, 0x40, 2);
+        index = table_find_fixed_width(manship_records, &empty, 0x40, 2);
         if (index == -1) {
             fn_8025CB24(text, manship_load_message, (s32)player_actor->x_38, (s32)player_actor->z_40, ship->id_17A);
             debug_print_compiled_out(text);
             return 0;
         }
-        lbl_80347468->ids_00[index] = ship->id_17A;
+        manship_records->ids_00[index] = ship->id_17A;
         manship_record_new = 1;
         manship_record_count++;
     } else {
-        record = (u8 *)lbl_80347468 + (index * 0x2E + 0x80);
+        record = (u8 *)manship_records + (index * 0x2E + 0x80);
         for (i = 0; i < 0x2E; i++) {
             manship_record_state[manship_record_offsets[i]] = *record++;
         }

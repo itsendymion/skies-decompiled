@@ -34,7 +34,7 @@ extern ManshipRecordStoreOrReleaseShip *manship_record_ships[0x40];
 extern ManshipRecordStoreOrReleaseScene main_mode_states;
 extern s32 manship_record_count;
 extern ManshipRecordStoreOrReleaseField *player_actor;
-extern ManshipRecordStoreOrReleaseTable *lbl_80347468;
+extern ManshipRecordStoreOrReleaseTable *manship_records;
 
 extern s32 table_find_fixed_width(void *table, void *key, s32 count, s32 size);
 extern void fn_8025CB24(char *dst, const char *fmt, ...);
@@ -49,7 +49,7 @@ void manship_record_store_or_release(s16 id, u8 *source)
 
     key = id;
     if (main_mode_states.state_18 != 8) {
-        index = table_find_fixed_width(lbl_80347468, &key, 0x40, 2);
+        index = table_find_fixed_width(manship_records, &key, 0x40, 2);
         if (index == -1) {
             char text[0x34];
 
@@ -57,12 +57,12 @@ void manship_record_store_or_release(s16 id, u8 *source)
             debug_print_compiled_out(text);
             return;
         }
-        record = (u8 *)lbl_80347468 + (index * 0x2E + 0x80);
+        record = (u8 *)manship_records + (index * 0x2E + 0x80);
         for (i = 0; i < 0x2E; i++) {
             *record++ = source[manship_record_offsets[i]];
         }
     } else {
-        index = table_find_fixed_width(lbl_80347468, &key, 0x40, 2);
+        index = table_find_fixed_width(manship_records, &key, 0x40, 2);
         if (index == -1) {
             char text[0x34];
 
@@ -70,7 +70,7 @@ void manship_record_store_or_release(s16 id, u8 *source)
             debug_print_compiled_out(text);
             return;
         }
-        lbl_80347468->ids_00[index] = 0;
+        manship_records->ids_00[index] = 0;
         manship_record_count--;
     }
     for (i = 0; i < 0x40; i++) {

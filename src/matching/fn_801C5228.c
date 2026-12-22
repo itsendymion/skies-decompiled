@@ -18,7 +18,7 @@ typedef struct MenuResourceRootLoadRoot {
     void *resource_24;
 } MenuResourceRootLoadRoot;
 
-extern MenuResourceRootLoadRoot lbl_803082D0;
+extern MenuResourceRootLoadRoot menu_resource_root;
 extern void *default_texture_list;
 
 extern void *archive_load_whole(const char *path);
@@ -40,23 +40,23 @@ void menu_resource_root_load(void *descriptor) {
     int size;
     int total;
 
-    lbl_803082D0.resource_24 = archive_load_whole(descriptor);
-    size = archive_member_size(lbl_803082D0.resource_24, 4);
-    total = archive_total_size(lbl_803082D0.resource_24);
+    menu_resource_root.resource_24 = archive_load_whole(descriptor);
+    size = archive_member_size(menu_resource_root.resource_24, 4);
+    total = archive_total_size(menu_resource_root.resource_24);
     entry = arena_allocate_tracked(size);
-    descriptor_entry = archive_member_data(lbl_803082D0.resource_24, 4);
+    descriptor_entry = archive_member_data(menu_resource_root.resource_24, 4);
     words_copy_block(entry, descriptor_entry, size);
-    lbl_803082D0.resource_24 =
-        arena_allocate_or_move_list0(lbl_803082D0.resource_24, total - size);
-    lbl_803082D0.child_00 = model_load_register_textures(entry);
-    texture_cache_register_list(lbl_803082D0.child_00->data_04->field_20);
-    lbl_803082D0.field_08 = lbl_803082D0.child_00->data_04->field_20;
-    lbl_803082D0.field_0C = &default_texture_list;
+    menu_resource_root.resource_24 =
+        arena_allocate_or_move_list0(menu_resource_root.resource_24, total - size);
+    menu_resource_root.child_00 = model_load_register_textures(entry);
+    texture_cache_register_list(menu_resource_root.child_00->data_04->field_20);
+    menu_resource_root.field_08 = menu_resource_root.child_00->data_04->field_20;
+    menu_resource_root.field_0C = &default_texture_list;
 
     for (index = 0; index < 4; index++) {
-        lbl_803082D0.slots_14[index] = arena_allocate_tracked(0x14);
+        menu_resource_root.slots_14[index] = arena_allocate_tracked(0x14);
         slot_descriptor =
-            archive_member_data(lbl_803082D0.resource_24, index);
-        sprite_file_index(lbl_803082D0.slots_14[index], slot_descriptor);
+            archive_member_data(menu_resource_root.resource_24, index);
+        sprite_file_index(menu_resource_root.slots_14[index], slot_descriptor);
     }
 }

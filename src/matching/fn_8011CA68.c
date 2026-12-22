@@ -59,7 +59,7 @@ struct ScreenEffectSnapshotParamsData {
 
 extern float lbl_80349FB0;
 extern const float lbl_80349FB4;
-extern s16 lbl_802B31E8[];
+extern s16 snapshot_grid_sizes[];
 
 void screen_effect_snapshot_params(ScreenEffectSnapshotParamsOwner *owner, ScreenEffectSnapshotParamsData *data)
 {
@@ -98,11 +98,11 @@ void screen_effect_snapshot_params(ScreenEffectSnapshotParamsOwner *owner, Scree
     if ((s16)data->count_0C > 10) {
         data->count_0C = 10;
     }
-    data->count_0C = lbl_802B31E8[data->count_0C];
+    data->count_0C = snapshot_grid_sizes[data->count_0C];
     if (data->count_0E > 9) {
         data->count_0E = 9;
     }
-    data->count_0E = lbl_802B31E8[data->count_0E];
+    data->count_0E = snapshot_grid_sizes[data->count_0E];
     data->count_10 = (data->count_0C * data->count_0E) << 1;
     data->flags_00 = 0;
 

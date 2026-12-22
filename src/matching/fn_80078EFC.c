@@ -59,15 +59,15 @@ typedef struct BattleItemMenuTaskOwner {
 
 extern BattleItemMenuTaskSlot battle_command_records[];
 extern BattleItemMenuTaskRecord *battle_members[];
-extern BattleItemMenuTaskInput lbl_8030A6D4[];
+extern BattleItemMenuTaskInput pad_inputs[];
 extern u8 game_progress[];
 extern BattleItemMenuTaskItem item_records[];
 extern s8 battle_item_targets[4];
 extern s8 battle_item_target_flags[4];
 extern BattleItemMenuTaskOwner *battle_skill_menu;
 extern BattleItemMenuTaskOwner *battle_category_menu;
-extern s32 lbl_8034730C;
-extern BattleItemMenuTaskOwner *lbl_80347314;
+extern s32 battle_item_menu;
+extern BattleItemMenuTaskOwner *battle_skill_category_menu;
 extern s32 battle_party_left_to_act;
 extern s32 battle_previous_selected_slot;
 extern s32 battle_turn_slot;
@@ -151,7 +151,7 @@ static inline void finish(BattleItemMenuTaskTask *task)
     }
     battle_party_left_to_act = ok;
     task->flags_18 |= 0x40;
-    lbl_8034730C = 0;
+    battle_item_menu = 0;
 }
 
 void battle_item_menu_task(BattleItemMenuTaskTask *task)
@@ -175,11 +175,11 @@ void battle_item_menu_task(BattleItemMenuTaskTask *task)
     case 2:
         menu = task->menu_24;
         if (menu->count_00 > 1) {
-            if (lbl_8030A6D4[active_pad_index].buttons_0C & 8) {
+            if (pad_inputs[active_pad_index].buttons_0C & 8) {
                 menu->cursor_03--;
                 sound_effect_play(0, 1, 0);
             }
-            if (lbl_8030A6D4[active_pad_index].buttons_0C & 4) {
+            if (pad_inputs[active_pad_index].buttons_0C & 4) {
                 menu->cursor_03++;
                 sound_effect_play(0, 1, 0);
             }
@@ -191,11 +191,11 @@ void battle_item_menu_task(BattleItemMenuTaskTask *task)
             menu->cursor_03 = 0;
         }
         battle_previous_selected_slot = battle_item_targets[menu->cursor_03];
-        flags = lbl_8030A6D4[active_pad_index].flags_08;
+        flags = pad_inputs[active_pad_index].flags_08;
         if (flags & 0x100) {
             switch (kind) {
             case 1:
-                battle_menu_task_finish(lbl_80347314);
+                battle_menu_task_finish(battle_skill_category_menu);
                 break;
             case 5:
                 battle_menu_task_finish(battle_category_menu);
@@ -217,7 +217,7 @@ void battle_item_menu_task(BattleItemMenuTaskTask *task)
             switch (kind) {
             case 1:
                 refund(index);
-                lbl_80347314->state_19 = 2;
+                battle_skill_category_menu->state_19 = 2;
                 break;
             case 5:
                 refund(index);

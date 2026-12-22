@@ -22,7 +22,7 @@ typedef struct Owner {
     void *resource; Effect *effect;
 } Owner;
 struct Task { u8 pad00[0x19]; u8 state; u8 pad1A[10]; Owner *data; };
-extern const Vec3 lbl_802B0FDC;
+extern const Vec3 particle_burst_child_origin;
 extern const float lbl_80348E14;
 extern void particle_burst_child_task(void);
 extern Task *effect_child_spawn(Task *, void (*)(void), u16, Controller *);
@@ -65,7 +65,7 @@ void particle_burst_spawn_children(Owner *owner)
                 child = effect_child_spawn(emitter, particle_burst_child_task, owner->id, owner->controller);
                 child->data->effect = arena_allocate_counted_list0(1, 0x7C);
                 particle_burst_state_copy_jittered(effect, child->data->effect);
-                point = lbl_802B0FDC;
+                point = particle_burst_child_origin;
                 render_matrix_set_identity(matrix);
                 render_matrix_translate(matrix, owner->position.x, owner->position.y, owner->position.z);
                 render_matrix_rotate_zyx(matrix, owner->rotation.x, owner->rotation.y, owner->rotation.z);

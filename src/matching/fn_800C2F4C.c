@@ -16,7 +16,7 @@ typedef struct DiscoveryArchiveLoadResource {
     DiscoveryArchiveLoadResourceOwner *owner_04;
 } DiscoveryArchiveLoadResource;
 
-extern char lbl_802B13A0[];
+extern char discovery_archive_load_path[];
 extern void *discovery_sprites_1;
 extern void *discovery_sprites_0;
 extern DiscoveryArchiveLoadArchive *discovery_archive;
@@ -45,7 +45,7 @@ DiscoveryArchiveLoadArchive *discovery_archive_load(void) {
     s32 first;
     s32 end;
 
-    archive = archive_load_whole(lbl_802B13A0);
+    archive = archive_load_whole(discovery_archive_load_path);
     discovery_archive = archive;
 
     /* entry 2 size and total archive size */

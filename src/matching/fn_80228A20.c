@@ -9,8 +9,8 @@ typedef struct ModeStateArray {
 
 extern ModeStateArray main_mode_states;
 extern s32 lbl_80347818;
-extern s32 lbl_80347858;
-extern void (*lbl_802F91AC[])(void);
+extern s32 title_front_last_state;
+extern void (*title_front_states[])(void);
 
 extern void memory_card_service_channel(void);
 
@@ -21,11 +21,11 @@ void title_front_run_frame(void) {
         memory_card_service_channel();
     }
 
-    if (lbl_80347858 != main_mode_states.title_state_0c) {
+    if (title_front_last_state != main_mode_states.title_state_0c) {
         lbl_80347818 = 0;
     }
 
     state = main_mode_states.title_state_0c;
-    lbl_80347858 = state;
-    lbl_802F91AC[state]();
+    title_front_last_state = state;
+    title_front_states[state]();
 }

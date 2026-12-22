@@ -16,7 +16,7 @@ typedef struct Task {
     Payload *payload;
 } Task;
 extern Task *shop_screen_task;
-extern void *lbl_802EC04C[];
+extern void *shop_panel_texts[];
 extern const float lbl_8034B904,lbl_8034B9D8,lbl_8034B8F8,lbl_8034B9A0;
 extern s16 ship_slot_part_status(s16,s16);
 extern void shop_draw_ship_part_deltas(int,int,u16,u16);
@@ -68,7 +68,7 @@ void shop_draw_ship_cannon_rows(Task *task)
         if (label != -1) {
             text_queue_at_position((int)(lbl_8034B9A0 + p->x),
                         (int)(lbl_8034B9D8 + p->y + (float)(i * 25)),
-                        lbl_802EC04C[label]);
+                        shop_panel_texts[label]);
         }
     }
 }

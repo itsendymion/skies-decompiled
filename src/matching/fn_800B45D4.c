@@ -178,7 +178,7 @@ typedef struct Output {
     Node *current_ring_110;
 } Output;
 
-extern const MatrixWords lbl_802B1128;
+extern const MatrixWords radial_ring_transform;
 extern const f32 lbl_80348E70;
 extern const f32 lbl_80348E88;
 extern const f32 lbl_80348EE0;
@@ -393,7 +393,7 @@ void radial_ring_mesh_build(Owner *owner, Output *output) {
     render_matrix_pop();
 
     current = arena_allocate_counted_list0(1, 0x80);
-    current->transform_04 = lbl_802B1128;
+    current->transform_04 = radial_ring_transform;
     current->value_44 = 0.0f;
     base = current;
     last = base;

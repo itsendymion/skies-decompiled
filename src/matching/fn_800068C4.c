@@ -21,8 +21,8 @@ typedef union MotionKeysSplineF32Scale {
 } MotionKeysSplineF32Scale;
 
 extern MotionKeysSplineF32State motion_sampler_state;
-extern u32 lbl_80348020;
-extern u32 lbl_80348024;
+extern u32 spline_f32_key_scale_a;
+extern u32 spline_f32_key_scale_b;
 extern const f32 lbl_80348034;
 extern const f32 lbl_80348038;
 extern const f32 lbl_8034803C;
@@ -44,8 +44,8 @@ void motion_keys_spline_f32(MotionKeysSplineF32Key *keys, u32 index, u32 count, 
     f32 next_weight;
     f32 following_weight;
 
-    scales[0].word = lbl_80348020;
-    scales[1].word = lbl_80348024;
+    scales[0].word = spline_f32_key_scale_a;
+    scales[1].word = spline_f32_key_scale_b;
     previous = &keys[(index + count - 1) % count];
     next = &keys[(index + 1) % count];
     current = &keys[index];

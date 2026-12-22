@@ -19,7 +19,7 @@ typedef struct BattleMenuDispatchModeObject {
 extern s8 *battle_wheel_flags;
 extern BattleMenuDispatchModeRecord battle_command_records[];
 extern BattleMenuDispatchModeObject *command_ring_task;
-extern BattleMenuDispatchModeObject *lbl_80347314;
+extern BattleMenuDispatchModeObject *battle_skill_category_menu;
 extern BattleMenuDispatchModeObject *battle_refund_task;
 extern BattleMenuDispatchModeObject *battle_category_menu;
 extern BattleMenuDispatchModeObject *battle_skill_menu;
@@ -83,9 +83,9 @@ void battle_menu_dispatch_mode(s32 index) {
         }
         break;
     case 1:
-        if (lbl_80347314 == 0) {
+        if (battle_skill_category_menu == 0) {
             command_ring_task->field_19 = 4;
-            lbl_80347314 = task_set_task(command_ring_task, battle_skill_category_menu_task);
+            battle_skill_category_menu = task_set_task(command_ring_task, battle_skill_category_menu_task);
         }
         break;
     case 5:

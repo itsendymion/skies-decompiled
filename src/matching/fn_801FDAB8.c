@@ -23,7 +23,7 @@ typedef struct ScriptCmdWaitButtonController {
 } ScriptCmdWaitButtonController;
 
 extern const f32 lbl_8034C1E0;
-extern char lbl_802D4DC0[];
+extern char script_cmd_wait_button_message[];
 extern ScriptCmdWaitButtonController *pad_record_table[];
 extern void *arena_allocate_counted_list0(s32 kind, u32 size);
 extern void debug_print_compiled_out(const char *format, ...);
@@ -39,7 +39,7 @@ s32 script_cmd_wait_button(u32 flags, ScriptCmdWaitButtonState *state)
         s32 value;
 
         if (object == 0) {
-            debug_print_compiled_out(lbl_802D4DC0);
+            debug_print_compiled_out(script_cmd_wait_button_message);
         }
         state->object = object;
 

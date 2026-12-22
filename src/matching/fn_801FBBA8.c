@@ -36,8 +36,8 @@ typedef struct ScriptCmdPostType6Tag12Global {
 
 __declspec(section ".sdata2") extern const f32 lbl_8034C1A0;
 extern ScriptCmdPostType6Tag12Global field_script_state;
-extern char lbl_802D4B54[];
-extern char lbl_802D4B70[];
+extern char script_cmd_post_type6_tag12_message1[];
+extern char script_cmd_post_type6_tag12_message2[];
 
 extern f32 script_eval_expression(u8 **cursor);
 extern ScriptCmdPostType6Tag12Block *arena_allocate_counted_list0(s32 heap, u32 size);
@@ -58,7 +58,7 @@ s32 script_cmd_post_type6_tag12(u32 flags, ScriptCmdPostType6Tag12State *state)
         cursor = state->cursor_1C;
         block = arena_allocate_counted_list0(1, 0x44);
         if (block == 0) {
-            debug_print_compiled_out(lbl_802D4B54);
+            debug_print_compiled_out(script_cmd_post_type6_tag12_message1);
         }
         state->block_30 = block;
         cursor += 4;
@@ -100,7 +100,7 @@ s32 script_cmd_post_type6_tag12(u32 flags, ScriptCmdPostType6Tag12State *state)
                                           state->field_28, state->field_2C);
             state->field_10++;
             if (state->field_10 == 5) {
-                debug_print_compiled_out(lbl_802D4B70);
+                debug_print_compiled_out(script_cmd_post_type6_tag12_message2);
             }
         } else if (block->field_00 == 2) {
             return 0;

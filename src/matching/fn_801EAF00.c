@@ -24,7 +24,7 @@ typedef struct RouteObjectMessageTransitionGlobal {
 
 extern s32 field_puzzle_mode;
 extern RouteObjectMessageTransitionBlock *field_puzzle_message_block;
-extern const char lbl_802C4824[];
+extern const char puzzle_transition_text[];
 extern RouteObjectMessageTransitionGlobal field_script_state;
 
 extern void *sound_effect_play(s32 first, s32 enabled, s32 second);
@@ -41,7 +41,7 @@ void route_object_message_transition(RouteObjectMessageTransitionObject *object)
             sound_effect_play(4, 1, 11);
             field_puzzle_message_block = arena_allocate_counted_list0(1, 12);
             field_puzzle_message_block->field_00 = 0;
-            field_puzzle_message_block->field_08 = lbl_802C4824;
+            field_puzzle_message_block->field_08 = puzzle_transition_text;
             field_script_state.field_15C8 = 1;
             field_message_post(5, 0, 0, (u32)field_puzzle_message_block);
         }

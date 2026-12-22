@@ -19,8 +19,8 @@ typedef struct ModeStateArray {
 
 extern RouteWarpMenuState party_route;
 extern ModeStateArray main_mode_states;
-extern char lbl_802C4590[];
-extern char lbl_802C45A0[];
+extern char main_sound_bank_path1[];
+extern char main_sound_bank_path2[];
 extern u32 main_mode;
 extern s32 sound_initialised;
 extern s32 field_stage_requested;
@@ -49,9 +49,9 @@ void main_mode_dispatch(void) {
         break;
     case 2:
         sound_initialised = 1;
-        sound_bank_load_and_wait(lbl_802C4590);
+        sound_bank_load_and_wait(main_sound_bank_path1);
         fn_8026DEB8((s32)(fn_80237328() == 1));
-        sound_bank_load_and_wait(lbl_802C45A0);
+        sound_bank_load_and_wait(main_sound_bank_path2);
         if (field_stage_requested == 0) {
             party_route.previous_route_id_00 = 2;
             party_route.route_id_04 = 2;

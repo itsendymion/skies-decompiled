@@ -13,13 +13,13 @@ typedef struct ShipSelectorDescriptorInitType2Temp {
     u8 value_28E;
 } ShipSelectorDescriptorInitType2Temp;
 
-extern u16 lbl_8034A284;
-extern u32 lbl_8034A288;
-extern u16 lbl_8034A28C;
-extern u8 lbl_8034A28E;
-extern u32 lbl_8034A290;
-extern u16 lbl_8034A294;
-extern u8 lbl_8034A296;
+extern u16 ship_selector_type2_kinds;
+extern u32 ship_selector_type2_row0;
+extern u16 ship_selector_type2_row0_rest;
+extern u8 ship_selector_type2_row0_rest2;
+extern u32 ship_selector_type2_row1;
+extern u16 ship_selector_type2_row1_rest;
+extern u8 ship_selector_type2_row1_rest2;
 extern const f32 lbl_8034A35C;
 extern const f32 lbl_8034A360;
 extern const f32 lbl_8034A364;
@@ -32,13 +32,13 @@ int ship_selector_descriptor_init_type2(void *object)
     f32 value_35C = lbl_8034A35C;
     u8 *bytes = (u8 *)object;
 
-    value.value_284 = lbl_8034A284;
-    value.value_288 = lbl_8034A288;
-    value.value_28C = lbl_8034A28C;
-    value.value_28E = lbl_8034A28E;
-    value.value_290 = lbl_8034A290;
-    value.value_294 = lbl_8034A294;
-    value.value_296 = lbl_8034A296;
+    value.value_284 = ship_selector_type2_kinds;
+    value.value_288 = ship_selector_type2_row0;
+    value.value_28C = ship_selector_type2_row0_rest;
+    value.value_28E = ship_selector_type2_row0_rest2;
+    value.value_290 = ship_selector_type2_row1;
+    value.value_294 = ship_selector_type2_row1_rest;
+    value.value_296 = ship_selector_type2_row1_rest2;
 
     bytes[0x00] = ((u8 *)&value.value_284)[0];
     bytes[0x0E] = ((u8 *)&value.value_284)[1];

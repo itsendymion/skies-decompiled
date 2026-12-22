@@ -2,30 +2,30 @@ typedef signed int s32;
 
 typedef void (*Func)(void);
 
-extern s32 lbl_80347110;
-extern Func lbl_802EBBB4[];
-extern s32 lbl_8034713C;
-extern s32 lbl_80347140;
-extern char lbl_80347134;
+extern s32 field_menu_screen;
+extern Func field_menu_screen_handlers[];
+extern s32 rumble_sample_frames;
+extern s32 rumble_sample_pad;
+extern char rumble_sample_packet;
 
 void field_menu_draw_backdrop(void);
 void rumble_apply_packet(s32 arg0, void *arg1);
 void rumble_stop_and_clear(s32 arg0);
 
 /* Field-menu active state (field_menu_screen_task state 2): draws the backdrop, runs
- * the current screen handler from lbl_802EBBB4 and counts down a pending
- * packet sent to handle lbl_80347140, closing it when the count expires.
+ * the current screen handler from field_menu_screen_handlers and counts down a pending
+ * packet sent to handle rumble_sample_pad, closing it when the count expires.
  */
 void field_menu_active_state(void) {
     field_menu_draw_backdrop();
     /* 20 screen handlers + null terminator; index unchecked */
-    lbl_802EBBB4[lbl_80347110]();
+    field_menu_screen_handlers[field_menu_screen]();
 
-    if (lbl_8034713C != 0) {
-        rumble_apply_packet(lbl_80347140, &lbl_80347134);
-        lbl_8034713C--;
-        if (lbl_8034713C <= 0) {
-            rumble_stop_and_clear(lbl_80347140);
+    if (rumble_sample_frames != 0) {
+        rumble_apply_packet(rumble_sample_pad, &rumble_sample_packet);
+        rumble_sample_frames--;
+        if (rumble_sample_frames <= 0) {
+            rumble_stop_and_clear(rumble_sample_pad);
         }
     }
 }

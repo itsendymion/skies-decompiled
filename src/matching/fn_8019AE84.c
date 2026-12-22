@@ -55,14 +55,14 @@ typedef struct SequencePanelDrawGaugeRow {
 
 extern void *field_menu_sprites3;
 extern void *field_menu_sprites2;
-extern s32 lbl_80347120;
+extern s32 sequence_gauge_row_choice;
 extern s32 active_pad_index;
-extern SequencePanelDrawGaugeRow lbl_802EBB94[];
-extern SequencePanelDrawGaugeRecord lbl_803081CC[];
-extern s16 lbl_802EBC90[][8];
-extern s8 lbl_803467D8;
+extern SequencePanelDrawGaugeRow sequence_gauge_rows[];
+extern SequencePanelDrawGaugeRecord card_channel_records[];
+extern s16 sequence_gauge_offsets[][8];
+extern s8 sequence_panel_pulse_direction;
 extern const f32 lbl_8034B53C;
-extern f32 lbl_80347158;
+extern f32 sequence_panel_pulse;
 
 extern SequencePanelDrawGaugeHandle *sprite_file_find_group(void *table, s32 index);
 extern void sprite_group_draw_quads_state2_default(void *arg0, f32 value0, f32 value1, void *arg1, void *arg2, f32 value2, f32 value3, s32 mode);
@@ -98,20 +98,20 @@ void sequence_panel_draw_gauge(SequencePanelDrawGaugeTask *task)
         handles[3] = sprite_file_find_group(field_menu_sprites2, 0x69);
         break;
     }
-    sx = x + lbl_802EBC90[*state][0];
-    sy = y + lbl_802EBC90[*state][1];
+    sx = x + sequence_gauge_offsets[*state][0];
+    sy = y + sequence_gauge_offsets[*state][1];
     handles[0]->x_14 = sx;
     handles[0]->y_18 = sy;
-    sx = x + lbl_802EBC90[*state][2];
-    sy = y + lbl_802EBC90[*state][3];
+    sx = x + sequence_gauge_offsets[*state][2];
+    sy = y + sequence_gauge_offsets[*state][3];
     handles[1]->x_14 = sx;
     handles[1]->y_18 = sy;
-    if (lbl_80347120 == 0) {
-        row = lbl_802EBB94[active_pad_index].first;
+    if (sequence_gauge_row_choice == 0) {
+        row = sequence_gauge_rows[active_pad_index].first;
     } else {
-        row = lbl_802EBB94[active_pad_index].second;
+        row = sequence_gauge_rows[active_pad_index].second;
     }
-    record = &lbl_803081CC[row];
+    record = &card_channel_records[row];
     /* Empty then-arm: retail reuses the 0x30/0x28 conversion slots (frame 0x60). */
     if (record->total_10 == 0) {
     } else {
@@ -126,12 +126,12 @@ void sequence_panel_draw_gauge(SequencePanelDrawGaugeTask *task)
         color = 0xFFFF8000;
         break;
     case 9:
-        lbl_80347158 = 0.06666667f * (f32)lbl_803467D8 + lbl_80347158;
-        if (lbl_80347158 < 0.0f || 1.0 < lbl_80347158) {
-            lbl_803467D8 *= -1;
-            lbl_80347158 += 0.06666667f * (f32)lbl_803467D8;
+        sequence_panel_pulse = 0.06666667f * (f32)sequence_panel_pulse_direction + sequence_panel_pulse;
+        if (sequence_panel_pulse < 0.0f || 1.0 < sequence_panel_pulse) {
+            sequence_panel_pulse_direction *= -1;
+            sequence_panel_pulse += 0.06666667f * (f32)sequence_panel_pulse_direction;
         }
-        ratio = lbl_80347158;
+        ratio = sequence_panel_pulse;
         color = 0xFFFF80FF;
         break;
     default:
@@ -143,12 +143,12 @@ void sequence_panel_draw_gauge(SequencePanelDrawGaugeTask *task)
     handles[1]->inner_04->width_40 = width;
     handles[1]->inner_04->color_14 = color;
     handles[1]->inner_04->color_48 = color;
-    sx = x + lbl_802EBC90[*state][4];
-    sy = y + lbl_802EBC90[*state][5];
+    sx = x + sequence_gauge_offsets[*state][4];
+    sy = y + sequence_gauge_offsets[*state][5];
     handles[2]->x_14 = sx;
     handles[2]->y_18 = sy;
-    sx = x + lbl_802EBC90[*state][6];
-    sy = y + lbl_802EBC90[*state][7];
+    sx = x + sequence_gauge_offsets[*state][6];
+    sy = y + sequence_gauge_offsets[*state][7];
     handles[3]->x_14 = sx;
     handles[3]->y_18 = sy;
     for (i = 0; i < 4; i++) {

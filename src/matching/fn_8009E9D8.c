@@ -27,7 +27,7 @@ extern s32 pose_sample_rest_only;
 extern NinjaTreeFindNthNode *ninja_tree_found_node;
 extern u8 ninja_tree_node_matrix[];
 extern u8 ninja_tree_rotation_matrix[];
-extern u8 lbl_802B0EDC[];
+extern u8 found_node_origin[];
 
 extern void render_matrix_copy(s32 arg0, void *arg1);
 extern void render_matrix_push(void);
@@ -124,7 +124,7 @@ NinjaTreeFindNthNode *ninja_tree_find_nth(NinjaTreeFindNthNode *arg0, void *arg1
 
         if (ninja_tree_node_counter == arg2) {
             ninja_tree_found_node = arg0;
-            render_matrix_transform_point(ninja_tree_node_matrix, lbl_802B0EDC, arg3[0]);
+            render_matrix_transform_point(ninja_tree_node_matrix, found_node_origin, arg3[0]);
             matrix_rotation_angles_zyx(ninja_tree_rotation_matrix, arg3[1]);
         }
 

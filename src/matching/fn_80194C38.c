@@ -1,7 +1,7 @@
 typedef signed char s8;
 
-extern void* lbl_802F7298[];
+extern void* crew_help_texts[];
 
 void* crew_member_description(s8 index) {
-    return lbl_802F7298[index];
+    return crew_help_texts[index];
 }

@@ -42,11 +42,11 @@ typedef struct SaveDisplayDrawChoiceBoxRecord {
     SaveDisplayDrawChoiceBoxPayload28 *payload_28;
 } SaveDisplayDrawChoiceBoxRecord;
 
-extern char lbl_802B4A00[];
+extern char save_text_window_sprites[];
 typedef struct DrawChoice { void *resource; void *flags; } DrawChoice;
 extern int memory_card_probe_status(unsigned short selector);
 extern const f32 lbl_8034B790, lbl_8034B794;
-extern char lbl_803082D0[];
+extern char menu_resource_root[];
 
 extern void panel_record_step(SaveDisplayDrawChoiceBoxPayload28 *arg0);
 extern void panel_record_update_corners(SaveDisplayDrawChoiceBoxPayload28 *arg0);
@@ -70,7 +70,7 @@ void save_display_draw_choice_box(SaveDisplayDrawChoiceBoxRecord *self) {
     f32 x;
     f32 y;
     f32 saved;
-    char *resources = lbl_802B4A00;
+    char *resources = save_text_window_sprites;
     void *renderer;
     DrawChoice (*choices)[2];
     f32 *position;
@@ -89,7 +89,7 @@ void save_display_draw_choice_box(SaveDisplayDrawChoiceBoxRecord *self) {
 
         payload = self->payload_28;
         if (payload->width > lbl_8034B790) {
-            renderer = lbl_803082D0 + 8;
+            renderer = menu_resource_root + 8;
             menu_sprites_draw_run(renderer, resources + 0xA0, (void *)1, payload->field_00, 1.0f, 1.0f,
                         &payload->field_2c);
 

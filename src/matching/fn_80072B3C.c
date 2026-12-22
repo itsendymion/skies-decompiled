@@ -12,7 +12,7 @@ typedef struct BattleAnimationTrackApplyRecordAnim {
     u16 flags_0A;
 } BattleAnimationTrackApplyRecordAnim;
 
-extern const u8 lbl_80348A50;
+extern const u8 animation_record_magic;
 extern int fn_8025EF48(const u8 *left, const u8 *right, u32 count);
 extern void motion_sampler_select(BattleAnimationTrackApplyRecordAnim *anim, f32 frame);
 extern void motion_sampler_position_channel(void *out, u32 flag);
@@ -42,7 +42,7 @@ u32 battle_animation_track_apply_record(void *unused, f32 frame, BattleAnimation
         if (record == 0) {
             return 0;
         }
-        is_set = fn_8025EF48((const u8 *)record, &lbl_80348A50, 4);
+        is_set = fn_8025EF48((const u8 *)record, &animation_record_magic, 4);
         is_set = (u32)(-is_set | is_set) >> 31;
         if (!is_set) {
             return 0;
@@ -83,7 +83,7 @@ u32 battle_animation_track_apply_record(void *unused, f32 frame, BattleAnimation
         if (record == 0) {
             return 0;
         }
-        is_set = fn_8025EF48((const u8 *)record, &lbl_80348A50, 4);
+        is_set = fn_8025EF48((const u8 *)record, &animation_record_magic, 4);
         is_set = (u32)(-is_set | is_set) >> 31;
         if (!is_set) {
             return 0;

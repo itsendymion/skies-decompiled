@@ -33,8 +33,8 @@ typedef struct ScriptCmdTextChangeGlobal {
 } ScriptCmdTextChangeGlobal;
 
 __declspec(section ".sdata2") extern const f32 lbl_8034C1E0;
-extern char lbl_802D532C[];
-extern char lbl_802D5348[];
+extern char script_cmd_text_change_message1[];
+extern char script_cmd_text_change_message2[];
 extern ScriptCmdTextChangeGlobal field_script_state;
 
 extern f32 script_eval_expression(u8 **cursor);
@@ -82,7 +82,7 @@ s32 script_cmd_text_change(u32 flags, ScriptCmdTextChangeState *state)
 
         object = arena_allocate_counted_list0(1, 0x44);
         if (object == 0) {
-            debug_print_compiled_out(lbl_802D532C);
+            debug_print_compiled_out(script_cmd_text_change_message1);
         }
         state->object = object;
         object->state = 0;
@@ -100,7 +100,7 @@ s32 script_cmd_text_change(u32 flags, ScriptCmdTextChangeState *state)
                                         state->handle_arg2, state->handle_arg3);
             state->retry_count++;
             if (state->retry_count == 5) { /* logs once at the fifth failed post, keeps retrying */
-                debug_print_compiled_out(lbl_802D5348);
+                debug_print_compiled_out(script_cmd_text_change_message2);
             }
         } else if (object->state == 2) { /* receiver finished: record is removed */
             return 0;

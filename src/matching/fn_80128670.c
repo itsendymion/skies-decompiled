@@ -10,9 +10,9 @@ typedef struct ShipSelectorDescriptorInitMode2BTemp {
     u16 value_2E4;
 } ShipSelectorDescriptorInitMode2BTemp;
 
-extern u16 lbl_8034A2E4;
-extern u16 lbl_8034A2E8;
-extern u16 lbl_8034A2EC;
+extern u16 ship_selector_mode2_b_kinds;
+extern u16 ship_selector_mode2_b_row0;
+extern u16 ship_selector_mode2_b_row1;
 extern const f32 lbl_8034A35C;
 extern const f32 lbl_8034A360;
 extern const f32 lbl_8034A364;
@@ -23,9 +23,9 @@ int ship_selector_descriptor_init_mode2_b(void *object)
     ShipSelectorDescriptorInitMode2BTemp value;
     u8 *bytes = (u8 *)object;
 
-    value.value_2E4 = lbl_8034A2E4;
-    value.value_2E8 = lbl_8034A2E8;
-    value.value_2EC = lbl_8034A2EC;
+    value.value_2E4 = ship_selector_mode2_b_kinds;
+    value.value_2E8 = ship_selector_mode2_b_row0;
+    value.value_2EC = ship_selector_mode2_b_row1;
 
     bytes[0x00] = ((u8 *)&value.value_2E4)[0];
     bytes[0x0E] = ((u8 *)&value.value_2E4)[1];

@@ -68,7 +68,7 @@ typedef struct BattleCommandSeRequestTaskGlobals {
 
 extern BattleCommandSeRequestTaskGlobals battle_state;
 
-extern s32 battle_id_lookup_802de630(s32 sound);
+extern s32 battle_action_sound_id_at(s32 sound);
 extern s32 game_rand(void);
 extern s32 sound_effect_play(s32 priority, s8 index, s8 variant);
 extern void *battle_character_resolve_partner(BattleCommandSeRequestTaskOwner *owner);
@@ -110,20 +110,20 @@ void battle_command_se_request_task(BattleCommandSeRequestTaskTask *task)
         if (payload->frame_00 != payload->source_0C->start_1A) {
             break;
         }
-        variant = battle_id_lookup_802de630(payload->source_0C->sound_20);
+        variant = battle_action_sound_id_at(payload->source_0C->sound_20);
         source = payload->source_0C;
         switch (source->kind_18) {
         case 6:
             if (source->sound_20 != 0) {
-                choices[count] = battle_id_lookup_802de630(source->sound_20);
+                choices[count] = battle_action_sound_id_at(source->sound_20);
                 count++;
             }
             if (payload->source_0C->sound_24 != 0) {
-                choices[count] = battle_id_lookup_802de630(payload->source_0C->sound_24);
+                choices[count] = battle_action_sound_id_at(payload->source_0C->sound_24);
                 count++;
             }
             if (payload->source_0C->sound_26 != 0) {
-                choices[count] = battle_id_lookup_802de630(payload->source_0C->sound_26);
+                choices[count] = battle_action_sound_id_at(payload->source_0C->sound_26);
                 count++;
             }
             if (count != 0) {
@@ -164,7 +164,7 @@ void battle_command_se_request_task(BattleCommandSeRequestTaskTask *task)
             break;
         case 5:
             if (state->flags_F0 & 0x100000) {
-                variant = battle_id_lookup_802de630(source->sound_20);
+                variant = battle_action_sound_id_at(source->sound_20);
                 state->flags_F0 &= ~0x100000U;
                 source = payload->source_0C;
                 payload->handle_04 = sound_effect_play(source->priority_22, (s8)source->index_1E, (s8)variant);
@@ -174,7 +174,7 @@ void battle_command_se_request_task(BattleCommandSeRequestTaskTask *task)
         case 4:
             object = battle_character_resolve_partner(owner);
             if (battle_character_motion_matches_action(object, 0xB, -1) != 0 || battle_character_motion_matches_action(object, 0x20, -1) != 0) {
-                variant = battle_id_lookup_802de630(payload->source_0C->sound_20);
+                variant = battle_action_sound_id_at(payload->source_0C->sound_20);
                 source = payload->source_0C;
                 payload->handle_04 = sound_effect_play(source->priority_22, (s8)source->index_1E, (s8)variant);
                 task->state_19 = 0xFA;

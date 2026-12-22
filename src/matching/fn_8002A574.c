@@ -7,16 +7,16 @@ extern const float lbl_803484B0;
 extern void battle_character_exists_s8();
 extern const float lbl_803484D0;
 extern void battle_character_find_by_id_or_first();
-extern int lbl_80347394;
+extern int battle_debug_root;
 extern unsigned char battle_members[];
 extern int current_battle_phase;
 extern const float lbl_803484F8;
 extern void battle_name_label_place();
-extern int lbl_803484FC;
+extern int battle_status_step_zero_text;
 extern void fn_8025CB24();
-extern unsigned char lbl_80348500[3];
+extern unsigned char battle_status_step_format[3];
 extern void fn_802623AC();
-extern long long lbl_80346BB0;
+extern long long status_window_textures;
 extern void status_window_draw_layout();
 extern const float lbl_80348504;
 extern void battle_draw_slot_panels();
@@ -221,7 +221,7 @@ L_8002A800:
     lwz r3, 0x24(r3)
     lfs f0, 0x24(r3)
     stfs f0, 0x54(r31)
-    lwz r0, lbl_80347394
+    lwz r0, battle_debug_root
     cmplwi r0, 0x0
     bne L_8002A86C
     lha r0, 0x10(r31)
@@ -388,14 +388,14 @@ L_8002AA70:
     cmpwi r0, 0x0
     bne L_8002AA90
     addi r3, r31, 0x78
-    la r4, lbl_803484FC
+    la r4, battle_status_step_zero_text
     crclr 6
     bl fn_8025CB24
     b L_8002AAA4
 L_8002AA90:
     lwz r5, 0x14(r31)
     addi r3, r31, 0x78
-    la r4, lbl_80348500
+    la r4, battle_status_step_format
     crclr 6
     bl fn_8025CB24
 L_8002AAA4:
@@ -456,7 +456,7 @@ L_8002AB18:
 L_8002AB78:
     lwz r5, 0x14(r31)
     addi r3, r31, 0x78
-    la r4, lbl_80348500
+    la r4, battle_status_step_format
     crclr 6
     bl fn_8025CB24
     li r0, 0x3
@@ -483,7 +483,7 @@ L_8002AB78:
     b L_8002AC40
 L_8002ABE4:
     addi r3, r31, 0x78
-    la r4, lbl_803484FC
+    la r4, battle_status_step_zero_text
     crclr 6
     bl fn_8025CB24
     lwz r0, 0x4(r31)
@@ -688,7 +688,7 @@ L_8002AEDC:
     stw r0, 0x98(r31)
     lha r0, 0x72(r31)
     sth r0, 0x1ec(r31)
-    lwz r4, lbl_80346BB0
+    lwz r4, status_window_textures
     lha r5, 0x12(r31)
     bl status_window_draw_layout
     lha r0, 0x12(r31)

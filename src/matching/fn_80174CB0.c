@@ -2,7 +2,7 @@ typedef unsigned char u8;
 typedef signed char s8;
 
 extern void *field_menu_root;
-extern void *lbl_80347154;
+extern void *menu_pad_index;
 
 extern void three_slot_page_slide_member_window(s8 value, int mode);
 extern int field_menu_any_node_box_busy(void);
@@ -44,8 +44,8 @@ void three_slot_page_member_window_transition(void) {
         if (field_menu_any_node_box_busy() == 0) {
             three_slot_page_setup_stat_column();
             Fn80174CB0SetPhase(state, Fn80174CB0Phase(state) + 1);
-        } else if (menu_input_fires(lbl_80347154, 17) ||
-                   menu_input_fires(lbl_80347154, 16)) {
+        } else if (menu_input_fires(menu_pad_index, 17) ||
+                   menu_input_fires(menu_pad_index, 16)) {
             field_menu_release_node_boxes();
             three_slot_page_setup_stat_column();
             Fn80174CB0SetPhase(state, Fn80174CB0Phase(state) + 1);
@@ -58,8 +58,8 @@ void three_slot_page_member_window_transition(void) {
     case 3:
         if (field_menu_any_node_box_busy() == 0) {
             Fn80174CB0SetPhase(state, Fn80174CB0Phase(state) + 1);
-        } else if (menu_input_fires(lbl_80347154, 17) ||
-                   menu_input_fires(lbl_80347154, 16)) {
+        } else if (menu_input_fires(menu_pad_index, 17) ||
+                   menu_input_fires(menu_pad_index, 16)) {
             field_menu_release_node_boxes();
             Fn80174CB0SetPhase(state, Fn80174CB0Phase(state) + 1);
         }

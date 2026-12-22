@@ -114,7 +114,7 @@ extern ShopBuyMenuTaskController *pad_record_table[];
 extern u32 event_flag_bits[];
 extern ShopBuyMenuTaskRankEntry discovery_entries[];
 extern ShopBuyMenuTaskItemText item_texts[];
-extern u8 lbl_803473BE;
+extern u8 discovery_price_stage;
 extern ShopBuyMenuTaskGame game_progress;
 extern const f32 lbl_8034BAF8;
 extern const f32 lbl_8034BAFC;
@@ -164,7 +164,7 @@ static inline void fn_801BA9CC_set(u32 bit)
 
 static inline u8 fn_801BA9CC_level(void)
 {
-    return lbl_803473BE;
+    return discovery_price_stage;
 }
 
 static inline s32 fn_801BA9CC_rank(s16 id, u8 level)

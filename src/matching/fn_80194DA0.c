@@ -4,7 +4,7 @@ extern char script_byte_variables[];
 int flag_40f_test(signed char);
 
 /*
- * Five-slot availability table lbl_802E97C0 entry 1: true only when one of
+ * Five-slot availability table formation_slot_available entry 1: true only when one of
  * game flags 0x40F..0x424 is set, the ship slot byte is not 0..5, 7 or 12,
  * and party slot 0 holds member 0.
  */

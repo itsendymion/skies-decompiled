@@ -5,7 +5,7 @@ typedef unsigned char u8;
 typedef float f32;
 
 extern f32 lbl_8034AD88;
-extern void *lbl_802E8FD0[];
+extern void *menu_page_headings[];
 
 extern f32 text_style_get_depth(void);
 extern void text_colour_stack_push(void);
@@ -30,7 +30,7 @@ void party_panel_draw_mode_label(u8 *arg0)
     text_style_set_depth(lbl_8034AD88 + *(f32 *)(arg0 + 0x74));
 
     mode = *(s8 *)(sub + 1);
-    text = lbl_802E8FD0[(s32)mode];
+    text = menu_page_headings[(s32)mode];
     if (mode == 0x0E || mode == 0x0F) {
         x_offset = 0x5A;
         y_offset = 0x11;

@@ -100,7 +100,7 @@ extern s32 music_sequence_handle;
 extern s32 music_set_aside_handle;
 extern s32 sound_effect_last_this_frame;
 extern s32 sound_initialised;
-extern char lbl_802D6730[];
+extern char audio_system_start_path[];
 
 extern void fn_802420F4(void *buffer, u32 size);
 extern void fn_80243C04(void);
@@ -223,7 +223,7 @@ void audio_system_start(void)
     }
     sound_effect_last_this_frame = 0;
     sound_initialised = 1;
-    sound_track_load_stream(lbl_802D6730, 0);
+    sound_track_load_stream(audio_system_start_path, 0);
     while (sound_bank_complete_load() != 0) {
         if (disc_error_message_for_status() != -1) {
             disc_error_show_until_recovered();

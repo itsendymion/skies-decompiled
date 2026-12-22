@@ -71,8 +71,8 @@ typedef struct BattleCommandSysCamera2TaskBits {
 
 extern BattleCommandSysCamera2TaskGlobals battle_state;
 extern BattleCommandSysCamera2TaskBits battle_camera_globals;
-extern BattleCommandSysCamera2TaskGlobalObject *lbl_80347394;
-extern u32 lbl_803472F4;
+extern BattleCommandSysCamera2TaskGlobalObject *battle_debug_root;
+extern u32 battle_debug_flags;
 
 extern void battle_character_resolve_partner(BattleCommandSysCamera2TaskTarget *target);
 extern void battle_mld_add_reference(s32 value);
@@ -101,13 +101,13 @@ void battle_command_sys_camera2_task(BattleCommandSysCamera2TaskTask *task)
 
     switch (task->state_19) {
     case 0:
-        if ((lbl_80347394 != 0 &&
-             (lbl_80347394->inner_24->flags_3C & 0x80) != 0) ||
-            (lbl_803472F4 & 0x40000000) != 0) {
+        if ((battle_debug_root != 0 &&
+             (battle_debug_root->inner_24->flags_3C & 0x80) != 0) ||
+            (battle_debug_flags & 0x40000000) != 0) {
             task->state_19 = 3;
             return;
         }
-        if ((payload->source_B4->flags_10 & 0x80000000) != 0 && lbl_80347394 == 0) {
+        if ((payload->source_B4->flags_10 & 0x80000000) != 0 && battle_debug_root == 0) {
             battle_mld_add_reference(1);
         }
         task->state_19 = 2;
@@ -121,7 +121,7 @@ void battle_command_sys_camera2_task(BattleCommandSysCamera2TaskTask *task)
     case 2:
     state2:
         if (payload->count_70 >= payload->source_B4->value_14 &&
-            (payload->source_B4->flags_10 & 0x80000000) != 0 && lbl_80347394 == 0) {
+            (payload->source_B4->flags_10 & 0x80000000) != 0 && battle_debug_root == 0) {
             u32 flags = battle_camera_globals.flags_48;
             flags |= 0x40000000;
             battle_camera_globals.flags_48 = flags;
@@ -156,7 +156,7 @@ void battle_command_sys_camera2_task(BattleCommandSysCamera2TaskTask *task)
     case 0xFA:
         battle_effect_attachment_matrix_free(2, payload->target_78, payload->source_B4->value_64, payload->data_7C);
         battle_camera_release_body(1, payload);
-        if ((payload->source_B4->flags_10 & 0x80000000) != 0 && lbl_80347394 == 0) {
+        if ((payload->source_B4->flags_10 & 0x80000000) != 0 && battle_debug_root == 0) {
             battle_mld_file_id_release(1);
         }
         task->flags_18 |= 0x40;

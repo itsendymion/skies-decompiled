@@ -1,6 +1,6 @@
-extern unsigned int lbl_802B6810[];
+extern unsigned int card_menu_help_texts[];
 
-/* Sets the save-menu help window text to message lbl_802B6810[index]
+/* Sets the save-menu help window text to message card_menu_help_texts[index]
  * (entry 0 is null) when the help window exists.
  */
 void card_menu_set_help_text(void* object, unsigned char index) {
@@ -9,6 +9,6 @@ void card_menu_set_help_text(void* object, unsigned char index) {
 
     if (entry != 0) {
         void* output = *(void**)((unsigned char*)entry + 0x28);
-        *(unsigned int*)((unsigned char*)output + 0x4C) = lbl_802B6810[index];
+        *(unsigned int*)((unsigned char*)output + 0x4C) = card_menu_help_texts[index];
     }
 }

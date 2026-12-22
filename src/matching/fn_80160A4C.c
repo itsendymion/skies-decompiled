@@ -75,7 +75,7 @@ typedef struct ScriptCmdMoveTimedPathHeightQuery {
 extern const f32 lbl_8034AA98;
 extern const f32 lbl_8034AA9C;
 extern const f32 lbl_8034AAA8;
-extern const Vec3i lbl_802B4328;
+extern const Vec3i timed_path_rotation_step;
 
 extern s32 keyed_path_sample_eased(void *resource, Vec3f *position, f32 time, s32 mode);
 extern s32 ground_snap_point_surface_id(Vec3f *position);
@@ -219,7 +219,7 @@ s32 script_cmd_move_timed_path(ScriptCmdMoveTimedPathRoot *root, ScriptCmdMoveTi
             }
         }
 
-        rotation_step = lbl_802B4328;
+        rotation_step = timed_path_rotation_step;
         duration = (s32)track->samples_20[sample_index].duration_18;
         if (duration == 0) {
             duration = 1;

@@ -52,7 +52,7 @@ typedef struct ScriptCmdLoadRoutePathGlobal {
 } ScriptCmdLoadRoutePathGlobal;
 
 extern const f32 lbl_8034C1A0;
-extern char lbl_802D4838[];
+extern char script_transition_messages[];
 extern ScriptCmdLoadRoutePathGlobal field_script_state;
 extern ScriptCmdLoadRoutePathActor *player_actor;
 
@@ -88,7 +88,7 @@ s32 script_cmd_load_route_path(u32 flags, ScriptCmdLoadRoutePathState *state) {
     f32 saved_z;
 
     flag_bits = (u16)flags;
-    messages = lbl_802D4838;
+    messages = script_transition_messages;
 
     if (flags & 1) {
         cursor = (u8 *)state->cursor;

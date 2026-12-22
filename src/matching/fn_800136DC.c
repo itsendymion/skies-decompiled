@@ -91,8 +91,8 @@ typedef struct BattleCameraTargetTaskFlagRecord {
 
 extern BattleCameraTargetTaskGlobal battle_camera_globals;
 extern BattleCameraTargetTaskActor *battle_character_tasks[14];
-extern BattleCameraTargetTaskFlagRecord lbl_8030A6D4[4];
-extern void *lbl_80347394;
+extern BattleCameraTargetTaskFlagRecord pad_inputs[4];
+extern void *battle_debug_root;
 extern u32 current_battle_phase;
 extern s32 battle_mode_state;
 extern const f32 lbl_803481B8;
@@ -132,9 +132,9 @@ void battle_camera_target_task(BattleCameraTargetTaskObject *object)
         s8 i;
         object->lifecycle_19 = 1;
         for (i = 0; i < 4; i++) {
-            lbl_8030A6D4[i].flags_20 &= 0x7FFFFFFFU;
+            pad_inputs[i].flags_20 &= 0x7FFFFFFFU;
             if (i == 2) {
-                lbl_8030A6D4[i].flags_20 |= 0x80000000U;
+                pad_inputs[i].flags_20 |= 0x80000000U;
             }
         }
         break;
@@ -147,7 +147,7 @@ void battle_camera_target_task(BattleCameraTargetTaskObject *object)
             battle_camera_globals.flags_048 &= 0xEFFFFFFFU;
             battle_camera_globals.flags_048 |= 0x08000000U;
         } else {
-            if (lbl_80347394 != 0) {
+            if (battle_debug_root != 0) {
                 requested = -1;
             } else {
                 switch (current_battle_phase) {

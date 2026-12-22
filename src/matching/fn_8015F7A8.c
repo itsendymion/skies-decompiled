@@ -21,8 +21,8 @@ typedef struct VectorZero3 {
     f32 zero;
 } VectorZero3;
 
-extern Vec3 lbl_802B4334;
-extern Vec3 lbl_802B4340;
+extern Vec3 rotation_angles_axis_a;
+extern Vec3 rotation_angles_axis_b;
 extern f32 lbl_8034AA80;
 extern f32 lbl_8034AA84;
 
@@ -37,8 +37,8 @@ extern void vector_rotate_by_angles(Vec3 *in, Vec3 *out, s32 x, s32 y, s32 z);
 #pragma fp_contract on
 void matrix_to_rotation_angles(void *matrix_in, Rotation3 *out)
 {
-    Vec3 axis_a = lbl_802B4334;
-    Vec3 axis_b = lbl_802B4340;
+    Vec3 axis_a = rotation_angles_axis_a;
+    Vec3 axis_b = rotation_angles_axis_b;
     Vec3 tmp;
     Vec3 vec_a;
     Vec3 vec_b;

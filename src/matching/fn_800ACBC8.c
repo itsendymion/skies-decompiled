@@ -136,7 +136,7 @@ typedef struct Global {
 } Global;
 
 extern Global main_mode_states;
-extern Vec3 lbl_802B0FE8;
+extern Vec3 smoke_emitter_base;
 
 extern double __fabs(double value);
 extern void actor_script_state_create(Task *task);
@@ -322,7 +322,7 @@ void smoke_emitter_task(Task *task) {
                 child->value_20 = -200.0f;
                 if (owner->container_1C8->settings_10->optional_mode_050 == 1) {
                     f32 scale = owner->container_1C8->settings_10->scale_048;
-                    Vec3 base = lbl_802B0FE8;
+                    Vec3 base = smoke_emitter_base;
                     s32 angle = (s32)(360.0f *
                                       ((1.0f / 32768.0f) * (f32)game_rand()));
                     point_on_horizontal_circle(&spawn_slot->offset_00, &base, scale, angle);

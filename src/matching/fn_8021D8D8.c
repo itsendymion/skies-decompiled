@@ -22,7 +22,7 @@ typedef struct StatusWindowDrawNumberVertex {
     u32 color;
 } StatusWindowDrawNumberVertex;
 
-extern const u32 lbl_802D95A0[4];
+extern const u32 status_number_colors[4];
 extern const f32 lbl_8034C428;
 extern const f32 lbl_8034C490;
 extern const f32 lbl_8034C494;
@@ -62,10 +62,10 @@ void status_window_draw_number(StatusWindowDrawNumberResource *resource, f32 dep
     f32 y1;
     u32 color;
 
-    colors[0] = lbl_802D95A0[0];
-    colors[1] = lbl_802D95A0[1];
-    colors[2] = lbl_802D95A0[2];
-    colors[3] = lbl_802D95A0[3];
+    colors[0] = status_number_colors[0];
+    colors[1] = status_number_colors[1];
+    colors[2] = status_number_colors[2];
+    colors[3] = status_number_colors[3];
     divisor = 1;
     draw_context_init_default(&context);
     if (draw_context_push(&context) != 0) {

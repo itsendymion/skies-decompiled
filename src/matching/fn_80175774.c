@@ -53,7 +53,7 @@ extern Task *field_menu_root;
 extern Task *menu_screen_table[];
 extern Config menu_page_records;
 extern u8 game_progress[];
-extern int lbl_80347128;
+extern int equipment_changes_shown;
 extern const f32 lbl_8034AEC8;
 extern const f32 lbl_8034AECC;
 extern const f32 lbl_8034AED0;
@@ -87,7 +87,7 @@ void selection_screen_commit_row(void)
     switch (config->page + 1) {
     case 1:
         if (record->mode == 1) {
-            lbl_80347128 = 1;
+            equipment_changes_shown = 1;
             marker = (u8 *)menu_screen_table[0x1B4 / 4]->data + 8;
             panel_record_start_two_axis(marker, 6, 4, lbl_8034AEC8, lbl_8034AECC);
             panel_record_set_animation_state(marker, 10, 0);
@@ -97,7 +97,7 @@ void selection_screen_commit_row(void)
             record->mode = 6;
             field_menu_resolve_resource_slot(2);
         } else {
-            if (lbl_80347128 == 1) {
+            if (equipment_changes_shown == 1) {
                 entry->first = choice;
                 entry->value = selection_screen_commit_stub(record->value14);
                 party_refresh_summary();
@@ -110,7 +110,7 @@ void selection_screen_commit_row(void)
             panel_record_start_two_axis(marker, 6, -1, lbl_8034AED0, lbl_8034AECC);
             panel_record_set_animation_state(marker, 10, 0);
             record->mode = 6;
-            lbl_80347128 = 0;
+            equipment_changes_shown = 0;
         }
         break;
 

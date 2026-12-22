@@ -15,7 +15,7 @@ typedef struct ShipPartyMemberShowNameRow {
 } ShipPartyMemberShowNameRow;
 
 extern char *ship_part_descriptions[];
-extern char lbl_8034A690[2];
+extern char ship_blank_name_text[2];
 
 extern u8 *ship_party_record(void);
 extern void ship_name_caption_set_side(s8 flag);
@@ -45,7 +45,7 @@ void ship_party_member_show_name(ShipPartyMemberShowNameMember *member)
             text = ship_part_descriptions[index];
         }
         if (text == 0) {
-            text = lbl_8034A690;
+            text = ship_blank_name_text;
         }
         ship_name_caption_set_side(flag);
         ship_name_caption_set_text(text);

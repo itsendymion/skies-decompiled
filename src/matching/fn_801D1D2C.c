@@ -1,7 +1,7 @@
 typedef unsigned int u32;
 
 extern int devkit_report_enabled;
-extern char lbl_802C424C[];
+extern char video_fifo_message[];
 
 extern void* fn_8023F680(void);
 extern void fn_8024E020(void);
@@ -28,6 +28,6 @@ void video_reset_fifo_pointers(u32 arg0, u32 arg1) {
     GXSetGPFifo(current);
 
     if (devkit_report_enabled != 0) {
-        OSReport(lbl_802C424C, arg0, arg1);
+        OSReport(video_fifo_message, arg0, arg1);
     }
 }

@@ -31,7 +31,7 @@ extern void *framebuffer_1;
 extern void *framebuffer_0;
 extern GXRenderModeObj *video_render_mode;
 extern s32 devkit_report_enabled;
-extern const char lbl_802C42B0[];
+extern const char video_restart_message[];
 
 extern void *fn_8023F680(void);
 extern void *fn_8024CC24(void);
@@ -123,6 +123,6 @@ void video_restart_gx(void) {
     GXWGFifo.u32 = 0x84400;
 
     if (devkit_report_enabled != 0) {
-        OSReport(lbl_802C42B0);
+        OSReport(video_restart_message);
     }
 }

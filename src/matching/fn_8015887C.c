@@ -28,8 +28,8 @@ typedef struct ShipGaugeWindowRunObject {
     ShipGaugeWindowRunPayload *payload;
 } ShipGaugeWindowRunObject;
 
-extern void *lbl_8034702C;
-extern void *lbl_80347034;
+extern void *ship_battle_model;
+extern void *ship_gauge_textures;
 extern double lbl_8034A938;
 extern const float lbl_8034A944;
 extern const float lbl_8034A948;
@@ -46,7 +46,7 @@ void ship_gauge_window_run(ShipGaugeWindowRunObject *object)
     ShipGaugeWindowRunPayload *payload = object->payload;
     int has_resource = 1;
 
-    if (lbl_8034702C == 0) {
+    if (ship_battle_model == 0) {
         has_resource = 0;
     }
 
@@ -80,7 +80,7 @@ void ship_gauge_window_run(ShipGaugeWindowRunObject *object)
         if (has_resource != 0) {
             payload->field_98 = payload->field_74;
             payload->field_1EC = payload->field_72;
-            status_window_draw_layout(payload, lbl_80347034, payload->field_12);
+            status_window_draw_layout(payload, ship_gauge_textures, payload->field_12);
             ship_gauge_window_draw_portraits(payload);
         }
     }

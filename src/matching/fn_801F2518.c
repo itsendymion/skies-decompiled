@@ -55,7 +55,7 @@ extern u8 game_progress[];
 extern const InventoryQuerySpecialArtsEntry magic_records[];
 extern u32 magic_descriptions[];
 extern InventoryQuerySpecialArtsTable *growth_tables;
-extern const char lbl_8034C138[8];
+extern const char special_art_unlearned_name[8];
 
 extern void game_qsort(void *base, u32 count, u32 size, s32 (*compare)(const void *, const void *));
 extern s32 inventory_query_compare_priority(const void *a, const void *b);
@@ -127,7 +127,7 @@ void inventory_query_special_arts(InventoryQuerySpecialArtsMenu *menu)
                 menu->results_10[count].metadata_10 = magic_descriptions[i];
             } else if (menu->category_04 == 0) {
                 menu->results_10[count].enabled_00 = 0;
-                menu->results_10[count].name_0C = lbl_8034C138;
+                menu->results_10[count].name_0C = special_art_unlearned_name;
                 menu->results_10[count].metadata_10 = magic_descriptions[i];
             }
             count++;

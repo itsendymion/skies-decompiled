@@ -10,11 +10,11 @@ typedef struct CallbackCursor {
 } CallbackCursor;
 
 extern u8 menu_screen_table[];
-extern Fn80184F68Callback lbl_802E97C0[5];
-extern int lbl_80347110;
-extern int lbl_80347124;
+extern Fn80184F68Callback formation_slot_available[5];
+extern int field_menu_screen;
+extern int formation_mode;
 extern const float lbl_8034B220;
-extern void *lbl_80347154;
+extern void *menu_pad_index;
 
 extern void field_menu_release_node_boxes_and_modes(void);
 extern int flags_ac8_count_set(void);
@@ -41,7 +41,7 @@ int formation_screen_run_transitions(void)
 
         field_menu_release_node_boxes_and_modes();
         cursor.index = 0;
-        cursor.callback = lbl_802E97C0;
+        cursor.callback = formation_slot_available;
         cursor.entry = (u8 **)menu_screen_table;
         for (; cursor.index < 4;
              cursor.index++, cursor.callback++, cursor.entry++) {
@@ -52,7 +52,7 @@ int formation_screen_run_transitions(void)
         *(float *)(*(u8 **)(*(u8 **)(menu_screen_table + 0x7C) + 0x24) + 0x74) =
             lbl_8034B220;
         *(u32 *)(*(u8 **)(*(u8 **)(menu_screen_table + 0x88) + 0x24)) = 1;
-        lbl_80347124 = flags_ac8_count_set();
+        formation_mode = flags_ac8_count_set();
         formation_screen_refresh_options();
         formation_screen_reset_rows();
         formation_screen_place_rows_alternate();
@@ -62,8 +62,8 @@ int formation_screen_run_transitions(void)
     case 2:
         if (field_menu_any_node_box_busy() == 0) {
             *(u32 *)(global + 0x2FC) = 3;
-        } else if (menu_input_fires(lbl_80347154, 2) != 0 ||
-                   menu_input_fires(lbl_80347154, 1) != 0) {
+        } else if (menu_input_fires(menu_pad_index, 2) != 0 ||
+                   menu_input_fires(menu_pad_index, 1) != 0) {
             field_menu_release_node_boxes();
             *(u32 *)(global + 0x2FC) = 3;
         }
@@ -89,8 +89,8 @@ int formation_screen_run_transitions(void)
     case 0x12:
         if (field_menu_any_node_box_busy() == 0) {
             formation_screen_open_choice();
-        } else if (menu_input_fires(lbl_80347154, 2) != 0 ||
-                   menu_input_fires(lbl_80347154, 1) != 0) {
+        } else if (menu_input_fires(menu_pad_index, 2) != 0 ||
+                   menu_input_fires(menu_pad_index, 1) != 0) {
             field_menu_release_node_boxes();
             formation_screen_open_choice();
         }
@@ -102,13 +102,13 @@ int formation_screen_run_transitions(void)
     case 0x13:
         if (field_menu_any_node_box_busy() == 0) {
             *(u32 *)(menu_screen_table + 0x2F8) = 0;
-            lbl_80347110 = 1;
+            field_menu_screen = 1;
             field_menu_select_screen_record(1);
-        } else if (menu_input_fires(lbl_80347154, 2) != 0 ||
-                   menu_input_fires(lbl_80347154, 1) != 0) {
+        } else if (menu_input_fires(menu_pad_index, 2) != 0 ||
+                   menu_input_fires(menu_pad_index, 1) != 0) {
             field_menu_release_node_boxes();
             *(u32 *)(menu_screen_table + 0x2F8) = 0;
-            lbl_80347110 = 1;
+            field_menu_screen = 1;
             field_menu_select_screen_record(1);
         }
         break;

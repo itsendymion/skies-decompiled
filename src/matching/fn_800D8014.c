@@ -29,8 +29,8 @@ typedef struct ShipMenuResetForModeInputRow {
 extern s8 script_byte_variables[];
 extern ShipMenuResetForModeInputRow pad_button_hold_frames[];
 extern s32 active_pad_index;
-extern char lbl_802B15BC[];
-extern char lbl_802B15CC[];
+extern char ship_menu_reset_for_mode_message1[];
+extern char ship_menu_reset_for_mode_message2[];
 extern const f32 lbl_80349534;
 extern const f32 lbl_80349544;
 extern const f32 lbl_80349554;
@@ -49,7 +49,7 @@ void ship_menu_reset_for_mode(ShipMenuResetForModeState *state)
     switch (mode) {
     case 0:
         if (field_ship_has_bridge_script() == 0) {
-            debug_print_compiled_out(lbl_802B15BC, script_byte_variables[6], mode);
+            debug_print_compiled_out(ship_menu_reset_for_mode_message1, script_byte_variables[6], mode);
         }
         state->enabled_0C[0] = state->enabled_0C[1] = state->enabled_0C[2] = 1;
         state->mode_02 = 3;
@@ -62,7 +62,7 @@ void ship_menu_reset_for_mode(ShipMenuResetForModeState *state)
         break;
     case 2:
         if (field_ship_has_bridge_script() == 0) {
-            debug_print_compiled_out(lbl_802B15BC, script_byte_variables[6], mode);
+            debug_print_compiled_out(ship_menu_reset_for_mode_message1, script_byte_variables[6], mode);
         }
         state->enabled_0C[0] = 0;
         state->enabled_0C[1] = 1;
@@ -70,7 +70,7 @@ void ship_menu_reset_for_mode(ShipMenuResetForModeState *state)
         state->mode_02 = 1;
         break;
     default:
-        debug_print_compiled_out(lbl_802B15CC, mode);
+        debug_print_compiled_out(ship_menu_reset_for_mode_message2, mode);
         break;
     }
 

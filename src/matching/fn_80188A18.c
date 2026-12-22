@@ -1,7 +1,7 @@
 extern int field_menu_root;
 extern unsigned char menu_page_records[];
 extern void command_list_entry_fill();
-extern const float lbl_803467B8[2];
+extern const float command_list_depth_offset[2];
 extern void text_style_get_depth();
 extern void text_style_set_depth();
 extern const double lbl_8034B310;
@@ -16,7 +16,7 @@ extern void weapon_wielder_element_colour();
 extern void field_menu_classify_ship_item();
 extern void sprite_group_draw_quads_state2_default();
 extern void text_queue_at_position();
-extern int lbl_8034B330;
+extern int command_list_draw_items_number_format;
 extern void text_add_debug_line();
 extern void text_colour_stack_pop();
 
@@ -81,7 +81,7 @@ L_80188ACC:
     psq_st f30, 0x8(r1), 1, 5
     lha r23, 0x8(r1)
     lfs f30, 0x74(r29)
-    lfs f0, lbl_803467B8
+    lfs f0, command_list_depth_offset
     fadds f28, f30, f0
     bl text_style_get_depth
     fmr f0, f1
@@ -580,7 +580,7 @@ L_8018913C:
 L_801891A4:
     extsh r3, r26
     extsh r4, r28
-    la r5, lbl_8034B330
+    la r5, command_list_draw_items_number_format
     crclr 6
     bl text_add_debug_line
 L_801891B8:

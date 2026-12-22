@@ -9,7 +9,7 @@ typedef struct ModeStateArray {
 } ModeStateArray;
 
 extern ModeStateArray main_mode_states;
-extern s32 lbl_80347848;
+extern s32 title_startup_result;
 
 extern s32 startup_sequence_result(void);
 extern void main_mode_enter(s32 arg0);
@@ -20,7 +20,7 @@ extern void task_run_scheduler_pass(void);
  * result switches to main mode 6 via state 18. */
 void title_front_state17_wait_startup(void) {
     s32 result = startup_sequence_result();
-    lbl_80347848 = result;
+    title_startup_result = result;
 
     if (result != -1) {
         if (result == 1) {

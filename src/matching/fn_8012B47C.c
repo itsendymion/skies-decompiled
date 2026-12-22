@@ -84,8 +84,8 @@ extern const f32 lbl_8034A3F8;
 extern const f32 lbl_8034A3FC;
 extern const f32 lbl_8034A400;
 extern const f32 lbl_8034A404;
-extern const char lbl_8034A408;
-extern const char lbl_8034A40C;
+extern const char ship_status_gauge_draw_text;
+extern const char ship_status_gauge_draw_number_format;
 
 extern DrawResource *sprite_file_find_group(void *, int);
 extern int ship_command_wheel_get_entry6_variant(void);
@@ -252,8 +252,8 @@ void ship_status_gauge_draw(void) {
     old_scale = text_style_get_depth();
     text_style_set_depth(coordinate);
     text_style_set_scales(lbl_8034A3BC, lbl_8034A3BC);
-    text_queue_at_position(0x45, 0x28, &lbl_8034A408);
-    text_add_debug_line(0x51, 0x28, &lbl_8034A40C,
+    text_queue_at_position(0x45, 0x28, &ship_status_gauge_draw_text);
+    text_add_debug_line(0x51, 0x28, &ship_status_gauge_draw_number_format,
                 (int)ship_status_gauge->inner->field_24);
     text_style_set_depth(old_scale);
 }

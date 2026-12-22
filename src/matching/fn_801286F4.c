@@ -23,10 +23,10 @@ typedef union Row10 {
 } Row10;
 
 extern Row10 ship_selector_row_template;
-extern u32 lbl_8034A2BC, lbl_8034A2C4, lbl_8034A2CC;
-extern u32 lbl_8034A2D4, lbl_8034A2D8, lbl_8034A2DC, lbl_8034A2E0;
-extern u8 lbl_8034A2C0;
-extern u16 lbl_8034A2C8, lbl_8034A2D0;
+extern u32 ship_selector_five_row_kinds, ship_selector_five_row1, ship_selector_five_row2;
+extern u32 ship_selector_five_row3, ship_selector_five_row3_rest, ship_selector_five_row4, ship_selector_five_row4_rest;
+extern u8 ship_selector_five_row_last_kind;
+extern u16 ship_selector_five_row1_rest, ship_selector_five_row2_rest;
 extern const f32 lbl_8034A35C, lbl_8034A360, lbl_8034A364, lbl_8034A368;
 
 typedef struct OutputRow {
@@ -47,19 +47,19 @@ u8 ship_selector_config_init_five_rows(void *object)
     u8 *bytes = (u8 *)object;
     OutputRow *rows = (OutputRow *)object;
 
-    kinds.packed.word = lbl_8034A2BC;
-    kinds.packed.last = lbl_8034A2C0;
+    kinds.packed.word = ship_selector_five_row_kinds;
+    kinds.packed.last = ship_selector_five_row_last_kind;
     row0.packed.words[0] = ship_selector_row_template.packed.words[0];
     row0.packed.words[1] = ship_selector_row_template.packed.words[1];
     row0.packed.last = ship_selector_row_template.packed.last;
-    row1.packed.word = lbl_8034A2C4;
-    row1.packed.last = lbl_8034A2C8;
-    row2.packed.word = lbl_8034A2CC;
-    row2.packed.last = lbl_8034A2D0;
-    row3.words[0] = lbl_8034A2D4;
-    row3.words[1] = lbl_8034A2D8;
-    row4.words[0] = lbl_8034A2DC;
-    row4.words[1] = lbl_8034A2E0;
+    row1.packed.word = ship_selector_five_row1;
+    row1.packed.last = ship_selector_five_row1_rest;
+    row2.packed.word = ship_selector_five_row2;
+    row2.packed.last = ship_selector_five_row2_rest;
+    row3.words[0] = ship_selector_five_row3;
+    row3.words[1] = ship_selector_five_row3_rest;
+    row4.words[0] = ship_selector_five_row4;
+    row4.words[1] = ship_selector_five_row4_rest;
     for (i = 0; i < 5; i++) {
         rows[i].kind = kinds.bytes[i];
     }

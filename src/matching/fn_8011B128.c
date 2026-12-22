@@ -12,7 +12,7 @@ typedef struct VaList {
 extern int fn_8025CC04(char *string, const char *format, void *arguments);
 extern char *fn_8025EDDC(char *string, const char *delimiters);
 extern char *strchr(const char *string, int character);
-__declspec(section ".sdata") extern const char lbl_80349F30[];
+__declspec(section ".sdata") extern const char debug_line_separators[];
 
 int debug_format_lines(int arg0, const char *format, ...)
 {
@@ -27,7 +27,7 @@ int debug_format_lines(int arg0, const char *format, ...)
             char *line;
             char *carriage_return;
 
-            line = fn_8025EDDC(buffer, lbl_80349F30);
+            line = fn_8025EDDC(buffer, debug_line_separators);
             carriage_return = strchr(line, '\r');
             if (carriage_return != 0) {
                 *carriage_return = '\0';
@@ -40,7 +40,7 @@ int debug_format_lines(int arg0, const char *format, ...)
                 *carriage_return = '\0';
             }
         scan_next_line:
-            line = fn_8025EDDC(0, lbl_80349F30);
+            line = fn_8025EDDC(0, debug_line_separators);
             if (line != 0) {
                 goto scan_line;
             }

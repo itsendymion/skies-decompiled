@@ -88,7 +88,7 @@ extern f32 lbl_80349C64;
 extern f32 lbl_80349C68;
 extern f32 lbl_80349C6C;
 extern f32 lbl_80349C70;
-extern char lbl_802B3058[];
+extern char fld_moon2_message[];
 
 extern void debug_print_compiled_out(char* format, ...);
 extern void texture_cache_register_list(void* model);
@@ -140,7 +140,7 @@ void fld_moon2_task(FldMoon2TaskRouteTask* task) {
     case 0:
         /* Needs 7 option values: logs "fldMoon2 Option Num Error". */
         if (option->option_00 < 7) {
-            debug_print_compiled_out(lbl_802B3058);
+            debug_print_compiled_out(fld_moon2_message);
         }
         texture_cache_register_list(route->group_1C8->model_20);
         effect_quad_init(render);

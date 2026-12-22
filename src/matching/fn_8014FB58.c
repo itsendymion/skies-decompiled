@@ -12,7 +12,7 @@ extern s32 ship_round_phase;
 extern s32 ship_rule_turn;
 extern u8 *ship_channel_flags;
 extern s8 *ship_lane_table;
-extern s32 lbl_803472B8;
+extern s32 ship_view_side;
 
 s32 ship_side_status_bits(ShipSideStatusBitsSelf *self, s32 mode) {
     s16 index;
@@ -26,7 +26,7 @@ s32 ship_side_status_bits(ShipSideStatusBitsSelf *self, s32 mode) {
         + (ship_round_phase << 1);
     second = ship_lane_table + index * 0x211A4
         + ship_round_phase * 0x8468 + 0x8454;
-    side = lbl_803472B8;
+    side = ship_view_side;
     if (index != 0) {
         side ^= 1;
     }

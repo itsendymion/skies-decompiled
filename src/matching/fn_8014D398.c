@@ -96,7 +96,7 @@ typedef struct ShipActorFollowLeaderAnimatedTaskSelf {
 
 __declspec(section ".sdata2") extern const f32 lbl_8034A75C;
 __declspec(section ".sdata2") extern const f32 lbl_8034A760;
-__declspec(section ".sdata2") extern const char lbl_8034A740[];
+__declspec(section ".sdata2") extern const char ship_leader_object_name[];
 
 extern char ship_missing_resource_message[], ship_leader_mismatch_message[];
 
@@ -152,7 +152,7 @@ void ship_actor_follow_leader_animated_task(ShipActorFollowLeaderAnimatedTaskSel
         work->object = context->resource_1e8->data->object_23c;
         if (work->object == 0 ||
             (work->object != 0 &&
-             fn_8025EF88((char *)work->object, lbl_8034A740) != 0)) {
+             fn_8025EF88((char *)work->object, ship_leader_object_name) != 0)) {
             debug_print_compiled_out(ship_leader_mismatch_message, context->id_17a,
                         context->resource_1e8->data->id);
         }

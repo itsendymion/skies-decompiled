@@ -1,9 +1,9 @@
-extern char lbl_802ACFA0[];
+extern char battle_character_name_strings[];
 
 extern int fn_8025EF88(const char *left, const char *right);
 
 int battle_name_classify_six_pairs(const char *value) {
-    char *table = lbl_802ACFA0;
+    char *table = battle_character_name_strings;
 
     if (fn_8025EF88(value, table + 0x30) == 0 ||
         fn_8025EF88(value, table + 0x3C) == 0) {

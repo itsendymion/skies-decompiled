@@ -6,7 +6,7 @@ extern s32 battle_results_music_request;
 extern u8* battle_results_state;
 extern s32 battle_results_run_state;
 extern s32 battle_results_done;
-extern char lbl_802B1B20[];
+extern char battle_results_sprite_path[];
 
 void battle_results_layout(void);
 void battle_results_step(void);
@@ -31,7 +31,7 @@ void battle_results_run_frame(void) {
         case 0xFE:
             battle_results_layout();
             /* Load "/field/HRS_BEND.BIN"; +0x160C marks it loaded. */
-            sprite_file_load_by_path(battle_results_state + 0x15F8, lbl_802B1B20);
+            sprite_file_load_by_path(battle_results_state + 0x15F8, battle_results_sprite_path);
             *(s32*)(battle_results_state + 0x160C) = 1;
             battle_results_run_state = 1;
             music_stop_if_track(4);

@@ -59,7 +59,7 @@ typedef struct ShipStopFindAheadInput {
     Vec3s32 *rotation_20;
 } ShipStopFindAheadInput;
 
-extern u8 lbl_802B30F0[];
+extern u8 field_scripts_constants[];
 extern const u8 ship_hull_points[];
 extern const f32 lbl_80349D40;
 extern const f32 lbl_80349D44;
@@ -98,7 +98,7 @@ ShipStopFindAheadResource *ship_stop_find_ahead(ShipStopFindAheadState *state,
     s32 rotation = angle;
     s32 kind = mode;
 
-    position = *(const Vec3f *)lbl_802B30F0;
+    position = *(const Vec3f *)field_scripts_constants;
     resource = collision_list_new_box(ship_hull_points);
     resource->field_10 = 0x8000;
     resource->field_12 = 0x2F;

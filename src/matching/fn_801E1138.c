@@ -19,8 +19,8 @@ extern int arena_heap;
 extern int arena_fallback_heap_active;
 extern int arena_fallback_taken;
 extern u32 arena_byte_total;
-__declspec(section ".sdata2") extern const char lbl_8034BF60[];
-__declspec(section ".sdata2") extern const char lbl_8034BF68[];
+__declspec(section ".sdata2") extern const char arena_allocated_mark[];
+__declspec(section ".sdata2") extern const char arena_resized_mark[];
 
 extern void *heap_shrink_allocation(int allocator, void *allocation, u32 size);
 extern void *heap_allocate_zeroed(int allocator, u32 size);
@@ -95,7 +95,7 @@ void *arena_resize_tracked(ArenaResizeTrackedArenaNode **head, void *value, u32 
             }
             node = allocation;
         }
-        fn_8025F0DC(node->state_1D, lbl_8034BF60, 3);
+        fn_8025F0DC(node->state_1D, arena_allocated_mark, 3);
         if (arena_fallback_taken == 1) {
             arena_fallback_taken = 0;
         } else {
@@ -133,7 +133,7 @@ void *arena_resize_tracked(ArenaResizeTrackedArenaNode **head, void *value, u32 
     if ((int)old->allocator_1F == 1) {
         heap_current_index = arena_heap;
     }
-    fn_8025F0DC(old->state_1D, lbl_8034BF68, 2);
+    fn_8025F0DC(old->state_1D, arena_resized_mark, 2);
     heap_free(current_heap(), old);
     heap_current_index = saved_allocator;
     return node->value_00;

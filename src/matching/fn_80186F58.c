@@ -62,7 +62,7 @@ typedef enum ItemPanelDrawBool {
 extern void *field_menu_sprites2;
 extern void *field_menu_sprites3;
 extern Member game_progress[];
-extern char lbl_802EBB20[];
+extern char menu_empty_name[];
 
 extern f32 text_style_get_depth(void);
 extern void text_style_set_depth(f32 value);
@@ -173,7 +173,7 @@ void item_panel_draw(Payload *payload)
     icon->sprite_04->frame_14 = -1;
 
     if (state->entry_08->owner_04 == -1) {
-        text_queue_at_position(x + 0x32, y + 6, lbl_802EBB20);
+        text_queue_at_position(x + 0x32, y + 6, menu_empty_name);
     } else {
         text_queue_at_position(x + 0x32, y + 6, state->entry_08->name_08);
     }

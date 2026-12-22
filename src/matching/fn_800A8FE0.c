@@ -130,9 +130,9 @@ typedef struct Smoke2ChildParticleTaskTask {
 } Smoke2ChildParticleTaskTask;
 
 typedef struct Vec2 { f32 x, y; } Vec2;
-extern const char lbl_802B10FC[];
+extern const char smoke2_child_particle_message[];
 extern const f32 lbl_80348DE8, lbl_80348DEC, lbl_80348E3C;
-extern Vec3 lbl_802B103C;
+extern Vec3 smoke2_child_origin;
 extern void fade_layer_object_shown(Smoke2ChildParticleTaskParent *);
 extern void slot_list_clear_slot(void *, u16);
 extern void *model_chunk_skip_known_header(void *);
@@ -248,7 +248,7 @@ void smoke2_child_particle_task(Smoke2ChildParticleTaskTask *task)
                 if (texture < (u32)object->model_100->resource_04) {
                     render_texture_bind_current_list((void *)texture);
                 } else {
-                    debug_print_compiled_out(lbl_802B10FC, texture);
+                    debug_print_compiled_out(smoke2_child_particle_message, texture);
                 }
             } else {
                 render_texture_bind_current_list(0);
@@ -296,7 +296,7 @@ void smoke2_child_particle_task(Smoke2ChildParticleTaskTask *task)
             }
         }
 
-        origin = lbl_802B103C;
+        origin = smoke2_child_origin;
         work->offset_0C.y = work->velocity_24 * angle_cosine_16bit((s32)(lbl_80348E18 * (f32)work->phase_44)) + work->offset_0C.y;
         point_push_from_origin(&work->offset_0C, &origin, work->velocity_24 * angle_sine_16bit((s32)(lbl_80348E18 * (f32)work->phase_44)));
         work->velocity_24 += work->acceleration_2C;

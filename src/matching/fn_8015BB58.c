@@ -32,11 +32,11 @@ typedef struct ShipCutInTimelineStepEntry {
 extern ShipCutInTimelineStepTimeline *ship_route_entry;
 extern ShipCutInTimelineStepSide *ship_side_aux_blocks[2];
 extern ShipCutInTimelineStepEntry ship_side_entries[2];
-extern s32 lbl_80347288;
+extern s32 ship_round_running;
 extern s32 ship_cut_in_started;
-extern s32 lbl_80347044;
-extern s32 lbl_80347040;
-extern s32 lbl_8034703C;
+extern s32 ship_crew_hit_applied;
+extern s32 ship_name_rows_shown;
+extern s32 ship_name_rows_revealed;
 extern s32 ship_party_side_index;
 extern s32 ship_enemy_side_index;
 extern f32 ship_battle_clock_rate;
@@ -84,15 +84,15 @@ s32 ship_cut_in_timeline_step(s32 frame)
         if (frame == ship_route_entry->start_08) {
             phase = 1;
         }
-        if (lbl_80347288 == 1 && ship_cut_in_started == 0) {
+        if (ship_round_running == 1 && ship_cut_in_started == 0) {
             ship_battle_setup_sides();
             ship_cut_in_started = 1;
             ship_battle_start_hook_empty();
         }
     } else if (frame >= ship_route_entry->intro_0C && frame < ship_route_entry->first_10) {
-        lbl_80347044 = 0;
-        lbl_80347040 = 0;
-        lbl_8034703C = 0;
+        ship_crew_hit_applied = 0;
+        ship_name_rows_shown = 0;
+        ship_name_rows_revealed = 0;
         if (frame == ship_route_entry->intro_0C) {
             phase = 2;
         }
@@ -100,17 +100,17 @@ s32 ship_cut_in_timeline_step(s32 frame)
         if (frame >= ship_route_entry->first_10 && frame < ship_route_entry->first_10 + 60 && message_window_is_showing() != 1) {
             if (any_slot_active(ship_side_aux_blocks[1]) == 1 || (event_flag_bits[0x3A] & 1) ||
                 frame >= ship_route_entry->first_10 + 30) {
-                lbl_8034703C = 1;
+                ship_name_rows_revealed = 1;
             }
-            ship_list_refresh_name_rows(1, ship_party_side_index, &ship_side_entries[0], lbl_8034703C);
-            lbl_80347040 = 1;
-        } else if (lbl_80347040 == 1) {
+            ship_list_refresh_name_rows(1, ship_party_side_index, &ship_side_entries[0], ship_name_rows_revealed);
+            ship_name_rows_shown = 1;
+        } else if (ship_name_rows_shown == 1) {
             ship_list_refresh_name_rows(0, ship_party_side_index, &ship_side_entries[0], 0);
-            lbl_80347040 = 0;
+            ship_name_rows_shown = 0;
         }
         if ((((f32)frame >= (f32)ship_route_entry->middle_14 - ship_battle_clock_rate - lbl_8034AA0C && ship_side_entries[0].busy_0C != 0) ||
              any_slot_active(ship_side_aux_blocks[0]) == 1 || (event_flag_bits[0x3A] & 1)) &&
-            lbl_80347044 == 0) {
+            ship_crew_hit_applied == 0) {
             event_flag_bits[0x3A] &= 0xFFFFFFFE;
             if (ship_party_side_index == 0) {
                 script_byte_variables[0x109] = 6;
@@ -118,7 +118,7 @@ s32 ship_cut_in_timeline_step(s32 frame)
                 script_byte_variables[0x109] = 5;
             }
             ship_crew_subtract_hit(ship_party_side_index);
-            lbl_80347044 = 1;
+            ship_crew_hit_applied = 1;
         }
         if (frame == ship_route_entry->first_10) {
             ship_side_apply_amount_and_status(ship_party_side_index);
@@ -131,9 +131,9 @@ s32 ship_cut_in_timeline_step(s32 frame)
             ship_display_slot_hide(0);
             ship_display_slot_hide(1);
         }
-        lbl_80347044 = 0;
-        lbl_80347040 = 0;
-        lbl_8034703C = 0;
+        ship_crew_hit_applied = 0;
+        ship_name_rows_shown = 0;
+        ship_name_rows_revealed = 0;
         if (frame == ship_route_entry->middle_14) {
             phase = 4;
         }
@@ -142,18 +142,18 @@ s32 ship_cut_in_timeline_step(s32 frame)
         if (frame >= ship_route_entry->second_18 && frame < ship_route_entry->second_18 + 60 && message_window_is_showing() != 1) {
             if (any_slot_active(ship_side_aux_blocks[1]) == 1 || (event_flag_bits[0x3A] & 1) ||
                 frame >= ship_route_entry->second_18 + 30) {
-                lbl_8034703C = 1;
+                ship_name_rows_revealed = 1;
             }
-            ship_list_refresh_name_rows(1, ship_enemy_side_index, &ship_side_entries[1], lbl_8034703C);
-            lbl_80347040 = 1;
-        } else if (lbl_80347040 == 1) {
+            ship_list_refresh_name_rows(1, ship_enemy_side_index, &ship_side_entries[1], ship_name_rows_revealed);
+            ship_name_rows_shown = 1;
+        } else if (ship_name_rows_shown == 1) {
             ship_list_refresh_name_rows(0, ship_enemy_side_index, &ship_side_entries[1], 0);
-            lbl_80347040 = 0;
+            ship_name_rows_shown = 0;
         }
         if ((((f32)frame >= (f32)(ship_route_entry->start_08 + ship_route_entry->length_04) - lbl_8034AA0C - ship_battle_clock_rate &&
               ship_side_entries[1].busy_0C != 0) ||
              any_slot_active(ship_side_aux_blocks[1]) == 1 || (event_flag_bits[0x3A] & 1)) &&
-            lbl_80347044 == 0) {
+            ship_crew_hit_applied == 0) {
             event_flag_bits[0x3A] &= 0xFFFFFFFE;
             if (ship_enemy_side_index == 0) {
                 script_byte_variables[0x109] = 6;
@@ -161,7 +161,7 @@ s32 ship_cut_in_timeline_step(s32 frame)
                 script_byte_variables[0x109] = 5;
             }
             ship_crew_subtract_hit(ship_enemy_side_index);
-            lbl_80347044 = 1;
+            ship_crew_hit_applied = 1;
         }
         if (frame == ship_route_entry->second_18) {
             ship_side_apply_amount_and_status(ship_enemy_side_index);

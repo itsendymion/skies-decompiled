@@ -27,7 +27,7 @@ typedef struct TextureEntry {
 typedef struct Resource {
     TextureEntry *entries;
 } Resource;
-extern u8 lbl_80308270[];
+extern u8 menu_sprite_output[];
 extern const f32 lbl_8034BBD4;
 extern int render_texture_select_list(void *);
 extern int render_texture_bind_by_key(void *);
@@ -45,7 +45,7 @@ int menu_sprites_draw_models_at(List *list, Resource *resource, u32 flags, f32 x
     Model *model;
     if (list != 0) {
         render_texture_select_list(resource);
-        output = lbl_80308270;
+        output = menu_sprite_output;
         for (i = 0; (u32)i < list->count; i++) {
             model = &list->models[i];
             old_color = model->color;

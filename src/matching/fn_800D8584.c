@@ -119,7 +119,7 @@ extern f32 view_near;
 extern f32 fog_near;
 extern f32 fog_far;
 extern unsigned int event_flag_bits[];
-extern const char lbl_802B15E0[];
+extern const char faded_sorted_scripted_actor_message[];
 
 extern void texcoord_scroll_tree(void *object, s32 x, s32 z);
 extern void route_task_release(ProximityEventObjectTaskTask *task);
@@ -163,7 +163,7 @@ void proximity_event_object_task(ProximityEventObjectTaskTask *task) {
     switch (task->state_19) {
     case 0:
         if (route->controller_1C8->data_10->id_00 != 0x11) {
-            debug_print_compiled_out(lbl_802B15E0);
+            debug_print_compiled_out(faded_sorted_scripted_actor_message);
         }
         if (route->object_100 != 0) {
             texture_cache_register_list(route->object_100);

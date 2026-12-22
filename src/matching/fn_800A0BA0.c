@@ -48,7 +48,7 @@ extern void render_matrix_copy_current_out(void *matrix);
 extern void render_matrix_clear_translation(void *matrix);
 extern void render_matrix_pop(void);
 extern void matrix_rotation_angles_zyx(s32 matrix, void *output);
-extern const u32 lbl_802B0EAC[];
+extern const u32 effect_emitter_pose_origin[];
 
 void effect_emitter_pose_resolve(EffectEmitterPoseResolveRecord *state, void *matrix) {
     EffectEmitterPoseResolveDescriptor *descriptor;
@@ -78,7 +78,7 @@ void effect_emitter_pose_resolve(EffectEmitterPoseResolveRecord *state, void *ma
             render_matrix_current_rotate_euler(&record->rotation, 1);
             render_matrix_current_translate(&record->position_2);
             render_matrix_current_rotate_euler(&record->rotation_2, 0);
-            render_matrix_transform_point(0, lbl_802B0EAC, source);
+            render_matrix_transform_point(0, effect_emitter_pose_origin, source);
             matrix_rotation_angles_zyx(0, transformed);
         } else {
             render_matrix_current_translate(&record->position);

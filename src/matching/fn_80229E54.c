@@ -137,14 +137,14 @@ typedef struct Scene {
     s32 mode_0C;
 } Scene;
 
-extern TitleState *lbl_8034784C;
+extern TitleState *title_screen_root;
 extern Scene main_mode_states;
 extern u32 title_stream_handle;
-extern s32 lbl_8034783C;
-extern u32 lbl_80347840;
+extern s32 title_music_failed;
+extern u32 title_stream_milliseconds;
 extern u32 title_stream_start_tick;
 /* Title presets (writable .data): four targets plus a zoom per cycle step. */
-extern f32 lbl_802F915C[4][5];
+extern f32 title_day_night_keys[4][5];
 extern const f32 lbl_8034C640;
 extern const f32 lbl_8034C654;
 extern const f32 lbl_8034C66C;
@@ -207,7 +207,7 @@ void title_screen_setup(void)
     s32 i;
 
     controller_store_flag_word(0);
-    lbl_80347840 = 0;
+    title_stream_milliseconds = 0;
     title_stream_start_tick = OSGetTick();
     fade_restart_with_idle_dimmer();
     fade_clear_now();
@@ -215,79 +215,79 @@ void title_screen_setup(void)
     fade_start_from_black(lbl_8034C654);
     task_run_scheduler_pass();
 
-    lbl_8034784C = arena_allocate_tracked(sizeof(TitleState));
-    lbl_8034784C->field_02 = 0;
-    memset(&lbl_8034784C->cycle_F4, 0, sizeof(TitleCycle));
-    lbl_8034784C->table_358 = model_file_load_and_relocate("/title/title0.mld");
+    title_screen_root = arena_allocate_tracked(sizeof(TitleState));
+    title_screen_root->field_02 = 0;
+    memset(&title_screen_root->cycle_F4, 0, sizeof(TitleCycle));
+    title_screen_root->table_358 = model_file_load_and_relocate("/title/title0.mld");
     for (i = 0; i < 5; i++) {
-        texture_cache_register_list(lbl_8034784C->table_358->entries_04[i].holder_14->model_04->textures_08);
+        texture_cache_register_list(title_screen_root->table_358->entries_04[i].holder_14->model_04->textures_08);
     }
 
-    memset(&lbl_8034784C->scene_3C, 0, sizeof(TitleScene));
-    memset(&lbl_8034784C->cycle_F4, 0, sizeof(TitleCycle));
-    memset(&lbl_8034784C->animation_128, 0, sizeof(TitleAnimation));
+    memset(&title_screen_root->scene_3C, 0, sizeof(TitleScene));
+    memset(&title_screen_root->cycle_F4, 0, sizeof(TitleCycle));
+    memset(&title_screen_root->animation_128, 0, sizeof(TitleAnimation));
 
-    lbl_8034784C->scene_3C.placements_04[0].position_0C.z = lbl_8034C66C;
-    lbl_8034784C->scene_3C.placements_04[1].position_0C.z = lbl_8034C670;
-    lbl_8034784C->scene_3C.placements_04[2].position_0C.z = lbl_8034C674;
-    lbl_8034784C->page_38 = 1;
-    if (lbl_8034784C->page_38 < 0 || lbl_8034784C->page_38 > 4) {
-        lbl_8034784C->page_38 = 1;
+    title_screen_root->scene_3C.placements_04[0].position_0C.z = lbl_8034C66C;
+    title_screen_root->scene_3C.placements_04[1].position_0C.z = lbl_8034C670;
+    title_screen_root->scene_3C.placements_04[2].position_0C.z = lbl_8034C674;
+    title_screen_root->page_38 = 1;
+    if (title_screen_root->page_38 < 0 || title_screen_root->page_38 > 4) {
+        title_screen_root->page_38 = 1;
     }
 
-    lbl_8034784C->cycle_F4.selected_02 = 0;
-    lbl_8034784C->cycle_F4.current_04 = 4;
-    lbl_8034784C->cycle_F4.next_05 = 1;
-    lbl_8034784C->cycle_F4.progress_0C = lbl_8034C688;
-    lbl_8034784C->cycle_F4.field_14 = 0;
-    lbl_8034784C->cycle_F4.field_18 = 0;
+    title_screen_root->cycle_F4.selected_02 = 0;
+    title_screen_root->cycle_F4.current_04 = 4;
+    title_screen_root->cycle_F4.next_05 = 1;
+    title_screen_root->cycle_F4.progress_0C = lbl_8034C688;
+    title_screen_root->cycle_F4.field_14 = 0;
+    title_screen_root->cycle_F4.field_18 = 0;
 
-    tweens = &lbl_8034784C->animation_128.tweens;
+    tweens = &title_screen_root->animation_128.tweens;
     stepped_values_start_four(&tweens->vector, 1, 0, lbl_8034C640, 0.0f, 0.0f, 0.0f,
-                lbl_802F915C[0][0], lbl_802F915C[0][1],
-                lbl_802F915C[0][2], lbl_802F915C[0][3]);
+                title_day_night_keys[0][0], title_day_night_keys[0][1],
+                title_day_night_keys[0][2], title_day_night_keys[0][3]);
     stepped_values_advance_four(&tweens->vector);
-    lbl_8034784C->lift_D8 = tweens->vector.current[0];
-    lbl_8034784C->target_DC.x = tweens->vector.current[1];
-    lbl_8034784C->target_DC.y = tweens->vector.current[2];
-    lbl_8034784C->target_DC.z = tweens->vector.current[3];
-    lbl_8034784C->scale_E8.x = lbl_8034C640;
-    lbl_8034784C->scale_E8.y = lbl_8034C640;
-    lbl_8034784C->scale_E8.z = lbl_8034C640;
-    stepped_values_start_one(&tweens->scalar, 1, 0, lbl_8034C640, lbl_802F915C[0][4]);
+    title_screen_root->lift_D8 = tweens->vector.current[0];
+    title_screen_root->target_DC.x = tweens->vector.current[1];
+    title_screen_root->target_DC.y = tweens->vector.current[2];
+    title_screen_root->target_DC.z = tweens->vector.current[3];
+    title_screen_root->scale_E8.x = lbl_8034C640;
+    title_screen_root->scale_E8.y = lbl_8034C640;
+    title_screen_root->scale_E8.z = lbl_8034C640;
+    stepped_values_start_one(&tweens->scalar, 1, 0, lbl_8034C640, title_day_night_keys[0][4]);
     stepped_values_advance_four(&tweens->scalar);
-    lbl_8034784C->zoom_D4 = tweens->scalar.current;
+    title_screen_root->zoom_D4 = tweens->scalar.current;
 
-    lbl_8034784C->eye_C8.x = 0.0f;
-    lbl_8034784C->eye_C8.y = 0.0f;
-    lbl_8034784C->eye_C8.z = lbl_8034C640;
-    lbl_8034784C->field_08 = lbl_8034C640;
-    lbl_8034784C->field_0C = 1;
-    lbl_8034784C->field_10 = lbl_8034C640;
-    lbl_8034784C->field_14 = 0;
-    lbl_8034784C->field_34 = 0.0f;
-    lbl_8034784C->kind_18 = -1;
-    lbl_8034784C->cycle_F4.flags_1C = 0xFF;
-    lbl_8034784C->cycle_F4.flags_1C &= ~2;
-    lbl_8034784C->cycle_F4.timer_06 = 0;
-    lbl_8034784C->cycle_F4.mode_00 = 0;
+    title_screen_root->eye_C8.x = 0.0f;
+    title_screen_root->eye_C8.y = 0.0f;
+    title_screen_root->eye_C8.z = lbl_8034C640;
+    title_screen_root->field_08 = lbl_8034C640;
+    title_screen_root->field_0C = 1;
+    title_screen_root->field_10 = lbl_8034C640;
+    title_screen_root->field_14 = 0;
+    title_screen_root->field_34 = 0.0f;
+    title_screen_root->kind_18 = -1;
+    title_screen_root->cycle_F4.flags_1C = 0xFF;
+    title_screen_root->cycle_F4.flags_1C &= ~2;
+    title_screen_root->cycle_F4.timer_06 = 0;
+    title_screen_root->cycle_F4.mode_00 = 0;
 
-    stepped_values_start_one(&lbl_8034784C->animation_128.slots[0], 60, 180, 0.0f, lbl_8034C640);
-    stepped_values_start_one(&lbl_8034784C->animation_128.slots[1], 60, 300, 0.0f, lbl_8034C640);
-    stepped_values_start_one(&lbl_8034784C->animation_128.slots[2], 60, 360, 0.0f, lbl_8034C640);
-    stepped_values_start_one(&lbl_8034784C->animation_128.slots[3], 60, 300, 0.0f, lbl_8034C640);
-    stepped_values_start_one(&lbl_8034784C->animation_128.slots[4], 60, 300, 0.0f, lbl_8034C640);
+    stepped_values_start_one(&title_screen_root->animation_128.slots[0], 60, 180, 0.0f, lbl_8034C640);
+    stepped_values_start_one(&title_screen_root->animation_128.slots[1], 60, 300, 0.0f, lbl_8034C640);
+    stepped_values_start_one(&title_screen_root->animation_128.slots[2], 60, 360, 0.0f, lbl_8034C640);
+    stepped_values_start_one(&title_screen_root->animation_128.slots[3], 60, 300, 0.0f, lbl_8034C640);
+    stepped_values_start_one(&title_screen_root->animation_128.slots[4], 60, 300, 0.0f, lbl_8034C640);
 
     camera_set_default_projection();
-    lbl_8034784C->single_35C = model_load_with_textures("/title/ts900000.mld");
-    texture_cache_register_list(lbl_8034784C->single_35C->owner_04->textures_20);
+    title_screen_root->single_35C = model_load_with_textures("/title/ts900000.mld");
+    texture_cache_register_list(title_screen_root->single_35C->owner_04->textures_20);
     sound_bank_load_and_wait("/sound/m5000000.mlt");
     handle = audio_stream_request_mode1(1, 0xAC44, 2, 0, 0, 0, "/sound/m02s.p16", 0x3C000);
     title_stream_handle = handle;
     if (handle != 0) {
         audio_stream_start_by_handle(handle);
     } else {
-        lbl_8034783C = -1;
+        title_music_failed = -1;
     }
     memory_card_clear_channel_flags();
     main_mode_states.mode_0C = 10;

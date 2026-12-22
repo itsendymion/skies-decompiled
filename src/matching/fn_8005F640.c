@@ -83,8 +83,8 @@ typedef struct {
 } BattleCommandCopyPoseAndTextureTaskGlobals;
 
 extern BattleCommandCopyPoseAndTextureTaskGlobals battle_state;
-extern void *lbl_80347394;
-extern u8 lbl_8030A6D4[];
+extern void *battle_debug_root;
+extern u8 pad_inputs[];
 extern int battle_slot_status_bits(u8 index, unsigned int mask);
 extern int battle_character_is_acting(s32 value, BattleCommandCopyPoseAndTextureTaskLink *link);
 extern void ninja_records_allocate_from_object(void *value, void *scratch);
@@ -122,8 +122,8 @@ void battle_command_copy_pose_and_texture_task(BattleCommandCopyPoseAndTextureTa
         state->outer_10->node_24->mode_44 = 4;
         /* fall through */
     case 2:
-        if (lbl_80347394 != 0) {
-            if ((*(u32 *)(lbl_8030A6D4 + 0x78) & 0x20) != 0) {
+        if (battle_debug_root != 0) {
+            if ((*(u32 *)(pad_inputs + 0x78) & 0x20) != 0) {
                 outer->state_19 = 250;
             }
         } else if (battle_slot_status_bits(table->index_00.unsigned_value, 0x10) == 0) {

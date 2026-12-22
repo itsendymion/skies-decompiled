@@ -45,7 +45,7 @@ typedef struct ShipCommandMenuItemController {
 extern ShipCommandMenuItemController *pad_record_table[];
 extern char *item_descriptions[];
 extern char *ship_item_descriptions[];
-extern char lbl_8034A690[1];
+extern char ship_blank_name_text[1];
 
 extern s8 *ship_party_record(void);
 extern s32 ship_command_row_available(s32 slot, s32 column, s32 kind, s32 value, s32 count);
@@ -181,7 +181,7 @@ static inline void show_description(s32 mode, s8 *slots, s32 cursor) {
     }
     ship_name_caption_set_side(page);
     if (text == 0)
-        text = lbl_8034A690;
+        text = ship_blank_name_text;
     ship_name_caption_set_text(text);
 }
 

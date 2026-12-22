@@ -30,8 +30,8 @@ typedef struct ShopDrawShipItemStatsTask {
 } ShopDrawShipItemStatsTask;
 
 extern u8 game_progress[];
-extern void *lbl_802EC04C[];
-extern const s16 lbl_802B8ECC[2][4];
+extern void *shop_panel_texts[];
+extern const s16 ship_item_stat_offsets[2][4];
 extern const f32 lbl_8034B8B4;
 extern const f32 lbl_8034B928;
 extern const f32 lbl_8034B908;
@@ -62,18 +62,18 @@ void shop_draw_ship_item_stats(ShopDrawShipItemStatsTask *self) {
         text_queue_at_position((s32)(lbl_8034B928 + payload->x_24), (s32)(lbl_8034B908 + payload->y_28), item_data_row_or_blank(id));
         y = (s32)(lbl_8034B90C + self->payload28->y_28);
         x = (s32)(self->payload28->x_24 - lbl_8034B92C);
-        text_queue_number(x + lbl_802B8ECC[1][0], y, stats.values[1], 0xc004);
-        text_queue_number(x + lbl_802B8ECC[1][1], y, stats.values[2], 0xc004);
-        text_queue_number(x + lbl_802B8ECC[1][2], y, stats.values[4], 0xc004);
-        text_queue_number(x + lbl_802B8ECC[1][3], y, stats.values[7], 0xc004);
+        text_queue_number(x + ship_item_stat_offsets[1][0], y, stats.values[1], 0xc004);
+        text_queue_number(x + ship_item_stat_offsets[1][1], y, stats.values[2], 0xc004);
+        text_queue_number(x + ship_item_stat_offsets[1][2], y, stats.values[4], 0xc004);
+        text_queue_number(x + ship_item_stat_offsets[1][3], y, stats.values[7], 0xc004);
     } else {
         text_queue_at_position((s32)(lbl_8034B928 + self->payload28->x_24), (s32)(lbl_8034B908 + self->payload28->y_28),
-                    lbl_802EC04C[0]);
+                    shop_panel_texts[0]);
         y = (s32)(lbl_8034B90C + self->payload28->y_28);
         x = (s32)(self->payload28->x_24 - lbl_8034B92C);
-        text_queue_number(x + lbl_802B8ECC[1][0], y, stats.values[1], 0xc004);
-        text_queue_number(x + lbl_802B8ECC[1][1], y, stats.values[2], 0xc004);
-        text_queue_number(x + lbl_802B8ECC[1][2], y, stats.values[4], 0xc004);
-        text_queue_number(x + lbl_802B8ECC[1][3], y, stats.values[7], 0xc004);
+        text_queue_number(x + ship_item_stat_offsets[1][0], y, stats.values[1], 0xc004);
+        text_queue_number(x + ship_item_stat_offsets[1][1], y, stats.values[2], 0xc004);
+        text_queue_number(x + ship_item_stat_offsets[1][2], y, stats.values[4], 0xc004);
+        text_queue_number(x + ship_item_stat_offsets[1][3], y, stats.values[7], 0xc004);
     }
 }

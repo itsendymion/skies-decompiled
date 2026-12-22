@@ -25,8 +25,8 @@ typedef struct SaveDisplayTextWindowTaskObject {
     SaveDisplayTextWindowTaskPayload28 *payload_28;
 } SaveDisplayTextWindowTaskObject;
 
-extern char lbl_803082D0[];
-extern char lbl_802B4A00[];
+extern char menu_resource_root[];
+extern char save_text_window_sprites[];
 extern const f32 lbl_8034B6B4;
 extern const f32 lbl_8034B70C;
 extern const f32 lbl_8034B710;
@@ -64,8 +64,8 @@ void save_display_text_window_task(SaveDisplayTextWindowTaskObject *self) {
         panel_record_step(self->payload_28);
         payload = self->payload_28;
         menu_sprites_draw_run(
-            lbl_803082D0 + 8,
-            lbl_802B4A00,
+            menu_resource_root + 8,
+            save_text_window_sprites,
             (void *)2,
             payload->field_00,
             payload->field_34,

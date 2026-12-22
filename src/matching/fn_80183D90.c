@@ -31,7 +31,7 @@ typedef struct PartyStatusInputGlobal {
 
 extern PartyStatusInputGlobal menu_screen_table;
 extern PartyStatusInputOwner *field_menu_root;
-extern void *lbl_80347154;
+extern void *menu_pad_index;
 
 extern const float lbl_8034B1FC;
 extern const float lbl_8034B200;
@@ -56,21 +56,21 @@ int party_status_input(void)
 
     record = field_menu_root->slot_24[0];
 
-    if (menu_input_fires(lbl_80347154, 5) != 0) {
+    if (menu_input_fires(menu_pad_index, 5) != 0) {
         record->field_08 = record->field_04;
         record->field_04 = menu_mask_next_enabled(record->field_0C, 1,
                                        record->field_04, 0, 7);
         goto dispatch;
     }
 
-    if (menu_input_fires(lbl_80347154, 4) != 0) {
+    if (menu_input_fires(menu_pad_index, 4) != 0) {
         record->field_08 = record->field_04;
         record->field_04 = menu_mask_next_enabled(record->field_0C, -1,
                                        record->field_04, 0, 7);
         goto dispatch;
     }
 
-    if (menu_input_fires(lbl_80347154, 7) != 0) {
+    if (menu_input_fires(menu_pad_index, 7) != 0) {
         record->field_48 = record->field_44;
         record->field_44++;
         if (record->field_44 >= 5) {
@@ -84,7 +84,7 @@ int party_status_input(void)
         goto animate;
     }
 
-    if (menu_input_fires(lbl_80347154, 6) != 0) {
+    if (menu_input_fires(menu_pad_index, 6) != 0) {
         record->field_48 = record->field_44;
         record->field_44--;
         if (record->field_44 < 0) {
@@ -98,17 +98,17 @@ int party_status_input(void)
         goto animate;
     }
 
-    if (menu_input_fires(lbl_80347154, 2) != 0) {
+    if (menu_input_fires(menu_pad_index, 2) != 0) {
         field_menu_resolve_resource_slot(2);
         return 1;
     }
 
-    if (menu_input_fires(lbl_80347154, 1) != 0) {
+    if (menu_input_fires(menu_pad_index, 1) != 0) {
         return -1;
     }
 
-    if (menu_input_fires(lbl_80347154, 0x11) == 0 &&
-        menu_input_fires(lbl_80347154, 0x10) == 0) {
+    if (menu_input_fires(menu_pad_index, 0x11) == 0 &&
+        menu_input_fires(menu_pad_index, 0x10) == 0) {
         goto done;
     }
 

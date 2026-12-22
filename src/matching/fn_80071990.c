@@ -36,7 +36,7 @@ extern s32 current_battle_phase;
 extern u8 battle_round_counter;
 extern s32 battle_initiative;
 extern u16 battle_turn_wait_bits;
-extern u16 lbl_80347376;
+extern u16 battle_step_wait_bits;
 extern u16 battle_slot_wait_bits;
 extern s32 screen_fading;
 
@@ -67,7 +67,7 @@ void battle_phase_init(void) {
     battle_previous_selected_slot = -1;
     acting_battle_slot = 0;
     battle_slot_wait_bits = 0;
-    lbl_80347376 = 0;
+    battle_step_wait_bits = 0;
     battle_turn_wait_bits = 0;
     battle_round_counter = 1;
     battle_log_message = arena_allocate_tracked(0x1C);

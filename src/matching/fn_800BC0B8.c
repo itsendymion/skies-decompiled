@@ -113,7 +113,7 @@ typedef struct BAC_Constants {
     Vec3 resource_extra_108;
 } BAC_Constants;
 
-extern BAC_Constants lbl_802B1168;
+extern BAC_Constants effect_children_vector_constants;
 extern const f32 lbl_80348F80;
 extern const double lbl_80348FA0;
 extern f32 camera_view[3];
@@ -136,7 +136,7 @@ extern void matrix_rotation_angles_yxz(s32, void *);
 extern double __fabs(double);
 void snapshot_child_step_motion(BAC_Owner *owner, BAC_Owner *input_owner, BAC_Frame *frame)
 {
-    BAC_Constants *constants = &lbl_802B1168;
+    BAC_Constants *constants = &effect_children_vector_constants;
     Setup *setup = &owner->motion->parameters_10->settings_04;
     Vec3 base = constants->base_cc;
     Vec3 extra = constants->extra_d8;

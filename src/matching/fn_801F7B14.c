@@ -14,7 +14,7 @@ typedef struct State {
 } State;
 
 extern char *sound_file_path_prefix;
-__declspec(section ".sdata2") extern const char lbl_8034C198[];
+__declspec(section ".sdata2") extern const char script_sound_path_suffix[];
 
 extern unsigned long strlen(const char *str);
 extern void *arena_allocate_counted_list0(s32 heap, u32 size);
@@ -50,7 +50,7 @@ s32 script_cmd_wait_resource(u32 flags, State *state)
             1, strlen(sound_file_path_prefix) + strlen(state->name) + 5);
         fn_8025F120(path, sound_file_path_prefix);
         fn_8025F0B0(path, state->name);
-        fn_8025F0B0(path, lbl_8034C198);
+        fn_8025F0B0(path, script_sound_path_suffix);
         if (sound_track_none_loading(path) != 0) {
             state->name = 0;
             if (path != 0) {

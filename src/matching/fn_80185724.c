@@ -2,7 +2,7 @@ typedef unsigned char u8;
 
 typedef int (*Fn80185724Enabled)(void);
 
-extern Fn80185724Enabled lbl_802E97C0[5];
+extern Fn80185724Enabled formation_slot_available[5];
 extern u8 *menu_screen_table[];
 extern u8 *field_menu_root;
 extern const float lbl_8034B224;
@@ -26,7 +26,7 @@ void formation_screen_place_rows(void)
     i = 0;
     value = 61;
     entry = menu_screen_table;
-    enabled = lbl_802E97C0;
+    enabled = formation_slot_available;
     state = *(u8 **)(*(u8 **)(field_menu_root + 0x24));
     for (; i < 4; i++, value += 64) {
         if (enabled[i]() != 0) {

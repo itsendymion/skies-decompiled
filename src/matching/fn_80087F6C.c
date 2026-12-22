@@ -88,7 +88,7 @@ extern void battle_piece_task_idle_forward_twin(void);
 extern s32 battle_board_formation_fits(u8 first, u8 second, u8 *grid, unsigned int index);
 extern void battle_board_restore_footprint(s32 index);
 extern s32 battle_piece_move_target;
-extern s16 lbl_80347376;
+extern s16 battle_step_wait_bits;
 extern void battle_slot_task_state13_then_release(void);
 
 static inline s8 map_value(s8 value)
@@ -124,7 +124,7 @@ void battle_piece_task_move(Object *object)
         battle_slots[index].value_04 = value;
         if (value == -1) {
             battle_slot_pick_idle_state(index, 0);
-            lbl_80347376 |= 0x2000;
+            battle_step_wait_bits |= 0x2000;
             work->timeout_CC = 60;
             object->state_19 = 21;
             break;
@@ -146,7 +146,7 @@ void battle_piece_task_move(Object *object)
         second = ((u8 *)work)[0x18 + work->cursor_15 * 2];
         if (battle_board_formation_fits(first, second, work->grid_53, index) == 0) {
             battle_slot_pick_idle_state(index, 0);
-            lbl_80347376 |= 0x2000;
+            battle_step_wait_bits |= 0x2000;
             work->timeout_CC = 60;
             object->state_19 = 21;
             break;
@@ -184,7 +184,7 @@ void battle_piece_task_move(Object *object)
                 second = ((u8 *)work)[0x18 + work->cursor_15 * 2];
                 if (battle_board_formation_fits(first, second, work->grid_53, source) == 0) {
                     battle_slot_pick_idle_state(index, 0);
-                    lbl_80347376 |= 0x2000;
+                    battle_step_wait_bits |= 0x2000;
                     work->timeout_CC = 60;
                     object->state_19 = 21;
                     break;
@@ -327,7 +327,7 @@ void battle_piece_task_move(Object *object)
             battle_piece_tasks[index]->callback = battle_piece_task_idle_forward_twin;
             battle_piece_tasks[index]->state_19 = 0;
             work->flags_04 |= 2;
-            lbl_80347376 &= ~0x2000;
+            battle_step_wait_bits &= ~0x2000;
         }
         break;
     }

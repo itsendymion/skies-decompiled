@@ -67,7 +67,7 @@ typedef struct ScriptObjectQueueTag22Global {
 
 extern ScriptObjectQueueTag22Global field_script_state;
 extern ScriptObjectQueueTag22Entity* player_actor;
-extern char lbl_802D6658[];
+extern char script_object_queue_tag22_message[];
 
 extern ScriptObjectQueueTag22Lookup* field_index_spawned_object(u32 identifier);
 extern void* script_slot_object_post(ScriptObjectQueueTag22Record* record, u32 identifier);
@@ -111,7 +111,7 @@ s32 script_object_queue_tag22(u32 identifier, s32 field_1C, s32 field_38, s32 fi
 create_object:
     object = arena_allocate_counted_list0(1, sizeof(ScriptObjectQueueTag22Object));
     if (object == 0) {
-        debug_print_compiled_out(lbl_802D6658);
+        debug_print_compiled_out(script_object_queue_tag22_message);
     }
 
     record.object_30 = object;

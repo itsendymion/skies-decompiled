@@ -38,7 +38,7 @@ typedef struct RuntimeGlobal {
     s32 angles[3];
 } RuntimeGlobal;
 
-extern char lbl_802D5054[];
+extern char script_cmd_camera_path_from_view_message[];
 extern RuntimeGlobal field_script_state;
 extern ReferenceState live_camera;
 extern const f32 lbl_8034C1E0, lbl_8034C1F0, lbl_8034C1F4, lbl_8034C204;
@@ -78,7 +78,7 @@ s16 script_cmd_camera_path_from_view(u32 flags, ParserState *state)
         script_camera_path_free();
         cursor += 4;
         path = arena_allocate_counted_list0(1, sizeof(Path));
-        if (path == 0) debug_print_compiled_out(lbl_802D5054);
+        if (path == 0) debug_print_compiled_out(script_cmd_camera_path_from_view_message);
         state->path = path;
         countCursor = cursor;
         cursor = countCursor + 4;

@@ -4,11 +4,11 @@ typedef struct {
 } TitleEnterState6State;
 
 extern TitleEnterState6State main_mode_states;
-extern int lbl_80347820;
-extern int lbl_80347824;
+extern int title_fade_mode;
+extern int title_fade_tick;
 
 void title_enter_state6(void) {
     main_mode_states.field_C = 6;
-    lbl_80347820 = 0;
-    lbl_80347824 = 0;
+    title_fade_mode = 0;
+    title_fade_tick = 0;
 }

@@ -24,7 +24,7 @@ typedef struct {
 
 extern s32 route_has_controller(RouteGateLeaveCallbackRecord *arg0);
 
-/* Route gate "leave" callback (lbl_802B1700 slot 4): clears the yaw offset,
+/* Route gate "leave" callback (housein1_gate_name slot 4): clears the yaw offset,
    resets the yaw +0x48 to the controller's base angle and zeroes the rate
    +0x164 and target +0x254. */
 void route_gate_leave_callback(RouteGateLeaveCallbackRecord *arg0) {

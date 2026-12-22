@@ -41,10 +41,10 @@ typedef struct ShopDescriptionWindowTaskRecord {
     ShopDescriptionWindowTaskPayload28 *payload28;
 } ShopDescriptionWindowTaskRecord;
 
-extern ShopDescriptionWindowTaskPair lbl_802B6DA0[];
-extern char lbl_802B6D8C[];
-extern ShopDescriptionWindowTaskDataEntry lbl_802EC01C[];
-extern char lbl_803082D0[];
+extern ShopDescriptionWindowTaskPair shop_description_sprite_lists[];
+extern char shop_description_window_sprite[];
+extern ShopDescriptionWindowTaskDataEntry shop_mode_buttons[];
+extern char menu_resource_root[];
 extern s32 reset_in_progress;
 extern f32 lbl_8034B878;
 extern f32 lbl_8034B8B0;
@@ -94,9 +94,9 @@ void shop_description_window_task(ShopDescriptionWindowTaskRecord *self) {
 
         payload = self->payload28;
         menu_sprites_draw_run(
-            lbl_803082D0 + 8,
-            lbl_802B6DA0[payload->field_54].data,
-            lbl_802B6DA0[payload->field_54].extra,
+            menu_resource_root + 8,
+            shop_description_sprite_lists[payload->field_54].data,
+            shop_description_sprite_lists[payload->field_54].extra,
             payload->field_00,
             payload->field_34,
             lbl_8034B878,
@@ -104,8 +104,8 @@ void shop_description_window_task(ShopDescriptionWindowTaskRecord *self) {
 
         payload = self->payload28;
         menu_sprites_draw_run(
-            lbl_803082D0 + 8,
-            lbl_802B6D8C,
+            menu_resource_root + 8,
+            shop_description_window_sprite,
             (void *)1,
             payload->field_00,
             lbl_8034B878,
@@ -118,7 +118,7 @@ void shop_description_window_task(ShopDescriptionWindowTaskRecord *self) {
         text_style_set_depth(lbl_8034B8B4 + self->payload28->field_00);
 
         payload = self->payload28;
-        x = (s32)(payload->field_24 + lbl_802EC01C[payload->field_56].field_04);
+        x = (s32)(payload->field_24 + shop_mode_buttons[payload->field_56].field_04);
         y = (s32)(lbl_8034B8B0 + payload->field_28);
         text_queue_at_position(x, y, payload->field_4c);
         text_colour_stack_pop(1);

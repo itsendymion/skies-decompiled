@@ -30,7 +30,7 @@ typedef struct BattleCommandAllFadeOutTaskGlobals {
 } BattleCommandAllFadeOutTaskGlobals;
 
 extern BattleCommandAllFadeOutTaskGlobals battle_state;
-extern void *lbl_80347394;
+extern void *battle_debug_root;
 extern s32 screen_fading;
 extern f32 fade_level;
 extern f32 lbl_80348868;
@@ -52,7 +52,7 @@ void battle_command_all_fade_out_task(BattleCommandAllFadeOutTaskTask *task) {
             fade_start_to_black(lbl_80348868);
             screen_fading = 1;
             fade_level = lbl_8034886C;
-            if (lbl_80347394 == 0) {
+            if (battle_debug_root == 0) {
                 task->state_19 = 0xFA;
             } else {
                 task->state_19 = 2;

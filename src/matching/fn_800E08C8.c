@@ -31,7 +31,7 @@ typedef struct {
 extern s32 route_parameter_count_at_least(RouteGateStartCallbackRecord *arg0, s32 arg1);
 extern s32 route_has_controller(RouteGateStartCallbackRecord *arg0);
 
-/* Route gate "start" callback (lbl_802B1700 slot 2): sets the yaw offset
+/* Route gate "start" callback (housein1_gate_name slot 2): sets the yaw offset
    +0x114 from the kind-11 record's +0x2C (degrees) and the yaw +0x48 to
    offset plus the controller's base angle. */
 void route_gate_start_callback(RouteGateStartCallbackRecord *arg0) {

@@ -10,10 +10,10 @@ typedef struct ShipSelectorInitLastTemp {
     u8 value_24C;
 } ShipSelectorInitLastTemp;
 
-extern u16 lbl_8034A240;
-extern u32 lbl_8034A244;
-extern u32 lbl_8034A248;
-extern u8 lbl_8034A24C;
+extern u16 ship_selector_last_kinds;
+extern u32 ship_selector_last_row0;
+extern u32 ship_selector_last_row1;
+extern u8 ship_selector_last_row1_rest;
 extern const f32 lbl_8034A35C;
 extern const f32 lbl_8034A360;
 extern const f32 lbl_8034A364;
@@ -25,10 +25,10 @@ int ship_selector_init_last(void *object)
     f32 value_35C = lbl_8034A35C;
     u8 *bytes = (u8 *)object;
 
-    value.value_240 = lbl_8034A240;
-    value.value_244 = lbl_8034A244;
-    value.value_248 = lbl_8034A248;
-    value.value_24C = lbl_8034A24C;
+    value.value_240 = ship_selector_last_kinds;
+    value.value_244 = ship_selector_last_row0;
+    value.value_248 = ship_selector_last_row1;
+    value.value_24C = ship_selector_last_row1_rest;
 
     bytes[0x00] = ((u8 *)&value.value_240)[0];
     bytes[0x0E] = ((u8 *)&value.value_240)[1];

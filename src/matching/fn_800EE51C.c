@@ -58,42 +58,42 @@ extern CameraState *worldmap_screen_state;
 extern void *worldmap_screen_map_file;
 extern void *worldmap_screen_slot_model;
 extern f32 worldmap_sprite_rotation;
-extern const char lbl_802B1CD8[];
-extern const char lbl_802B1CEC[];
-extern const char lbl_802B1D00[];
-extern const char lbl_802B1D14[];
-extern const char lbl_802B1D28[];
-extern const char lbl_802B1D3C[];
-extern const char lbl_802B1D50[];
-extern const char lbl_802B1D64[];
-extern const char lbl_802B1D78[];
-extern const char lbl_802B1D8C[];
-extern const char lbl_802B1DA0[];
-extern const char lbl_802B1DB4[];
-extern const char lbl_802B1DC8[];
-extern const char lbl_802B1DDC[];
-extern const char lbl_802B1DF0[];
-extern const char lbl_802B1E04[];
-extern const char lbl_802B1E18[];
+extern const char worldmap_stage_model_path1[];
+extern const char worldmap_stage_model_path2[];
+extern const char worldmap_stage_model_path3[];
+extern const char worldmap_stage_model_path4[];
+extern const char worldmap_stage_model_path5[];
+extern const char worldmap_stage_model_path6[];
+extern const char worldmap_stage_model_path7[];
+extern const char worldmap_stage_model_path8[];
+extern const char worldmap_stage_model_path9[];
+extern const char worldmap_stage_model_path10[];
+extern const char worldmap_stage_model_path11[];
+extern const char worldmap_stage_model_path12[];
+extern const char worldmap_stage_model_path13[];
+extern const char worldmap_stage_model_path14[];
+extern const char worldmap_stage_model_path15[];
+extern const char worldmap_stage_model_path16[];
+extern const char worldmap_stage_model_path17[];
 
 StageRecord worldmap_screen_stage_records[17] = {
-    { 1, 0, lbl_802B1CD8 },
-    { 2, 0, lbl_802B1CEC },
-    { 2, 0, lbl_802B1D00 },
-    { 2, 0, lbl_802B1D14 },
-    { 1, 0, lbl_802B1D28 },
-    { 1, 0, lbl_802B1D3C },
-    { 3, 0, lbl_802B1D50 },
-    { 2, 0, lbl_802B1D64 },
-    { 3, 0, lbl_802B1D78 },
-    { 3, 0, lbl_802B1D8C },
-    { 3, 0, lbl_802B1DA0 },
-    { 3, 0, lbl_802B1DB4 },
-    { 2, 0, lbl_802B1DC8 },
-    { 3, 0, lbl_802B1DDC },
-    { 3, 0, lbl_802B1DF0 },
-    { 3, 0, lbl_802B1E04 },
-    { 3, 0, lbl_802B1E18 },
+    { 1, 0, worldmap_stage_model_path1 },
+    { 2, 0, worldmap_stage_model_path2 },
+    { 2, 0, worldmap_stage_model_path3 },
+    { 2, 0, worldmap_stage_model_path4 },
+    { 1, 0, worldmap_stage_model_path5 },
+    { 1, 0, worldmap_stage_model_path6 },
+    { 3, 0, worldmap_stage_model_path7 },
+    { 2, 0, worldmap_stage_model_path8 },
+    { 3, 0, worldmap_stage_model_path9 },
+    { 3, 0, worldmap_stage_model_path10 },
+    { 3, 0, worldmap_stage_model_path11 },
+    { 3, 0, worldmap_stage_model_path12 },
+    { 2, 0, worldmap_stage_model_path13 },
+    { 3, 0, worldmap_stage_model_path14 },
+    { 3, 0, worldmap_stage_model_path15 },
+    { 3, 0, worldmap_stage_model_path16 },
+    { 3, 0, worldmap_stage_model_path17 },
 };
 Vec2 worldmap_screen_hotspot_points[3][29] = {
     {
@@ -288,7 +288,7 @@ Vec2 worldmap_screen_marker_positions[3][29] = {
 u8 worldmap_screen_cells_open[12][14] = { 0 };
 
 extern const u8 lbl_802B2164[20];
-extern const char lbl_802B219C[];
+extern const char worldmap_screen_init_path[];
 extern s8 script_byte_variables[];
 extern u32 event_flag_bits[];
 extern void *resource_slot0;
@@ -361,7 +361,7 @@ void worldmap_screen_init(void)
         break;
     }
 
-    worldmap_screen_map_file = file_load_whole(lbl_802B219C);
+    worldmap_screen_map_file = file_load_whole(worldmap_screen_init_path);
     memcpy(worldmap_screen_state->map_47C, worldmap_screen_map_file, 0x7E0);
     arena_free_list0_clone(worldmap_screen_map_file);
 

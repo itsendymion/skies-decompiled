@@ -64,7 +64,7 @@ typedef struct DiscoveryParticleTaskContext {
     u32 words[10];
 } DiscoveryParticleTaskContext;
 
-extern const f32 lbl_802B3200[5];
+extern const f32 discovery_particle_keys[5];
 extern const f32 lbl_8034A038;
 extern const f32 lbl_8034A03C;
 
@@ -113,7 +113,7 @@ s32 discovery_particle_task(DiscoveryParticleTaskTask *task, DiscoveryParticleTa
         fresh->value_14 = 0;
         fresh->pass_18 = 0;
         fresh->vertex_count_24 = 250;
-        fresh->keys_28 = lbl_802B3200;
+        fresh->keys_28 = discovery_particle_keys;
         fresh->value_38 = 8;
         fresh->value_3C = 0;
         fresh->owner_40 = owner;

@@ -11,15 +11,15 @@ typedef struct Loader {
 } Loader;
 
 typedef struct { int slot0; int slot1; } ChannelFlags;
-extern ChannelFlags lbl_80347184;
-extern ResourceSlots lbl_8034718C;
+extern ChannelFlags card_mounted;
+extern ResourceSlots card_work_areas;
 extern void *memory_card_banner_tpl;
 extern void *memory_card_icon_tpl;
 extern unsigned char display_cache_initialized;
 extern int heap_current_index;
 extern unsigned char tpl_file_cache[];
-extern const char lbl_802B49A0[];
-extern const char lbl_802B49B4[];
+extern const char memory_card_banner_path[];
+extern const char memory_card_icon_path[];
 
 extern void disc_change_to_saved_directory(void);
 extern Loader *file_open_forward(const char *path);
@@ -61,11 +61,11 @@ static inline void load_resident(void **slot, const char *name)
 
 void save_menu_load_resident_files(void *menu)
 {
-    lbl_8034718C.slot0 = 0;
-    lbl_80347184.slot0 = 0;
-    lbl_8034718C.slot1 = 0;
-    lbl_80347184.slot1 = 0;
+    card_work_areas.slot0 = 0;
+    card_mounted.slot0 = 0;
+    card_work_areas.slot1 = 0;
+    card_mounted.slot1 = 0;
 
-    load_resident(&memory_card_banner_tpl, lbl_802B49A0);
-    load_resident(&memory_card_icon_tpl, lbl_802B49B4);
+    load_resident(&memory_card_banner_tpl, memory_card_banner_path);
+    load_resident(&memory_card_icon_tpl, memory_card_icon_path);
 }

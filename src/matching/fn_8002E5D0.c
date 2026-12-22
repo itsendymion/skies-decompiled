@@ -29,7 +29,7 @@ typedef struct Object {
     u8 pad0[0x24];
     Middle *middle;
 } Object;
-extern Object *lbl_80347394;
+extern Object *battle_debug_root;
 extern void battle_actor_commit_pending_mode(State *);
 extern Object *battle_character_resolve_partner(Object *);
 extern int battle_id_in_listed_groups(s16), battle_action_reverses_value(s8);
@@ -67,7 +67,7 @@ int battle_actor_run_action_step(Object *object) {
     index = state->index;
     if (object->middle->state->resource)
         enabled = battle_id_in_listed_groups(object->middle->state->state32);
-    else if (lbl_80347394->middle->flags & 0x400)
+    else if (battle_debug_root->middle->flags & 0x400)
         enabled = 1;
     else
         enabled = 0;
@@ -183,8 +183,8 @@ int battle_actor_run_action_step(Object *object) {
                     result = battle_character_apply_mode_by_id(index, state->id, state->mode);
                     break;
                 }
-                if (lbl_80347394)
-                    lbl_80347394->middle->flags &= ~0x1000U;
+                if (battle_debug_root)
+                    battle_debug_root->middle->flags &= ~0x1000U;
             } else
                 result = battle_character_apply_mode_by_id(index, state->id, state->mode);
             if (enabled) {

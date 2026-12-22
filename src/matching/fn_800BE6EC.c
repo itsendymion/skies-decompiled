@@ -157,7 +157,7 @@ struct ChildParticleTaskTask {
     ChildParticleTaskObject *object;
 };
 
-extern ChildParticleTaskVec3 lbl_802B11D4;
+extern ChildParticleTaskVec3 child_particle_pivot;
 extern s32 party_route[];
 
 extern u32 game_rand(void);
@@ -310,7 +310,7 @@ void child_particle_task(ChildParticleTaskTask *task)
             }
         }
         {
-            ChildParticleTaskVec3 pivot = lbl_802B11D4;
+            ChildParticleTaskVec3 pivot = child_particle_pivot;
             int result = 1;
             f32 step;
             s32 angle;

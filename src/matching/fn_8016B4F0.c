@@ -1,11 +1,11 @@
 typedef unsigned int u32;
 
 extern unsigned char *altitude_panel_node;
-extern unsigned char lbl_802E7160[];
+extern unsigned char sky_hud_sprite_data[];
 extern void *arena_allocate_tracked(u32 size);
 
 void altitude_panel_sprite_groups(void) {
-    unsigned char *base = lbl_802E7160;
+    unsigned char *base = sky_hud_sprite_data;
     signed char kind;
 
     *(void **)(altitude_panel_node + 0x28) = arena_allocate_tracked(0x0C);

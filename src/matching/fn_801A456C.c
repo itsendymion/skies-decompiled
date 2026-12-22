@@ -54,7 +54,7 @@ typedef struct SaveBuildImageFromGameTransform {
     u32 field_68;
 } SaveBuildImageFromGameTransform;
 
-extern u8 lbl_802EBDD0[];
+extern u8 save_image_signature[];
 extern u8 game_progress[];
 extern SaveBuildImageFromGameTransform field_persistent_state;
 extern SaveBuildImageFromGameRouteState party_route;
@@ -68,7 +68,7 @@ SaveBuildImageFromGameResource *save_build_image_from_game(void) {
     SaveBuildImageFromGameResource *resource;
 
     resource = arena_allocate_counted_flagged_list0(1, 0x3200);
-    words_copy_block(resource, lbl_802EBDD0, 0x10);
+    words_copy_block(resource, save_image_signature, 0x10);
     resource->field_31EA = script_byte_variables[0x32];
     words_copy_block(resource->field_10, game_progress, 0x16A0);
     resource->field_16B0 = party_route.field_04;

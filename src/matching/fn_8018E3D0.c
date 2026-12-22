@@ -1,6 +1,6 @@
-__declspec(section ".sdata2") extern const char lbl_8034B410[];
-__declspec(section ".sdata2") extern const char lbl_8034B414[];
-__declspec(section ".sdata2") extern const char lbl_8034B418[];
+__declspec(section ".sdata2") extern const char discovery_names_print_page_number_format2[];
+__declspec(section ".sdata2") extern const char discovery_names_print_page_text[];
+__declspec(section ".sdata2") extern const char discovery_names_print_page_number_format3[];
 
 typedef signed short s16;
 typedef signed int s32;
@@ -29,7 +29,7 @@ typedef struct DiscoveryNamesPrintPageWorld {
 
 extern DiscoveryNamesPrintPageWorld *field_menu_root;
 extern DiscoveryNamesPrintPageEntry discovery_entries[];
-extern char lbl_802B45D8[];
+extern char discovery_names_print_page_number_format1[];
 
 extern f32 text_style_get_depth(void);
 extern void text_style_set_depth(f32 scale);
@@ -82,7 +82,7 @@ void discovery_names_print_page(s16 x, s16 y, f32 scale)
                 text_add_debug_line(px, py, discovery_entries[discovery_index_for_grid_position(index * field_menu_list_columns() + row)].text_00);
             } else {
                 text_style_set_colour(0x40201008);
-                text_add_debug_line(px, py, lbl_802B45D8);
+                text_add_debug_line(px, py, discovery_names_print_page_number_format1);
                 text_style_set_colour(0xFF201008);
             }
         }
@@ -90,9 +90,9 @@ void discovery_names_print_page(s16 x, s16 y, f32 scale)
     }
     right = left + 0x1DC;
     bottom = top - 0x18;
-    text_add_debug_line(right, bottom, lbl_8034B410, half + 1);
-    text_queue_at_position(right + 0xC, bottom, lbl_8034B414);
-    text_add_debug_line(right + 0x18, bottom, lbl_8034B418);
+    text_add_debug_line(right, bottom, discovery_names_print_page_number_format2, half + 1);
+    text_queue_at_position(right + 0xC, bottom, discovery_names_print_page_text);
+    text_add_debug_line(right + 0x18, bottom, discovery_names_print_page_number_format3);
     text_colour_stack_pop(1);
     text_style_set_depth(previous);
 }

@@ -29,7 +29,7 @@ typedef struct BattleActorMayStartActionGlobal {
 } BattleActorMayStartActionGlobal;
 
 extern BattleActorMayStartActionGlobal battle_state;
-extern void *lbl_80347394;
+extern void *battle_debug_root;
 extern s32 battle_actor_pending_bit31_done(BattleActorMayStartActionObject *object);
 
 int battle_actor_may_start_action(BattleActorMayStartActionObject *object, s16 mode)
@@ -78,7 +78,7 @@ resource_rejected:
 
 resource_allowed:
 
-    if (lbl_80347394 == 0) {
+    if (battle_debug_root == 0) {
         switch (state->mode_06) {
         case 0x1A:
         case 0x1B:

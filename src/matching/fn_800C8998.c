@@ -42,13 +42,13 @@ static char world_cell_file_names[6][7][0x10];
 static char world_cell_load_status[6][7];
 static MapCellGridTaskTask *map_cell_tasks[6][7];
 
-extern const char lbl_802B141C[];
-extern const char lbl_802B142C[];
+extern const char map_cell_grid_format[];
+extern const char map_cell_grid_message[];
 extern MapCellGridTaskEntry world_cell_variant_rules[];
 extern u8 script_byte_variables[];
 extern MapCellGridTaskRuntime event_flag_bits;
 extern s32 world_cell_object_count;
-extern f32 lbl_80346D64[2];
+extern f32 world_cell_fade_range[2];
 
 extern int fn_8025CB24(char *destination, const char *format, ...);
 extern int fn_8025EF48(const char *left, const char *right, u32 count);
@@ -93,7 +93,7 @@ void map_cell_grid_task(MapCellGridTaskTask *task)
     case 0:
         for (row = 0; row < 6; row++) {
             for (column = 0; column < 7; column++) {
-                fn_8025CB24(world_cell_file_names[row][column], lbl_802B141C, 5 - row, column);
+                fn_8025CB24(world_cell_file_names[row][column], map_cell_grid_format, 5 - row, column);
                 for (k = 0; world_cell_variant_rules[k].name_00 != 0; k++) {
                     if (fn_8025EF48(world_cell_file_names[row][column] + 4, world_cell_variant_rules[k].name_00, 2) == 0) {
                         world_cell_file_names[row][column][6] = script_byte_variables[world_cell_variant_rules[k].index_04] + 'a';
@@ -103,7 +103,7 @@ void map_cell_grid_task(MapCellGridTaskTask *task)
                 child = task_create_after_parent(task, map_cell_loader_task);
                 map_cell_tasks[row][column] = child;
                 if (child == 0) {
-                    debug_print_compiled_out(lbl_802B142C);
+                    debug_print_compiled_out(map_cell_grid_message);
                 }
                 child->payload_24 = arena_allocate_counted_flagged_list0(1, 0x24);
                 child->payload_24->x_04 = column;
@@ -112,10 +112,10 @@ void map_cell_grid_task(MapCellGridTaskTask *task)
             }
         }
         world_cell_object_count = 0;
-        lbl_80346D64[0] = 0.0f;
-        lbl_80346D64[1] = -2000.0f;
+        world_cell_fade_range[0] = 0.0f;
+        world_cell_fade_range[1] = -2000.0f;
         route_object_fade_set_colour(-1);
-        route_object_fade_set_floats(lbl_80346D64[0], lbl_80346D64[1]);
+        route_object_fade_set_floats(world_cell_fade_range[0], world_cell_fade_range[1]);
         route_object_fade_set_mode(1);
         route_object_fade_set_active(1);
         task->state_19 = 2;

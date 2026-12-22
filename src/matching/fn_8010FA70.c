@@ -117,7 +117,7 @@ extern Listener live_camera;
 extern u32 event_flag_bits[];
 extern s8 move_sound_last_effect;
 extern s8 move_sound_last_variant;
-extern char lbl_802B30F0[];
+extern char field_scripts_constants[];
 extern const f32 lbl_80349DC4;
 
 extern double __fabs(double);
@@ -238,7 +238,7 @@ static inline void play_distance_effect(Actor *source, f32 scale, f32 limit)
 
 void ship_route_follower(Actor *self)
 {
-    char *messages = lbl_802B30F0;
+    char *messages = field_scripts_constants;
 
     self->speed = 1.0f;
     self->blend = 0.2f;

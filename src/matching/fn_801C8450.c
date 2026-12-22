@@ -14,14 +14,14 @@ typedef struct EntrySearchState {
 } EntrySearchState;
 
 extern FrameCallbacksAddEntry frame_callback_registry[8];
-extern const char lbl_802C3C00[];
+extern const char frame_callbacks_add_message[];
 extern void debug_print_compiled_out(const char *format, ...);
 
 void frame_callbacks_add(Fn801C8450Callback callback) {
     EntrySearchState search;
 
     if (callback == 0) {
-        debug_print_compiled_out(lbl_802C3C00);
+        debug_print_compiled_out(frame_callbacks_add_message);
     }
 
     for (search.index = 0; search.index < 8; search.index++) {
@@ -33,5 +33,5 @@ void frame_callbacks_add(Fn801C8450Callback callback) {
         }
     }
 
-    debug_print_compiled_out(lbl_802C3C00);
+    debug_print_compiled_out(frame_callbacks_add_message);
 }

@@ -50,11 +50,11 @@ typedef struct FieldBootstrapState {
     FieldBootstrapRecord records_b[3];
 } FieldBootstrapState;
 
-extern FieldBootstrapState* lbl_8034765C;
-extern u8 lbl_802F8CF0[];
-extern u8 lbl_802F8D40[];
-extern u8 lbl_802F8D90[];
-extern u8 lbl_802F8E80[];
+extern FieldBootstrapState* title_menu_state;
+extern u8 title_menu_sprite1[];
+extern u8 title_menu_sprite2[];
+extern u8 title_menu_sprite3[];
+extern u8 title_menu_sprite4[];
 extern f32 lbl_8034BE58;
 extern f32 lbl_8034BE5C;
 extern f32 lbl_8034BE64;
@@ -68,20 +68,20 @@ void title_menu_draw_entries(void) {
     f32 cursor;
     FieldBootstrapState* state;
 
-    stepped_values_advance_four((u8*)lbl_8034765C + 0x14);
+    stepped_values_advance_four((u8*)title_menu_state + 0x14);
 
     i = 0;
     offset = 0;
     while ((s16)i < 3) {
-        stepped_values_advance_four((u8*)lbl_8034765C + offset + 0x64);
-        stepped_values_advance_four((u8*)lbl_8034765C + offset + 0x154);
+        stepped_values_advance_four((u8*)title_menu_state + offset + 0x64);
+        stepped_values_advance_four((u8*)title_menu_state + offset + 0x154);
         offset += 0x50;
         i += 1;
     }
 
-    state = lbl_8034765C;
+    state = title_menu_state;
     cursor = title_submit_sprite(
-        lbl_802F8CF0,
+        title_menu_sprite1,
         0,
         0,
         lbl_8034BE64,
@@ -89,9 +89,9 @@ void title_menu_draw_entries(void) {
         state->records_b[0].current.x,
         state->records_a[0].current.x);
 
-    state = lbl_8034765C;
+    state = title_menu_state;
     cursor = title_submit_sprite(
-        lbl_802F8E80,
+        title_menu_sprite4,
         0,
         0,
         cursor,
@@ -99,11 +99,11 @@ void title_menu_draw_entries(void) {
         state->records_b[1].current.x,
         state->records_a[1].current.x);
 
-    state = lbl_8034765C;
+    state = title_menu_state;
     switch (state->controls.selector) {
     case 0:
         title_submit_sprite(
-            lbl_802F8D40,
+            title_menu_sprite2,
             0,
             0,
             cursor,
@@ -113,7 +113,7 @@ void title_menu_draw_entries(void) {
         break;
     case 1:
         title_submit_sprite(
-            lbl_802F8D90,
+            title_menu_sprite3,
             0,
             0,
             cursor,

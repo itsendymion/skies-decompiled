@@ -36,7 +36,7 @@ typedef struct ScriptCmdCreateSlotObjectGlobal {
 } ScriptCmdCreateSlotObjectGlobal;
 
 __declspec(section ".sdata2") extern const f32 lbl_8034C1E0;
-extern char lbl_802D52C4[];
+extern char script_cmd_create_slot_object_message[];
 extern ScriptCmdCreateSlotObjectGlobal field_script_state;
 
 extern f32 script_eval_expression(u8 **cursor);
@@ -76,7 +76,7 @@ s32 script_cmd_create_slot_object(u32 flags, ScriptCmdCreateSlotObjectState *sta
                                         state->handle_arg2, state->handle_arg3);
             state->retry_count++;
             if (state->retry_count == 5) {
-                debug_print_compiled_out(lbl_802D52C4, object->identifier);
+                debug_print_compiled_out(script_cmd_create_slot_object_message, object->identifier);
             }
         } else if (object->state == 2) {
             field_script_state.entries[object->slot].state = 2;

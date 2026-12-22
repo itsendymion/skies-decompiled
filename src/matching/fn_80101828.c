@@ -97,7 +97,7 @@ extern void task_run_scheduler_pass(void);
 extern void task_set_index_limit(u32);
 extern void capture_copy_frame(void);
 extern void camera_start_transition(void);
-extern const char lbl_802B244C[0x14];
+extern const char field_sound_bank_path[0x14];
 extern s8 field_stage_path[0x100];
 extern u8 script_byte_variables[0x120];
 extern GlobalFlags event_flag_bits;
@@ -357,7 +357,7 @@ retry_alternate_query:
         }
         break;
     case 9:
-        sound_bank_load_and_wait(lbl_802B244C);
+        sound_bank_load_and_wait(field_sound_bank_path);
         sound_effect_play(-2, 1, 0xE);
         field_left_for_stage = 0;
         main_mode_states.state = 0xAU;
@@ -417,7 +417,7 @@ retry_final_cleanup:
         task_run_scheduler_pass();
         task_run_scheduler_pass();
         task_run_scheduler_pass();
-        sound_bank_load_and_wait(lbl_802B244C);
+        sound_bank_load_and_wait(field_sound_bank_path);
         player_actor = NULL;
         debug_battle_mode = 0;
         field_stage_requested = 1;

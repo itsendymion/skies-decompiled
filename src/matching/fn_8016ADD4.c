@@ -8,7 +8,7 @@ typedef struct ResourceSlotLoadModelResource {
     ResourceSlotLoadModelModel *owner_04;
 } ResourceSlotLoadModelResource;
 
-extern const char lbl_802B4360[];
+extern const char resource_slot_load_model_format[];
 
 extern ResourceSlotLoadModelResource *resource_slot0;
 extern ResourceSlotLoadModelResource *resource_slot1;
@@ -22,7 +22,7 @@ extern int fn_8025CB24(char *destination, const char *format, ...);
 void resource_slot_load_model(signed char mode) {
     char name[0x20];
 
-    fn_8025CB24(name, lbl_802B4360, (mode == 3) ? 2 : mode);
+    fn_8025CB24(name, resource_slot_load_model_format, (mode == 3) ? 2 : mode);
 
     switch (mode) {
     case 0:

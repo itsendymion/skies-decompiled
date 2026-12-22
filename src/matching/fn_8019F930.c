@@ -56,7 +56,7 @@ extern const f32 lbl_8034B65C;
 extern const f32 lbl_8034B660;
 extern const f32 lbl_8034B64C;
 extern CardMenuConfirmSaveOrLoadController *pad_record_table[];
-extern char lbl_80308178[];
+extern char save_file_name[];
 extern u32 card_write_in_progress;
 extern u32 lbl_803475E0;
 
@@ -160,11 +160,11 @@ void card_menu_confirm_save_or_load(CardMenuConfirmSaveOrLoadObject *object) {
                     {
                         CardMenuConfirmSaveOrLoadPayload *resource_payload = object->payload_24;
                         save_file_name_for_index(resource_payload->field_07,
-                                    lbl_80308178);
+                                    save_file_name);
                     }
                     object->payload_24->resource_258 = save_buffer_prepare_write(
                         object->field_28, object->payload_24->mode_04,
-                        lbl_80308178);
+                        save_file_name);
                     memory_card_clear_transfer_counters(object->payload_24->mode_04);
                     save_display_fade_create(object, 0);
                     object->payload_24->interpolator_210->state_19 = 1;

@@ -56,7 +56,7 @@ typedef struct OverlayActorDrawQuadFlatVertex {
 extern const f32 lbl_803494CC;
 extern const f32 lbl_803494D0;
 extern const f32 lbl_803494C8;
-extern s32 lbl_802B1590[4];
+extern s32 overlay_quad_corner_indices[4];
 extern OverlayActorDrawQuadFlatVertex coloured_strip_vertices[4];
 extern OverlayActorDrawQuadTexturedVertex sprite_vertices[4];
 
@@ -79,10 +79,10 @@ void overlay_actor_draw_quad(OverlayActorDrawQuadState *state) {
     s32 textured;
     s32 i;
 
-    index_words[0] = lbl_802B1590[0];
-    index_words[1] = lbl_802B1590[1];
-    index_words[2] = lbl_802B1590[2];
-    index_words[3] = lbl_802B1590[3];
+    index_words[0] = overlay_quad_corner_indices[0];
+    index_words[1] = overlay_quad_corner_indices[1];
+    index_words[2] = overlay_quad_corner_indices[2];
+    index_words[3] = overlay_quad_corner_indices[3];
 
     if (lbl_803494C8 >= state->channels[0]) {
         return;

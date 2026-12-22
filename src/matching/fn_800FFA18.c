@@ -17,7 +17,7 @@ typedef struct ModeStateArray {
 } ModeStateArray;
 
 extern char default_stage_name[];
-extern char lbl_802B2348[];
+extern char warp_request_by_name_message[];
 extern char warp_name[];
 extern RouteWarpMenuState party_route;
 extern ModeStateArray main_mode_states;
@@ -41,7 +41,7 @@ void warp_request_default_stage(u8* unused) {
 
     default_warp_reset_request = 1;
     if (default_stage_name == 0) {
-        debug_print_compiled_out(lbl_802B2348, default_stage_name);
+        debug_print_compiled_out(warp_request_by_name_message, default_stage_name);
     }
 
     fn_8025F120(warp_name, default_stage_name);

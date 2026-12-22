@@ -19,9 +19,9 @@ extern int arena_heap;
 extern u32 arena_tracked_live_count;
 extern void *arena_last_freed_payload;
 extern u32 arena_byte_total;
-__declspec(section ".sdata2") extern const char lbl_8034BF70[];
-__declspec(section ".sdata2") extern const char lbl_8034BF78[];
-extern char lbl_802C46DC[];
+__declspec(section ".sdata2") extern const char arena_live_marker[];
+__declspec(section ".sdata2") extern const char arena_freed_mark[];
+extern char arena_free_tracked_message[];
 
 extern int words_blocks_equal(const char *left, const char *right, u32 count);
 extern void debug_print_compiled_out(const char *format, ...);
@@ -39,8 +39,8 @@ void arena_free_tracked(ArenaFreeTrackedArenaNode **head, void *value) {
     }
 
     node = (ArenaFreeTrackedArenaNode *)((char *)value - 0x20);
-    if (words_blocks_equal(node->marker_1E, lbl_8034BF70, 1) != 1) {
-        debug_print_compiled_out(lbl_802C46DC);
+    if (words_blocks_equal(node->marker_1E, arena_live_marker, 1) != 1) {
+        debug_print_compiled_out(arena_free_tracked_message);
     }
 
     if (node->state_1D != 'M' && node->state_1D != 'R') {
@@ -64,7 +64,7 @@ void arena_free_tracked(ArenaFreeTrackedArenaNode **head, void *value) {
     if (node->allocator_1F == 1) {
         heap_current_index = arena_heap;
     }
-    fn_8025F0DC(&node->state_1D, lbl_8034BF78, 2);
+    fn_8025F0DC(&node->state_1D, arena_freed_mark, 2);
     heap_free(heap_current_index, node);
     heap_current_index = saved_allocator;
 }

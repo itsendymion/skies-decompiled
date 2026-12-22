@@ -19,7 +19,7 @@ typedef struct DiscoveryEntryTextEntry {
 
 extern DiscoveryEntryTextEntry discovery_entries[];
 extern u32 event_flag_bits[];
-extern u8 lbl_803473BE;
+extern u8 discovery_price_stage;
 
 static inline s32 fn_801BDEF4_flag(u32 bit)
 {
@@ -35,7 +35,7 @@ static inline s8 fn_801BDEF4_stage(s16 index)
     u8 level;
     s32 stage;
 
-    level = lbl_803473BE;
+    level = discovery_price_stage;
     if (index == -1) {
         return -1;
     }

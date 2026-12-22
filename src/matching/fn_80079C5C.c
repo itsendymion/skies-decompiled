@@ -73,7 +73,7 @@ typedef struct ParentTask {
 
 extern u32 active_pad_index;
 extern u32 battle_turn_slot;
-extern InputState lbl_8030A6D4[];
+extern InputState pad_inputs[];
 extern PlayerObject *battle_members[];
 extern ParentTask *command_ring_task;
 extern ChildTask *battle_category_menu;
@@ -113,7 +113,7 @@ void battle_menu_task_choose_member(MenuTask *task) {
 
     case 2:
         data = task->data;
-        flags = lbl_8030A6D4[active_pad_index].repeat;
+        flags = pad_inputs[active_pad_index].repeat;
         if ((flags & 1) != 0) {
             old_value = data->player;
             value = old_value;
@@ -129,7 +129,7 @@ void battle_menu_task_choose_member(MenuTask *task) {
             }
         }
 
-        flags = lbl_8030A6D4[active_pad_index].repeat;
+        flags = pad_inputs[active_pad_index].repeat;
         if ((flags & 2) != 0) {
             old_value = data->player;
             value = old_value;
@@ -145,7 +145,7 @@ void battle_menu_task_choose_member(MenuTask *task) {
             }
         }
 
-        flags = lbl_8030A6D4[active_pad_index].pressed;
+        flags = pad_inputs[active_pad_index].pressed;
         if ((flags & 0x100) != 0) {
             battle_category_menu->state = 3;
             task->state = 7;

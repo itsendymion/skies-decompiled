@@ -29,7 +29,7 @@ typedef struct ModelLoadBackgroundTaskTask {
 
 extern ModelLoadBackgroundTaskTask *model_load_tasks[16];
 extern s32 model_loads_pending;
-extern char lbl_802C44C0[];
+extern char model_load_background_message[];
 
 extern void *file_request_queue_read(char *name);
 extern s32 file_request_is_complete(void *operation);
@@ -131,7 +131,7 @@ void model_load_background_task(ModelLoadBackgroundTaskTask *task)
             }
         }
         if (index >= 16) {
-            debug_print_compiled_out(lbl_802C44C0);
+            debug_print_compiled_out(model_load_background_message);
         }
         if (work->operation_00 != 0) {
             file_request_cancel_owner(work->operation_00);

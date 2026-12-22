@@ -40,7 +40,7 @@ extern s32 pose_sample_rest_only;
 extern NinjaTreeFindMarkerColourNode *ninja_tree_found_node;
 extern u8 ninja_tree_node_matrix[];
 extern u8 ninja_tree_rotation_matrix[];
-extern u8 lbl_802B0ED0[];
+extern u8 marker_node_origin[];
 
 extern void render_matrix_copy(s32 arg0, void *arg1);
 extern void render_matrix_push(void);
@@ -195,7 +195,7 @@ NinjaTreeFindMarkerColourNode *ninja_tree_find_marker_colour(NinjaTreeFindMarker
                         }
                     }
 
-                    render_matrix_transform_point(ninja_tree_node_matrix, lbl_802B0ED0, arg3[0]);
+                    render_matrix_transform_point(ninja_tree_node_matrix, marker_node_origin, arg3[0]);
                     matrix_rotation_angles_zyx(ninja_tree_rotation_matrix, arg3[1]);
                 }
             }

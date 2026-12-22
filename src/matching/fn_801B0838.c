@@ -43,9 +43,9 @@ typedef struct ShopDrawMemberLevelHpMpRoot {
 } ShopDrawMemberLevelHpMpRoot;
 
 extern ShopDrawMemberLevelHpMpRoot *shop_screen_task;
-__declspec(section ".sdata2") extern char lbl_8034B944[];
-__declspec(section ".sdata2") extern char lbl_8034B94C[];
-__declspec(section ".sdata2") extern char lbl_8034B954[];
+__declspec(section ".sdata2") extern char member_panel_level_text[];
+__declspec(section ".sdata2") extern char member_panel_hp_text[];
+__declspec(section ".sdata2") extern char member_panel_mp_text[];
 
 extern void text_style_set_colour(s32 color);
 extern void text_queue_at_position(s32 x, s32 y, void *text);
@@ -56,11 +56,11 @@ void shop_draw_member_level_hp_mp(ShopDrawMemberLevelHpMpTask *self) {
     text_queue_at_position((s32)(86.0f + self->payload28->x_24), (s32)(6.0f + self->payload28->y_28),
                 self->payload28->name_4c);
     text_queue_at_position((s32)(224.0f + self->payload28->x_24), (s32)(6.0f + self->payload28->y_28),
-                lbl_8034B944);
+                member_panel_level_text);
     text_queue_at_position((s32)(86.0f + self->payload28->x_24), (s32)(30.0f + self->payload28->y_28),
-                lbl_8034B94C);
+                member_panel_hp_text);
     text_queue_at_position((s32)(224.0f + self->payload28->x_24), (s32)(30.0f + self->payload28->y_28),
-                lbl_8034B954);
+                member_panel_mp_text);
     if (self->payload28->kind_54 != 4) {
         text_queue_number((s32)(248.0f + self->payload28->x_24), (s32)(6.0f + self->payload28->y_28),
                     shop_screen_task->field_24->members_3C[self->payload28->member_56].level_01, 0xc002);

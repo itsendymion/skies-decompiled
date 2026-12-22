@@ -10,12 +10,12 @@ typedef struct DiscoveryRankForLevelRow {
     char pad_10[0x18];
 } DiscoveryRankForLevelRow;
 
-extern u8 lbl_803473BE;
+extern u8 discovery_price_stage;
 extern DiscoveryRankForLevelRow discovery_entries[];
 
 static inline s32 row_level_rank(s16 index)
 {
-    u8 level = lbl_803473BE;
+    u8 level = discovery_price_stage;
     s8 result;
 
     if (index == -1) {

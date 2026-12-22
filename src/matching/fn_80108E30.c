@@ -71,7 +71,7 @@ typedef struct MapExitRouteTaskGlobal {
 } MapExitRouteTaskGlobal;
 
 extern MapExitRouteTaskGlobal *player_actor;
-extern char lbl_802B24B0[];
+extern char map_exit_route_message[];
 extern const f32 lbl_80349BE4;
 extern const f32 lbl_80349BFC;
 
@@ -119,7 +119,7 @@ void map_exit_route_task(MapExitRouteTaskTask *task)
         entry = find_entry(route->table_1CC, key);
         route->exit_25C = entry;
         if (entry == 0) {
-            debug_print_compiled_out(lbl_802B24B0, key);
+            debug_print_compiled_out(map_exit_route_message, key);
         }
         task->state_19 = 1;
         task->timer_20 = lbl_80349BE4;

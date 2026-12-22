@@ -40,7 +40,7 @@ typedef struct ShipRouteResourceTaskTask {
     ShipRouteResourceTaskData *data_24;
 } ShipRouteResourceTaskTask;
 
-extern s32 lbl_803473AC;
+extern s32 ship_route_finished;
 extern void *arena_allocate_counted_list0(s32 heap, u32 size);
 extern void ship_rope_trail_init(ShipRouteResourceTaskData *data);
 extern void actor_script_state_create(ShipRouteResourceTaskTask *task);
@@ -61,7 +61,7 @@ void ship_route_resource_task(ShipRouteResourceTaskTask *task)
     case 0xFE:
         data->value_25C = (u32)arena_allocate_counted_list0(1, 0x744);
         ship_rope_trail_init(data);
-        lbl_803473AC = 0;
+        ship_route_finished = 0;
         data->flag_26C = 1;
         actor_script_state_create(task);
         inner = data->subsystem_1C8->inner_10;
@@ -76,10 +76,10 @@ void ship_route_resource_task(ShipRouteResourceTaskTask *task)
         task->state_19 = 2;
         break;
     case 2:
-        if (lbl_803473AC == 1) {
+        if (ship_route_finished == 1) {
             task->state_19 = 0x96;
             ship_rope_trail_reset(data);
-            lbl_803473AC = 0;
+            ship_route_finished = 0;
         }
         switch (actor_poll_sync_record(data)) {
         case 1:
@@ -117,7 +117,7 @@ void ship_route_resource_task(ShipRouteResourceTaskTask *task)
         break;
     }
     case 0x96:
-        lbl_803473AC = 0;
+        ship_route_finished = 0;
         ship_rope_trail_reset(data);
         ship_rope_trail_step(data);
         if (actor_poll_sync_record(data) == 2) {
@@ -125,10 +125,10 @@ void ship_route_resource_task(ShipRouteResourceTaskTask *task)
         }
         break;
     case 0x97:
-        if (lbl_803473AC == 0) {
+        if (ship_route_finished == 0) {
             task->state_19 = 2;
         }
-        lbl_803473AC = 0;
+        ship_route_finished = 0;
         ship_rope_trail_reset(data);
         ship_rope_trail_step(data);
         if (actor_poll_sync_record(data) == 2) {

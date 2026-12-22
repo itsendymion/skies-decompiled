@@ -59,7 +59,7 @@ extern s32 screen_fading;
 extern const f32 lbl_8034B654;
 extern const f32 lbl_8034B66C;
 extern const f32 lbl_8034B670;
-extern CardMenuBuildChannelScreenGlobal lbl_803081CC;
+extern CardMenuBuildChannelScreenGlobal card_channel_records;
 
 extern CardMenuBuildChannelScreenResource *save_display_create_sibling_task(CardMenuBuildChannelScreenObject *owner);
 extern CardMenuBuildChannelScreenResource *save_display_create_three_item_task(CardMenuBuildChannelScreenObject *owner, u16 selector);
@@ -97,7 +97,7 @@ void card_menu_build_channel_screen(CardMenuBuildChannelScreenObject *object) {
 
         object->inner_24->resource_210 = save_display_create_task(object);
 
-        if (lbl_803081CC.field_14 == 0 && lbl_803081CC.field_64 == 0) {
+        if (card_channel_records.field_14 == 0 && card_channel_records.field_64 == 0) {
             object->inner_24->resource_a = memory_card_probe_status(0);
             object->inner_24->resource_b = memory_card_probe_status(1);
             object->inner_24->previous_state = object->inner_24->state;

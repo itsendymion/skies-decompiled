@@ -47,7 +47,7 @@ extern s32 ship_acting_side;
 extern s32 ship_scoring_side;
 extern s32 ship_party_side_index;
 extern s32 ship_enemy_side_index;
-extern s32 lbl_803472B8;
+extern s32 ship_view_side;
 __declspec(section ".sdata") extern ShipBattleSetupSidesObject *ship_side_objects[2];
 __declspec(section ".sdata") extern ShipBattleSetupSidesActor *ship_side_aux_blocks[2];
 extern s8 script_byte_variables[];
@@ -83,7 +83,7 @@ void ship_battle_setup_sides(void)
         ship_enemy_side_index = 1;
         first = 0;
         second = ship_route_entry->opponent_20;
-        lbl_803472B8 = 0;
+        ship_view_side = 0;
     } else {
         ship_acting_side = 1;
         ship_scoring_side = 0;
@@ -91,7 +91,7 @@ void ship_battle_setup_sides(void)
         ship_enemy_side_index = 0;
         first = ship_route_entry->opponent_20;
         second = 0;
-        lbl_803472B8 = 1;
+        ship_view_side = 1;
     }
     player = &ship_side_entries[ship_acting_side];
     count = player->count_00;

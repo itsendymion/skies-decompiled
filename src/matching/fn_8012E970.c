@@ -41,8 +41,8 @@ extern const f32 lbl_8034A4D8;
 extern const f32 lbl_8034A4F0;
 extern const f32 lbl_8034A4F4;
 extern const f32 lbl_8034A4F8;
-extern const char lbl_8034A4FC[4];
-extern const char lbl_8034A500[4];
+extern const char ship_battle_list_draw_rows_text[4];
+extern const char ship_battle_list_draw_rows_number_format[4];
 
 extern f32 text_style_get_depth(void);
 extern void text_style_set_depth(f32 value);
@@ -150,9 +150,9 @@ void ship_battle_list_draw_rows(void) {
             text_queue_at_position(0x144, y, entry);
             if (textId != -1) {
                 if (textId == -2) {
-                    text_queue_at_position(0x21C, y, lbl_8034A4FC);
+                    text_queue_at_position(0x21C, y, ship_battle_list_draw_rows_text);
                 } else {
-                    text_add_debug_line(0x21C, y, lbl_8034A500, textId);
+                    text_add_debug_line(0x21C, y, ship_battle_list_draw_rows_number_format, textId);
                 }
             }
         }

@@ -37,7 +37,7 @@ typedef struct DisplayLoopState {
 } DisplayLoopState;
 
 extern CardMenuSlotListController *pad_record_table[];
-extern const u8 lbl_802B494C[];
+extern const u8 card_menu_slot_row_moves[];
 extern const f32 lbl_8034B644;
 extern const f32 lbl_8034B650;
 extern const f32 lbl_8034B654;
@@ -55,13 +55,13 @@ extern void panel_record_start_transition(void *target, u16 duration, u16 target
 
 #define UPDATE_DISPLAY(index)                                                \
     do {                                                                     \
-        if (object->payload_24->resources[lbl_802B494C[(index) * 6]] != 0 && \
+        if (object->payload_24->resources[card_menu_slot_row_moves[(index) * 6]] != 0 && \
             panel_record_start_if_target_changed(object->payload_24->resources[                       \
-                            lbl_802B494C[(index) * 6]]->value_28,             \
+                            card_menu_slot_row_moves[(index) * 6]]->value_28,             \
                         6, 5, lbl_8034B644) != 0) {                           \
             panel_record_set_animation_state(object->payload_24->resources[                       \
-                            lbl_802B494C[(index) * 6]]->value_28,             \
-                        0x0F, lbl_802B494C[(index) * 6 + 3]);                 \
+                            card_menu_slot_row_moves[(index) * 6]]->value_28,             \
+                        0x0F, card_menu_slot_row_moves[(index) * 6 + 3]);                 \
         }                                                                    \
     } while (0)
 

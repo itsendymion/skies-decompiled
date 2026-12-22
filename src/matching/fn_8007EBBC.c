@@ -101,7 +101,7 @@ s32 battle_command_apply_hit_reactions(s32 arg0, s32 index, s32 type, s32 mode) 
         break;
 
     case 6:
-        /* Kind 8: flags_count_set_of_22 counts entries, 0x100 per nonzero lbl_802D4600
+        /* Kind 8: flags_count_set_of_22 counts entries, 0x100 per nonzero flag_group_classes
            byte and 1 per zero byte; each nonzero half selects one group. */
         if (mode == 8) {
             flags = flags_count_set_of_22();

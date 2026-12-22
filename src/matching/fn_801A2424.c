@@ -1,8 +1,8 @@
 typedef signed char s8;
 typedef signed int s32;
 
-extern s8 *const lbl_802B9428[];
-extern s8 lbl_8034B690[8];
+extern s8 *const save_place_names[];
+extern s8 memory_card_format_slot_label_format[8];
 
 extern s32 strlen(const s8 *text);
 extern void fn_8025CB24(s8 *destination, s8 *format, ...);
@@ -15,12 +15,12 @@ void memory_card_format_slot_label(s32 slot, s32 index, s8 *out, s32 width)
     s32 remaining;
     s32 i;
 
-    name = lbl_802B9428[index];
+    name = save_place_names[index];
 
     length = strlen(name);
     remaining = width - 4;
     if (length < remaining) {
-        fn_8025CB24(out, lbl_8034B690, slot, name);
+        fn_8025CB24(out, memory_card_format_slot_label_format, slot, name);
     } else {
         out[0] = '#';
         out[1] = slot + '0';

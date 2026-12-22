@@ -3,7 +3,7 @@ typedef unsigned short u16;
 typedef unsigned int u32;
 typedef float f32;
 
-extern char lbl_8034BBD0[8];
+extern char menu_draw_mode_number_text[8];
 extern const f32 lbl_8034BBB0;
 
 extern void text_queue_at_position(s32 x, s32 y, char *text);
@@ -14,7 +14,7 @@ void menu_draw_mode_number(s32 mode, u32 packed, f32 x, f32 y)
     u32 id;
 
     if (mode < 0) {
-        text_queue_at_position((s32)x, (s32)y, lbl_8034BBD0);
+        text_queue_at_position((s32)x, (s32)y, menu_draw_mode_number_text);
         id = packed & 0xFFF0;
         id = (packed & 0xF) + id;
         id--;

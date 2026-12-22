@@ -13,7 +13,7 @@ typedef struct ShipItemListModeStepInput {
     u32 triggerRight;
 } ShipItemListModeStepInput;
 
-extern ShipItemListModeStepInput lbl_8030A6D4[];
+extern ShipItemListModeStepInput pad_inputs[];
 extern s32 active_pad_index;
 extern void ship_item_list_mode_find_usable(s32 first, s32 second);
 
@@ -25,7 +25,7 @@ void ship_item_list_mode_step(s32 value) {
     s32 direction;
     u32 flags;
 
-    inputs = lbl_8030A6D4;
+    inputs = pad_inputs;
     direction = 0;
     flags = inputs[active_pad_index].directionFlags;
     /* bit 1: -1; bit 2: +1; both: 0 */

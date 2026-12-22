@@ -1,6 +1,6 @@
 typedef int (*Fn80185AFCEnabled)(void);
 
-extern Fn80185AFCEnabled lbl_802E97C0[5];
+extern Fn80185AFCEnabled formation_slot_available[5];
 extern unsigned char menu_screen_table[];
 extern float lbl_8034B224;
 extern float lbl_8034B230;
@@ -15,7 +15,7 @@ void formation_screen_reset_rows(void) {
     void *record;
 
     for (i = 0; i < 4; i++) {
-        if (lbl_802E97C0[i]() != 0) {
+        if (formation_slot_available[i]() != 0) {
             record = *(unsigned char **)(*(unsigned char **)(menu_screen_table + 0x78 + i * 4) + 0x24) + 8;
             value = (float)(i * 64 + 61);
             panel_record_reset_to_lower(record);

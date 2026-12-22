@@ -16,11 +16,11 @@ typedef struct BootstrapTask {
     BootstrapResult* result;
 } BootstrapTask;
 
-extern BootstrapTask* lbl_80347660;
+extern BootstrapTask* title_menu_task;
 
 s32 title_menu_choice(void) {
-    if (lbl_80347660->state == 10) {
-        return lbl_80347660->result->terminal_result;
+    if (title_menu_task->state == 10) {
+        return title_menu_task->result->terminal_result;
     }
-    return lbl_80347660->result->active_result;
+    return title_menu_task->result->active_result;
 }

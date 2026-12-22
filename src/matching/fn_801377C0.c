@@ -46,8 +46,8 @@ typedef struct ShipCommandMenuOptionSelectionRequest {
 
 extern ShipCommandMenuOptionInputState *pad_record_table[6];
 extern ShipCommandMenuOptionDefinition crew_records[];
-extern void *lbl_802F7298[];
-extern u8 lbl_8034A690;
+extern void *crew_help_texts[];
+extern u8 ship_blank_name_text;
 
 extern void ship_status_gauge_set_target(s32 value);
 extern void ship_battle_list_set_flag_31(s32 value);
@@ -231,11 +231,11 @@ static inline void show_details(ShipCommandMenuOptionMenuState *data)
         if (selection_owned(data) != 0) {
             value = option_at(data->values, data->selection);
             if (option_valid(value) != 0) {
-                name = lbl_802F7298[value];
+                name = crew_help_texts[value];
             }
         }
         if (name == 0) {
-            name = &lbl_8034A690;
+            name = &ship_blank_name_text;
         }
         ship_name_caption_set_side((s8)side);
         ship_name_caption_set_text(name);

@@ -82,7 +82,7 @@ typedef struct BattleActorActionWorkItemGlobals {
 } BattleActorActionWorkItemGlobals;
 
 extern BattleActorActionWorkItemGlobals battle_state;
-extern BattleActorActionWorkItemOwner *lbl_80347394;
+extern BattleActorActionWorkItemOwner *battle_debug_root;
 extern s32 current_battle_phase;
 extern s16 battle_slot_wait_bits;
 
@@ -106,7 +106,7 @@ extern void battle_member_copy_colour(int index);
 /* Same bodies as the unit's battle_status_window_set_step_gated, battle_status_window_set_mask_gated and battle_status_window_show_or_hide_gated. */
 static inline void set_actor_state(u8 value, int state)
 {
-    BattleActorActionWorkItemOwner *owner = lbl_80347394;
+    BattleActorActionWorkItemOwner *owner = battle_debug_root;
 
     if ((owner != 0 && (owner->inner_24->flags_3C & 0x10) != 0) ||
         (owner == 0 && (s8)value >= 0)) {
@@ -116,7 +116,7 @@ static inline void set_actor_state(u8 value, int state)
 
 static inline void set_actor_mask(u8 value, int other)
 {
-    BattleActorActionWorkItemOwner *owner = lbl_80347394;
+    BattleActorActionWorkItemOwner *owner = battle_debug_root;
 
     if ((owner != 0 && (owner->inner_24->flags_3C & 0x10) != 0) ||
         (owner == 0 && (s8)value >= 0)) {
@@ -126,7 +126,7 @@ static inline void set_actor_mask(u8 value, int other)
 
 static inline void activate_actor(u8 value, int state)
 {
-    BattleActorActionWorkItemOwner *owner = lbl_80347394;
+    BattleActorActionWorkItemOwner *owner = battle_debug_root;
 
     if ((owner != 0 && (owner->inner_24->flags_3C & 0x10) != 0) ||
         (owner == 0 && (s8)value >= 0)) {

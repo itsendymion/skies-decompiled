@@ -12,11 +12,11 @@ typedef struct State {
     Inner* inner_24;
 } State;
 
-extern State* lbl_80347394;
+extern State* battle_debug_root;
 extern void battle_status_window_setters(s8 value, u16 other);
 
 void battle_status_window_set_mask_gated(int value, int other) {
-    State* state = lbl_80347394;
+    State* state = battle_debug_root;
 
     if ((state != 0 && (state->inner_24->flags_3C & 0x10) != 0) ||
         (state == 0 && (s8)value >= 0)) {

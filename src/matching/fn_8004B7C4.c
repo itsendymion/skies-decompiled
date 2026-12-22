@@ -84,8 +84,8 @@ typedef struct VisibilityObject {
     VisibilityState *payload_24;
 } VisibilityObject;
 
-extern VisibilityObject *lbl_80347394;
-extern u32 lbl_803472F4;
+extern VisibilityObject *battle_debug_root;
+extern u32 battle_debug_flags;
 extern f32 lbl_803486DC;
 extern f32 lbl_803486E0;
 extern f32 lbl_803486E4;
@@ -233,9 +233,9 @@ void battle_target_sweep_task(Task *task)
             }
             index = battle_grid_character_at(&transformed, 0);
 
-            if ((lbl_80347394 != 0 &&
-                 (lbl_80347394->payload_24->flags_3C & 0x40U) != 0) ||
-                (lbl_803472F4 & 0x20000000U) != 0) {
+            if ((battle_debug_root != 0 &&
+                 (battle_debug_root->payload_24->flags_3C & 0x40U) != 0) ||
+                (battle_debug_flags & 0x20000000U) != 0) {
                 battle_draw_axis_marker(&transformed, 0, 2);
             }
 

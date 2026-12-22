@@ -53,7 +53,7 @@ extern RouteLookup route_names[];
 extern s32 active_pad_index;
 extern s32 field_directory;
 extern s32 player_ship_placed;
-extern char lbl_802B2308[];
+extern char party_member_join_message[];
 
 extern void fn_8025CB24(char *dst, char *format, ...);
 extern s32 file_exists_on_disc(char *text);
@@ -88,7 +88,7 @@ s32 route_warp_menu(void) {
     ControllerState *controller;
     RouteLookup *lookup;
     RouteLookup *match;
-    char *messages = lbl_802B2308;
+    char *messages = party_member_join_message;
     ChannelResetLoop reset;
 
     controller = pad_record_table[active_pad_index];

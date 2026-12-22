@@ -122,8 +122,8 @@ typedef struct Position {
     f32 y;
 } Position;
 
-extern char *lbl_802EC04C[];
-extern char lbl_803082D0[];
+extern char *shop_panel_texts[];
+extern char menu_resource_root[];
 extern ShopDrawEquipmentComparisonManager *shop_screen_task;
 extern const f32 lbl_8034B878;
 extern const f32 lbl_8034B8B4;
@@ -132,8 +132,8 @@ extern const f32 lbl_8034B904;
 extern const f32 lbl_8034B908;
 extern const f32 lbl_8034B90C;
 extern const f32 lbl_8034B910;
-extern char lbl_8034B914[2];
-extern char lbl_8034B918[2];
+extern char stat_decrease_mark[2];
+extern char stat_increase_mark[2];
 extern const f32 lbl_8034B91C;
 extern const f32 lbl_8034B920;
 extern const f32 lbl_8034B924;
@@ -154,7 +154,7 @@ extern void menu_draw_item_icon(void *context, f32 *xy, s32 id, s32 color, s32 d
 extern s32 menu_sprites_draw_run(void *entries, const void *items, s32 count, f32 *origin,
                        f32 depth, f32 scale_x, f32 scale_y);
 
-/* Menu TU .rodata pool (retail lbl_802B6A18..0x802B8EF0): item layouts, item
+/* Menu TU .rodata pool (retail shop_panel_constants..0x802B8EF0): item layouts, item
  * lists, id tables, texts, stat positions and columns.  The code addresses the
  * tables as offsets from the pool base (r31 + 0xCE8/0x2434/0x24A4/0x24B4), so
  * every object is defined here in retail order; the contents are extracted
@@ -327,11 +327,11 @@ static inline void DrawStatDiff(s16 ix, s16 iy, s16 value)
     if (value != 0) {
         if (value < 0) {
             text_style_set_colour(0xffa00000);
-            text_queue_at_position(ix, iy, lbl_8034B914);
+            text_queue_at_position(ix, iy, stat_decrease_mark);
             text_queue_number(ix, iy, (u16)-value, 0xc004);
         } else {
             text_style_set_colour(0xff00a000);
-            text_queue_at_position(ix, iy, lbl_8034B918);
+            text_queue_at_position(ix, iy, stat_increase_mark);
             text_queue_number(ix, iy, value, 0xc004);
         }
     }
@@ -390,12 +390,12 @@ static inline void DrawCursor(ShopDrawEquipmentComparisonTask *self)
 {
     f32 arrow[2];
 
-    menu_sprites_draw_run(lbl_803082D0 + 8, menu_items_0728, 2, &self->payload_28->cursor_24,
+    menu_sprites_draw_run(menu_resource_root + 8, menu_items_0728, 2, &self->payload_28->cursor_24,
                 lbl_8034B91C, 1.0f, 1.0f);
     if (self->payload_24->timer_0c <= 24) {
         arrow[0] = self->payload_28->cursor_24;
         arrow[1] = self->payload_28->cursor_28 + self->payload_24->blink_08;
-        menu_sprites_draw_run(lbl_803082D0 + 8, menu_items_0750, 1, arrow, lbl_8034B91C, 1.0f, 1.0f);
+        menu_sprites_draw_run(menu_resource_root + 8, menu_items_0750, 1, arrow, lbl_8034B91C, 1.0f, 1.0f);
     }
     self->payload_24->timer_0c++;
     if (self->payload_24->timer_0c >= 30) {
@@ -446,7 +446,7 @@ void shop_draw_equipment_comparison(ShopDrawEquipmentComparisonTask *self)
         text_style_set_colour(0xff201008);
         if (shop_screen_task->roster->members[self->payload_28->member_56].equip[0].id == -1) {
             text_queue_at_position(lbl_8034B904 + self->payload_2c->x_04,
-                        lbl_8034B908 + self->payload_2c->y_08, lbl_802EC04C[0]);
+                        lbl_8034B908 + self->payload_2c->y_08, shop_panel_texts[0]);
         } else {
             p2c = self->payload_2c;
             text_queue_at_position(lbl_8034B904 + p2c->x_04, lbl_8034B908 + p2c->y_08,
@@ -493,7 +493,7 @@ void shop_draw_equipment_comparison(ShopDrawEquipmentComparisonTask *self)
         text_style_set_colour(0xff201008);
         if (shop_screen_task->roster->members[self->payload_28->member_56].equip[1].id == -1) {
             text_queue_at_position(lbl_8034B904 + self->payload_2c->x_04,
-                        lbl_8034B908 + self->payload_2c->y_08, lbl_802EC04C[0]);
+                        lbl_8034B908 + self->payload_2c->y_08, shop_panel_texts[0]);
         } else {
             p2c = self->payload_2c;
             text_queue_at_position(lbl_8034B904 + p2c->x_04, lbl_8034B908 + p2c->y_08,

@@ -27,7 +27,7 @@ typedef struct BattleReactionModePickObject {
     BattleReactionModePickMiddle *middle_24;
 } BattleReactionModePickObject;
 
-extern u32 lbl_80348548;
+extern u32 battle_reaction_modes;
 extern BattleReactionModePickObject *battle_character_find_by_id_or_first(u8 index);
 extern s16 battle_actor_find_record_with_callback(BattleReactionModePickMiddle *middle, s16 mode, s16 sentinel,
                        s16 skip_side_effects);
@@ -51,7 +51,7 @@ s32 battle_reaction_mode_pick(u8 index, u8 action)
     s16 i;
 
     selected = -1;
-    modes_word = lbl_80348548;
+    modes_word = battle_reaction_modes;
     owner = battle_character_find_by_id_or_first(index);
     mode = (s16 *)&modes_word;
     i = 0;

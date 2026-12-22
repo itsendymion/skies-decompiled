@@ -29,13 +29,13 @@ extern f32 lbl_8034C690;
 extern f32 lbl_8034C694;
 extern f32 lbl_8034C698;
 extern char boot_screen_quad[];
-extern char lbl_803165A0[];
+extern char title_boot_draw_context[];
 extern TitleBootScreenWaitLoadState main_mode_states;
-extern TitleBootScreenWaitLoadTransform lbl_802F9038;
-extern s32 lbl_80347820;
-extern u32 lbl_80347824;
-extern s32 lbl_80347828;
-extern TitleBootScreenWaitLoadResource* lbl_80347854;
+extern TitleBootScreenWaitLoadTransform title_boot_load_logo;
+extern s32 title_fade_mode;
+extern u32 title_fade_tick;
+extern s32 title_aram_fill_state;
+extern TitleBootScreenWaitLoadResource* boot_screen_model;
 
 extern void draw_context_pop(char* arg0);
 extern void draw_context_push(char* arg0);
@@ -55,25 +55,25 @@ void title_boot_screen_wait_load(void) {
     f32 value;
 
     primitive_coloured_strip_2d(boot_screen_quad, 4, 0);
-    draw_context_push(lbl_803165A0);
+    draw_context_push(title_boot_draw_context);
     render_set_texture_filter(0x2000);
 
-    transform = &lbl_802F9038;
+    transform = &title_boot_load_logo;
     value = lbl_8034C640;
     transform->field_14 = lbl_8034C690;
-    sprite_group_emit_to_ring_logo(transform, 0, 0, lbl_80347854->owner_04->model_20,
+    sprite_group_emit_to_ring_logo(transform, 0, 0, boot_screen_model->owner_04->model_20,
                 lbl_8034C694, value, lbl_8034C698, lbl_8034C648, value,
                 value);
 
-    draw_context_pop(lbl_803165A0);
-    ready = aram_cache_fill_step(&lbl_80347828);
+    draw_context_pop(title_boot_draw_context);
+    ready = aram_cache_fill_step(&title_aram_fill_state);
 
-    if ((title_front_fade_screen(&lbl_80347820, &lbl_80347824, 0x96) != 0) &&
+    if ((title_front_fade_screen(&title_fade_mode, &title_fade_tick, 0x96) != 0) &&
         (ready != 0)) {
         state = &main_mode_states;
         zero = 0;
         state->field_0C = 5;
-        lbl_80347820 = zero;
-        lbl_80347824 = zero;
+        title_fade_mode = zero;
+        title_fade_tick = zero;
     }
 }

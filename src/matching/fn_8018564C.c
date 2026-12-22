@@ -17,9 +17,9 @@ typedef struct FormationScreenRefreshOptionsOwner {
     FormationScreenRefreshOptionsState **slot_24;
 } FormationScreenRefreshOptionsOwner;
 
-extern Fn8018564CCallback lbl_802E97C0[5];
+extern Fn8018564CCallback formation_slot_available[5];
 extern FormationScreenRefreshOptionsOwner *field_menu_root;
-extern u32 lbl_803470C8;
+extern u32 formation_mode_changed;
 extern void menu_record_set_five_flags(u32 *flags, signed char first, signed char second,
                         signed char third, signed char fourth,
                         signed char fifth);
@@ -38,7 +38,7 @@ void formation_screen_refresh_options(void)
     bit = 1;
     state = field_menu_root->slot_24[0];
     for (index = 0; index < 5; index++) {
-        if (lbl_802E97C0[index]() != 0) {
+        if (formation_slot_available[index]() != 0) {
             mask |= bit << index;
             if (first == -1) {
                 first = index;
@@ -46,10 +46,10 @@ void formation_screen_refresh_options(void)
         }
     }
     state->available_0C = mask;
-    if (lbl_802E97C0[state->selected_04]() == 0) {
+    if (formation_slot_available[state->selected_04]() == 0) {
         state->selected_04 = first;
     }
     state->field_4C = 0;
     menu_record_set_five_flags(&state->flags_00, 1, 0, 0, 0, 1);
-    lbl_803470C8 = 0;
+    formation_mode_changed = 0;
 }

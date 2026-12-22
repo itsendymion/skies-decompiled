@@ -3,7 +3,7 @@ extern const float lbl_803481B8;
 extern void battle_status_window_exists();
 extern void battle_status_window_clear_activity();
 extern void battle_selection_pair();
-extern int lbl_80346AB4;
+extern int battle_camera_reset_held;
 extern void battle_status_window_reset_forward();
 extern void battle_slot_is_able();
 extern void battle_slot_status_bits();
@@ -21,7 +21,7 @@ extern void battle_vector_subtract();
 extern const float lbl_80348214;
 extern unsigned char battle_character_tasks[];
 extern void battle_vector_add();
-extern unsigned char lbl_8030A6D4[];
+extern unsigned char pad_inputs[];
 extern int active_pad_index;
 extern void battle_status_window_set_step_gated();
 extern void battle_status_window_show_or_hide_gated();
@@ -84,7 +84,7 @@ L_80012630:
     b L_80012A20
 L_80012640:
     li r0, 0x0
-    stw r0, lbl_80346AB4
+    stw r0, battle_camera_reset_held
     bl battle_status_window_reset_forward
     lha r0, 0xa(r1)
     extsb r28, r0
@@ -318,8 +318,8 @@ L_80012950:
     addi r5, r31, 0x20
     bl direction_angles_from_a_to_b
     lha r4, 0x2c(r30)
-    lis r3, lbl_8030A6D4@ha
-    addi r3, r3, lbl_8030A6D4@l
+    lis r3, pad_inputs@ha
+    addi r3, r3, pad_inputs@l
     subi r0, r4, 0x1
     sth r0, 0x2c(r30)
     lwz r0, active_pad_index
@@ -396,7 +396,7 @@ L_80012A98:
     li r4, 0x1
     extsb r3, r0
     bl battle_status_window_show_or_hide_gated
-    lwz r0, lbl_80346AB4
+    lwz r0, battle_camera_reset_held
     cmpwi r0, 0x0
     beq L_80012AE8
     lhz r0, 0x12(r29)
@@ -406,7 +406,7 @@ L_80012A98:
     cmplwi r0, 0x0
     bne L_80012CDC
     li r0, 0x0
-    stw r0, lbl_80346AB4
+    stw r0, battle_camera_reset_held
     b L_80012CDC
 L_80012AE8:
     lwz r3, 0x0(r29)
@@ -419,7 +419,7 @@ L_80012AE8:
     lfs f0, lbl_803481B8
     stfs f1, 0x8(r30)
     stfs f0, 0x10(r30)
-    stw r0, lbl_80346AB4
+    stw r0, battle_camera_reset_held
     b L_80012CDC
 L_80012B18:
     lha r0, 0x18(r29)
@@ -606,7 +606,7 @@ L_80012D94:
     li r0, 0x1
     sth r0, 0x30(r30)
 L_80012DBC:
-    lwz r0, lbl_80346AB4
+    lwz r0, battle_camera_reset_held
     cmpwi r0, 0x0
     beq L_80012DEC
     lhz r0, 0x12(r29)
@@ -616,7 +616,7 @@ L_80012DBC:
     cmplwi r0, 0x0
     bne L_80012E84
     li r0, 0x0
-    stw r0, lbl_80346AB4
+    stw r0, battle_camera_reset_held
     b L_80012E84
 L_80012DEC:
     lwz r3, 0x0(r29)
@@ -627,7 +627,7 @@ L_80012DEC:
     lfs f0, lbl_803481B8
     li r0, 0x1
     stfs f0, 0x8(r30)
-    stw r0, lbl_80346AB4
+    stw r0, battle_camera_reset_held
     b L_80012E84
 L_80012E14:
     lha r0, 0x18(r29)

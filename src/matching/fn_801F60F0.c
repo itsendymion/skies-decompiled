@@ -1,4 +1,4 @@
-extern char lbl_802D4758[];
+extern char script_cmd_undefined_message[];
 
 extern void debug_print_compiled_out(const char* format, ...);
 
@@ -7,6 +7,6 @@ extern void debug_print_compiled_out(const char* format, ...);
  * 0xC8: logs "scptSTUB: code error!" and does not consume the command word.
  */
 int script_cmd_undefined(void) {
-    debug_print_compiled_out(lbl_802D4758);
+    debug_print_compiled_out(script_cmd_undefined_message);
     return 0;
 }

@@ -103,7 +103,7 @@ typedef struct ParticleBurstEmitterSetupRecord {
     f32 value_78;
 } ParticleBurstEmitterSetupRecord;
 
-extern Vec3f lbl_802B0FD0;
+extern Vec3f particle_vector_constants;
 
 extern void *arena_allocate_counted_list0(s32 heap, s32 size);
 extern void *object_texture_list(ParticleBurstEmitterSetupOwner *owner);
@@ -166,7 +166,7 @@ void particle_burst_emitter_setup(ParticleBurstEmitterSetupOwner *owner, Particl
     owner->active_1FB = 0;
     owner->pending_1FA = 0;
     for (i = 0, angle = 0; i < owner->count_22C; i++) {
-        Vec3f base = lbl_802B0FD0;
+        Vec3f base = particle_vector_constants;
         entries[i].value_10 = (s32)((f32)owner->value_230 * (3.0517578125e-05f * (f32)game_rand()));
         if (mode == 1) {
             point_on_horizontal_circle(&entries[i], &base, scale, (s32)(360.0f * (3.0517578125e-05f * (f32)game_rand())));

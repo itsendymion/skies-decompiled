@@ -66,11 +66,11 @@ extern RouteMarkerDrawCoordinatorOwner *worldmap_screen_model;
 extern f32 worldmap_sprite_rotation;
 extern RouteMarkerDrawCoordinatorClock *player_actor;
 extern RouteMarkerDrawCoordinatorPoint worldmap_screen_marker_positions[][29];
-extern u8 lbl_802E725C[];
-extern u8 lbl_802E72AC[];
-extern u8 lbl_802E72FC[];
-extern u8 lbl_802E734C[];
-extern u8 lbl_802E739C[];
+extern u8 camera_panel0_group0[];
+extern u8 camera_panel0_group1[];
+extern u8 camera_panel0_group2[];
+extern u8 camera_panel0_group3[];
+extern u8 camera_panel0_group4[];
 
 extern void *sprite_file_find_group(void *table, u32 index);
 extern f32 text_object_draw(u16 flags, void *object, u32 style, u32 mode, f32 x, f32 y,
@@ -184,7 +184,7 @@ void route_marker_draw_coordinator(void)
                         (f32)state->y_28, z, 1.0f, 1.0f);
     }
 
-    marker = lbl_802E725C;
+    marker = camera_panel0_group0;
     cx = 500.0f;
     cy = 332.0f;
     if (worldmap_screen_state->shifted_3A != 0) {
@@ -192,7 +192,7 @@ void route_marker_draw_coordinator(void)
         cy += 8.0f;
     }
     z = text_object_draw(0x8004, marker, 0, -1, cx, cy, z, 1.0f, 1.0f);
-    marker = lbl_802E72AC;
+    marker = camera_panel0_group1;
     cx = 492.0f;
     cy = 324.0f;
     if (worldmap_screen_state->shifted_3A != 0) {
@@ -201,7 +201,7 @@ void route_marker_draw_coordinator(void)
     }
     z = text_object_draw(0x8004, marker, 0, -1, cx, cy, z, 1.0f, 1.0f);
     worldmap_sprite_rotation = (f32)(0xFFFF - (s32)player_actor->angle_48 % 0xFFFF);
-    marker = lbl_802E72FC;
+    marker = camera_panel0_group2;
     cx = 548.0f;
     cy = 346.0f;
     if (worldmap_screen_state->shifted_3A != 0) {
@@ -209,7 +209,7 @@ void route_marker_draw_coordinator(void)
         cy += 8.0f;
     }
     z = text_object_draw(0xC004, marker, 0, -1, cx, cy, z, 1.0f, 1.0f);
-    marker = lbl_802E734C;
+    marker = camera_panel0_group3;
     cx = 543.0f;
     cy = 340.0f;
     if (worldmap_screen_state->shifted_3A != 0) {
@@ -217,7 +217,7 @@ void route_marker_draw_coordinator(void)
         cy += 8.0f;
     }
     z = text_object_draw(0xC004, marker, 0, -1, cx, cy, z, 1.0f, 1.0f);
-    marker = lbl_802E739C;
+    marker = camera_panel0_group4;
     cx = 547.0f;
     cy = 379.0f;
     if (worldmap_screen_state->shifted_3A != 0) {

@@ -39,7 +39,7 @@ typedef struct ScriptCmdMessagePayloadGlobal {
     s32 field_15C8;
 } ScriptCmdMessagePayloadGlobal;
 
-extern char lbl_802D4D40[];
+extern char script_print_command_template[];
 extern float lbl_8034C1E0;
 extern ScriptCmdMessagePayloadGlobal field_script_state;
 
@@ -58,7 +58,7 @@ s32 script_cmd_message_payload(u32 flags, ScriptCmdMessagePayloadState *state) {
     u16 flag_bits;
     u8 *payload;
     char *message_base;
-    message_base = lbl_802D4D40;
+    message_base = script_print_command_template;
     flag_bits = (u16)flags;
 
     if (flags & 1) {

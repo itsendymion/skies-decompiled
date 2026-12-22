@@ -2,8 +2,8 @@ typedef unsigned int u32;
 
 extern u32 video_end_wait_retraces;
 extern int devkit_report_enabled;
-extern char lbl_802C43FC[];
-extern char lbl_802C424C[];
+extern char video_end_frame_message[];
+extern char video_fifo_message[];
 
 extern void fn_8024DF5C(u32 value);
 extern void video_report_hang(void);
@@ -35,7 +35,7 @@ void video_end_frame(void) {
         }
 
         if (devkit_report_enabled != 0) {
-            OSReport(lbl_802C43FC);
+            OSReport(video_end_frame_message);
         }
 
         reinitialized = 1;
@@ -52,7 +52,7 @@ void video_end_frame(void) {
         GXSetGPFifo(current);
 
         if (devkit_report_enabled != 0) {
-            OSReport(lbl_802C424C, 0x3C000, 0x10000);
+            OSReport(video_fifo_message, 0x3C000, 0x10000);
         }
 
     poll:

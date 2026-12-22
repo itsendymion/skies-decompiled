@@ -44,8 +44,8 @@ typedef struct StatusPanelTextPagePanel {
     StatusPanelTextPageRecord *record_BC;
 } StatusPanelTextPagePanel;
 
-extern char *lbl_803467C0[2];
-extern char lbl_802EBB20[];
+extern char *status_detail_labels[2];
+extern char menu_empty_name[];
 extern const f32 lbl_8034B3C0;
 extern const f32 lbl_8034B3C8;
 extern const f32 lbl_8034B3CC;
@@ -97,24 +97,24 @@ void status_panel_text_page(StatusPanelTextPagePanel *panel) {
         if (record->name_4C != 0) {
             text_queue_at_position(x + 50, y + 6, record->name_4C);
         } else {
-            text_queue_at_position(x + 50, y + 6, lbl_802EBB20);
+            text_queue_at_position(x + 50, y + 6, menu_empty_name);
         }
         if (record->name_50 != 0) {
             text_queue_at_position(x + 50, y + 30, record->name_50);
         } else {
-            text_queue_at_position(x + 50, y + 30, lbl_802EBB20);
+            text_queue_at_position(x + 50, y + 30, menu_empty_name);
         }
         break;
     case 3:
         if (record->name_54 != 0) {
             text_queue_at_position(x + 50, y + 6, record->name_54);
         } else {
-            text_queue_at_position(x + 50, y + 6, lbl_802EBB20);
+            text_queue_at_position(x + 50, y + 6, menu_empty_name);
         }
         break;
     case 4:
-        text_queue_at_position(x + 28, y + 6, lbl_803467C0[0]);
-        text_queue_at_position(x + 28, y + 30, lbl_803467C0[1]);
+        text_queue_at_position(x + 28, y + 6, status_detail_labels[0]);
+        text_queue_at_position(x + 28, y + 30, status_detail_labels[1]);
         menu_draw_eight_digit_number(x + 272, y + 10, lbl_8034B3F0 + panel->depth_74, record->text_58, 0xFF201008, 0);
         rank = record->rank_04;
         if (rank != 99) {

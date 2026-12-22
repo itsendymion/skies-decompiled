@@ -63,7 +63,7 @@ extern CommandColumnRunSelectionGlobal menu_screen_table;
 extern CommandColumnRunSelectionConfig menu_page_records;
 extern CommandColumnRunSelectionOwner *field_menu_root;
 extern u8 game_progress[];
-extern void *lbl_80347154;
+extern void *menu_pad_index;
 extern const float lbl_8034AFB0;
 
 extern int inventory_query_row_count(s8 arg0, s8 arg1, int mode, s8 arg3);
@@ -110,7 +110,7 @@ int command_column_run_selection(void)
     }
 
 handle_input:
-    if (menu_input_fires(lbl_80347154, 5) != 0) {
+    if (menu_input_fires(menu_pad_index, 5) != 0) {
         state->field_08 = state->field_04;
         state->field_04++;
         if (state->field_04 >= count) {
@@ -119,7 +119,7 @@ handle_input:
         goto update_first;
     }
 
-    if (menu_input_fires(lbl_80347154, 4) != 0) {
+    if (menu_input_fires(menu_pad_index, 4) != 0) {
         state->field_08 = state->field_04;
         state->field_04--;
         if (state->field_04 < 0) {
@@ -128,35 +128,35 @@ handle_input:
         goto update_first;
     }
 
-    if (menu_input_fires(lbl_80347154, 7) != 0) {
+    if (menu_input_fires(menu_pad_index, 7) != 0) {
         state->field_18 = state->field_14;
         state->field_14 = menu_mask_next_enabled(state->field_1C, 1, state->field_14,
                                       0, 7);
         goto update_second;
     }
 
-    if (menu_input_fires(lbl_80347154, 6) != 0) {
+    if (menu_input_fires(menu_pad_index, 6) != 0) {
         state->field_18 = state->field_14;
         state->field_14 = menu_mask_next_enabled(state->field_1C, -1, state->field_14,
                                       0, 7);
         goto update_second;
     }
 
-    if (menu_input_fires(lbl_80347154, 0x10) != 0) {
+    if (menu_input_fires(menu_pad_index, 0x10) != 0) {
         state->field_28 = state->field_24;
         state->field_24 = menu_mask_next_enabled(state->field_2C, 1, state->field_24,
                                       0, 7);
         goto complete;
     }
 
-    if (menu_input_fires(lbl_80347154, 0x11) != 0) {
+    if (menu_input_fires(menu_pad_index, 0x11) != 0) {
         state->field_28 = state->field_24;
         state->field_24 = menu_mask_next_enabled(state->field_2C, -1, state->field_24,
                                       0, 7);
         goto complete;
     }
 
-    if (menu_input_fires(lbl_80347154, 2) != 0) {
+    if (menu_input_fires(menu_pad_index, 2) != 0) {
         if (field_menu_refresh_query(&query) == 1) {
             field_menu_resolve_resource_slot(2);
             return 1;
@@ -165,7 +165,7 @@ handle_input:
         goto done;
     }
 
-    if (menu_input_fires(lbl_80347154, 1) != 0) {
+    if (menu_input_fires(menu_pad_index, 1) != 0) {
         field_menu_resolve_resource_slot(5);
         return -1;
     }

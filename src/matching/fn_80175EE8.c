@@ -105,8 +105,8 @@ extern SelectionScreenNavigateConfig menu_page_records;
 extern s8 game_progress[];
 extern SelectionScreenNavigateUiGlobal menu_screen_table;
 extern SelectionScreenNavigateOwner *field_menu_root;
-extern void *lbl_80347154;
-extern int lbl_80347128;
+extern void *menu_pad_index;
+extern int equipment_changes_shown;
 
 extern int inventory_query_row_count(s8 arg0, s8 arg1, int mode, s8 arg3);
 extern int inventory_query_page_count(s8 arg0, s8 arg1, int mode, s8 arg3);
@@ -157,7 +157,7 @@ int selection_screen_navigate(void)
     field_menu_set_help_text(entry.rows[record->field_04].value_10);
 
     if (count <= 0) {
-        if (menu_input_fires(lbl_80347154, 1) != 0) {
+        if (menu_input_fires(menu_pad_index, 1) != 0) {
             field_menu_resolve_resource_slot(5);
             return -1;
         }
@@ -169,7 +169,7 @@ int selection_screen_navigate(void)
         record->field_6C = 1;
         menu_record_set_five_flags(record, 1, 0, 0, 0, 1);
 
-        if (menu_input_fires(lbl_80347154, 5) != 0) {
+        if (menu_input_fires(menu_pad_index, 5) != 0) {
             record->field_08 = record->field_04;
             record->field_04 = record->field_04 + 1;
             if (record->field_04 >= count) {
@@ -181,7 +181,7 @@ int selection_screen_navigate(void)
             goto done;
         }
 
-        if (menu_input_fires(lbl_80347154, 4) != 0) {
+        if (menu_input_fires(menu_pad_index, 4) != 0) {
             record->field_08 = record->field_04;
             record->field_04 = record->field_04 - 1;
             if (record->field_04 < 0) {
@@ -193,7 +193,7 @@ int selection_screen_navigate(void)
             goto done;
         }
 
-        if (menu_input_fires(lbl_80347154, 7) != 0) {
+        if (menu_input_fires(menu_pad_index, 7) != 0) {
             record->field_48 = record->field_44;
             record->field_44 = record->field_44 + 1;
             if (record->field_44 >= value_count) {
@@ -205,7 +205,7 @@ int selection_screen_navigate(void)
             goto done;
         }
 
-        if (menu_input_fires(lbl_80347154, 6) != 0) {
+        if (menu_input_fires(menu_pad_index, 6) != 0) {
             record->field_48 = record->field_44;
             record->field_44 = record->field_44 - 1;
             if (record->field_44 < 0) {
@@ -217,16 +217,16 @@ int selection_screen_navigate(void)
             goto done;
         }
 
-        if (menu_input_fires(lbl_80347154, 2) != 0) {
+        if (menu_input_fires(menu_pad_index, 2) != 0) {
             if (config->field_3C4 == 0) {
-                lbl_80347128 = 1;
+                equipment_changes_shown = 1;
             } else {
-                lbl_80347128 = 0;
+                equipment_changes_shown = 0;
             }
             goto dispatch_state;
         }
 
-        if (menu_input_fires(lbl_80347154, 1) != 0) {
+        if (menu_input_fires(menu_pad_index, 1) != 0) {
             field_menu_resolve_resource_slot(5);
             return -1;
         }
@@ -236,7 +236,7 @@ int selection_screen_navigate(void)
         record->field_6C = 0;
         menu_record_set_five_flags(record, 0, 1, 0, 0, 0);
 
-        if (menu_input_fires(lbl_80347154, 7) != 0) {
+        if (menu_input_fires(menu_pad_index, 7) != 0) {
             record->field_18 = record->field_14;
             record->field_14 = menu_mask_next_enabled(record->field_1C, 1,
                                            record->field_14, 0, 7);
@@ -246,7 +246,7 @@ int selection_screen_navigate(void)
             goto done;
         }
 
-        if (menu_input_fires(lbl_80347154, 6) != 0) {
+        if (menu_input_fires(menu_pad_index, 6) != 0) {
             record->field_18 = record->field_14;
             record->field_14 = menu_mask_next_enabled(record->field_1C, -1,
                                            record->field_14, 0, 7);
@@ -256,28 +256,28 @@ int selection_screen_navigate(void)
             goto done;
         }
 
-        if (menu_input_fires(lbl_80347154, 2) != 0) {
-            lbl_80347128 = 1;
+        if (menu_input_fires(menu_pad_index, 2) != 0) {
+            equipment_changes_shown = 1;
             goto dispatch_state;
         }
 
-        if (menu_input_fires(lbl_80347154, 1) != 0) {
-            lbl_80347128 = 0;
+        if (menu_input_fires(menu_pad_index, 1) != 0) {
+            equipment_changes_shown = 0;
             goto dispatch_state;
         }
         goto done;
 
     case 6:
         if (field_menu_any_node_box_busy() == 0) {
-            if (lbl_80347128 == 1) {
+            if (equipment_changes_shown == 1) {
                 record->field_6C = 0;
             } else {
                 record->field_6C = 1;
             }
-        } else if (menu_input_fires(lbl_80347154, 2) != 0 ||
-                   menu_input_fires(lbl_80347154, 1) != 0) {
+        } else if (menu_input_fires(menu_pad_index, 2) != 0 ||
+                   menu_input_fires(menu_pad_index, 1) != 0) {
             field_menu_release_node_boxes();
-            if (lbl_80347128 == 1) {
+            if (equipment_changes_shown == 1) {
                 record->field_6C = 0;
             } else {
                 record->field_6C = 1;

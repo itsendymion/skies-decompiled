@@ -31,7 +31,7 @@ extern void *field_menu_sprites3;
 extern const double lbl_8034B438;
 extern const f32 lbl_8034B444;
 extern const char ship_accessory_records[];
-extern const char lbl_802EBB20[];
+extern const char menu_empty_name[];
 
 extern ShipAccessoryDrawRowResource *sprite_file_find_group(void *owner, s32 id);
 extern void sprite_group_draw_quads_state2_default(f32 depth, f32 left, void *resource, u32 flags_a, u32 flags_b, f32 scale, f32 amount, s32 mode);
@@ -61,7 +61,7 @@ void ship_accessory_draw_row(ShipAccessoryDrawRowPayload *self, s32 arg1)
 
         text = ship_accessory_records + (arg1 - 0x1B8) * 0x28;
     } else {
-        text = lbl_802EBB20;
+        text = menu_empty_name;
     }
 
     index = arg1 - 0x1B8;

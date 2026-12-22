@@ -36,8 +36,8 @@ typedef struct TextureListLoadGvrUnkCacheEntry {
 extern s32 texture_cache_error[];
 extern TextureListLoadGvrUnkCacheEntry* texture_record_table;
 extern char texture_file_directory[];
-extern const char lbl_80348060[5];
-extern const char lbl_80348068[5];
+extern const char gvr_path_suffix_a[5];
+extern const char gvr_path_suffix_b[5];
 
 extern void render_texture_clear_error(TextureListLoadGvrUnk* arg0);
 extern s32 render_texture_resolve_shared_entry(TextureListLoadGvrUnk* arg0, u32 arg1, void** arg2, u32* arg3);
@@ -73,11 +73,11 @@ s32 texture_list_load_gvr(TextureListLoadGvrUnk* arg0, u32 arg1) {
         return result;
     }
 
-    render_texture_file_name(path_a, arg0->entries[arg1].field_0, lbl_80348060);
+    render_texture_file_name(path_a, arg0->entries[arg1].field_0, gvr_path_suffix_a);
     fn_8025F120(path_b, texture_file_directory);
     fn_8025F0B0(path_b, path_a);
     if (stream_file_open(path_b) < 0) {
-        render_texture_file_name(path_a, arg0->entries[arg1].field_0, lbl_80348068);
+        render_texture_file_name(path_a, arg0->entries[arg1].field_0, gvr_path_suffix_b);
         fn_8025F120(path_b, texture_file_directory);
         fn_8025F0B0(path_b, path_a);
         if (stream_file_open(path_b) < 0) {

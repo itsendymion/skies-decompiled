@@ -52,8 +52,8 @@ typedef struct BattleCharacterLoaderTaskGlobals {
 
 extern BattleCharacterLoaderTaskGlobals battle_state;
 extern char battle_character_loader_prefix[];
-extern char lbl_803489E8[7];
-extern char lbl_803489F0[5];
+extern char battle_loader_prefix_format[7];
+extern char battle_character_loader_format[5];
 
 extern char *fn_8025F120(char *destination, const char *source);
 extern u8 battle_parse_save_command_name(const char *name, s32 *value);
@@ -126,16 +126,16 @@ void battle_character_loader_task(BattleCharacterLoaderTaskTask *task)
                     fn_8025CB24(prefix, battle_character_loader_prefix);
                     break;
                 default:
-                    fn_8025CB24(prefix, lbl_803489E8);
+                    fn_8025CB24(prefix, battle_loader_prefix_format);
                     break;
                 }
                 break;
             case 2:
             case 3:
-                fn_8025CB24(prefix, lbl_803489E8);
+                fn_8025CB24(prefix, battle_loader_prefix_format);
                 break;
             }
-            fn_8025CB24(path, lbl_803489F0, prefix, loader->name_0C);
+            fn_8025CB24(path, battle_character_loader_format, prefix, loader->name_0C);
             if (file_exists_on_disc(path) == 0) {
                 loader->index_8C++;
             } else {

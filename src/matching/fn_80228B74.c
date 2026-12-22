@@ -8,7 +8,7 @@ typedef struct ModeStateArray {
     s32 title_state_0c;
 } ModeStateArray;
 
-extern u8 lbl_802D96CC[];
+extern u8 title_front_state15_storage_screen_stage_name[];
 extern ModeStateArray main_mode_states;
 
 extern void warp_request_stage(void *arg0);
@@ -23,7 +23,7 @@ void title_front_state15_storage_screen(void)
     switch (storage_screen_run_frame()) {
     case 0:
         play_time_reset();
-        warp_request_stage(lbl_802D96CC);
+        warp_request_stage(title_front_state15_storage_screen_stage_name);
         main_mode_enter(6);
         break;
     case 1:

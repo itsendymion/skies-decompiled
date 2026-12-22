@@ -6,14 +6,14 @@ typedef struct BattleResourceIdFormatNameDigits {
     s8 digits[4];
 } BattleResourceIdFormatNameDigits;
 
-extern BattleResourceIdFormatNameDigits lbl_803485D0;
+extern BattleResourceIdFormatNameDigits battle_resource_id_digits;
 extern const char battle_resource_name_format[];
 extern const char battle_resource_id_format[];
 
 extern s32 fn_8025CB24(char *destination, const char *format, ...);
 
 s32 battle_resource_id_format_name(s32 value, char *destination) {
-    BattleResourceIdFormatNameDigits table = lbl_803485D0;
+    BattleResourceIdFormatNameDigits table = battle_resource_id_digits;
 
     if (value == 9999999) {
         return 0;

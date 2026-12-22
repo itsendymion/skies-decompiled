@@ -11,8 +11,8 @@ extern void *arena_allocate_counted_list0(s32 heap, u32 size);
 extern void arena_free_list0(void *resource);
 extern void debug_print_compiled_out(const char *format, ...);
 extern void *memcpy(void *destination, const void *source, u32 size);
-extern char lbl_802D478C[];
-extern char lbl_802D47A4[];
+extern char field_script_load_message1[];
+extern char field_script_load_message2[];
 
 s32 field_script_load(const char *path)
 {
@@ -34,7 +34,7 @@ s32 field_script_load(const char *path)
     if (object != 0) {
         size = *(u32 *)(object + 0x54);
         if (size == 0) {
-            debug_print_compiled_out(lbl_802D478C);
+            debug_print_compiled_out(field_script_load_message1);
         }
 
         aligned_size = (size + 0x1F) & ~0x1F;
@@ -60,7 +60,7 @@ s32 field_script_load(const char *path)
         *(void **)(field_script_state + 0) = arena_allocate_counted_list0(
             1, ((aligned_size >> 2) + 1) << 2);
         if (*(void **)(field_script_state + 0) == 0) {
-            debug_print_compiled_out(lbl_802D47A4);
+            debug_print_compiled_out(field_script_load_message2);
         }
 
         memcpy(*(void **)(field_script_state + 0), cursor, aligned_size);

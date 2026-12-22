@@ -51,7 +51,7 @@ extern const f32 lbl_8034C538;
 extern const f32 lbl_8034C53C;
 extern const f32 lbl_8034C540;
 extern const f64 lbl_8034C548;
-extern void *lbl_8034702C;
+extern void *ship_battle_model;
 
 extern void draw_context_init_default(WindowEffectFadingCopyTaskContext *context);
 extern void status_window_set_alpha_and_tint(WindowEffectFadingCopyTaskContext *context, f32 value, s16 index);
@@ -68,7 +68,7 @@ void window_effect_fading_copy_task(WindowEffectFadingCopyTaskState *self)
     WindowEffectFadingCopyTaskContext context;
     f32 phase;
 
-    if (lbl_8034702C == 0 && self->state_19 <= 1) {
+    if (ship_battle_model == 0 && self->state_19 <= 1) {
         self->state_19 = 2;
     }
     switch (self->state_19) {

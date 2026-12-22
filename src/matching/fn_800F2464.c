@@ -79,7 +79,7 @@ typedef struct WanderingActorMachineObject {
 } WanderingActorMachineObject;
 
 extern f32 route_actor_move_probe_step[3];
-extern Vec3f lbl_802B221C;
+extern Vec3f route_actor_probe_offset;
 extern f32 lbl_80349A2C;
 extern f32 lbl_80349A50;
 extern f32 lbl_80349A38;
@@ -454,7 +454,7 @@ void wandering_actor_machine(WanderingActorMachineObject *arg)
             object->position_38.y += object->velocity_5C.y;
             object->position_38.z += object->velocity_5C.z;
             actor_publish_collision_transform(object);
-            moved = route_actor_probe_move(object, object->rotation_44, &lbl_802B221C);
+            moved = route_actor_probe_move(object, object->rotation_44, &route_actor_probe_offset);
             if (moved == 0) {
                 object->position_38.x = x;
                 object->position_38.y = y;

@@ -45,7 +45,7 @@ extern const f32 lbl_8034B8C4;
 extern const f32 lbl_8034B878;
 extern const f32 lbl_8034B930;
 extern const f32 lbl_8034B934;
-extern ShopSelectionPanelCreateTable lbl_802EBF60;
+extern ShopSelectionPanelCreateTable selection_panel_record;
 
 extern ShopSelectionPanelCreateTask *task_create_after_parent(
     void *owner,
@@ -76,7 +76,7 @@ ShopSelectionPanelCreateTask *shop_selection_panel_create(void *owner) {
     task->payload28->field_10 = lbl_8034B930;
     task->payload28->field_00 = lbl_8034B934;
     task->payload28->field_52 = 1;
-    task->payload28->field_4c = lbl_802EBF60.field_18;
+    task->payload28->field_4c = selection_panel_record.field_18;
     panel_record_reset_to_lower(task->payload28);
 
     return task;

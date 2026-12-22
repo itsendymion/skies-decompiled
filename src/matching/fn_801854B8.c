@@ -12,8 +12,8 @@ typedef struct FormationScreenFollowModeChangeOwner {
 
 extern u8 menu_screen_table[];
 extern FormationScreenFollowModeChangeOwner *field_menu_root;
-extern int lbl_803470C8;
-extern int lbl_80347124;
+extern int formation_mode_changed;
+extern int formation_mode;
 
 extern const float lbl_8034B224;
 extern const float lbl_8034B228;
@@ -38,9 +38,9 @@ void formation_screen_follow_mode_change(void)
 
     state = field_menu_root->slot_24[0];
     mode = flags_ac8_count_set();
-    previous = lbl_80347124;
+    previous = formation_mode;
     if (mode != previous) {
-        lbl_803470C8 = 1;
+        formation_mode_changed = 1;
         if (previous == 1) {
             payload = ((FormationScreenFollowModeChangeEntry **)menu_screen_table)[0x20]->payload_24;
             *(int *)payload = 1;
@@ -69,5 +69,5 @@ void formation_screen_follow_mode_change(void)
             }
         }
     }
-    lbl_80347124 = mode;
+    formation_mode = mode;
 }

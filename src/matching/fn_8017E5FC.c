@@ -34,7 +34,7 @@ typedef struct TransitionScreenInputState {
 
 extern TransitionScreenInputTable menu_screen_table;
 extern u8 *field_menu_root;
-extern void *lbl_80347154;
+extern void *menu_pad_index;
 extern const f32 lbl_8034B120;
 extern const f32 lbl_8034B124;
 extern const f32 lbl_8034B128;
@@ -95,7 +95,7 @@ s32 transition_screen_input(void)
     if (state->mode_6C == 6) {
         goto done;
     }
-    if (menu_input_fires(lbl_80347154, 5) != 0) {
+    if (menu_input_fires(menu_pad_index, 5) != 0) {
         state->previous_08 = state->cursor_04;
         state->cursor_04 = menu_mask_next_enabled(state->list_0C, 1, state->cursor_04, 0, 7);
         if (state->cursor_04 != state->previous_08) {
@@ -103,7 +103,7 @@ s32 transition_screen_input(void)
         }
         goto done;
     }
-    if (menu_input_fires(lbl_80347154, 4) != 0) {
+    if (menu_input_fires(menu_pad_index, 4) != 0) {
         state->previous_08 = state->cursor_04;
         state->cursor_04 = menu_mask_next_enabled(state->list_0C, -1, state->cursor_04, 0, 7);
         if (state->cursor_04 != state->previous_08) {
@@ -111,21 +111,21 @@ s32 transition_screen_input(void)
         }
         goto done;
     }
-    if (menu_input_fires(lbl_80347154, 7) != 0) {
+    if (menu_input_fires(menu_pad_index, 7) != 0) {
         state->previous_page_28 = state->page_24;
         state->page_24 = menu_mask_next_enabled(state->page_list_2C, 1, state->page_24, 0, 7);
         goto pages;
     }
-    if (menu_input_fires(lbl_80347154, 6) != 0) {
+    if (menu_input_fires(menu_pad_index, 6) != 0) {
         state->previous_page_28 = state->page_24;
         state->page_24 = menu_mask_next_enabled(state->page_list_2C, -1, state->page_24, 0, 7);
         goto pages;
     }
-    if (menu_input_fires(lbl_80347154, 2) != 0) {
+    if (menu_input_fires(menu_pad_index, 2) != 0) {
         field_menu_resolve_resource_slot(2);
         return 1;
     }
-    if (menu_input_fires(lbl_80347154, 1) != 0) {
+    if (menu_input_fires(menu_pad_index, 1) != 0) {
         field_menu_resolve_resource_slot(5);
         return -1;
     }

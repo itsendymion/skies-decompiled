@@ -49,14 +49,14 @@ typedef struct TitleMovieStateRestartMusicScene {
 extern u32 __OSBusClock : 0x800000F8;
 #define OS_TIMER_CLOCK (__OSBusClock / 4)
 
-extern TitleMovieStateRestartMusicRoot *lbl_8034784C;
+extern TitleMovieStateRestartMusicRoot *title_screen_root;
 extern TitleMovieStateRestartMusicScreen title_sprite_data;
 extern TitleMovieStateRestartMusicScene main_mode_states;
-extern u32 lbl_80347840;
+extern u32 title_stream_milliseconds;
 extern u32 title_stream_handle;
 extern u32 title_stream_start_tick;
-extern s32 lbl_8034783C;
-extern const char lbl_802D96D8[];
+extern s32 title_music_failed;
+extern const char title_music_path[];
 extern const f32 lbl_8034C640;
 extern const f32 lbl_8034C644;
 extern const f32 lbl_8034C648;
@@ -79,7 +79,7 @@ static inline void update_items(void)
     s32 i;
 
     for (i = 0; i < 5; i++) {
-        stepped_values_advance_four(&lbl_8034784C->slots_128[i]);
+        stepped_values_advance_four(&title_screen_root->slots_128[i]);
     }
 }
 
@@ -89,17 +89,17 @@ static inline void draw_panels(void)
     TitleMovieStateRestartMusicSlot *slots;
 
     title_draw_cycle_scene();
-    slots = lbl_8034784C->slots_128;
+    slots = title_screen_root->slots_128;
     update_items();
     sprite_group_emit_to_ring_logo(&screen->list_138, lbl_8034C640, lbl_8034C640, lbl_8034C644, lbl_8034C648, 0, 0,
                 lbl_8034C640, slots[0].value_34,
-                lbl_8034784C->holder_35C->resource_04->field_20);
+                title_screen_root->holder_35C->resource_04->field_20);
     sprite_group_emit_to_ring_logo(&screen->list_228, lbl_8034C640, lbl_8034C640, lbl_8034C64C, lbl_8034C648, 0, 0,
                 lbl_8034C640, slots[4].value_34,
-                lbl_8034784C->holder_35C->resource_04->field_20);
+                title_screen_root->holder_35C->resource_04->field_20);
     sprite_group_emit_to_ring_logo(&screen->list_4F8, lbl_8034C640, lbl_8034C640, lbl_8034C650, lbl_8034C648, 0, 0,
                 lbl_8034C640, slots[4].value_34,
-                lbl_8034784C->holder_35C->resource_04->field_20);
+                title_screen_root->holder_35C->resource_04->field_20);
 }
 
 void title_movie_state_restart_music(void)
@@ -113,16 +113,16 @@ void title_movie_state_restart_music(void)
     }
 
     elapsed = (OSGetTick() - title_stream_start_tick) / (OS_TIMER_CLOCK / 1000);
-    lbl_80347840 = elapsed;
+    title_stream_milliseconds = elapsed;
     if (elapsed < 0x1686B && elapsed > 1000 && sound_handle_is_playing(title_stream_handle) == 0) {
         title_stream_start_tick = OSGetTick();
-        lbl_80347840 = 0;
-        handle = audio_stream_request_mode1(1, 0xAC44, 2, 0, 0, 0, lbl_802D96D8, 0x3C000);
+        title_stream_milliseconds = 0;
+        handle = audio_stream_request_mode1(1, 0xAC44, 2, 0, 0, 0, title_music_path, 0x3C000);
         title_stream_handle = handle;
         if (handle != 0) {
             audio_stream_start_by_handle(handle);
         } else {
-            lbl_8034783C = -1;
+            title_music_failed = -1;
         }
     }
     task_run_scheduler_pass();

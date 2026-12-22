@@ -86,8 +86,8 @@ extern PlayerChangeExecuteRoute *player_actor;
 extern void *player_task;
 extern PlayerChangeExecuteEntry player_variant_records[];
 extern const f32 lbl_80349E18;
-extern const char lbl_802B3158[];
-extern const char lbl_802B3178[];
+extern const char player_change_execute_message1[];
+extern const char player_change_execute_message2[];
 
 extern void actor_script_state_free(PlayerChangeExecuteRoute *state);
 extern PlayerChangeExecuteShip *field_record_spawned_object(u32 id);
@@ -129,13 +129,13 @@ void player_change_execute(s32 arg0) {
 
     /* "Player Change Error 2 Times !!"; player_change_saved_model is the saved +0xE4 word. */
     if (player_change_saved_model != 0) {
-        debug_print_compiled_out(lbl_802B3158);
+        debug_print_compiled_out(player_change_execute_message1);
     }
 
     ship = field_record_spawned_object(id);
     if (ship == 0) {
         /* "Can't Search Player Sub Task(plchg)"; retail still dereferences ship. */
-        debug_print_compiled_out(lbl_802B3178);
+        debug_print_compiled_out(player_change_execute_message2);
     }
 
     state = player_actor;

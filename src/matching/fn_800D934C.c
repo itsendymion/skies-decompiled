@@ -131,7 +131,7 @@ extern const f32 lbl_803495B8;
 extern const f32 lbl_803495BC;
 extern u32 event_flag_bits[];
 extern unsigned char live_camera[];
-extern const char lbl_802B1624[];
+extern const char cued_scripted_actor_message[];
 
 extern void texcoord_scroll_tree(void *arg0, s32 arg1, s32 arg2);
 extern void grid_cell_centre(const CuedScriptedActorTaskVec3f *input,
@@ -211,7 +211,7 @@ void cued_scripted_actor_task(CuedScriptedActorTaskTask *task) {
     case 0:
         route->active_1EC = 1;
         if (route->controller_1C8->entry->count < 15) {
-            debug_print_compiled_out(lbl_802B1624);
+            debug_print_compiled_out(cued_scripted_actor_message);
         }
         if (route->resource_100 != 0) {
             texture_cache_register_list(route->resource_100);

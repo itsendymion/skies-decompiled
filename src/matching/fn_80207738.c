@@ -37,7 +37,7 @@ typedef struct ResourceSlotsPostCreateGlobal {
 } ResourceSlotsPostCreateGlobal;
 
 extern ResourceSlotsPostCreateGlobal field_script_state;
-extern ResourceSlotsPostCreateInput lbl_802D4D68;
+extern ResourceSlotsPostCreateInput resource_slots_command_template;
 extern s16 script_cmd_create_objects_tag0f(u32 flags, ResourceSlotsPostCreateRecord *record);
 extern int script_task_record_insert(ResourceSlotsPostCreateRecord *record);
 
@@ -49,7 +49,7 @@ void resource_slots_post_create(u32 arg0, u32 arg1)
 
     for (index = 0; index < 0x100; index++) {
         if (field_script_state.entries[index].active != 0) {
-            input = lbl_802D4D68;
+            input = resource_slots_command_template;
             record.cursor_1C = &input;
             input.field_00 = arg0;
             input.field_04 = arg1 + 0x08000000;

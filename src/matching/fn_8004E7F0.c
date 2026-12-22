@@ -90,8 +90,8 @@ typedef struct Director {
     s32 pending;
 } Director;
 
-extern Node *lbl_80347394;
-extern u32 lbl_803472F4;
+extern Node *battle_debug_root;
+extern u32 battle_debug_flags;
 extern s16 battle_slot_wait_bits;
 extern Director battle_state;
 extern const f32 lbl_80348704;
@@ -134,8 +134,8 @@ void battle_camera_path_effect_task(Node *task) {
 
     switch (task->state) {
     case 0:
-        if ((lbl_80347394 != 0 && (lbl_80347394->payload->flags & 0x80)) ||
-            (lbl_803472F4 & 0x40000000)) {
+        if ((battle_debug_root != 0 && (battle_debug_root->payload->flags & 0x80)) ||
+            (battle_debug_flags & 0x40000000)) {
             task->state = 4;
             return;
         }
@@ -290,7 +290,7 @@ void battle_camera_path_effect_task(Node *task) {
     case 250:
         task->state = 5;
     case 5:
-        if (lbl_80347394 == 0) {
+        if (battle_debug_root == 0) {
             battle_availability_bit_clear_if_inactive(((Entity *)work->origin->payload->extension)->id);
         }
         battle_mld_file_id_release(work->config->resourceId);
@@ -307,7 +307,7 @@ void battle_camera_path_effect_task(Node *task) {
     }
 
     work->frame++;
-    if (work->frame < work->config->end && lbl_80347394 == 0) {
+    if (work->frame < work->config->end && battle_debug_root == 0) {
         battle_slot_wait_bits |= 1U << ((Entity *)work->origin->payload->extension)->id;
     }
     battle_command_task_abort_check(work->config, &task->state);

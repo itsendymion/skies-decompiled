@@ -16,7 +16,7 @@ typedef struct RoutePageRefreshOptionsState {
     u32 field_4C;
 } RoutePageRefreshOptionsState;
 
-extern Fn8017B0F8Callback lbl_803467A8[2];
+extern Fn8017B0F8Callback route_page_option_available[2];
 extern RoutePageRefreshOptionsOwner *field_menu_root;
 extern void menu_record_set_five_flags(u32 *flags, s8 arg1, s8 arg2, s8 arg3, s8 arg4,
                         s8 arg5);
@@ -35,7 +35,7 @@ void route_page_refresh_options(void)
     i = 0;
     bit = 1;
     do {
-        if (lbl_803467A8[i]()) {
+        if (route_page_option_available[i]()) {
             mask |= bit << i;
             if (index != -1) {
                 index = i;

@@ -6,14 +6,14 @@ typedef unsigned int u32;
 typedef float f32;
 
 extern s16 *define_chunk_strips[];
-extern s32 lbl_80347F24;
+extern s32 open_define_chunks;
 extern u32 chunk_draw_flags;
 extern u32 forced_strip_keep_mask;
 extern u32 forced_strip_set_mask;
-extern s32 lbl_80347EA0;
+extern s32 strip_environment_mapped;
 extern s32 chunk_draw_layer;
-extern u32 lbl_8034D358;
-extern u32 lbl_8034D4A8;
+extern u32 gpu_simple_light1_first_color;
+extern u32 gpu_simple_light1_second_color;
 
 extern void material_apply_blend_chunk(u32 command);
 extern void material_bind_list_texture(u32 flags, s32 value);
@@ -66,8 +66,8 @@ void chunk_gpu_walk_strips_simple_light1(s16 *stream, u32 kind, void *context)
     u32 second;
 
     selector = kind;
-    first = lbl_8034D358;
-    second = lbl_8034D4A8;
+    first = gpu_simple_light1_first_color;
+    second = gpu_simple_light1_second_color;
     while ((word = *stream++) != 0xFF) {
         op = word & 0xFF;
         code = op;
@@ -78,11 +78,11 @@ void chunk_gpu_walk_strips_simple_light1(s16 *stream, u32 kind, void *context)
                 break;
             case 4:
                 define_chunk_strips[(s16)((word >> 8) & 0xFF)] = stream;
-                lbl_80347F24++;
+                open_define_chunks++;
                 return;
             case 5:
                 chunk_gpu_walk_strips_simple_light1(define_chunk_strips[(s16)((word >> 8) & 0xFF)], kind, context);
-                lbl_80347F24--;
+                open_define_chunks--;
                 break;
             }
         } else if ((s16)code < 0x10) {
@@ -106,7 +106,7 @@ void chunk_gpu_walk_strips_simple_light1(s16 *stream, u32 kind, void *context)
             bits >>= 8;
             bits &= 0x2A;
             attr = bits;
-            lbl_80347EA0 = attr & 0x20;
+            strip_environment_mapped = attr & 0x20;
             if (attr & 2) {
                 mode = 2;
                 single = 0;

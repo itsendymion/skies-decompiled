@@ -36,7 +36,7 @@ typedef struct EquipmentPageCompareInputConfig {
 } EquipmentPageCompareInputConfig;
 
 extern EquipmentPageCompareInputOwner *field_menu_root;
-extern void *lbl_80347154;
+extern void *menu_pad_index;
 extern EquipmentPageCompareInputNode *menu_screen_table[];
 /* Menu configuration block, viewed through EquipmentPageCompareInputConfig. */
 extern u8 menu_page_records[];
@@ -81,7 +81,7 @@ int equipment_page_compare_input(void)
         field_menu_set_help_text(0);
     }
 
-    if (menu_input_fires(lbl_80347154, 5) != 0) {
+    if (menu_input_fires(menu_pad_index, 5) != 0) {
         record->field_08 = record->field_04;
         record->field_04 = menu_mask_next_enabled(record->field_0C, 1,
                                        record->field_04, 0, 7);
@@ -91,7 +91,7 @@ int equipment_page_compare_input(void)
         goto done;
     }
 
-    if (menu_input_fires(lbl_80347154, 4) != 0) {
+    if (menu_input_fires(menu_pad_index, 4) != 0) {
         record->field_08 = record->field_04;
         record->field_04 = menu_mask_next_enabled(record->field_0C, -1,
                                        record->field_04, 0, 7);
@@ -101,7 +101,7 @@ int equipment_page_compare_input(void)
         goto done;
     }
 
-    if (menu_input_fires(lbl_80347154, 7) != 0) {
+    if (menu_input_fires(menu_pad_index, 7) != 0) {
         record->field_48 = record->field_44;
         record->field_44 = menu_mask_next_enabled(record->field_4C, 1,
                                        record->field_44, 0, 7);
@@ -111,7 +111,7 @@ int equipment_page_compare_input(void)
         goto notify_zero;
     }
 
-    if (menu_input_fires(lbl_80347154, 6) != 0) {
+    if (menu_input_fires(menu_pad_index, 6) != 0) {
         record->field_48 = record->field_44;
         record->field_44 = menu_mask_next_enabled(record->field_4C, -1,
                                        record->field_44, 0, 7);
@@ -121,14 +121,14 @@ int equipment_page_compare_input(void)
         goto notify_zero;
     }
 
-    if (menu_input_fires(lbl_80347154, 2) != 0) {
+    if (menu_input_fires(menu_pad_index, 2) != 0) {
         if (count <= 0) {
             goto done;
         }
         goto confirm;
     }
 
-    if (menu_input_fires(lbl_80347154, 1) != 0) {
+    if (menu_input_fires(menu_pad_index, 1) != 0) {
         field_menu_resolve_resource_slot(5);
         return -1;
     }

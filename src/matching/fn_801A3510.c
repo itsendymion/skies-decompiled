@@ -1,7 +1,7 @@
 #include "src/matching/CARDTypes.h"
 
-extern u8 lbl_8034717C[2];
-extern void *lbl_8034718C[2];
+extern u8 card_channel_busy[2];
+extern void *card_work_areas[2];
 
 extern s32 fn_80248708(s32 channel, void *memory_size, void *sector_size);
 extern s32 memory_card_has_skies_save(s32 channel);
@@ -17,7 +17,7 @@ extern void memory_card_slot0_detached(void);
 extern void *arena_allocate_tracked(s32 size);
 
 s32 memory_card_service_channel(void) {
-    u8 *flag = lbl_8034717C;
+    u8 *flag = card_channel_busy;
     void **resource;
     u8 *first_flag;
     s32 index;
@@ -25,7 +25,7 @@ s32 memory_card_service_channel(void) {
     s32 continue_loop;
 
     for (continue_loop = 1, index = 0, first_flag = flag,
-         result = 0, resource = lbl_8034718C;
+         result = 0, resource = card_work_areas;
          continue_loop != 0;
          flag++, resource++, index++) {
         s32 status;

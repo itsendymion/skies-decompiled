@@ -10,10 +10,10 @@ typedef struct WantedListReleaseResourcesOuter {
     WantedListReleaseResourcesInner *field_4;
 } WantedListReleaseResourcesOuter;
 
-extern void *lbl_803471A8;
-extern void *lbl_803471AC;
-extern void *lbl_803471B0;
-extern WantedListReleaseResourcesOuter *lbl_803471B4;
+extern void *wanted_list_sprites2;
+extern void *wanted_list_sprites;
+extern void *wanted_list_archive;
+extern WantedListReleaseResourcesOuter *wanted_list_sprite_model;
 
 void sprite_file_release_table(void *arg0);
 void arena_free_list0_clone(void *arg0);
@@ -23,26 +23,26 @@ void texture_cache_release_list(void *arg0, s32 arg1);
  * resource and the trimmed archive loaded by wanted_list_load_archive.
  */
 void wanted_list_release_resources(void) {
-    if (lbl_803471A8 != 0) {
-        sprite_file_release_table(lbl_803471A8);
-        arena_free_list0_clone(lbl_803471A8);
-        lbl_803471A8 = 0;
+    if (wanted_list_sprites2 != 0) {
+        sprite_file_release_table(wanted_list_sprites2);
+        arena_free_list0_clone(wanted_list_sprites2);
+        wanted_list_sprites2 = 0;
     }
 
-    if (lbl_803471AC != 0) {
-        sprite_file_release_table(lbl_803471AC);
-        arena_free_list0_clone(lbl_803471AC);
-        lbl_803471AC = 0;
+    if (wanted_list_sprites != 0) {
+        sprite_file_release_table(wanted_list_sprites);
+        arena_free_list0_clone(wanted_list_sprites);
+        wanted_list_sprites = 0;
     }
 
-    if (lbl_803471B4 != 0) {
-        texture_cache_release_list(lbl_803471B4->field_4->field_20, 0);
-        arena_free_list0_clone(lbl_803471B4);
-        lbl_803471B4 = 0;
+    if (wanted_list_sprite_model != 0) {
+        texture_cache_release_list(wanted_list_sprite_model->field_4->field_20, 0);
+        arena_free_list0_clone(wanted_list_sprite_model);
+        wanted_list_sprite_model = 0;
     }
 
-    if (lbl_803471B0 != 0) {
-        arena_free_list0_clone(lbl_803471B0);
-        lbl_803471B0 = 0;
+    if (wanted_list_archive != 0) {
+        arena_free_list0_clone(wanted_list_archive);
+        wanted_list_archive = 0;
     }
 }

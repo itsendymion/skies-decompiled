@@ -127,7 +127,7 @@ extern const f32 lbl_80349588;
 extern const f32 lbl_8034958C;
 extern f32 lbl_80349590;
 extern unsigned int event_flag_bits[];
-extern const char lbl_802B1604[];
+extern const char faded_scripted_actor_message[];
 
 extern void texcoord_scroll_tree(void *object, s32 x, s32 z);
 extern void grid_cell_centre(const FadedScriptedActorTaskVec3f *input,
@@ -199,7 +199,7 @@ void faded_scripted_actor_task(FadedScriptedActorTaskTask *task) {
     case 0:
         route->value_1EC = 1;
         if (route->controller_1C8->data_10->id_00 != 0x11) {
-            debug_print_compiled_out(lbl_802B1604);
+            debug_print_compiled_out(faded_scripted_actor_message);
         }
         if (route->object_100 != 0) {
             texture_cache_register_list(route->object_100);

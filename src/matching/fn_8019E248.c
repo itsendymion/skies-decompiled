@@ -8,12 +8,12 @@ typedef struct CardMenuTaskObject {
 typedef void (*Fn8019E248Handler)(CardMenuTaskObject *object);
 
 extern int reset_in_progress;
-extern Fn8019E248Handler lbl_802EBD30[];
+extern Fn8019E248Handler card_menu_states[];
 
 void card_menu_task(CardMenuTaskObject *object) {
     if (reset_in_progress != 0) {
         object->state_19 = 0x1F;
     }
 
-    lbl_802EBD30[object->state_19](object);
+    card_menu_states[object->state_19](object);
 }

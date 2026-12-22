@@ -30,7 +30,7 @@ typedef struct PadRowsUpdateLoopBases {
     PadRowsUpdateState* state;
 } PadRowsUpdateLoopBases;
 
-extern PadRowsUpdateState lbl_8030A6D4[];
+extern PadRowsUpdateState pad_inputs[];
 extern PadRowsUpdateInput* pad_record_table[];
 
 void pad_rows_update(void) {
@@ -38,7 +38,7 @@ void pad_rows_update(void) {
     s8 i;
 
     bases.input = pad_record_table;
-    bases.state = lbl_8030A6D4;
+    bases.state = pad_inputs;
     i = 0;
 
     while (i < 4) {

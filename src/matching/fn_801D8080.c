@@ -1,5 +1,5 @@
 extern void sprite_rect_empty_stub(void);
 
-void sprite_forward_to_80291424(void) {
+void sprite_rect_empty_forward(void) {
     sprite_rect_empty_stub();
 }

@@ -81,7 +81,7 @@ extern CrewStatPanelDrawPartPreviewConfig menu_page_records;
 extern void *field_menu_sprites3;
 extern const f32 lbl_8034B440;
 extern const f32 lbl_8034B444;
-extern char lbl_8034B448[2];
+extern char crew_stat_panel_draw_ship_part_preview_text[2];
 
 extern s32 crew_role_shown_member(s32 member);
 extern void flag_425_clear(s32 slot);
@@ -111,7 +111,7 @@ static inline void draw_value(s16 *value, s16 base, f32 x, f32 y, f32 depth)
     if (color != 0xFF201008) {
         menu_draw_eight_digit_number(x, y, depth, *value, color, 0);
     } else {
-        text_queue_at_position((s32)x, (s32)y, lbl_8034B448);
+        text_queue_at_position((s32)x, (s32)y, crew_stat_panel_draw_ship_part_preview_text);
     }
 }
 

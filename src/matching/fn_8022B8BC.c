@@ -8,7 +8,7 @@ typedef struct StorageScreenSendScriptPayloadDispatch {
 } StorageScreenSendScriptPayloadDispatch;
 
 extern u8 event_flag_bits[];
-extern StorageScreenSendScriptPayloadDispatch lbl_802F92D8;
+extern StorageScreenSendScriptPayloadDispatch storage_rumble_sequence;
 
 extern s32 rumble_default_channel(void);
 extern void *ship_handle_sequence_task_create(s32 handle, StorageScreenSendScriptPayloadDispatch *source);
@@ -21,16 +21,16 @@ void storage_screen_send_script_payload(s32 mode, s32 payload) {
 
         switch (mode) {
             case 0:
-                lbl_802F92D8.payload_08 = payload;
-                ship_handle_sequence_task_create(handle, &lbl_802F92D8);
+                storage_rumble_sequence.payload_08 = payload;
+                ship_handle_sequence_task_create(handle, &storage_rumble_sequence);
                 break;
             case 1:
-                lbl_802F92D8.payload_08 = payload;
-                ship_handle_sequence_task_create(handle, &lbl_802F92D8);
+                storage_rumble_sequence.payload_08 = payload;
+                ship_handle_sequence_task_create(handle, &storage_rumble_sequence);
                 break;
             default:
-                lbl_802F92D8.payload_08 = payload;
-                ship_handle_sequence_task_create(handle, &lbl_802F92D8);
+                storage_rumble_sequence.payload_08 = payload;
+                ship_handle_sequence_task_create(handle, &storage_rumble_sequence);
                 break;
         }
     }

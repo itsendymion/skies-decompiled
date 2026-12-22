@@ -96,7 +96,7 @@ extern u32 pose_sample_channels, ninja_tree_node_counter;
 extern Node *ninja_tree_found_node;
 extern float ninja_tree_node_matrix[16], ninja_tree_rotation_matrix[16];
 extern const float lbl_80348D70, lbl_80348D74;
-extern const Vec lbl_802B0EC4;
+extern const Vec actor_node_pose_origin;
 extern void render_matrix_set_identity(void *);
 extern void render_matrix_push(void);
 extern void light_bank1_to_view_space(void);
@@ -415,7 +415,7 @@ Node *actor_node_pose_sample(Object *object, u32 mode, Vec *position_out, Angles
             render_matrix_current_rotate_euler(&selected->local_rotation, 0);
         }
         if (position_out != 0)
-            render_matrix_transform_point(0, &lbl_802B0EC4, position_out);
+            render_matrix_transform_point(0, &actor_node_pose_origin, position_out);
         if (rotation_out != 0)
             matrix_rotation_angles_zyx(0, rotation_out);
     } else {

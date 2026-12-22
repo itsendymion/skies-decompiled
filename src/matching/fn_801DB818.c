@@ -20,8 +20,8 @@ typedef struct ModelLoadStartBackgroundTask {
 
 extern ModelLoadStartBackgroundTask *model_load_tasks[16];
 extern s32 model_loads_pending;
-extern char lbl_802C44D8[];
-extern char lbl_802C44F4[];
+extern char model_load_start_background_message1[];
+extern char model_load_start_background_message2[];
 
 extern void model_load_background_task(ModelLoadStartBackgroundTask *task);
 extern void debug_print_compiled_out(char *message, ...);
@@ -43,14 +43,14 @@ ModelLoadStartBackgroundTask *model_load_start_background(void *owner, char *nam
     }
 
     if (index >= 16) {
-        debug_print_compiled_out(lbl_802C44D8);
+        debug_print_compiled_out(model_load_start_background_message1);
     }
 
     task = task_create_after_parent(owner, model_load_background_task);
     model_load_tasks[index] = task;
     task->state_24 = arena_allocate_counted_flagged_list0(1, strlen(name) + 0x29);
     if (task->state_24 == 0) {
-        debug_print_compiled_out(lbl_802C44F4);
+        debug_print_compiled_out(model_load_start_background_message2);
     }
 
     task->state_24->name_04 = (char *)task->state_24 + 0x20;

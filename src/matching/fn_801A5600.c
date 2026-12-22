@@ -34,9 +34,9 @@ extern const f32 lbl_8034B714;
 extern const f32 lbl_8034B6B4;
 extern const f32 lbl_8034B724;
 extern const f32 lbl_8034B728;
-extern char lbl_802EBE08[];
-extern char lbl_803082D0[];
-extern char lbl_802B4C14[];
+extern char save_slot_messages[];
+extern char menu_resource_root[];
+extern char save_file_number_sprites[];
 
 extern void text_style_set_depth(f32 value);
 extern void text_style_set_colour(s32 value);
@@ -47,7 +47,7 @@ extern void text_queue_at_position(s32 x, s32 y, void *text);
 extern void save_display_draw_slot_status(SaveDisplayDrawSlotRowTextObject *object, s32 *entry);
 
 void save_display_draw_slot_row_text(SaveDisplayDrawSlotRowTextObject *self) {
-    char *messages = lbl_802EBE08;
+    char *messages = save_slot_messages;
     s32 *entry;
     SaveDisplayDrawSlotRowTextParent *parent = self->parent;
     SaveDisplayDrawSlotRowTextParentPayload *parent_payload;
@@ -58,8 +58,8 @@ void save_display_draw_slot_row_text(SaveDisplayDrawSlotRowTextObject *self) {
     text_style_set_colour(0xff201008);
     parent_payload = self->parent->payload_24;
     menu_sprites_draw_placed_list(
-        lbl_803082D0 + 8,
-        lbl_802B4C14,
+        menu_resource_root + 8,
+        save_file_number_sprites,
         1,
         self->payload_28->field_00,
         self->payload_28->field_34 * parent_payload->field_18,

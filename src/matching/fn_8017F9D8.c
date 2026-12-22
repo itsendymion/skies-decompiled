@@ -78,7 +78,7 @@ extern MoonberryScreenInputTable menu_screen_table;
 extern MoonberryScreenInputConfig menu_page_records;
 extern MoonberryScreenInputKind game_progress[];
 extern MoonberryScreenInputOwner *field_menu_root;
-extern void *lbl_80347154;
+extern void *menu_pad_index;
 
 extern void inventory_query_run(MoonberryScreenInputEntry *entry, int kind, s32 arg2, s32 arg3, s32 mode);
 extern void field_menu_set_help_text(s32 value);
@@ -161,7 +161,7 @@ s32 moonberry_screen_input(void)
         moonberry_screen_step_count_slide(1);
         goto done;
     case 5:
-        if (menu_input_fires(lbl_80347154, 2) != 0) {
+        if (menu_input_fires(menu_pad_index, 2) != 0) {
             state->mode_6C = 4;
             if (state->field_14 != 0) {
                 field_menu_resolve_resource_slot(5);
@@ -169,11 +169,11 @@ s32 moonberry_screen_input(void)
             }
             goto buy;
         }
-        if (menu_input_fires(lbl_80347154, 1) != 0) {
+        if (menu_input_fires(menu_pad_index, 1) != 0) {
             state->mode_6C = 4;
             goto done;
         }
-        if (menu_input_fires(lbl_80347154, 4) != 0) {
+        if (menu_input_fires(menu_pad_index, 4) != 0) {
             if (state->field_14 == 0) {
                 goto done;
             }
@@ -181,7 +181,7 @@ s32 moonberry_screen_input(void)
             state->field_18 = 1;
             goto toggle;
         }
-        if (menu_input_fires(lbl_80347154, 5) != 0) {
+        if (menu_input_fires(menu_pad_index, 5) != 0) {
             if (state->field_14 == 1) {
                 goto done;
             }
@@ -195,7 +195,7 @@ s32 moonberry_screen_input(void)
     }
 
 handle_input:
-    if (menu_input_fires(lbl_80347154, 5) != 0) {
+    if (menu_input_fires(menu_pad_index, 5) != 0) {
         state->previous_08 = state->slot_04;
         state->slot_04++;
         if (state->slot_04 >= count) {
@@ -204,7 +204,7 @@ handle_input:
         goto update_first;
     }
 
-    if (menu_input_fires(lbl_80347154, 4) != 0) {
+    if (menu_input_fires(menu_pad_index, 4) != 0) {
         state->previous_08 = state->slot_04;
         state->slot_04--;
         if (state->slot_04 < 0) {
@@ -216,19 +216,19 @@ handle_input:
         goto update_first;
     }
 
-    if (menu_input_fires(lbl_80347154, 0x10) != 0) {
+    if (menu_input_fires(menu_pad_index, 0x10) != 0) {
         state->previous_index_28 = state->index_24;
         state->index_24 = menu_mask_next_enabled(state->mask_2C, 1, state->index_24, 0, 7);
         goto complete;
     }
 
-    if (menu_input_fires(lbl_80347154, 0x11) != 0) {
+    if (menu_input_fires(menu_pad_index, 0x11) != 0) {
         state->previous_index_28 = state->index_24;
         state->index_24 = menu_mask_next_enabled(state->mask_2C, -1, state->index_24, 0, 7);
         goto complete;
     }
 
-    if (menu_input_fires(lbl_80347154, 2) != 0) {
+    if (menu_input_fires(menu_pad_index, 2) != 0) {
         inventory_query_run(&check, (s8)selectors[menu_page_records.index_7C], 0, 0, 2);
         if (state->slot_04 == check.field_0C) {
             s32 have;
@@ -279,7 +279,7 @@ handle_input:
         goto done;
     }
 
-    if (menu_input_fires(lbl_80347154, 1) != 0) {
+    if (menu_input_fires(menu_pad_index, 1) != 0) {
         return -1;
     }
     goto done;

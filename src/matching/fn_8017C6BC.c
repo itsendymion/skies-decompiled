@@ -33,7 +33,7 @@ typedef struct EquipmentPageResetSelectionQueryEntry {
 extern u8 *menu_screen_table[];
 extern u8 menu_page_records[];
 extern u8 *field_menu_root;
-extern u32 lbl_80347128;
+extern u32 equipment_changes_shown;
 extern const float lbl_8034B09C;
 extern const float lbl_8034B0A0;
 
@@ -88,6 +88,6 @@ void equipment_page_reset_selection(void)
     }
 
     menu_record_set_five_flags((u32 *)state, 1, 0, 0, 0, 1);
-    lbl_80347128 = 0;
+    equipment_changes_shown = 0;
     field_menu_set_help_text(0);
 }

@@ -6,9 +6,9 @@ typedef struct TitleState1ChooseScreensState {
 } TitleState1ChooseScreensState;
 
 extern TitleState1ChooseScreensState main_mode_states;
-extern s32 lbl_8034781C;
-extern s32 lbl_8034782C;
-extern s32 lbl_80347830;
+extern s32 title_boot_screen_count;
+extern s32 title_leaving;
+extern s32 title_after_ending;
 
 extern void memory_card_unmount_both(void);
 extern void render_flags_clear_extra(void);
@@ -24,12 +24,12 @@ void title_state1_choose_screens(void) {
 
     render_flags_clear_extra();
 
-    if (lbl_80347830 != 0) { /* set by the ending task ending_task_step */
+    if (title_after_ending != 0) { /* set by the ending task ending_task_step */
         state = &main_mode_states;
         zero = 0;
-        lbl_80347830 = zero;
+        title_after_ending = zero;
         state->field_0C = 2;
-        lbl_8034781C = zero;
+        title_boot_screen_count = zero;
         return;
     }
 
@@ -39,18 +39,18 @@ void title_state1_choose_screens(void) {
         return;
     }
 
-    if (lbl_8034782C != 0) { /* a state-7/8 script has run */
+    if (title_leaving != 0) { /* a state-7/8 script has run */
         state = &main_mode_states;
         zero = 0;
-        lbl_8034782C = zero;
+        title_leaving = zero;
         state->field_0C = 9;
         render_flags_clear_extra();
         return;
     }
 
     memory_card_unmount_both();
-    value = lbl_8034781C;
+    value = title_boot_screen_count;
     state = &main_mode_states;
     state->field_0C = (value & 1) + 7; /* 7: ME299A.SCT, 8: ME297A.SCT */
-    lbl_8034781C = value + 1;
+    title_boot_screen_count = value + 1;
 }

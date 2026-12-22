@@ -22,8 +22,8 @@ extern void direction_angles_from_a_to_b();
 extern void battle_distance_3d();
 extern const float lbl_803487B8;
 extern void deferred_sort_by_distance();
-extern int lbl_80347394;
-extern unsigned char lbl_8030A6D4[];
+extern int battle_debug_root;
+extern unsigned char pad_inputs[];
 extern void battle_name_classify_six_pairs();
 extern void battle_effect_attachment_matrix_free();
 extern void arena_free_list0_clone();
@@ -416,11 +416,11 @@ L_80054A28:
     bl battle_render_set_secondary_mode
     bl deferred_sort_by_distance
 L_80054A3C:
-    lwz r0, lbl_80347394
+    lwz r0, battle_debug_root
     cmplwi r0, 0x0
     beq L_80054A6C
-    lis r3, lbl_8030A6D4@ha
-    addi r3, r3, lbl_8030A6D4@l
+    lis r3, pad_inputs@ha
+    addi r3, r3, pad_inputs@l
     lwz r3, 0x48(r3)
     rlwinm. r0, r3, 0, 19, 19
     beq L_80054A6C

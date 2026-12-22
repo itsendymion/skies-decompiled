@@ -41,8 +41,8 @@ extern void text_queue_at_position(s16 x, s16 y, void *text);
 extern void text_colour_stack_pop(s32 amount);
 extern void menu_node_free_record(void *payload);
 
-__declspec(section ".sdata2") extern char lbl_8034B2AC[];
-extern char lbl_802B44C0[];
+__declspec(section ".sdata2") extern char item_panel_header_left_text[];
+extern char item_panel_header_right_text[];
 extern void item_panel_draw_crew_roles(s16 x, s16 y, void *entries);
 
 static inline void draw_header(Payload *payload)
@@ -62,8 +62,8 @@ static inline void draw_header(Payload *payload)
     text_colour_stack_push();
     text_style_set_colour(0xFF201008);
     left = x;
-    text_queue_at_position((s16)(left + 152), (s16)(top = y + 4), lbl_8034B2AC);
-    text_queue_at_position((s16)(left + 320), (s16)top, lbl_802B44C0);
+    text_queue_at_position((s16)(left + 152), (s16)(top = y + 4), item_panel_header_left_text);
+    text_queue_at_position((s16)(left + 320), (s16)top, item_panel_header_right_text);
     item_panel_draw_crew_roles(x, y, child);
     text_colour_stack_pop(1);
     text_style_set_depth(saved);

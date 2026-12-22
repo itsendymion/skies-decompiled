@@ -241,7 +241,7 @@
     },
     "owned_sections": {
       ".rodata": {
-        "output_symbol": "lbl_802B431C",
+        "output_symbol": "keyed_path_rotation_step",
         "output_size": 12,
         "alignment": 4
       }
@@ -1692,19 +1692,19 @@
     "symbol": "memory_card_private_state",
     "output_symbol": "memory_card_private_state",
     "aliases": {
-      "...bss.0": "lbl_803080F8"
+      "...bss.0": "save_card_status"
     },
     "owned_sections": {
       ".bss": {
-        "output_symbol": "lbl_803080F8",
+        "output_symbol": "save_card_status",
         "output_size": 128,
         "alignment": 8,
         "symbols": {
-          "lbl_80308178": {
+          "save_file_name": {
             "offset": 128,
             "size": 32
           },
-          "lbl_80308198": {
+          "save_header_selection": {
             "offset": 160,
             "size": 12
           },
@@ -1712,7 +1712,7 @@
             "offset": 172,
             "size": 40
           },
-          "lbl_803081CC": {
+          "card_channel_records": {
             "offset": 212,
             "size": 160
           }
@@ -1724,7 +1724,7 @@
     "symbol": "memory_card_write_save",
     "output_symbol": "memory_card_write_save",
     "aliases": {
-      "...bss.0": "lbl_803080F8",
+      "...bss.0": "save_card_status",
       "@163": "jumptable_802EBDE0",
       "@165": "lbl_8034B698"
     },
@@ -1739,7 +1739,7 @@
     "symbol": "memory_card_start_read",
     "output_symbol": "memory_card_start_read",
     "aliases": {
-      "...bss.0": "lbl_803080F8"
+      "...bss.0": "save_card_status"
     }
   },
   "src/matching/fn_80096570.c": {
@@ -1832,7 +1832,7 @@
     "symbol": "battle_character_reload_model",
     "output_symbol": "battle_character_reload_model",
     "aliases": {
-      "...rodata.0": "lbl_802AD0F8"
+      "...rodata.0": "battle_row_flag_masks"
     }
   },
   "src/matching/fn_801B737C.c": {
@@ -1906,7 +1906,7 @@
   "src/matching/fn_801276E8.c": {"symbol": "ship_animation_transition_step", "output_symbol": "ship_animation_transition_step", "aliases": {"@32": "lbl_8034A1D0"}},
   "src/matching/fn_80126118.c": {"symbol": "ship_selector_step_motion_sequence", "output_symbol": "ship_selector_step_motion_sequence", "aliases": {"@36": "lbl_8034A1C0", "@37": "lbl_8034A1D0"}},
   "src/matching/fn_8016C888.c": {"symbol": "sailing_panel_step", "output_symbol": "sailing_panel_step", "aliases": {"@59": "jumptable_802E8EE0"}, "owned_sections": {".data": {"output_symbol": "jumptable_802E8EE0", "output_size": 28}}},
-  "src/matching/fn_80223A34.c": {"symbol": "ground_resource_set_links", "output_symbol": "ground_resource_set_links", "aliases": {"@59": "lbl_802D95C0", "@60": "lbl_802D95D4"}, "owned_sections": {".rodata": {"output_symbol": "lbl_802D95C0", "output_size": 19, "alignment": 8, "symbols": {"lbl_802D95D4": {"offset": 20, "size": 22}}}}},
+  "src/matching/fn_80223A34.c": {"symbol": "ground_resource_set_links", "output_symbol": "ground_resource_set_links", "aliases": {"@59": "lbl_802D95C0", "@60": "ground_links_wire_message1"}, "owned_sections": {".rodata": {"output_symbol": "lbl_802D95C0", "output_size": 19, "alignment": 8, "symbols": {"ground_links_wire_message1": {"offset": 20, "size": 22}}}}},
   "src/matching/fn_800C0368.c": {"symbol": "light_track_position_now", "output_symbol": "light_track_position_now", "aliases": {"@42": "lbl_80348FA0", "@44": "lbl_80348FB0"}},
   "src/matching/fn_80094F90.c": {"symbol": "camera_gaze_point", "output_symbol": "camera_gaze_point", "aliases": {"@4": "lbl_802B0D6C", "@26": "lbl_802B0D78"}, "owned_sections": {".rodata": {"output_symbol": "lbl_802B0D6C", "output_size": 12, "alignment": 4, "symbols": {"lbl_802B0D78": {"offset": 12, "size": 19}}}}},
   "src/matching/fn_80065498.c": {"symbol": "battle_cut_camera_sync_yaw", "output_symbol": "battle_cut_camera_sync_yaw", "aliases": {"@31": "lbl_803488F0", "@32": "lbl_80348984", "@33": "lbl_80348928", "@35": "lbl_803488F8"}},
@@ -2069,7 +2069,7 @@
     "symbol": "battle_queue_character_models",
     "output_symbol": "battle_queue_character_models",
     "aliases": {
-      "...rodata.0": "lbl_802AD0F8"
+      "...rodata.0": "battle_row_flag_masks"
     }
   }
 ,
@@ -2327,13 +2327,13 @@
     "output_symbol": "putmodel_ex_draw_sprite",
     "aliases": {
       "@51": "lbl_80348F70",
-      "@52": "lbl_802B1294",
+      "@52": "putmodel_ex_draw_model_message",
       "@54": "lbl_80348FB0",
       "@56": "lbl_80348FA0"
     },
     "owned_sections": {
       ".rodata": {
-        "output_symbol": "lbl_802B1294",
+        "output_symbol": "putmodel_ex_draw_model_message",
         "output_size": 39,
         "alignment": 4
       }
@@ -2569,7 +2569,7 @@
     "symbol": "esahaiti_proximity_step",
     "output_symbol": "esahaiti_proximity_step",
     "aliases": {
-      "@13": "lbl_802B1B50",
+      "@13": "esahaiti_tables",
       "@14": "lbl_802B1B70",
       "@55": "lbl_80349800",
       "@56": "lbl_80349804",
@@ -2578,7 +2578,7 @@
     },
     "owned_sections": {
       ".rodata": {
-        "output_symbol": "lbl_802B1B50",
+        "output_symbol": "esahaiti_tables",
         "output_size": 32,
         "alignment": 4,
         "symbols": {
@@ -2594,12 +2594,12 @@
     "symbol": "status_panel_text_page",
     "output_symbol": "status_panel_text_page",
     "aliases": {
-      "@44": "lbl_802B45CC",
+      "@44": "level_max_next_text",
       "@46": "lbl_8034B3E0"
     },
     "owned_sections": {
       ".rodata": {
-        "output_symbol": "lbl_802B45CC",
+        "output_symbol": "level_max_next_text",
         "output_size": 9,
         "alignment": 4
       }
@@ -2789,7 +2789,7 @@
     "symbol": "battle_register_character_models",
     "output_symbol": "battle_register_character_models",
     "aliases": {
-      "...rodata.0": "lbl_802AD0F8"
+      "...rodata.0": "battle_row_flag_masks"
     }
   }
 ,
@@ -2931,7 +2931,7 @@
   "src/matching/fn_800D7B28.c": {"symbol": "worldmap_ship_menu_draw", "output_symbol": "worldmap_ship_menu_draw", "aliases": {"...data.0": "ship_menu_textures", "@1": "lbl_80349528", "@2": "lbl_802B15B0", "@3": "lbl_8034952C", "...rodata.0": "lbl_802B15B0"}, "owned_sections": {".data": {"output_symbol": "ship_menu_textures", "output_size": 1500, "symbols": {"ship_menu_map_panel_entries": {"offset": 1500, "size": 52}, "ship_menu_map_panel": {"offset": 1552, "size": 28}, "lbl_802E1A94": {"offset": 1580, "size": 52}, "ship_menu_to_bridge_panel": {"offset": 1632, "size": 28}, "lbl_802E1AE4": {"offset": 1660, "size": 1092}, "ship_menu_map_caption": {"offset": 2752, "size": 28}, "lbl_802E1F44": {"offset": 2780, "size": 1092}, "ship_menu_bridge_button": {"offset": 3872, "size": 28}, "lbl_802E23A4": {"offset": 3900, "size": 52}, "ship_menu_save_panel": {"offset": 3952, "size": 28}, "ship_menu_save_caption_entries": {"offset": 3980, "size": 1092}, "ship_menu_save_button": {"offset": 5072, "size": 28}, "lbl_802E2854": {"offset": 5100, "size": 24}, "lbl_802E286C": {"offset": 5124, "size": 12}, "lbl_802E2878": {"offset": 5136, "size": 12}}}}},
   "src/matching/fn_80169608.c": {"symbol": "fld_sfilter_task", "output_symbol": "fld_sfilter_task", "aliases": {"@271": "lbl_8034AB60", "@272": "lbl_8034AB64", "@273": "lbl_8034AB68", "@274": "lbl_8034AB6C", "@275": "lbl_8034AB70", "@276": "lbl_8034AB74", "@277": "lbl_8034AB78", "@278": "lbl_8034AB7C", "@279": "lbl_8034AB80", "@280": "lbl_8034AB84", "@281": "lbl_8034AB88", "@282": "lbl_8034AB8C", "@284": "lbl_8034AB90", "@289": "lbl_8034AB98"}},
   "src/matching/fn_8014BD90.c": {"symbol": "ship_gun_turret_task", "output_symbol": "ship_gun_turret_task", "aliases": {"@328": "lbl_8034A760", "@329": "lbl_8034A778", "@330": "lbl_8034A748", "@331": "lbl_8034A750", "@332": "lbl_8034A758", "@333": "lbl_8034A75C", "@335": "lbl_8034A770", "@348": "lbl_8034A768"}},
-  "src/matching/fn_801C9198.c": {"symbol": "ending_credits", "output_symbol": "ending_credits", "aliases": {"@241": "lbl_8034BC5C", "@243": "lbl_8034BC84", "@244": "lbl_8034BC88", "@245": "lbl_8034BC44", "@246": "lbl_8034BC8C", "@247": "lbl_8034BC90", "@248": "lbl_8034BC94", "@249": "lbl_8034BC98", "@250": "lbl_8034BC9C", "@251": "lbl_8034BCA0", "@252": "lbl_8034BCA4", "@253": "lbl_8034BC74", "@254": "lbl_8034BCA8", "@255": "lbl_8034BCAC", "@256": "lbl_8034BCB0", "@257": "lbl_8034BC40", "@258": "lbl_8034BC58", "@259": "lbl_8034BCB4", "@260": "lbl_8034BCB8", "@261": "lbl_8034BCBC", "@262": "lbl_8034BC50", "@263": "lbl_8034BC3C", "@264": "lbl_8034BCC0", "@265": "lbl_8034BCC4", "@266": "lbl_8034BCC8", "@267": "lbl_8034BCCC", "@268": "lbl_8034BCD0", "@269": "lbl_8034BCD4", "@270": "lbl_8034BC60", "@271": "lbl_8034BC64", "@272": "lbl_8034BC68", "@273": "lbl_8034BC30", "@274": "lbl_8034BC6C", "@275": "lbl_8034BC70", "@276": "lbl_8034BC48", "@277": "lbl_8034BC4C", "@278": "lbl_8034BC54", "@279": "lbl_8034BC38", "...rodata.0": "lbl_802C3C20", "@9": "lbl_802C4138", "@10": "lbl_802C4148", "@11": "lbl_802C415C", "@242": "lbl_802C4170"}, "owned_sections": {".rodata": {"output_symbol": "lbl_802C3C20", "output_size": 648, "symbols": {"lbl_802C3EA8": {"offset": 648, "size": 88}, "lbl_802C3F00": {"offset": 736, "size": 544}, "lbl_802C4120": {"offset": 1280, "size": 24}, "lbl_802C4138": {"offset": 1304, "size": 16}, "lbl_802C4148": {"offset": 1320, "size": 20}, "lbl_802C415C": {"offset": 1340, "size": 20}, "lbl_802C4170": {"offset": 1360, "size": 16}}}}},
+  "src/matching/fn_801C9198.c": {"symbol": "ending_credits", "output_symbol": "ending_credits", "aliases": {"@241": "lbl_8034BC5C", "@243": "lbl_8034BC84", "@244": "lbl_8034BC88", "@245": "lbl_8034BC44", "@246": "lbl_8034BC8C", "@247": "lbl_8034BC90", "@248": "lbl_8034BC94", "@249": "lbl_8034BC98", "@250": "lbl_8034BC9C", "@251": "lbl_8034BCA0", "@252": "lbl_8034BCA4", "@253": "lbl_8034BC74", "@254": "lbl_8034BCA8", "@255": "lbl_8034BCAC", "@256": "lbl_8034BCB0", "@257": "lbl_8034BC40", "@258": "lbl_8034BC58", "@259": "lbl_8034BCB4", "@260": "lbl_8034BCB8", "@261": "lbl_8034BCBC", "@262": "lbl_8034BC50", "@263": "lbl_8034BC3C", "@264": "lbl_8034BCC0", "@265": "lbl_8034BCC4", "@266": "lbl_8034BCC8", "@267": "lbl_8034BCCC", "@268": "lbl_8034BCD0", "@269": "lbl_8034BCD4", "@270": "lbl_8034BC60", "@271": "lbl_8034BC64", "@272": "lbl_8034BC68", "@273": "lbl_8034BC30", "@274": "lbl_8034BC6C", "@275": "lbl_8034BC70", "@276": "lbl_8034BC48", "@277": "lbl_8034BC4C", "@278": "lbl_8034BC54", "@279": "lbl_8034BC38", "...rodata.0": "ending_layer_rects", "@9": "lbl_802C4138", "@10": "lbl_802C4148", "@11": "lbl_802C415C", "@242": "lbl_802C4170"}, "owned_sections": {".rodata": {"output_symbol": "ending_layer_rects", "output_size": 648, "symbols": {"ending_credit_entry_kinds": {"offset": 648, "size": 88}, "ending_panel_pictures": {"offset": 736, "size": 544}, "ending_quad_corners": {"offset": 1280, "size": 24}, "lbl_802C4138": {"offset": 1304, "size": 16}, "lbl_802C4148": {"offset": 1320, "size": 20}, "lbl_802C415C": {"offset": 1340, "size": 20}, "lbl_802C4170": {"offset": 1360, "size": 16}}}}},
   "src/matching/fn_80035918.c": {"symbol": "battle_resource_release_payloads", "output_symbol": "battle_resource_release_payloads", "aliases": {}},
   "src/matching/fn_80069150.c": {"symbol": "battle_action_item_parameters", "output_symbol": "battle_action_item_parameters", "aliases": {}},
   "src/matching/fn_801E48A8.c": {"symbol": "archive_total_size", "output_symbol": "archive_total_size", "aliases": {}},
@@ -3258,10 +3258,10 @@
   "src/matching/fn_801502B8.c": {"symbol": "ship_blend_three_angles", "output_symbol": "ship_blend_three_angles", "aliases": {"@73": "lbl_8034A7E8", "@74": "lbl_8034A7F0", "@75": "lbl_8034A7F4", "@76": "lbl_8034A7F8", "@77": "lbl_8034A800", "@79": "lbl_8034A808"}},
   "src/matching/fn_801FF470.c": {"symbol": "script_cmd_activate_members", "output_symbol": "script_cmd_activate_members", "aliases": {}},
   "src/matching/fn_8011D02C.c": {"symbol": "screen_fx1_capture", "output_symbol": "screen_fx1_capture", "aliases": {"@84": "lbl_80349F98", "@85": "lbl_80349F9C", "@86": "lbl_80349FB8", "@88": "lbl_80349FC0"}},
-  "src/matching/fn_8020DD1C.c": {"symbol": "script_cmd_hakken", "output_symbol": "script_cmd_hakken", "aliases": {"@222": "lbl_8034C248", "@223": "lbl_8034C24C", "@224": "lbl_8034C250", "@227": "lbl_8034C25C", "@228": "lbl_8034C2A4", "@229": "lbl_8034C254", "@230": "lbl_8034C258", "@231": "lbl_8034C2A8", "@232": "lbl_8034C2AC", "@233": "lbl_8034C28C", "...rodata.0": "lbl_802D5648", "@236": "jumptable_802F7914"}, "owned_sections": {".data": {"output_symbol": "jumptable_802F7914", "output_size": 40}}},
+  "src/matching/fn_8020DD1C.c": {"symbol": "script_cmd_hakken", "output_symbol": "script_cmd_hakken", "aliases": {"@222": "lbl_8034C248", "@223": "lbl_8034C24C", "@224": "lbl_8034C250", "@227": "lbl_8034C25C", "@228": "lbl_8034C2A4", "@229": "lbl_8034C254", "@230": "lbl_8034C258", "@231": "lbl_8034C2A8", "@232": "lbl_8034C2AC", "@233": "lbl_8034C28C", "...rodata.0": "script_messages_constants", "@236": "jumptable_802F7914"}, "owned_sections": {".data": {"output_symbol": "jumptable_802F7914", "output_size": 40}}},
   "src/matching/fn_800E6A48.c": {"symbol": "battle_results_award_experience", "output_symbol": "battle_results_award_experience", "aliases": {}},
   "src/matching/fn_80212C04.c": {"symbol": "bezier_handles_smooth", "output_symbol": "bezier_handles_smooth", "aliases": {"@142": "lbl_8034C360", "@143": "lbl_8034C350", "@144": "lbl_8034C368", "@145": "lbl_8034C330", "@146": "lbl_8034C338"}},
-  "src/matching/fn_8020C390.c": {"symbol": "script_cmd_treasure", "output_symbol": "script_cmd_treasure", "aliases": {"@138": "lbl_8034C248", "@139": "lbl_8034C260", "@140": "lbl_8034C278", "@141": "lbl_8034C27C", "@142": "lbl_8034C284", "@143": "lbl_8034C288", "@144": "lbl_8034C250", "@146": "lbl_8034C270", "...rodata.0": "lbl_802D5648"}},
+  "src/matching/fn_8020C390.c": {"symbol": "script_cmd_treasure", "output_symbol": "script_cmd_treasure", "aliases": {"@138": "lbl_8034C248", "@139": "script_cmd_grant_pickup_format", "@140": "pickup_item_amount_format", "@141": "pickup_other_amount_format", "@142": "lbl_8034C284", "@143": "lbl_8034C288", "@144": "lbl_8034C250", "@146": "lbl_8034C270", "...rodata.0": "script_messages_constants"}},
   "src/matching/fn_800221FC.c": {"symbol": "battle_actor_choose_and_queue_command", "output_symbol": "battle_actor_choose_and_queue_command", "aliases": {}},
   "src/matching/fn_8011F8A8.c": {"symbol": "discovery_particles_build_quads", "output_symbol": "discovery_particles_build_quads", "aliases": {"@40": "lbl_8034A088", "@41": "lbl_8034A08C", "@42": "lbl_8034A058", "@43": "lbl_8034A03C", "@44": "lbl_8034A090", "@45": "lbl_8034A098", "@47": "lbl_8034A050", "@50": "lbl_8034A0A0"}},
   "src/matching/fn_8022DBC8.c": {"symbol": "camera_capture_target", "output_symbol": "camera_capture_target", "aliases": {"@25": "lbl_8034C6E0", "...bss.0": "camera_saved_view"}},
@@ -3311,8 +3311,8 @@
   "src/matching/fn_8019AE84.c": {"symbol": "sequence_panel_draw_gauge", "output_symbol": "sequence_panel_draw_gauge", "aliases": {"@50": "lbl_8034B538", "@51": "lbl_8034B53C", "@52": "lbl_8034B540", "@53": "lbl_8034B548", "@54": "lbl_8034B54C", "@55": "lbl_8034B550", "@58": "lbl_8034B558", "@61": "lbl_8034B560"}},
   "src/matching/fn_800B5A04.c": {"symbol": "trail_push_node", "output_symbol": "trail_push_node", "aliases": {"@108": "lbl_80348E70", "@109": "lbl_80348EF4", "@110": "lbl_80348E88", "@111": "lbl_80348F44", "@112": "lbl_80348ED8", "@113": "lbl_80348E9C", "@115": "lbl_80348EA0", "@116": "lbl_80348E78"}},
   "src/matching/fn_800EC210.c": {"symbol": "sonar_map_mark_around_cursor", "output_symbol": "sonar_map_mark_around_cursor", "aliases": {}},
-  "src/matching/fn_801B11EC.c": {"symbol": "shop_item_detail_panel", "output_symbol": "shop_item_detail_panel", "aliases": {"@93": "lbl_8034B878", "...rodata.0": "lbl_802B6A18"}},
-  "src/matching/fn_801C8DF0.c": {"symbol": "ending_task_step", "output_symbol": "ending_task_step", "aliases": {"@88": "lbl_8034BC78", "@89": "lbl_8034BC7C", "@90": "lbl_8034BC5C", "@91": "lbl_8034BC74", "@92": "lbl_8034BC80", "...rodata.0": "lbl_802C3C20", "...bss.0": "lbl_803084E8"}},
+  "src/matching/fn_801B11EC.c": {"symbol": "shop_item_detail_panel", "output_symbol": "shop_item_detail_panel", "aliases": {"@93": "lbl_8034B878", "...rodata.0": "shop_panel_constants"}},
+  "src/matching/fn_801C8DF0.c": {"symbol": "ending_task_step", "output_symbol": "ending_task_step", "aliases": {"@88": "lbl_8034BC78", "@89": "lbl_8034BC7C", "@90": "lbl_8034BC5C", "@91": "lbl_8034BC74", "@92": "lbl_8034BC80", "...rodata.0": "ending_layer_rects", "...bss.0": "ending_draw_context"}},
   "src/matching/fn_8006F020.c": {"symbol": "battle_phase_side_ran", "output_symbol": "battle_phase_side_ran", "aliases": {}},
   "src/matching/fn_801EF300.c": {"symbol": "party_work_out_vyse_title", "output_symbol": "party_work_out_vyse_title", "aliases": {"@127": "lbl_8034C120"}},
   "src/matching/fn_8015ADCC.c": {"symbol": "ship_command_packet_decode", "output_symbol": "ship_command_packet_decode", "aliases": {"...data.0": "ship_command_pool_head", "@223": "jumptable_802E7070"}, "owned_sections": {".data": {"output_symbol": "jumptable_802E7070", "start": 248, "size": 32, "output_size": 32}}},
@@ -3320,7 +3320,7 @@
   "src/matching/fn_8011BD5C.c": {"symbol": "light_locus_draw_trail", "output_symbol": "light_locus_draw_trail", "aliases": {"@61": "lbl_802B31D8", "@136": "lbl_80349F80", "@137": "lbl_80349F84", "@138": "lbl_80349F88", "@140": "lbl_80349F90", "@148": "lbl_80349F78"}},
   "src/matching/fn_801326B0.c": {"symbol": "ship_third_panel_draw", "output_symbol": "ship_third_panel_draw", "aliases": {"@165": "lbl_8034A640", "__cvt_fp2unsigned": "fn_8025A1A4"}},
   "src/matching/fn_8021ADA0.c": {"symbol": "ship_stats_maximum_hp", "output_symbol": "ship_stats_maximum_hp", "aliases": {}},
-  "src/matching/fn_801AD1D4.c": {"symbol": "shop_draw_equipment_comparison", "output_symbol": "shop_draw_equipment_comparison", "aliases": {"@416": "lbl_8034B878", "@420": "lbl_8034B880", "@434": "lbl_8034B888", "...rodata.0": "lbl_802B6A18"}},
+  "src/matching/fn_801AD1D4.c": {"symbol": "shop_draw_equipment_comparison", "output_symbol": "shop_draw_equipment_comparison", "aliases": {"@416": "lbl_8034B878", "@420": "lbl_8034B880", "@434": "lbl_8034B888", "...rodata.0": "shop_panel_constants"}},
   "src/matching/fn_8007FE0C.c": {"symbol": "battle_piece_path_skip_straight_run", "output_symbol": "battle_piece_path_skip_straight_run", "aliases": {}},
   "src/matching/fn_800F34B0.c": {"symbol": "route_actor_probe_allows", "output_symbol": "route_actor_probe_allows", "aliases": {"@87": "lbl_80349A50", "@88": "lbl_80349A38", "@89": "lbl_80349A5C", "@90": "lbl_80349A28", "@92": "lbl_80349A30", "@93": "lbl_80349A48"}},
   "src/matching/fn_801F1F80.c": {"symbol": "inventory_query_item_rows", "output_symbol": "inventory_query_item_rows", "aliases": {}},
@@ -3339,7 +3339,7 @@
   "src/matching/fn_80296C00.c": {"symbol": "render_set_clear_colour", "output_symbol": "render_set_clear_colour", "aliases": {}},
   "src/matching/fn_801B1EA0.c": {"symbol": "shop_draw_item_list_page", "output_symbol": "shop_draw_item_list_page", "aliases": {"@47": "lbl_8034B8B4", "@48": "lbl_8034B908", "@49": "lbl_8034B8F8", "@50": "lbl_8034B878", "@51": "lbl_8034B98C", "@52": "lbl_8034B8D8", "@53": "lbl_8034B9A0", "@54": "lbl_8034B9A4", "@55": "lbl_8034B9A8", "@57": "lbl_8034B888"}},
   "src/matching/fn_80134A3C.c": {"symbol": "ship_record_init_from_template", "output_symbol": "ship_record_init_from_template", "aliases": {}},
-  "src/matching/fn_801B0B9C.c": {"symbol": "shop_draw_option_list_panel", "output_symbol": "shop_draw_option_list_panel", "aliases": {"@39": "lbl_8034B878", "@40": "lbl_8034B970", "@41": "lbl_8034B894", "@42": "lbl_8034B974", "@43": "lbl_8034B8B0", "@46": "lbl_8034B880", "...rodata.0": "lbl_802B6A18"}},
+  "src/matching/fn_801B0B9C.c": {"symbol": "shop_draw_option_list_panel", "output_symbol": "shop_draw_option_list_panel", "aliases": {"@39": "lbl_8034B878", "@40": "lbl_8034B970", "@41": "lbl_8034B894", "@42": "lbl_8034B974", "@43": "lbl_8034B8B0", "@46": "lbl_8034B880", "...rodata.0": "shop_panel_constants"}},
   "src/matching/fn_8028B880.c": {"symbol": "render_camera_build_view_matrix", "output_symbol": "render_camera_build_view_matrix", "aliases": {}},
   "src/matching/fn_80293B4C.c": {"symbol": "motion_start_record", "output_symbol": "motion_start_record", "aliases": {}},
   "src/matching/fn_8028FEA4.c": {"symbol": "geometry_point_line_distance", "output_symbol": "geometry_point_line_distance", "aliases": {"@44": "lbl_8034D048", "@45": "lbl_8034D04C", "@46": "lbl_8034D050", "@47": "lbl_8034D058"}},
@@ -3490,7 +3490,7 @@
   "src/matching/fn_802A7894.c": {"symbol": "chunk_gpu_walk_strips_bank1", "output_symbol": "chunk_gpu_walk_strips_bank1", "aliases": {"@67": "lbl_8034D3F8"}},
   "src/matching/fn_802AC31C.c": {"symbol": "shadow_volume_draw_model", "output_symbol": "shadow_volume_draw_model", "aliases": {"@96": "lbl_8034D444"}},
   "src/matching/fn_80298798.c": {"symbol": "render_texture_walk_to_header", "output_symbol": "render_texture_walk_to_header", "aliases": {}},
-  "src/matching/fn_8021C62C.c": {"symbol": "status_window_draw_layout", "output_symbol": "status_window_draw_layout", "aliases": {"@253": "lbl_8034C440", "@254": "lbl_8034C444", "@255": "lbl_8034C448", "@256": "lbl_8034C44C", "@257": "lbl_8034C450", "@258": "lbl_8034C458", "@259": "lbl_8034C460", "@260": "lbl_8034C468", "@261": "lbl_802D95B0", "@262": "lbl_8034C428", "@263": "lbl_8034C470", "@264": "lbl_8034C474", "@266": "lbl_8034C478", "@270": "jumptable_802F897C", "@271": "lbl_8034C438"}, "owned_sections": {".data": {"output_symbol": "jumptable_802F897C", "output_size": 44}}},
+  "src/matching/fn_8021C62C.c": {"symbol": "status_window_draw_layout", "output_symbol": "status_window_draw_layout", "aliases": {"@253": "lbl_8034C440", "@254": "lbl_8034C444", "@255": "lbl_8034C448", "@256": "lbl_8034C44C", "@257": "lbl_8034C450", "@258": "lbl_8034C458", "@259": "lbl_8034C460", "@260": "lbl_8034C468", "@261": "status_window_draw_item_icon_format", "@262": "lbl_8034C428", "@263": "lbl_8034C470", "@264": "lbl_8034C474", "@266": "lbl_8034C478", "@270": "jumptable_802F897C", "@271": "lbl_8034C438"}, "owned_sections": {".data": {"output_symbol": "jumptable_802F897C", "output_size": 44}}},
   "src/matching/fn_80182DF4.c": {"symbol": "item_use_screen_apply_to_target", "output_symbol": "item_use_screen_apply_to_target", "aliases": {}},
-  "src/matching/fn_801B28D4.c": {"symbol": "shop_stat_comparison_page", "output_symbol": "shop_stat_comparison_page", "aliases": {"@327": "lbl_8034B878", "@328": "lbl_8034B9E0", "@335": "lbl_8034B888", "@336": "lbl_8034B880", "...rodata.0": "lbl_802B6A18"}}
+  "src/matching/fn_801B28D4.c": {"symbol": "shop_stat_comparison_page", "output_symbol": "shop_stat_comparison_page", "aliases": {"@327": "lbl_8034B878", "@328": "lbl_8034B9E0", "@335": "lbl_8034B888", "@336": "lbl_8034B880", "...rodata.0": "shop_panel_constants"}}
 }

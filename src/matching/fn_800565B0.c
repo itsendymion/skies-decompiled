@@ -94,8 +94,8 @@ typedef struct BattleCommandSweepingHitAreaTaskDebugOwner {
 } BattleCommandSweepingHitAreaTaskDebugOwner;
 
 extern BattleCommandSweepingHitAreaTaskGrid battle_state;
-extern BattleCommandSweepingHitAreaTaskDebugOwner *lbl_80347394;
-extern u32 lbl_803472F4;
+extern BattleCommandSweepingHitAreaTaskDebugOwner *battle_debug_root;
+extern u32 battle_debug_flags;
 extern const f32 lbl_803487D8;
 
 extern void battle_characters_clear_control_flag(void);
@@ -229,8 +229,8 @@ void battle_command_sweeping_hit_area_task(BattleCommandSweepingHitAreaTaskTask 
                 task->state_19 = 0xFA;
             }
         }
-        if ((lbl_80347394 != 0 && (lbl_80347394->debug_24->flags_3C & 0x40)) ||
-            (lbl_803472F4 & 0x20000000)) {
+        if ((battle_debug_root != 0 && (battle_debug_root->debug_24->flags_3C & 0x40)) ||
+            (battle_debug_flags & 0x20000000)) {
             color_a.red = 0xFF;
             color_a.green = 0xFF;
             color_a.blue = 0;

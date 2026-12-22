@@ -12,7 +12,7 @@ typedef struct State {
     Inner *inner_24;
 } State;
 
-extern State *lbl_80347394;
+extern State *battle_debug_root;
 extern int current_battle_phase;
 
 extern void battle_status_window_set_state(s8 value, int state);
@@ -22,7 +22,7 @@ extern void battle_status_window_mark_active(s8 index);
 
 void battle_status_window_dispatch_gated(int value, s16 state)
 {
-    State *owner = lbl_80347394;
+    State *owner = battle_debug_root;
 
     if ((owner != 0 && (owner->inner_24->flags_3C & 0x10) != 0) ||
         (owner == 0 && (s8)value >= 0)) {
@@ -35,7 +35,7 @@ void battle_status_window_dispatch_gated(int value, s16 state)
         battle_slot_activity_mode(index);
         battle_status_window_set_activity(index, 1, state, 1);
     } else {
-        owner = lbl_80347394;
+        owner = battle_debug_root;
         if ((owner != 0 && (owner->inner_24->flags_3C & 0x10) != 0) ||
             (owner == 0 && (s8)value >= 0)) {
             s8 index = (s8)value;

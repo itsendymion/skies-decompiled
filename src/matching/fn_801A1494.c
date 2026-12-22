@@ -32,7 +32,7 @@ typedef struct CardMenuStateProbeCardsGlobal {
 } CardMenuStateProbeCardsGlobal;
 
 extern CardMenuStateProbeCardsState *pad_record_table[];
-extern CardMenuStateProbeCardsGlobal lbl_803081CC;
+extern CardMenuStateProbeCardsGlobal card_channel_records;
 
 extern int card_menu_any_display_animating(CardMenuStateProbeCardsObject *object);
 extern void card_menu_finish_animations(CardMenuStateProbeCardsObject *object);
@@ -58,7 +58,7 @@ void card_menu_state_probe_cards(CardMenuStateProbeCardsObject *object) {
         object->state_19 = 30;
     }
 
-    if (lbl_803081CC.field_14 == 0 && lbl_803081CC.field_64 == 0) {
+    if (card_channel_records.field_14 == 0 && card_channel_records.field_64 == 0) {
         object->inner_24->resource_a = memory_card_probe_status(0);
         object->inner_24->resource_b = memory_card_probe_status(1);
 

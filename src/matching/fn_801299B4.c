@@ -14,7 +14,7 @@ extern u8 party_route[];
 extern f64 lbl_8034A388;
 extern f32 lbl_8034A380;
 extern f32 ship_battle_previous_clock;
-extern s32 lbl_80347290;
+extern s32 ship_party_menu_active;
 extern s32 ship_party_menu_handle;
 extern s32 ship_round_counter;
 extern s32 ship_turn_counter;
@@ -44,7 +44,7 @@ void ship_battle_clock_step(void) {
 
     ship_battle_previous_clock = ship_battle_clock;
     if (ship_party_menu_handle == 1) {
-        lbl_80347290 = 0;
+        ship_party_menu_active = 0;
     }
 
     ship_battle_clock += ship_battle_clock_rate;

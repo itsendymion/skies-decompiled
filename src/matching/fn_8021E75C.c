@@ -28,7 +28,7 @@ typedef struct StatusWindowDrawItemIconPacket {
     u32 color;
 } StatusWindowDrawItemIconPacket;
 
-extern const char lbl_802D95B0[];
+extern const char status_window_draw_item_icon_format[];
 extern const double lbl_8034C438;
 
 extern void draw_context_init_default(StatusWindowDrawItemIconContext *context);
@@ -56,7 +56,7 @@ void status_window_draw_item_icon(s16 x0, s16 y0, s16 x1, s16 y1,
         context.words[8] = 10;
     }
 
-    fn_8025CB24(name, lbl_802D95B0, source->index_1A);
+    fn_8025CB24(name, status_window_draw_item_icon_format, source->index_1A);
     render_texture_select_list(resource);
     {
         s16 index = status_window_find_texture_by_prefix(resource, (const signed char *)name);

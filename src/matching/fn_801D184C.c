@@ -11,7 +11,7 @@ extern f32 lbl_8034BD6C;
 extern f32 lbl_8034BD70;
 extern s32 draw_pass;
 extern void *deferred_field_lists[];
-extern f32 lbl_80308CE0[];
+extern f32 deferred_model_color[];
 
 extern void cull_set_near_far(u32 value, f32 x, f32 y);
 extern void *deferred_arena_cursor(void);
@@ -69,10 +69,10 @@ void deferred_record_model(s32 arg0, f32 *vector) {
             deferred_field_lists[deferred_field_list_count] = list;
             deferred_arena_advance((void *)arg0);
             deferred_field_list_count += 1;
-            lbl_80308CE0[0] = vector[0];
-            lbl_80308CE0[1] = vector[1];
-            lbl_80308CE0[2] = vector[2];
-            lbl_80308CE0[3] = vector[3];
+            deferred_model_color[0] = vector[0];
+            deferred_model_color[1] = vector[1];
+            deferred_model_color[2] = vector[2];
+            deferred_model_color[3] = vector[3];
         }
     }
 

@@ -26,7 +26,7 @@ typedef struct MapDisplaySwitchShipShip {
     MapDisplaySwitchShipRoute *route_24;
 } MapDisplaySwitchShipShip;
 
-extern char lbl_802B19D4[];
+extern char map_display_switch_ship_message[];
 extern u32 minimap_dirty;
 extern short ship_map_shown;
 
@@ -42,7 +42,7 @@ void map_display_switch_ship(u32 id) {
 
     ship = field_record_spawned_object(id);
     if (ship == 0) {
-        debug_print_compiled_out(lbl_802B19D4, id);
+        debug_print_compiled_out(map_display_switch_ship_message, id);
     }
 
     route = ship->route_24;

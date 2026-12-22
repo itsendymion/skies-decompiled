@@ -1,7 +1,7 @@
 typedef signed int s32;
 typedef signed short s16;
 typedef signed char s8;
-extern char lbl_802E98A0[];
+extern char crew_role_names[];
 extern char lbl_803467B0[8];
 extern s32 field_menu_table_cell_is_set(s32 entries[][2], s32 row, s32 column);
 extern const char *crew_member_record(s8 index);
@@ -11,7 +11,7 @@ extern void text_colour_stack_pop(s32 count);
 extern void *text_queue_at_position(s16 x, s16 y, const char *text);
 
 /*
- * Draws the crew role table: 11 rows (role names at lbl_802E98A0, 9-byte
+ * Draws the crew role table: 11 rows (role names at crew_role_names, 9-byte
  * strings) with two crew-name columns each. An entry of -1 is empty and
  * draws the placeholder lbl_803467B0 instead.
  */
@@ -27,7 +27,7 @@ void item_panel_draw_crew_roles(s16 x, s16 y, s32 entries[][2]) {
       text_colour_stack_push();
       /* Filled row: role name in colour 0xFF201008. */
       text_style_set_colour(0xFF201008);
-      text_queue_at_position(label_x, row_y, lbl_802E98A0 + row * 9);
+      text_queue_at_position(label_x, row_y, crew_role_names + row * 9);
     } else {
       text_colour_stack_push();
       /* Empty row: placeholder in colour 0x40201008 (only the top byte differs). */

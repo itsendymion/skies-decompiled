@@ -18,7 +18,7 @@ extern const float lbl_80348C28;
 extern const float lbl_80348C2C;
 extern short effect_piece_rotation_yxz;
 extern void render_matrix_scale();
-extern const float lbl_80348C30[2];
+extern const float effect_piece_flat_scale[2];
 extern void chunk_cpu_draw_tree_effect();
 extern void render_matrix_pop();
 
@@ -186,7 +186,7 @@ L_80098FE0:
     bl render_matrix_translate
     lfs f2, lbl_80348C18
     li r3, 0x0
-    lfs f1, lbl_80348C30
+    lfs f1, effect_piece_flat_scale
     fmr f3, f2
     bl render_matrix_scale
 L_80099008:

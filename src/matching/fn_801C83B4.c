@@ -14,14 +14,14 @@ typedef struct FrameCallbacksRemoveSearchState {
 } FrameCallbacksRemoveSearchState;
 
 extern FrameCallbacksRemoveEntry frame_callback_registry[8];
-extern const char lbl_802C3BE8[];
+extern const char frame_callbacks_remove_message[];
 extern void debug_print_compiled_out(const char *format, ...);
 
 void frame_callbacks_remove(Fn801C83B4Callback callback) {
     FrameCallbacksRemoveSearchState search;
 
     if (callback == 0) {
-        debug_print_compiled_out(lbl_802C3BE8);
+        debug_print_compiled_out(frame_callbacks_remove_message);
     }
 
     for (search.index = 0; search.index < 8; search.index++) {
@@ -33,5 +33,5 @@ void frame_callbacks_remove(Fn801C83B4Callback callback) {
         }
     }
 
-    debug_print_compiled_out(lbl_802C3BE8);
+    debug_print_compiled_out(frame_callbacks_remove_message);
 }

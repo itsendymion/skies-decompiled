@@ -21,8 +21,8 @@ typedef struct FileRequestQueueReadNode {
     struct FileRequestQueueReadNode *next_30;
 } FileRequestQueueReadNode;
 
-extern const char lbl_802C4180[];
-extern const char lbl_802C41A8[];
+extern const char file_request_queue_read_message1[];
+extern const char file_request_queue_read_message2[];
 extern FileRequestQueueReadNode *file_request_queue;
 
 extern size_t strlen(const char *str);
@@ -45,7 +45,7 @@ FileRequestQueueReadOwner *file_request_queue_read(const char *path) {
     /* 8-byte owner header, then the path and its terminator. */
     owner = arena_allocate_list2(strlen(path) + 9);
     if (owner == 0) {
-        debug_print_compiled_out(lbl_802C41A8, path);
+        debug_print_compiled_out(file_request_queue_read_message2, path);
     }
 
     owner->path_00 = (char *)(owner + 1);
@@ -54,7 +54,7 @@ FileRequestQueueReadOwner *file_request_queue_read(const char *path) {
 
     node = arena_allocate_list2(0x34);
     if (node == 0) {
-        debug_print_compiled_out(lbl_802C4180);
+        debug_print_compiled_out(file_request_queue_read_message1);
     }
 
     node->field_00 = 0;

@@ -14,7 +14,7 @@ typedef struct Context { u32 words[10]; } Context;
 extern Vertex rain_screen_quad[4];
 extern Route *player_actor;
 extern const float lbl_80349EE0,lbl_80349EE4,lbl_80349EE8,lbl_80349EEC,lbl_80349EF0,lbl_80349EF4,lbl_80349EF8,lbl_80349EFC;
-extern char lbl_802B31B8[];
+extern char fld_rain_message[];
 extern void debug_print_compiled_out(const char *, ...);
 extern float screen_depth_map_range(float);
 extern void draw_context_init_default(Context *);
@@ -56,7 +56,7 @@ void fld_rain_task(Task *task) {
     switch ((int)task->state) {
     case 0:
         /* "fldRain Option Num Error": needs 10 option values. */
-        if (params->id<10) debug_print_compiled_out(lbl_802B31B8);
+        if (params->id<10) debug_print_compiled_out(fld_rain_message);
         vertices[0].x=lbl_80349EE4;
         vertices[0].y=lbl_80349EE4;
         vertices[1].x=lbl_80349EE4;

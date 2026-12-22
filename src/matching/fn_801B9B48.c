@@ -32,10 +32,10 @@ typedef struct Messages { void *unused; void *available; void *ranked; void *low
 extern Input *pad_record_table[];
 extern s32 reset_in_progress;
 extern u32 event_flag_bits[];
-extern u16 lbl_803473BC;
-extern u8 lbl_803473BE;
+extern u16 shop_number;
+extern u8 discovery_price_stage;
 extern Rank discovery_entries[];
-extern Messages lbl_802ED218[];
+extern Messages exchange_messages[];
 extern u8 game_progress[];
 extern const f32 lbl_8034BAF8, lbl_8034BAFC, lbl_8034BB00, lbl_8034BB04;
 extern const f32 lbl_8034BB08, lbl_8034BB0C, lbl_8034BB10, lbl_8034BB14;
@@ -75,7 +75,7 @@ static inline s32 flag(u32 bit) {
     return (u32)(-active | active) >> 31;
 }
 static inline s32 rank(s16 id) {
-    u8 level = lbl_803473BE;
+    u8 level = discovery_price_stage;
     s8 result;
     if (id == -1) return -1;
     if (level >= 0x18) return -1;
@@ -88,12 +88,12 @@ static inline void *message(s16 id) {
     s8 level;
     if (id == -1) return 0;
     if (flag(id + 0xC62)) return 0;
-    if (flag(id + 0xBAE)) return lbl_802ED218[lbl_803473BC].available;
+    if (flag(id + 0xBAE)) return exchange_messages[shop_number].available;
     level = rank(id);
     switch (level) {
-    case 0: return lbl_802ED218[lbl_803473BC].low;
-    case 1: return lbl_802ED218[lbl_803473BC].ranked;
-    case 2: return lbl_802ED218[lbl_803473BC].ranked;
+    case 0: return exchange_messages[shop_number].low;
+    case 1: return exchange_messages[shop_number].ranked;
+    case 2: return exchange_messages[shop_number].ranked;
     }
     return 0;
 }

@@ -54,7 +54,7 @@ typedef struct ShopPreviewMemberEquipmentRoot {
 
 extern ShopPreviewMemberEquipmentRoot *shop_screen_task;
 extern u8 game_progress[];
-extern const char lbl_802C3B44[];
+extern const char shop_preview_member_equipment_message[];
 
 extern void debug_print_compiled_out(const char *format, ...);
 extern s32 item_category(s32 id);
@@ -135,7 +135,7 @@ void shop_preview_member_equipment(s32 object_id, s32 raw_index)
     s32 category;
 
     if ((u16)raw_index >= 4) {
-        debug_print_compiled_out(lbl_802C3B44, (u16)raw_index);
+        debug_print_compiled_out(shop_preview_member_equipment_message, (u16)raw_index);
     }
 
     index = (u16)raw_index;

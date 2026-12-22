@@ -45,8 +45,8 @@ extern f32 angle_cosine_16bit(s32 angle);
 extern u32 fn_8025A1A4(f32 value);
 extern void discovery_particles_rotate(DiscoveryParticlesBuildQuadsState *state);
 
-extern const u32 lbl_8034A030;
-extern const f32 lbl_802B3284[3];
+extern const u32 discovery_particle_color;
+extern const f32 discovery_particle_quad_offset[3];
 
 #pragma fp_contract on
 
@@ -81,7 +81,7 @@ void discovery_particles_build_quads(DiscoveryParticlesBuildQuadsState *state) {
     f32 s;
     f32 c;
 
-    offset = lbl_802B3284;
+    offset = discovery_particle_quad_offset;
     count = state->count_24;
     input = state->inputs_20;
     vertex = state->vertices_1C;
@@ -110,7 +110,7 @@ void discovery_particles_build_quads(DiscoveryParticlesBuildQuadsState *state) {
         if (state->flags_00 & 0x01000000) {
             color = fn_8011F8A8_fade(state, &input->color_54);
         } else {
-            color = fn_8011F8A8_fade(state, &lbl_8034A030);
+            color = fn_8011F8A8_fade(state, &discovery_particle_color);
         }
         vx *= tenth;
         vy *= tenth;

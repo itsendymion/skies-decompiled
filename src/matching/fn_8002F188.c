@@ -25,7 +25,7 @@ typedef struct BattleActorCollectFlagsRoot {
 extern struct BattleActorCollectFlagsGlobal {
     unsigned char pad_00[0x24];
     BattleActorCollectFlagsMiddle *middle_24;
-} *lbl_80347394;
+} *battle_debug_root;
 
 extern int battle_slot_status_bits(s8 value, int mask);
 
@@ -52,14 +52,14 @@ void battle_actor_collect_flags(BattleActorCollectFlagsRoot *root, s32 *result)
             *result |= 0x08000000;
         }
     } else {
-        if ((lbl_80347394->middle_24->flags_3C & 0x20000) != 0) {
+        if ((battle_debug_root->middle_24->flags_3C & 0x20000) != 0) {
             *result |= 0x80000000;
         }
-        if ((lbl_80347394->middle_24->flags_3C & 0x10000) != 0) {
+        if ((battle_debug_root->middle_24->flags_3C & 0x10000) != 0) {
             *result |= 0x40000000;
         }
-        if ((lbl_80347394->middle_24->flags_3C & 0x8000) != 0) {
-            if ((lbl_80347394->middle_24->flags_3C & 0x100) != 0) {
+        if ((battle_debug_root->middle_24->flags_3C & 0x8000) != 0) {
+            if ((battle_debug_root->middle_24->flags_3C & 0x100) != 0) {
                 /* With 0x100 set, only odd actor indices receive 0x20000000. */
                 if (inner->value_00 % 2 != 0) {
                     *result |= 0x20000000;
@@ -68,13 +68,13 @@ void battle_actor_collect_flags(BattleActorCollectFlagsRoot *root, s32 *result)
                 *result |= 0x20000000;
             }
         }
-        if ((lbl_80347394->middle_24->flags_3C & 0x2000) != 0) {
+        if ((battle_debug_root->middle_24->flags_3C & 0x2000) != 0) {
             *result |= 0x08000000;
         }
-        if ((lbl_80347394->middle_24->flags_3C & 0x1000) != 0) {
+        if ((battle_debug_root->middle_24->flags_3C & 0x1000) != 0) {
             *result |= 0x04000000;
         }
-        if ((lbl_80347394->middle_24->flags_3C & 0x800) != 0) {
+        if ((battle_debug_root->middle_24->flags_3C & 0x800) != 0) {
             *result |= 0x01000000;
         }
     }

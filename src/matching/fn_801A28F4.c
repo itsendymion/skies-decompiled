@@ -15,9 +15,9 @@ typedef struct MemoryCardPollBothSlotsSlotState {
     void **resource_slot;
 } MemoryCardPollBothSlotsSlotState;
 
-extern StateSlots lbl_80347170;
-extern u32 lbl_80347178;
-extern ResourceSlots lbl_8034718C;
+extern StateSlots card_poll_states;
+extern u32 card_poll_mask;
+extern ResourceSlots card_work_areas;
 
 extern void reset_button_track(void);
 extern void *arena_allocate_tracked(s32 size);
@@ -88,8 +88,8 @@ s32 memory_card_poll_both_slots(s32 *out_changed)
     pending_mask = 0;
     index = 0;
     slots.status_slot = &status[0];
-    slots.state_slot = &lbl_80347170.slots[0];
-    slots.resource_slot = &lbl_8034718C.slots[0];
+    slots.state_slot = &card_poll_states.slots[0];
+    slots.resource_slot = &card_work_areas.slots[0];
 
     while (index < 2) {
         s32 result;
@@ -105,17 +105,17 @@ s32 memory_card_poll_both_slots(s32 *out_changed)
             switch (result) {
             case -3:
                 *slots.status_slot = 1;
-                lbl_80347178 &= ~mask;
+                card_poll_mask &= ~mask;
                 break;
             case -2:
                 *slots.status_slot = 5;
-                lbl_80347178 |= mask;
+                card_poll_mask |= mask;
                 break;
             default:
                 *slots.status_slot = *slots.state_slot;
                 break;
             }
-        } else if ((lbl_80347178 & mask) != 0) {
+        } else if ((card_poll_mask & mask) != 0) {
             *slots.status_slot = *slots.state_slot;
         } else {
             *slots.resource_slot = arena_allocate_tracked(0xA000);
@@ -185,7 +185,7 @@ s32 memory_card_poll_both_slots(s32 *out_changed)
             arena_free_list0_clone(*slots.resource_slot);
             *slots.resource_slot = 0;
             *slots.state_slot = *slots.status_slot;
-            lbl_80347178 |= mask;
+            card_poll_mask |= mask;
         }
 
         index++;
@@ -196,7 +196,7 @@ s32 memory_card_poll_both_slots(s32 *out_changed)
 
     ret = choose_status(status, out_changed);
 
-    lbl_80347170.slots[0] = status[0];
-    lbl_80347170.slots[1] = status[1];
+    card_poll_states.slots[0] = status[0];
+    card_poll_states.slots[1] = status[1];
     return ret;
 }

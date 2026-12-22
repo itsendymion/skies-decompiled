@@ -69,8 +69,8 @@ typedef struct ShopDrawFiveRowPanelEntry {
 } ShopDrawFiveRowPanelEntry;
 
 extern s32 reset_in_progress;
-extern char lbl_803082D0[];
-extern const char lbl_802B6A18[];
+extern char menu_resource_root[];
+extern const char shop_panel_constants[];
 static const f32 lbl_8034B878 = 1.0f;
 static const f32 lbl_8034B8A4 = 0.0f;
 static const f32 lbl_8034B8D0 = 0.3f;
@@ -102,7 +102,7 @@ void shop_draw_five_row_panel(ShopDrawFiveRowPanelTask *self) {
     f32 row_position;
     s32 index;
 
-    base = lbl_802B6A18;
+    base = shop_panel_constants;
 
     if (reset_in_progress != 0) {
         self->state_19 = 0xff;
@@ -117,7 +117,7 @@ void shop_draw_five_row_panel(ShopDrawFiveRowPanelTask *self) {
         }
 
         panel_record_step(self->payload_28);
-        renderer = lbl_803082D0 + 8;
+        renderer = menu_resource_root + 8;
         menu_sprites_draw_run(
             renderer,
             base + 0x7d4,

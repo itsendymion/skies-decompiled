@@ -65,7 +65,7 @@ typedef struct BattleGaugeHudTaskMessage {
 } BattleGaugeHudTaskMessage;
 
 extern BattleGaugeHudTaskStats *party_spirit;
-extern void *lbl_80347628;
+extern void *battle_menu_sprites;
 extern s32 battle_party_left_to_act;
 extern s32 battle_selected_slot;
 extern s32 party_gauge_hud_task;
@@ -136,27 +136,27 @@ void battle_gauge_hud_task(BattleGaugeHudTaskTask *task)
     case 0:
     case 0xFE:
         task->work_24 = arena_allocate_tracked(0x4C);
-        task->work_24->items[0] = sprite_copy_draw_context_head(sprite_file_find_group(lbl_80347628, 8));
-        task->work_24->items[1] = sprite_copy_draw_context_head(sprite_file_find_group(lbl_80347628, 0));
-        task->work_24->items[2] = sprite_copy_draw_context_head(sprite_file_find_group(lbl_80347628, 1));
-        task->work_24->items[3] = sprite_copy_draw_context_head(sprite_file_find_group(lbl_80347628, 2));
-        task->work_24->items[4] = sprite_copy_draw_context_head(sprite_file_find_group(lbl_80347628, 3));
-        task->work_24->items[5] = sprite_copy_draw_context_head(sprite_file_find_group(lbl_80347628, 5));
-        task->work_24->items[6] = sprite_copy_draw_context_head(sprite_file_find_group(lbl_80347628, 6));
-        task->work_24->items[7] = sprite_copy_draw_context_head(sprite_file_find_group(lbl_80347628, 7));
-        task->work_24->items[8] = sprite_copy_draw_context_head(sprite_file_find_group(lbl_80347628, 7));
-        task->work_24->items[9] = sprite_copy_draw_context_head(sprite_file_find_group(lbl_80347628, 8));
-        task->work_24->items[10] = sprite_copy_draw_context_head(sprite_file_find_group(lbl_80347628, 4));
-        task->work_24->items[11] = sprite_copy_draw_context_head(sprite_file_find_group(lbl_80347628, 0x23));
-        task->work_24->items[12] = sprite_copy_draw_context_head(sprite_file_find_group(lbl_80347628, 0x24));
-        task->work_24->items[13] = sprite_copy_draw_context_head(sprite_file_find_group(lbl_80347628, 0x25));
-        task->work_24->items[14] = sprite_copy_draw_context_head(sprite_file_find_group(lbl_80347628, 0x26));
-        task->work_24->items[15] = sprite_copy_draw_context_head(sprite_file_find_group(lbl_80347628, 0x27));
-        task->work_24->items[16] = sprite_copy_draw_context_head(sprite_file_find_group(lbl_80347628, 0x28));
-        task->work_24->items[17] = sprite_copy_draw_context_head(sprite_file_find_group(lbl_80347628, 0x29));
-        task->work_24->items[18] = sprite_copy_draw_context_head(sprite_file_find_group(lbl_80347628, 0x2A));
-        task->work_24->items[19] = sprite_copy_draw_context_head(sprite_file_find_group(lbl_80347628, 0x2B));
-        task->work_24->items[20] = sprite_copy_draw_context_head(sprite_file_find_group(lbl_80347628, 0x2C));
+        task->work_24->items[0] = sprite_copy_draw_context_head(sprite_file_find_group(battle_menu_sprites, 8));
+        task->work_24->items[1] = sprite_copy_draw_context_head(sprite_file_find_group(battle_menu_sprites, 0));
+        task->work_24->items[2] = sprite_copy_draw_context_head(sprite_file_find_group(battle_menu_sprites, 1));
+        task->work_24->items[3] = sprite_copy_draw_context_head(sprite_file_find_group(battle_menu_sprites, 2));
+        task->work_24->items[4] = sprite_copy_draw_context_head(sprite_file_find_group(battle_menu_sprites, 3));
+        task->work_24->items[5] = sprite_copy_draw_context_head(sprite_file_find_group(battle_menu_sprites, 5));
+        task->work_24->items[6] = sprite_copy_draw_context_head(sprite_file_find_group(battle_menu_sprites, 6));
+        task->work_24->items[7] = sprite_copy_draw_context_head(sprite_file_find_group(battle_menu_sprites, 7));
+        task->work_24->items[8] = sprite_copy_draw_context_head(sprite_file_find_group(battle_menu_sprites, 7));
+        task->work_24->items[9] = sprite_copy_draw_context_head(sprite_file_find_group(battle_menu_sprites, 8));
+        task->work_24->items[10] = sprite_copy_draw_context_head(sprite_file_find_group(battle_menu_sprites, 4));
+        task->work_24->items[11] = sprite_copy_draw_context_head(sprite_file_find_group(battle_menu_sprites, 0x23));
+        task->work_24->items[12] = sprite_copy_draw_context_head(sprite_file_find_group(battle_menu_sprites, 0x24));
+        task->work_24->items[13] = sprite_copy_draw_context_head(sprite_file_find_group(battle_menu_sprites, 0x25));
+        task->work_24->items[14] = sprite_copy_draw_context_head(sprite_file_find_group(battle_menu_sprites, 0x26));
+        task->work_24->items[15] = sprite_copy_draw_context_head(sprite_file_find_group(battle_menu_sprites, 0x27));
+        task->work_24->items[16] = sprite_copy_draw_context_head(sprite_file_find_group(battle_menu_sprites, 0x28));
+        task->work_24->items[17] = sprite_copy_draw_context_head(sprite_file_find_group(battle_menu_sprites, 0x29));
+        task->work_24->items[18] = sprite_copy_draw_context_head(sprite_file_find_group(battle_menu_sprites, 0x2A));
+        task->work_24->items[19] = sprite_copy_draw_context_head(sprite_file_find_group(battle_menu_sprites, 0x2B));
+        task->work_24->items[20] = sprite_copy_draw_context_head(sprite_file_find_group(battle_menu_sprites, 0x2C));
         i = 0;
         member = 0;
         while (member != -1 && i < 4) {
@@ -204,7 +204,7 @@ void battle_gauge_hud_task(BattleGaugeHudTaskTask *task)
             text_style_set_depth(-1.199f);
             text_queue_at_position(0xE0, 0x27, message->text_0B);
             text_style_set_depth(scale);
-            sprite_group_emit_battle_menu(sprite_file_find_group(lbl_80347628, 0x67), 0, 0, -1.2f, 0.0f, 1.0f, 1.0f);
+            sprite_group_emit_battle_menu(sprite_file_find_group(battle_menu_sprites, 0x67), 0, 0, -1.2f, 0.0f, 1.0f, 1.0f);
             battle_gauge_redraw = 0;
             break;
         }
@@ -223,29 +223,29 @@ void battle_gauge_hud_task(BattleGaugeHudTaskTask *task)
             task->work_24->items[9] = 0;
             switch (kind) {
             case 3:
-                task->work_24->items[9] = sprite_copy_draw_context_head(sprite_file_find_group(lbl_80347628, 0xB));
+                task->work_24->items[9] = sprite_copy_draw_context_head(sprite_file_find_group(battle_menu_sprites, 0xB));
                 break;
             case 1:
-                task->work_24->items[9] = sprite_copy_draw_context_head(sprite_file_find_group(lbl_80347628, 0xF));
+                task->work_24->items[9] = sprite_copy_draw_context_head(sprite_file_find_group(battle_menu_sprites, 0xF));
                 break;
             case 4:
-                task->work_24->items[9] = sprite_copy_draw_context_head(sprite_file_find_group(lbl_80347628, 0xC));
+                task->work_24->items[9] = sprite_copy_draw_context_head(sprite_file_find_group(battle_menu_sprites, 0xC));
                 break;
             case 5:
-                task->work_24->items[9] = sprite_copy_draw_context_head(sprite_file_find_group(lbl_80347628, 0xE));
+                task->work_24->items[9] = sprite_copy_draw_context_head(sprite_file_find_group(battle_menu_sprites, 0xE));
                 break;
             case 0:
-                task->work_24->items[9] = sprite_copy_draw_context_head(sprite_file_find_group(lbl_80347628, 0xD));
+                task->work_24->items[9] = sprite_copy_draw_context_head(sprite_file_find_group(battle_menu_sprites, 0xD));
                 break;
             case 6:
                 if (battle_wheel_title_done == 1 && battle_selected_slot == 0) {
-                    task->work_24->items[9] = sprite_copy_draw_context_head(sprite_file_find_group(lbl_80347628, 0x12));
+                    task->work_24->items[9] = sprite_copy_draw_context_head(sprite_file_find_group(battle_menu_sprites, 0x12));
                 } else {
-                    task->work_24->items[9] = sprite_copy_draw_context_head(sprite_file_find_group(lbl_80347628, 0x10));
+                    task->work_24->items[9] = sprite_copy_draw_context_head(sprite_file_find_group(battle_menu_sprites, 0x10));
                 }
                 break;
             case 2:
-                task->work_24->items[9] = sprite_copy_draw_context_head(sprite_file_find_group(lbl_80347628, 0x11));
+                task->work_24->items[9] = sprite_copy_draw_context_head(sprite_file_find_group(battle_menu_sprites, 0x11));
                 break;
             case 7:
             case 8:
@@ -254,7 +254,7 @@ void battle_gauge_hud_task(BattleGaugeHudTaskTask *task)
             case 11:
             case 12:
             default:
-                task->work_24->items[9] = sprite_copy_draw_context_head(sprite_file_find_group(lbl_80347628, 0xB));
+                task->work_24->items[9] = sprite_copy_draw_context_head(sprite_file_find_group(battle_menu_sprites, 0xB));
                 break;
             }
         }
@@ -313,7 +313,7 @@ void battle_gauge_hud_task(BattleGaugeHudTaskTask *task)
                         if (battle_gauge_last_member > battle_selected_slot) {
                             sprite = task->work_24->items[10];
                             bar_anim = sprite->anim_04;
-                            sprite->x_14 = (f32)fill + ((BattleGaugeHudTaskSprite *)sprite_file_find_group(lbl_80347628, 3))->x_14;
+                            sprite->x_14 = (f32)fill + ((BattleGaugeHudTaskSprite *)sprite_file_find_group(battle_menu_sprites, 3))->x_14;
                             fill = over / (f32)total;
                             bar_anim->value_0C = bar_anim->base_04 + (f32)fill;
                             if (fill < 0) {
@@ -380,7 +380,7 @@ void battle_gauge_hud_task(BattleGaugeHudTaskTask *task)
             color = ((u32)alpha << 24) + ((u32)red << 16) + ((u32)green << 8) + blue;
         }
         if (tens != 0) {
-            BattleGaugeHudTaskSprite *base = sprite_file_find_group(lbl_80347628, 0x23);
+            BattleGaugeHudTaskSprite *base = sprite_file_find_group(battle_menu_sprites, 0x23);
 
             digit = task->work_24->items[11 + tens];
             digit->x_14 = base->x_14;
@@ -391,7 +391,7 @@ void battle_gauge_hud_task(BattleGaugeHudTaskTask *task)
             }
         }
         task->work_24->items[11 + n]->x_14 =
-            16.0f + ((BattleGaugeHudTaskSprite *)sprite_file_find_group(lbl_80347628, 0x23))->x_14;
+            16.0f + ((BattleGaugeHudTaskSprite *)sprite_file_find_group(battle_menu_sprites, 0x23))->x_14;
         task->work_24->items[11 + n]->anim_04->color_14 = color;
         if (battle_gauge_redraw == 1) {
             f32 scale;

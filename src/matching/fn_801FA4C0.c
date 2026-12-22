@@ -12,8 +12,8 @@ typedef struct ParserState {
 } ParserState;
 
 extern char *sound_file_path_prefix;
-__declspec(section ".sdata2") extern const char lbl_8034C1CC[];
-__declspec(section ".sdata2") extern const char lbl_8034C1D4[];
+__declspec(section ".sdata2") extern const char script_bpms_path_suffix[];
+__declspec(section ".sdata2") extern const char script_bsms_path_suffix[];
 __declspec(section ".sdata2") extern const f32 lbl_8034C1A0;
 extern f32 script_eval_expression(u8 **cursor);
 extern size_t strlen(const char *text);
@@ -50,13 +50,13 @@ s16 script_cmd_dispatch_bpms_bsms(u32 flags, ParserState *state) {
             1, strlen(sound_file_path_prefix) + strlen(path) + 5);
         fn_8025F120(first, sound_file_path_prefix);
         fn_8025F0B0(first, path);
-        fn_8025F0B0(first, lbl_8034C1CC);
+        fn_8025F0B0(first, script_bpms_path_suffix);
 
         second = arena_allocate_counted_list0(
             1, strlen(sound_file_path_prefix) + strlen(path) + 4);
         fn_8025F120(second, sound_file_path_prefix);
         fn_8025F0B0(second, path);
-        fn_8025F0B0(second, lbl_8034C1D4);
+        fn_8025F0B0(second, script_bsms_path_suffix);
 
         sound_manager_empty_stub(first, 0x42504D53, value);
         sound_manager_empty_stub(second, 0x42534D53, value);

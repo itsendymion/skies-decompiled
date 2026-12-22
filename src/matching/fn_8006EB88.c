@@ -22,9 +22,9 @@ typedef struct BattleModelLoadByPathShared {
 
 extern BattleModelLoadByPathEntry *battle_resource_registry;
 extern BattleModelLoadByPathShared battle_state;
-__declspec(section ".sdata2") extern char lbl_80348A08[];
-__declspec(section ".sdata2") extern char lbl_803489F0[];
-__declspec(section ".sdata2") extern char lbl_80348A0C[];
+__declspec(section ".sdata2") extern char battle_model_path_start[];
+__declspec(section ".sdata2") extern char battle_character_loader_format[];
+__declspec(section ".sdata2") extern char battle_model_load_by_path_format[];
 extern char battle_model_load_error[];
 
 extern char *fn_8025F120(char *destination, const char *source);
@@ -72,18 +72,18 @@ void battle_model_load_by_path(const char *path, const char *name, BattleModelLo
     s16 index;
 
     if ((s8)path[0] != '/') {
-        fn_8025F120(full_path, lbl_80348A08);
+        fn_8025F120(full_path, battle_model_path_start);
         fn_8025F0B0(full_path, path);
         fn_8025F0B0(full_path, name);
     } else {
-        fn_8025CB24(full_path, lbl_803489F0, path, name);
+        fn_8025CB24(full_path, battle_character_loader_format, path, name);
     }
 
     index = 0;
     if (is_crew_model_name(name)) {
         void *payload;
 
-        fn_8025CB24(model_name, lbl_80348A0C, name);
+        fn_8025CB24(model_name, battle_model_load_by_path_format, name);
         payload = lookup_model_name(model_name);
         if (payload != 0) {
             state->model = model_load_register_textures(payload);

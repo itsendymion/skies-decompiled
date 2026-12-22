@@ -12,12 +12,12 @@ typedef struct CardMenuLoadLocationFileOwner {
     CardMenuLoadLocationFileInner *inner_24;
 } CardMenuLoadLocationFileOwner;
 
-extern char lbl_802B69C0[];
+extern char card_menu_load_location_file_path[];
 extern void *file_load_whole(void *descriptor);
 extern int worldmap_region_code_at_player(void *resource);
 
 void card_menu_load_location_file(CardMenuLoadLocationFileOwner *owner) {
-    owner->inner_24->resource_204 = file_load_whole(lbl_802B69C0);
+    owner->inner_24->resource_204 = file_load_whole(card_menu_load_location_file_path);
     if (owner->inner_24->resource_204 != 0) {
         owner->inner_24->value_10 = worldmap_region_code_at_player(owner->inner_24->resource_204);
     }

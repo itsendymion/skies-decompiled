@@ -3,13 +3,13 @@ typedef unsigned short u16;
 typedef unsigned int u32;
 typedef float f32;
 
-extern u16 lbl_8034A2FC;
-extern u8 lbl_8034A2FE;
-extern u32 lbl_8034A300;
-extern u16 lbl_8034A304;
-extern u32 lbl_8034A308;
-extern u16 lbl_8034A30C;
-extern u32 lbl_8034A310;
+extern u16 ship_selector_type3_kinds;
+extern u8 ship_selector_type3_kinds_rest;
+extern u32 ship_selector_type3_row0;
+extern u16 ship_selector_type3_row0_rest;
+extern u32 ship_selector_type3_row1;
+extern u16 ship_selector_type3_row1_rest;
+extern u32 ship_selector_type3_row2;
 extern const f32 lbl_8034A35C;
 extern const f32 lbl_8034A360;
 extern const f32 lbl_8034A364;
@@ -22,13 +22,13 @@ int ship_selector_descriptor_init_type3(void *object)
     f32 value_35C = lbl_8034A35C;
     u8 *bytes = (u8 *)object;
 
-    *(u16 *)(value + 4) = lbl_8034A2FC;
-    value[6] = lbl_8034A2FE;
-    *(u32 *)(value + 16) = lbl_8034A300;
-    *(u16 *)(value + 20) = lbl_8034A304;
-    *(u32 *)(value + 8) = lbl_8034A308;
-    *(u16 *)(value + 12) = lbl_8034A30C;
-    *(u32 *)(value + 0) = lbl_8034A310;
+    *(u16 *)(value + 4) = ship_selector_type3_kinds;
+    value[6] = ship_selector_type3_kinds_rest;
+    *(u32 *)(value + 16) = ship_selector_type3_row0;
+    *(u16 *)(value + 20) = ship_selector_type3_row0_rest;
+    *(u32 *)(value + 8) = ship_selector_type3_row1;
+    *(u16 *)(value + 12) = ship_selector_type3_row1_rest;
+    *(u32 *)(value + 0) = ship_selector_type3_row2;
 
     bytes[0x00] = value[4];
     bytes[0x0E] = value[5];

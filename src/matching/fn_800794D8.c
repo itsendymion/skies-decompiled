@@ -63,7 +63,7 @@ typedef struct BattleSlotRefundPendingCostShared {
 
 extern BattleSlotRefundPendingCostRecord battle_command_records[];
 extern BattleSlotRefundPendingCostPlayer *battle_members[];
-extern BattleSlotRefundPendingCostInput lbl_8030A6D4[];
+extern BattleSlotRefundPendingCostInput pad_inputs[];
 extern const BattleSlotRefundPendingCostItem item_records[];
 extern s8 battle_item_target_flags[8];
 extern s32 battle_party_left_to_act;
@@ -73,7 +73,7 @@ extern s32 current_battle_phase_step;
 extern BattleSlotRefundPendingCostObject *battle_skill_menu;
 extern BattleSlotRefundPendingCostObject *battle_category_menu;
 extern BattleSlotRefundPendingCostObject *battle_refund_task;
-extern BattleSlotRefundPendingCostObject *lbl_80347314;
+extern BattleSlotRefundPendingCostObject *battle_skill_category_menu;
 extern BattleSlotRefundPendingCostObject *command_ring_task;
 extern BattleSlotRefundPendingCostShared *party_spirit;
 extern s32 active_pad_index;
@@ -208,11 +208,11 @@ void battle_slot_refund_pending_cost(BattleSlotRefundPendingCostObject *object) 
     case 2:
         data = object->data_24;
         if (data->count > 1) {
-            if ((lbl_8030A6D4[active_pad_index].direction_flags_0C & 8) != 0) {
+            if ((pad_inputs[active_pad_index].direction_flags_0C & 8) != 0) {
                 sound_effect_play(0, 1, 0);
                 data->selected--;
             }
-            if ((lbl_8030A6D4[active_pad_index].direction_flags_0C & 4) != 0) {
+            if ((pad_inputs[active_pad_index].direction_flags_0C & 4) != 0) {
                 sound_effect_play(0, 1, 0);
                 data->selected++;
             }
@@ -225,7 +225,7 @@ void battle_slot_refund_pending_cost(BattleSlotRefundPendingCostObject *object) 
         }
 
         battle_previous_selected_slot = battle_item_target_flags[data->selected];
-        flags = lbl_8030A6D4[active_pad_index].flags_08;
+        flags = pad_inputs[active_pad_index].flags_08;
         if ((flags & 0x100) != 0) {
             switch (type) {
             case 3:
@@ -236,7 +236,7 @@ void battle_slot_refund_pending_cost(BattleSlotRefundPendingCostObject *object) 
                 }
                 break;
             case 1:
-                battle_menu_task_finish(lbl_80347314);
+                battle_menu_task_finish(battle_skill_category_menu);
                 break;
             case 5:
                 battle_menu_task_finish(battle_category_menu);
@@ -264,7 +264,7 @@ void battle_slot_refund_pending_cost(BattleSlotRefundPendingCostObject *object) 
             command_ring_task->state_19 = 2;
             break;
         case 1:
-            lbl_80347314->state_19 = 2;
+            battle_skill_category_menu->state_19 = 2;
             release_pending(current);
             break;
         case 5:

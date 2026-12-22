@@ -40,7 +40,7 @@ typedef struct ShopTitledModeBoxCreateRecord {
 
 extern const f32 lbl_8034B878;
 extern const f32 lbl_8034B8C4;
-extern const ShopTitledModeBoxCreatePoint lbl_802B8F20[];
+extern const ShopTitledModeBoxCreatePoint shop_mode_box_positions[];
 
 extern ShopTitledModeBoxCreateRecord *task_create_after_parent(void *owner, void (*callback)(ShopTitledModeBoxCreateRecord *));
 extern void *arena_allocate_counted_flagged_list0(s32 count, s32 size);
@@ -64,9 +64,9 @@ ShopTitledModeBoxCreateRecord *shop_titled_mode_box_create(void *owner, u16 inde
     self->payload24->mode = 0;
     self->payload28->field_04 = lbl_8034B8C4;
     self->payload28->field_0c = lbl_8034B8C4;
-    self->payload28->field_08 = lbl_802B8F20[index].x;
-    self->payload28->field_10 = lbl_802B8F20[index].x;
-    self->payload28->field_00 = lbl_802B8F20[index].y;
+    self->payload28->field_08 = shop_mode_box_positions[index].x;
+    self->payload28->field_10 = shop_mode_box_positions[index].x;
+    self->payload28->field_00 = shop_mode_box_positions[index].y;
     self->payload28->field_52 = 1;
     if (flag != 0) {
         self->payload24->callback_48 = shop_draw_ship_item_stats;

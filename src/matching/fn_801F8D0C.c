@@ -39,8 +39,8 @@ typedef struct RuntimeGlobal {
 __declspec(section ".sdata2") extern const f32 lbl_8034C1A0;
 __declspec(section ".sdata2") extern const f32 lbl_8034C1B0;
 extern RuntimeGlobal field_script_state;
-extern char lbl_802D491C[];
-extern char lbl_802D4938[];
+extern char script_cmd_post_type6_tag20_message1[];
+extern char script_cmd_post_type6_tag20_message2[];
 extern f32 script_eval_expression(u8 **cursor);
 extern CommandObject *arena_allocate_counted_list0(s32 heap, u32 size);
 extern void debug_print_compiled_out(const char *format, ...);
@@ -61,7 +61,7 @@ s32 script_cmd_post_type6_tag20(u32 flags, ParserState *state)
         cursor = state->cursor;
         object = arena_allocate_counted_list0(1, 0x44);
         if (object == 0) {
-            debug_print_compiled_out(lbl_802D491C);
+            debug_print_compiled_out(script_cmd_post_type6_tag20_message1);
         }
         state->object = object;
         cursor += 4;
@@ -121,7 +121,7 @@ s32 script_cmd_post_type6_tag20(u32 flags, ParserState *state)
                                         state->handle_arg2, state->handle_arg3);
             state->retry_count++;
             if (state->retry_count == 5) {
-                debug_print_compiled_out(lbl_802D4938);
+                debug_print_compiled_out(script_cmd_post_type6_tag20_message2);
             }
         } else if (object->state == 2) {
             return 0;

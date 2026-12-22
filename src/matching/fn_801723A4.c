@@ -50,7 +50,7 @@ typedef struct MemberWindowPageTaskConfig {
 extern MemberWindowPageTaskNode *menu_screen_table[];
 extern MemberWindowPageTaskConfig menu_page_records;
 extern MemberWindowPageTaskOwner *field_menu_root;
-extern void *lbl_80347154;
+extern void *menu_pad_index;
 
 extern void member_window_page_animate(s32 member, s32 open);
 extern int field_menu_any_node_box_busy(void);
@@ -111,7 +111,7 @@ void member_window_page_task(void)
             state->step_70++;
             break;
         }
-        if (menu_input_fires(lbl_80347154, 0x11) == 0 && menu_input_fires(lbl_80347154, 0x10) == 0) {
+        if (menu_input_fires(menu_pad_index, 0x11) == 0 && menu_input_fires(menu_pad_index, 0x10) == 0) {
             break;
         }
         field_menu_release_node_boxes();
@@ -127,7 +127,7 @@ void member_window_page_task(void)
             state->step_70++;
             break;
         }
-        if (menu_input_fires(lbl_80347154, 0x11) == 0 && menu_input_fires(lbl_80347154, 0x10) == 0) {
+        if (menu_input_fires(menu_pad_index, 0x11) == 0 && menu_input_fires(menu_pad_index, 0x10) == 0) {
             break;
         }
         field_menu_release_node_boxes();

@@ -51,7 +51,7 @@ typedef struct ObjectEntry {
     ObjectMiddle *middle;
 } ObjectEntry;
 
-extern SelectionRoot *lbl_80347394;
+extern SelectionRoot *battle_debug_root;
 extern s32 current_battle_phase;
 extern s8 acting_battle_slot;
 extern SelectionSlot battle_slots[];
@@ -74,9 +74,9 @@ static inline ObjectEntry *find_object(s8 value)
 
 int battle_selection_pair_resolved(s16 *primary, s16 *secondary)
 {
-    if (lbl_80347394 != 0) {
+    if (battle_debug_root != 0) {
         SelectionBytes *values =
-            lbl_80347394->link->branch->leaf->values;
+            battle_debug_root->link->branch->leaf->values;
         *primary = values->primary;
         *secondary = values->secondary;
         goto done;

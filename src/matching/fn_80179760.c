@@ -10,8 +10,8 @@ typedef struct Owner {
 } Owner;
 extern Node *menu_screen_table[];
 extern Owner *field_menu_root;
-extern void *lbl_80347154;
-extern int lbl_80347110;
+extern void *menu_pad_index;
+extern int field_menu_screen;
 extern const float lbl_8034AFD0, lbl_8034AFD4, lbl_8034AFD8, lbl_8034AFDC, lbl_8034AFE0,
     lbl_8034AFE4;
 extern void field_menu_release_node_boxes_and_modes(void);
@@ -24,7 +24,7 @@ extern int field_menu_any_node_box_busy(void), menu_input_fires(void *, int), it
 extern void field_menu_release_node_boxes(void), field_menu_select_screen_record(int), named_route_unload(int);
 static inline void finish(void) {
     *(int *)((u8 *)menu_screen_table + 0x2F4 + field_menu_list_mode_const_10() * 4) = 1;
-    lbl_80347110 = field_menu_list_mode_const_10();
+    field_menu_screen = field_menu_list_mode_const_10();
     field_menu_select_screen_record(field_menu_list_mode_const_10());
     named_route_unload(field_menu_list_mode_is_1());
 }
@@ -62,7 +62,7 @@ int confirmation_panel_run_phases(void) {
     case 2:
         if (!field_menu_any_node_box_busy())
             *(u32 *)(global + 0x338) = 3;
-        else if (menu_input_fires(lbl_80347154, 2) || menu_input_fires(lbl_80347154, 1)) {
+        else if (menu_input_fires(menu_pad_index, 2) || menu_input_fires(menu_pad_index, 1)) {
             field_menu_release_node_boxes();
             *(u32 *)(global + 0x338) = 3;
         }
@@ -86,7 +86,7 @@ int confirmation_panel_run_phases(void) {
     case 18:
         if (!field_menu_any_node_box_busy())
             finish();
-        else if (menu_input_fires(lbl_80347154, 2) || menu_input_fires(lbl_80347154, 1)) {
+        else if (menu_input_fires(menu_pad_index, 2) || menu_input_fires(menu_pad_index, 1)) {
             field_menu_release_node_boxes();
             finish();
         }
@@ -98,7 +98,7 @@ int confirmation_panel_run_phases(void) {
     case 19:
         if (!field_menu_any_node_box_busy())
             finish();
-        else if (menu_input_fires(lbl_80347154, 2) || menu_input_fires(lbl_80347154, 1)) {
+        else if (menu_input_fires(menu_pad_index, 2) || menu_input_fires(menu_pad_index, 1)) {
             field_menu_release_node_boxes();
             finish();
         }

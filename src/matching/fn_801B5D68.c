@@ -72,8 +72,8 @@ typedef struct MenuPanelDrawAnchorMarkerEntry {
 extern const f32 lbl_8034B878;
 extern const f32 lbl_8034B8F8;
 extern const f32 lbl_8034B9FC;
-extern char lbl_803082D0[];
-extern MenuPanelDrawAnchorMarkerEntry lbl_802B73A4[];
+extern char menu_resource_root[];
+extern MenuPanelDrawAnchorMarkerEntry menu_anchor_marker_lists[];
 extern f32 angle_sine_16bit(u16 value);
 extern void menu_sprites_draw_run(void *arg0, void *arg1, void *arg2,
                         f32 arg3, f32 arg4, f32 arg5, void *arg6);
@@ -94,7 +94,7 @@ void menu_panel_draw_anchor_marker(MenuPanelDrawAnchorMarkerTask *self) {
         self->payload38->field_0a = 2;
         self->payload38->field_0c = 0;
     case 2:
-        if (lbl_802B73A4[self->payload38->field_08].field_06 != 0) {
+        if (menu_anchor_marker_lists[self->payload38->field_08].field_06 != 0) {
             self->payload38->field_14 = lbl_8034B878 -
                 lbl_8034B8F8 * angle_sine_16bit(self->payload38->field_0c);
             self->payload38->field_0c += 0x400;
@@ -102,8 +102,8 @@ void menu_panel_draw_anchor_marker(MenuPanelDrawAnchorMarkerTask *self) {
         }
 
         menu_sprites_draw_run(
-            lbl_803082D0 + 8,
-            lbl_802B73A4[self->payload38->field_08].field_00,
+            menu_resource_root + 8,
+            menu_anchor_marker_lists[self->payload38->field_08].field_00,
             (void *)2,
             lbl_8034B9FC + self->payload28->field_00,
             lbl_8034B878,

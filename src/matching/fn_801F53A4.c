@@ -2,7 +2,7 @@ typedef signed char s8;
 typedef unsigned char u8;
 typedef struct Entry { int id; int offset; } Entry;
 extern void *encounter_data;
-extern char lbl_802D468C[];
+extern char script_record_missing_message[];
 extern void debug_print_compiled_out(const char *, ...);
 static inline u8 *find_record(Entry *table, int id)
 {
@@ -11,7 +11,7 @@ static inline u8 *find_record(Entry *table, int id)
     for (i = 0; i < 84; i++, table++) {
         if (table->id == id) return base + table->offset;
     }
-    debug_print_compiled_out(lbl_802D468C);
+    debug_print_compiled_out(script_record_missing_message);
     return 0;
 }
 int resource_group_ids_all_status_one(int group_index)

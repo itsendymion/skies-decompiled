@@ -25,8 +25,8 @@ typedef struct Input {
     u32 p0, p4, pressed, repeat, p10, p14, p18, p1C, p20;
 } Input;
 extern s8 game_progress[];
-extern Input lbl_8030A6D4[];
-extern int battle_turn_slot, lbl_80346C10, active_pad_index, battle_skill_menu;
+extern Input pad_inputs[];
+extern int battle_turn_slot, battle_menu_display_open, active_pad_index, battle_skill_menu;
 extern u32 battle_command_records[][8];
 extern Task *command_ring_task;
 extern State *arena_allocate_tracked(int);
@@ -51,10 +51,10 @@ void battle_skill_menu_task(Task *task)
         s->mode = 1;
         s->flags |= 1;
     case 1:
-        if (lbl_80346C10 == 0) {
+        if (battle_menu_display_open == 0) {
             battle_menu_display_create_task(task->data);
             task->state = 2;
-            lbl_80346C10 = 1;
+            battle_menu_display_open = 1;
         }
         break;
     case 2:
@@ -63,18 +63,18 @@ void battle_skill_menu_task(Task *task)
         selected = s->selected;
         if (selected >= 0) {
             if (s->count > 1) {
-                if (lbl_8030A6D4[active_pad_index].repeat & 8) {
+                if (pad_inputs[active_pad_index].repeat & 8) {
                     s->event = 1;
                     sound_effect_play(0, 1, 0);
                     break;
                 }
-                if (lbl_8030A6D4[active_pad_index].repeat & 4) {
+                if (pad_inputs[active_pad_index].repeat & 4) {
                     s->event = 2;
                     sound_effect_play(0, 1, 0);
                     break;
                 }
             }
-            if (lbl_8030A6D4[active_pad_index].pressed & 0x100) {
+            if (pad_inputs[active_pad_index].pressed & 0x100) {
                 entry = &s->entries[selected];
                 if (entry->active) {
                     sound_effect_play(0, 1, 2);
@@ -83,13 +83,13 @@ void battle_skill_menu_task(Task *task)
                     battle_command_records[battle_turn_slot][0] = 2;
                 } else
                     sound_effect_play(0, 1, 3);
-            } else if (lbl_8030A6D4[active_pad_index].pressed & 0x200) {
+            } else if (pad_inputs[active_pad_index].pressed & 0x200) {
                 command_ring_task->state = 2;
                 s->event = 4;
                 task->state = 7;
                 s->flags &= ~1;
                 sound_effect_play(0, 1, 7);
-            } else if (lbl_8030A6D4[active_pad_index].pressed & 0x400) {
+            } else if (pad_inputs[active_pad_index].pressed & 0x400) {
                 s->flags |= 2;
                 task->state = 6;
                 sound_effect_play(0, 1, 6);
@@ -99,7 +99,7 @@ void battle_skill_menu_task(Task *task)
     case 3:
         break;
     case 6:
-        if (lbl_8030A6D4[active_pad_index].pressed) {
+        if (pad_inputs[active_pad_index].pressed) {
             task->state = 2;
             task->data->flags &= ~2;
             sound_effect_play(0, 1, 7);
@@ -109,7 +109,7 @@ void battle_skill_menu_task(Task *task)
         task->flags |= 0x40;
         battle_skill_menu = 0;
         battle_menu_display_request_release(task->data);
-        lbl_80346C10 = 0;
+        battle_menu_display_open = 0;
         break;
     }
 }

@@ -7,14 +7,14 @@ typedef struct WarpHeadNameParseRecord {
     s8 letter_08;
 } WarpHeadNameParseRecord;
 
-extern s8 lbl_802B2308[];
+extern s8 party_member_join_message[];
 
 extern void debug_print_compiled_out(s8 *format, ...);
 extern s32 fn_8025F2B4(s8 *text, s8 **end, s32 base);
 
 void warp_head_name_parse(WarpHeadNameParseRecord *record, s8 *cursor)
 {
-    s8 *messages = lbl_802B2308;
+    s8 *messages = party_member_join_message;
     s8 *text = cursor;
     if (*cursor != 'M' && *cursor != 'm') {
         debug_print_compiled_out(messages + 0xC0, text);

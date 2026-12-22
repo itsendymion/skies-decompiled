@@ -21,8 +21,8 @@ typedef union ModelAnimLinearF32KeysScale {
 } ModelAnimLinearF32KeysScale;
 
 extern ModelAnimLinearF32KeysState anim_track_state;
-extern u32 lbl_8034BFB0;
-extern u32 lbl_8034BFB4;
+extern u32 model_linear_f32_scale_a;
+extern u32 model_linear_f32_scale_b;
 extern const f32 lbl_8034BFD8;
 
 void model_anim_linear_f32_keys(ModelAnimLinearF32KeysKey *keys, u32 index, u32 count, f32 *out) {
@@ -35,8 +35,8 @@ void model_anim_linear_f32_keys(ModelAnimLinearF32KeysKey *keys, u32 index, u32 
     f32 t;
     f32 inverse;
 
-    scales[0].word = lbl_8034BFB0;
-    scales[1].word = lbl_8034BFB4;
+    scales[0].word = model_linear_f32_scale_a;
+    scales[1].word = model_linear_f32_scale_b;
     next_index = index + 1;
     current_offset = index << 4;
     current = (ModelAnimLinearF32KeysKey *)((char *)keys + current_offset);

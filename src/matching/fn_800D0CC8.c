@@ -56,7 +56,7 @@ typedef struct ActorEntryTableDrawObject {
     ActorEntryTableDrawData *data;
 } ActorEntryTableDrawObject;
 
-__declspec(section ".sdata") extern u32 lbl_8034753C;
+__declspec(section ".sdata") extern u32 route_fog_draw_unlit;
 __declspec(section ".sdata2") extern const f64 lbl_80349380;
 extern void route_object_draw_with_textures(ActorEntryTableDrawObject *object);
 extern void route_object_draw_plain_wrapped(ActorEntryTableDrawObject *object);
@@ -130,13 +130,13 @@ void actor_entry_table_draw(ActorEntryTableDrawObject *object) {
             object->field_04C = 0;
             object->field_044 = 0;
             {
-                u32 saved_global = lbl_8034753C;
+                u32 saved_global = route_fog_draw_unlit;
 
-            lbl_8034753C = 1;
+            route_fog_draw_unlit = 1;
             object->field_100 = 0;
             object->field_0E4 = element->value_0C;
             route_object_draw_deferred_fog(object);
-            lbl_8034753C = saved_global;
+            route_fog_draw_unlit = saved_global;
             }
             object->field_044 = saved_044;
             object->field_04C = saved_04C;

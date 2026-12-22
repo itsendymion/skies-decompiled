@@ -15,7 +15,7 @@ typedef struct DiscoveryFlagsRefreshEntry {
 
 extern u32 event_flag_bits[];
 extern DiscoveryFlagsRefreshEntry discovery_entries[];
-extern u8 lbl_803473BE;
+extern u8 discovery_price_stage;
 
 static inline s32 fn_801BE468_flag(u32 bit)
 {
@@ -75,7 +75,7 @@ static inline void fn_801BE468_release(u8 level)
 
 void discovery_flags_refresh(void)
 {
-    u8 level = lbl_803473BE;
+    u8 level = discovery_price_stage;
     s32 i;
     u16 required;
 

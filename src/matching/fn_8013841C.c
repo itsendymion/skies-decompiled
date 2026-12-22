@@ -26,7 +26,7 @@ typedef struct ShipPartyGridCursorStepCursor {
     s16 value_16;
 } ShipPartyGridCursorStepCursor;
 
-extern ShipPartyGridCursorStepInput lbl_8030A6D4[];
+extern ShipPartyGridCursorStepInput pad_inputs[];
 extern s32 active_pad_index;
 
 extern u8 *ship_party_record(void);
@@ -162,7 +162,7 @@ void ship_party_grid_cursor_step(ShipPartyGridCursorStepCursor *cursor, s32 unus
     if (cursor == 0) {
         return;
     }
-    repeat = lbl_8030A6D4[active_pad_index].repeat_0C;
+    repeat = pad_inputs[active_pad_index].repeat_0C;
     current = cursor->row_07;
     row_step = 0;
     if (repeat & 8) {

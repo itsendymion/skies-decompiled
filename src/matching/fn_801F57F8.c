@@ -9,7 +9,7 @@ typedef struct ScriptCmdRegisterPayloadState {
 } ScriptCmdRegisterPayloadState;
 
 extern f32 lbl_8034C168;
-extern char lbl_802D4720[];
+extern char field_script_runtime_init_message[];
 
 extern f32 script_eval_expression(u8 **cursor);
 extern s32 script_call_queue_deferred(s32 arg0, u8 *arg1);
@@ -41,7 +41,7 @@ s32 script_cmd_register_payload(u32 flags, ScriptCmdRegisterPayloadState *state)
         cursor += ((count >> 2) + 1) << 2; /* padded to whole words */
         state->cursor = (u32)cursor;
         if (script_call_queue_deferred(value, payload) == 0) {
-            debug_print_compiled_out(lbl_802D4720);
+            debug_print_compiled_out(field_script_runtime_init_message);
         }
     }
 

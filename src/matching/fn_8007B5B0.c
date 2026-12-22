@@ -58,11 +58,11 @@ typedef struct BattleSkillCategoryMenuTaskInput {
 } BattleSkillCategoryMenuTaskInput;
 
 extern BattleSkillCategoryMenuTaskRecord battle_command_records[];
-extern BattleSkillCategoryMenuTaskInput lbl_8030A6D4[];
+extern BattleSkillCategoryMenuTaskInput pad_inputs[];
 extern BattleSkillCategoryMenuTaskObject *command_ring_task;
-extern BattleSkillCategoryMenuTaskObject *lbl_80347314;
+extern BattleSkillCategoryMenuTaskObject *battle_skill_category_menu;
 extern s32 battle_turn_slot;
-extern s32 lbl_80346C10;
+extern s32 battle_menu_display_open;
 extern s32 active_pad_index;
 
 extern void *arena_allocate_tracked(s32 size);
@@ -98,12 +98,12 @@ void battle_skill_category_menu_task(BattleSkillCategoryMenuTaskObject *object)
         data->field_05 = 1;
         break;
     case 1:
-        if (lbl_80346C10 != 0) {
+        if (battle_menu_display_open != 0) {
             break;
         }
         battle_menu_display_create_task(object->data_24);
         object->state_19 = 2;
-        lbl_80346C10 = 1;
+        battle_menu_display_open = 1;
         break;
     case 2:
         data = object->data_24;
@@ -115,7 +115,7 @@ void battle_skill_category_menu_task(BattleSkillCategoryMenuTaskObject *object)
 
         if (data->count > 1) {
             current = active_pad_index;
-            flags = lbl_8030A6D4[current].direction_flags_0C;
+            flags = pad_inputs[current].direction_flags_0C;
             if ((flags & 0x8) != 0) {
                 sound_effect_play(0, 1, 0);
                 data->state = 1;
@@ -129,7 +129,7 @@ void battle_skill_category_menu_task(BattleSkillCategoryMenuTaskObject *object)
         }
 
         current = active_pad_index;
-        flags = lbl_8030A6D4[current].direction_flags_0C;
+        flags = pad_inputs[current].direction_flags_0C;
         if ((flags & 1) != 0) {
             index = data->selected;
             candidate = index;
@@ -169,7 +169,7 @@ void battle_skill_category_menu_task(BattleSkillCategoryMenuTaskObject *object)
             break;
         }
 
-        flags = lbl_8030A6D4[current].flags_08;
+        flags = pad_inputs[current].flags_08;
         if ((flags & 0x100) != 0) {
             index = direction;
             entry = &data->entries[index];
@@ -199,7 +199,7 @@ void battle_skill_category_menu_task(BattleSkillCategoryMenuTaskObject *object)
         break;
     case 6:
         current = active_pad_index;
-        if (lbl_8030A6D4[current].flags_08 == 0) {
+        if (pad_inputs[current].flags_08 == 0) {
             break;
         }
         object->state_19 = 2;
@@ -209,9 +209,9 @@ void battle_skill_category_menu_task(BattleSkillCategoryMenuTaskObject *object)
         break;
     case 7:
         object->flags_18 |= 0x40;
-        lbl_80347314 = 0;
+        battle_skill_category_menu = 0;
         battle_menu_display_request_release(object->data_24);
-        lbl_80346C10 = 0;
+        battle_menu_display_open = 0;
         break;
     }
 }

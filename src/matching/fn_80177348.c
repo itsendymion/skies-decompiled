@@ -64,7 +64,7 @@ extern SelectionEditorRunTwoModeNode *menu_screen_table[];
 extern u8 menu_page_records[];
 extern SelectionEditorRunTwoModeSelectorTable game_progress;
 extern u8 *field_menu_root;
-extern void *lbl_80347154;
+extern void *menu_pad_index;
 
 extern int inventory_query_row_count(s8 arg0, s8 arg1, int mode, s8 arg3);
 extern int inventory_query_page_count(s8 arg0, s8 arg1, int mode, s8 arg3);
@@ -103,7 +103,7 @@ int selection_editor_run_two_mode(void)
         selector, (s8)record->field_14, 0,
         (s8)record->field_44);
 
-    if (menu_input_fires(lbl_80347154, 9) != 0) {
+    if (menu_input_fires(menu_pad_index, 9) != 0) {
         inventory_sort_apply_choice();
         field_menu_resolve_resource_slot(0);
     }
@@ -117,7 +117,7 @@ int selection_editor_run_two_mode(void)
         menu_screen_table[0x65]->payload_24->field_00 = 1;
         menu_record_set_five_flags((u32 *)record, 1, 0, 0, 0, 1);
 
-        if (menu_input_fires(lbl_80347154, 5) != 0) {
+        if (menu_input_fires(menu_pad_index, 5) != 0) {
             record->field_08 = record->field_04;
             record->field_04 += 1;
             if (record->field_04 < field_04_limit) {
@@ -130,7 +130,7 @@ int selection_editor_run_two_mode(void)
             return 0;
         }
 
-        if (menu_input_fires(lbl_80347154, 4) != 0) {
+        if (menu_input_fires(menu_pad_index, 4) != 0) {
             record->field_08 = record->field_04;
             record->field_04 -= 1;
             if (record->field_04 >= 0) {
@@ -143,7 +143,7 @@ int selection_editor_run_two_mode(void)
             return 0;
         }
 
-        if (menu_input_fires(lbl_80347154, 7) != 0) {
+        if (menu_input_fires(menu_pad_index, 7) != 0) {
             record->field_48 = record->field_44;
             record->field_44 += 1;
             if (record->field_44 >= field_44_limit) {
@@ -152,7 +152,7 @@ int selection_editor_run_two_mode(void)
             goto compare_field_44;
         }
 
-        if (menu_input_fires(lbl_80347154, 6) != 0) {
+        if (menu_input_fires(menu_pad_index, 6) != 0) {
             record->field_48 = record->field_44;
             record->field_44 -= 1;
             if (record->field_44 < 0) {
@@ -161,7 +161,7 @@ int selection_editor_run_two_mode(void)
             goto compare_field_44;
         }
 
-        if (menu_input_fires(lbl_80347154, 2) != 0) {
+        if (menu_input_fires(menu_pad_index, 2) != 0) {
             if (field_menu_refresh_query(entries) == 1) {
                 field_menu_resolve_resource_slot(4);
                 return 1;
@@ -170,7 +170,7 @@ int selection_editor_run_two_mode(void)
             goto return_zero;
         }
 
-        if (menu_input_fires(lbl_80347154, 1) != 0) {
+        if (menu_input_fires(menu_pad_index, 1) != 0) {
             field_menu_resolve_resource_slot(5);
             record->field_6C = 0;
             return 0;
@@ -183,32 +183,32 @@ int selection_editor_run_two_mode(void)
         record->field_6C = 0;
         menu_record_set_five_flags((u32 *)record, 0, 1, 0, 0, 0);
 
-        if (menu_input_fires(lbl_80347154, 7) != 0) {
+        if (menu_input_fires(menu_pad_index, 7) != 0) {
             record->field_18 = record->field_14;
             record->field_14 = menu_mask_next_enabled(record->field_1C, 1,
                                            record->field_14, 0, 7);
             goto compare_field_14;
         }
 
-        if (menu_input_fires(lbl_80347154, 6) != 0) {
+        if (menu_input_fires(menu_pad_index, 6) != 0) {
             record->field_18 = record->field_14;
             record->field_14 = menu_mask_next_enabled(record->field_1C, -1,
                                            record->field_14, 0, 7);
             goto compare_field_14;
         }
 
-        if (menu_input_fires(lbl_80347154, 2) != 0) {
+        if (menu_input_fires(menu_pad_index, 2) != 0) {
             field_menu_resolve_resource_slot(2);
             record->field_6C = 1;
             return 0;
         }
 
-        if (menu_input_fires(lbl_80347154, 1) != 0) {
+        if (menu_input_fires(menu_pad_index, 1) != 0) {
             field_menu_resolve_resource_slot(5);
             return -1;
         }
 
-        if (menu_input_fires(lbl_80347154, 4) != 0) {
+        if (menu_input_fires(menu_pad_index, 4) != 0) {
             field_menu_resolve_resource_slot(0);
             record->field_6C = 1;
             record->field_04 = inventory_query_row_count(
@@ -218,7 +218,7 @@ int selection_editor_run_two_mode(void)
             return 0;
         }
 
-        if (menu_input_fires(lbl_80347154, 5) != 0) {
+        if (menu_input_fires(menu_pad_index, 5) != 0) {
             field_menu_resolve_resource_slot(0);
             record->field_6C = 1;
             record->field_04 = 0;

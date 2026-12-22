@@ -32,9 +32,9 @@ typedef struct BattleResultsDrawExperienceRowState {
 } BattleResultsDrawExperienceRowState;
 
 extern BattleResultsDrawExperienceRowState *battle_results_state;
-extern const char lbl_802B1B44[11];
-extern const char lbl_803497D0[5];
-extern const char lbl_803497D8[8];
+extern const char battle_results_draw_experience_row_text1[11];
+extern const char battle_results_draw_experience_row_text2[5];
+extern const char battle_results_draw_experience_row_text3[8];
 
 extern f32 text_style_get_depth(void);
 extern void text_colour_stack_push(void);
@@ -83,16 +83,16 @@ void battle_results_draw_experience_row(s16 row, s32 total, s32 next, s16 slot, 
     line = row * 64;
     text_x = x + 0x160;
     text_y1 = y + (line + 0x5E);
-    text_queue_at_position(text_x, (s16)text_y1, lbl_802B1B44);
+    text_queue_at_position(text_x, (s16)text_y1, battle_results_draw_experience_row_text1);
     text_y2 = y + (line + 0x76);
-    text_queue_at_position(text_x, (s16)text_y2, lbl_803497D0);
+    text_queue_at_position(text_x, (s16)text_y2, battle_results_draw_experience_row_text2);
     text_queue_number((s16)(x + 0x1F8), (s16)text_y1, total, 0xC008);
     num_x = x + 0x204;
     num_y = text_y2;
     if (next >= 0) {
         text_queue_number(num_x, num_y, next, 0xC007);
     } else {
-        text_queue_at_position(num_x, num_y, lbl_803497D8);
+        text_queue_at_position(num_x, num_y, battle_results_draw_experience_row_text3);
     }
     text_colour_stack_pop(1);
     text_style_set_depth(saved);

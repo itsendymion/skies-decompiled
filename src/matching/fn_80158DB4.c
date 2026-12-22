@@ -28,8 +28,8 @@ typedef struct ShipGaugeSlotValueStepObject {
 
 extern double lbl_8034A938;
 extern const float lbl_8034A950;
-__declspec(section ".sdata2") extern const char lbl_8034A954[];
-__declspec(section ".sdata2") extern const char lbl_8034A958[];
+__declspec(section ".sdata2") extern const char ship_gauge_slot_value_step_format1[];
+__declspec(section ".sdata2") extern const char ship_gauge_slot_value_step_format2[];
 extern int fn_8025CB24(char *destination, const char *format, ...);
 
 void ship_gauge_slot_value_step(ShipGaugeSlotValueStepObject *object)
@@ -61,9 +61,9 @@ void ship_gauge_slot_value_step(ShipGaugeSlotValueStepObject *object)
     case 6:
     case 8:
         if ((state->field_12 == 6 || state->field_12 == 8) && state->field_14 == 0) {
-            fn_8025CB24(state->field_78, lbl_8034A954);
+            fn_8025CB24(state->field_78, ship_gauge_slot_value_step_format1);
         } else {
-            fn_8025CB24(state->field_78, lbl_8034A958, state->field_14);
+            fn_8025CB24(state->field_78, ship_gauge_slot_value_step_format2, state->field_14);
         }
         goto update_value;
     case 10:
@@ -95,12 +95,12 @@ update_value:
     goto normalize;
 
 mode_ten:
-    fn_8025CB24(state->field_78, lbl_8034A958, state->field_14);
+    fn_8025CB24(state->field_78, ship_gauge_slot_value_step_format2, state->field_14);
     state->field_1EE = 3;
     goto normalize;
 
 default_mode:
-    fn_8025CB24(state->field_78, lbl_8034A954);
+    fn_8025CB24(state->field_78, ship_gauge_slot_value_step_format1);
 
 normalize:
     state->field_1E4 = state->field_20 / (float)state->field_2C;

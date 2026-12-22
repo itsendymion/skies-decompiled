@@ -33,8 +33,8 @@ typedef struct RuntimeGlobal {
     s16 next_id;
 } RuntimeGlobal;
 
-extern char lbl_802D4FDC[];
-extern char lbl_802D4FF8[];
+extern char script_cmd_queue_type7_tag0_message1[];
+extern char script_cmd_queue_type7_tag0_message2[];
 extern const f32 lbl_8034C1E0;
 extern RuntimeGlobal field_script_state;
 extern f32 script_eval_expression(u8 **cursor);
@@ -56,7 +56,7 @@ s32 script_cmd_queue_type7_tag0(u16 flags, ParserState *state) {
         cursor += 4;
         object = arena_allocate_counted_list0(1, sizeof(CommandObject));
         if (object == 0) {
-            debug_print_compiled_out(lbl_802D4FDC);
+            debug_print_compiled_out(script_cmd_queue_type7_tag0_message1);
         }
         state->object = object;
 
@@ -99,7 +99,7 @@ s32 script_cmd_queue_type7_tag0(u16 flags, ParserState *state) {
                                         state->handle_arg2, state->handle_arg3);
             state->retry_count++;
             if (state->retry_count == 5) {
-                debug_print_compiled_out(lbl_802D4FF8);
+                debug_print_compiled_out(script_cmd_queue_type7_tag0_message2);
             }
         } else if (object->state == 2) {
             return 0;

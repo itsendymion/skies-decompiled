@@ -16,11 +16,11 @@ typedef struct MuralScreenLoadArchiveResource {
     MuralScreenLoadArchiveResourceOwner *owner_04;
 } MuralScreenLoadArchiveResource;
 
-extern char lbl_802B44A8[];
-extern void *lbl_803470D8;
-extern void *lbl_803470DC;
-extern MuralScreenLoadArchiveArchive *lbl_803470E0;
-extern MuralScreenLoadArchiveResource *lbl_803470E4;
+extern char mural_screen_load_archive_path[];
+extern void *mural_sprites2;
+extern void *mural_sprites;
+extern MuralScreenLoadArchiveArchive *mural_archive;
+extern MuralScreenLoadArchiveResource *mural_sprite_model;
 
 extern MuralScreenLoadArchiveArchive *archive_load_whole(char *path);
 extern s32 archive_member_size(MuralScreenLoadArchiveArchive *archive, s32 index);
@@ -41,26 +41,26 @@ void mural_screen_load_archive(void) {
     s32 first;
     s32 end;
 
-    archive = archive_load_whole(lbl_802B44A8);
-    lbl_803470E0 = archive;
+    archive = archive_load_whole(mural_screen_load_archive_path);
+    mural_archive = archive;
 
     first = archive_member_size(archive, 2);
-    end = archive_total_size(lbl_803470E0);
+    end = archive_total_size(mural_archive);
 
     copy = arena_allocate_tracked(first);
-    entry = archive_member_data(lbl_803470E0, 2);
+    entry = archive_member_data(mural_archive, 2);
     words_copy_block(copy, entry, first);
 
-    lbl_803470E0 = arena_allocate_or_move_list0(lbl_803470E0, end - first);
+    mural_archive = arena_allocate_or_move_list0(mural_archive, end - first);
 
-    lbl_803470E4 = model_load_register_textures(copy);
-    texture_cache_register_list(lbl_803470E4->owner_04->model_20);
+    mural_sprite_model = model_load_register_textures(copy);
+    texture_cache_register_list(mural_sprite_model->owner_04->model_20);
 
-    lbl_803470DC = arena_allocate_tracked(0x14);
-    first_entry = (s32)archive_member_data(lbl_803470E0, 0);
-    sprite_file_index(lbl_803470DC, (void *)first_entry);
+    mural_sprites = arena_allocate_tracked(0x14);
+    first_entry = (s32)archive_member_data(mural_archive, 0);
+    sprite_file_index(mural_sprites, (void *)first_entry);
 
-    lbl_803470D8 = arena_allocate_tracked(0x14);
-    entry = archive_member_data(lbl_803470E0, 1);
-    sprite_file_index(lbl_803470D8, entry);
+    mural_sprites2 = arena_allocate_tracked(0x14);
+    entry = archive_member_data(mural_archive, 1);
+    sprite_file_index(mural_sprites2, entry);
 }

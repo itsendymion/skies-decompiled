@@ -48,7 +48,7 @@ typedef struct CardMenuWaitReadAndRestoreObject {
     CardMenuWaitReadAndRestorePayload *payload_24;
 } CardMenuWaitReadAndRestoreObject;
 
-extern u8 lbl_803081CC[];
+extern u8 card_channel_records[];
 extern const f32 lbl_8034B64C;
 extern const f32 lbl_8034B650;
 extern s32 card_write_in_progress;
@@ -74,9 +74,9 @@ void card_menu_wait_read_and_restore(CardMenuWaitReadAndRestoreObject *object) {
 
     result = memory_card_private_state(object->payload_24->header.mode_04, object);
     save_object_set_progress(object,
-                *(u32 *)(lbl_803081CC +
+                *(u32 *)(card_channel_records +
                          object->payload_24->header.mode_04 * 0x50 + 0x0C),
-                *(u32 *)(lbl_803081CC +
+                *(u32 *)(card_channel_records +
                          object->payload_24->header.mode_04 * 0x50 + 0x10));
 
     if (result == 0) {
